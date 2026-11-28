@@ -20,17 +20,43 @@ from mb_nav import CSS_LINK, render_header  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 BLOCK = re.compile(rb'<(header|nav)\b[^>]*>.*?</\1>', re.S | re.I)
-LOGO = re.compile(rb'<a\b[^>]*href="(?:https?://megabonk\.org)?/?"[^>]*>', re.I)
+# 站点 logo：指向站根的链接（绝对写法，或 ../ ./ 相对写法），或任意带 class="logo" 的元素（有的页面 logo 不是链接）。
+LOGO = re.compile(
+    rb'<a\b[^>]*href="(?:(?:https?://megabonk\.org)?/?|(?:\.{1,2}/)+)"[^>]*>|class="logo"',
+    re.I,
+)
 CSS_B = CSS_LINK.encode()
 
 
+# 站点顶栏里不会出现的"内容性元素"。块里只要有任何一个，就说明这是页内标题区（hero）而不是顶栏，
+# 绝不能整块替换，否则会丢 H1/副标题/徽章等页面内容（批次 8b 曾因此误伤 5 个武器页）。
+CONTENT = re.compile(rb'<(?:h[1-6]|p|section|article|table|img|figure|button|form|ul|ol)\b', re.I)
+
+
+def is_pure_topbar(blk):
+    """替换前的内容保护：块内含内容性元素则不是纯顶栏。
+    例外：顶栏常见的 <ul> 导航列表、<img> 站点 logo 图不算内容；用文本量兜底（顶栏的可见文字很短）。"""
+    probe = re.sub(rb'<ul\b[^>]*class="[^"]*nav[^"]*"[^>]*>.*?</ul>', b'', blk, flags=re.S | re.I)
+    probe = re.sub(rb'<ul\b[^>]*>(?:\s*<li>\s*<a\b[^>]*>[^<]*</a>\s*</li>\s*)+</ul>', b'', probe, flags=re.S | re.I)
+    probe = re.sub(rb'<img\b[^>]*class="[^"]*logo[^"]*"[^>]*>', b'', probe, flags=re.I)
+    if CONTENT.search(probe):
+        return False
+    visible = len(re.sub(rb'\s+', b' ', re.sub(rb'<[^>]+>', b'', blk)).strip())
+    return visible <= 260
+
+
 def find_topbar(body):
-    """返回 (start, end) 或 None。取 </head> 后的第一个含 logo 链接的 header/nav 块。"""
+    """返回 (start, end) 或 None。取 </head> 后的第一个含 logo 链接、且确属纯顶栏的 header/nav 块。
+    若遇到含内容元素的候选块，返回 'CONTENT'，由调用方改走“新增”而不是“替换”。"""
+    bm = re.search(rb'<body[^>]*>', body)
+    start_at = bm.end() if bm else 0
     for m in BLOCK.finditer(body):
         if m.group(1).lower() == b'nav' and b'breadcrumb' in m.group(0)[:200].lower():
             continue
+        if m.start() - start_at > 2500:   # 顶栏应紧跟 <body>；更靠后的是页面中部区块，不碰
+            break
         if LOGO.search(m.group(0)):
-            return m.start(), m.end()
+            return (m.start(), m.end()) if is_pure_topbar(m.group(0)) else 'CONTENT'
     return None
 
 
@@ -53,6 +79,11 @@ def retrofit(rel, add_if_missing=False):
     head, body = raw[:h], raw[h:]
     new_hdr = render_header(path_of(rel)).encode()
     hit = find_topbar(body)
+    if hit == 'CONTENT':
+        # 候选块是页内标题区：保留它，只在 <body> 后新增导航（需 --add-if-missing，否则跳过并报出）
+        if not add_if_missing:
+            return 'skip-content-block', None
+        hit = None
     if hit:
         s, e = hit
         old_blk = body[s:e]
