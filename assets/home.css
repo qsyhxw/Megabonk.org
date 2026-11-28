@@ -1,31 +1,70 @@
-/* Megabonk.org 首页外观覆盖层（批次 7a）。仅改视觉，限定在 body.mb-home 下；hero/H1/文案/导航结构不动。 */
-@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-display:optional;src:url("/assets/fonts/barlow-condensed-800-italic.woff2") format("woff2")}
-body.mb-home{--mb-bg:#0d1117;--mb-deep:#080b10;--mb-panel:#151b25;--mb-panel2:#1d2531;--mb-line:#2a3341;--mb-text:#f3f5f8;--mb-muted:#a9b3c1;--mb-orange:#ff7a35;--mb-orange-d:#e85f1c;--mb-cyan:#4dc5d6;--mb-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
---primary:var(--mb-orange);--primary-dark:var(--mb-orange-d);--accent:var(--mb-cyan);--bg:var(--mb-bg);--bg-soft:var(--mb-panel);--card:var(--mb-panel);--border:var(--mb-line);--text:var(--mb-text);--muted:var(--mb-muted);
-background:radial-gradient(900px 420px at 85% -80px,rgba(255,122,53,.10),transparent 70%),var(--mb-bg)!important;color:var(--mb-text)}
+/* Megabonk.org 首页设计（批次 7a 重做）。设计依据：官方主视觉——火焰橙金 + 青蓝天空 + 钢灰盔甲，
+   粗黑描边、硬阴影的"贴纸"卡通质感；标题字体取与游戏 Logo 同类的圆润粗体（M PLUS Rounded，OFL，自托管）。
+   仅作用于 body.mb-home；H1/文案/结构不变。 */
+@font-face{font-family:"M PLUS Rounded 1c";src:url("/assets/fonts/mplus-rounded-800-latin.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+body.mb-home{
+--mb-ink:#15110e;--mb-bg:#0a161b;--mb-deep:#070f13;--mb-panel:#12232b;--mb-panel2:#183039;--mb-line:#24424d;--mb-text:#f6efe0;--mb-muted:#a9bcc2;
+--mb-orange:#ff7a1a;--mb-orange-d:#e65f00;--mb-gold:#ffc233;--mb-cyan:#5fd0dc;--mb-sky:#2aa6b8;--mb-cream:#fff3d6;--mb-display:"M PLUS Rounded 1c","Nunito","Segoe UI",system-ui,sans-serif;
+--primary:var(--mb-orange);--primary-dark:var(--mb-orange-d);--accent:var(--mb-cyan);--bg:var(--mb-bg);--bg-soft:var(--mb-panel);--card:var(--mb-panel);--border:var(--mb-ink);--text:var(--mb-text);--muted:var(--mb-muted);
+background:radial-gradient(1100px 520px at 12% -6%,rgba(255,122,26,.20),transparent 62%),radial-gradient(900px 480px at 100% 0,rgba(42,166,184,.18),transparent 60%),var(--mb-bg)!important;color:var(--mb-text)}
 /* 页头 */
-body.mb-home .site-header{background:rgba(8,11,16,.94)!important;border-bottom:1px solid var(--mb-line)!important;box-shadow:0 2px 0 var(--mb-orange)!important}
-body.mb-home .logo{font-family:var(--mb-display);font-style:italic;font-weight:800;letter-spacing:.01em;color:var(--mb-text)}
-body.mb-home .nav-links a:hover{color:var(--mb-orange)!important}
-/* 标题：统一展示字体 */
-body.mb-home :is(h1,.section-heading h2,.game-panel h2){font-family:var(--mb-display);font-style:italic;font-weight:800;line-height:1.06;letter-spacing:.005em}
-body.mb-home .section-heading h2{font-size:clamp(1.9rem,4vw,2.6rem)}
-body.mb-home .eyebrow{color:var(--mb-orange)}
-/* 分区背景：去蓝色渐变，用品牌面板色 */
+body.mb-home .site-header{background:rgba(7,15,19,.94)!important;border-bottom:3px solid var(--mb-ink)!important;box-shadow:0 3px 0 var(--mb-orange)!important}
+body.mb-home .logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--mb-display);font-weight:800;font-size:1.25rem;color:var(--mb-cream);letter-spacing:.01em}
+body.mb-home .logo-mark{display:inline-grid;place-items:center;width:38px;height:38px;border:3px solid var(--mb-ink);border-radius:11px;background:linear-gradient(160deg,var(--mb-gold),var(--mb-orange));box-shadow:2px 2px 0 var(--mb-ink)}
+body.mb-home .logo-mark .gi{width:26px;height:26px}
+body.mb-home .nav-links a{font-weight:800;border-radius:999px;padding:7px 13px}
+body.mb-home .nav-links a:hover{background:var(--mb-panel2);color:var(--mb-gold)!important}
+/* 标题：游戏 Logo 式白字黑描边贴纸字 */
+body.mb-home h1{font-family:var(--mb-display);font-weight:800;line-height:1.02;letter-spacing:.005em;color:#fff;font-size:clamp(2.6rem,6.4vw,4.6rem);-webkit-text-stroke:7px var(--mb-ink);paint-order:stroke fill;text-shadow:4px 5px 0 var(--mb-ink);transform:rotate(-1.2deg);transform-origin:left center;margin-bottom:.35em}
+body.mb-home :is(.section-heading h2,.game-panel h2){font-family:var(--mb-display);font-weight:800;line-height:1.1;color:var(--mb-cream);-webkit-text-stroke:4px var(--mb-ink);paint-order:stroke fill;text-shadow:2px 3px 0 var(--mb-ink)}
+body.mb-home .section-heading h2{font-size:clamp(1.8rem,3.6vw,2.5rem)}
+body.mb-home .section-heading p{color:var(--mb-muted)}
+body.mb-home .eyebrow{display:inline-block;padding:5px 12px;border:2px solid var(--mb-ink);border-radius:999px;background:var(--mb-gold);color:var(--mb-ink);font-weight:800;letter-spacing:.06em;box-shadow:2px 2px 0 var(--mb-ink)}
+body.mb-home .hero-subtitle strong{color:var(--mb-gold)}
+/* 分区：去掉原蓝色渐变，用斜切分隔 */
 body.mb-home :is(.hero,.section,.section-alt){background-image:none!important}
-body.mb-home .section-alt{background-color:rgba(255,255,255,.02)!important;border-top:1px solid var(--mb-line);border-bottom:1px solid var(--mb-line)}
-body.mb-home .hero{border-bottom:1px solid var(--mb-line)}
-/* 面板与卡片 */
-body.mb-home :is(.game-panel,.card,.route-card,.hero-path,.faq-list details,.status-row){background:var(--mb-panel)!important;border:1px solid var(--mb-line)!important;box-shadow:none!important;border-radius:12px}
-body.mb-home :is(.route-card,.hero-path):hover{transform:none!important;border-color:var(--mb-orange)!important;box-shadow:none!important}
-/* 链接与按钮 */
-body.mb-home .route-link,body.mb-home .card a:not([class]),body.mb-home .game-panel a:not([class]){color:var(--mb-cyan)}
-body.mb-home .btn-primary{background:var(--mb-orange)!important;color:#1a0d05!important;box-shadow:none!important;border-radius:8px;font-weight:800}
-body.mb-home .btn-primary:hover{background:var(--mb-orange-d)!important}
-body.mb-home .btn-secondary{background:transparent!important;border:1px solid var(--mb-line)!important;color:var(--mb-text)!important;border-radius:8px}
-body.mb-home .btn-secondary:hover{border-color:var(--mb-orange)!important}
+body.mb-home .hero{position:relative;border-bottom:4px solid var(--mb-ink);padding:64px 0 48px}
+body.mb-home .hero::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:6px;background:repeating-linear-gradient(135deg,var(--mb-orange) 0 14px,var(--mb-gold) 14px 28px)}
+body.mb-home .section-alt{background-color:rgba(24,48,57,.45)!important;border-top:3px solid var(--mb-ink);border-bottom:3px solid var(--mb-ink)}
+/* 首屏右侧：主视觉 + 游戏信息 */
+body.mb-home .hero-side{display:grid;gap:18px}
+body.mb-home .hero-art{margin:0;border:5px solid var(--mb-ink);border-radius:16px;overflow:hidden;box-shadow:7px 7px 0 var(--mb-ink),0 0 0 3px var(--mb-gold);transform:rotate(1.4deg);background:var(--mb-ink)}
+body.mb-home .hero-art img{display:block;width:100%;height:auto}
+body.mb-home .hero-grid{align-items:center}
+/* 面板与卡片：粗描边 + 硬阴影 */
+body.mb-home :is(.game-panel,.card,.route-card,.hero-path,.faq-list details,.status-row){background:var(--mb-panel)!important;border:3px solid var(--mb-ink)!important;box-shadow:5px 5px 0 var(--mb-ink)!important;border-radius:16px}
+body.mb-home .game-panel{background:linear-gradient(180deg,var(--mb-panel2),var(--mb-panel))!important}
+body.mb-home .game-facts div{border-color:var(--mb-line)!important}
+body.mb-home .game-facts dt{color:var(--mb-muted)}
+body.mb-home .game-facts dd{color:var(--mb-cream);font-weight:800}
+body.mb-home :is(.route-card,.hero-path){transition:transform .12s ease,box-shadow .12s ease}
+body.mb-home :is(.route-card,.hero-path):hover{transform:translate(-3px,-3px)!important;box-shadow:8px 8px 0 var(--mb-orange)!important;border-color:var(--mb-ink)!important}
+body.mb-home .card h2,body.mb-home .card h3,body.mb-home .route-card h3{font-family:var(--mb-display);font-weight:800;color:var(--mb-cream)}
+body.mb-home .route-card h3{font-size:1.15rem}
+/* 图标：游戏内像素图标放大成"道具格"，自绘 SVG 与之同描边风格 */
+body.mb-home :is(.route-icon,.hero-path-icon){display:inline-grid;place-items:center;flex:0 0 auto;border:3px solid var(--mb-ink);border-radius:14px;background:radial-gradient(circle at 30% 25%,#ffe9a8,var(--mb-gold) 55%,#e89a12);box-shadow:3px 3px 0 var(--mb-ink);font-size:0}
+body.mb-home .route-icon{width:64px;height:64px;margin-bottom:16px}
+body.mb-home .hero-path-icon{width:52px;height:52px}
+body.mb-home :is(.route-icon,.hero-path-icon) .gi{width:36px;height:36px;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(1px 2px 0 rgba(21,17,14,.55))}
+body.mb-home .route-icon .gi{width:44px;height:44px}
+body.mb-home :is(.route-icon,.hero-path-icon) .si{width:34px;height:34px}
+body.mb-home .route-icon .si{width:42px;height:42px}
+body.mb-home .route-icon .gi-char{width:34px;height:auto;max-height:54px;object-fit:contain;filter:none}
+body.mb-home .hero-path strong{color:var(--mb-cream);font-weight:800}
+body.mb-home .hero-path small{color:var(--mb-muted)}
+body.mb-home .route-link{color:var(--mb-gold);font-weight:800}
+body.mb-home .card a:not([class]),body.mb-home .game-panel a:not([class]){color:var(--mb-cyan)}
+/* 按钮 */
+body.mb-home .btn{border:3px solid var(--mb-ink);border-radius:12px;font-weight:800;box-shadow:4px 4px 0 var(--mb-ink);transition:transform .12s ease,box-shadow .12s ease}
+body.mb-home .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--mb-ink)}
+body.mb-home .btn-primary{background:linear-gradient(180deg,#ff9a3d,var(--mb-orange))!important;color:var(--mb-ink)!important}
+body.mb-home .btn-secondary{background:var(--mb-cream)!important;color:var(--mb-ink)!important}
+body.mb-home .community-links a{border:3px solid var(--mb-ink)!important;border-radius:12px;background:var(--mb-panel2)!important;box-shadow:3px 3px 0 var(--mb-ink)}
+body.mb-home .faq-list summary{font-family:var(--mb-display);font-weight:800;color:var(--mb-cream)}
 /* 页脚 */
-body.mb-home .site-footer{background:var(--mb-deep)!important;border-top:1px solid var(--mb-line)!important}
-body.mb-home .site-footer a:hover{color:var(--mb-orange)!important}
-body.mb-home a:focus-visible,body.mb-home button:focus-visible,body.mb-home summary:focus-visible{outline:2px solid #f4c95d;outline-offset:3px}
+body.mb-home .site-footer{background:var(--mb-deep)!important;border-top:4px solid var(--mb-ink)!important;box-shadow:0 -3px 0 var(--mb-orange)}
+body.mb-home .site-footer a:hover{color:var(--mb-gold)!important}
+body.mb-home a:focus-visible,body.mb-home button:focus-visible,body.mb-home summary:focus-visible{outline:3px solid var(--mb-gold);outline-offset:3px}
+@media(max-width:900px){body.mb-home .hero-art{transform:none;max-width:560px}body.mb-home h1{-webkit-text-stroke:5px var(--mb-ink);transform:none}}
+@media(max-width:600px){body.mb-home .route-icon{width:56px;height:56px}body.mb-home :is(.game-panel,.card,.route-card,.hero-path){box-shadow:4px 4px 0 var(--mb-ink)!important}}
 @media(prefers-reduced-motion:reduce){body.mb-home *{transition:none!important;animation:none!important}}
