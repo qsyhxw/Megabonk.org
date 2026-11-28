@@ -30,7 +30,8 @@ CSS_B = CSS_LINK.encode()
 
 # 站点顶栏里不会出现的"内容性元素"。块里只要有任何一个，就说明这是页内标题区（hero）而不是顶栏，
 # 绝不能整块替换，否则会丢 H1/副标题/徽章等页面内容（批次 8b 曾因此误伤 5 个武器页）。
-CONTENT = re.compile(rb'<(?:h[1-6]|p|section|article|table|img|figure|button|form|ul|ol)\b', re.I)
+# 注意：<button>（移动端菜单开关）是顶栏的常见组成部分，不算内容性元素。
+CONTENT = re.compile(rb'<(?:h[1-6]|p|section|article|table|img|figure|form|ul|ol)\b', re.I)
 
 
 def is_pure_topbar(blk):
@@ -51,12 +52,21 @@ def find_topbar(body):
     bm = re.search(rb'<body[^>]*>', body)
     start_at = bm.end() if bm else 0
     for m in BLOCK.finditer(body):
-        if m.group(1).lower() == b'nav' and b'breadcrumb' in m.group(0)[:200].lower():
+        blk = m.group(0)
+        if m.group(1).lower() == b'nav' and b'breadcrumb' in blk[:200].lower():
+            continue
+        # 面包屑常被包在 <div class="breadcrumb"><div class="container"><nav>…：看块之前紧邻的上下文
+        before = body[max(start_at, m.start() - 240):m.start()].lower()
+        if b'breadcrumb' in before or b'crumb' in before:
             continue
         if m.start() - start_at > 2500:   # 顶栏应紧跟 <body>；更靠后的是页面中部区块，不碰
             break
-        if LOGO.search(m.group(0)):
-            return (m.start(), m.end()) if is_pure_topbar(m.group(0)) else 'CONTENT'
+        # 真正的站点顶栏必须有 logo 标记；仅有一个指向站根的链接（如面包屑里的 Home）不算
+        has_logo_mark = re.search(rb'class="[^"]*\blogo\b[^"]*"', blk, re.I) is not None
+        root_links = len(re.findall(rb'<a\b[^>]*href="(?:(?:https?://megabonk\.org)?/?|(?:\.{1,2}/)+)"', blk, re.I))
+        site_links = len(re.findall(rb'<a\b', blk))
+        if has_logo_mark or (root_links >= 1 and site_links >= 4):
+            return (m.start(), m.end()) if is_pure_topbar(blk) else 'CONTENT'
     return None
 
 

@@ -11,7 +11,17 @@ import argparse
 import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
+
+# 顶栏里常见的导航词汇：这些词在旧顶栏被替换后数量变化属于正常，不计为内容丢失。
+NAV_WORDS = set('''home guides guide builds characters database tier lists leaderboard mods weapons tomes bosses
+achievements patch notes menu megabonk org logo unlocks items enemies skins mechanics download faq about contact
+privacy more sections main navigation mobile toggle'''.split())
+
+
+def tokens(b):
+    return re.findall(r'[a-z0-9]+', b.decode('utf-8', 'ignore').lower())
 
 ROOT = Path(__file__).resolve().parents[1]
 TOPBAR_NEW = re.compile(rb'<header class="mb-hdr">.*?</header>', re.S)
@@ -22,20 +32,17 @@ COUNTED = (b'p', b'img', b'table', b'section', b'article', b'li', b'figure', b'd
 
 
 def strip_text(b):
-    return re.sub(rb'\s+', b' ', re.sub(rb'<[^>]+>', b'', b)).strip()
+    # 标签替换为空格而不是空串：否则相邻元素的文字会粘连成无意义的长词，造成误报
+    return re.sub(rb'\s+', b' ', re.sub(rb'<[^>]+>', b' ', b)).strip()
 
 
 def old_topbar_span(body):
-    bm = re.search(rb'<body[^>]*>', body)
-    start_at = bm.end() if bm else 0
-    for m in BLOCK.finditer(body):
-        if m.group(1).lower() == b'nav' and b'breadcrumb' in m.group(0)[:200].lower():
-            continue
-        if m.start() - start_at > 2500:
-            break
-        if LOGO.search(m.group(0)):
-            return m.start(), m.end()
-    return None
+    """复用 retrofit_nav.find_topbar：迁移时怎么判定顶栏，校验时就怎么判定，避免两套规则不一致。
+    返回 (start, end)；若是内容块或找不到则返回 None（此时旧页面不挖任何块，文字必须全部保留）。"""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import retrofit_nav
+    hit = retrofit_nav.find_topbar(body)
+    return None if hit in (None, 'CONTENT') else hit
 
 
 def fingerprint(raw, remove_new_header, treat_old_topbar):
@@ -54,7 +61,11 @@ def fingerprint(raw, remove_new_header, treat_old_topbar):
         scope = body.replace(removed_old, b'', 1)
     heads = [(m.group(1), strip_text(m.group(2))) for m in HEADINGS.finditer(scope)]
     counts = {t.decode(): len(re.findall(rb'<' + t + rb'\b', scope, re.I)) for t in COUNTED}
-    return heads, counts
+    # 可见文字块（不依赖顶栏识别）：整页去标签后的文本，用于发现“面包屑/说明文字被当顶栏替换掉”
+    full = body if not remove_new_header else TOPBAR_NEW.sub(b'', body, count=1)
+    text = strip_text(re.sub(rb'<(script|style)\b.*?</\1>', b'', full, flags=re.S | re.I))
+    # 第 4 项：被确认为“纯顶栏”的旧块的文字；它们被替换后消失属于正常，不计为内容丢失
+    return heads, counts, text, strip_text(removed_old)
 
 
 def main():
@@ -76,9 +87,15 @@ def main():
         if b'class="mb-hdr"' in old:
             continue
         checked += 1
-        oh, oc = fingerprint(old, remove_new_header=False, treat_old_topbar=True)
-        nh, nc = fingerprint(new, remove_new_header=True, treat_old_topbar=False)
+        oh, oc, ot, old_bar = fingerprint(old, remove_new_header=False, treat_old_topbar=True)
+        nh, nc, nt, _ = fingerprint(new, remove_new_header=True, treat_old_topbar=False)
         problems = []
+        # 文字守恒：旧页面里除“导航词汇”外的任何词，数量不得减少。面包屑、说明文字被误当顶栏替换会在这里暴露。
+        missing = Counter(tokens(ot)) - Counter(tokens(nt))
+        bar_words = set(tokens(old_bar))      # 被确认为纯顶栏的旧块里的词：被替换后消失是正常的
+        missing = {w: c for w, c in missing.items() if w not in NAV_WORDS and w not in bar_words}
+        if missing:
+            problems.append('text lost: ' + ', '.join(f'{w}×{c}' for w, c in list(missing.items())[:5]))
         if oh != nh:
             lost = [h for h in oh if h not in nh]
             problems.append('headings lost: ' + ', '.join(f'h{l}:{t.decode("utf-8", "ignore")[:30]}' for l, t in lost[:3]) if lost else 'headings changed')
