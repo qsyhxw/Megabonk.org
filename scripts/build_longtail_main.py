@@ -1,5 +1,6 @@
 """Main-site selection guides and reproducible patches to existing mod pages."""
 from site_analytics import write_html
+from mb_nav import render_header
 from pathlib import Path
 from html import escape
 import json
@@ -24,13 +25,32 @@ def table(head, rows):
 
 
 def shell(path, title, desc, h1, answer, parts, sources=(), related=(), trust=False):
-    nav = '<a href="/guides/">Guides</a><a href="/guides/builds/">Builds</a><a href="/database/">Database</a><a href="/mods/">Mods</a>'
     body = ''.join(f'<section id="{i}"><h2>{h}</h2>{t}</section>' for i,h,t in parts)
     if sources:
         body += '<section class="sources" id="sources"><h2>Sources and limits</h2><ol>'+''.join(f'<li id="source-{i}">{ext(u,l)} — {d}</li>' for i,(u,l,d) in enumerate(sources,1))+'</ol><p><a href="#guide">Back to guide ↑</a></p></section>'
     if related:
         body += '<section id="related"><h2>Related guides</h2><ul>'+''.join(f'<li><a href="{u}">{l}</a></li>' for u,l in related)+'</ul></section>'
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc,quote=True)}"><link rel="canonical" href="{BASE+path}"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(desc,quote=True)}"><meta property="og:url" content="{BASE+path}"><meta property="og:type" content="article"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/site.css">{'' if trust else AD+GA}</head><body><a class="skip" href="#main">Skip to content</a><header class="header"><div class="nav"><a class="logo" href="/">Megabonk<span>.org</span></a><nav class="main-desktop" aria-label="Main navigation" style="display:flex;gap:1.2rem">{nav}</nav><details class="main-mobile"><summary>Menu</summary><nav aria-label="Mobile navigation">{nav}</nav></details></div></header><main id="main" class="guide-body"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{'/mods/' if path.startswith('/mods/') else '/guides/'}">{'Mods' if path.startswith('/mods/') else 'Guides'}</a></nav><header id="guide"><p class="eyebrow">Independent player guide · October 28, 2026</p><h1>{h1}</h1><p class="lead">{answer}</p><p>By Megabonk.org · Source-based decisions; limits below.</p></header><nav class="jump" aria-label="On this page">{''.join(f'<a href="#{i}">{h}</a>' for i,h,_ in parts)}</nav>{body}</main><footer class="footer"><div class="footer-in"><div><p class="footer-brand">Megabonk<span>.org</span></p><p>Independent player resource, not the developer or publisher of the games or mods covered.</p></div><div><h3>Guides</h3><ul><li><a href="/guides/">All Guides</a></li><li><a href="/guides/builds/">Builds</a></li><li><a href="/guides/characters/">Characters</a></li><li><a href="/guides/unlocks/">Unlocks</a></li></ul></div><div><h3>Database</h3><ul><li><a href="/database/weapons/">Weapons</a></li><li><a href="/database/tomes/">Tomes</a></li><li><a href="/database/items/">Items</a></li><li><a href="/mods/">Mods</a></li></ul></div><div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy">Privacy</a></li></ul></div></div></footer></body></html>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc,quote=True)}"><link rel="canonical" href="{BASE+path}"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(desc,quote=True)}"><meta property="og:url" content="{BASE+path}"><meta property="og:type" content="article"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/nav.css">{'' if trust else AD+GA}</head><body><a class="skip" href="#main">Skip to content</a>{render_header(path)}<main id="main" class="guide-body"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{'/mods/' if path.startswith('/mods/') else '/guides/'}">{'Mods' if path.startswith('/mods/') else 'Guides'}</a></nav><header id="guide"><p class="eyebrow">Independent player guide · October 28, 2026</p><h1>{h1}</h1><p class="lead">{answer}</p><p>By Megabonk.org · Source-based decisions; limits below.</p></header><nav class="jump" aria-label="On this page">{''.join(f'<a href="#{i}">{h}</a>' for i,h,_ in parts)}</nav>{body}</main><footer class="footer"><div class="footer-in"><div><p class="footer-brand">Megabonk<span>.org</span></p><p>Independent player resource, not the developer or publisher of the games or mods covered.</p></div><div><h3>Guides</h3><ul><li><a href="/guides/">All Guides</a></li><li><a href="/guides/builds/">Builds</a></li><li><a href="/guides/characters/">Characters</a></li><li><a href="/guides/unlocks/">Unlocks</a></li></ul></div><div><h3>Database</h3><ul><li><a href="/database/weapons/">Weapons</a></li><li><a href="/database/tomes/">Tomes</a></li><li><a href="/database/items/">Items</a></li><li><a href="/mods/">Mods</a></li></ul></div><div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy">Privacy</a></li></ul></div></div></footer></body></html>'''
+
+
+MISC_LINK = ('<link rel="preload" href="/assets/fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin>'
+             '<link rel="stylesheet" href="/assets/misc.css">')
+
+
+def with_misc_overlay(text):
+    """批次 6 的 misc.css 覆盖层。这两页每次从冻结的原始 HTML 重建，必须在此重新附加，否则会被冲掉。"""
+    if '/assets/misc.css' in text:
+        return text
+    h = text.index('</head>')
+    head, body = text[:h], text[h:]
+    m = re.search(r'<body([^>]*)>', body)
+    attrs = m.group(1)
+    if 'class="' in attrs:
+        attrs = attrs.replace('class="', 'class="mb-misc ', 1)
+    else:
+        attrs += ' class="mb-misc"'
+    body = body[:m.start()] + '<body' + attrs + '>' + body[m.end():]
+    return head + MISC_LINK + body
 
 
 def write(path, html):
@@ -87,6 +107,7 @@ def build():
         else:
             text = text.replace('<div class="notice"><p><strong>Looking specifically for co-op?',callout+'<div class="notice"><p><strong>Looking specifically for co-op?',1)
         write_html(ROOT/file, text,encoding='utf-8')
+        (ROOT/file).write_text(with_misc_overlay((ROOT/file).read_text(encoding='utf-8')),encoding='utf-8',newline='')
     # Idempotent contextual entries; protected old metadata and nav stay intact.
     for file, marker, block in [
         ('index.html', '<div class="route-grid">', '<a class="route-card" href="/guides/pokemon-games-like-megabonk/" id="pokemon-game-choice"><h3>Pokémon games like Megabonk</h3><p>Identify PokeBonk or PokéSurvivor and choose by 3D or 2D play and separate progression.</p><span class="route-link">Compare the games →</span></a>'),

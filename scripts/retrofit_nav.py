@@ -1,0 +1,104 @@
+"""把手写页面的旧顶栏替换为统一导航（批次 8）。只动顶栏块与 <head> 里的一条 link，其余字节不变。
+
+用法：
+  python scripts/retrofit_nav.py --list FILES.txt [--dry] [--add-if-missing]
+FILES.txt：每行一个相对站点根的 html 路径。
+
+安全保证（逐页）：
+1. 只在 </head> 之后查找第一个 <header>…</header> 或 <nav>…</nav> 顶栏块；找不到则跳过（除非 --add-if-missing）。
+2. 顶栏块必须包含站点 logo 链接（指向 / ），否则判为非顶栏（如面包屑）并跳过。
+3. 写入前自检：把新顶栏块和 nav.css 链接移除、旧块放回，结果必须与原文件字节一致，否则不写入。
+4. 已迁移页面（含 class="mb-hdr"）直接跳过，可重复运行。
+"""
+import argparse
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mb_nav import CSS_LINK, render_header  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+BLOCK = re.compile(rb'<(header|nav)\b[^>]*>.*?</\1>', re.S | re.I)
+LOGO = re.compile(rb'<a\b[^>]*href="(?:https?://megabonk\.org)?/?"[^>]*>', re.I)
+CSS_B = CSS_LINK.encode()
+
+
+def find_topbar(body):
+    """返回 (start, end) 或 None。取 </head> 后的第一个含 logo 链接的 header/nav 块。"""
+    for m in BLOCK.finditer(body):
+        if m.group(1).lower() == b'nav' and b'breadcrumb' in m.group(0)[:200].lower():
+            continue
+        if LOGO.search(m.group(0)):
+            return m.start(), m.end()
+    return None
+
+
+def path_of(rel):
+    p = '/' + rel.replace('\\', '/')
+    p = re.sub(r'/index\.html$', '/', p)
+    return re.sub(r'\.html$', '', p)
+
+
+def retrofit(rel, add_if_missing=False):
+    f = ROOT / rel
+    raw = f.read_bytes()
+    if b'class="mb-hdr"' in raw:
+        return 'skip-done', None
+    if b'http-equiv="refresh"' in raw:
+        return 'skip-redirect', None
+    h = raw.find(b'</head>')
+    if h < 0:
+        return 'skip-nohead', None
+    head, body = raw[:h], raw[h:]
+    new_hdr = render_header(path_of(rel)).encode()
+    hit = find_topbar(body)
+    if hit:
+        s, e = hit
+        old_blk = body[s:e]
+        new_body = body[:s] + new_hdr + body[e:]
+    elif add_if_missing:
+        m = re.search(rb'<body[^>]*>', body)
+        if not m:
+            return 'skip-nobody', None
+        old_blk = b''
+        new_body = body[:m.end()] + new_hdr + body[m.end():]
+        s = m.end()
+    else:
+        return 'skip-notopbar', None
+    new_head = head + CSS_B
+    out = new_head + new_body
+    # 自检：还原后必须与原文件一致
+    back_body = out[len(new_head):]
+    back_body = back_body[:s] + old_blk + back_body[s + len(new_hdr):]
+    if new_head[:-len(CSS_B)] + back_body != raw:
+        return 'FAIL-selfcheck', None
+    return 'ok', out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--list', required=True)
+    ap.add_argument('--dry', action='store_true')
+    ap.add_argument('--add-if-missing', action='store_true')
+    a = ap.parse_args()
+    files = [l.strip() for l in Path(a.list).read_text(encoding='utf-8').splitlines() if l.strip()]
+    tally = {}
+    bad = []
+    for rel in files:
+        status, out = retrofit(rel, a.add_if_missing)
+        tally[status] = tally.get(status, 0) + 1
+        if status != 'ok':
+            if status not in ('skip-done',):
+                bad.append((rel, status))
+            continue
+        if not a.dry:
+            (ROOT / rel).write_bytes(out)
+    print(tally)
+    for r in bad:
+        print('  ', r)
+    return 1 if any(s.startswith('FAIL') for _, s in bad) else 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

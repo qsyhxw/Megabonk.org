@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from game_sections import card_html, games  # noqa: E402
 from site_analytics import write_html  # noqa: E402
+from mb_nav import render_header  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://megabonk.org'
@@ -59,7 +60,7 @@ def render():
     jump = ''.join(f'<a href="#{escape(g["id"])}">{escape(g["title"])}</a>' for g in groups)
     lead = (f'Megabonk.org is an independent guide site. Besides Megabonk itself, it has start pages for {len(all_games)} related games. '
             'Each card opens that game\'s own start page on this site.')
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(TITLE)}</title><meta name="description" content="{escape(DESC, quote=True)}"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{BASE+PATH}"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/games-index.css"></head><body class="games-index"><a class="skip" href="#main">Skip to content</a><header class="header"><div class="nav"><a class="logo" href="/">Megabonk<span>.org</span></a><nav class="main-desktop" aria-label="Main navigation" style="display:flex;gap:1.2rem">{NAV}</nav><details class="main-mobile"><summary>Menu</summary><nav aria-label="Mobile navigation">{NAV}</nav></details></div></header><main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Games</nav><header><p class="eyebrow">Independent player guides</p><h1>Games covered on Megabonk.org</h1><p class="lead">{escape(lead)}</p></header><nav class="jump" aria-label="On this page">{jump}</nav>{"".join(sections)}</main>{FOOTER}</body></html>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(TITLE)}</title><meta name="description" content="{escape(DESC, quote=True)}"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{BASE+PATH}"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/nav.css"><link rel="stylesheet" href="/assets/games-index.css"></head><body class="games-index"><a class="skip" href="#main">Skip to content</a>{render_header(PATH)}<main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Games</nav><header><p class="eyebrow">Independent player guides</p><h1>Games covered on Megabonk.org</h1><p class="lead">{escape(lead)}</p></header><nav class="jump" aria-label="On this page">{jump}</nav>{"".join(sections)}</main>{FOOTER}</body></html>'''
 
 
 def main():
