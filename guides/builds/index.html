@@ -62,26 +62,13 @@
   <script src="/js/leaderboard-data-loader.js?v=20260804"></script>
   <script src="/js/entity-catalog.js"></script>
 <script defer src="https://stats.megabonk.org/script.js" data-website-id="be597e21-a994-45fc-8c3c-5893c6cece58"></script>
-<link rel="preload" href="/assets/fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/builds.css"></head>
-<body class="mb-builds">
-    <header>
-        <nav>
-            <a href="/" class="logo">Megabonk.org</a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="/">Home</a></li>
-                <li><a href="/leaderboard/">Leaderboard</a></li>
-                <li><a href="/guides/characters/">Characters</a></li>
-                <li><a href="/guides/bosses/">Bosses</a></li>
-                <li><a href="/guides/achievements/">Achievements</a></li>
-                <li><a href="/database/weapons/">Weapons</a></li>
-            </ul>
-            <button class="mobile-menu" id="mobileMenu">☰</button>
-        </nav>
-    </header>
+<link rel="preload" href="/assets/fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/builds.css"><link rel="stylesheet" href="/assets/hub.css"><link rel="stylesheet" href="/assets/nav.css"></head>
+<body class="mb-builds mb-hub">
+    <header class="mb-hdr"><div class="mb-hdr-main"><a class="mb-logo" href="/">Megabonk<span>.org</span></a><nav class="mb-nav" aria-label="Main navigation"><a href="/guides/">Guides</a><a href="/guides/builds/" aria-current="true">Builds</a><a href="/guides/characters/">Characters</a><a href="/database/">Database</a><a href="/tier-lists/">Tier Lists</a><a href="/leaderboard/">Leaderboard</a></nav></div><nav class="mb-sub" aria-label="More sections"><a href="/database/weapons/">Weapons</a><a href="/database/tomes/">Tomes</a><a href="/guides/bosses/">Bosses</a><a href="/guides/achievements/">Achievements</a><a href="/mods/">Mods</a><a href="/guides/patch-notes/">Patch Notes</a></nav></header>
 
     <div class="hero">
         <div class="hero-content">
-            <h1>🏆 Best Megabonk Build 2026</h1>
+            <h1><span class="emo" aria-hidden="true">🏆</span> Best Megabonk Build 2026</h1>
             <p>Compare all 21 character Builds, synchronized ranked loadouts and goal-specific routes.</p>
             <div class="build-update-bar" aria-label="Build guide freshness">
                 <span class="build-update-pill" data-build-game-version>Latest game version: v1.0.69</span>
@@ -110,10 +97,10 @@
             <h2 id="build-quick-start-title">Choose the Right Build Path</h2>
             <p>For a specific character, use the 21-character comparison and filter. For loadouts seen in submitted high-ranking runs, compare the synchronized leaderboard sample and check its game version before copying it.</p>
             <div class="quick-start-links">
-                <a href="#character-builds">Find a character Build</a>
-                <a href="#leaderboard-signals-title">Check ranked loadouts</a>
-                <a href="#playstyle-builds">Browse by playstyle</a>
-                <a href="/guides/megabonk-beginners-guide">Start with the beginner guide</a>
+                <a href="#character-builds"><img class="gi" data-hub-icon src="/images/database/weapons/Revolver.png" width="32" height="32" alt="" decoding="async">Find a character Build</a>
+                <a href="#leaderboard-signals-title"><img class="gi" data-hub-icon src="/images/Tomes/Golden_Tome.png" width="32" height="32" alt="" decoding="async">Check ranked loadouts</a>
+                <a href="#playstyle-builds"><img class="gi" data-hub-icon src="/images/database/weapons/Katana.png" width="32" height="32" alt="" decoding="async">Browse by playstyle</a>
+                <a href="/guides/megabonk-beginners-guide"><img class="gi" data-hub-icon src="/images/Items/Item_Backpack.png" width="32" height="32" alt="" decoding="async">Start with the beginner guide</a>
             </div>
         </section>
 
@@ -122,17 +109,17 @@
         <!-- Build Type Tabs -->
         <div class="build-type-tabs">
             <button class="tab-button active" data-tab="character-builds">
-                <span>🎭 Browse by Character</span>
+                <span><img class="gi" data-hub-icon src="/images/Items/Item_Big_Bonk.png" width="32" height="32" alt="" decoding="async"><span class="emo" aria-hidden="true">🎭</span> Browse by Character</span>
             </button>
             <button class="tab-button" data-tab="playstyle-builds">
-                <span>⚔️ Browse by Playstyle</span>
+                <span><img class="gi" data-hub-icon src="/images/database/weapons/Katana.png" width="32" height="32" alt="" decoding="async"><span class="emo" aria-hidden="true">⚔️</span> Browse by Playstyle</span>
             </button>
         </div>
 
         <!-- Character Builds Section -->
         <div class="build-section active" id="character-builds">
             <div class="section-header">
-                <h2 class="section-title">🎭 Character-Specific Builds</h2>
+                <h2 class="section-title"><span class="emo" aria-hidden="true">🎭</span> Character-Specific Builds</h2>
                 <p class="section-subtitle">Optimized builds tailored for each character's unique strengths and abilities</p>
             </div>
 
@@ -380,42 +367,42 @@
         <!-- Playstyle Builds Section -->
         <div class="build-section" id="playstyle-builds">
             <div class="section-header">
-                <h2 class="section-title">⚔️ Build by Playstyle</h2>
+                <h2 class="section-title"><span class="emo" aria-hidden="true">⚔️</span> Build by Playstyle</h2>
                 <p class="section-subtitle">Choose an archetype first, then open the guide for its full weapons, Tomes, items and character fit.</p>
             </div>
             <div class="playstyle-grid">
                 <a class="playstyle-card" href="/guides/builds/katana-dexecutioner-execute-melee">
-                    <span class="route-kicker">Melee / Execute</span>
+                    <img class="gi" data-hub-icon src="/images/database/weapons/Katana.png" width="32" height="32" alt="" decoding="async"><span class="route-kicker">Melee / Execute</span>
                     <h3>Katana + Dexecutioner</h3>
                     <p>For close-range runs that use frequent hits and Execute pressure. Compare with Ninja or Bandit before committing.</p>
                     <span class="route-action">Open melee Build →</span>
                 </a>
                 <a class="playstyle-card" href="/guides/builds/revolver-crit-headshot">
-                    <span class="route-kicker">Ranged / Crit</span>
+                    <img class="gi" data-hub-icon src="/images/database/weapons/Revolver.png" width="32" height="32" alt="" decoding="async"><span class="route-kicker">Ranged / Crit</span>
                     <h3>Revolver Crit</h3>
                     <p>For ranged runs built around Crit Chance, Crit Damage and precise single-target pressure.</p>
                     <span class="route-action">Open ranged Build →</span>
                 </a>
                 <a class="playstyle-card" href="/guides/builds/aura-aegis-fortified-field">
-                    <span class="route-kicker">Defense / Area</span>
+                    <img class="gi" data-hub-icon src="/images/database/weapons/Aegis.png" width="32" height="32" alt="" decoding="async"><span class="route-kicker">Defense / Area</span>
                     <h3>Aura + Aegis</h3>
                     <p>For players who want passive area coverage with a defensive layer instead of a glass-cannon route.</p>
                     <span class="route-action">Open defense Build →</span>
                 </a>
                 <a class="playstyle-card" href="/guides/builds/poison-flask-lifesteal">
-                    <span class="route-kicker">Poison / Sustain</span>
+                    <img class="gi" data-hub-icon src="/images/database/weapons/Poison_Flask.png" width="32" height="32" alt="" decoding="async"><span class="route-kicker">Poison / Sustain</span>
                     <h3>Poison Flask Sustain</h3>
                     <p>For Amog and damage-over-time routes that need coverage, proc frequency and survivability choices.</p>
                     <span class="route-action">Open poison Build →</span>
                 </a>
                 <a class="playstyle-card" href="/guides/builds/black-hole-grouping-control">
-                    <span class="route-kicker">Control / Grouping</span>
+                    <img class="gi" data-hub-icon src="/images/database/weapons/Black_Hole.png" width="32" height="32" alt="" decoding="async"><span class="route-kicker">Control / Grouping</span>
                     <h3>Black Hole Control</h3>
                     <p>For grouping enemies before area damage lands. Useful when crowd positioning matters more than burst alone.</p>
                     <span class="route-action">Open control Build →</span>
                 </a>
                 <a class="playstyle-card" href="/guides/builds/speed-demon">
-                    <span class="route-kicker">Movement / Scaling</span>
+                    <img class="gi" data-hub-icon src="/images/Tomes/Agility_Tome.png" width="32" height="32" alt="" decoding="async"><span class="route-kicker">Movement / Scaling</span>
                     <h3>Calcium Speed</h3>
                     <p>For movement-focused Calcium runs that convert speed and uptime into a mobile damage plan.</p>
                     <span class="route-action">Open movement Build →</span>
@@ -426,7 +413,7 @@
         <section class="leaderboard-signals" aria-labelledby="leaderboard-signals-title" data-editorial-version="1.0.69">
             <div class="leaderboard-signals-head">
                 <div>
-                    <h2 id="leaderboard-signals-title">📈 Latest Synchronized Leaderboard Build Lab</h2>
+                    <h2 id="leaderboard-signals-title"><span class="emo" aria-hidden="true">📈</span> Latest Synchronized Leaderboard Build Lab</h2>
                     <p>See repeated weapon and Tome setups from the latest synchronized Top 100 sample. Each card keeps an exact co-occurring loadout together and shows the sample version, so older leaderboard data is not presented as a current-patch recommendation.</p>
                 </div>
                 <div class="leaderboard-signals-badges">
@@ -456,25 +443,25 @@
             </div>
             <div class="hub-route-grid">
                 <a class="hub-route-card" href="/leaderboard/builds">
-                    <span class="route-kicker">Current ranked evidence</span>
+                    <img class="gi" data-hub-icon src="/images/Tomes/Golden_Tome.png" width="32" height="32" alt="" decoding="async"><span class="route-kicker">Current ranked evidence</span>
                     <h3>Leaderboard Builds</h3>
                     <p>Inspect complete submitted loadouts, their recorded version and recurring weapon/Tome combinations.</p>
                     <span class="route-action">View ranked Builds →</span>
                 </a>
                 <a class="hub-route-card" href="/guides/megabonk-beginners-guide">
-                    <span class="route-kicker">First clears</span>
+                    <img class="gi" data-hub-icon src="/images/Items/Item_Backpack.png" width="32" height="32" alt="" decoding="async"><span class="route-kicker">First clears</span>
                     <h3>Beginner Build Route</h3>
                     <p>Learn the upgrade order, economy decisions and survival basics before optimizing a character-specific setup.</p>
                     <span class="route-action">Open beginner guide →</span>
                 </a>
                 <a class="hub-route-card" href="/guides/achievements/300k-kills/">
-                    <span class="route-kicker">High-kill runs</span>
+                    <img class="gi" data-hub-icon src="/images/database/weapons/Scythe.png" width="32" height="32" alt="" decoding="async"><span class="route-kicker">High-kill runs</span>
                     <h3>300K Kills Build</h3>
                     <p>Plan the character, map, difficulty and scaling choices needed for the 300K Kills achievement route.</p>
                     <span class="route-action">Open 300K guide →</span>
                 </a>
                 <a class="hub-route-card" href="/guides/challenges/afk-challenge/">
-                    <span class="route-kicker">Challenge rules</span>
+                    <img class="gi" data-hub-icon src="/images/database/weapons/Aura.png" width="32" height="32" alt="" decoding="async"><span class="route-kicker">Challenge rules</span>
                     <h3>AFK Challenge Build</h3>
                     <p>Check the challenge boundary and build around passive coverage without confusing it with a normal semi-AFK farming setup.</p>
                     <span class="route-action">Open AFK challenge →</span>

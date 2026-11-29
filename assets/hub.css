@@ -1,0 +1,76 @@
+/* builds hub 设计（正式版，批次 8d 随 hub 一起发布）：官方主视觉卡通"贴纸"风 + 站内真实游戏图标。仅作用于 body.mb-hub。 */
+@font-face{font-family:"M PLUS Rounded 1c";src:url("/assets/fonts/mplus-rounded-800-latin.woff2") format("woff2");font-weight:800;font-display:swap}
+body.mb-hub{--ink:#15110e;--bg:#0a161b;--deep:#070f13;--panel:#12232b;--panel2:#183039;--line:#24424d;--text:#f6efe0;--muted:#a9bcc2;--orange:#ff7a1a;--gold:#ffc233;--cyan:#5fd0dc;--cream:#fff3d6;--disp:"M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif;
+background:radial-gradient(1100px 520px at 10% -6%,rgba(255,122,26,.18),transparent 62%),radial-gradient(900px 480px at 100% 0,rgba(42,166,184,.16),transparent 60%),var(--bg)!important}
+body.mb-hub .emo{display:none}
+body.mb-hub :is(h1,.section-title,.build-quick-start h2,.leaderboard-signals h2,.hub-route-section h2,.ranking-handoff h2,.build-faq h2,.cta-section h2,.section-header h2,.section-header h3){font-family:var(--disp)!important;font-style:normal!important;font-weight:800;color:var(--cream)!important;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;text-shadow:2px 3px 0 var(--ink)!important}
+body.mb-hub .hero-content{max-width:1160px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+body.mb-hub .hero h1{font-size:clamp(2.4rem,6vw,4.4rem)!important;line-height:1.02;-webkit-text-stroke:7px var(--ink);text-shadow:4px 5px 0 var(--ink)!important;color:#fff!important;transform:rotate(-1.2deg);transform-origin:left;margin:0 0 .3em!important;max-width:11em}
+body.mb-hub .hero-content>p{color:var(--cream)!important;font-size:1.15rem;max-width:34em;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+body.mb-hub .build-update-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start!important}
+body.mb-hub .build-update-pill{background:var(--gold)!important;color:var(--ink)!important;border:3px solid var(--ink)!important;border-radius:999px!important;font-weight:800;box-shadow:2px 2px 0 var(--ink);padding:5px 12px}
+body.mb-hub .build-update-pill+.build-update-pill{background:var(--cream)!important}
+body.mb-hub .hero-stats{display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-start!important;margin-top:22px}
+body.mb-hub .hero-stats .stat-item{background:var(--cream)!important;border:4px solid var(--ink)!important;border-radius:16px!important;box-shadow:5px 5px 0 var(--ink)!important;padding:10px 20px!important;min-width:150px;text-align:center}
+body.mb-hub .hero-stats .stat-number{font-family:var(--disp)!important;font-style:normal!important;color:#e04e00!important;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;font-size:2.1rem!important;text-shadow:2px 2px 0 var(--ink)}
+body.mb-hub .hero-stats .stat-label{color:var(--ink)!important;font-weight:800;font-size:.82rem}
+body.mb-hub :is(.build-quick-start,.build-finder,.build-comparison,.leaderboard-signals,.ranking-handoff,.build-faq-item,.leaderboard-signal-card,.character-quick-card,.playstyle-card,.hub-route-card){background:var(--panel)!important;border:3px solid var(--ink)!important;border-radius:16px!important;box-shadow:5px 5px 0 var(--ink)!important}
+body.mb-hub .build-quick-start{margin-top:28px}
+body.mb-hub .quick-start-links a{display:inline-flex;align-items:center;gap:10px;background:var(--cream)!important;color:var(--ink)!important;border:3px solid var(--ink)!important;border-radius:12px!important;box-shadow:3px 3px 0 var(--ink);font-weight:800;padding:8px 14px 8px 8px!important;transition:transform .12s,box-shadow .12s}
+body.mb-hub .quick-start-links a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--orange)}
+body.mb-hub .build-type-tabs{gap:12px}
+body.mb-hub .tab-button{background:var(--panel2)!important;color:var(--cream)!important;border:3px solid var(--ink)!important;border-radius:14px!important;box-shadow:4px 4px 0 var(--ink)!important;font-family:var(--disp);font-weight:800;padding:12px 22px!important}
+body.mb-hub .tab-button.active{background:linear-gradient(180deg,#ff9a3d,var(--orange))!important;color:var(--ink)!important}
+body.mb-hub .character-quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+body.mb-hub .character-quick-card{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px!important;transition:transform .12s,box-shadow .12s}
+body.mb-hub .character-quick-card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--orange)!important}
+body.mb-hub .character-quick-card img{width:62px!important;height:86px!important;object-fit:cover;object-position:50% 8%;border:3px solid var(--ink);border-radius:12px;background:radial-gradient(circle at 50% 30%,#2f6f7c,#13303a);flex:0 0 auto}
+body.mb-hub .character-quick-build{font-family:var(--disp);font-weight:800;font-size:1.05rem;color:var(--gold)!important;text-decoration:none}
+body.mb-hub .character-quick-guide{color:var(--muted)!important;font-size:.85rem}
+body.mb-hub :is(.playstyle-card,.hub-route-card){position:relative;padding:18px 18px 18px 92px!important;transition:transform .12s,box-shadow .12s;min-height:150px}
+body.mb-hub :is(.playstyle-card,.hub-route-card):hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--orange)!important}
+body.mb-hub .playstyle-card h3,body.mb-hub .hub-route-card h3{font-family:var(--disp);color:var(--cream)}
+body.mb-hub .route-kicker{display:inline-block;background:var(--gold);color:var(--ink)!important;border:2px solid var(--ink);border-radius:999px;padding:1px 9px;font-weight:800;font-size:.72rem;text-transform:uppercase}
+body.mb-hub .route-action{color:var(--gold)!important;font-weight:800}
+body.mb-hub .build-comparison-table th{background:var(--panel2)!important;color:var(--gold)!important;font-family:var(--disp)}
+body.mb-hub .build-comparison-table td,body.mb-hub .build-comparison-table th{border-color:var(--line)!important}
+body.mb-hub .leaderboard-signal-badge,body.mb-hub .leaderboard-entity-chip{border:2px solid var(--ink)!important;border-radius:999px!important;background:var(--panel2)!important;color:var(--cream)!important;font-weight:700}
+body.mb-hub .ranking-handoff-links a{display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--cream);color:var(--ink)!important;border:3px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);font-weight:800;text-decoration:none}
+body.mb-hub .cta-section .btn{border:3px solid var(--ink)!important;border-radius:12px!important;box-shadow:4px 4px 0 var(--ink)!important;font-weight:800}
+body.mb-hub .build-faq-item h3{font-family:var(--disp);color:var(--cream)}
+@media(max-width:600px){body.mb-hub :is(.playstyle-card,.hub-route-card){padding-left:84px!important}body.mb-hub .character-quick-grid{grid-template-columns:1fr 1fr}body.mb-hub .character-quick-card{flex-direction:column;text-align:center;padding:10px!important}}
+body.mb-hub .leaderboard-signal-actions a{display:inline-block;padding:7px 12px;background:var(--orange)!important;color:var(--ink)!important;border:3px solid var(--ink)!important;border-radius:11px;box-shadow:3px 3px 0 var(--ink);font-weight:800;text-decoration:none}
+body.mb-hub .leaderboard-signal-actions a.secondary{background:var(--cream)!important}
+body.mb-hub :is(.playstyle-card,.hub-route-card) .route-kicker{width:fit-content;max-width:100%}
+body.mb-hub :is(.playstyle-card,.hub-route-card){display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+body.mb-hub .build-comparison-table tbody tr:nth-child(even){background:rgba(255,255,255,.035)}
+
+/* ---- 首屏：官方主视觉按原尺寸做“海报”（原图仅 616px 宽，不放大做背景以免发糊） ---- */
+body.mb-hub .hero{position:relative;text-align:left!important;padding:52px 0 56px!important;border-bottom:4px solid var(--ink);background:radial-gradient(900px 420px at 85% 40%,rgba(255,122,26,.28),transparent 65%),radial-gradient(700px 400px at 100% 100%,rgba(42,166,184,.25),transparent 60%),var(--bg)!important}
+body.mb-hub .hero::before{content:"";display:block!important;position:absolute;inset:auto;left:auto;bottom:auto;opacity:1;z-index:0;right:max(20px,calc(50% - 560px));top:50%;width:min(470px,36%);aspect-ratio:616/353;transform:translateY(-50%) rotate(1.6deg);background:url(/images/megabonk.jpg) center/cover no-repeat;border:5px solid var(--ink);border-radius:16px;box-shadow:7px 7px 0 var(--ink),0 0 0 3px var(--gold)}
+body.mb-hub .hero::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:6px;background:repeating-linear-gradient(135deg,var(--orange) 0 14px,var(--gold) 14px 28px)}
+body.mb-hub .hero-content{max-width:1160px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+body.mb-hub .hero-content>*{max-width:min(570px,54%)}
+/* ---- 图标：数据驱动的真实游戏图标（data/hub-icons.json），整数倍像素放大 ---- */
+body.mb-hub .gi{image-rendering:pixelated;image-rendering:crisp-edges;flex:0 0 auto}
+body.mb-hub .quick-start-links a .gi{width:38px;height:38px;padding:0;border:3px solid var(--ink);border-radius:9px;background:var(--gold);box-sizing:border-box}
+body.mb-hub .tab-button .gi{width:32px;height:32px;margin-right:10px;vertical-align:-9px}
+body.mb-hub :is(.playstyle-card,.hub-route-card) .gi{position:absolute;left:16px;top:18px;width:70px;height:70px;box-sizing:border-box;padding:0;border:3px solid var(--ink);border-radius:14px;background:radial-gradient(circle at 30% 25%,#ffe9a8,var(--gold) 55%,#e89a12);box-shadow:3px 3px 0 var(--ink)}
+body.mb-hub :is(.playstyle-card,.hub-route-card){padding-left:104px!important}
+/* 70px 外框 − 3px×2 描边 = 64px 内框 = 32px 图标的整 2 倍；快速入口 38px−6=32px 为 1 倍 */
+/* ---- 统计数字：手机端三列并排 ---- */
+@media(max-width:860px){
+body.mb-hub .hero{padding:28px 0 36px!important}
+body.mb-hub .hero::before{position:relative;right:auto;top:auto;transform:rotate(1deg);width:min(420px,calc(100% - 40px));margin:0 auto 22px}
+body.mb-hub .hero-content>*{max-width:none}
+body.mb-hub .hero h1{-webkit-text-stroke:5px var(--ink);transform:none}
+}
+@media(max-width:600px){
+body.mb-hub .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+body.mb-hub .hero-stats .stat-item{min-width:0;padding:8px 6px!important;border-width:3px!important;box-shadow:3px 3px 0 var(--ink)!important}
+body.mb-hub .hero-stats .stat-number{font-size:1.25rem!important;-webkit-text-stroke:2px var(--ink)}
+body.mb-hub .hero-stats .stat-label{font-size:.66rem;line-height:1.25}
+body.mb-hub :is(.playstyle-card,.hub-route-card){padding-left:96px!important}
+}
+body.mb-hub .hero-stats{flex-wrap:nowrap;gap:10px}body.mb-hub .hero-stats .stat-item{min-width:0!important;padding:10px 12px!important;flex:1 1 0}body.mb-hub .hero-stats .stat-label{font-size:.74rem}
+@media(max-width:600px){body.mb-hub .hero-stats{gap:8px}}
