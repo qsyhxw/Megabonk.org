@@ -59,6 +59,7 @@ class CharacterTierArchitectureTests(unittest.TestCase):
     def test_hub_owns_character_directory_intent(self):
         title = re.search(r"<title>(.*?)</title>", self.hub, re.S).group(1)
         h1 = re.search(r"<h1>(.*?)</h1>", self.hub, re.S).group(1)
+        h1 = re.sub(r'<span class="emo" aria-hidden="true">(.*?)</span>', lambda m: m.group(1), h1)  # 装饰 emoji 已包进 aria-hidden span（用户确认）
         description = re.search(r'<meta name="description" content="(.*?)">', self.hub, re.S).group(1)
         self.assertEqual(title, "Megabonk Characters 2026 – Unlocks, Passives & Guides")
         self.assertEqual(description, "Browse Megabonk characters with unlock requirements, starting weapons, passives, individual guides and build links for every playable character.")

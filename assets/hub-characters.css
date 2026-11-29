@@ -1,0 +1,33 @@
+/* characters hub 设计：与 builds hub 同一套“官方主视觉贴纸风”，图标取自站内真实游戏图标（data/hub-icons.json）。仅作用于 body.mb-chub。 */
+@font-face{font-family:"M PLUS Rounded 1c";src:url("/assets/fonts/mplus-rounded-800-latin.woff2") format("woff2");font-weight:800;font-display:swap}
+body.mb-chub{--ink:#15110e;--bg:#0a161b;--panel:#12232b;--panel2:#183039;--line:#24424d;--muted:#a9bcc2;--orange:#ff7a1a;--gold:#ffc233;--cream:#fff3d6;--disp:"M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif;
+background:radial-gradient(1100px 520px at 10% -6%,rgba(255,122,26,.18),transparent 62%),radial-gradient(900px 480px at 100% 0,rgba(42,166,184,.16),transparent 60%),var(--bg)!important}
+body.mb-chub .emo{display:none}
+body.mb-chub :is(h1,h2,.section-title){font-family:var(--disp)!important;font-style:normal!important;font-weight:800;color:var(--cream)!important;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;text-shadow:2px 3px 0 var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+body.mb-chub h1{color:#fff!important;font-size:clamp(2.2rem,5.4vw,4rem);-webkit-text-stroke:7px var(--ink);text-shadow:4px 5px 0 var(--ink)!important;transform:rotate(-1.2deg);transform-origin:left}
+body.mb-chub :is(.tier-overview,.character-directory,.filter-controls,.faq-item,.character-table-wrap){background:var(--panel)!important;border:3px solid var(--ink)!important;border-radius:16px!important;box-shadow:5px 5px 0 var(--ink)!important}
+body.mb-chub .tier-overview{background:linear-gradient(135deg,rgba(255,194,51,.16),var(--panel))!important}
+body.mb-chub .tier-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+body.mb-chub .tier-stat{background:var(--cream)!important;border:4px solid var(--ink)!important;border-radius:14px!important;box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px!important}
+body.mb-chub .tier-stat-number{font-family:var(--disp);color:#e04e00!important;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;font-size:2.1rem;line-height:1;display:grid;place-items:center;min-height:44px}
+body.mb-chub .tier-stat-number .gi{width:44px;height:44px;box-sizing:border-box;padding:6px;background:var(--gold);border:3px solid var(--ink);border-radius:11px;-webkit-text-stroke:0}
+body.mb-chub .tier-stat-label{color:var(--ink)!important;font-weight:800;font-size:.82rem}
+body.mb-chub .gi{image-rendering:pixelated;image-rendering:crisp-edges}
+body.mb-chub .search-icon{display:inline-grid;place-items:center}
+body.mb-chub .search-icon .gi{width:26px;height:26px}
+body.mb-chub .btn-primary{background:linear-gradient(180deg,#ff9a3d,var(--orange))!important;color:var(--ink)!important;border:3px solid var(--ink)!important;border-radius:12px!important;box-shadow:4px 4px 0 var(--ink)!important;font-weight:800}
+body.mb-chub .filter-btn,body.mb-chub .reset-btn{background:var(--panel2)!important;color:var(--cream)!important;border:3px solid var(--ink)!important;border-radius:999px!important;font-weight:800;box-shadow:2px 2px 0 var(--ink)}
+body.mb-chub .filter-btn.active{background:var(--gold)!important;color:var(--ink)!important}
+body.mb-chub .search-box input{background:var(--cream)!important;color:var(--ink)!important;border:3px solid var(--ink)!important;border-radius:12px!important}
+body.mb-chub .character-table th{background:var(--panel2)!important;color:var(--gold)!important;font-family:var(--disp)}
+body.mb-chub .character-table td,body.mb-chub .character-table th{border-color:var(--line)!important}
+body.mb-chub .character-table tbody tr:nth-child(even){background:rgba(255,255,255,.035)}
+body.mb-chub .character-table tbody tr:hover{background:rgba(255,122,26,.10)!important}
+body.mb-chub .character-cell{display:flex;align-items:center;gap:12px}
+body.mb-chub .character-cell img{width:48px!important;height:66px!important;object-fit:cover;object-position:50% 8%;border:3px solid var(--ink);border-radius:10px;background:radial-gradient(circle at 50% 30%,#2f6f7c,#13303a);flex:0 0 auto}
+body.mb-chub .character-cell a{font-family:var(--disp);font-weight:800;color:var(--gold)!important;text-decoration:none;font-size:1.05rem}
+body.mb-chub .table-action{display:inline-block;padding:6px 12px;background:var(--cream);color:var(--ink)!important;border:3px solid var(--ink);border-radius:10px;box-shadow:2px 2px 0 var(--ink);font-weight:800;text-decoration:none;white-space:nowrap}
+body.mb-chub .table-action:hover{background:var(--gold)}
+body.mb-chub .faq-item h3{font-family:var(--disp);color:var(--cream)!important}
+@media(max-width:700px){body.mb-chub .tier-stats{grid-template-columns:repeat(2,minmax(0,1fr))}body.mb-chub h1{-webkit-text-stroke:5px var(--ink);transform:none}}
+body.mb-chub .difficulty.advanced{color:#ff8a98!important}
