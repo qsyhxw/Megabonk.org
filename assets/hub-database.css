@@ -1,0 +1,30 @@
+/* database hub 设计：同一套官方主视觉贴纸风；分类卡图标取自站内真实游戏图标（data/hub-icons.json database_categories）。仅作用于 body.mb-dhub。 */
+@font-face{font-family:"M PLUS Rounded 1c";src:url("/assets/fonts/mplus-rounded-800-latin.woff2") format("woff2");font-weight:800;font-display:swap}
+body.mb-dhub{--ink:#15110e;--bg:#0a161b;--panel:#12232b;--panel2:#183039;--line:#24424d;--muted:#a9bcc2;--orange:#ff7a1a;--gold:#ffc233;--cream:#fff3d6;--disp:"M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif;
+background:radial-gradient(1100px 520px at 10% -6%,rgba(255,122,26,.18),transparent 62%),radial-gradient(900px 480px at 100% 0,rgba(42,166,184,.16),transparent 60%),var(--bg)!important}
+body.mb-dhub :is(h1,h2,.section-title,.database-title){font-family:var(--disp)!important;font-style:normal!important;font-weight:800;color:var(--cream)!important;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;text-shadow:2px 3px 0 var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+body.mb-dhub .database-header{background:linear-gradient(135deg,#ff9a3d,var(--orange) 55%,#e65f00)!important;border:4px solid var(--ink)!important;border-radius:20px!important;box-shadow:7px 7px 0 var(--ink)!important}
+body.mb-dhub .database-title{color:#fff!important;-webkit-text-stroke:7px var(--ink);text-shadow:4px 5px 0 var(--ink)!important;transform:rotate(-1deg)}
+body.mb-dhub .database-subtitle{color:var(--ink)!important;font-weight:800}
+body.mb-dhub .database-header .stat-item{background:var(--cream)!important;border:4px solid var(--ink)!important;border-radius:14px!important;box-shadow:4px 4px 0 var(--ink)}
+body.mb-dhub .database-header .stat-number{font-family:var(--disp);color:#e04e00!important;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;-webkit-text-fill-color:currentColor!important;background:none!important}
+body.mb-dhub .database-header .stat-label{color:var(--ink)!important;font-weight:800}
+body.mb-dhub :is(.category-card,.featured-card,.expansion-card,.quick-access,.quick-links,.database-navigation){background:var(--panel)!important;border:3px solid var(--ink)!important;border-radius:16px!important;box-shadow:5px 5px 0 var(--ink)!important}
+body.mb-dhub :is(.category-card,.featured-card){transition:transform .12s,box-shadow .12s}
+body.mb-dhub :is(.category-card,.featured-card):hover{transform:translate(-3px,-3px)!important;box-shadow:8px 8px 0 var(--orange)!important}
+body.mb-dhub .category-card .category-icon{width:70px;height:70px;box-sizing:border-box;padding:3px;border:3px solid var(--ink);border-radius:14px;background:radial-gradient(circle at 30% 25%,#ffe9a8,var(--gold) 55%,#e89a12);box-shadow:3px 3px 0 var(--ink);image-rendering:pixelated;image-rendering:crisp-edges;object-fit:contain;display:block}
+body.mb-dhub .category-card .category-icon[src*="/guides/characters/"]{object-fit:cover;object-position:50% 8%;image-rendering:auto;padding:0}
+body.mb-dhub .category-title{font-family:var(--disp);color:var(--gold)!important}
+body.mb-dhub .category-progress>div:first-child{color:var(--muted)}
+body.mb-dhub .progress-bar{background:var(--panel2)!important;border:2px solid var(--ink);border-radius:999px;height:12px;overflow:hidden}
+body.mb-dhub .progress-fill{background:linear-gradient(90deg,var(--orange),var(--gold))!important}
+body.mb-dhub :is(.action-btn,.featured-link,.quick-link,.nav-link){background:var(--cream)!important;color:var(--ink)!important;border:3px solid var(--ink)!important;border-radius:12px!important;box-shadow:3px 3px 0 var(--ink);font-weight:800;text-decoration:none}
+body.mb-dhub :is(.action-btn,.featured-link,.quick-link,.nav-link):hover{background:var(--gold)!important}
+body.mb-dhub .quick-link-icon{width:24px;height:24px;image-rendering:pixelated;vertical-align:-6px;margin-right:6px}
+body.mb-dhub .status-badge{border:2px solid var(--ink)!important;border-radius:999px!important;font-weight:800;color:var(--ink)!important}
+body.mb-dhub .status-complete{background:#7be08f!important}
+body.mb-dhub .status-partial{background:var(--gold)!important}
+body.mb-dhub .featured-icon{width:44px;height:44px;border:3px solid var(--ink);border-radius:10px;background:var(--gold);image-rendering:pixelated;object-fit:contain;padding:3px;box-sizing:border-box}
+body.mb-dhub .featured-icon[src*="/guides/characters/"]{object-fit:cover;object-position:50% 8%;image-rendering:auto;padding:0}
+body.mb-dhub .featured-title,body.mb-dhub .expansion-title{font-family:var(--disp)}
+@media(max-width:700px){body.mb-dhub .database-title{-webkit-text-stroke:5px var(--ink);transform:none}}
