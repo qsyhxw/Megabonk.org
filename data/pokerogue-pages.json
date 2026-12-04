@@ -1,5 +1,5 @@
 {
-  "_note": "PokeRogue 专区页面清单（v3.24/3.26 小型专区）：首页任务卡/更新/分组/FAQ 读本文件；pages 只列真实文件；nav_extra 带 slug 标记当前页；footer.columns[].links 放固定锚点。",
+  "_note": "PokeRogue 专区页面清单（v3.24/3.26）：首页任务卡/更新/分组/FAQ 读本文件；pages 只列真实文件；nav_extra 带 slug 标记当前页；footer.columns[].links 放固定锚点。",
   "game": "pokerogue",
   "name": "PokeRogue",
   "base": "/pokerogue/",
@@ -10,8 +10,12 @@
       "label": "Play"
     },
     {
-      "id": "versions",
-      "label": "Mobile & versions"
+      "id": "runs",
+      "label": "Classic & Endless"
+    },
+    {
+      "id": "mechanics",
+      "label": "Mechanics & Tools"
     },
     {
       "id": "encounters",
@@ -19,7 +23,11 @@
     },
     {
       "id": "collection",
-      "label": "Collection"
+      "label": "Collection & Forms"
+    },
+    {
+      "id": "versions",
+      "label": "Mobile & versions"
     },
     {
       "id": "about",
@@ -33,19 +41,24 @@
       "href": "/pokerogue/#play"
     },
     {
-      "label": "Mobile & versions",
+      "label": "Classic",
+      "href": "/pokerogue/classic-guide/",
+      "slug": "classic-guide"
+    },
+    {
+      "label": "Biomes",
+      "href": "/pokerogue/biomes/",
+      "slug": "biomes"
+    },
+    {
+      "label": "Encounters",
+      "href": "/pokerogue/mystery-encounters/",
+      "slug": "mystery-encounters"
+    },
+    {
+      "label": "Mobile",
       "href": "/pokerogue/mobile/",
       "slug": "mobile"
-    },
-    {
-      "label": "Dark Deal",
-      "href": "/pokerogue/dark-deal/",
-      "slug": "dark-deal"
-    },
-    {
-      "label": "Trash to Treasure",
-      "href": "/pokerogue/trash-to-treasure/",
-      "slug": "trash-to-treasure"
     },
     {
       "label": "More games",
@@ -59,73 +72,28 @@
   },
   "footer": {
     "name": "PokeRogue guides",
-    "tagline": "Open the original browser roguelite, choose a version for your device and weigh Dark Deal or Trash to Treasure before you commit.",
+    "tagline": "Open the original browser roguelite, check Classic and Endless wave tables, biome routes, encounters, eggs and form items.",
     "disclaimer": "Unofficial fan guide. Not affiliated with Pagefault Games or Nintendo; Pokémon names and artwork belong to their owners.",
-    "version": "Encounter choices checked 6 Nov · Collection guides checked 25 Nov 2026",
+    "version": "Checked against release v1.12.2.8 · Updated 4 Dec 2026",
     "columns": [
       {
-        "label": "Play",
-        "links": [
-          {
-            "label": "Play on pokerogue.net",
-            "href": "/pokerogue/#play"
-          },
-          {
-            "label": "Start with the original game",
-            "href": "/pokerogue/#start"
-          },
-          {
-            "label": "Pick a guide",
-            "href": "/pokerogue/#guides"
-          }
+        "label": "Runs & routes",
+        "sections": [
+          "runs"
         ]
       },
       {
-        "label": "Mobile & versions",
+        "label": "Mechanics & forms",
         "sections": [
+          "mechanics",
+          "collection"
+        ]
+      },
+      {
+        "label": "Encounters & mobile",
+        "sections": [
+          "encounters",
           "versions"
-        ],
-        "links": [
-          {
-            "label": "Browser, shortcut or app",
-            "href": "/pokerogue/mobile/#version"
-          },
-          {
-            "label": "Open the original",
-            "href": "/pokerogue/mobile/#open"
-          },
-          {
-            "label": "Home-screen entry",
-            "href": "/pokerogue/mobile/#shortcut"
-          },
-          {
-            "label": "Offline progress",
-            "href": "/pokerogue/mobile/#offline"
-          }
-        ]
-      },
-      {
-        "label": "Encounters",
-        "sections": [
-          "encounters"
-        ],
-        "links": [
-          {
-            "label": "Dark Deal: choose",
-            "href": "/pokerogue/dark-deal/#choose"
-          },
-          {
-            "label": "Dark Deal: what it does",
-            "href": "/pokerogue/dark-deal/#sequence"
-          },
-          {
-            "label": "Trash to Treasure: compare",
-            "href": "/pokerogue/trash-to-treasure/#choice"
-          },
-          {
-            "label": "Trash to Treasure: price penalty",
-            "href": "/pokerogue/trash-to-treasure/#budget"
-          }
         ]
       }
     ],
@@ -170,16 +138,22 @@
       "blurb": "Open the original game in its own tab."
     },
     {
-      "label": "Account & first run",
-      "href": "#start",
+      "label": "Classic 1–200 guide",
+      "href": "classic-guide/",
       "thumb": "account",
-      "blurb": "Sign in or register, then continue your run."
+      "blurb": "Fixed boss waves, 10-point starter teams and Pokérus."
     },
     {
-      "label": "Mobile & versions",
-      "href": "mobile/",
-      "thumb": "mobile",
-      "blurb": "Browser, home-screen shortcut or community app?"
+      "label": "Biome map & exits",
+      "href": "biomes/",
+      "thumb": "which-game",
+      "blurb": "All 35 biome connections and transition odds."
+    },
+    {
+      "label": "Mystery Encounters",
+      "href": "mystery-encounters/",
+      "thumb": "dark-deal",
+      "blurb": "Wave ranges and choices for all 31 events."
     },
     {
       "label": "Dark Deal",
@@ -194,17 +168,51 @@
       "blurb": "Dig for items or fight the Garbodor boss."
     },
     {
-      "label": "Right game name",
-      "href": "#about-game",
-      "thumb": "which-game",
-      "blurb": "Not PokeBonk or other similarly named projects."
+      "label": "Shiny, Luck & Eggs",
+      "href": "shiny-luck-eggs/",
+      "thumb": "account",
+      "blurb": "Gacha rates, pity thresholds and D–SSS shop upgrades."
+    },
+    {
+      "label": "Mobile & controls",
+      "href": "mobile/",
+      "thumb": "mobile",
+      "blurb": "Browser, home-screen shortcut, controls and crash fixes."
     }
   ],
   "preview": {
     "title": "Two encounter rules at a glance",
-    "intro": "From release v1.12.2.4 encounter code. The guides explain the trade-offs in full."
+    "intro": "From release v1.12.2.8 encounter code. The guides explain the trade-offs in full."
   },
   "updates": [
+    {
+      "slug": "classic-guide",
+      "date": "2026-12-04",
+      "label": "Classic 1–200 & Endless guides",
+      "href": "classic-guide/",
+      "text": "Added fixed Classic boss waves, Endless token scaling, Biome map, all 31 Mystery Encounters, Shiny/Eggs, DNA Splicers and Candies."
+    },
+    {
+      "slug": "form-items",
+      "date": "2026-12-04",
+      "label": "Full Dynamax & Mega tables",
+      "href": "form-items/",
+      "text": "Expanded with all 33 Gigantamax species and 98 Mega/Primal stone triggers from v1.12.2.8."
+    },
+    {
+      "slug": "eternatus",
+      "date": "2026-12-04",
+      "label": "Eternatus moveset & counters",
+      "href": "eternatus/",
+      "text": "Added Phase 1 and Eternamax movesets, type weaknesses, Destiny Bond immunity and counter moves."
+    },
+    {
+      "slug": "mobile",
+      "date": "2026-12-04",
+      "label": "Mobile controls & crash fixes",
+      "href": "mobile/",
+      "text": "Added menu controls and mobile browser troubleshooting steps."
+    },
     {
       "slug": "gimmighoul",
       "date": "2026-11-25",
@@ -213,45 +221,17 @@
       "text": "Count treasure rewards toward Gholdengo."
     },
     {
-      "slug": "eternatus",
-      "date": "2026-11-25",
-      "label": "Eternatus fight and capture",
-      "href": "eternatus/",
-      "text": "Check the boss capture requirements."
-    },
-    {
-      "slug": "",
-      "date": "2026-11-22",
-      "text": "Home reorganised around task cards, an encounter cheat sheet, grouped entries and quick answers; About and Contact pages added.",
-      "label": "Guide home",
-      "href": ""
-    },
-    {
-      "slug": "mobile",
-      "date": "2026-11-06",
-      "text": "Browser, home-screen and community-app routes checked against the original client and wiki.",
-      "label": "Mobile & versions",
-      "href": "mobile/"
-    },
-    {
       "slug": "dark-deal",
       "date": "2026-11-06",
-      "text": "Cost bands and eligibility checked against release v1.12.2.4.",
-      "label": "Dark Deal",
-      "href": "dark-deal/"
-    },
-    {
-      "slug": "trash-to-treasure",
-      "date": "2026-11-06",
-      "text": "Price penalty and Garbodor opening checked against release v1.12.2.4.",
-      "label": "Trash to Treasure",
-      "href": "trash-to-treasure/"
+      "label": "Dark Deal & Trash to Treasure",
+      "href": "dark-deal/",
+      "text": "Cost bands, price penalty and Garbodor opening checked against release code."
     }
   ],
   "groups": [
     {
-      "label": "Play",
-      "text": "Start the original game.",
+      "label": "Play & setup",
+      "text": "Start the original game and pick your platform.",
       "items": [
         [
           "#play",
@@ -260,102 +240,97 @@
         ],
         [
           "#start",
-          "Start with the original game",
-          "Account, then your run"
+          "Account & first run",
+          "Sign in, then start Classic"
         ],
         [
-          "mobile/#open",
-          "Check the address",
-          "Avoid look-alike sites"
+          "mobile/",
+          "Mobile, controls & fixes",
+          "Browser, shortcut, menu keys and crash fixes"
         ]
       ]
     },
     {
-      "label": "Devices & versions",
-      "text": "Choose a route before you start a long run.",
+      "label": "Classic, Endless & Biomes",
+      "text": "Wave schedules, map loops and late-game strategy.",
       "items": [
         [
-          "mobile/#version",
-          "Browser, shortcut or app",
-          "Compare the three routes"
+          "classic-guide/",
+          "Classic 1–200 guide",
+          "Fixed Rival, Evil Team, Gym and E4 waves"
         ],
         [
-          "mobile/#shortcut",
-          "Home-screen entry",
-          "Android and iPhone steps"
+          "endless-guide/",
+          "Endless mode guide",
+          "Unlock rules, tokens and Carry-to-late-game routes"
         ],
         [
-          "mobile/#offline",
-          "Offline progress",
-          "Online to offline only"
+          "biomes/",
+          "Biome map & exits",
+          "All 35 biome connections and percentages"
+        ],
+        [
+          "eternatus/",
+          "Wave 200 Eternatus",
+          "Moveset, weaknesses, counters and capture rules"
         ]
       ]
     },
     {
-      "label": "Runs and collection",
-      "text": "Prepare for the next battle or unlock a starter.",
+      "label": "Mechanics, Eggs & Progression",
+      "text": "Upgrade starters, fuse teammates and optimize shop luck.",
       "items": [
         [
-          "#first-run",
-          "Classic or Daily",
-          "Starters, routes and eggs"
+          "shiny-luck-eggs/",
+          "Shiny, Luck & Egg Gacha",
+          "Gacha rates, hatch waves, pity and D–SSS luck"
         ],
         [
-          "eternatus/#catch",
-          "Catch Eternatus",
-          "Check starters and boss shields"
+          "candy-passives/",
+          "Candies, Friendship & Passives",
+          "1–10 cost tables, passive unlocks and Classic 3× farming"
         ],
         [
-          "gimmighoul/#count",
-          "Evolve Gimmighoul",
-          "Count treasure rewards"
-        ],
-        [
-          "form-items/#items",
-          "Mega or Gigantamax",
-          "Match the item to the species"
+          "dna-splicers/",
+          "DNA Splicers fusion",
+          "Type, ability, passive and stat inheritance rules"
         ]
       ]
     },
     {
-      "label": "Encounter choices",
+      "label": "Forms & Special Evolutions",
+      "text": "Unlock Gigantamax, Mega Stones and Gholdengo.",
+      "items": [
+        [
+          "form-items/",
+          "Dynamax Band & Mega Stones",
+          "All 33 Gigantamax and 98 Mega/Primal triggers"
+        ],
+        [
+          "gimmighoul/",
+          "Gimmighoul evolution",
+          "Count 10 treasure points for Gholdengo"
+        ]
+      ]
+    },
+    {
+      "label": "Mystery Encounters",
       "text": "Decisions you cannot take back.",
       "items": [
         [
-          "dark-deal/#choose",
+          "mystery-encounters/",
+          "All 31 Mystery Encounters",
+          "Wave windows, tiers and quick choices"
+        ],
+        [
+          "dark-deal/",
           "Dark Deal",
-          "Accept or refuse"
+          "Accept or refuse, cost bands and Rogue Balls"
         ],
         [
-          "dark-deal/#pool",
-          "Cost bands",
-          "What the odds mean"
-        ],
-        [
-          "trash-to-treasure/#choice",
+          "trash-to-treasure/",
           "Trash to Treasure",
-          "Dig or investigate"
-        ],
-        [
-          "trash-to-treasure/#battle",
-          "Garbodor opening",
-          "Prepare for the boss"
-        ]
-      ]
-    },
-    {
-      "label": "Check the name",
-      "text": "Several projects share these words.",
-      "items": [
-        [
-          "#about-game",
-          "About this game entry",
-          "Original vs look-alikes"
-        ],
-        [
-          "#faq",
-          "Quick answers",
-          "Accounts, saves, devices"
+          "Dig vs investigate, 2.5× shop penalty and Garbodor"
         ]
       ]
     }
@@ -368,7 +343,7 @@
     },
     {
       "q": "Can I play PokeRogue on my phone?",
-      "a": "Start at pokerogue.net in your mobile browser. A home-screen shortcut opens the same web game, while the community offline app is a separate wrapper. We did not test a physical phone, so check the mobile guide before installing anything.",
+      "a": "Start at pokerogue.net in your mobile browser. A home-screen shortcut opens the same web game, while Admiral Billy's community offline app is a separate wrapper. Check the mobile guide for iOS/Android steps, controls and crash fixes.",
       "href": "mobile/"
     },
     {
@@ -383,18 +358,28 @@
     },
     {
       "q": "Will my saves move between the browser and the offline app?",
-      "a": "The community wiki says data can transfer from online to offline, but not back. Treat an offline run as a separate commitment and keep a backup through the supported export process.",
+      "a": "Data can transfer from online to offline, but not back from offline to online. Treat an offline run as a separate commitment and keep a backup through the supported export process.",
       "href": "mobile/#offline"
     },
     {
-      "q": "Is this the same game as PokeBonk?",
-      "a": "No. PokeRogue is a turn-based Pokémon roguelite by the Pagefault Games project; PokeBonk and other similarly named Pokémon projects are different games with their own pages.",
+      "q": "Is PokeRogue the same as PokeBonk or Pokémon Emerald Rogue?",
+      "a": "No. PokeRogue is a browser-based turn-based Pokémon roguelite by Pagefault Games. Pokémon Emerald Rogue is a separate GBA ROM hack, and PokeBonk is a real-time survivors-like fan game with its own section.",
       "href": "#about-game"
     },
     {
       "q": "Can I catch Eternatus on my first Classic clear?",
       "a": "Only if you have already unlocked every other starter. Ordinary Classic checks your starter collection before ball strength or the remaining boss shields.",
       "href": "eternatus/#catch"
+    },
+    {
+      "q": "Does PokeRogue have multiplayer or co-op?",
+      "a": "No. Official PokeRogue on pokerogue.net is a single-player game with no built-in co-op or PvP mode. Daily Runs let everyone play the same seeded run independently.",
+      "href": "#first-run"
+    },
+    {
+      "q": "Are there official cheat codes or egg voucher codes in PokeRogue?",
+      "a": "No. PokeRogue does not use promotional voucher codes or built-in cheat codes. Earn Egg Vouchers by beating Gym Leaders, Elite Four, Champion, Daily Runs and first-time Classic ribbons.",
+      "href": "shiny-luck-eggs/"
     }
   ],
   "pages": [
@@ -402,13 +387,76 @@
       "slug": "",
       "title": "PokeRogue: Play Online & Encounter Guides",
       "section": "play",
-      "updated": "2026-11-22"
+      "updated": "2026-12-04"
     },
     {
-      "slug": "mobile",
-      "title": "PokeRogue Mobile: Browser, Home Screen or App?",
-      "section": "versions",
-      "updated": "2026-11-06",
+      "slug": "classic-guide",
+      "title": "PokeRogue Classic Mode Guide: 1–200 Fixed Waves & Starter Teams",
+      "section": "runs",
+      "updated": "2026-12-04",
+      "footer": true
+    },
+    {
+      "slug": "endless-guide",
+      "title": "PokeRogue Endless Mode Guide: Unlock, Tokens & Late-Game Strategy",
+      "section": "runs",
+      "updated": "2026-12-04",
+      "footer": true
+    },
+    {
+      "slug": "biomes",
+      "title": "PokeRogue Biome Map: All 35 Connections & Transition Odds",
+      "section": "runs",
+      "updated": "2026-12-04",
+      "footer": true
+    },
+    {
+      "slug": "eternatus",
+      "title": "Eternatus fight and capture",
+      "section": "runs",
+      "updated": "2026-12-04",
+      "footer": true
+    },
+    {
+      "slug": "shiny-luck-eggs",
+      "title": "PokeRogue Shiny, Luck & Egg Gacha Guide: Rates, Pity & Shop Upgrades",
+      "section": "mechanics",
+      "updated": "2026-12-04",
+      "footer": true
+    },
+    {
+      "slug": "dna-splicers",
+      "title": "PokeRogue DNA Splicers Guide: Fusion Rules, Abilities & Stats",
+      "section": "mechanics",
+      "updated": "2026-12-04",
+      "footer": true
+    },
+    {
+      "slug": "candy-passives",
+      "title": "PokeRogue Candy & Friendship Guide: Passive Costs & Fast Farming",
+      "section": "mechanics",
+      "updated": "2026-12-04",
+      "footer": true
+    },
+    {
+      "slug": "form-items",
+      "title": "Dynamax Band and Mega Stones",
+      "section": "collection",
+      "updated": "2026-12-04",
+      "footer": true
+    },
+    {
+      "slug": "gimmighoul",
+      "title": "Gimmighoul evolution",
+      "section": "collection",
+      "updated": "2026-11-25",
+      "footer": true
+    },
+    {
+      "slug": "mystery-encounters",
+      "title": "PokeRogue Mystery Encounters Guide: All 31 Events & Wave Ranges",
+      "section": "encounters",
+      "updated": "2026-12-04",
       "footer": true
     },
     {
@@ -426,22 +474,11 @@
       "footer": true
     },
     {
-      "slug": "eternatus",
-      "title": "Eternatus fight and capture",
-      "section": "collection",
-      "updated": "2026-11-25"
-    },
-    {
-      "slug": "gimmighoul",
-      "title": "Gimmighoul evolution",
-      "section": "collection",
-      "updated": "2026-11-25"
-    },
-    {
-      "slug": "form-items",
-      "title": "Dynamax Band and Mega Stones",
-      "section": "collection",
-      "updated": "2026-11-25"
+      "slug": "mobile",
+      "title": "PokeRogue Mobile: Browser, Home Screen or App?",
+      "section": "versions",
+      "updated": "2026-12-04",
+      "footer": true
     },
     {
       "slug": "about",
