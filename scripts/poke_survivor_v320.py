@@ -144,6 +144,7 @@ PAGES['beginners-guide/'] = dict(
 # ---------------------------------------------------------------- builds (mechanics + concrete setups)
 PAGES['builds/'] = dict(
     format='other', h1='PokéSurvivor builds: physical, special and bonds',
+    updated_iso='2026-12-04',
     desc='Build PokéSurvivor moves around your partner’s Attack or Special Attack, pick the matching buff, link moves with rift bonds and choose the upgrades and items that fit.',
     answer=('Build around your partner’s stronger attack stat. A physical attacker wants physical moves plus Swords Dance or Dragon Dance; '
             'a special attacker wants special moves plus Nasty Plot. The level-up card tells you which side fits: “With Scorbunny it deals 84%: it hits harder with physical moves.”'),
@@ -155,7 +156,7 @@ PAGES['builds/'] = dict(
              ['Physical (Attack higher)', 'Physical moves: Quick Attack, Body Slam, Flame Charge, Dragon Claw…', 'Swords Dance; Dragon Dance builds Attack faster', 'Nasty Plot and special moves'],
              ['Special (Special Attack higher)', 'Special moves: Confusion, Psybeam, Hyper Voice, Heat Wave, Dragon Breath…', 'Nasty Plot', 'Swords Dance, Dragon Dance and physical moves'],
              ['Either', '—', 'Agility (speed) or Harden (defence) when you need to survive', 'More than one buff before your attacks are set'],
-         ]) + fig('run-end', 'The end-of-run table shows damage per move: two buffs picked too early dealt nothing.')),
+         ]) + fig('run-end', 'The end-of-run table shows damage per move: two buffs picked too early dealt nothing.') + '<p>Since 3 December 2026, pause-menu and end-of-run Damage counts only the HP actually taken off enemies (excluding overkill), so lower totals than older screenshots do not mean your moves hit less hard.</p>'),
         ('partners', 'Builds for popular partners',
          tbl(['Partner', 'Strong side', 'Build'], [
              ['Mewtwo', 'Special', 'Confusion and Psybeam, then Nasty Plot; ban physical moves'],
@@ -366,6 +367,7 @@ PAGES['save-and-sync/'] = dict(
 # ---------------------------------------------------------------- multiplayer (08 F7)
 PAGES['multiplayer/'] = dict(
     format='platform', h1='PokéSurvivor multiplayer: co-op with friends',
+    updated_iso='2026-12-04',
     desc='Play PokéSurvivor co-op with up to [[coop]] friends: account requirement, adding friends and rooms, co-op rules for rifts, bosses and Arceus, and fixing lag with the ping display.',
     answer=('Yes: PokéSurvivor has online co-op for up to [[coop]] players. Everyone needs an account on pokesurvivor.com; add friends in the Friends menu, '
             'invite them to a room and the host starts the run. A downed teammate can be revived.'),
@@ -396,12 +398,14 @@ PAGES['multiplayer/'] = dict(
                'Lower Quality and set Pokémon effects to “Only my partner” if everyone stutters in big fights.',
                'If the host switches tabs or stops responding, the others wait 30 seconds; after that the host passes to another player and the run goes on. Keep the game tab in front. If you yourself are away longer than the group waits (about one minute), your run ends with what you had; rewards earned while the game is hidden, locked or offline go to the group, not to you.',
                'A host leaving after everyone picked a card no longer freezes the run, and “X is choosing…” stuck screens were fixed on 14 November: reload once if you still see one. Since 18 November, co-op no longer shows “reconnecting…” forever after a host change.',
+               '<strong>Real damage &amp; laggy co-op fixes (3 December 2026):</strong> non-host final summary “Damage” no longer spikes into hundreds of millions under lag — the host now counts actual HP removed hit by hit for every player (excluding overkill, so totals look lower even though hits deal the same damage). In laggy co-op, enemies finished off by non-host players also fall immediately on screen without waiting for the host, so attacks move straight to the next target.',
                'More fixes: ' + a('troubleshooting/', 'loading, freezes and lag') + '.'])),
     ])
 
 # ---------------------------------------------------------------- troubleshooting (08 F6)
 PAGES['troubleshooting/'] = dict(
     format='fix', h1='PokéSurvivor not working: freezes, lag and loading',
+    updated_iso='2026-12-04',
     desc='Fix PokéSurvivor not loading, freezing or lagging: graphics settings that cut stutter, phone orientation, co-op ping, and what to try when a run or room gets stuck.',
     answer='Most stutter and freezes go away with lower graphics settings. Reload pokesurvivor.com in its own tab, then set Quality to Low and Pokémon effects to “Only my partner”.',
     lead=ol([
@@ -421,6 +425,8 @@ PAGES['troubleshooting/'] = dict(
              ['Phone gets hot, battery drains', 'Uncapped frame rate', 'FPS limit 60 or 30'],
              ['Only co-op is slow', 'Host connection', 'Show ping; let the player with green ping host'],
              ['Co-op paused for everyone', 'The host switched tabs or lost connection', 'Keep the game tab in front; after 30 seconds the host passes to another player'],
+             ['Finished enemies stay standing and soak hits in laggy co-op', 'Non-host lag desync (fixed 3 December 2026)', 'Reload pokesurvivor.com so defeated enemies drop immediately on your screen and attacks move to the next target; check Show ping if lag continues'],
+             ['Damage numbers look lower than before (or spiked to millions in co-op)', '3 December 2026 real-damage counting', 'Pause and end-of-run Damage now counts only HP actually taken off enemies (no overkill), and the host counts hit-by-hit damage for every co-op player; reload if an older tab still shows inflated co-op totals'],
              ['Enemies freeze at the screen edge', 'Very unusual window shape', 'Return the window to a normal size'],
          ]) + fig('graphics')),
         ('stuck', 'Stuck runs and rooms',
@@ -518,7 +524,7 @@ def apply(pages):
         page['diagram'] = None
         page['format'] = new['format']
         page['h1'] = new['h1']
-        page['updated'] = UPDATED
+        page['updated'] = long_date(max(new.get('updated_iso', '2026-11-16'), RULES['changed']))
         if new.get('desc'):
             page['desc'] = fill(new['desc'], RULES)
         page['language'] = page.get('language', '')
