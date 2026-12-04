@@ -1,0 +1,19 @@
+/* leaderboard hub 设计：同一套官方主视觉贴纸风；卡片图标取自站内真实游戏图标（data/hub-icons.json leaderboard_cards）。仅作用于 body.mb-lbhub。 */
+@font-face{font-family:"M PLUS Rounded 1c";src:url("/assets/fonts/mplus-rounded-800-latin.woff2") format("woff2");font-weight:800;font-display:swap}
+body.mb-lbhub{--ink:#15110e;--bg:#0a161b;--panel:#12232b;--panel2:#183039;--line:#24424d;--muted:#a9bcc2;--orange:#ff7a1a;--gold:#ffc233;--cream:#fff3d6;--disp:"M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif;
+background:radial-gradient(1100px 520px at 10% -6%,rgba(255,122,26,.18),transparent 62%),radial-gradient(900px 480px at 100% 0,rgba(42,166,184,.16),transparent 60%),var(--bg)!important}
+body.mb-lbhub :is(h1,h2,h3,.section-title){font-family:var(--disp)!important;font-style:normal!important;font-weight:800;color:var(--cream)!important;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;text-shadow:2px 3px 0 var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+body.mb-lbhub h1{color:#fff!important;font-size:clamp(2.2rem,5.4vw,3.9rem);-webkit-text-stroke:7px var(--ink);text-shadow:4px 5px 0 var(--ink)!important;transform:rotate(-1.2deg);transform-origin:left}
+body.mb-lbhub :is(.hub-card,.card,.stat-box,.detail-section,.popular-stat,.info-item,.item-card){background:var(--panel)!important;border:3px solid var(--ink)!important;border-radius:16px!important;box-shadow:5px 5px 0 var(--ink)!important}
+body.mb-lbhub .hub-card{transition:transform .12s,box-shadow .12s;display:flex;flex-direction:column;gap:10px}
+body.mb-lbhub .hub-card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--orange)!important}
+body.mb-lbhub .hub-card .gi{width:56px;height:56px;box-sizing:border-box;padding:4px;border:3px solid var(--ink);border-radius:14px;background:radial-gradient(circle at 30% 25%,#ffe9a8,var(--gold) 55%,#e89a12);box-shadow:3px 3px 0 var(--ink);image-rendering:pixelated;image-rendering:crisp-edges;object-fit:contain;display:block}
+body.mb-lbhub .hub-title{color:var(--gold)!important;-webkit-text-stroke:3px var(--ink)}
+body.mb-lbhub .stat-value{font-family:var(--disp);color:#e04e00!important;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;-webkit-text-fill-color:currentColor!important;background:none!important}
+body.mb-lbhub .stat-label{color:var(--ink)!important;font-weight:800}
+body.mb-lbhub .stat-box{background:var(--cream)!important}
+body.mb-lbhub .btn-refresh{background:linear-gradient(180deg,#ff9a3d,var(--orange))!important;color:var(--ink)!important;border:3px solid var(--ink)!important;border-radius:12px!important;box-shadow:4px 4px 0 var(--ink)!important;font-weight:800}
+body.mb-lbhub table th{background:var(--panel2)!important;color:var(--gold)!important;font-family:var(--disp)}
+body.mb-lbhub table td,body.mb-lbhub table th{border-color:var(--line)!important}
+body.mb-lbhub .item-icon{border:3px solid var(--ink);border-radius:10px;image-rendering:pixelated}
+@media(max-width:700px){body.mb-lbhub h1{-webkit-text-stroke:5px var(--ink);transform:none}body.mb-lbhub .hub-card .gi{width:44px;height:44px}}
