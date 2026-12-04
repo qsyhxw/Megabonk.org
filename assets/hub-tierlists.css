@@ -1,0 +1,20 @@
+/* tier-lists hub 设计：同一套官方主视觉贴纸风；分类卡图标取自站内真实游戏图标（data/hub-icons.json tierlists_categories）。仅作用于 body.mb-tlhub。 */
+@font-face{font-family:"M PLUS Rounded 1c";src:url("/assets/fonts/mplus-rounded-800-latin.woff2") format("woff2");font-weight:800;font-display:swap}
+body.mb-tlhub{--ink:#15110e;--bg:#0a161b;--panel:#12232b;--panel2:#183039;--line:#24424d;--muted:#a9bcc2;--orange:#ff7a1a;--gold:#ffc233;--cream:#fff3d6;--disp:"M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif;
+background:radial-gradient(1100px 520px at 10% -6%,rgba(255,122,26,.18),transparent 62%),radial-gradient(900px 480px at 100% 0,rgba(42,166,184,.16),transparent 60%),var(--bg)!important}
+body.mb-tlhub .emo{display:none}
+body.mb-tlhub :is(h1,h2,h3,.section-title){font-family:var(--disp)!important;font-style:normal!important;font-weight:800;color:var(--cream)!important;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;text-shadow:2px 3px 0 var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+body.mb-tlhub h1{color:#fff!important;font-size:clamp(2.2rem,5.4vw,3.9rem);-webkit-text-stroke:7px var(--ink);text-shadow:4px 5px 0 var(--ink)!important;transform:rotate(-1.2deg);transform-origin:left}
+body.mb-tlhub :is(.category-card,.method-card,.faq-item,.meta-signal-card,.signal-summary,.tier-overview,.tier-section,.card){background:var(--panel)!important;border:3px solid var(--ink)!important;border-radius:16px!important;box-shadow:5px 5px 0 var(--ink)!important}
+body.mb-tlhub .category-card{transition:transform .12s,box-shadow .12s;display:flex;flex-direction:column;gap:10px}
+body.mb-tlhub .category-card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--orange)!important}
+body.mb-tlhub .category-card .gi{width:64px;height:64px;box-sizing:border-box;padding:4px;border:3px solid var(--ink);border-radius:14px;background:radial-gradient(circle at 30% 25%,#ffe9a8,var(--gold) 55%,#e89a12);box-shadow:3px 3px 0 var(--ink);image-rendering:pixelated;image-rendering:crisp-edges;object-fit:contain;display:block}
+body.mb-tlhub .category-card .gi[src*="/guides/characters/"]{object-fit:cover;object-position:50% 8%;image-rendering:auto;padding:0}
+body.mb-tlhub .category-title{font-family:var(--disp);color:var(--gold)!important;-webkit-text-stroke:3px var(--ink)}
+body.mb-tlhub .view-btn,body.mb-tlhub .cta-btn{display:inline-block;background:var(--cream)!important;color:var(--ink)!important;border:3px solid var(--ink)!important;border-radius:12px!important;box-shadow:3px 3px 0 var(--ink);font-weight:800;text-decoration:none;padding:8px 14px}
+body.mb-tlhub .cta-btn:not(.secondary){background:linear-gradient(180deg,#ff9a3d,var(--orange))!important}
+body.mb-tlhub .signal-chip{border:2px solid var(--ink);border-radius:999px;background:var(--panel2);color:var(--cream);font-weight:700;padding:4px 10px}
+body.mb-tlhub .tier-badge{border:2px solid var(--ink);border-radius:999px;font-weight:800}
+body.mb-tlhub .version-badge{background:var(--gold)!important;color:var(--ink)!important;border:3px solid var(--ink)!important;border-radius:999px!important;font-weight:800;box-shadow:2px 2px 0 var(--ink)}
+body.mb-tlhub a:not([class]){color:var(--muted)}
+@media(max-width:700px){body.mb-tlhub h1{-webkit-text-stroke:5px var(--ink);transform:none}body.mb-tlhub .category-card .gi{width:52px;height:52px}}
