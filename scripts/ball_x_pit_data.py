@@ -1,7 +1,12 @@
-"""Source-based recipe edges, not a damage or strength model. Checked 2026-10-30."""
+"""Source-based recipe edges, not a damage or strength model. Checked 2026-12-04."""
 SOURCES = {
  'official':('https://store.steampowered.com/app/2062430/BALL_x_PIT/','Steam · Kenny Sun and Friends / Devolver Digital','Current game and platform description'),
- 'news':('https://steamcommunity.com/app/2062430/allnews/','Steam · developer announcements','Regal 26 Jan, Shadow 27 Apr, Naturalist 6 Aug 2026; Risen Ballbylon released 12 Nov (Steam DLC page)'),
+ 'news':('https://steamcommunity.com/app/2062430/allnews/','Steam · developer announcements','Regal 26 Jan, Shadow 27 Apr, Naturalist 6 Aug 2026; Risen Ballbylon launched 12 Nov 2026 ($6.99)'),
+ 'risen':('https://store.steampowered.com/app/4008250/BALL_x_PIT_Risen_Ballbylon/','Steam · BALL x PIT: Risen Ballbylon','Official expansion page: 4 sky battlefields, 8 characters, 24 balls, 45 passives, 20 buildings, Crystals, 19 achievements'),
+ 'risenrecipes':('https://www.dexerto.com/wikis/ball-x-pit/all-evolution-recipes-combinations/','Dexerto / TreyexGaming / Ball x Pit Guides Wiki','Cross-checked Dec 2026 Risen Ballbylon ball and passive recipes (Beast, Force, Water, Wood)'),
+ 'ngplus':('https://steamcommunity.com/app/2062430/discussions/','Steam Community & r/BALLxPIT','Cross-checked Dec 2026 NG+ unlock (8 characters clear final stage), Fast Mode downward credit, and NG+ gears'),
+ 'baseguide':('https://www.reddit.com/r/BALLxPIT/','r/BALLxPIT & Quest Daily','Cross-checked Dec 2026 base layout, gold mine horseshoe, worker rotation, and Crystal Monolith setups'),
+ 'risentrophies':('https://www.truesteamachievements.com/','TrueSteamAchievements','19 Risen Ballbylon expansion achievements including 30-character Dominated clears'),
  'base':('https://www.reddit.com/r/BALLxPIT/comments/1nz0sod/all_ball_evolutions/','Reddit · tetracycloide','Full-release recipe post and corrections; older community observations'),
  'regal':('https://www.reddit.com/r/BALLxPIT/comments/1qnmyrv/regal_update_all_evolutions/','Reddit · hashtagtylerh','Regal recipes and laser clarification; 2026 update discussion'),
  'shadow':('https://www.reddit.com/r/BALLxPIT/comments/1sxd07s/shadow_update_all_evolutions/','Reddit · hashtagtylerh','Shadow recipes and max-level/core/Evolution instructions; 2026 discussion'),
@@ -87,7 +92,27 @@ Tumor|Flesh+Radiation Beam
 Flesh Mound|Flesh+Brood Mother
 Petrify|Flesh+Stone
 Offspring|Flesh+Cell
-Zombie|Flesh+Vampire'''
+Zombie|Flesh+Vampire''',
+ 'Risen Ballbylon':'''Hedgehog|Beast+Bleed
+Kaiju|Beast+Earthquake
+Thunderbird|Beast+Lightning
+Werewolf|Beast+Vampire
+Wolfpack|Beast+Brood Mother
+Bullet|Force+Iron
+Gale|Force+Wind
+Misfortune|Force+Dark
+Stalagmite|Force+Earthquake
+Waterfall|Force+Water
+Rot|Water+Wood
+Siren|Water+Charm
+Steam|Water+Burn
+Tsunami|Water+Earthquake
+Water Bug|Water+Brood Mother
+Mudslide|Landslide+Water
+Ash|Wood+Burn
+Fruit|Wood+Cell
+Ironwood|Wood+Iron
+Ivy|Wood+Poison'''
 }
 ALTERNATIVES = {
  'Assassin':[['Iron','Dark']], 'Berserk':[['Charm','Bleed']], 'Blizzard':[['Freeze','Wind']],
@@ -96,9 +121,10 @@ ALTERNATIVES = {
  'Radiation Beam':[['Poison','Laser (Vertical)'],['Cell','Laser (Horizontal)'],['Cell','Laser (Vertical)']],
  'Vampire Lord':[['Vampire','Dark']], 'Virus':[['Cell','Poison'],['Bleed','Poison']],
  'Brimstone':[['Poison','Burn']], 'Laser Cutter':[['Steel','Laser (Vertical)']],
+ 'Mudslide':[['Sandstorm','Water']],
 }
 BALLS=[dict(name=line.split('|')[0],inputs=line.split('|')[1].split('+'),version=v,
- source={'Base':'base','Regal':'regal','Shadow':'shadow','Naturalist':'naturalist'}[v],
+ source={'Base':'base','Regal':'regal','Shadow':'shadow','Naturalist':'naturalist','Risen Ballbylon':'risenrecipes'}[v],
  alternatives=ALTERNATIVES.get(line.split('|')[0],[]))
  for v,lines in RAW.items() for line in lines.splitlines()]
 PASSIVES=[
@@ -119,6 +145,8 @@ PASSIVES=[
  ('Inglorious Hammer',['Platinum Dumbbell','Upturned Hatchet'],'Naturalist','new'),
  ('Remote Detonator',['Magnet','Pressure Valve'],'Naturalist','new'),
  ('Windweaver',['Bottled Tornado','Slingshot'],'Naturalist','new'),
+ ('Mystic Dipper',['Ancient Ladle','Magic Staff'],'Risen Ballbylon','risenrecipes'),
+ ('Eyeless Spyglass',['Bent Spyglass','Silver Blindfold'],'Risen Ballbylon','risenrecipes'),
 ]
 ITEMS=[dict(name=n,inputs=i,version=v,source=s,alternatives=[]) for n,i,v,s in PASSIVES]
 CHARACTERS=[
@@ -133,4 +161,12 @@ CHARACTERS=[
  ('The Makeshift Sisyphus','Rocky Hill','Base'),('The Falconer','Falconry Hut','Regal'),
  ('The Carouser','Party House','Regal'),('The Tiptoer','Hidden Temple','Shadow'),
  ('The Tunneler','Stone Domain','Shadow'),('The Hoary Hoarder','Unstable Tower','Naturalist'),
- ('The Ballbearer','Ball House','Naturalist')]
+ ('The Ballbearer','Ball House','Naturalist'),
+ ('The Sentinel','Guard House (50 Wood, 100 Crystal)','Risen Ballbylon'),
+ ('The Right Hand Man','Circus Tent (5,000 Gold, 600 Crystal)','Risen Ballbylon'),
+ ('The Wallbreaker','Unwalled Garden','Risen Ballbylon'),
+ ('The Recollector','Disheveled Studio','Risen Ballbylon'),
+ ('The Scandalmonger','Glass House','Risen Ballbylon'),
+ ('The Scrupulous Scoundrel','Chiseled Dwelling','Risen Ballbylon'),
+ ('The Conduit','Copper Cottage','Risen Ballbylon'),
+ ('The Stonewaller','Sky-biome house blueprint','Risen Ballbylon')]
