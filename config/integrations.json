@@ -599,7 +599,10 @@
         "d2-survivors/quests/index.html",
         "d2-survivors/ubers/index.html",
         "d2-survivors/forge/index.html",
-        "d2-survivors/runewords/index.html"
+        "d2-survivors/runewords/index.html",
+        "pokelit/moves-evolutions/index.html",
+        "pokelit/legendaries-rifts/index.html",
+        "pokelit/items-shinies/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -7952,6 +7955,31 @@
           "tag": "script",
           "attrs": {
             "src": "/assets/soulstone-survivors/filter.js"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "location": "head",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "pokelit-filter",
+      "kind": "functional",
+      "enabled": true,
+      "authorization": "2026-12-05 PokéLit /buquan local table and grid filtering; no network or storage.",
+      "include": [
+        "pokelit/moves-evolutions/index.html",
+        "pokelit/legendaries-rifts/index.html",
+        "pokelit/items-shinies/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "tag": "script",
+          "attrs": {
+            "src": "/assets/pokelit/filter.js?v=20261205"
           },
           "boolean_attrs": [
             "defer"
