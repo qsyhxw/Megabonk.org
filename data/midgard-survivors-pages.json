@@ -10,16 +10,24 @@
    "label": "Download & start"
   },
   {
+   "id": "builds",
+   "label": "Builds & classes"
+  },
+  {
+   "id": "equipment",
+   "label": "Equipment"
+  },
+  {
+   "id": "endgame",
+   "label": "Endless Tower"
+  },
+  {
    "id": "android",
    "label": "Android"
   },
   {
    "id": "mac",
    "label": "Mac"
-  },
-  {
-   "id": "equipment",
-   "label": "Equipment"
   },
   {
    "id": "coop",
@@ -32,9 +40,10 @@
  ],
  "nav": [
   "",
-  "android",
-  "mac",
+  "builds",
   "equipment",
+  "endless-tower",
+  "android",
   "co-op"
  ],
  "integrations": {
@@ -43,9 +52,9 @@
   ]
  },
  "footer": {
-  "tagline": "Downloads, platform fixes and between-run answers for nearQ’s Midgard Survivors, checked against the developer’s own pages.",
+  "tagline": "Downloads, class builds, legendary set maps, Endless Tower rules and platform fixes for nearQ’s Midgard Survivors.",
   "disclaimer": "Unofficial fan guide. Not affiliated with nearQ, Pawgres Studios or Gravity; Ragnarok Online assets belong to their owners.",
-  "version": "Client 0.2.5 · guides checked 12 Nov 2026",
+  "version": "Client 0.2.15 · guides updated 5 Dec 2026",
   "columns": [
    {
     "label": "Get it running",
@@ -56,9 +65,11 @@
     ]
    },
    {
-    "label": "Plan your run",
+    "label": "Builds & endgame",
     "sections": [
+     "builds",
      "equipment",
+     "endgame",
      "coop"
     ]
    }
@@ -71,6 +82,10 @@
    {
     "label": "nearQ on itch.io",
     "href": "https://nearq.itch.io/midgard-survivors"
+   },
+   {
+    "label": "Browser play (iOS / Web)",
+    "href": "https://midgardsurvivors.com/play/"
    }
   ],
   "info": [
@@ -98,17 +113,54 @@
    "title": "Midgard Survivors Download & Getting Started",
    "section": "start",
    "footer": true,
-   "updated": "2026-11-20"
+   "updated": "2026-12-05"
+  },
+  {
+   "slug": "builds",
+   "title": "Builds & classes (v0.2.15)",
+   "section": "builds",
+   "footer": true,
+   "updated": "2026-12-05",
+   "related": [
+    "equipment",
+    "endless-tower",
+    "co-op"
+   ]
+  },
+  {
+   "slug": "equipment",
+   "title": "Equipment, sets & Altair",
+   "section": "equipment",
+   "footer": true,
+   "updated": "2026-12-05",
+   "related": [
+    "builds",
+    "endless-tower",
+    "co-op"
+   ]
+  },
+  {
+   "slug": "endless-tower",
+   "title": "Endless Tower & Satan Morroc",
+   "section": "endgame",
+   "footer": true,
+   "updated": "2026-12-05",
+   "related": [
+    "builds",
+    "equipment",
+    "co-op"
+   ]
   },
   {
    "slug": "android",
-   "title": "Android: Vulkan or OpenGL?",
+   "title": "Android & iOS Safari play",
    "section": "android",
    "footer": true,
-   "updated": "2026-11-12",
+   "updated": "2026-12-05",
    "related": [
     "mac",
-    "equipment"
+    "builds",
+    "co-op"
    ]
   },
   {
@@ -116,32 +168,23 @@
    "title": "Mac: “app is damaged” help",
    "section": "mac",
    "footer": true,
-   "updated": "2026-11-12",
+   "updated": "2026-12-05",
    "related": [
     "android",
+    "builds",
     "equipment"
    ]
   },
   {
-   "slug": "equipment",
-   "title": "Equipment & between-run progression",
-   "section": "equipment",
-   "footer": true,
-   "updated": "2026-11-12",
-   "related": [
-    "co-op",
-    "android"
-   ]
-  },
-  {
    "slug": "co-op",
-   "title": "Co-op: rooms, codes & accounts",
+   "title": "Co-op, chat rooms & cloud saves",
    "section": "coop",
    "footer": true,
-   "updated": "2026-11-12",
+   "updated": "2026-12-05",
    "related": [
-    "equipment",
-    "android"
+    "endless-tower",
+    "builds",
+    "equipment"
    ]
   },
   {
@@ -149,87 +192,108 @@
    "title": "About the Midgard Survivors guide",
    "section": "about",
    "plain": true,
-   "updated": "2026-11-21"
+   "updated": "2026-12-05"
   },
   {
    "slug": "contact",
    "title": "Contact the Midgard Survivors guide editors",
    "section": "about",
    "plain": true,
-   "updated": "2026-11-21"
+   "updated": "2026-12-05"
   }
  ],
  "hub_cards": [
   {
-   "href": "#download",
-   "title": "Download",
-   "blurb": "Windows, Android, Mac and Linux files plus the current client version.",
-   "icon": "download",
+   "slug": "builds",
+   "title": "Builds & classes",
+   "blurb": "All 11 classes, v0.2.15 Paladin/LK/Professor setups, Plagiarism & Build Manager.",
+   "icon": "sword",
    "wide": true
   },
   {
-   "href": "#start",
-   "title": "First run",
-   "blurb": "Controls, level-ups and what to check before picking a class.",
-   "icon": "play"
+   "slug": "equipment",
+   "title": "Equipment & sets",
+   "blurb": "15 legendary set drop maps, Altair Star Transfer, 2h Bonus Map & cards.",
+   "icon": "shield"
+  },
+  {
+   "slug": "endless-tower",
+   "title": "Endless Tower",
+   "blurb": "Unlock rules, Lv 80+ saved builds, Tower of Hel & Satan Morroc II–III.",
+   "icon": "tower"
+  },
+  {
+   "href": "#download",
+   "title": "Download & Web",
+   "blurb": "Windows, Android, Mac, Linux files plus official iOS Safari browser play.",
+   "icon": "download"
   },
   {
    "slug": "android",
-   "title": "Android",
-   "blurb": "Vulkan or OpenGL APK, black screen and launch fixes.",
+   "title": "Android & iOS",
+   "blurb": "Vulkan or OpenGL APK, black screen fixes and Safari browser play.",
    "icon": "phone"
   },
   {
    "slug": "mac",
    "title": "Mac",
-   "blurb": "Alpha install and the damaged-app message.",
+   "blurb": "itch.io app install, xattr damaged-app fix and Apple Silicon Metal/OpenGL.",
    "icon": "laptop"
   },
   {
-   "slug": "equipment",
-   "title": "Equipment",
-   "blurb": "Keep items, equip gear and review upgrades.",
-   "icon": "shield"
-  },
-  {
    "slug": "co-op",
-   "title": "Co-op",
-   "blurb": "Rooms, codes, accounts and save limits.",
+   "title": "Co-op & saves",
+   "blurb": "4-player rooms, Prontera chat/trade, cloud saves and 5 local backups.",
    "icon": "users"
   },
   {
-   "href": "#identity",
-   "title": "Which game?",
-   "blurb": "Tell nearQ’s game apart from similar names.",
+   "href": "#safe",
+   "title": "Safe? / Virus",
+   "blurb": "Why Windows Defender & Avast warn on unsigned builds, plus crash repair.",
    "icon": "search"
   }
  ],
  "recent": [
   {
-   "slug": "",
-   "date": "2026-11-20",
-   "text": "Client version 0.2.5 recorded from the developer’s update manifest."
-  },
-  {
-   "slug": "android",
-   "date": "2026-11-12",
-   "text": "Vulkan or OpenGL APK, with symptom checks."
+   "slug": "builds",
+   "date": "2026-12-05",
+   "text": "New Patch 0.2.15 guide: all 11 classes, Paladin/LK/Professor setups, Plagiarism cap and Build Manager."
   },
   {
    "slug": "equipment",
-   "date": "2026-11-12",
-   "text": "Reported gear route and refining cautions."
+   "date": "2026-12-05",
+   "text": "Added all 15 legendary set drop maps, Altair Star Transfer costs, 2h Bonus Map and card multipliers."
   },
   {
-   "slug": "mac",
-   "date": "2026-11-12",
-   "text": "Alpha install and the documented damaged-app command."
+   "slug": "endless-tower",
+   "date": "2026-12-05",
+   "text": "New endgame guide: Lv 80+ saved builds, Tower of Hel auto-save, Morroc II–III and weekly titles."
+  },
+  {
+   "slug": "",
+   "date": "2026-12-05",
+   "text": "Updated to Client 0.2.15 with iOS/browser play, antivirus false-positive fix and RO Survivors rename."
   }
  ],
  "groups": [
   {
+   "label": "Builds & progression",
+   "text": "Pick a class, farm its map set and push into Endless Tower.",
+   "slugs": [
+    "builds",
+    "equipment",
+    "endless-tower"
+   ],
+   "extra": [
+    {
+     "href": "#start",
+     "label": "First-run controls"
+    }
+   ]
+  },
+  {
    "label": "Get the game running",
-   "text": "Pick the right file and fix the first launch.",
+   "text": "Pick the right platform file, browser link or launch fix.",
    "slugs": [
     "android",
     "mac"
@@ -238,20 +302,23 @@
     {
      "href": "#download",
      "label": "Platform downloads"
+    },
+    {
+     "href": "#safe",
+     "label": "Windows antivirus & crash fix"
     }
    ]
   },
   {
-   "label": "Plan your next run",
-   "text": "Gear, retained items and playing with friends.",
+   "label": "Multiplayer & identity",
+   "text": "Play with friends, sync cloud saves and tell similar titles apart.",
    "slugs": [
-    "equipment",
     "co-op"
    ],
    "extra": [
     {
-     "href": "#start",
-     "label": "First-run controls"
+     "href": "#identity",
+     "label": "RO Survivors vs Midgard Survivors"
     }
    ]
   }
@@ -259,32 +326,42 @@
  "faq": [
   {
    "q": "Is Midgard Survivors free?",
-   "a": "nearQ’s itch.io listing supplies the downloadable clients, and the developer describes the game as free. Take the files only from the developer’s listing, since similarly named projects exist.",
+   "a": "Yes. Midgard Survivors is a free, non-commercial fan project by nearQ (Pawgres Studios) with nothing for sale. Download it only from nearQ’s itch.io listing or midgardsurvivors.com.",
    "link": "#download"
   },
   {
-   "q": "Can I play Midgard Survivors in a browser?",
-   "a": "No browser version was found. The developer’s launch replies say browser play is unavailable, and a browser result with a similar name may be a different project.",
-   "link": "#identity"
+   "q": "Can I play Midgard Survivors in a browser or on iOS?",
+   "a": "Yes. nearQ now hosts an official browser version at midgardsurvivors.com/play/ for iPhone, iPad Safari and desktop browsers, running C++ combat since Patch 0.2.14.",
+   "link": "android"
+  },
+  {
+   "q": "Is Midgard Survivors safe? Why did Windows Defender or Avast warn me?",
+   "a": "The warning is a false positive caused by the game not having a paid digital code-signing certificate. Click More info → Run anyway in SmartScreen, or add a folder exclusion in Avast so auto-updates can download.",
+   "link": "#safe"
+  },
+  {
+   "q": "What are the best builds in Midgard Survivors Patch 0.2.15?",
+   "a": "Paladin (reworked Shield Boomerang/Chain + Holy Cross EX), Lord Knight (Spear Spiral Pierce or Muramasa 2H Sword), Professor (quintuple-cast Hindsight) and Bow Stalker (Roguemaster’s Bow) are standout Patch 0.2.15 setups.",
+   "link": "builds"
+  },
+  {
+   "q": "How do I enter the Endless Tower?",
+   "a": "Finish a normal run at Base Lv 80 or higher to save a build automatically, meet the Hell difficulty unlock requirement and press the Endless Tower pin in Prontera.",
+   "link": "endless-tower"
   },
   {
    "q": "Should I install the Vulkan or the OpenGL Android APK?",
-   "a": "Start with the Vulkan APK, the developer’s default. If it closes immediately or stays black, the developer offers an OpenGL APK for affected phones, including some Xiaomi and Mali devices.",
+   "a": "Start with the Vulkan APK for the best performance. If it opens to a black screen or closes immediately on Xiaomi or Mali phones, install the OpenGL APK directly over it to keep your progress.",
    "link": "android"
   },
   {
    "q": "Why does the Mac build say the app is damaged?",
-   "a": "The developer recommends installing the Mac alpha through the itch.io app. For a browser-downloaded copy, the developer documents one Terminal command to clear quarantine attributes after moving the app to Applications.",
+   "a": "macOS blocks browser-downloaded apps that are not notarized by Apple. Install via the itch.io app, or move the app to Applications and run xattr -cr \"/Applications/Midgard Survivors.app\" in Terminal.",
    "link": "mac"
   },
   {
-   "q": "How do I equip different armor between runs?",
-   "a": "After a completed run, choose the items offered to keep, return to character selection and open Gear at the bottom. That route comes from a player reply and may vary with your build.",
-   "link": "equipment"
-  },
-  {
-   "q": "Can I play Midgard Survivors with friends?",
-   "a": "The developer advertises online co-op for up to four players. Open a room and share its code, or use a party invitation in Prontera.",
+   "q": "Can I play Midgard Survivors with friends and sync saves?",
+   "a": "Yes. Up to 4 players can join via room codes, Prontera invites, Looking-for-party chat rooms or Quick Party Search. Cloud Save accounts sync progress across devices and keep your last 5 local backups.",
    "link": "co-op"
   }
  ]

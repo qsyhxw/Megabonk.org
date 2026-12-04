@@ -2,7 +2,7 @@
 
 Cards, groups, updates and FAQ come from data/midgard-survivors-pages.json (02 §2.6); nav, breadcrumbs and
 footer are filled afterwards by register_page.py. H1, title and description of the original home are kept
-(00 §5A: the page has stable clicks). Existing download/start/identity sections are reused unchanged."""
+(00 §5A: the page has stable clicks)."""
 import json
 from html import escape
 from pathlib import Path
@@ -22,6 +22,8 @@ ICONS = {
     'shield': '<path d="M12 3 5 6v5c0 4.5 3 7.7 7 10 4-2.3 7-5.5 7-10V6z"/>',
     'users': '<circle cx="9" cy="9" r="3"/><path d="M3.5 19c.5-3 2.8-5 5.5-5s5 2 5.5 5"/><circle cx="17" cy="10" r="2.3"/><path d="M16 14.2c2.6.2 4.2 1.9 4.6 4.3"/>',
     'search': '<circle cx="11" cy="11" r="6"/><path d="m16 16 4.5 4.5"/>',
+    'sword': '<path d="M14.5 4.5 19.5 4.5 19.5 9.5 10 19 5 14 14.5 4.5z"/><path d="M4 20l3.5-3.5M8.5 10.5l5 5"/>',
+    'tower': '<path d="M7 20V8l5-4 5 4v12"/><path d="M5 20h14M10 20v-5h4v5M10 10h4"/>',
 }
 
 
@@ -38,14 +40,13 @@ def href(slug):
 def compose(main):
     """Rebuild the children of <main> from the article-style home; returns nothing (mutates the soup)."""
     m = manifest()
-    soup = main.find_parent('[document]') or main
     figure = main.select_one('figure').extract()
     if figure.a:
         figure.a.unwrap()
     figure.img.attrs.pop('loading', None)
     figure.img['fetchpriority'] = 'high'
     figure['class'] = ['game-image']
-    secs = {k: main.select_one('#' + k).extract() for k in ('download', 'start', 'identity', 'checks') if main.select_one('#' + k)}
+    secs = {k: main.select_one('#' + k).extract() for k in ('download', 'safe', 'start', 'identity') if main.select_one('#' + k)}
     answer = main.select_one('.answer p').decode_contents()
     title = main.select_one('h1').decode_contents()
 
@@ -55,12 +56,12 @@ def compose(main):
         cards += (f'<a class="mg-card{" wide" if c.get("wide") else ""}" href="{link}"><span class="mg-ico" aria-hidden="true">'
                   f'<svg viewBox="0 0 24 24">{ICONS[c["icon"]]}</svg></span><strong>{escape(c["title"])}</strong>'
                   f'<span class="mg-text">{escape(c["blurb"])}</span></a>')
-    status = ['Free · Windows, Android, Mac, Linux', f'Client {value("midgard-client")}', 'Checked 12 Nov 2026', 'Unofficial fan guide']
+    status = ['Free · PC, Android, Mac, Linux & Web', f'Client {value("midgard-client")}', 'Updated 5 Dec 2026', 'Unofficial fan guide']
     hero = (f'<div class="mg-hero"><div class="mg-copy"><p class="mg-kicker">nearQ · Ragnarok fan game · Guide &amp; downloads</p><h1>{title}</h1>'
             f'<p class="mg-deck">{answer}</p><ul class="mg-status" aria-label="Game status">'
             + ''.join(f'<li>{s}</li>' for s in status) + '</ul>'
             '<div class="mg-actions"><a class="mg-btn primary" href="#download">Choose your download</a>'
-            f'<a class="mg-btn secondary" href="#guides">Find a guide ↓</a></div>'
+            f'<a class="mg-btn secondary" href="{P}builds/">Browse class builds →</a></div>'
             '</div>'
             f'<div class="mg-media">{figure}</div></div>')
     tasks = f'<section class="mg-tasks" id="guides"><h2>What are you trying to do?</h2><div class="mg-cards">{cards}</div></section>'
@@ -80,19 +81,18 @@ def compose(main):
         f'<a class="more" href="{f["link"] if f["link"].startswith("#") else href(f["link"])}">{"Jump to the answer" if f["link"].startswith("#") else "Full guide"} →</a></details>'
         for f in m['faq'])
     faq = f'<section class="mg-win" id="faq"><h2>FAQ</h2><div class="mg-faq">{faq_items}</div></section>'
-    about = ('<section class="mg-win" id="about-game"><h2>About this guide</h2><p>Midgard Survivors is nearQ’s Ragnarok Online-inspired survivors-like: pick a class, '
-             'let attacks fire on their own and carry equipment between runs. These pages follow the developer’s own site and itch.io listing, plus linked player discussions. '
-             f'Read <a href="{P}about/">how the guide is sourced</a> or <a href="{P}contact/">report an outdated answer</a>.</p></section>')
+    about = ('<section class="mg-win" id="about-game"><h2>About this guide</h2><p>Midgard Survivors is nearQ’s free Ragnarok Online-inspired survivors-like: 11 classes with 2nd jobs and rebirth, '
+             '20 maps, 24 MVPs, 160+ cards, Endless Tower and online co-op. '
+             f'Read <a href="{P}about/">how this section is maintained</a> or <a href="{P}contact/">report an outdated detail</a>.</p></section>')
 
     main.clear()
-    body = [hero, tasks]
-    for node in body:
+    for node in (hero, tasks):
         main.append(BeautifulSoup(node, 'html.parser'))
-    order = [secs.get('download'), secs.get('start'), secs.get('identity'), secs.get('checks')]
-    for sec in order:
+    for key in ('download', 'safe', 'start', 'identity'):
+        sec = secs.get(key)
         if sec is None:
             continue
-        sec['class'] = ['mg-win'] + (['source-notes'] if sec.get('id') == 'checks' else [])
+        sec['class'] = ['mg-win']
         main.append(sec)
     for node in (upd, grouped, faq, about):
         main.append(BeautifulSoup(node, 'html.parser'))
