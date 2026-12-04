@@ -1,152 +1,720 @@
-"""PokeDive 游戏主题层与专区首页（SOP v3.22 02 §2.1、v3.24 02 §2.6、08 F9；LIGHT_CONTENT 先例同 pokearena-2d）。
+"""PokeDive 5-page generator & theme builder (SOP v3.22–v3.34, LIGHT_CONTENT).
 
-对 /pokedive/、/pokedive/mobile/、/pokedive/shinies/ 现有 HTML 做幂等改写（不重建正文，避免 build_pokedive.py
-与已发布页之间的引用漂移）：
-- 三页都加载 /assets/pokedive/theme.css，移除借用的 /assets/pokebonk/site.css 与旧 /assets/pokedive/site.css；
-  body 加 pd-theme，首页另加 pd-hub 与 hub.css；
-- 左上主标识指向专区首页（02 §2.6）；分页手写的 “Related PokeDive tasks” 删除，由 register_page.py 生成；
-- 首页：首屏（红面板 + 原作菜单图）→ 状态条 → 6 张任务卡 → 数据预览 → 最新更新 → 原有全文 → FAQ → More games；
-  FAQ 的可见问答经 data/game-seo.json 生成 FAQPage。
-title / description / H1 / canonical 保持已发布内容（00 §5A）。
-页脚、About、Contact 沿用站级（02 §5.1 LIGHT_CONTENT）。
-用法：python scripts/pokedive_theme.py，然后 python ../prompts/v3/模板/register_page.py . pokedive
+Generates and themes all 5 PokeDive pages idempotently:
+- /pokedive/ (hub — preserves existing title, description, H1, canonical)
+- /pokedive/routes/ (new: 9 routes, F25/50/75/100 guardians, Deep Layers, Deep Items)
+- /pokedive/haven/ (new: 14 buildings Lv 1–4, worker types, 4 HMs incl. Rock Smash, Café dishes, Kecleon bag, 65/35 stats & evolution)
+- /pokedive/mobile/ (updated — preserves existing title, description, H1, canonical)
+- /pokedive/shinies/ (updated — preserves existing title, description, H1, canonical)
+
+Usage:
+  python scripts/pokedive_theme.py
+  python ../prompts/v3/模板/register_page.py . pokedive
 """
 from html import escape
 from pathlib import Path
-import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-A = '/assets/pokedive/'
-PAGES = {'/pokedive/': 'hub', '/pokedive/mobile/': 'platform', '/pokedive/shinies/': 'other'}
+
+from play_recommendations import recommendations, stylesheet
+from site_analytics import _version_css, inject as inject_umami
+from game_seo import edit as edit_seo
+
+AD = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+GAME_URL = 'https://pokedive.com/en/'
+WIKI_URL = 'https://pokedive.com/en/wiki/'
+DISCORD_URL = 'https://pokedive.com/discord'
+UPDATED = '5 December 2026'
+BYLINE = f'By Megabonk.org · Updated {UPDATED} · Unofficial fan-game guide. Pokémon artwork and names belong to their respective owners.'
 
 ICON = {
     'play': '<path d="M8 5v14l11-7z"/>',
+    'map': '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6zm6-2v14m6-12v14"/>',
+    'home': '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>',
     'key': '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',
     'phone': '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
     'spark': '<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',
-    'ask': '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 1.8-2.5 2-2.5 4M12 17h.01"/>',
-    'save': '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h7V3M8 21v-7h8v7"/>',
 }
-TASKS = [
-    ('play', 'Open the original game', 'Guest entry, partner choice and the first rescue.', '#start', 'Start'),
-    ('key', 'Do you need a code?', 'The old REDDIT code was a Beta access code.', '#codes', ''),
-    ('phone', 'Phone, PWA & offline', 'Landscape play, home-screen install, offline limits.', '/pokedive/mobile/', 'Guide'),
-    ('spark', 'Shiny odds', 'Reported 2.5% and 5%, and how to tell a shiny.', '/pokedive/shinies/', 'Guide'),
-    ('ask', 'Which game is this?', 'Tell PokéDive apart from PokeBonk and PokéSurvivor.', '#which-game', ''),
-    ('save', 'Saves & accounts', 'What to keep before changing browsers.', '#save', ''),
-]
-UPDATES = [
-    ('2026-11-05', '5 Nov 2026', 'Opening check in v0.7.4', 'User-assisted sign-in reached Mossy Woods Floor 1/25. Not a full run.', '#start'),
-    ('2026-10-29', '29 Oct 2026', 'Night of Ghosts update announced', 'Advertised for 30 Oct–9 Nov 2026; those dates have passed.', '#current-event'),
-    ('2026-10-28', '28 Oct 2026', 'Public access announced', 'The developer says guests no longer need the old Beta code.', '#codes'),
-]
-FAQ = [
-    ('Is a PokeDive code needed to play?',
-     'Not for entry. The old REDDIT code was a Beta access code, and the 28 October announcement says guests no longer need it. We have not verified a reward-code system.',
-     '#codes', 'Code details'),
-    ('Can I play PokeDive on a phone?',
-     'The developer describes phone play in landscape and a PWA install option. A PWA is a website on your home screen, not a native APK or IPA.',
-     '/pokedive/mobile/', 'Mobile guide'),
-    ('Does PokeDive work offline?',
-     'No offline route is verified here. A later developer reply said server processes prevent fully offline play, so keep a connection.',
-     '/pokedive/mobile/#offline', 'Offline limits'),
-    ('What are the PokeDive shiny odds?',
-     'The developer reported 2.5% (1 in 40) in the Beta discussion, and 5% for eggs with a shiny parent. These are not odds measured by this site.',
-     '/pokedive/shinies/', 'Shiny guide'),
-    ('Will my guest save move to another browser?',
-     'Not tested. An earlier developer reply said no Beta wipe was planned then, which is not a promise of cross-device recovery. Keep the same browser profile.',
-     '#save', 'Save checks'),
-    ('Is PokeDive the same game as PokeBonk?',
-     'No. PokéDive is a separate fan project with its own accounts and progress. PokeBonk is a 3D survivor project, and PokéSurvivor is a 2D one.',
-     '#which-game', 'Compare the names'),
-]
 
 
-def sub1(pattern, repl, text, flags=0):
-    return re.sub(pattern, repl, text, count=1, flags=flags)
+def ext(url, label):
+    return f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{label} ↗</a>'
 
 
-def head_and_body(text, route, kind):
-    text = re.sub(r'<link rel="stylesheet" href="/assets/(?:pokebonk|pokedive)/site\.css[^"]*">', '', text)
-    text = re.sub(r'<link rel="stylesheet" href="/assets/pokedive/(?:theme|hub)\.css[^"]*">', '', text)
-    text = re.sub(r'<link rel="preload" href="/assets/fonts/mplus-rounded[^>]*>', '', text)
-    links = (f'<link rel="preload" href="/assets/fonts/mplus-rounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>'
-             f'<link rel="stylesheet" href="{A}theme.css">' + (f'<link rel="stylesheet" href="{A}hub.css">' if kind == 'hub' else ''))
-    text = re.sub(r'(<link rel="stylesheet" href="/assets/guide-article-layout\.css[^"]*">)', lambda m: m[1] + links, text, count=1)
-    classes = 'guide-layout pd-theme pd-guide' + (' pd-hub' if kind == 'hub' else '')
-    def body_tag(m):
-        attrs = re.sub(r' data-format="[^"]*"', '', m[1])
-        return f'<body{attrs} data-format="{kind}" class="{classes}"'
-    text = re.sub(r'<body([^>]*?)\s*class="[^"]*"', body_tag, text, count=1)
-    text = re.sub(r'<a class="brand" href="[^"]*"[^>]*><span>.*?</span></a>',
-                  '<a class="brand" href="/pokedive/" aria-label="PokeDive guide home"><span>Poké<b>Dive</b><small>Unofficial guide</small></span></a>',
-                  text, count=1, flags=re.S)
-    text = re.sub(r'<section id="related">.*?</section>', '', text, flags=re.S)
-    return text
+def table(headers, rows, label='Data table; scroll on small screens'):
+    th = ''.join(f'<th scope="col">{h}</th>' for h in headers)
+    tb = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in row) + '</tr>' for row in rows)
+    return f'<div class="table-wrap" role="region" aria-label="{escape(label, quote=True)}" tabindex="0"><table><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>'
 
 
-def hub_main(text):
-    m = re.search(r'<main class="wrap" id="main"><header class="article-head" id="guide">(.*?)</header>(<div class="article-layout">.*?</div>)(<section class="play-recommendations".*?</section>)</main>', text, re.S)
-    if not m:
-        if 'class="pd-hero"' in text:
-            return text
-        raise SystemExit('hub structure not recognised')
-    head, layout, recs = m.groups()
-    eyebrow = re.search(r'<p class="eyebrow">(.*?)</p>', head)[1]
-    h1 = re.search(r'<h1>(.*?)</h1>', head)[1]
-    answer = re.search(r'<div class="answer">(.*?)</div>', head, re.S)[1]
-    byline = re.search(r'<p class="byline">(.*?)</p>', head)[1]
-    fig = re.search(r'<figure class="game-image" data-game-image="pd-entry">.*?</figure>', layout, re.S)[0]
-    layout = layout.replace(fig, '', 1)
-    fig = fig.replace('loading="lazy"', 'loading="eager" fetchpriority="high"').replace('sizes="(max-width: 800px) calc(100vw - 36px), 1000px"', 'sizes="(max-width: 960px) calc(100vw - 28px), 560px"')
-    ext = ('<a class="pd-btn" href="https://pokedive.com/en/" target="_blank" rel="noopener noreferrer">Open the original game ↗'
-           '<span class="sr-only"> (pokedive.com, opens in a new tab)</span></a>')
-    hero = (f'<section class="pd-hero" id="guide"><div class="wrap pd-hero-in"><div class="pd-hero-copy"><p class="eyebrow">{eyebrow}</p><h1>{h1}</h1>'
-            '<ul class="pd-chips"><li>Free in your browser</li><li>Dungeons + village</li><li>Solo or up to 4</li></ul>'
-            f'<div class="answer-text">{answer}</div>'
-            f'<div class="pd-hero-cta">{ext}<a class="pd-btn ghost" href="/pokedive/mobile/">Phone &amp; PWA</a></div>'
-            f'<p class="byline">{byline}</p></div>{fig}</div></section>')
-    status = ('<div class="pd-status"><div class="wrap"><span><b>Browser</b> · free</span><span><b>Version</b> v0.7.4 checked</span>'
-              '<span><b>Pages</b> 3 tasks</span><span><b>Fan project</b> · unofficial</span></div></div>')
+def nav_html(current_route):
+    items = [
+        ('/pokedive/', 'Start here'),
+        ('/pokedive/routes/', 'Routes &amp; bosses'),
+        ('/pokedive/haven/', 'Haven &amp; HMs'),
+        ('/pokedive/mobile/', 'Mobile'),
+        ('/pokedive/shinies/', 'Shinies'),
+        ('/#more-games', 'More games'),
+    ]
+    out = []
+    for href, label in items:
+        cur = ' aria-current="page"' if href == current_route else ''
+        out.append(f'<a href="{href}"{cur}>{label}</a>')
+    return ''.join(out)
+
+
+def page_shell(route, title, desc, og_image, format_kind, main_html, is_hub=False):
+    nav = nav_html(route)
+    hub_css = '<link rel="stylesheet" href="/assets/pokedive/hub.css">' if is_hub else ''
+    body_cls = 'guide-layout pd-theme pd-guide pd-hub' if is_hub else 'guide-layout pd-theme pd-guide'
+    html = (
+        f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<title>{escape(title)}</title>'
+        f'<meta name="description" content="{escape(desc, quote=True)}">'
+        f'<link rel="canonical" href="https://megabonk.org{route}">'
+        f'<meta property="og:type" content="article">'
+        f'<meta property="og:title" content="{escape(title, quote=True)}">'
+        f'<meta property="og:description" content="{escape(desc, quote=True)}">'
+        f'<meta property="og:url" content="https://megabonk.org{route}">'
+        f'<link rel="icon" href="/favicon.ico">'
+        f'<link rel="stylesheet" href="/assets/guide-article-layout.css">'
+        f'<link rel="preload" href="/assets/fonts/mplus-rounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>'
+        f'<link rel="stylesheet" href="/assets/pokedive/theme.css">{hub_css}'
+        f'{AD}'
+        f'<meta property="og:image" content="https://megabonk.org{og_image}">'
+        f'</head><body data-v320="1" data-format="{format_kind}" class="{body_cls}">'
+        f'<a class="skip" href="#main">Skip to content</a>'
+        f'<header class="top"><div class="wrap">'
+        f'<a class="brand" href="/pokedive/" aria-label="PokeDive guide home"><span>Poké<b>Dive</b><small>Unofficial guide</small></span></a>'
+        f'<nav class="desktop-nav" aria-label="Main navigation">{nav}</nav>'
+        f'<details class="mobile-nav"><summary>Menu</summary><nav class="mobile-links" aria-label="Mobile navigation">{nav}</nav></details>'
+        f'</div></header>'
+        f'{main_html}'
+        f'<footer class="footer"><div class="wrap footer-grid">'
+        f'<div><strong>A guide for your next run.</strong>'
+        f'<p>Independent editorial. Not affiliated with PokéDive, Nintendo, Creatures Inc., GAME FREAK or The Pokémon Company.</p>'
+        f'<a href="/#more-games">More games &amp; guides →</a></div>'
+        f'<nav aria-label="Site information"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy#pokedive">Privacy</a></nav>'
+        f'</div></footer></body></html>'
+    )
+    if is_hub:
+        html = stylesheet(html)
+    html = inject_umami(html)
+    html = _version_css(html)
+    return html
+
+
+def build_hub():
+    # Protected metadata (00 §5A): exact title, description, H1, canonical
+    title = 'PokeDive: Original Game, Codes & Starting Checks'
+    desc = 'Find the original PokeDive browser game, distinguish old Beta access codes from reward codes, and check mobile, shiny and guest-save limits.'
+    h1 = 'PokeDive: original game & starting checks'
+
+    hero_fig = (
+        '<figure class="game-image" data-game-image="pd-entry">'
+        '<a href="/assets/pokedive/original-entry-1280.webp" target="_blank" rel="noopener" aria-label="Open full image">'
+        '<img src="/assets/pokedive/original-entry-800.webp" '
+        'srcset="/assets/pokedive/original-entry-800.webp 800w, /assets/pokedive/original-entry-1280.webp 1280w" '
+        'sizes="(max-width: 960px) calc(100vw - 28px), 560px" width="1280" height="800" loading="eager" fetchpriority="high" '
+        'alt="Original PokeDive English entry with account options, guest entry and a human-verification check"></a></figure>'
+    )
+    hero = (
+        f'<section class="pd-hero" id="guide"><div class="wrap pd-hero-in"><div class="pd-hero-copy">'
+        f'<p class="eyebrow">INDEPENDENT PLAYER GUIDE · POKÉDIVE</p>'
+        f'<h1>{h1}</h1>'
+        f'<ul class="pd-chips"><li>Free in browser</li><li>9 routes + 14 haven buildings</li><li>Solo or 4-player co-op</li></ul>'
+        f'<div class="answer-text"><p><strong>Play PokéDive free at pokedive.com/en/ — no access code required.</strong> '
+        f'Pick one of 29 starters, run real-time dungeons solo or with up to three friends, extract with an Escape Rope every 10 floors, and build your haven between runs. '
+        f'No active gift-code system exists; earn Poké Balls through alphas, guardians, dailies and the Route Notebook.</p></div>'
+        f'<div class="pd-hero-cta">'
+        f'<a class="pd-btn" href="{GAME_URL}" target="_blank" rel="noopener noreferrer">Open pokedive.com ↗</a>'
+        f'<a class="pd-btn ghost" href="/pokedive/routes/">9 Routes &amp; Bosses</a>'
+        f'</div>'
+        f'<div class="pd-quick-links">'
+        f'<a href="/pokedive/haven/">Haven &amp; Rock Smash</a>'
+        f'<a href="#codes">Codes &amp; Poké Balls</a>'
+        f'<a href="/pokedive/mobile/">Mobile &amp; PWA</a>'
+        f'<a href="/pokedive/shinies/">Shiny Odds</a>'
+        f'<a href="#friends">Co-op &amp; Saves</a>'
+        f'<a href="#which-game">Official Wiki</a>'
+        f'</div>'
+        f'<p class="byline">{BYLINE}</p></div>{hero_fig}</div></section>'
+    )
+
+    status = (
+        '<div class="pd-status"><div class="wrap">'
+        '<span><b>Browser</b> · EN / ES / IT / PT-BR</span>'
+        '<span><b>Routes</b> · 9 biomes + Deep Layers</span>'
+        '<span><b>Haven</b> · 14 buildings Lv 1–4</span>'
+        '<span><b>Guides</b> · 5 pages updated Dec 2026</span>'
+        '</div></div>'
+    )
+
+    tasks_data = [
+        ('map', '9 Routes & Legendaries', 'All biomes, floor 25/50/75/100 guardians, Deep Layers and Deep Items.', '/pokedive/routes/', 'Guide'),
+        ('home', 'Haven, Rock Smash & Stats', '14 buildings Lv 1–4, worker types, 4 HMs, Café dishes and 65/35 attack scaling.', '/pokedive/haven/', 'Guide'),
+        ('key', 'Codes & Free Poké Balls', 'Why REDDIT is obsolete and where to earn Poké Balls and Heart Scales.', '#codes', 'Answer'),
+        ('phone', 'Mobile, PWA & Offline', 'Landscape setup, home-screen PWA vs APK/IPA, and online server limits.', '/pokedive/mobile/', 'Guide'),
+        ('spark', 'Shiny Odds & Day Care', 'Beta 1/40 vs v0.6 1/200 odds, Gleam Incense (+25%) and egg IV inheritance.', '/pokedive/shinies/', 'Guide'),
+        ('play', 'Start, Co-op & Saves', 'First rescue steps, 1–4 player parties, checkpoints and guest-save safety.', '#start', 'Start'),
+    ]
     cards = ''.join(
         f'<li><a class="pd-task" href="{u}"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[i]}</svg></span>'
-        f'<strong>{escape(t)}</strong><span class="d">{escape(d)}</span>' + (f'<span class="tag">{tag}</span>' if tag else '') + '</a></li>'
-        for i, t, d, u, tag in TASKS)
-    tasks = (f'<section class="pd-section" id="tasks"><div class="wrap"><h2>Pick a task</h2>'
-             f'<p class="pd-lede">Six answers from the checks below.</p><ul class="pd-tasks">{cards}</ul></div></section>')
-    preview = ('<section class="pd-section" id="preview"><div class="wrap"><h2>Quick facts</h2><div class="pd-preview">'
-               '<div class="pd-card"><h3>Shiny odds, as the developer reported them</h3><div class="pd-odds">'
-               '<div><b>2.5%</b><small>1 in 40 per opportunity</small></div><div><b>5%</b><small>1 in 20 for eggs with a shiny parent</small></div></div>'
-               '<div class="pd-pair"><img src="/assets/pokedive/grovyle-normal-40.webp" width="40" height="40" loading="lazy" alt="Normal Grovyle portrait, green with a red belly">'
-               '<img src="/assets/pokedive/grovyle-shiny-40.webp" width="40" height="40" loading="lazy" alt="Shiny Grovyle portrait, blue variant"><span>Normal and shiny Grovyle, original 40px portraits</span></div>'
-               '<p>From the Beta discussion; not measured by this site. <a href="/pokedive/shinies/#odds">See the conditions →</a></p></div>'
-               '<div class="pd-card pd-event"><h3>Latest opening check</h3><b>v0.7.4</b><p>Tepig, the village, then Mossy Woods Floor 1/25 with the first ability lesson.</p>'
-               '<p>An opening-state check, not a full run. <a href="#start">Follow the steps →</a></p></div></div></div></section>')
-    ups = ''.join(f'<li><time datetime="{iso}">{lab}</time><div><a href="{u}">{escape(t)}</a><span>{escape(d)}</span></div></li>' for iso, lab, t, d, u in UPDATES)
+        f'<strong>{escape(t)}</strong><span class="d">{escape(d)}</span>'
+        + (f'<span class="tag">{tag}</span>' if tag else '') + '</a></li>'
+        for i, t, d, u, tag in tasks_data
+    )
+    tasks = (
+        f'<section class="pd-section" id="tasks"><div class="wrap"><h2>Pick a task</h2>'
+        f'<p class="pd-lede">Direct answers synced with the official PokéDive Wiki data (December 2026).</p>'
+        f'<ul class="pd-tasks">{cards}</ul></div></section>'
+    )
+
+    preview = (
+        '<section class="pd-section" id="preview"><div class="wrap"><h2>Quick facts</h2><div class="pd-preview">'
+        '<div class="pd-card"><h3>Expedition &amp; Guardian Cadence</h3><div class="pd-odds">'
+        '<div><b>Every 5F</b><small>Alpha mini-boss blocks stairs</small></div>'
+        '<div><b>25 / 50 / 75 / 100</b><small>Legendary guardians &amp; checkpoints</small></div></div>'
+        '<p>Beating an alpha on floors 10, 20, 30… spawns an Escape Rope. Floor 26 shifts every route into its Deep Layer with a new hazard and exclusive Deep Item. '
+        '<a href="/pokedive/routes/">See all 9 routes &amp; guardians →</a></p></div>'
+        '<div class="pd-card pd-event"><h3>Shiny Odds &amp; Gleam Incense</h3><div class="pd-odds">'
+        '<div><b>1 / 200</b><small>v0.6 baseline (was 2.5% in Beta)</small></div>'
+        '<div><b>+25%</b><small>Gleam Incense (15 floors, Kecleon Lv 4)</small></div></div>'
+        '<div class="pd-pair"><img class="px-art" src="/assets/pokedive/grovyle-normal-40.webp" width="40" height="40" loading="lazy" alt="Normal Grovyle portrait, green with a red belly">'
+        '<img class="px-art" src="/assets/pokedive/grovyle-shiny-40.webp" width="40" height="40" loading="lazy" alt="Shiny Grovyle portrait, blue variant">'
+        '<span>Normal vs shiny Grovyle (40px native portraits)</span></div>'
+        '<p>Chansey Day Care Lv 1–4 controls egg timers and 3–5 IV inheritance. <a href="/pokedive/shinies/">Full shiny &amp; breeding breakdown →</a></p></div>'
+        '</div></div></section>'
+    )
+
+    updates_data = [
+        ('2026-12-05', '5 Dec 2026', 'Official PokéDive Wiki & 9-Route Deep Layers synced', 'Added full 9-biome guardian tables, 14 haven buildings Lv 1–4, 4 HMs and 65/35 combat rules.', '/pokedive/routes/'),
+        ('2026-11-15', 'v0.6+', 'Global servers, 4 languages & shiny rate update', 'NA, SA and Asia servers, EN/ES/IT/PT-BR localizations, Kecleon Shop Lv 4 and 1/200 baseline shiny odds.', '/pokedive/shinies/'),
+        ('2026-10-28', '28 Oct 2026', 'Public guest access opened', 'No Beta invite code needed; old REDDIT access tag retired.', '#codes'),
+    ]
+    ups = ''.join(
+        f'<li><time datetime="{iso}">{lab}</time><div><a href="{u}">{escape(t)}</a><span>{escape(d)}</span></div></li>'
+        for iso, lab, t, d, u in updates_data
+    )
     updates = f'<section class="pd-section" id="updates"><div class="wrap"><h2>Latest updates</h2><ul class="pd-updates">{ups}</ul></div></section>'
-    faq = ''.join(f'<details><summary>{escape(q)}</summary><p>{escape(a)} <a href="{u}">{escape(l)} →</a></p></details>' for q, a, u, l in FAQ)
-    faq = f'<section class="pd-faq" id="faq"><h2>Quick answers</h2>{faq}</section>'
-    body = (f'<main id="main">{hero}{status}{tasks}{preview}{updates}<div class="wrap pd-guide-wrap">'
-            f'<h2 class="pd-guide-title" id="full-guide">The full starting checks</h2>{layout}{faq}{recs}</div></main>')
-    return text[:m.start()] + body + text[m.end():]
+
+    sections = [
+        ('start', 'Open the original game & finish your first rescue',
+         f'<p><strong>Use <code>pokedive.com/en/</code> for the English client</strong> (Spanish, Italian and Brazilian Portuguese are also supported). '
+         f'Guest entry is open directly from <strong>No account? Play now!</strong> without an invite code, and the official {ext(WIKI_URL, "PokéDive Wiki")} provides live per-species spawn floors for all 971 entries.</p>'
+         '<ol>'
+         '<li>Open the original site, complete any Cloudflare human-verification prompt, and pick Guest or an account.</li>'
+         '<li>Press <strong>Play</strong>, advance Arceus’s intro, choose an elemental flame and confirm your starter Pokémon.</li>'
+         '<li>Enter your haven and start the first rescue in <strong>Mossy Woods</strong>. Basic attacks fire automatically at the nearest target; you aim two active special moves, dodge with invulnerability frames, and charge an ultimate.</li>'
+         '<li>Beat the alpha on floor 10 (or any multiple of 10) to spawn an <strong>Escape Rope</strong>. Take it whenever your HP is low: fainting as a party forfeits rescued Pokémon collected since your last guardian checkpoint.</li>'
+         '<li>Back in town, build a <strong>Berry Patch</strong>, <strong>Quarry</strong> and <strong>Shard Grotto</strong> first so rescued Pokémon generate resources while you dive.</li>'
+         '</ol>'
+         '<p class="notice"><strong>Reload prompts:</strong> When the client shows <strong>New version · Reload</strong>, click its reload button to pull the latest build. PokéDive sets <code>frame-ancestors \'none\'</code>, so always launch it in its own tab rather than a third-party embed.</p>'),
+
+        ('codes', 'PokeDive codes & how to earn free Poké Balls',
+         '<p><strong>No code is needed to play, and no active gift-code list exists.</strong> The old <code>REDDIT</code> tag was a closed-Beta entry key retired on 28 October 2026. Skip third-party sites promising item codes and never enter your PokéDive password outside <code>pokedive.com</code>.</p>'
+         '<p>To unlock more Pokémon and upgrades without codes, focus on the game’s built-in reward loops:</p>'
+         '<ul>'
+         '<li><strong>Poké Balls:</strong> Drop from alphas (every 5 floors), floor 25/50/75/100 guardians, dungeon chests, occasional wild enemies, achievements, dailies, the weekly challenge and the Route Notebook.</li>'
+         '<li><strong>Heart Scales:</strong> Guaranteed <strong>1 per alpha</strong> and <strong>3 per legendary guardian</strong> (kept even if you faint later), plus duplicates released from the arrival circle. Spend them at Makuhita Dojo for permanent HP and Damage boosts.</li>'
+         '<li><strong>Star Pieces &amp; Pokécoins:</strong> Farmed from expeditions, Dodrio Outpost passive missions, and the Gold Mine (max 1 in town).</li>'
+         '</ul>'),
+
+        ('which-game', 'PokeDive vs official Wiki vs similar Pokémon browser games',
+         table(
+             ['Name / site', 'What it is', 'When to use it'],
+             [
+                 ['PokéDive · pokedive.com', 'Real-time action dungeon crawler + haven builder (1–4 co-op)', 'Open this for expeditions, rescues and town building.'],
+                 ['PokéDive Wiki · pokedive.com/en/wiki/', 'Official data-driven Pokédex (971 Pokémon), move evolutions and type chart', 'Use for exact per-species spawn floors and move upgrade chains.'],
+                 ['<a href="/pokebonk/">PokeBonk</a>', '3D Pokémon horde-survival roguelike', 'Choose for 3D arena survival runs; separate accounts and progress.'],
+                 ['<a href="/poke-survivor/">PokéSurvivor</a>', '2D top-down Pokémon survivor game', 'Choose for wave-survival runs rather than dungeon extraction and town management.'],
+                 ['PokemonDive / main-series Dive', 'Unrelated community site or HM move', 'Verify the domain is <code>pokedive.com</code> before following guides.'],
+             ],
+             'Comparison of PokéDive and related sites'
+         )),
+
+        ('progression', 'Routes, haven buildings & combat rules',
+         '<p>Every expedition feeds back into permanent haven progress. Levels and held items reset when you start from floor 1, unless you resume from a beaten guardian checkpoint (floors 26, 51, 76 or 101), which keeps the level and items you held at that milestone.</p>'
+         '<ul>'
+         '<li><strong>9 Routes &amp; Legendaries:</strong> Check <a href="/pokedive/routes/">all 9 biomes, floor 25/50/75/100 guardians, Deep Layers and Deep Items</a> before picking a route.</li>'
+         '<li><strong>Haven &amp; Rock Smash HMs:</strong> Check <a href="/pokedive/haven/">all 14 haven buildings Lv 1–4, Smeargle’s 4 HMs (Rock Smash, Flash, Defog, Surf), Spinda’s Café dishes and the 65%/35% damage formula</a>.</li>'
+         '<li><strong>Natures, Mints &amp; Evolution:</strong> Evolution happens mid-expedition and resets back in town (non-evolving Pokémon awaken at Lv 20 and Lv 40). Bellossom’s mints change battle stats without changing the original nature passed down in breeding.</li>'
+         '</ul>'),
+
+        ('devices', 'Phone, PWA & offline rules',
+         '<p>PokéDive runs in mobile browsers in landscape and supports Progressive Web App (PWA) home-screen installation. There is no official native APK/IPA package and no offline mode because gameplay relies on live servers. Read the <a href="/pokedive/mobile/">mobile and PWA guide</a> for setup steps and regional server notes.</p>'),
+
+        ('choices', 'Shinies, Gleam Incense & Day Care breeding',
+         '<p>Baseline shiny odds were adjusted to <strong>1 in 200</strong> in v0.6 (down from the 2.5% Beta rate), while <strong>Gleam Incense</strong> from Kecleon Shop Lv 4 adds <strong>+25% personal shiny chance</strong> on rescued Pokémon for 15 floors. Read the <a href="/pokedive/shinies/">shiny odds and Day Care guide</a> before releasing a Pokémon or spending berries on Fauna Shake.</p>'),
+
+        ('save', 'Saves, accounts & checkpoints',
+         '<p>Keep using the same browser profile and host until you link an account. Switching browsers, clearing site data or reinstalling a PWA can orphan an unlinked guest session. Inside runs, beating a floor 25/50/75/100 guardian locks in both rescued Pokémon and a reusable starting checkpoint.</p>'),
+
+        ('friends', 'Co-op parties (1–4 players) & support',
+         f'<p>PokéDive supports <strong>solo play or parties of up to four players</strong>. Whoever creates the expedition can invite friends with a party code or leave the lobby open. If a teammate faints mid-floor, another player can revive them before the whole party wipes.</p>'
+         f'<p>If the client blocks entry after human verification, or you hit a server disconnect, report your browser, region and timestamp on the {ext(DISCORD_URL, "official PokéDive Discord")} rather than clearing your browser storage.</p>'),
+
+        ('next', 'Next guides',
+         '<ul>'
+         '<li><a href="/pokedive/routes/">Routes, bosses &amp; legendaries</a> — all 9 biomes, guardians and Deep Items.</li>'
+         '<li><a href="/pokedive/haven/">Haven buildings, HMs &amp; stats</a> — Rock Smash, worker types, Café dishes and damage math.</li>'
+         '<li><a href="/pokedive/mobile/">Mobile, PWA &amp; offline limits</a> — landscape setup and APK/IPA boundaries.</li>'
+         '<li><a href="/pokedive/shinies/">Shiny odds &amp; Day Care</a> — 1/200 odds, Gleam Incense and 3–5 IV breeding.</li>'
+         '<li><a href="/guides/pokemon-games-like-megabonk/">Compare PokeBonk and PokéSurvivor</a> if you want horde-survival runs instead.</li>'
+         '</ul>'),
+    ]
+
+    toc_ids = ['start', 'codes', 'which-game', 'progression', 'devices', 'save', 'friends']
+    toc = '<nav class="toc" aria-label="On this page"><strong>On this page</strong>' + ''.join(
+        f'<a href="#{i}">{h}</a>' for i, h, _ in sections if i in toc_ids
+    ) + '</nav>'
+    prose = '<article class="prose">' + ''.join(f'<section id="{i}"><h2>{h}</h2>{t}</section>' for i, h, t in sections) + '</article>'
+
+    faq_items = [
+        ('Is a PokeDive code needed to play?',
+         'No. The old REDDIT code was a closed-Beta access key retired in October 2026, and no active gift-code redemption list exists. Earn Poké Balls from alphas, guardians, dailies and the Route Notebook instead.',
+         '#codes', 'Code details'),
+        ('Where is the official PokeDive Wiki?',
+         'The official wiki lives at pokedive.com/en/wiki/ and pulls directly from game data for all 971 Pokémon, moves, 9 routes, haven buildings and items. Use our route and haven tables for quick side-by-side planning.',
+         '/pokedive/routes/', 'Routes & guardians'),
+        ('How do you get Rock Smash and other HMs in PokeDive?',
+         'Build Smeargle’s Studio in your haven. Level 1 teaches MO01 Rock Smash (breaks cracked rocks for secret rooms and shortcuts) and MO02 Flash; Level 2 unlocks MO03 Defog; Level 3 unlocks MO04 Surf. Taught HMs stay on that Pokémon permanently.',
+         '/pokedive/haven/#hms', 'HM unlock table'),
+        ('Can I play PokeDive on a phone or offline?',
+         'Play in your mobile browser in landscape or install it as a home-screen PWA. No native APK/IPA or offline mode exists because runs depend on live servers.',
+         '/pokedive/mobile/', 'Mobile & PWA guide'),
+        ('What are the PokeDive shiny odds?',
+         'Patch v0.6 set the baseline shiny rate to 1 in 200 (early Beta was 2.5% / 1 in 40, with 5% reported for shiny-parent eggs). At Kecleon Shop Lv 4, Gleam Incense adds +25% personal shiny chance on rescues for 15 floors.',
+         '/pokedive/shinies/', 'Shiny & Day Care guide'),
+        ('Why does my Pokémon return to level 1 and unevolve back in town?',
+         'Levels and evolutions apply only during an expedition (non-evolving Pokémon awaken at Lv 20 and Lv 40). Starting from a beaten guardian checkpoint (floor 26, 51, 76 or 101) keeps the level and items you had there; Dojo training, HMs and buildings are permanent.',
+         '/pokedive/haven/#stats', 'Stats & evolution'),
+    ]
+    faq = '<section class="pd-faq" id="faq"><h2>Quick answers</h2>' + ''.join(
+        f'<details><summary>{escape(q)}</summary><p>{escape(a)} <a href="{u}">{escape(l)} →</a></p></details>'
+        for q, a, u, l in faq_items
+    ) + '</section>'
+
+    recs = recommendations('pokedive')
+    main = (
+        f'<main id="main">{hero}{status}{tasks}{preview}{updates}'
+        f'<div class="wrap pd-guide-wrap"><h2 class="pd-guide-title" id="full-guide">The full starting guide</h2>'
+        f'<div class="article-layout">{toc}{prose}</div>{faq}{recs}</div></main>'
+    )
+    return page_shell('/pokedive/', title, desc, '/assets/pokedive/original-entry-1280.webp', 'hub', main, is_hub=True)
 
 
-def process(route, kind):
-    path = ROOT / route.strip('/') / 'index.html'
-    text = path.read_text(encoding='utf-8')
-    text = head_and_body(text, route, kind)
-    if kind == 'hub':
-        text = hub_main(text)
-    from site_analytics import _version_css
-    text = _version_css(text)
-    from game_seo import edit as edit_seo
-    text = edit_seo(path, text)
-    path.write_text(text, encoding='utf-8', newline='')
-    print('themed', route)
+def build_routes():
+    title = 'PokeDive Routes, Bosses & Legendaries: All 9 Biomes & Deep Layers'
+    desc = 'Complete PokéDive route table: all 9 biomes, resources, terrain hazards, floor 25/50/75/100 legendary guardians, Deep Layer mechanics and Deep Items.'
+    h1 = 'PokeDive routes, bosses & legendaries'
+
+    biomes = [
+        ('forest', 'Mossy Woods', 'Berries', 'Grass, Bug, Normal, Flying, Fairy, Poison', 'Tall grass / Shrine', 'Ancient Roots', 'Roots sprout under anyone standing still (catches enemies too)', 'Big Root · Ancient (doubled on tall grass)', 'Celebi, Virizion, Xerneas, Mew', 'Ogerpon, Fezandipiti', 'Enamorus, Tornadus', 'Zacian'),
+        ('desert', 'Golden Canyon', 'Materials', 'Ground, Rock, Fighting, Steel, Normal, Dark', 'Quicksand / Obelisk', 'Canyon Sinkholes', 'Drifting sinkholes pull inward and hurt at the center; hit Pit Alpha from the edge', 'Wide Lens · Sinkhole (zones over sinkholes pull enemies)', 'Groudon, Landorus, Terrakion, Zygarde', 'Silvally', 'Regidrago', 'Koraidon'),
+        ('swamp', 'Gloom Marsh', 'Berries', 'Poison, Water, Grass, Bug, Ghost, Dark, Ground', 'Rain and mud / Totem', 'Drowned Mire', 'Rolling toxic fog poisons you but hides you from enemies', 'Scope Lens · Mist (hits from inside fog crit)', 'Darkrai, Yveltal, Giratina, Mesprit', 'Munkidori, Marshadow', 'Spectrier', 'Eternatus'),
+        ('ruins', 'Forgotten Ruins', 'Materials', 'Rock, Ground, Psychic, Ghost, Steel, Fighting', 'Loose slabs / Monolith', 'Sealed Crypt', 'Rune slabs light up in patterns and burst; Sentinel Alpha takes full damage only on lit slabs', 'Cell Battery · Rune (stronger moves on rune slabs)', 'Regirock, Registeel, Regigigas, Cobalion', 'Urshifu', 'Zamazenta', 'Mewtwo'),
+        ('lava', 'Ember Crater', 'Materials', 'Fire, Rock, Ground, Dragon, Steel, Ghost, Dark', 'Geysers / Volcano landmark', 'Magma Chamber', 'Lava tide floods in cycles after a warning; hit Slag Alpha when the tide falls', 'Focus Band · Volcanic (each rising tide recharges a move)', 'Entei, Moltres, Heatran, Ho-Oh', 'Chi-Yu', 'Dialga', 'Reshiram'),
+        ('shroom', 'Fungal Grove', 'Shards', 'Grass, Bug, Poison, Fairy, Psychic, Dark', 'Puffballs / Fairy ring', 'Deep Mycelium', 'Mushrooms burst every few seconds, poisoning nearby enemies; glowing rings revive fallen teammates', 'Choice Scarf · Fungal (nearby mushroom burst triggers frenzy)', 'Shaymin, Tapu Bulu, Tapu Lele, Cresselia', 'Azelf', 'Necrozma', 'Lunala'),
+        ('ice', 'Frost Grotto', 'Shards', 'Ice, Water, Steel, Psychic, Fairy, Normal', 'Icy puddles / Ice spire', 'Deep Glacier', 'Ice sheets make both you and enemies slide; make Glacier Alpha crash into a wall to stun it', 'Rocky Helmet · Glacial (spikes deal 2× damage on ice)', 'Articuno, Regice, Kyurem, Glastrier', 'Uxie', 'Tapu Fini', 'Solgaleo'),
+        ('sea', 'Sunken Reef', 'Shards', 'Water, Ice, Poison, Psychic, Flying', 'Currents / Shipwreck', 'Abyssal Trench', 'Riptide currents reverse periodically after a warning pulse', 'Muscle Band · Current (ramming on a current deals 2× damage)', 'Kyogre, Lugia, Suicune, Manaphy', 'Latias', 'Latios', 'Palkia, Rayquaza'),
+        ('storm', 'Storm Plant', 'Shards', 'Electric, Steel', 'Lightning / Tesla coil', 'Turbine Hall', 'Lightning strikes in rapid clusters (hurts enemies too); hit Storm Alpha between strikes', 'Bright Powder · Storm (near-miss bolt instantly recharges dodge)', 'Zapdos, Raikou, Thundurus, Regieleki', 'Tapu Koko', 'Zeraora', 'Zekrom'),
+    ]
+
+    biome_cards = '<ul class="pd-biome-grid">' + ''.join(
+        f'<li class="pd-biome-card">'
+        f'<img class="px-art" src="/assets/pokedive/biomes/{slug}-160.webp" width="96" height="96" loading="{"eager" if idx < 4 else "lazy"}" alt="{escape(name)} biome tile in PokéDive">'
+        f'<strong>{escape(name)}</strong><span>{escape(res)} · {escape(deep)}</span></li>'
+        for idx, (slug, name, res, _, _, deep, *_rest) in enumerate(biomes)
+    ) + '</ul>'
+
+    route_rows = [
+        [f'<strong>{escape(name)}</strong>', escape(res), escape(types), escape(haz), f'<strong>{escape(deep)}</strong>: {escape(dmech)}']
+        for _, name, res, types, haz, deep, dmech, *_ in biomes
+    ]
+
+    guardian_rows = [
+        [f'<strong>{escape(name)}</strong>', escape(f25), escape(f50), escape(f75), escape(f100)]
+        for _, name, _, _, _, _, _, _, f25, f50, f75, f100 in biomes
+    ]
+
+    deep_item_rows = [
+        [f'<strong>{escape(deep)}</strong> ({escape(name)})', escape(ditem)]
+        for _, name, _, _, _, deep, _, ditem, *_ in biomes
+    ]
+
+    cadence_table = table(
+        ['Floor', 'What spawns', 'Practical rule'],
+        [
+            ['Every floor', 'Biome enemies, occasional lost Pokémon or Kecleon shop', 'Bring a type advantage against the route’s main types; routes never switch mid-run.'],
+            ['Every 5 floors', 'Alpha mini-boss', 'Stairs stay locked until the alpha falls. Drops 1 Heart Scale (kept even if you faint later).'],
+            ['Every 10 floors', 'Escape Rope after the alpha', 'Takes you back to town with all loot and rescued Pokémon. Take it whenever your HP is low.'],
+            ['Floor 25', 'Route Guardian (Legendary) + pre-room Escape Rope', 'Beating it drops 3 Heart Scales, locks in rescued Pokémon, and unlocks a Floor 26 starting checkpoint.'],
+            ['Floor 26+', 'Deep Layer begins', 'Adds a stronger route hazard, an extra Pokémon type, a unique Deep Alpha and exclusive Deep Items.'],
+            ['Floors 50, 75, 100', 'Guardians of the Deep', 'Different legendaries at each stop; after floor 100 the route continues endlessly.'],
+        ],
+        'Expedition floor cadence'
+    )
+
+    sections = [
+        ('biomes', 'All 9 PokéDive routes & resources',
+         '<p>Pick your route based on the resource your haven needs next: <strong>Berries</strong> (Mossy Woods, Gloom Marsh), <strong>Materials</strong> (Golden Canyon, Forgotten Ruins, Ember Crater), or <strong>Shards</strong> (Fungal Grove, Frost Grotto, Sunken Reef, Storm Plant).</p>'
+         + biome_cards
+         + table(['Route', 'Resource', 'Main Pokémon types', 'Surface hazard / landmark', 'Deep Layer (Floor 26+)'], route_rows, 'All 9 PokéDive routes')),
+
+        ('guardians', 'Legendary guardians by route (Floors 25, 50, 75 & 100)',
+         '<p>Legendaries are the route guardians. One of the Floor 25 pool guards that room; deeper milestones spawn the fixed Floor 50, 75 and 100 bosses.</p>'
+         + table(['Route', 'Floor 25 (one of)', 'Floor 50', 'Floor 75', 'Floor 100'], guardian_rows, 'Legendary guardians by route')
+         + '<p class="notice"><strong>How to recruit a legendary:</strong> Beating a guardian gives a chance it stays at your haven. Each time a guardian escapes, your odds increase on the next clear. Bring a <strong>Razz Berry</strong> (+20% stay chance), <strong>Route Bait</strong> (choose your Floor 25 guardian) or <strong>Abyss Bait</strong> (choose Floor 125+ legendaries) from Kecleon Shop.</p>'),
+
+        ('cadence', 'Floor cadence, Escape Ropes & checkpoints',
+         '<p>There is no final floor in PokéDive. Survival depends on knowing when to extract rather than pushing one floor too far:</p>'
+         + cadence_table
+         + '<p><strong>Three ways to get an Escape Rope:</strong> (1) defeat the alpha on floors 10, 20, 30…; (2) use the camp rope before or after a guardian; (3) buy a bag Escape Rope at Kecleon Shop in your haven and stand still for 3 seconds on any non-Mansion floor (moving or taking a hit cancels it).</p>'),
+
+        ('deep-items', 'All 9 Deep Layer exclusive items',
+         '<p>Each Deep Layer (Floor 26+) adds one upgraded held item tied to that biome’s terrain mechanic:</p>'
+         + table(['Deep Layer (Route)', 'Exclusive Deep Item & effect'], deep_item_rows, 'Deep Layer exclusive items')),
+
+        ('faq', 'Quick questions on routes & checkpoints',
+         '<details><summary>How do you get a legendary in PokéDive?</summary><p>Beat the route guardian on floor 25, 50, 75 or 100. If it gets away, the next clear has higher odds of keeping it, and carrying a Razz Berry from Kecleon Shop adds +20%.</p></details>'
+         '<details><summary>What happens if your whole party faints?</summary><p>You keep only part of your collected loot and lose rescued Pokémon picked up since your last beaten guardian. Heart Scales from alphas and guardians are kept, and fainted Pokémon return tired until healed at Audino’s Pokémon Center.</p></details>'),
+    ]
+
+    toc = '<nav class="toc" aria-label="On this page"><strong>On this page</strong>' + ''.join(
+        f'<a href="#{i}">{h}</a>' for i, h, _ in sections
+    ) + '</nav>'
+    prose = '<article class="prose">' + ''.join(f'<section id="{i}"><h2>{h}</h2>{t}</section>' for i, h, t in sections) + '</article>'
+
+    main = (
+        f'<main class="wrap" id="main">'
+        f'<nav class="crumbs" data-reg aria-label="Breadcrumb"><a href="/pokedive/">PokeDive</a> <span aria-hidden="true">›</span> <span aria-current="page">Routes, bosses &amp; legendaries</span></nav>'
+        f'<header class="article-head" id="guide"><p class="eyebrow">INDEPENDENT PLAYER GUIDE · POKÉDIVE</p>'
+        f'<h1>{h1}</h1>'
+        f'<div class="answer"><p><strong>PokéDive has 9 endless routes with alphas every 5 floors, Escape Ropes every 10, legendary guardians on floors 25/50/75/100, and a Deep Layer starting on floor 26.</strong> '
+        f'Farm Berries in Mossy Woods/Gloom Marsh, Materials in Golden Canyon/Forgotten Ruins/Ember Crater, and Shards in Fungal Grove/Frost Grotto/Sunken Reef/Storm Plant.</p></div>'
+        f'<p class="byline">{BYLINE}</p></header>'
+        f'<div class="article-layout">{toc}{prose}</div></main>'
+    )
+    return page_shell('/pokedive/routes/', title, desc, '/assets/pokedive/biomes/forest-160.webp', 'other', main)
+
+
+def build_haven():
+    title = 'PokeDive Haven Buildings, Rock Smash HMs & Combat Stats Guide'
+    desc = 'Complete PokéDive haven guide: all 14 buildings Lv 1–4, worker types, Smeargle HMs (Rock Smash, Flash, Defog, Surf), Spinda Café dishes, Kecleon bag items and 65/35 combat stats.'
+    h1 = 'PokeDive haven buildings, HMs & stats'
+
+    prod_table = table(
+        ['Building', 'Best worker types', 'Lv 1', 'Lv 2', 'Lv 3', 'Lv 4'],
+        [
+            ['<strong>Berry Patch</strong> (Berries)', 'Grass, Water, Bug, Ground', '2 slots; cap 30', '3 slots; cap 60', '4 slots; cap 120', '5 slots; cap 720 (~9h) + byproducts'],
+            ['<strong>Quarry</strong> (Materials)', 'Rock, Ground, Fire, Fighting, Steel', '2 slots; cap 15', '3 slots; cap 30', '4 slots; cap 60', '5 slots; cap 360 (~9h) + byproducts'],
+            ['<strong>Shard Grotto</strong> (Shards)', 'Electric, Psychic, Ice, Fairy, Ghost, Dragon', '2 slots; cap 30', '3 slots; cap 60', '4 slots; cap 120', '5 slots; cap 720 (~9h) + byproducts'],
+            ['<strong>Gold Mine</strong> (Poké, max 1)', 'Dark, Steel, Rock, Ground, Dragon', '2 slots; cap 80 (~8h)', '3 slots; cap 120 (~8h)', '4 slots; cap 160 (~8h)', '5 slots; cap 225 (~9h)'],
+            ['<strong>House</strong> (Beds)', 'Any rescued Pokémon', '2 beds', '3 beds', '4 beds', '6 beds'],
+        ],
+        'Production buildings and houses Lv 1 to 4'
+    )
+
+    def keeper_cell(slug, name, role):
+        return (
+            f'<div class="pd-keeper-cell">'
+            f'<img class="px-art" src="/assets/pokedive/keepers/{slug}-40.webp" width="40" height="40" loading="lazy" alt="{escape(name)} keeper portrait">'
+            f'<div><strong>{escape(role)}</strong><br><small>Keeper: {escape(name)}</small></div></div>'
+        )
+
+    places_table = table(
+        ['Building & keeper', 'Lv 1', 'Lv 2', 'Lv 3', 'Lv 4'],
+        [
+            [keeper_cell('spinda', 'Spinda', "Spinda’s Café"), 'Moomoo Milk & Spicy Curry', '+ Malasada & Sitrus Pie', '2 dishes/run + Gourmet Juices', '3 dishes/run + Summit Tea'],
+            [keeper_cell('makuhita', 'Makuhita', 'Makuhita Dojo'), 'Up to 3 sessions (+12% HP/Dmg)', 'Up to 5 sessions (+20%) + IV Forge', 'Up to 8 sessions (+32%) + full IV Forge', '—'],
+            [keeper_cell('smeargle', 'Smeargle', "Smeargle’s Studio"), 'MO01 Rock Smash & MO02 Flash', 'MO03 Defog', 'MO04 Surf', '—'],
+            [keeper_cell('unown', 'Unown', 'Unown Library'), 'Shelf 1: Reflexes, Leech, Thorns, Ram', 'Shelf 2: Overload, Frenzy', 'Shelf 3: Split Shot, Second Wind', 'Shelf 4: Treasure Hunter, Deep Shield'],
+            [keeper_cell('kecleon', 'Kecleon', 'Kecleon Shop'), 'Revive Seed, Elixir, Razz Berry', '+ Scroll & Route Bait', '20% cheaper + Habitat Incense', '+ Star Incense, Abyss Bait, Gleam Incense'],
+            [keeper_cell('audino', 'Audino', "Audino’s Center"), 'Heals fainted Pokémon (scales by depth)', 'Half cost & half tiredness duration', 'Cost −25% again', 'Free healing'],
+            [keeper_cell('bellossom', 'Bellossom', "Bellossom’s Herbalist"), 'Mints for 10 leaves; trade 3→1', 'Trade 2 leaves→1', 'Trade 3 leaves→2', 'Trade 1 leaf→1'],
+            [keeper_cell('chansey', 'Chansey', 'Chansey Day Care'), '1 pair; 1 egg / 2h; inherits 3 IVs', '1 egg / 90m; always inherits a nature', '2 pairs; 1 egg / 1h; inherits 4 IVs', '3 pairs; inherits 5 IVs'],
+            [keeper_cell('dodrio', 'Dodrio', 'Dodrio Outpost'), '1 team of 3; Easy & Medium', '2 teams; unlocks Hard', '3 teams; unlocks Expert', '3 teams; +20% loot & Star Piece chance on Expert'],
+        ],
+        'Special keeper buildings Lv 1 to 4'
+    )
+
+    hms_table = table(
+        ['HM', 'Unlock requirement', 'Dungeon effect'],
+        [
+            ['<strong>MO01 Rock Smash</strong>', "Smeargle’s Studio Lv 1", 'Breaks cracked dungeon rocks to open secret rooms and shortcuts.'],
+            ['<strong>MO02 Flash</strong>', "Smeargle’s Studio Lv 1", 'Expands your light radius on dark floors.'],
+            ['<strong>MO03 Defog</strong>', "Smeargle’s Studio Lv 2", 'Extends visibility on foggy floors.'],
+            ['<strong>MO04 Surf</strong>', "Smeargle’s Studio Lv 3", 'Water terrain no longer slows your movement.'],
+        ],
+        'Smeargle Studio HMs'
+    )
+
+    dishes_table = table(
+        ['Dish', 'Café Lv', 'Full-expedition buff'],
+        [
+            ['Moomoo Milk', 'Lv 1', '+25 max HP'],
+            ['Spicy Curry', 'Lv 1', '+12% damage'],
+            ['Malasada', 'Lv 2', 'Start with a random upgrade item'],
+            ['Sitrus Pie', 'Lv 2', '+20% experience'],
+            ['Explorer Juice', 'Lv 3', 'Reveals chests & stairs in first segment + 15% in-run item drops'],
+            ['Fauna Shake', 'Lv 3', 'Improves rarity of personal rescues (no shiny boost)'],
+            ['Bond Feast', 'Lv 3', '2× Bond and Forge Charge for the run'],
+            ['Summit Tea', 'Lv 4', 'Immune to first status from each boss + 1 extra Kecleon offer'],
+        ],
+        'Spinda Café dishes'
+    )
+
+    bag_table = table(
+        ['Bag item', 'Use before / during expedition'],
+        [
+            ['Revive Seed', 'Auto-revives you with 75% HP once per floor.'],
+            ['Elixir', 'Moves recharge 25% faster on the first floor.'],
+            ['Scroll', 'Immediately offers a new move for your Pokémon.'],
+            ['Escape Rope', 'Return to town with all loot from any non-Mansion floor (stand still 3s; moving or getting hit cancels).'],
+            ['Razz Berry', '+20% chance a defeated legendary guardian stays at your haven.'],
+            ['Route Bait / Abyss Bait', 'Pick your Floor 25 guardian (Route Bait) or Floor 125+ legendary (Abyss Bait), or prioritize unowned species.'],
+            ['Habitat Incense', 'For 10 floors, duplicate rescues have a 30% chance to convert into unowned route species.'],
+            ['Star Incense', '+50% Star Pieces for 5 floors starting at floor 50 or deeper.'],
+            ['Gleam Incense', '+25% personal shiny chance on rescued Pokémon for 15 floors (Kecleon Lv 4).'],
+        ],
+        'Kecleon Shop bag items'
+    )
+
+    sections = [
+        ('production', 'Production buildings, Houses & worker types',
+         '<p>Build a <strong>Berry Patch</strong>, <strong>Quarry</strong>, <strong>Shard Grotto</strong> and enough <strong>Houses</strong> before rushing specialty shops. Normal and Flying types can work in any production building, but at slower speed than matched types. Pokémon without a house bed stay in the shed and cannot work.</p>'
+         + prod_table),
+
+        ('places', 'All 9 keeper buildings (Lv 1–4 upgrades)',
+         '<p>You can build one of each keeper building. Higher upgrade tiers require reaching deeper expedition floors.</p>'
+         + places_table),
+
+        ('hms', 'How to unlock Rock Smash & all 4 HMs',
+         '<p><strong>Build Smeargle’s Studio to teach permanent HMs.</strong> Once taught, a Pokémon keeps its HM across every future expedition; you do not have to re-teach it after returning to town.</p>'
+         + hms_table),
+
+        ('prep', "Spinda’s Café dishes & Kecleon Shop bag items",
+         '<p>Café dishes last the entire expedition (up to 3 dishes at Café Lv 4). Pair dishes with Kecleon bag items before deep pushes or legendary hunts:</p>'
+         + dishes_table + bag_table),
+
+        ('stats', 'Combat stats, 65%/35% damage, mints & evolution',
+         '<ul>'
+         '<li><strong>No physical/special move split:</strong> Basic attacks, both specials and your ultimate all scale off <strong>65% of your higher attack stat + 35% of the lower one</strong>. Check the physical / special / mixed tag under the Damage bar.</li>'
+         '<li><strong>Four haven bars:</strong> HP = survivability; Damage = 65/35 attack blend; Damage Taken = average of Defense and Sp. Def (lower is better); Speed = movement speed only (does not speed up attacks or cooldowns).</li>'
+         '<li><strong>Natures vs Mints:</strong> Mints from Bellossom’s Herbalist change battle stats, but the Pokémon keeps its original nature name — and Chansey Day Care inherits the <em>original</em> nature, not the mint.</li>'
+         '<li><strong>IVs &amp; Dojo:</strong> Every stat has a 0–31 IV (main attack IV weighs nearly 2× the off-stat). Makuhita Dojo adds permanent HP and Damage up to +32% (8 sessions at Lv 3) and unlocks IV Forge at Lv 2.</li>'
+         '<li><strong>Expedition-only evolution:</strong> Pokémon evolve mid-run at their Pokédex level and revert back in town. Non-evolving Pokémon <strong>awaken at Lv 20 and Lv 40</strong> for stat boosts. Final forms start stronger on floor 1.</li>'
+         '</ul>'),
+
+        ('faq', 'Quick questions on haven & HMs',
+         '<details><summary>Do HMs like Rock Smash disappear after an expedition?</summary><p>No. HMs taught at Smeargle’s Studio stay on that Pokémon permanently across all future expeditions, alongside Makuhita Dojo training and building upgrades.</p></details>'
+         '<details><summary>Does Attack or Sp. Atk matter for specific moves in PokéDive?</summary><p>No. There are no separate physical or special moves. Every attack uses 65% of your Pokémon’s higher attack stat and 35% of the other.</p></details>'),
+    ]
+
+    toc = '<nav class="toc" aria-label="On this page"><strong>On this page</strong>' + ''.join(
+        f'<a href="#{i}">{h}</a>' for i, h, _ in sections
+    ) + '</nav>'
+    prose = '<article class="prose">' + ''.join(f'<section id="{i}"><h2>{h}</h2>{t}</section>' for i, h, t in sections) + '</article>'
+
+    main = (
+        f'<main class="wrap" id="main">'
+        f'<nav class="crumbs" data-reg aria-label="Breadcrumb"><a href="/pokedive/">PokeDive</a> <span aria-hidden="true">›</span> <span aria-current="page">Haven buildings, HMs &amp; stats</span></nav>'
+        f'<header class="article-head" id="guide"><p class="eyebrow">INDEPENDENT PLAYER GUIDE · POKÉDIVE</p>'
+        f'<h1>{h1}</h1>'
+        f'<div class="answer"><p><strong>Build production buildings and Houses first, unlock MO01 Rock Smash at Smeargle’s Studio Lv 1, and train mains at Makuhita Dojo (up to +32% HP/Damage).</strong> '
+        f'Every attack in PokéDive scales off 65% of the higher attack stat + 35% of the lower one, and evolution resets back in town while Dojo training and HMs stay permanent.</p></div>'
+        f'<p class="byline">{BYLINE}</p></header>'
+        f'<div class="article-layout">{toc}{prose}</div></main>'
+    )
+    return page_shell('/pokedive/haven/', title, desc, '/assets/pokedive/keepers/smeargle-40.webp', 'other', main)
+
+
+def build_mobile():
+    # Protected metadata (00 §5A): exact title, description, H1, canonical
+    title = 'PokeDive Mobile: Browser, PWA & Offline Limits'
+    desc = 'Choose the original PokeDive mobile browser route, understand PWA versus APK or IPA, and check landscape, connection and guest-save limitations.'
+    h1 = 'PokeDive mobile: browser, PWA & offline limits'
+
+    quick_table = table(
+        ['Your goal', 'Recommended route', 'Important limit'],
+        [
+            ['Play on Android or iPhone', f'{ext(GAME_URL, "pokedive.com/en/")} in landscape mode', 'Official browser client supports EN, ES, IT and PT-BR on NA, SA and Asia servers.'],
+            ['Full-screen home-screen icon', 'Install as a Progressive Web App (PWA) from your browser or in-game Settings', 'A PWA launches the live website; it is not a native APK or IPA download.'],
+            ['Play offline', 'Keep an active internet connection', 'Server-side processes prevent fully offline play even when installed as a PWA.'],
+            ['Keep your save across devices', 'Register/link an account before switching browsers', 'Guest saves stay tied to the original browser profile; do not clear site data.'],
+        ],
+        'Mobile route comparison'
+    )
+
+    mob_fig = (
+        '<figure class="game-image" data-game-image="pd-mobile">'
+        '<a href="/assets/pokedive/mobile-landscape-960.webp" target="_blank" rel="noopener" aria-label="Open full image">'
+        '<img src="/assets/pokedive/mobile-landscape-800.webp" '
+        'srcset="/assets/pokedive/mobile-landscape-800.webp 800w, /assets/pokedive/mobile-landscape-960.webp 960w" '
+        'sizes="(max-width: 800px) calc(100vw - 36px), 960px" width="960" height="540" loading="lazy" '
+        'alt="PokeDive original English menu at a landscape touch viewport"></a></figure>'
+    )
+
+    sections = [
+        ('choose', 'Choose the route that matches your device', quick_table),
+
+        ('landscape', 'Mobile startup checklist (landscape first)',
+         mob_fig
+         + '<ol>'
+         f'<li>Open {ext(GAME_URL, "pokedive.com/en/")} in Chrome, Safari or your default mobile browser.</li>'
+         '<li>Rotate your phone to <strong>landscape</strong> before starting so buttons and dungeon panels fit comfortably.</li>'
+         '<li>Complete the human-verification check, then choose guest play or sign in to an account.</li>'
+         '<li>If a starter confirmation button sits below the fold on smaller screens, scroll inside the selection panel before tapping back.</li>'
+         '</ol>'),
+
+        ('install', 'PWA vs APK / IPA downloads',
+         '<p>PokéDive offers a <strong>Progressive Web App (PWA)</strong> install option via your browser’s <em>Add to Home Screen / Install app</em> action or in-game Settings. Installing the PWA removes browser toolbars and adds a home-screen icon while still loading the live web client.</p>'
+         '<p>There is <strong>no official Android APK or iOS IPA</strong> distributed through third-party download sites. Avoid unofficial APK mirrors — they cannot give you offline play and risk your account credentials.</p>'),
+
+        ('offline', 'Can you count on offline play?',
+         '<p><strong>No — PokéDive requires an active internet connection.</strong> Even with a PWA icon on your home screen, core game logic and progression run through live servers (with North America, South America and Asia regions available to reduce latency).</p>'
+         '<p>If your connection drops mid-dungeon, avoid wiping browser storage or reinstalling the PWA, as that can erase an unlinked guest session.</p>'),
+
+        ('touch', 'Fixing cramped UI, lag or touch placement',
+         '<ul>'
+         '<li><strong>High ping or rubber-banding:</strong> Switch to the closest server region (NA, SA or Asia) in settings and stay on stable Wi-Fi or 5G.</li>'
+         '<li><strong>Awkward town building placement:</strong> Rotate strictly to landscape and zoom out browser text scaling to 100% if touch targets misalign.</li>'
+         f'<li><strong>Persistent crashes or login loops:</strong> Note your device model, browser version and timestamp, then report it on the {ext(DISCORD_URL, "official PokéDive Discord")} instead of clearing guest data.</li>'
+         '</ul>'),
+
+        ('next', 'Continue with the right guide',
+         '<p>Ready to dive? Check <a href="/pokedive/routes/">all 9 routes and legendary guardians</a>, plan your <a href="/pokedive/haven/">haven buildings and Rock Smash HM</a>, or check <a href="/pokedive/shinies/">shiny odds and Gleam Incense</a>.</p>'),
+    ]
+
+    toc = '<nav class="toc" aria-label="On this page"><strong>On this page</strong>' + ''.join(
+        f'<a href="#{i}">{h}</a>' for i, h, _ in sections
+    ) + '</nav>'
+    prose = '<article class="prose">' + ''.join(f'<section id="{i}"><h2>{h}</h2>{t}</section>' for i, h, t in sections) + '</article>'
+
+    main = (
+        f'<main class="wrap" id="main">'
+        f'<nav class="crumbs" data-reg aria-label="Breadcrumb"><a href="/pokedive/">PokeDive</a> <span aria-hidden="true">›</span> <span aria-current="page">Mobile, PWA &amp; offline limits</span></nav>'
+        f'<header class="article-head" id="guide"><p class="eyebrow">INDEPENDENT PLAYER GUIDE · POKÉDIVE</p>'
+        f'<h1>{h1}</h1>'
+        f'<div class="answer"><p><strong>Play PokéDive on mobile in landscape via pokedive.com/en/, or install it as a home-screen PWA.</strong> '
+        f'There is no official APK/IPA download and no offline mode — keep an internet connection and link an account before switching browsers.</p></div>'
+        f'<p class="byline">{BYLINE}</p></header>'
+        f'<div class="article-layout">{toc}{prose}</div></main>'
+    )
+    return page_shell('/pokedive/mobile/', title, desc, '/assets/pokedive/mobile-landscape-960.webp', 'platform', main)
+
+
+def build_shinies():
+    # Protected metadata (00 §5A): exact title, description, H1, canonical
+    title = 'PokeDive Shinies: Reported Odds & Identification'
+    desc = 'Understand PokeDive’s developer-reported shiny odds, the dated dungeon display issue, shiny-parent egg chances, and what to check before releasing.'
+    h1 = 'PokeDive shinies: reported odds & identification'
+
+    odds_table = table(
+        ['Source / boost', 'Rate or modifier', 'Conditions & practical notes'],
+        [
+            ['Baseline shiny rate (v0.6+)', '<strong>1 in 200 (0.5%)</strong>', 'Updated from the early Beta rate in the v0.6 global-servers patch.'],
+            ['Early Beta baseline (historical)', '2.5% (1 in 40)', 'Earlier Beta figure; kept here so you know why older guides cite 1 in 40.'],
+            ['Egg with a shiny parent (Beta note)', '5% (1 in 20)', 'Applies when at least one parent in Chansey Day Care is shiny; check current in-game Day Care notes after patches.'],
+            ['<strong>Gleam Incense</strong> (Kecleon Shop Lv 4)', '<strong>+25% personal shiny chance</strong>', 'Applies to rescued Pokémon for 15 floors. Buy at Kecleon Shop Lv 4 before a deep rescue run.'],
+            ['<strong>Fauna Shake</strong> (Spinda’s Café Lv 3)', '<strong>No shiny boost</strong>', 'Improves species rarity on rescues only — do not buy it expecting extra shinies.'],
+        ],
+        'PokéDive shiny rates and boosts'
+    )
+
+    daycare_table = table(
+        ['Chansey Day Care level', 'Active pairs', 'Egg timer', 'Inherited traits'],
+        [
+            ['Lv 1', '1 pair', 'Every 2 hours', 'Baby inherits 3 IVs'],
+            ['Lv 2', '1 pair', 'Every 90 minutes', 'Always inherits a nature (original nature, not mint)'],
+            ['Lv 3', '2 pairs', 'Every 1 hour', 'Baby inherits 4 IVs'],
+            ['Lv 4', '3 pairs', 'Every 1 hour', 'Baby inherits 5 IVs'],
+        ],
+        'Chansey Day Care upgrade levels'
+    )
+
+    shiny_fig = (
+        '<figure class="game-image" data-game-image="pd-shiny">'
+        '<a href="/assets/pokedive/grovyle-shiny-40.webp" target="_blank" rel="noopener" aria-label="Open full image">'
+        '<img class="px-art" src="/assets/pokedive/grovyle-shiny-40.webp" width="40" height="40" loading="lazy" '
+        'alt="Original shiny Grovyle portrait in PokeDive, with a blue head and red belly"></a></figure>'
+    )
+
+    sections = [
+        ('odds', 'Current shiny odds, Gleam Incense & Fauna Shake',
+         '<p>Patch v0.6 adjusted PokéDive’s baseline shiny rate to <strong>1 in 200 (0.5%)</strong>, replacing the earlier Beta rate of <strong>2.5% (1 in 40)</strong>. To boost shiny rescues on long runs, upgrade <strong>Kecleon Shop to Lv 4</strong> and carry <strong>Gleam Incense</strong> (+25% personal shiny chance on rescued Pokémon for 15 floors).</p>'
+         + odds_table
+         + '<p class="notice"><strong>Common trap:</strong> Spinda’s Café <strong>Fauna Shake</strong> (Lv 3) explicitly raises rescue <em>rarity</em> with <strong>no shiny boost</strong>. Use Gleam Incense for shiny hunting, and Habitat Incense if you want unowned species.</p>'),
+
+        ('identify', 'How to identify a shiny before releasing',
+         shiny_fig
+         + '<p><img class="px-art" src="/assets/pokedive/grovyle-normal-40.webp" width="40" height="40" loading="lazy" alt="Normal Grovyle portrait from PokeDive: green head and red belly"> '
+         'Normal Grovyle (green) vs shiny Grovyle (blue above), shown at native 40×40 pixel size.</p>'
+         '<ol>'
+         '<li>Do not judge shiny status solely from a tiny dungeon sprite — early builds had a dungeon-color display bug where shinies only showed correctly back in town.</li>'
+         '<li>Extract with an Escape Rope and inspect the Pokémon’s details panel and shiny marker inside your haven before releasing duplicates for Heart Scales.</li>'
+         '<li>Verify both the portrait color and the status badge if a species has a subtle shiny palette.</li>'
+         '</ol>'),
+
+        ('daycare', 'Breeding shinies & IVs at Chansey Day Care',
+         '<p>Upgrade <strong>Chansey Day Care</strong> to speed up egg timers and pass down up to 5 IVs plus an original nature. Remember that Bellossom’s Herbalist mints change battle stats only — offspring always inherit the parent’s <em>original</em> nature.</p>'
+         + daycare_table),
+
+        ('keep', 'Keep, breed or replace?',
+         '<ul>'
+         '<li><strong>For collection:</strong> Keep any suspected shiny until you verify its details panel back in town.</li>'
+         '<li><strong>For egg hunting:</strong> Keep a shiny parent in Chansey Day Care (Lv 3–4 lets you run 2–3 pairs per hour while passing 4–5 IVs).</li>'
+         '<li><strong>For deep runs:</strong> Judge combat strength by IVs (especially the higher of Attack / Sp. Atk, which weighs 65% of damage), original or minted nature, and Makuhita Dojo training — shiny color alone does not boost damage.</li>'
+         '</ul>'),
+
+        ('chance', 'Why long dry streaks are normal',
+         '<p>Independent rolls have no guaranteed pity floor at the denominator. At <strong>1 in 200 (0.5%)</strong>, running 200 rolls still leaves a <strong>36.7% chance</strong> of seeing zero shinies (0.995<sup>200</sup>). Even at the older 1 in 40 (2.5%) rate, 40 rolls still had a 36.3% dry-streak chance.</p>'
+         f'<p>Stacking <strong>Gleam Incense</strong> on 15-floor rescue pushes and running 3 pairs at <strong>Chansey Day Care Lv 4</strong> are the most reliable ways to raise your total shiny rolls per hour. Check the {ext(WIKI_URL, "official PokéDive Wiki")} for per-species spawn floors.</p>'),
+
+        ('next', 'Next guides',
+         '<p>Plan where to hunt with <a href="/pokedive/routes/">all 9 routes and Deep Layers</a>, check <a href="/pokedive/haven/">Kecleon Shop &amp; Day Care upgrades</a>, or return to the <a href="/pokedive/">PokéDive start guide</a>.</p>'),
+    ]
+
+    toc = '<nav class="toc" aria-label="On this page"><strong>On this page</strong>' + ''.join(
+        f'<a href="#{i}">{h}</a>' for i, h, _ in sections
+    ) + '</nav>'
+    prose = '<article class="prose">' + ''.join(f'<section id="{i}"><h2>{h}</h2>{t}</section>' for i, h, t in sections) + '</article>'
+
+    main = (
+        f'<main class="wrap" id="main">'
+        f'<nav class="crumbs" data-reg aria-label="Breadcrumb"><a href="/pokedive/">PokeDive</a> <span aria-hidden="true">›</span> <span aria-current="page">Shiny odds &amp; identification</span></nav>'
+        f'<header class="article-head" id="guide"><p class="eyebrow">INDEPENDENT PLAYER GUIDE · POKÉDIVE</p>'
+        f'<h1>{h1}</h1>'
+        f'<div class="answer"><p><strong>PokéDive’s baseline shiny rate was updated to 1 in 200 in v0.6 (down from 2.5% in early Beta), and Gleam Incense at Kecleon Shop Lv 4 adds +25% shiny chance on rescues for 15 floors.</strong> '
+        f'Always confirm shiny status back in your haven before releasing duplicates, and use Chansey Day Care Lv 3–4 for multi-pair egg hatching.</p></div>'
+        f'<p class="byline">{BYLINE}</p></header>'
+        f'<div class="article-layout">{toc}{prose}</div></main>'
+    )
+    return page_shell('/pokedive/shinies/', title, desc, '/assets/pokedive/grovyle-shiny-40.webp', 'other', main)
+
+
+BUILDERS = {
+    '/pokedive/': build_hub,
+    '/pokedive/routes/': build_routes,
+    '/pokedive/haven/': build_haven,
+    '/pokedive/mobile/': build_mobile,
+    '/pokedive/shinies/': build_shinies,
+}
+
+
+def build_all():
+    for route, fn in BUILDERS.items():
+        path = ROOT / route.strip('/') / 'index.html'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        html = fn()
+        html = edit_seo(path, html)
+        path.write_text(html, encoding='utf-8', newline='')
+        print('built', route)
 
 
 if __name__ == '__main__':
-    for r, k in PAGES.items():
-        process(r, k)
+    build_all()

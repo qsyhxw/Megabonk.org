@@ -162,3 +162,27 @@ html:has(body.pd-theme) { scroll-padding-top: 1rem; background: var(--pd-forest)
   .pd-theme .article-head .answer { font-size: .98rem; padding: 12px 14px 12px 20px; }
   .pd-theme .byline { margin: 8px 0; }
 }
+
+/* ---------- 路线生态卡片、店主头像与像素图渲染 ---------- */
+.pd-theme .px-art { image-rendering: pixelated; }
+.pd-theme .pd-biome-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 18px 0 24px; }
+.pd-theme .pd-biome-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 12px 10px; background: var(--pd-card); border: 2px solid var(--pd-line); border-radius: 16px; }
+.pd-theme .pd-biome-card img { width: 96px; height: 96px; max-width: 96px; image-rendering: pixelated; border-radius: 12px; }
+.pd-theme .pd-biome-card strong { font: 800 14px/1.25 var(--pd-display); color: var(--pd-ink); }
+.pd-theme .pd-biome-card span { font-size: 12.5px; color: var(--pd-dim); line-height: 1.35; }
+.pd-theme .pd-keeper-cell { display: flex; align-items: center; gap: 10px; }
+.pd-theme .pd-keeper-cell img { width: 40px; height: 40px; max-width: 40px; flex: none; image-rendering: pixelated; border-radius: 8px; background: var(--pd-pale); }
+.pd-theme .pd-quick-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.pd-theme .pd-quick-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border-radius: 999px; background: #ffffff1f; color: #fff; font: 700 13.5px/1.2 var(--pd-body); text-decoration: none; border: 1px solid #ffffff55; }
+.pd-theme .pd-quick-links a:hover { background: var(--pd-yellow); color: #2a1f00; border-color: var(--pd-yellow); }
+@media (max-width: 600px) {
+  .pd-theme .pd-biome-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pd-theme .pd-biome-card img { width: 80px; height: 80px; max-width: 80px; }
+  .pd-hub .pd-hero-copy, .pd-hub .pd-hero .game-image { min-width: 0; max-width: 100%; }
+  .pd-theme .pd-quick-links { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; gap: 6px; margin-top: 8px; padding-bottom: 2px; scrollbar-width: thin; }
+  .pd-theme .pd-quick-links a { flex: none; white-space: nowrap; min-height: 44px; padding: 4px 12px; font-size: 13px; }
+  .pd-hub .pd-hero { padding: 14px 0 16px; }
+  .pd-hub .pd-hero-in { gap: 12px; }
+  .pd-hub .pd-hero .game-image img { max-height: 170px; }
+  .pd-hub .pd-section { padding-top: 16px; }
+}
