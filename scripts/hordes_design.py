@@ -2,7 +2,7 @@
 
 Cards, groups, updates and FAQ come from data/hordes-of-azeroth-pages.json (02 §2.6); nav, breadcrumbs and the
 footer are filled afterwards by register_page.py. H1, title and description of the existing home are kept
-(00 §5A: the page has stable clicks). The reviewed article sections are reused unchanged as reading panels."""
+(00 §5A: the page has stable clicks)."""
 import json
 from html import escape
 from pathlib import Path
@@ -21,14 +21,18 @@ ICONS = {
     'scales': '<path d="M12 4v16M7 20h10M5 8h14"/><path d="m5 8-3 6a3.5 3.5 0 0 0 6 0zM19 8l-3 6a3.5 3.5 0 0 0 6 0z"/>',
     'wrench': '<path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/>',
     'book': '<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
+    'sword': '<path d="M14.5 4.5 19.5 9.5 9 20H4v-5L14.5 4.5z"/><path d="m12 7 5 5"/>',
+    'cards': '<rect x="5" y="4" width="11" height="15" rx="1.5"/><path d="M9 4h8a1.5 1.5 0 0 1 1.5 1.5V17"/>',
+    'shield': '<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3z"/>',
+    'puzzle': '<path d="M4 9h4V5h4v4h4v4h-4v4H8v-4H4V9z"/>',
+    'map': '<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
 }
 
-# 客户端速查条：均为页面已有的作者 README 事实（2026-11-05 核对，v0.6.4）
 GLANCE = [
     ('Client', 'WoW 1.12.1 · build 5875 · enUS'),
     ('Disk', 'About 3 GB free next to the game'),
     ('Platforms', 'Windows 10/11 · Linux beta · Mac unsupported'),
-    ('Party', 'Solo or up to 4 players'),
+    ('Modes', 'Solo, 1–4p co-op & Hardcore (v0.6.4)'),
 ]
 
 
@@ -43,7 +47,7 @@ def href(slug):
 
 
 def adapt(html):
-    """把文章式首页重排为 hub 布局；<main> 之外保持不变。"""
+    """Arrange home as hub layout; keep everything outside <main> unchanged."""
     start = html.index('<main ')
     end = html.index('</main>', start) + len('</main>')
     soup = BeautifulSoup(html[start:end], 'html.parser')
@@ -52,9 +56,8 @@ def adapt(html):
     img = BeautifulSoup(str(main.select_one('.hero img')), 'html.parser').img
     img.attrs.pop('loading', None)
     img['fetchpriority'] = 'high'
-    keys = ('requirements', 'install', 'platforms', 'co-op', 'language', 'sources')
+    keys = ('requirements', 'install', 'platforms', 'co-op', 'language')
     secs = {k: main.select_one('#' + k).extract() for k in keys if main.select_one('#' + k)}
-    # 安装截图 figure 在原文中位于 #install 之前、不在任何 section 内：随 #install 一起保留
     shot = main.select_one('figure[data-game-image]')
     if shot is not None and 'install' in secs:
         secs['install'].h2.insert_after(shot.extract())
@@ -66,13 +69,13 @@ def adapt(html):
         cards += (f'<a class="hz-card{" wide" if c.get("wide") else ""}" href="{link}"{lang}><span class="hz-ico" aria-hidden="true">'
                   f'<svg viewBox="0 0 24 24">{ICONS[c["icon"]]}</svg></span><strong>{escape(c["title"])}</strong>'
                   f'<span class="hz-text">{escape(c["blurb"])}</span></a>')
-    status = ['Free · fan project for WoW 1.12.1', 'v0.6.4', 'Checked 5 Nov 2026', 'Unofficial fan guide']
-    hero = ('<div class="hz-hero"><div class="hz-copy"><p class="hz-kicker">Local survivors-like · Install &amp; platform guide</p><h1>Hordes of Azeroth</h1>'
+    status = ['Free · fan project for WoW 1.12.1', 'v0.6.4', 'Updated 4 Dec 2026', 'Unofficial fan guide']
+    hero = ('<div class="hz-hero"><div class="hz-copy"><p class="hz-kicker">Local survivors-like · Install &amp; gameplay guide</p><h1>Hordes of Azeroth</h1>'
             "<p class=\"hz-deck\">Survive a Warcraft-inspired horde, choose upgrades and return to the Inn. Start with <strong>jonhaldors's project on GitHub</strong> "
-            'and your own compatible WoW client files. The game runs on a server on your PC.</p>'
+            'and your own compatible WoW 1.12.1 files, then use our v0.6.4 builds, cards, glyphs and co-op guides.</p>'
             '<ul class="hz-status" aria-label="Game status">' + ''.join(f'<li>{s}</li>' for s in status) + '</ul>'
             '<div class="hz-actions"><a class="hz-btn primary" href="#requirements">Check your client first</a>'
-            f'<a class="hz-btn secondary" href="{RELEASE}" target="_blank" rel="noopener noreferrer">Author releases ↗<span class="sr-only"> (opens in a new tab)</span></a></div></div>'
+            f'<a class="hz-btn secondary" href="{RELEASE}" target="_blank" rel="noopener noreferrer">Author releases ↗</a></div></div>'
             f'<div class="hz-media"><figure class="game-image">{img}</figure><p class="hz-frame-note">Early v0.1 gameplay frame.</p></div></div>')
     glance = ('<dl class="hz-glance" aria-label="Client check at a glance">'
               + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in GLANCE) + '</dl>')
@@ -94,7 +97,7 @@ def adapt(html):
         for f in m['faq'])
     faq = f'<section class="hz-win" id="faq"><h2>FAQ</h2><div class="hz-faq">{faq_items}</div></section>'
     about = ("<section class=\"hz-win\" id=\"about-game\"><h2>About this guide</h2><p>Hordes of Azeroth is jonhaldors's survivors-style mode for World of Warcraft 1.12.1: "
-             "spells fire on their own, every level-up offers a choice and the game runs on a small server on your PC. These pages follow the author's README and releases, plus named public reports. "
+             "spells fire on their own, every level-up offers a choice and the game runs on a small server on your PC. These guides are compiled from the official v0.6.4 repository and game data. "
              f'Read <a href="{P}about/">how the guide is sourced</a> or <a href="{P}contact/">report an outdated answer</a>.</p></section>')
 
     main.clear()
@@ -104,7 +107,7 @@ def adapt(html):
         sec = secs.get(key)
         if sec is None:
             continue
-        sec['class'] = ['hz-win'] + (['source-notes'] if key == 'sources' else [])
+        sec['class'] = ['hz-win']
         main.append(sec)
     for node in (upd, grouped, faq, about):
         main.append(BeautifulSoup(node, 'html.parser'))

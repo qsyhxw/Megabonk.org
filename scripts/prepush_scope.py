@@ -38,7 +38,7 @@ GAMES = {
     'pokeversus': {'dirs': ['pokeversus/'], 'files': [], 'scripts': ['build_pokeversus.py']},
     'poke-solaire': {'dirs': ['poke-solaire/'], 'files': [], 'scripts': ['build_poke_solaire.py']},
     'pokerogue': {'dirs': ['pokerogue/'], 'files': [], 'scripts': ['build_pokerogue.py']},
-    'hordes-of-azeroth': {'dirs': ['hordes-of-azeroth/'], 'files': [], 'scripts': ['build_hordes_of_azeroth.py']},
+    'hordes-of-azeroth': {'dirs': ['hordes-of-azeroth/', 'assets/hordes-of-azeroth/'], 'files': ['data/hordes-of-azeroth', 'scripts/hordes_'], 'scripts': ['build_hordes_of_azeroth.py']},
     'risk-of-rain-2': {'dirs': ['risk-of-rain-2/', 'assets/risk-of-rain-2/'], 'files': ['data/risk-of-rain-2', 'scripts/ror2_'],
                        'scripts': ['build_risk_of_rain_2.py']},
     'mythic-survivors': {'dirs': ['mythic-survivors/'], 'files': [], 'scripts': ['build_mythic_survivors.py']},
