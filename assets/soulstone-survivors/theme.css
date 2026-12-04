@@ -132,3 +132,54 @@ body.ss-theme{margin:0;background:radial-gradient(900px 560px at 50% -140px,#3a1
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .ss-theme .lang-switch{margin:2rem 0 0;padding-top:1rem;border-top:1px solid var(--rim);font-weight:650}
+
+/* F2 配装卡 / F3 Tier 网格 / F4 数据库筛选与紧凑游戏图标（严守小图上限，禁 width:100%） */
+.ss-theme .loadout{background:linear-gradient(var(--panel-hi),var(--panel));border:1px solid var(--bronze);border-left:5px solid var(--crimson);border-radius:4px;padding:18px 20px;margin:16px 0 22px}
+.ss-theme .loadout-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.ss-theme .loadout-head img.avatar{width:64px;height:64px;object-fit:contain;border:1px solid var(--bronze);border-radius:6px;background:var(--stone);padding:3px;flex:0 0 64px}
+.ss-theme .loadout-head h2,.ss-theme .loadout-head h3{margin:0;font-size:1.3rem}
+.ss-theme .loadout-head h2::before{display:none}
+.ss-theme .loadout-sub{margin:4px 0 0;font-size:14px;color:var(--dim)}
+.ss-theme .loadout-group{margin:12px 0 0}
+.ss-theme .loadout-label{display:block;font:600 11px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);margin-bottom:8px}
+.ss-theme .chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.ss-theme .icon-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;background:var(--stone);border:1px solid var(--rim);border-radius:4px;font-size:13.5px;color:var(--text);text-decoration:none}
+.ss-theme .icon-chip img{width:32px;height:32px;object-fit:contain;flex:0 0 32px}
+.ss-theme .icon-chip strong{color:#fbf3ff;font-weight:650}
+.ss-theme .component-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.ss-theme .component-card{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--rim);border-radius:4px;padding:12px 14px}
+.ss-theme .component-card img{width:44px;height:44px;object-fit:contain;flex:0 0 44px;background:var(--stone);border:1px solid var(--rim);border-radius:4px;padding:2px}
+.ss-theme .component-card h3{margin:0 0 4px;font-size:1.02rem}
+.ss-theme .component-card p{margin:0;font-size:14px;line-height:1.5;color:var(--dim)}
+
+/* F3 Tier Grid */
+.ss-theme .tier-grid{display:grid;gap:10px;margin:16px 0 22px}
+.ss-theme .tier-row{display:grid;grid-template-columns:64px 1fr;border:1px solid var(--rim);border-radius:4px;background:var(--panel);overflow:hidden}
+.ss-theme .tier-badge{display:flex;align-items:center;justify-content:center;font:700 1.45rem/1 var(--display);color:#14081c}
+.ss-theme .tier-s .tier-badge{background:linear-gradient(#ffe08a,#f0b93e)}
+.ss-theme .tier-a .tier-badge{background:linear-gradient(#d9a6ff,#9a45d3);color:#fff}
+.ss-theme .tier-b .tier-badge{background:linear-gradient(#8fd0ff,#3f7fc2);color:#0b1322}
+.ss-theme .tier-c .tier-badge{background:#46305f;color:#efe6f7}
+.ss-theme .tier-items{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;align-items:center}
+.ss-theme .tier-pick{display:inline-flex;align-items:center;gap:7px;padding:5px 10px 5px 6px;background:var(--stone);border:1px solid var(--rim);border-radius:4px;color:var(--text);text-decoration:none;font-size:13.5px;font-weight:600}
+.ss-theme .tier-pick:hover{border-color:var(--bronze-hi);color:var(--bronze-hi)}
+.ss-theme .tier-pick img{width:36px;height:36px;object-fit:contain;flex:0 0 36px}
+
+/* F4 Database Controls & Icon Cells */
+.ss-theme .db-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--stone);border:1px solid var(--rim);border-radius:4px;padding:12px 14px;margin:14px 0}
+.ss-theme .db-controls input[type=search]{flex:1 1 220px;min-width:0;min-height:44px;padding:9px 12px;border:1px solid var(--bronze);border-radius:3px;background:var(--panel);color:var(--text);font:inherit;font-size:15px}
+.ss-theme .db-controls select{flex:0 1 200px;width:auto;margin:0;min-height:44px;padding:8px 10px;font-size:14px}
+.ss-theme .db-count{font-size:13px;color:var(--dim);margin-left:auto}
+.ss-theme .icon-cell{display:flex;align-items:center;gap:10px;min-width:160px}
+.ss-theme .icon-cell img{width:40px;height:40px;object-fit:contain;flex:0 0 40px;background:var(--stone);border:1px solid var(--rim);border-radius:4px;padding:2px}
+.ss-theme .pill{display:inline-block;padding:2px 7px;border-radius:3px;font-size:12px;background:var(--stone);border:1px solid var(--rim);color:var(--bronze-hi);margin:2px 4px 2px 0;white-space:nowrap}
+
+@media(max-width:700px){
+ .ss-theme .component-grid{grid-template-columns:1fr}
+ .ss-theme .tier-row{grid-template-columns:46px 1fr}
+ .ss-theme .tier-badge{font-size:1.15rem}
+ .ss-theme .db-controls input[type=search],.ss-theme .db-controls select{flex:1 1 100%;width:100%}
+ .ss-theme .db-count{margin-left:0}
+ .ss-theme .compact-steps{margin:10px 0 6px;padding-left:20px;font-size:14.5px;line-height:1.45}
+ .ss-theme .compact-steps li{padding:2px 0}
+}

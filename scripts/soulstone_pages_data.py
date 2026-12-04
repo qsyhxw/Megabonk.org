@@ -1,34 +1,67 @@
 """Soulstone Survivors 首页数据：任务卡文案、FAQ、更新、分组（页面清单见 data/soulstone-survivors-pages.json）。"""
 P = '/soulstone-survivors/'
-CARD_NAMES = {'builds': 'Builds', 'ru/builds': 'Билды на русском', 'beginners-guide': 'Beginner guide',
-              'builds/barbarian': 'Barbarian build', 'bumble-crystal-order': 'Bumble crystal order',
-              'co-op': 'Co-op', 'mods': 'Mods'}
-HOME_DATE = '21 November 2026'
-CHECKED = '2 November 2026'
+CARD_NAMES = {
+    'builds': 'Builds',
+    'tier-list': 'Tier List',
+    'characters': 'Characters & Unlocks',
+    'runes': 'Runes & Runic Power',
+    'titan-hunt': 'Titan Hunt',
+    'beginners-guide': 'Beginner Guide',
+    'portals': 'Portals Guide',
+    'co-op': 'Co-op',
+    'builds/barbarian': 'Barbarian Build',
+    'builds/necromancer': 'Necromancer Build',
+    'builds/monkey-king': 'Monkey King Build',
+    'artifact-power': 'Artifact Power',
+    'bumble-crystal-order': 'Bumble Crystal Order',
+    'mods': 'Mods',
+    'ru/builds': 'Билды на русском',
+}
+HOME_DATE = '4 December 2026'
+CHECKED = '4 December 2026'
 UPDATES = [
-    ('2 Nov 2026', 'Barbarian page compares two reported routes: a Bloodgod’s Legacy bleed template and a July 2025 community loadout.', 'builds/barbarian/', 'Barbarian routes'),
-    ('2 Nov 2026', 'Co-op guide checked against the online mod README (game 1.5.3.2) and the local mod README 1.3.0.', 'co-op/', 'Co-op choices'),
-    ('2 Nov 2026', 'Bumble guide: winter circles in red → blue → yellow → green → purple order, with the Christmas Portal check.', 'bumble-crystal-order/', 'Crystal order'),
-    ('17 Jun 2025', 'Version 1.0: Steam lists the game as out of Early Access (Early Access began 7 Nov 2022).', 'beginners-guide/', 'Start here'),
+    ('4 Dec 2026', 'Added full 23-character Tier List, searchable Character Unlocks, 83 Runes database, and 72 Titan Hunt powers.', 'tier-list/', 'Open Tier List'),
+    ('4 Dec 2026', 'Published 1.0+ Necromancer Chaos Beam and Monkey King Bomb/Poison loadouts alongside updated Barbarian builds.', 'builds/necromancer/', 'Necromancer build'),
+    ('4 Dec 2026', 'Added Portals (Red vs Yellow) and Artifact Power unlock guides covering Relic Tier and Prestige 70.', 'portals/', 'Portals guide'),
+    ('17 Jun 2025', 'Version 1.0 launch: 23 Void Hunters, Titan Hunt mode, Unholy Cathedral, and Relic Artifact Powers.', 'beginners-guide/', 'Start here'),
 ]
 GROUPS = [
-    ('Start with the next decision', 'Permanent progress before a perfect run.',
-     [('beginners-guide', 'Beginner guide', 'Spend, return or continue')]),
-    ('Choose a damage plan', 'Skill types, chains and a named character.',
-     [('builds', 'Builds', 'Trigger and payoff checklist'), ('builds/barbarian', 'Barbarian build', 'Two reported routes'),
-      ('ru/builds', 'Билды на русском', 'Типы навыков и цепочки')]),
-    ('Play with friends', 'Online and same-PC fan mods are separate projects.',
-     [('co-op', 'Co-op', 'Online or local route'), ('mods', 'Mods', 'Loaders and versions')]),
-    ('Finish the winter event', 'A hidden five-colour task, separate from normal progress.',
-     [('bumble-crystal-order', 'Bumble crystal order', 'Circles and Christmas Portal')]),
+    ('Tier List & Characters', 'Rank all 23 Void Hunters and check every unlock condition.',
+     [
+         ('tier-list', 'Character Tier List', 'S to C tier for 1.0+'),
+         ('characters', 'All 23 Characters', 'Searchable unlock table'),
+         ('beginners-guide', 'Beginner Guide', 'First 30 minutes & Skill Tree'),
+     ]),
+    ('Builds & Loadouts', 'Ready-to-copy 1.0+ setups, Multicrit rules, and skill chains.',
+     [
+         ('builds', 'Builds Overview', 'Meta engines & Multicrit >100%'),
+         ('builds/barbarian', 'Barbarian Build', 'Bleed & Holy Strike routes'),
+         ('builds/necromancer', 'Necromancer Build', 'Chaos Beam & Summons'),
+         ('builds/monkey-king', 'Monkey King Build', 'Bomb & Bleed-to-Poison'),
+         ('ru/builds', 'Билды на русском', 'Связки навыков и термины'),
+     ]),
+    ('Runes, Weapons & Endgame', 'Multiplicative runes, Relic powers, portals, and Titan Hunt.',
+     [
+         ('runes', 'Runes & 10 Runic Power', 'All 83 runes searchable'),
+         ('titan-hunt', 'Titan Hunt & 72 Powers', '5 Sigils, Void King & buffs'),
+         ('portals', 'Portals (Red vs Yellow)', 'Overlord, Endless & secret portals'),
+         ('artifact-power', 'Artifact Power', '4 weapons, Prestige 70 & Relic Tier'),
+     ]),
+    ('Co-op, Mods & Events', 'Windows fan co-op plugins, mod loaders, and the winter secret.',
+     [
+         ('co-op', 'Co-op Guide', 'Online & local fan mods'),
+         ('mods', 'Mods & Loaders', 'BepInEx 6 vs MelonLoader'),
+         ('bumble-crystal-order', 'Bumble Crystal Order', '5 Winter Sigils & Christmas Portal'),
+     ]),
 ]
 FAQ = [
-    ('Is Soulstone Survivors single-player?', 'Steam lists the base game as single-player. On Windows, fan mods add separate online and same-PC co-op routes; they are not official multiplayer support.', 'co-op/', 'Co-op choices'),
-    ('Do the co-op mods work with the current game?', 'Each author documents one game version: the online README targets 1.5.3.2 and the local README was tested on 1.5d2. Match the version and loader before installing, and keep a backup.', 'mods/', 'Mod compatibility'),
-    ('What is the Bumble crystal order?', 'Activate the five winter circles in red, blue, yellow, green, purple order. Kill a boss that drops the matching colour of major Soulstone inside its circle; standing in the circle is not enough.', 'bumble-crystal-order/', 'Crystal order'),
-    ('Is there a Soulstone Survivors tier list?', 'Not here. The sources we checked do not establish a tested ranking for every character and mode, so we publish a build checklist and a Barbarian comparison instead.', 'builds/', 'Build checklist'),
-    ('What should I do first as a new player?', 'Use early runs for permanent upgrades and one damage plan you can describe. After a clear, decide whether you need a safe return to spend resources or a harder continuation.', 'beginners-guide/', 'Beginner guide'),
-    ('Is Soulstone Survivors on console or Switch?', 'Steam lists Windows, macOS and Linux. The official site links PS5 and Xbox Series versions; the links we checked do not list Nintendo Switch, which is not a promise that a port will never happen.', 'beginners-guide/', 'Start here'),
-    ('Is there a Russian build guide?', 'Yes. The Russian page explains skill types, chains and replacements for builds; English skill names are kept so you can compare the source text.', 'ru/builds/', 'Билды на русском'),
+    ('Who are the best characters in Soulstone Survivors 1.0+?', 'Arcane Weaver, Elementalist, Pyromancer, Spellblade, Death Knight, and Blacksmith sit at S-tier for High-Curse, Overlord, and Titan Hunt clears.', 'tier-list/', 'Full 23-character tier list'),
+    ('How do you get all 10 Runic Power?', 'Unlock 5 Runic Power in the global Skill Tree and 5 more from achievements: Curse VI on Scorching Valley, Overlord Cycle 3, 600 Lords of the Void, 500,000 kills, and a sub-8-minute clear.', 'runes/', 'Runes & 10 Runic Power'),
+    ('Should I take the Red Portal or Yellow Portal?', 'Enter the Red Portal (under 13 minutes) for Overlord Mode boss scaling and Chaoswalker/Runic Power unlocks, the Yellow Portal (under 15 minutes) for Endless enemy density and Legionnaire, or the Blue Portal to bank materials safely.', 'portals/', 'All 8 portals compared'),
+    ('How do you unlock Artifact Power?', 'Craft all four base weapons for that character, reach Prestige Level 70, and upgrade the weapon to Relic Tier at the Blacksmith.', 'artifact-power/', 'Artifact Power guide'),
+    ('Does Soulstone Survivors have multiplayer or co-op?', 'The base game is single-player. On Windows PC, fan mods add separate online (gskolber) and same-PC local (robertojun22) co-op routes.', 'co-op/', 'Co-op mod guide'),
+    ('What is the Bumble crystal order on Frozen Wastelands?', 'Activate the five Winter Sigils in Red → Blue → Yellow → Green → Purple order by killing the matching Soulstone boss inside each circle, then take the green Christmas Portal below the Red sigil.', 'bumble-crystal-order/', 'Bumble crystal order'),
+    ('Are there any Soulstone Survivors redeem codes?', 'No. Soulstone Survivors does not have an in-game promo or redeem code system; all characters, weapons, and runes unlock through gameplay milestones and the Skill Tree.', 'characters/', 'Character unlock table'),
+    ('Is Soulstone Survivors on PS5, Xbox, or Nintendo Switch?', 'Steam lists Windows, macOS, and Linux, and the official website links PS5 and Xbox Series versions. Nintendo Switch is not listed among the official store links.', 'beginners-guide/', 'Beginner guide'),
 ]
 FAQ_QUESTIONS = [q for q, _, _, _ in FAQ]

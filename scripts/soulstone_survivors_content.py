@@ -1,58 +1,299 @@
-"""Editorial task content; source/version limits are part of the published answer."""
-P='/soulstone-survivors/'
-S={
- 'store':('https://store.steampowered.com/app/2066020/Soulstone_Survivors/','Steam · Game Smithing','Store checked 2 November 2026; product facts, not a build benchmark.'),
- 'official':('https://soulstonesurvivors.com/','Game Smithing · Official game website','Official screenshots and platform links; image capture build not supplied.'),
- 'online':('https://github.com/gskolber/soulstone-survivors-coop','GitHub · gskolber/Soulstone Coop','README checked 2 November 2026. Author reports two-person Steam testing; larger groups only tested on one PC. Demo image shows mod 0.9.2, not a new playtest.'),
- 'local':('https://github.com/robertojun22/Soulstone-Coop','GitHub · robertojun22/Soulstone-Coop','Local-mod README 1.3.0; do not mix its filenames with a different release.'),
- 'better':('https://www.nexusmods.com/soulstonesurvivors/mods/1','Nexus Mods · BetterSoulstone','Author description checked 2 November 2026; MelonLoader 0.7.x. Compatibility claims are the author’s, not tested here.'),
- 'tweaks':('https://github.com/Leyren/Soulstone-Survivors-Tweaks-And-Cheats','GitHub · Leyren/Soulstone Tweaks','Author targets Early Access 0.11.038a on Windows; current-game compatibility unverified.'),
- 'chain':('https://www.reddit.com/r/SoulstoneSurvivors/comments/1cu7fov/general_build_guide_this_game_is_easy_if_you_do/','Reddit · FreqRL','Historical May 2024 build explanation; examples are not a current balance ranking.'),
- 'barb':('https://yekpeak.com/soulstone-survivors-barbarian-build-guide/','Yekpeak · Barbarian build','Article first published October 2024; displayed update 25 October 2026 does not establish a new test for every paragraph.'),
- 'weapon':('https://steamcommunity.com/app/2066020/discussions/0/603037248743589427/','Steam Community · Prayer / Mokkun','30 July 2025: one question and one accepted community loadout; not a comparative benchmark.'),
- 'beginner':('https://progameguides.com/soulstone-survivors/soulstone-survivors-tips-beginners-guide/','Pro Game Guides · Nebojša Prijić','20 June 2025 beginner guide; recommendations are third-party advice.'),
- 'winter':('https://steamcommunity.com/sharedfiles/filedetails/?id=2904998178','Steam Community · Carmen','Winterfall guide updated 18 June 2025; source contains older and revised thresholds, so read achievement text in your installed game.'),
- 'circles':('https://www.reddit.com/r/SoulstoneSurvivors/comments/1xgvm7y/what_is_this_thing_and_how_to_activate_it/','Reddit · Actual-You-6858 and replies','Read 2 November 2026; page showed 6d ago. One question, several replies; not multiple independent reports.'),
+"""Editorial task content for existing Soulstone Survivors pages (original TDK/H1/URL preserved)."""
+from soulstone_buquan_pages import chip, comp_card, icon_img
+
+P = '/soulstone-survivors/'
+S = {
+    'store': ('https://store.steampowered.com/app/2066020/Soulstone_Survivors/', 'Steam · Game Smithing', 'Product facts.'),
+    'official': ('https://soulstonesurvivors.com/', 'Game Smithing · Official game website', 'Official screenshots and platform links.'),
+    'online': ('https://github.com/gskolber/soulstone-survivors-coop', 'GitHub · gskolber/Soulstone Coop', 'Online co-op mod.'),
+    'local': ('https://github.com/robertojun22/Soulstone-Coop', 'GitHub · robertojun22/Soulstone-Coop', 'Local co-op mod.'),
+    'better': ('https://www.nexusmods.com/soulstonesurvivors/mods/1', 'Nexus Mods · BetterSoulstone', 'HUD mod.'),
+    'tweaks': ('https://github.com/Leyren/Soulstone-Survivors-Tweaks-And-Cheats', 'GitHub · Leyren/Soulstone Tweaks', 'Legacy tweaks mod.'),
 }
-def r(k):return '{{'+k+'}}'
-def para(t):return '<p>'+t+'</p>'
-def ul(xs):return '<ul>'+''.join('<li>'+x+'</li>'for x in xs)+'</ul>'
-def ol(xs):return '<ol>'+''.join('<li>'+x+'</li>'for x in xs)+'</ol>'
-def table(head,rows):return '<div class="table-wrap" role="region" aria-label="Comparison table; scroll horizontally" tabindex="0"><table><thead><tr>'+''.join('<th scope="col">'+x+'</th>'for x in head)+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+x+'</td>'for x in row)+'</tr>'for row in rows)+'</tbody></table></div>'
-PAGES=[
-dict(slug='co-op',id='SS05',title='Soulstone Survivors Co-op: Online and Local Mods',h1='Choose online or local co-op',desc='Compare Soulstone Survivors single-player support, online and local fan mods, installation requirements, joining steps and known limits.',image='coop',sources=['store','online','local'],answer='The base game lists single-player. On Windows, fan mods offer separate online and same-PC routes. Choose by where your friends play, then match the author’s game and mod versions; this is not official multiplayer support.',sections=[
- ('choose','Which route fits your group?',table(['Your setup','Route','Check before installing'],[['Separate Windows PCs','gskolber online mod','README targets game 1.5.3.2; everyone needs the same mod version.'],['One Windows PC','robertojun22 local mod','README tested game 1.5d2; each extra player needs a controller.'],['Console, Mac or Linux','No supported mod route established here','Do not apply Windows loader instructions to another platform.']])+para('The online author advertises up to eight players but reports real Steam testing with two; larger groups were tested only on one PC. Treat the capacity as an experimental limit, not eight-player stability evidence.'+r('online')+r('local'))),
- ('online','Online: install, invite, then start',para('Use the <a href="https://github.com/gskolber/soulstone-survivors-coop/releases" target="_blank" rel="noopener noreferrer">GitHub · author’s Releases ↗</a> alongside these checks. The page is an external download destination, not our mirror.')+ol(['Close the game. Back up your saves and note any loader already installed. Match the release instructions to your game version.','In Steam, open Manage → Browse local files. Extract the author’s package so winhttp.dll and BepInEx sit beside Soulstone Survivors.exe.','Start through Steam and allow initial loader preparation. A Co-op tab indicates that the plugin loaded.','Host sends a Steam invite; guest accepts. If that fails, use the author’s invite-code route. Host chooses the map and starts Fight.'])+para('The README distinguishes Steam relay invitations from direct IP. Start with Steam invitations rather than changing router settings for an unrelated connection method.'+r('online'))),
- ('local','Same PC: controllers and package choice',para('The local author’s README 1.3.0 distinguishes a full “completo” package from a mod-only package for an existing BepInEx installation. Do not stack two full packages. Close the game, extract the selected package into its folder and connect one controller per extra player; one keyboard/mouse counts as one player. First launch prepares libraries and can appear frozen for 1–3 minutes.'+r('local'))+para('Open the author’s <a href="https://github.com/robertojun22/Soulstone-Coop" target="_blank" rel="noopener noreferrer">GitHub · local-mod instructions ↗</a> for the controls belonging to the downloaded version. This guide does not turn a local mod into online play.')),
- ('limits','Before trusting a long run',para('Online rejoining does not preserve a run by default; Crusade is unsupported, and leaving as host ends the group’s run. The author also notes missing partner aura/channel visuals. An absent effect on the guest’s screen is not enough to diagnose lost damage.'+r('online'))+para('For rollback, remove only the files installed by that package, following its uninstall list. If a loader was already shared with another plugin, restore your pre-install folder instead of deleting that shared loader blindly. We have not installed either mod or verified saves, achievements or long-session stability.'))]),
-dict(slug='builds',id='SS02',title='Soulstone Survivors Builds: Skill Chains and Choices',h1='Build around a trigger and a payoff',desc='Plan a Soulstone Survivors build around skill types, a damage source and supporting effects. Check prerequisites, missing skills and version limits.',image='skills',sources=['chain','store'],answer='Choose one damage plan, then make the rest of your slots help it happen more often or keep you alive. A fast utility skill and a slower heavy hitter can work together through a compatible skill chain; six individually attractive skills may not form that route.',sections=[
- ('plan','A build checklist before the next pick',table(['Question','Choose','Change course when'],[['What delivers the damage?','Name one skill or status package as the core.','You cannot explain what an offered upgrade improves.'],['What enables it?','Check the primary skill type and the chain power you actually have.','The required skill or chain has not appeared.'],['What keeps the run alive?','Leave room for movement, protection or recovery appropriate to the run.','You die while waiting for the damage setup.'],['What is the goal?','First clear, farming and deeper progression need separate success criteria.','A slower safe clear would finish your unlock, but you keep chasing a damage screenshot.']])+para('This checklist is our decision framework, not an official tier list. The historical FreqRL example combines quick Swing skills with Arcane Beam using a Swing-to-Arcane chain. Its particular power and damage values must be checked against your installed version.'+r('chain'))),
- ('order','Build in an order you can recover from',ol(['Read your weapon’s starting skill and available types. Pick a damage identity before spending every reroll.','Take an early skill that can clear waves now. Mark the additional type or effect needed for your intended chain.','When the chain or payoff becomes available, read its exact conditions. A matching tag is a candidate, not proof that every condition is satisfied.','Choose upgrades that improve your actual core: repeated triggers, effect application or a damage multiplier it uses. Keep a survival option if enemies are already reaching you.','At the end of the run, compare which skills dealt damage with when you became unsafe. Change one weak link rather than replacing all six slots at once.'])),
- ('pivot','When the planned skill does not arrive',para('Keep a working early damage skill until its replacement is available. If several slots already share a useful type, choose a payoff compatible with those slots instead of throwing away all of them for one rare offer. If no enabling power appears, play a straightforward first-clear route and use the run for permanent progress. These are fallback decisions, not guarantees about the random offer pool.')+para('FreqRL’s historical model uses quick support skills to trigger a slower damaging skill. Use that relationship as a testable idea; do not copy its 2024 cooldowns or assume the same combination is the current fastest build.'+r('chain'))),
- ('scope','What this guide does not rank',para('The store describes a large skill and weapon space, not one universal best setup. A complete current character ranking would require mode, unlock and version comparisons that are not established by these sources. For a concrete starting point, use the Barbarian route below and distinguish its two source dates.'+r('store')))]),
-dict(slug='builds/barbarian',id='SS06',title='Soulstone Survivors Barbarian Build: Two Routes',h1='Choose a Barbarian route by your weapon',desc='Compare a reported Barbarian bleed build with a 2025 community weapon setup, including named skills, prerequisites, substitutions and version limits.',image='runes',sources=['barb','weapon','official'],answer='If you have Bloodgod’s Legacy, the historical bleed route is a concrete starting template. A separate July 2025 community answer offers a different weapon-oriented loadout. Match your weapon and unlocks first; these reports do not establish a universal current best build.',sections=[
- ('bleed','Bloodgod’s Legacy: reported bleed template',para('Yekpeak’s source pairs Bloodgod’s Legacy with Bladestorm, Flurry, Bloody Saw, Heavy Strike, On Guard and Ground Slam. Its rune list is Executioner, Glass Cannon, Decapitator and Pulse of Agony. The article credits repeated Bleed application and sustain for its reported Red Portal 6 run.'+r('barb'))+para('Use the template as a role checklist: frequent application, complementary attacks and a way to survive close range. Inspect the current descriptions before selecting the historical runes. A displayed article update is not proof that the entire loadout was retested on your build.')),
- ('weapon','The July 2025 alternative',para('Mokkun’s accepted answer to Prayer lists Battle Shout, Beacon of Light, Scent of Blood, Heartrending Strike, Double Strike and Armor Shatter. It names Endless Refill, Reroll Mastery and Skill Affinity Holy for setup, with Divine Legacy, Battle Prowess, Synergetic and Multicast Mastery.'+r('weapon'))+para('That answer responds to the “new weapon” question without naming the weapon in the visible answer. Check your weapon’s available skills before copying it; do not present this as a confirmed loadout for an inferred weapon name. It is one community response, not a ranked comparison.')),
- ('choose','Which should you try first?',table(['Your position','Practical next step','Avoid'],[['Bloodgod’s Legacy and the listed skills available','Try the bleed roles, then inspect the end-run damage split.','Adding unrelated elemental effects just because the offer is rare.'],['Following the 2025 weapon answer','Confirm Beacon of Light can be offered with your chosen setup.','Assuming the source names an exact weapon it does not name.'],['Missing a listed rune or skill','Keep a functioning attack and choose a substitute with the same job.','Calling a substitute an equivalent tested build.'],['Dying before your setup forms','Choose survival or reduce the challenge while learning the route.','Treating Glass Cannon as a mandatory choice for every account.']])+para('The rune screenshot below shows a Barbarian preset in the official promotional UI. It is not proof that either community setup is equipped or optimal.'+r('official'))),
- ('limits','Record the result before changing the build',para('Keep the weapon, mode and Curse setting with your notes. Record whether a listed skill was missing, whether the damage core assembled and what killed the run. This separates a failed setup from a positioning problem. We did not play these builds; reported clear results belong to the source authors.'))]),
-dict(slug='beginners-guide',id='SS07',title='Soulstone Survivors Beginner Guide: Progression',h1='Turn your first runs into permanent progress',desc='Start Soulstone Survivors with a clear progression loop: permanent upgrades, focused skill choices, weapon checks and decisions after your first clear.',image='tree',sources=['beginner','store','official'],answer='Use early runs to fund permanent upgrades and learn one focused damage plan. After a clear, choose whether you need a safe return to spend resources or a harder continuation; you do not have to push a deeper mode every time.',sections=[
- ('loop','Separate permanent progress from one run',table(['Where you are','Do this next','Why'],[['Before Fight','Inspect the character, starting weapon, runes and available permanent upgrades.','Know which part of the next build is already unlocked.'],['During a run','Collect experience, dodge dangerous areas and take upgrades that help your actual skills.','A random collection of effects is harder to improve coherently.'],['After a run','Spend resources on relevant permanent growth and review weapon options.','A failed attempt can still expand the next attempt’s options.']])+para('The official game distinguishes characters, weapons and a skill tree; the 2025 beginner source recommends combining permanent growth with focused skill choices. We turn those systems into this order, rather than prescribing an unverified fastest unlock route.'+r('store')+r('beginner'))),
- ('spend','What to inspect before spending',ol(['Open the global Skill Tree and read affordable nodes that solve a present problem. Distinguish account-wide effects from a particular character’s progression.','Check the weapon screen for requirements and materials. A weapon is useful when its skill and bonuses fit the route you want to try, not merely because it is new.','Review the runes you actually own. Copying a guide that depends on a locked rune can hide the reason its skills work.','Keep enough information to compare runs: character, weapon, mode, Curse setting and the main skill.']),para('The official skill-tree screenshot documents the interface, not a recommended node path. Its displayed counts and values are promotional-state data; use your own game’s text.'+r('official'))),
- ('first-clear','Pick a first-clear goal',para('Aim to finish a run with a damage core you can describe. Start on a difficulty where you can learn enemy warning areas and keep a route through the crowd. When you repeatedly reach the same boss safely, increase one challenge at a time. If you keep dying before the build forms, permanent upgrades and a simpler setup are more useful than copying a late-game damage record.')+para('For skill-slot decisions, use the build checklist. For the Frozen Wastelands circles, use the separate Bumble route; that is a hidden-task procedure, not a requirement for every normal clear.')),
- ('portals','At the portals: choose by your next task',para('Read each portal label and decide whether you are banking progress or continuing into a mode with different demands. Choose a normal return when your purpose is spending materials or changing equipment. Choose a continuation when your current setup is stable and that mode advances the unlock you need. We do not attach a universal time threshold to all versions or modes.')+para('The 2025 beginner recommendations are useful context, but their character preferences are not a current strength ranking. The right next step depends on your unlocks and the task you are completing.'+r('beginner')))]),
-dict(slug='mods',id='SS11',title='Soulstone Survivors Mods: Loaders and Compatibility',h1='Choose the mod before choosing the loader',desc='Separate Soulstone Survivors online co-op, same-PC co-op, HUD tools and older tweaks by author, loader requirements and documented game version.',image='coop',sources=['online','local','better','tweaks'],answer='Online co-op, same-PC co-op and HUD plugins are different projects. Check the author, game version and loader for the one you need. A BepInEx package and a MelonLoader plugin are not interchangeable installation instructions.',sections=[
- ('choose','A compatibility-first shortlist',table(['Task','Project / author','Documented requirement','Decision'],[['Friends on different PCs','Soulstone Coop / gskolber','BepInEx 6 IL2CPP; README game 1.5.3.2','Follow its online release and matching-version rule.'],['Several players at one PC','Soulstone-Coop / robertojun22','BepInEx 6 IL2CPP; README tested 1.5d2','Choose full package or plugin-only according to your folder.'],['Damage meter and live stats','BetterSoulstone / Nexus author','MelonLoader 0.7.x','Use the author’s Mods-folder instructions.'],['Old cheat/tweak controls','Soulstone Tweaks / Leyren','EA 0.11.038a; BepInEx 6','Historical option; current compatibility unverified.']])+para('The first two rows are separate co-op implementations, despite their similar names. The screenshot illustrates gskolber’s Co-op panel only; it is not the local mod or BetterSoulstone.'+r('online')+r('local')+r('better')+r('tweaks'))),
- ('install','Before changing the game folder',ol(['Record the installed game version and make a backup of saves and the current modded folder.','Open the original author’s page. Check whether the package includes a loader or assumes one is already present.','Install one selected project according to its own release instructions. Do not mix loader files from unrelated guides.','Launch and verify the expected menu or HUD before adding anything else. Keep a list of the files you added.'])+para('See the <a href="'+P+'co-op/">co-op guide</a> for online joining and local-controller decisions. For HUD installation, use <a href="https://www.nexusmods.com/soulstonesurvivors/mods/1" target="_blank" rel="noopener noreferrer">Nexus Mods · BetterSoulstone ↗</a>. Its author places BetterSoulstone.dll under the game’s Mods folder after MelonLoader setup.'+r('better'))),
- ('rollback','A rollback that preserves other mods',para('If the expected menu never appears, confirm version, loader and directory first. Revert to the recorded pre-install state before trying a different loader. When several plugins share one loader, deleting its entire folder can remove all of them. Prefer your backup over guessing which shared files belong to which package.')+para('The old Leyren project explicitly targets an Early Access version. Its public source availability does not establish compatibility with the current game.'+r('tweaks'))),
- ('trainers','Why a trainer is a separate check',para('A trainer modifies a running game through its own application; it is not a replacement for the loader named by a plugin. We have not established a comparative current-version trainer test, nor downloaded or scanned the executables. Do not interpret a provider’s “active” badge as our compatibility or safety verification. This page therefore offers loader decisions, not a tested trainer ranking.'))]),
-dict(slug='ru/builds',id='SS12',lang='ru',title='Soulstone Survivors: билды',h1='Собирайте билд вокруг связки навыков',desc='Навыки и цепочки, замены и ограничения старых билдов Soulstone Survivors.',image='skills',sources=['chain','store'],answer='Сначала выберите основной источник урона, затем — навыки, которые помогают ему срабатывать или позволяют пережить бой. Быстрый вспомогательный навык и более медленный сильный удар могут работать через подходящую цепочку. Проверяйте её условия в своей версии игры.',sections=[
- ('terms','Какие слова проверять в описании',table(['Термин в источнике','Что искать','Зачем'],[['Skill type','Тип навыка, например Swing или Arcane','Для цепочки важны конкретные категории, а не только похожая анимация.'],['Skill chain','Условие срабатывания связанного навыка','Совпадение типа ещё не подтверждает выполнение всех условий.'],['Core damage','Основной источник урона','Помогает понять, какое усиление действительно нужно.'],['Support','Поддержка, наложение эффекта или защита','Не каждый слот обязан быть самостоятельным источником большого урона.']])+para('Английские названия здесь помогают сверить исходное описание; это не утверждение о точном тексте каждого русского перевода. Исторический пример FreqRL связывает быстрые Swing-навыки с Arcane Beam через Swing-to-Arcane. Это материал мая 2024 года, а не проверенный рейтинг актуального патча.'+r('chain'))),
- ('route','Порядок выбора',ol(['Посмотрите стартовый навык оружия и доступные типы. Выберите, чем будете наносить основной урон.','Возьмите рабочий навык для первых волн. Не расходуйте все перебросы ради комбинации, которая ещё не может работать.','Когда появится нужная цепочка, прочитайте её условия. Сравните их с уже выбранными навыками.','Усиливайте реальную основу: частоту полезных срабатываний, наложение нужного эффекта или подходящий множитель.','Оставьте решение для выживания. Если билд собирается слишком поздно, снизьте сложность или выберите более простой маршрут.'])),
- ('replace','Если нужный навык не выпал',para('Не убирайте единственный рабочий источник урона до появления замены. Сначала ищите навык с той же ролью и совместимым типом. Если связка не сложилась, используйте попытку для постоянного прогресса вместо того, чтобы называть неполную комбинацию готовым билдом.')+para('Для Барбара есть отдельный <a href="'+P+'builds/barbarian/" lang="en">разбор двух маршрутов на английском</a>: исторический Bleed-билд и ответ игрока 2025 года. Они имеют разные предпосылки; не смешивайте их списки как одну протестированную сборку.')),
- ('limits','Версия и цель важнее общего места в рейтинге',para('Сохраняйте вместе с результатом оружие, режим, проклятия и недостающие навыки. Успешная первая победа, фарм и глубокое прохождение — разные задачи. Официальный магазин подтверждает разнообразие навыков и оружия, но не публикует универсального победителя.'+r('store'))+para('Это руководство по выбору и проверке связки. Мы не проводили игровые тесты и не переносим числовые значения из старого поста в текущую версию. Для обсуждения укажите версию, цель и полный набор навыков — иначе сравнение чужого результата с вашим будет неполным.'))]),
-dict(slug='bumble-crystal-order',id='SSX01',title='Soulstone Survivors Bumble: Crystal Order Guide',h1='Activate the Winter Sigils in crystal order',desc='Follow the Soulstone Survivors Bumble crystal order, position bosses inside Winter Sigils and check why a circle or Christmas Portal did not activate.',image='snow',sources=['winter','circles','official'],answer='Start directly in The Frozen Wastelands and activate the Winter Sigils in red → blue → yellow → green → purple order. Kill a boss dropping that colour of major Soulstone inside the matching circle. Standing in a circle while a boss dies elsewhere does not complete it.',sections=[
- ('order','The route through the five circles',table(['Step','Colour','Position reported by Carmen'],[['1','Red','Bottom right'],['2','Blue','Centre left'],['3','Yellow','Top right'],['4','Green','Bottom centre'],['5','Purple','Top centre']])+para('Carmen’s guide describes bosses dropping the corresponding major Soulstones and a sigil changing from grey to its colour when activated. Keep the colour sequence with you; minor Soulstones are not the five-colour trigger.'+r('winter'))),
- ('position','Position first, then deal the killing damage',ol(['Select The Frozen Wastelands at the start of the run. Carmen distinguishes starting on this map from arriving through an Endless portal.','Find the next circle before the relevant boss is almost dead. Move so the boss enters it.','Finish the boss inside the matching circle and check that the sigil lights. Continue only after confirming the visible change.','After all five light, look below the red circle for the separate green Christmas Portal, rather than automatically taking a central continuation portal.'])+para('A recent player question received advice to position before a high-damage build instantly kills the boss. The asker reported that it helped; that is one player’s feedback, not a new mechanics test.'+r('circles'))),
- ('missed','If nothing happens',table(['What you see','Check next'],[['A circle remains grey','Was the boss inside it when it died, and did it drop the matching colour?'],['The next wave arrived before an old boss died','Track the Soulstone colour rather than assuming kill order equals spawn order.'],['Bosses die before reaching the circle','Avoid further automatic damage upgrades while positioning; use a more controllable setup on the next attempt.'],['No Winter Sigils after entering another mode','Start a fresh run directly on the winter map before assuming the event is unavailable.'],['All five lit but no expected central portal','Check the separate Christmas Portal position below the red sigil.']])+para('The frozen skill-selection screenshot provides map context only; it does not show an activated circle or certify any step. The procedure comes from the cited written reports.')),
- ('thresholds','Do not copy the old Curse thresholds blindly',para('The guide contains old 25/34 references alongside a revised Medium/Hard section reporting 13/24. Treat those as conflicting historical text, then check the achievement requirements in your installed game. This page promises the activation route, not a current guarantee of all three achievements in one attempt. The source describes the event as permanent, while older introduction text refers to its original holiday window.'+r('winter')))])
+
+
+def para(t):
+    return '<p>' + t + '</p>'
+
+
+def ul(xs):
+    return '<ul>' + ''.join('<li>' + x + '</li>' for x in xs) + '</ul>'
+
+
+def ol(xs):
+    return '<ol>' + ''.join('<li>' + x + '</li>' for x in xs) + '</ol>'
+
+
+def table(head, rows):
+    return (
+        '<div class="table-wrap" role="region" aria-label="Comparison table; scroll horizontally" tabindex="0">'
+        '<table><thead><tr>' + ''.join('<th scope="col">' + x + '</th>' for x in head) + '</tr></thead><tbody>'
+        + ''.join('<tr>' + ''.join('<td>' + x + '</td>' for x in row) + '</tr>' for row in rows)
+        + '</tbody></table></div>'
+    )
+
+
+BARB_LOADOUT = (
+    '<div class="loadout">'
+    f'<div class="loadout-head">{icon_img("char-barbarian.webp", "The Barbarian", 64, "avatar")}<div>'
+    '<h2>Bloodgod’s Legacy Bleed Barbarian (1.0+)</h2>'
+    '<p class="loadout-sub">Weapon: <strong>Bloodgod’s Legacy</strong> · Role: Close-Range Bleed &amp; Sustain · Alternative: Holy Strike Route</p>'
+    '</div></div>'
+    '<div class="loadout-group"><span class="loadout-label">Bleed Route Skills (6 Slots)</span><div class="chip-row">'
+    + chip('skill-bladestorm.webp', 'Bladestorm', 'AoE Bleed')
+    + chip('skill-flurry.webp', 'Flurry', 'Fast Hits')
+    + chip('skill-bloody-saw.webp', 'Bloody Saw', 'Bleed Payoff')
+    + chip('skill-heavy-strike.webp', 'Heavy Strike', 'Single Target')
+    + chip('skill-on-guard.webp', 'On Guard', 'Survivability')
+    + chip('skill-ground-slam.webp', 'Ground Slam', 'Crowd Control')
+    + '</div></div>'
+    '<div class="loadout-group"><span class="loadout-label">Recommended Runes</span><div class="chip-row">'
+    + chip('rune-executioner.webp', 'Executioner', '2 Power')
+    + chip('rune-glass-cannon.webp', 'Glass Cannon', '3 Power')
+    + chip('rune-decapitator.webp', 'Decapitator', '2 Power')
+    + chip('rune-dash-mastery.webp', 'Dash Mastery', '2 Power')
+    + chip('rune-weapon-expert.webp', 'Weapon Expert', '0 Power')
+    + chip('rune-reroll-mastery.webp', 'Reroll Mastery', '0 Power')
+    + '</div></div></div>'
+)
+
+BUILDS_OVERVIEW_CARDS = (
+    '<div class="component-grid">'
+    + comp_card('char-barbarian.webp', 'Barbarian — Bleed / Holy Strike', f'Bladestorm + Flurry + Bloody Saw + Heavy Strike, or Battle Shout + Beacon of Light. <a href="{P}builds/barbarian/">Open Barbarian build →</a>')
+    + comp_card('char-necromancer.webp', 'Necromancer — Chaos Beam & Summons', f'Grimtalon’s Scourge with Arcane Beam, Magic Missiles, Murder of Crows and Chaos Golem. <a href="{P}builds/necromancer/">Open Necromancer build →</a>')
+    + comp_card('char-monkey-king.webp', 'Monkey King — Bomb & Bleed-to-Poison', f'Trickster’s Boomstick with Gunpowder Strike, Bomb Barrage, Whirling Defense and Armor Shatter. <a href="{P}builds/monkey-king/">Open Monkey King build →</a>')
+    + comp_card('char-elementalist.webp', 'Elementalist / Arcane Weaver — Beam Melter', f'Stack Arcane Beam, Light Beam and Lightning Beam with Cast Frequency and Multicast. <a href="{P}tier-list/">See full 23-character tier list →</a>')
+    + '</div>'
+)
+
+BEGINNER_TOP_STEPS = '<ol class="compact-steps">' + ''.join('<li>' + x + '</li>' for x in [
+    'Start with <strong>Barbarian</strong> and clear Void Fields to bank early Soulstones.',
+    f'Upgrade Skill Tree health, cast frequency, and all 5 <strong>Runic Power</strong> nodes (<a href="{P}runes/">Runes</a>).',
+    'Focus 1–2 matching skill types per run and banish unrelated status effects.',
+    f'Craft all 4 weapons and hit Prestige 70 for <a href="{P}artifact-power/">Artifact Power</a>.',
+    f'Use <strong>Blue</strong> to bank, <strong>Red</strong> (&lt;13m) for Overlord, or <strong>Yellow</strong> (&lt;15m) for Endless (<a href="{P}portals/">Portals</a>).',
+]) + '</ol>'
+
+
+PAGES = [
+    dict(
+        slug='co-op',
+        id='SS05',
+        format='platform',
+        title='Soulstone Survivors Co-op: Online and Local Mods',
+        h1='Choose online or local co-op',
+        desc='Compare Soulstone Survivors single-player support, online and local fan mods, installation requirements, joining steps and known limits.',
+        image='coop',
+        answer='Soulstone Survivors is single-player in the base game. On Windows PC, two separate fan mods add either online co-op (gskolber) or same-PC local co-op (robertojun22). Pick the mod that matches where your friends play, then match your installed game version to that release.',
+        sections=[
+            ('choose', 'Which route fits your group?', table(
+                ['Your Setup', 'Mod Project', 'Requirements & Version Notes'],
+                [
+                    ['Separate Windows PCs', 'Soulstone Coop (gskolber)', 'BepInEx 6 IL2CPP; README targets game 1.5.3.2. Everyone needs the exact same mod version.'],
+                    ['One Windows PC', 'Soulstone-Coop (robertojun22)', 'BepInEx 6 IL2CPP; README tested on 1.5d2. Connect one controller per extra player.'],
+                    ['PS5, Xbox, macOS or Linux', 'Single-player only', 'Windows BepInEx loader packages do not apply to consoles or non-Windows builds.'],
+                ]
+            ) + para('The online mod supports up to 8 players in code, with two-player Steam sessions being the primary real-world setup. Keep backups of your save folder before installing either plugin.')),
+            ('online', 'Online Co-op Installation & Joining', para('Download the latest release from <a href="https://github.com/gskolber/soulstone-survivors-coop/releases" target="_blank" rel="noopener noreferrer">GitHub · gskolber Releases ↗</a> and follow these steps:') + ol([
+                'Close the game, back up your saves, and confirm the release matches your installed Steam game version.',
+                'In Steam, open Manage → Browse local files. Extract the archive so winhttp.dll and the BepInEx folder sit next to Soulstone Survivors.exe.',
+                'Launch through Steam and allow the first-time BepInEx initialization to finish. A Co-op tab confirms the plugin loaded.',
+                'The host sends a Steam invite (or uses the invite-code option if Steam relay fails), picks the map, and starts the run.',
+            ])),
+            ('local', 'Same-PC Local Co-op Setup', para('Use <a href="https://github.com/robertojun22/Soulstone-Coop" target="_blank" rel="noopener noreferrer">GitHub · robertojun22 Soulstone-Coop ↗</a> for split-controller play on one Windows machine. Choose the full “completo” archive for a clean install, or the plugin-only archive if BepInEx 6 is already present. Never stack two full BepInEx bundles in the same folder. One keyboard/mouse counts as Player 1; each extra player needs a controller. First launch can pause for 1–3 minutes while libraries generate.')),
+            ('limits', 'Known Limits & Clean Uninstall', ul([
+                '<strong>No mid-run rejoin:</strong> Disconnecting online does not rejoin an active match, and the host leaving ends the run for everyone.',
+                '<strong>Crusade mode unsupported:</strong> Stick to standard Void Fields and supported modes when running the online plugin.',
+                '<strong>Missing guest visuals:</strong> Partner aura and channel visuals may not render on guest screens even when damage still registers.',
+                '<strong>Clean rollback:</strong> Remove only the files listed in that mod’s archive, or restore your pre-mod folder backup if you share BepInEx with other plugins. See the <a href="' + P + 'mods/">Mods &amp; Loaders guide</a> for loader conflicts.',
+            ])),
+        ],
+    ),
+    dict(
+        slug='builds',
+        id='SS02',
+        format='other',
+        title='Soulstone Survivors Builds: Skill Chains and Choices',
+        h1='Build around a trigger and a payoff',
+        desc='Plan a Soulstone Survivors build around skill types, a damage source and supporting effects. Check prerequisites, missing skills and version limits.',
+        image='skills',
+        answer='Pick one core damage engine (such as Beams, Bleed-to-Poison Bombs, or Chaos Summons), stack Cast Frequency and Multicast to fire it nonstop, and banish unrelated status effects so level-ups concentrate on your core multipliers.',
+        sections=[
+            ('featured', 'Ready-to-Copy 1.0+ Builds', BUILDS_OVERVIEW_CARDS + para(f'Want to see which characters scale hardest before investing Prestige? Open the <a href="{P}tier-list/">all 23 characters tier list</a> or the <a href="{P}runes/">best runes guide</a>.')),
+            ('order', 'How to Assemble Any High-Curse Build', ol([
+                '<strong>Match your weapon’s starting skill type:</strong> Commit to 1–2 overlapping tags (e.g., Arcane + Chaos, or Bomb + Earth) so every passive buffs multiple slots.',
+                '<strong>Pair fast triggers with heavy payoffs:</strong> Fast low-cooldown skills (like Magic Missiles or Flurry) stack status effects and proc chain powers for slower heavy hitters (like Arcane Beam or Earthquake).',
+                '<strong>Prioritize Cast Frequency and Multicast early:</strong> Faster casts increase both DPS and safety via knockback, stuns, and faster Artifact Power stacks.',
+                '<strong>Banish off-element passives:</strong> Remove status effects you are not scaling so Critical Chance, Area, and Multicast appear reliably.',
+            ])),
+            ('multicrit', 'Crit Chance Over 100% (Multicrit Mechanics)', para('Going above <strong>100% Critical Chance</strong> is not wasted in Soulstone Survivors. Every 100% guarantees a critical tier, and any excess percentage rolls for an additional <strong>Multicrit</strong> multiplier — for example, 140% Crit Chance guarantees a crit on every hit and gives a 40% chance to double-crit. Once your build reaches 100%+ Crit Chance, stack Critical Damage and Multicast alongside it for exponential boss damage.')),
+            ('high-sigil', 'High-Sigil & Melee Survival Checklist', table(
+                ['Problem in High Curse / Titan Hunt', 'Immediate Fix', 'Why It Works'],
+                [
+                    ['Dying to overlapping boss telegraphs', 'Equip Dash Mastery (2 Power) and take Movement Speed early.', 'Mobility beats raw HP in Curse VII and Sigil of the Void arenas.'],
+                    ['Melee damage falls off in deep cycles', 'Shift into status conversion (Bleed-to-Poison, Brittle, or Doom).', 'Status stacks scale multiplicatively with Titanic Powers and Multicast.'],
+                    ['Planned chain skill never appears', 'Keep one reliable wave-clear skill and use Reroll Mastery.', 'Never drop your working early attack before the replacement is locked in.'],
+                    ['Missing survivability on melee heroes', 'Slot On Guard, Earth Shield, or Armor/Block passives.', 'Mitigates chip damage while you stay inside close-range attack distance.'],
+                ]
+            )),
+        ],
+    ),
+    dict(
+        slug='builds/barbarian',
+        id='SS06',
+        format='build',
+        title='Soulstone Survivors Barbarian Build: Two Routes',
+        h1='Choose a Barbarian route by your weapon',
+        desc='Compare a reported Barbarian bleed build with a 2025 community weapon setup, including named skills, prerequisites, substitutions and version limits.',
+        image='runes',
+        answer='Equip <strong>Bloodgod’s Legacy</strong> with <strong>Bladestorm, Flurry, Bloody Saw, Heavy Strike, On Guard, and Ground Slam</strong> for a reliable Bleed and sustain route, or switch to the <strong>Holy Strike</strong> loadout (Battle Shout, Beacon of Light, Scent of Blood, Heartrending Strike, Double Strike, Armor Shatter) when you have Skill Affinity Holy unlocked.',
+        lead_extra=BARB_LOADOUT,
+        sections=[
+            ('bleed', 'Route 1: Bloodgod’s Legacy Bleed Setup', '<div class="component-grid">' + ''.join([
+                comp_card('skill-bladestorm.webp', 'Bladestorm', 'Core spinning AoE that continuously applies Bleed around you while moving.'),
+                comp_card('skill-flurry.webp', 'Flurry', 'High attack-speed Swing trigger that stacks Bleed and procs on-hit passives rapidly.'),
+                comp_card('skill-bloody-saw.webp', 'Bloody Saw', 'Heavy Bleed payoff that shreds elites and Lords of the Void.'),
+                comp_card('skill-heavy-strike.webp', 'Heavy Strike', 'Hard-hitting frontal strike for single-target boss windows.'),
+                comp_card('skill-on-guard.webp', 'On Guard', 'Defensive melee anchor that keeps you alive inside crowded Curse VII waves.'),
+                comp_card('skill-ground-slam.webp', 'Ground Slam', 'Wide Slam stagger that creates breathing room when surrounded.'),
+            ]) + '</div>' + para('Run <strong>Executioner</strong>, <strong>Glass Cannon</strong>, <strong>Decapitator</strong>, and <strong>Dash Mastery</strong> (or Pulse of Agony) alongside <strong>Weapon Expert</strong> and <strong>Reroll Mastery</strong>. Prioritize Cast Frequency, Multicast, Bleed damage, and Area.')),
+            ('weapon', 'Route 2: Holy & Strike Setup', para('If you have <strong>Skill Affinity: Holy</strong> unlocked, pair <strong>Battle Shout, Beacon of Light, Scent of Blood, Heartrending Strike, Double Strike, and Armor Shatter</strong>. Use <strong>Endless Refill</strong>, <strong>Reroll Mastery</strong>, and <strong>Skill Affinity: Holy</strong> in Versatility, with <strong>Divine Legacy</strong>, <strong>Battle Prowess</strong>, <strong>Synergetic</strong>, and <strong>Multicast Mastery</strong> in Tenacity. This route scales rapidly on single targets and keeps high Armor Shatter uptime.')),
+            ('choose', 'Which should you try first?', table(
+                ['Situation', 'Best Adjustment', 'Avoid'],
+                [
+                    ['Missing Bloodgod’s Legacy', 'Use the starter weapon with Bladestorm, Ground Slam, and Armor Shatter.', 'Forcing random elemental spells that do not share Swing/Slam tags.'],
+                    ['Dying early with Glass Cannon', 'Swap Glass Cannon for Dash Mastery or War Tank until Skill Tree HP is maxed.', 'Keeping Glass Cannon equipped before you know boss telegraphs.'],
+                    ['Missing Skill Affinity: Holy', 'Stick to the Bloodgod’s Legacy Bleed route until Paladin Prestige unlocks Holy.', 'Wasting rerolls hunting Beacon of Light when Holy is not in your pool.'],
+                ]
+            ) + para(f'Also check the <a href="{P}builds/necromancer/">Necromancer build</a>, <a href="{P}builds/monkey-king/">Monkey King build</a>, and <a href="{P}runes/">all 83 runes</a>.')),
+        ],
+    ),
+    dict(
+        slug='beginners-guide',
+        id='SS07',
+        format='beginner',
+        title='Soulstone Survivors Beginner Guide: Progression',
+        h1='Turn your first runs into permanent progress',
+        desc='Start Soulstone Survivors with a clear progression loop: permanent upgrades, focused skill choices, weapon checks and decisions after your first clear.',
+        image='tree',
+        answer='Use your first 30 minutes to bank Minor Soulstones, buy global Skill Tree upgrades and Runic Power, and finish clean Void Fields clears with a focused 1–2 element build before pushing high Curses or Overlord cycles.',
+        lead_extra=BEGINNER_TOP_STEPS,
+        sections=[
+            ('loop', 'Core Progression Loop', table(
+                ['Stage', 'What to Do', 'Why It Matters'],
+                [
+                    ['Before Fight', 'Check character weapons, equipped runes, and affordable Skill Tree nodes.', 'Permanent stats and Runic Power carry across every future run.'],
+                    ['During a Run', 'Dodge red ground telegraphs, focus 1–2 skill types, and prioritize Cast Frequency.', 'Focused upgrades scale far faster than six unrelated skills.'],
+                    ['After a Clear', 'Take Blue Portal to spend materials, Red (<13m) for Overlord, or Yellow (<15m) for Endless.', 'Banking early materials speeds up weapon crafting and character unlocks.'],
+                ]
+            )),
+            ('spend', 'What to Upgrade First in the Skill Tree', '<div class="component-grid">' + ''.join([
+                comp_card('rune-reroll-mastery.webp', 'Runic Power & Rerolls', 'Unlock all 5 Skill Tree Runic Power nodes and Banish/Reroll upgrades so builds stay consistent.'),
+                comp_card('ap-icon.webp', 'Weapons & Prestige', f'Craft all 4 weapons on your favorite character and push Prestige 70 for <a href="{P}artifact-power/">Artifact Power</a>.'),
+                comp_card('char-barbarian.webp', 'Early Character Unlocks', f'Unlock Pyromancer, Hound Master, Spellblade, and Sentinel early via simple kill milestones (<a href="{P}characters/">all 23 unlocks</a>).'),
+                comp_card('portal-red.webp', 'Portals & Titan Hunt', f'Use <a href="{P}portals/">Red and Yellow Portals</a> for cycle unlocks, then progress into <a href="{P}titan-hunt/">Titan Hunt</a>.'),
+            ]) + '</div>'),
+            ('mistakes', 'Common Beginner Mistakes', ul([
+                '<strong>Ignoring red telegraph circles:</strong> Moving out of boss AoE zones is always worth pausing DPS for one second.',
+                '<strong>Entering Red/Yellow Portals with a weak build:</strong> If you barely survived the Lords of the Void, take the Blue Portal to keep your materials and upgrade first.',
+                '<strong>Splitting six unrelated elements:</strong> Pick one damage engine from the <a href="' + P + 'builds/">Builds guide</a> so every passive multiplies your whole kit.',
+                '<strong>Chasing Bumble circles too early:</strong> The <a href="' + P + 'bumble-crystal-order/">Frozen Wastelands winter event</a> is an optional secret boss task, not required for normal progression.',
+            ])),
+        ],
+    ),
+    dict(
+        slug='mods',
+        id='SS11',
+        format='platform',
+        title='Soulstone Survivors Mods: Loaders and Compatibility',
+        h1='Choose the mod before choosing the loader',
+        desc='Separate Soulstone Survivors online co-op, same-PC co-op, HUD tools and older tweaks by author, loader requirements and documented game version.',
+        image='coop',
+        answer='Match the mod loader to the specific plugin you want: both co-op mods use <strong>BepInEx 6 IL2CPP</strong>, while HUD tools like <strong>BetterSoulstone</strong> use <strong>MelonLoader 0.7.x</strong>. Do not mix BepInEx and MelonLoader files in the same game folder.',
+        sections=[
+            ('choose', 'Mod & Loader Compatibility Table', table(
+                ['Goal', 'Mod Project', 'Required Loader & Target Version', 'Next Step'],
+                [
+                    ['Online multiplayer (Windows)', 'Soulstone Coop (gskolber)', 'BepInEx 6 IL2CPP · targets 1.5.3.2', f'Follow the <a href="{P}co-op/#online">online co-op setup</a>.'],
+                    ['Same-PC local co-op', 'Soulstone-Coop (robertojun22)', 'BepInEx 6 IL2CPP · tested 1.5d2', f'Follow the <a href="{P}co-op/#local">local co-op setup</a>.'],
+                    ['Live DPS meter & HUD stats', 'BetterSoulstone', 'MelonLoader 0.7.x', 'Place BetterSoulstone.dll inside the Mods folder after MelonLoader setup.'],
+                    ['Legacy tweaks & cheats', 'Soulstone Tweaks (Leyren)', 'BepInEx 6 · Early Access 0.11.038a', 'Outdated for 1.0+; avoid on current Steam builds.'],
+                ]
+            )),
+            ('install', 'Safe Mod Installation Steps', ol([
+                'Back up your Soulstone Survivors save folder and note your current Steam game version.',
+                'Install only one loader (BepInEx 6 IL2CPP or MelonLoader 0.7.x) according to the plugin author’s instructions.',
+                'For BetterSoulstone, download from <a href="https://www.nexusmods.com/soulstonesurvivors/mods/1" target="_blank" rel="noopener noreferrer">Nexus Mods · BetterSoulstone ↗</a> and drop the DLL into the game’s Mods directory.',
+                'Launch once and confirm the expected Co-op tab or HUD appears before adding any second plugin.',
+            ])),
+            ('rollback', 'Clean Rollback Without Breaking Saves', para('Keep a copy of your clean game directory list before extracting any archive. If a game patch breaks a plugin, remove the loader DLLs (such as winhttp.dll) and plugin folder, then verify game files in Steam to restore a vanilla installation cleanly.')),
+            ('trainers', 'Trainers & Save Editors', para('Standalone trainers modify game memory outside BepInEx/MelonLoader and break frequently after patches. Always back up your local save files before testing any external memory tool, and stick to version-matched plugins when playing co-op.')),
+        ],
+    ),
+    dict(
+        slug='ru/builds',
+        id='SS12',
+        lang='ru',
+        format='other',
+        title='Soulstone Survivors: билды',
+        h1='Собирайте билд вокруг связки навыков',
+        desc='Навыки и цепочки, замены и ограничения старых билдов Soulstone Survivors.',
+        image='skills',
+        answer='Выберите один основной источник урона (например, лучи Arcane Beam, кровотечение или призыв), а остальные слоты и пассивки направьте на частоту применения (Cast Frequency), мульти-каст (Multi Cast) и выживаемость.',
+        sections=[
+            ('terms', 'Ключевые термины в описаниях навыков', table(
+                ['Термин в игре', 'Что проверять', 'Зачем это нужно'],
+                [
+                    ['Skill type', 'Тип навыка (Swing, Arcane, Bomb, Chaos и др.)', 'Пассивки и цепочки работают только с совпадающими тегами.'],
+                    ['Cast Frequency & Multi Cast', 'Скорость и повторное срабатывание навыков', 'Главные множители урона и наложения статусов в версии 1.0+.'],
+                    ['Crit Chance > 100%', 'Мультикрит при шансе выше 100%', 'Избыток крит-шанса не пропадает, а дает шанс на двойной крит.'],
+                    ['Runes (Versatility / Tenacity)', 'Руны до старта забега (до 10 Runic Power)', 'Работают мультипликативно; приоритет — Weapon Expert, Reroll Mastery, Dash Mastery.'],
+                ]
+            )),
+            ('route', 'Порядок сборки сильного билда', ol([
+                'Подберите оружие и 1–2 основных типа навыков под выбранного героя (например, Arcane/Chaos для Некроманта или Swing/Bleed для Варвара).',
+                'В начале забега возьмите надежный навык для зачистки волн и заблокируйте (Banish) лишние стихии.',
+                'Качайте Cast Frequency, Multi Cast и Area, чтобы навыки срабатывали максимально часто.',
+                'Для высоких проклятий (Curse VII) и Titan Hunt обязательно оставьте мобильность (Dash Mastery) или защитный навык.',
+            ])),
+            ('replace', 'Готовые сборки на английском', para('Подробные готовые билды с иконками навыков и рун: <a href="' + P + 'builds/barbarian/" lang="en">Barbarian build</a>, <a href="' + P + 'builds/necromancer/" lang="en">Necromancer build</a>, <a href="' + P + 'builds/monkey-king/" lang="en">Monkey King build</a>, а также <a href="' + P + 'tier-list/" lang="en">полный Tier List всех 23 героев</a> и <a href="' + P + 'runes/" lang="en">база всех 83 рун</a>.')),
+        ],
+    ),
+    dict(
+        slug='bumble-crystal-order',
+        id='SSX01',
+        format='other',
+        title='Soulstone Survivors Bumble: Crystal Order Guide',
+        h1='Activate the Winter Sigils in crystal order',
+        desc='Follow the Soulstone Survivors Bumble crystal order, position bosses inside Winter Sigils and check why a circle or Christmas Portal did not activate.',
+        image='snow',
+        answer='Start directly on <strong>The Frozen Wastelands</strong> and activate the five Winter Sigils in <strong>Red → Blue → Yellow → Green → Purple</strong> order. Kill a Lord of the Void that drops the matching colour of major Soulstone <em>inside</em> its circle — standing in the circle while the boss dies outside will not light it.',
+        sections=[
+            ('order', 'Five Winter Sigils Order & Map Locations', table(
+                ['Step', 'Crystal Colour', 'Map Position on Frozen Wastelands'],
+                [
+                    ['1', 'Red', 'Bottom right'],
+                    ['2', 'Blue', 'Centre left'],
+                    ['3', 'Yellow', 'Top right'],
+                    ['4', 'Green', 'Bottom centre'],
+                    ['5', 'Purple', 'Top centre'],
+                ]
+            ) + para('Each activated sigil shifts from grey to its matching crystal colour. Only major boss Soulstones trigger the circle; minor Soulstones do not count.')),
+            ('position', 'Step-by-Step Activation & Christmas Portal', ol([
+                'Select <strong>The Frozen Wastelands</strong> directly from the map screen (do not arrive through an Endless portal).',
+                'Locate the next sigil in the Red → Blue → Yellow → Green → Purple sequence before the boss’s health gets low.',
+                'Lure the matching boss fully inside the ring before landing the killing blow and confirm the sigil lights up.',
+                'Once all five sigils glow, head <strong>below the Red sigil</strong> to enter the green <strong>Christmas Portal</strong> and fight Bumble, the Abominable.',
+            ])),
+            ('missed', 'Troubleshooting a Circle That Will Not Light', table(
+                ['Symptom', 'How to Fix It'],
+                [
+                    ['Circle stays grey after boss kill', 'Confirm the boss died inside the ring and dropped the exact matching Soulstone colour.'],
+                    ['Bosses die instantly before reaching the circle', 'Stop taking automatic global damage upgrades while positioning, or lower Curse tier slightly for control.'],
+                    ['No Winter Sigils appear on the map', 'Start a fresh run directly on The Frozen Wastelands rather than continuing through a Yellow/Red portal.'],
+                    ['All 5 lit, no portal in the centre', 'Walk south below the Red (bottom-right) circle — the green Christmas Portal spawns there, not in the map centre.'],
+                ]
+            ) + para(f'See the <a href="{P}portals/">Portals guide</a> for all 8 standard and secret portals.')),
+        ],
+    ),
 ]
