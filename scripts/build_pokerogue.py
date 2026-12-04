@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = '/pokerogue/'
 SOURCE = 'https://github.com/pagefaultgames/pokerogue/blob/v1.12.2.4/src/data/mystery-encounters/encounters/'
 RELEASE = 'https://github.com/pagefaultgames/pokerogue/blob/v1.12.2.8/src/'
-HEAD_CSS = '<link rel="icon" href="/assets/pokerogue/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/guide-article-layout.css"><link rel="stylesheet" href="/assets/pokerogue/theme.css?v=20261122b">'
+HEAD_CSS = '<link rel="icon" href="/assets/pokerogue/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/guide-article-layout.css"><link rel="stylesheet" href="/assets/pokerogue/theme.css?v=20261204">'
 AD = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
 SHELL_TOP = '<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap"><a class="brand" href="/pokerogue/"><img src="/assets/pokerogue/logo.svg" width="36" height="36" alt="">PokeRogue</a><nav class="desktop-nav" aria-label="PokeRogue tasks"></nav><details class="mobile-nav"><summary>Menu</summary><nav class="mobile-links" aria-label="PokeRogue tasks"></nav></details></div></header>'
 

@@ -169,8 +169,23 @@ body.pr-theme{margin:0;background:radial-gradient(900px 420px at 50% -140px,#4a2
  .pr-theme.guide-layout figure.game-image{margin:4px auto 12px}
 }
 
-/* 原作像素素材按整数倍放大，不拉伸成整屏（Dark Deal 科学家 44×74、Garbodor 动画表 419×261） */
+/* 原作像素素材按整数倍放大，不拉伸成整屏（道具 32px→96px、小精灵 39–47px→3–4×、大精灵 95–97px→2×、背景 320px→480px、动画表 419px→419px） */
 .pr-theme .game-image img{image-rendering:pixelated}
+.pr-theme.pr-guide .game-image img[width="32"]{width:96px;max-width:100%;height:auto;margin-inline:auto;display:block}
+.pr-theme.pr-guide .game-image img[width="39"]{width:117px;max-width:100%;height:auto;margin-inline:auto;display:block}
 .pr-theme.pr-guide .game-image img[width="44"]{width:176px;max-width:100%;height:auto;margin-inline:auto;display:block}
+.pr-theme.pr-guide .game-image img[width="47"]{width:141px;max-width:100%;height:auto;margin-inline:auto;display:block}
+.pr-theme.pr-guide .game-image img[width="95"],
+.pr-theme.pr-guide .game-image img[width="96"],
+.pr-theme.pr-guide .game-image img[width="97"]{width:192px;max-width:100%;height:auto;margin-inline:auto;display:block}
+.pr-theme.pr-guide .game-image img[width="320"]{width:480px;max-width:100%;height:auto;margin-inline:auto;display:block}
 .pr-theme.pr-guide .game-image img[width="419"]{max-width:419px;width:100%;height:auto;margin-inline:auto;display:block}
-.pr-theme.pr-guide .game-image:has(img[width="44"]),.pr-theme.pr-guide .game-image:has(img[width="419"]){text-align:center}
+.pr-theme.pr-guide .game-image:has(img[width="32"]),
+.pr-theme.pr-guide .game-image:has(img[width="39"]),
+.pr-theme.pr-guide .game-image:has(img[width="44"]),
+.pr-theme.pr-guide .game-image:has(img[width="47"]),
+.pr-theme.pr-guide .game-image:has(img[width="95"]),
+.pr-theme.pr-guide .game-image:has(img[width="96"]),
+.pr-theme.pr-guide .game-image:has(img[width="97"]),
+.pr-theme.pr-guide .game-image:has(img[width="320"]),
+.pr-theme.pr-guide .game-image:has(img[width="419"]){text-align:center;width:fit-content;max-width:100%;margin-inline:auto;padding:12px 24px}
