@@ -90,6 +90,7 @@ PAGES = {}
 # ---------------------------------------------------------------- beginner guide (08 F8)
 PAGES['beginners-guide/'] = dict(
     format='beginner', h1='PokéSurvivor beginner guide: your first run',
+    updated_iso='2026-12-05',
     answer=('Open pokesurvivor.com, pick a partner and keep moving: your active move fires on its own while you dodge. '
             'Take one card per level, decide on evolution at levels [[evo]], and spend PokéCoins on your main partner’s upgrades between runs. '
             'Sign up first if you want to keep your progress.'),
@@ -135,16 +136,16 @@ PAGES['beginners-guide/'] = dict(
              ['Repertoire', '[[up:Repertoire]]', 'Start every run with 2 moves'],
              ['Starting move', '[[up:Starting move]]', 'Choose which move you start with'],
          ])
-         + '<p>The creator’s own tip: Repertoire and the move ban (Veto) change runs the most. Maxing every upgrade costs [[uptotal]] PokéCoins per Pokémon and makes it hit and endure about 1.3 times more, so good movement still matters most.</p>'),
+         + '<p>The creator’s own tip: Repertoire and the move ban (Veto) change runs the most. Maxing every upgrade costs [[uptotal]] PokéCoins per Pokémon and makes it hit and endure about 1.3 times more, so good movement still matters most. See ' + a('mastery/#upgrades', 'all 19 permanent upgrades and costs') + ', ' + a('items/', 'all 24 held items') + ' and ' + a('codes/', 'active gift codes') + '.</p>'),
         ('save', 'Keep your progress',
-         '<p>The partner card in the menu says <strong>Guest mode: not saved</strong> until you sign in. With an account your game is saved online and you can continue on another computer or phone; coins and tickets from a run arrive when the run ends. '
+         '<p>The partner card in the menu says <strong>Guest mode: not saved</strong> until you sign in. With an account your game is saved online and you can continue on another computer or phone; coins and tickets from a run arrive when the run ends. You can also change your nickname once for free in Settings → Account (the second change costs 1,000,000 coins) and adjust attack opacity under Settings → Accessibility. '
          + a('save-and-sync/', 'Save and sync checks') + ' covers moving between devices.</p>' + fig('menu')),
     ])
 
 # ---------------------------------------------------------------- builds (mechanics + concrete setups)
 PAGES['builds/'] = dict(
     format='other', h1='PokéSurvivor builds: physical, special and bonds',
-    updated_iso='2026-12-04',
+    updated_iso='2026-12-05',
     desc='Build PokéSurvivor moves around your partner’s Attack or Special Attack, pick the matching buff, link moves with rift bonds and choose the upgrades and items that fit.',
     answer=('Build around your partner’s stronger attack stat. A physical attacker wants physical moves plus Swords Dance or Dragon Dance; '
             'a special attacker wants special moves plus Nasty Plot. The level-up card tells you which side fits: “With Scorbunny it deals 84%: it hits harder with physical moves.”'),
@@ -159,14 +160,22 @@ PAGES['builds/'] = dict(
          ]) + fig('run-end', 'The end-of-run table shows damage per move: two buffs picked too early dealt nothing.') + '<p>Since 3 December 2026, pause-menu and end-of-run Damage counts only the HP actually taken off enemies (excluding overkill), so lower totals than older screenshots do not mean your moves hit less hard.</p>'),
         ('partners', 'Builds for popular partners',
          tbl(['Partner', 'Strong side', 'Build'], [
-             ['Mewtwo', 'Special', 'Confusion and Psybeam, then Nasty Plot; ban physical moves'],
-             ['Eternatus', 'Special', 'Special Dragon and Poison moves with Nasty Plot'],
+             ['Mewtwo', 'Special', 'Confusion and Psybeam (or Psystrike +), then Nasty Plot; Mega Mewtwo Y at minute 20; ban physical moves'],
+             ['Arceus', 'Balanced (Plate)', 'Pick one side early (usually Special with Judgment + and Hyper Voice +) plus Nasty Plot; pair with Choice Scarf or Leftovers'],
+             ['Eternatus', 'Special', 'Special Dragon and Poison moves with Nasty Plot; pair with Terastal or Z-Power Ring at minute 20'],
+             ['Rayquaza', 'Physical / Mixed', 'Physical Dragon/Flying moves with Swords Dance or Dragon Dance; Mega Rayquaza at minute 20'],
+             ['Kyogre', 'Special', 'Special Water moves (Bubble → Surf +, Hydro Pump) with Nasty Plot; Primal Kyogre brings rain (Water ×1.5)'],
+             ['Dialga', 'Special', 'Special Dragon and Steel moves (Roar of Time +) with Nasty Plot; Reflexes + Quick Claw for uptime'],
              ['Keldeo', 'Special', 'Special Water moves first, Nasty Plot as the only buff'],
+             ['Gengar', 'Special', 'Special Ghost/Poison moves (Shadow Ball, Hex) with Nasty Plot; Mega Gengar at minute 20'],
+             ['Mew', 'Balanced', 'Lean into whichever strong evolved moves appear first, then lock that side with Ban/Veto and one matching buff'],
              ['Kartana', 'Physical', 'Physical Grass and Steel moves with Swords Dance'],
+             ['Lucario', 'Physical / Mixed', 'Physical Fighting/Steel moves (Close Combat, Meteor Mash) with Swords Dance; note evolved starters use first-stage stats until level 40'],
+             ['Dragonite / Zekrom', 'Physical', 'Physical Dragon/Electric moves with Dragon Dance or Swords Dance; pair with Sprint/Quick Attack for Arceus kiting'],
              ['Slaking', 'Physical', 'Body Slam and other physical melee moves with Swords Dance'],
              ['Scorbunny (starter)', 'Physical', 'Embers early, then Flame Charge and Quick Attack; the game marks Heat Wave at 84%'],
          ])
-         + '<p>Older videos that pair Swords Dance with Mewtwo’s Psychic or Confusion come from before the physical/special split (18 October 2026); in the current game only Nasty Plot raises those moves.</p>'),
+         + '<p>Type matchups are softened to ×1.6 super effective, ×0.6 not very effective and ×0.3 for classic immunities (dual types cap at ×2.4). Older videos that pair Swords Dance with Mewtwo’s Psychic or Confusion come from before the physical/special split (18 October 2026); in the current game only Nasty Plot raises those moves.</p>'),
         ('bonds', 'Bonds: two moves from one slot',
          '<p>Every legendary you beat in a rift gives a bond: link two moves so they fire together from a single slot, up to four bonds. Rifts open at [[rift_main]] minutes; the minute-[[rift_last]] rift gives a bond only if you missed one, so the plan is to reach Eternatus with all [[rift_main_n]].</p>'
          + ul(['Bond your two strongest damaging moves of the same category first.',
@@ -174,7 +183,7 @@ PAGES['builds/'] = dict(
                'Win the rifts: losing sends you back to the map with no bond and no ticket. ' + a('rifts/', 'Rift arenas and rewards') + '.']))
         ,
         ('evolve', 'Evolve your main move',
-         '<p>123 of the 176 moves can evolve. Raise the move to level 5, then take the upgrade card it asks for and a golden evolution card appears.</p>'
+         '<p>149 of the 176 moves can evolve (including legendary signature moves since 19 November 2026). Raise the move to level 5, then take the upgrade card it asks for and a golden evolution card appears. Browse every recipe in ' + a('moves/', 'all 176 moves and evolutions') + '.</p>'
          + tbl(['Move', 'Needs', 'Evolved effect'], [
              ['Tackle (physical)', 'Vigor', '×1.9 damage, more range, hits in 360°'],
              ['Quick Attack (physical)', 'Sprint', '×1.9 damage, longer dash, shorter cooldown'],
@@ -187,7 +196,7 @@ PAGES['builds/'] = dict(
          ul(['<strong>Repertoire</strong> ([[up:Repertoire]] PokéCoins): start with 2 moves; then <strong>Starting move</strong> and <strong>Second starting move</strong> ([[up:Starting move]] each) pick them.',
              '<strong>Ban / Veto</strong> (from [[up:Ban]]): block up to five moves you never want, such as every off-side move.',
              '<strong>Card reroll</strong> (from [[up:Card reroll]]): one more reroll per run, per level bought.',
-             '<strong>Held items:</strong> Choice Band gives +40% damage but locks your move; Quick Claw cuts cooldowns by 20%; Leftovers heals 1.5% HP per second. Second item ([[up:Second item]]) and Third item ([[up:Third item]]) let you hold more at once.',
+             '<strong>Held items &amp; powers:</strong> Choice Band gives +40% damage (locks active move), Quick Claw cuts cooldowns by 20% and Leftovers heals 1.5% HP/s. See ' + a('items/', 'all 24 held items') + ' and ' + a('powers/', 'Mega, Dynamax, Z-Ring and Terastal powers') + '. Second item ([[up:Second item]]) and Third item ([[up:Third item]]) let you hold more at once.',
              '<strong>Taught the wrong TM?</strong> A Blank TM from the Kecleon Shop erases it.'])
          + fig('levelup-buffs', 'Buff cards say “deals no damage”; Move Deleter swaps a move out mid-run.')),
     ])
@@ -195,7 +204,7 @@ PAGES['builds/'] = dict(
 # ---------------------------------------------------------------- gacha
 PAGES['gacha/'] = dict(
     format='other', h1='PokéSurvivor gacha: tickets, pull costs and pity',
-    updated_iso='2026-12-04',
+    updated_iso='2026-12-05',
     desc='How to get PokéSurvivor gacha tickets, what each pull button costs, the drop odds, the ×10 Epic guarantee and the 70-pull legendary pity per region.',
     answer=('A ten-pull costs 10 tickets or one ×10 ticket; a hundred-pull costs 100 tickets or ten ×10 tickets. Every ×10 pull guarantees at least one Epic, and after 70 pulls without a Legendary on a region’s banner the next one is Legendary. '
             'You earn tickets by playing: defeated Pokémon drop them now and then, and bosses, rift legendaries and the weekly challenge give ×10 tickets.'),
@@ -219,7 +228,8 @@ PAGES['gacha/'] = dict(
              ['Lost Pokémon event', 'One ticket'],
              ['Hard / Nightmare difficulty', '×1.5 / ×2 coins and tickets'],
              ['Advent calendar (1–24 Dec)', 'Daily menu box (online account required): tickets, coins, Ice-type Pokémon, Glacial Frame (epic) and 6 Christmas skins; legendary boxes on 15, 21 and 24 December (shiny Ice-type + guaranteed Christmas skin)'],
-             ['Gift codes (Settings → Codes)', 'Tickets, coins, Pokémon (including shinies) and skins from the creator’s YouTube videos and Discord events; redeemable once per account'],
+             ['Gift codes (Settings → Codes)', 'Tickets, coins, Pokémon (including random unowned shinies since 4 Dec) and skins; see ' + a('codes/', 'active PokéSurvivor codes')],
+             ['Community Forum ranks', 'Participation in the in-game Forum button earns Exploration Points; every rank and medal awards gacha tickets'],
          ]) + fig('run-end', 'Even a short run pays out: this 1:20 run earned 2 tickets.') + '<p>Tickets cannot be bought with real money. Tickets you pick up in a run are saved when the run ends; if the game closes halfway, you get them when you come back. For the December Advent calendar, open each day’s box on its own date or it freezes (boxes for 1 and 2 December stay openable anytime), and duplicate protection awards something you do not already own.</p>'),
         ('odds', 'Odds and guarantees',
          tbl(['Rarity', 'Chance (Kanto)'], [['Legendary', '1.5%'], ['Epic', '6.5%'], ['Rare', '17%'], ['Uncommon', '30%'], ['Common', '45%'], ['Shiny', '1%']])
@@ -231,7 +241,7 @@ PAGES['gacha/'] = dict(
          ul(['Choose the region whose legendary or Pokémon you want and stay on it until its 70-pull counter pays out.',
              'Save ×10 tickets and use the ×10 button so every ten results include the Epic guarantee.',
              'With an account, the gacha needs a connection; the 15 November update fixed balances that showed tickets you did not have.',
-             'Spend duplicate PokéCoins on ' + a('beginners-guide/#upgrades', 'upgrades for your main partner') + '.'])),
+             'Spend duplicate PokéCoins on ' + a('mastery/#upgrades', 'all 19 permanent upgrades') + ', or plan shiny hunts in ' + a('shinies/', 'PokéSurvivor shinies & odds') + '.'])),
     ])
 
 # ---------------------------------------------------------------- rifts
@@ -266,15 +276,17 @@ PAGES['rifts/'] = dict(
 # ---------------------------------------------------------------- Arceus
 PAGES['arceus-judgment/'] = dict(
     format='other', h1='PokéSurvivor Judgment of Arceus: how to last longer',
+    updated_iso='2026-12-05',
     desc='How the PokéSurvivor Judgment of Arceus works at minute [[ar]]: its attacks by time, the items it breaks, how fast it chases you and how to score more time and damage.',
     answer=('At minute [[ar]] Arceus takes you to the Hall of Origin. It cannot be beaten: your score is how long you last and how much damage you deal. '
             'It breaks one held item at [[brk]] minutes, ignores Protect, Sturdy and Focus Sash, and is faster than you after 3 minutes; lasting 10 minutes (about [[ar10]]:00 of run time) is a top result.'),
     parts=[
         ('before', 'Before minute [[ar]]',
-         ul(['Beat Eternamax Eternatus at [[et]]:00 for a power (Mega Evolution, Dynamax, Z-Ring or Terastal).',
+         ul(['Beat Eternamax Eternatus at [[et]]:00 for a power: Mega Evolution (40 s uptime) or Stellar Terastal (×1.3 all moves) give the highest sustained damage, while Dynamax/Gigantamax gives an emergency double-HP window. See ' + a('powers/', 'all four powers compared') + '.',
              'Collect every bit of experience, coins and heals on the ground before [[ar]]:00: it disappears when you travel.',
-             'Amulet Coin, Exp. Charm and Luck Incense still pay out at the end even if Arceus breaks them.',
-             'On Normal the Judgment is unchanged; only the earlier part of the run is easier.'])),
+             'Amulet Coin, Exp. Charm and Luck Incense still pay out at the end even if Arceus breaks them; see ' + a('items/', 'all 24 held items') + '.',
+             'On Normal the Judgment is unchanged; only the earlier part of the run is easier.'])
+         + fig('run-hud')),
         ('attacks', 'Arceus’s attacks by time',
          tbl(['From', 'Attack', 'What to do'], [
              ['0:00', 'Judgment: pillars of light on everyone', 'Step out of the circles'],
@@ -339,7 +351,7 @@ PAGES['mobile/'] = dict(
 # ---------------------------------------------------------------- save and sync (08 F6)
 PAGES['save-and-sync/'] = dict(
     format='fix', h1='PokéSurvivor save and sync: keep your progress',
-    updated_iso='2026-12-04',
+    updated_iso='2026-12-05',
     desc='Fix missing PokéSurvivor progress: why guest progress is lost, how account saves and runs sync between devices, and what to do when coins, tickets or eggs seem missing.',
     answer='Progress is only kept with an account. If the menu says “Guest mode: not saved”, sign up before you close the game; then log in with the same account on any other device.',
     lead=ol([
@@ -365,7 +377,8 @@ PAGES['save-and-sync/'] = dict(
          ul(['Link a Gmail account when the game asks “Afraid of losing your account?”, so you can log in with Google if you forget your password.',
              'The login panel has a “Forgot your password?” link.',
              'Do not play the same account in two tabs while buying; the 14 November update fixed items lost that way.',
-             'An online account is also required to claim Advent calendar daily gifts (1–24 Dec) and redeem gift codes in Settings → Codes (once per account, delivered straight to your save).',
+             'An online account is also required to claim Advent calendar daily gifts (1–24 Dec) and redeem ' + a('codes/', 'gift codes in Settings → Codes') + ' (once per account, delivered straight to your save).',
+             '<strong>Nickname changes (added 4 December 2026):</strong> you can rename your account in Settings → Account — the first change is free, the second costs 1,000,000 PokéCoins, the third 5,000,000, and each later change costs more.',
              'Never share your password; the creator will not ask you to pay.'])
          + fig('menu')),
     ])
@@ -411,7 +424,7 @@ PAGES['multiplayer/'] = dict(
 # ---------------------------------------------------------------- troubleshooting (08 F6)
 PAGES['troubleshooting/'] = dict(
     format='fix', h1='PokéSurvivor not working: freezes, lag and loading',
-    updated_iso='2026-12-04',
+    updated_iso='2026-12-05',
     desc='Fix PokéSurvivor not loading, freezing or lagging: graphics settings that cut stutter, phone orientation, co-op ping, and what to try when a run or room gets stuck.',
     answer='Most stutter and freezes go away with lower graphics settings. Reload pokesurvivor.com in its own tab, then set Quality to Low and Pokémon effects to “Only my partner”.',
     lead=ol([
@@ -427,7 +440,7 @@ PAGES['troubleshooting/'] = dict(
              ['Black or blank screen', 'Page still loading or blocked', 'Reload in its own tab; disable extensions that block scripts'],
              ['Only “Rotate your phone” shows', 'Phone held upright', 'Turn the phone to landscape'],
              ['Menu works but you cannot move', 'Changed key bindings or touch outside the game', 'Settings → Controls; drag inside the game area'],
-             ['Stutter in big fights, bosses or Arceus', 'Too many effects and particles', 'Quality Low, effects “Only my partner”, trails “None”'],
+             ['Stutter or visual clutter in big fights, bosses or Arceus', 'Too many overlapping attacks and particles', 'Quality Low, effects “Only my partner”, trails “None”, and lower attack opacity sliders under Settings → Accessibility (yours, teammates’ and enemies’)'],
              ['Phone gets hot, battery drains', 'Uncapped frame rate', 'FPS limit 60 or 30'],
              ['Only co-op is slow', 'Host connection', 'Show ping; let the player with green ping host'],
              ['Co-op paused for everyone', 'The host switched tabs or lost connection', 'Keep the game tab in front; after 30 seconds the host passes to another player'],

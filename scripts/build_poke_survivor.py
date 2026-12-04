@@ -12,6 +12,7 @@ from build_pokebonk import ext, ref, table, section, source_list
 from poke_survivor_content import make_pages, SOURCES
 from poke_survivor_play import make_play_page
 from poke_survivor_v320 import apply as apply_v320
+from poke_survivor_buquan import extra_pages as make_buquan_pages
 from poke_survivor_theme import head_links, body_class, hub_main, manifest, footer_404, privacy as theme_privacy
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -62,7 +63,7 @@ def render(page):
     return path,html
 
 def build():
-    pages=apply_v320(make_pages())  # /xiufu 2026-11-16: v3.20 page formats (scripts/poke_survivor_v320.py)
+    pages=apply_v320(make_pages()) + make_buquan_pages()  # /xiufu 2026-11-16 + /buquan 2026-12-05
     for page in pages:
         path,html=render(page)
         file=ROOT/(path.lstrip('/')+'index.html') if page.get('kind')!='error' else ROOT/'poke-survivor/404.html'

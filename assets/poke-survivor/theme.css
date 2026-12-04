@@ -186,8 +186,9 @@ html:has(body.ps-theme) { scroll-padding-top: 1.25rem; background: var(--ps-nigh
   .ps-theme .brand { font-size: 20px; }
   .ps-theme .brand img { width: 34px; height: 34px; }
   .ps-theme .brand small { font-size: 9px; letter-spacing: .08em; }
-  .guide-layout.ps-theme .article-head h1 { font-size: 1.9rem; }
-  .ps-theme .article-head .answer { font-size: 16.5px; padding: 14px 16px; }
+  .guide-layout.ps-theme .article-head { padding-top: 8px; margin-bottom: 10px; }
+  .guide-layout.ps-theme .article-head h1 { font-size: 1.72rem; margin: 4px 0 8px; }
+  .ps-theme .article-head .answer { font-size: 15.5px; line-height: 1.55; padding: 10px 14px; margin: 8px 0; }
   .ps-theme .prose h2 { font-size: 1.4rem; }
   .ps-theme th, .ps-theme td { padding: 10px; }
   .ps-theme .table-wrap table { min-width: 540px; }
@@ -197,3 +198,17 @@ html:has(body.ps-theme) { scroll-padding-top: 1.25rem; background: var(--ps-nigh
   .ps-theme .footer-info a[href="/#more-games"] { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ps-theme * { scroll-behavior: auto !important; transition: none !important; } }
+
+/* ---------- database icons, code pills and local move filter ---------- */
+.ps-theme .ps-item-cell { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.ps-theme .ps-inline-icon { width: 24px; height: 24px; flex: 0 0 24px; display: inline-block; object-fit: contain; }
+.ps-theme code.ps-code { display: inline-block; font: 700 15px/1.3 ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--ps-navy); color: var(--ps-gold); padding: 3px 9px; border-radius: 6px; letter-spacing: .04em; }
+.ps-theme .ps-filter-bar { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; background: var(--ps-card); border: 2px solid var(--ps-line); border-radius: 12px; padding: 12px 14px; margin: 14px 0 12px; }
+.ps-theme .ps-filter-bar input[type="search"], .ps-theme .ps-filter-bar select { min-height: 44px; padding: 6px 10px; border: 2px solid var(--ps-line); border-radius: 8px; font: 15px var(--body); color: var(--ps-ink); background: #fff; }
+.ps-theme .ps-filter-bar input[type="search"] { flex: 1 1 200px; min-width: 0; }
+.ps-theme .ps-filter-bar label.ps-check { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; cursor: pointer; }
+.ps-theme .ps-filter-count { font-size: 14px; color: var(--ps-dim); margin: 0 0 8px; font-weight: 600; }
+.ps-theme #ps-moves-table td:nth-child(2), .ps-theme #ps-moves-table td:nth-child(3) { white-space: nowrap; }
+.ps-theme .answer-module h2 { font-size: 1.35rem; margin: 4px 0 10px; }
+.ps-theme .ps-cards-head { font-size: 1.25rem; margin: 18px 0 10px; }
+

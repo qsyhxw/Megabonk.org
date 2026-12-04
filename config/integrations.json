@@ -3,7 +3,7 @@
   "site": "megabonk.org",
   "reviewed": true,
   "baseline_revision": "59ea81c1bdb55d7abefd63276f74e1d1f2fa6fe8",
-  "review_date": "2026-12-04",
+  "review_date": "2026-12-05",
   "integrations": [
     {
       "id": "existing-inline-0",
@@ -99,12 +99,17 @@
         "brotato/vs-vampire-survivors/index.html",
         "d2-survivors/attack-speed/index.html",
         "d2-survivors/beginners-guide/index.html",
+        "d2-survivors/builds/index.html",
         "d2-survivors/druid-skills/index.html",
+        "d2-survivors/forge/index.html",
         "d2-survivors/index.html",
         "d2-survivors/ko/index.html",
         "d2-survivors/play/index.html",
+        "d2-survivors/quests/index.html",
+        "d2-survivors/runewords/index.html",
         "d2-survivors/saves/index.html",
         "d2-survivors/setup/index.html",
+        "d2-survivors/ubers/index.html",
         "d2-survivors/zh/localization/index.html",
         "database/enemies/index.html",
         "database/enemies/wisp/index.html",
@@ -408,7 +413,9 @@
         "leaderboard/today.html",
         "leaderboard/verified.html",
         "midgard-survivors/android/index.html",
+        "midgard-survivors/builds/index.html",
         "midgard-survivors/co-op/index.html",
+        "midgard-survivors/endless-tower/index.html",
         "midgard-survivors/equipment/index.html",
         "midgard-survivors/index.html",
         "midgard-survivors/mac/index.html",
@@ -424,14 +431,21 @@
         "poke-survivor/arceus-judgment/index.html",
         "poke-survivor/beginners-guide/index.html",
         "poke-survivor/builds/index.html",
+        "poke-survivor/codes/index.html",
         "poke-survivor/es/mobile/index.html",
+        "poke-survivor/events/index.html",
         "poke-survivor/gacha/index.html",
         "poke-survivor/index.html",
+        "poke-survivor/items/index.html",
+        "poke-survivor/mastery/index.html",
         "poke-survivor/mobile/index.html",
+        "poke-survivor/moves/index.html",
         "poke-survivor/multiplayer/index.html",
         "poke-survivor/play/index.html",
+        "poke-survivor/powers/index.html",
         "poke-survivor/rifts/index.html",
         "poke-survivor/save-and-sync/index.html",
+        "poke-survivor/shinies/index.html",
         "poke-survivor/troubleshooting/index.html",
         "poke-survivor/zh/beginners-guide/index.html",
         "pokearena-2d/index.html",
@@ -487,10 +501,15 @@
         "pokebonk/wardrobe-mastery-looks/index.html",
         "pokebonk/zapdos/index.html",
         "pokebonk/zh/beginners-guide/index.html",
+        "pokedive/haven/index.html",
         "pokedive/index.html",
         "pokedive/mobile/index.html",
+        "pokedive/routes/index.html",
         "pokedive/shinies/index.html",
         "pokelit/index.html",
+        "pokelit/items-shinies/index.html",
+        "pokelit/legendaries-rifts/index.html",
+        "pokelit/moves-evolutions/index.html",
         "pokemon-battlegrounds/index.html",
         "pokepath/best-pokemon/index.html",
         "pokepath/codes/index.html",
@@ -590,19 +609,7 @@
         "warhammer-survivors/legend-of-catachan/index.html",
         "warhammer-survivors/maps/index.html",
         "warhammer-survivors/secrets/index.html",
-        "warhammer-survivors/tips/index.html",
-        "midgard-survivors/builds/index.html",
-        "midgard-survivors/endless-tower/index.html",
-        "pokedive/routes/index.html",
-        "pokedive/haven/index.html",
-        "d2-survivors/builds/index.html",
-        "d2-survivors/quests/index.html",
-        "d2-survivors/ubers/index.html",
-        "d2-survivors/forge/index.html",
-        "d2-survivors/runewords/index.html",
-        "pokelit/moves-evolutions/index.html",
-        "pokelit/legendaries-rifts/index.html",
-        "pokelit/items-shinies/index.html"
+        "warhammer-survivors/tips/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -7988,9 +7995,32 @@
           "count": 1
         }
       ]
+    },
+    {
+      "id": "poke-survivor-moves-filter",
+      "kind": "functional",
+      "enabled": true,
+      "authorization": "2026-12-05 PokéSurvivor /buquan local move table filtering; no network or storage.",
+      "include": [
+        "poke-survivor/moves/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "tag": "script",
+          "attrs": {
+            "src": "/assets/poke-survivor/moves.js"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "location": "body",
+          "count": 1
+        }
+      ]
     }
   ],
-  "change_reference": "ROADMAP 2026-12-04 BXP-BUQUAN (add 3 Ball x Pit ordinary pages to adsense-1)",
+  "change_reference": "ROADMAP PS-BUQUAN-1205: 7 new PokéSurvivor pages inherit existing adsense-1; local-only moves.js on /poke-survivor/moves/",
   "protected_containers": {
     "database/tomes/chaos-tome.html": [
       {

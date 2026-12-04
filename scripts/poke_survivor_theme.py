@@ -110,6 +110,7 @@ def hub_main(m):
 <div class="actions"><a class="ps-btn ps-btn-play" href="{P}play/"><span aria-hidden="true">▶</span> Play online</a><a class="ps-btn" href="{P}beginners-guide/">First-run guide</a></div>
 </div></div></section>
 <div class="wrap">
+<h2 class="ps-cards-head">Popular PokéSurvivor guides</h2>
 <nav class="ps-cards" aria-label="Popular PokéSurvivor guides">{cards}</nav>
 {run_clock()}
 <section class="ps-band" id="latest"><div class="ps-head"><h2>Latest updates</h2><p>What changed in the game and in these guides</p></div><ul class="ps-updates">{updates}</ul></section>
