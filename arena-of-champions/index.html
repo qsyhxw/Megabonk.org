@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/guide-article-layout.css?v=717a8bf9cd">
 <link rel="stylesheet" href="/assets/arena-of-champions/theme.css?v=80242cdc01">
-<link rel="stylesheet" href="/assets/arena-of-champions/hub.css?v=ae9c3deea1">
+<link rel="stylesheet" href="/assets/arena-of-champions/hub.css?v=4a953b7ebe">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Play Arena of Champions Online">
 <meta property="og:description" content="A WoW-style arena PvP game, hosted by its original project.">
@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://megabonk.org/assets/arena-of-champions/town-1052.webp">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/assets/play-recommendations.css?v=96f08e77c6"><script defer src="https://stats.megabonk.org/script.js" data-website-id="be597e21-a994-45fc-8c3c-5893c6cece58"></script>
-<script id="game-faq" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://megabonk.org/arena-of-champions/#faq","url":"https://megabonk.org/arena-of-champions/","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Arena PvP or a survival run?","acceptedAnswer":{"@type":"Answer","text":"Choose Arena of Champions for online PvP with manual abilities. Choose Azeroth Survivors for automatic spells and enemy waves. The two games use separate characters, builds and saves."}}]}</script></head>
+<script id="game-faq" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://megabonk.org/arena-of-champions/#faq","url":"https://megabonk.org/arena-of-champions/","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is Arena of Champions safe to download, and is it on Steam or mobile?","acceptedAnswer":{"@type":"Answer","text":"Arena of Champions is not on Steam, Google Play or the App Store. Play directly in a desktop browser or use only the Download for Windows button on the arenaofchampions.live sign-in screen. Windows may show a SmartScreen warning on first launch because the standalone client is not yet code-signed; avoid third-party EXE or APK mirrors."}},{"@type":"Question","name":"How do I save guest progress and move to the Windows client?","acceptedAnswer":{"@type":"Answer","text":"In town, click Save Progress in the bottom-right corner and create an account with an email, name and password. Then open the Windows app and sign in with that account. On the same device, signing out of a guest does not erase it, and Play as Guest brings it back."}},{"@type":"Question","name":"Why is Arena of Champions not loading or lagging in my browser?","acceptedAnswer":{"@type":"Answer","text":"Wait for any Cloudflare browser check to clear and give the first-time WebAssembly download a moment to finish. If you see a \"Failed to start:\" error, enable browser hardware acceleration and update GPU drivers. If matches feel laggy in the browser, switching to the official Windows client usually improves frame pacing and latency."}},{"@type":"Question","name":"Where can I find the Arena of Champions Discord and leaderboard?","acceptedAnswer":{"@type":"Answer","text":"Once inside the town lobby, look for the in-town Discord NPC (Khan Thunderhoof) or the Join our Discord button for patch notes and matchmaking chat. The class-filtered leaderboard is inside the game client, and guest profiles appear on it after you use Save Progress."}},{"@type":"Question","name":"Arena PvP or a survival run?","acceptedAnswer":{"@type":"Answer","text":"Choose Arena of Champions for online PvP with manual abilities. Choose Azeroth Survivors for automatic spells and enemy waves. The two games use separate characters, builds and saves."}}]}</script></head>
 <body class="arena-of-champions-theme arena-of-champions-hub guide-layout" data-format="play" data-v320="1">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
@@ -47,22 +47,38 @@
     </div>
   </header>
 <div class="wrap">
-  <nav class="task-grid" aria-label="On this page"><a href="#start"><strong>Guest play <span aria-hidden="true">↘</span></strong><span>Sign in and set up your controls.</span></a><a href="#desktop"><strong>Windows &amp; saves <span aria-hidden="true">↘</span></strong><span>Find the desktop client and keep your progress.</span></a><a href="#help"><strong>Connection help <span aria-hidden="true">↘</span></strong><span>Work out where the game stopped loading.</span></a></nav>
+  <nav class="task-grid" aria-label="On this page"><a href="#start"><strong>Guest play &amp; controls <span aria-hidden="true">↘</span></strong><span>Key bindings, utility slots, modes and classes.</span></a><a href="#desktop"><strong>Windows &amp; saves <span aria-hidden="true">↘</span></strong><span>Official PC client, SmartScreen and guest progress.</span></a><a href="#help"><strong>Connection &amp; lag <span aria-hidden="true">↘</span></strong><span>Fix loading stalls, server errors and browser ping.</span></a></nav>
 
   <article class="arena-notes prose" aria-label="Arena of Champions starting guide">
     <section id="start">
       <h2>From guest sign-in to the arena</h2>
       <ol class="start-steps">
-        <li><strong>Enter as a guest.</strong> Wait for the sign-in screen on the original site, then choose <b>Play as Guest</b>.</li>
-        <li><strong>Set up your controls.</strong> Pick a hero and review <b>Controls</b> and <b>Key Bindings</b>. Try movement, targeting and a few abilities in town.</li>
-        <li><strong>Choose a bracket.</strong> Use the game’s queue interface for 1v1, 2v2 or 3v3. Match availability depends on who is queuing.</li>
+        <li><strong>Enter as a guest.</strong> Wait for the sign-in screen on the original site, then choose <b>Play as Guest</b>. Your heroes, talents, settings and ratings stay tied to that session from your first match.</li>
+        <li><strong>Set up controls and utility slots.</strong> Pick a hero, open <b>Key Bindings</b> and check targeting keys: default bindings use <kbd>Shift</kbd>+<kbd>F1</kbd>–<kbd>F3</kbd> for arena enemies and <kbd>F2</kbd>/<kbd>F3</kbd> for teammates. The mouse wheel can also be bound with modifiers, and <b>Lock action bar</b> stops accidental drags (<kbd>Shift</kbd>-drag still moves spells). Click the gold arrow above the two utility slots beside your bar to swap between <b>Gladiator's Medallion</b>, <b>Bandage</b>, <b>Infuse</b>, <b>Hustle</b> and <b>Healing Tonic</b>.</li>
+        <li><strong>Practice, duel or queue.</strong> Warm up against <b>Practice</b> bots, challenge players in town to a <b>Duel</b>, or enter the stands to <b>Watch</b> matches (<kbd>Tab</kbd> follows fighters). When ready, queue for <b>1v1</b>, <b>2v2</b> or <b>3v3</b> (rated or unrated). Later client builds (v0.37+) also list a rated <b>Solo Shuffle</b> queue.</li>
       </ol>
+
+      <h3>Classes and modes at a glance</h3>
+      <p>The core roster is built around classic Warcraft-style arena classes with distinct specs and crowd-control kits: <strong>Warrior</strong>, <strong>Mage</strong>, <strong>Priest</strong>, <strong>Rogue</strong>, <strong>Hunter</strong>, <strong>Paladin</strong>, <strong>Warlock</strong>, <strong>Druid</strong> and <strong>Shaman</strong> (with <strong>Death Knight</strong> listed in later v0.37+ client notes). Because balance patches and rating resets change the meta frequently and there is no public web win-rate API, check the in-game leaderboard class filter before committing to a main.</p>
     </section>
 
     <section id="desktop">
-      <h2>Windows download and guest progress</h2>
-      <p>Play in a desktop browser for a session without installation. For the desktop client, choose <strong>Download for Windows</strong> from the original sign-in screen.</p>
-      <p>To move a guest session to the Windows app, the game instructs you to use <strong>Save Progress</strong> in town, then sign in with that account in the app. Keep your browser’s guest data until you can confirm the account opens with your progress.</p>
+      <h2>Windows download, safety and guest progress</h2>
+      <p>You can play immediately in a desktop browser without installing anything, or switch to the standalone Windows app on the exact same server. There is no official Steam page and no official Android APK or iOS app.</p>
+      <div class="arena-table-wrap">
+        <table class="arena-table">
+          <thead>
+            <tr><th>Platform</th><th>How to play</th><th>Best for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Desktop browser</td><td>Open <strong>arenaofchampions.live</strong> in a WebGL/WebGPU-capable browser and click <strong>Play as Guest</strong>.</td><td>Instant sessions on Windows, macOS or Linux without installing files.</td></tr>
+            <tr><td>Windows client</td><td>Click <strong>Download for Windows</strong> on the original sign-in screen (auto-updates after install).</td><td>Lower latency and smoother frame pacing if the browser build feels laggy.</td></tr>
+            <tr><td>Steam / Mobile</td><td>Not officially listed on Steam, Google Play or the App Store.</td><td>Avoid third-party APK or mirror EXE re-uploads; use a desktop keyboard and mouse.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Windows SmartScreen notice:</strong> The original client notes that Windows may show a <em>"Windows protected your PC"</em> prompt on first launch because the standalone executable is not yet code-signed. Only run a file downloaded directly from the <strong>Download for Windows</strong> button on <code>arenaofchampions.live</code>, then use <strong>More info</strong> if you choose to proceed.</p>
+      <p><strong>Keeping guest progress and appearing on leaderboards:</strong> Signing out of a guest session on the same device does not erase it—clicking <strong>Play as Guest</strong> restores it. To move your progress to the Windows app, play on another device, or appear on the in-game leaderboard, click <strong>Save Progress</strong> in the bottom-right corner in town, register an email, name and password, and sign in with that account in the Windows client. Keep your browser data until you confirm the account loads your heroes.</p>
       <figure class="game-image" data-game-image="aoc-login">
         <a href="/assets/arena-of-champions/login-1280.webp" aria-label="Open full-size Arena of Champions sign-in screenshot">
           <img src="/assets/arena-of-champions/login-800.webp" srcset="/assets/arena-of-champions/login-800.webp 800w, /assets/arena-of-champions/login-1280.webp 1280w" sizes="(max-width:800px) calc(100vw - 56px), 700px" width="1400" height="900" loading="lazy" alt="The original Arena of Champions sign-in menu offers guest access and a Windows download">
@@ -71,14 +87,67 @@
     </section>
 
     <section id="help">
-      <h2>If the game stalls</h2>
-      <p>Start at the <a href="#play">original game link</a> on a desktop browser. If the original site shows a browser verification screen, wait for it to finish before looking for the game’s sign-in menu. If it stalls, note whether the message appeared during verification, in the game download, or after choosing <strong>Play as Guest</strong>.</p>
-      <p class="arena-check">On 18 November 2026 the original site showed browser verification, so guest entry could not be rechecked. The sign-in and town screenshots show the original client on 1 November 2026.</p>
+      <h2>Connection, loading and lag fixes</h2>
+      <p>Start at the <a href="#play">original game link</a> in an up-to-date desktop browser, then match your symptom below:</p>
+      <div class="arena-table-wrap">
+        <table class="arena-table">
+          <thead>
+            <tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Security verification screen</td><td>Cloudflare browser check before the game loads.</td><td>Wait for the verification step to finish instead of rapidly refreshing; disable aggressive script blockers on the game domain.</td></tr>
+            <tr><td>Stuck on "Loading..."</td><td>First visit downloads the WebAssembly build (~11 MB transfer, ~50 MB unpacked).</td><td>Keep the tab active on a stable connection for a minute, or test in a clean Chrome/Edge window without extensions.</td></tr>
+            <tr><td>"Failed to start:" or blank canvas</td><td>Browser WebGL/WebGPU or hardware acceleration issue.</td><td>Enable hardware acceleration in browser settings, update GPU drivers, and copy the full error suffix if asking for help in Discord.</td></tr>
+            <tr><td>"Something went wrong on the server"</td><td>Temporary server restart, patch deploy or queue hiccup.</td><td>Wait a few minutes and reconnect; check the in-town Discord server for live maintenance notices.</td></tr>
+            <tr><td>High ping or choppy browser play</td><td>Browser WebAssembly/render overhead.</td><td>Toggle FPS and latency in the interface settings; if ping stays high in the browser, switch to the official Windows client.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="arena-check">Checked 4 December 2026: arenaofchampions.live currently shows a browser security verification screen before the sign-in menu. Screenshots on this page show the original client captured on 1 November 2026.</p>
     </section>
 
     <section id="choose">
-      <h2>Arena PvP or a survival run?</h2>
-      <p>Choose Arena of Champions for online PvP with manual abilities. Choose Azeroth Survivors for automatic spells and enemy waves. The two games use separate characters, builds and saves.</p>
+      <h2>Other games named Arena of Champions</h2>
+      <p>Several unrelated games and modes share the same name. Use the table below to make sure you are in the right place:</p>
+      <div class="arena-table-wrap">
+        <table class="arena-table">
+          <thead>
+            <tr><th>Title</th><th>Genre &amp; platform</th><th>How it differs</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Arena of Champions (this page)</td><td>Browser &amp; Windows PvP arena</td><td>Manual WoW-style abilities, 1v1/2v2/3v3 queues and town duels at arenaofchampions.live.</td></tr>
+            <tr><td><a href="/azeroth-survivors/">Azeroth Survivors</a></td><td>Browser auto-attack survivors</td><td>PvE enemy waves and automatic spells with completely separate characters, builds and saves.</td></tr>
+            <tr><td>Genshin Impact / Last Epoch / Immortals Fenyx Rising</td><td>In-game event or wave mode</td><td>Built-in modes inside those games (such as Genshin TCG), not a standalone browser arena.</td></tr>
+            <tr><td>Arena Champions (Android / Roblox)</td><td>Mobile fighting / Roblox</td><td>Separate mobile and Roblox projects by different developers; not a mobile port of arenaofchampions.live.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Is Arena of Champions safe to download, and is it on Steam or mobile?</h3>
+          <p>Arena of Champions is not on Steam, Google Play or the App Store. Play directly in a desktop browser or use only the Download for Windows button on the arenaofchampions.live sign-in screen. Windows may show a SmartScreen warning on first launch because the standalone client is not yet code-signed; avoid third-party EXE or APK mirrors.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I save guest progress and move to the Windows client?</h3>
+          <p>In town, click Save Progress in the bottom-right corner and create an account with an email, name and password. Then open the Windows app and sign in with that account. On the same device, signing out of a guest does not erase it, and Play as Guest brings it back.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why is Arena of Champions not loading or lagging in my browser?</h3>
+          <p>Wait for any Cloudflare browser check to clear and give the first-time WebAssembly download a moment to finish. If you see a "Failed to start:" error, enable browser hardware acceleration and update GPU drivers. If matches feel laggy in the browser, switching to the official Windows client usually improves frame pacing and latency.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Where can I find the Arena of Champions Discord and leaderboard?</h3>
+          <p>Once inside the town lobby, look for the in-town Discord NPC (Khan Thunderhoof) or the Join our Discord button for patch notes and matchmaking chat. The class-filtered leaderboard is inside the game client, and guest profiles appear on it after you use Save Progress.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Arena PvP or a survival run?</h3>
+          <p>Choose Arena of Champions for online PvP with manual abilities. Choose Azeroth Survivors for automatic spells and enemy waves. The two games use separate characters, builds and saves.</p>
+        </div>
+      </div>
     </section>
   </article>
 
