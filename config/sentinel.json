@@ -179,6 +179,55 @@
         "/poke-survivor/mobile/",
         "/poke-survivor/ (FAQ)"
       ]
+    },
+    {
+      "id": "d2-survivors-wiki",
+      "name": "D2 Survivors official code wiki & build version",
+      "type": "page_hash",
+      "url": "https://d2survivors.lol/wiki/",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 10000,
+      "note": "Check the build number at the top of the wiki (e.g. 20261204.1) and which mechanics changed before updating guides.",
+      "affected": [
+        "/d2-survivors/ (hub version & FAQ)",
+        "/d2-survivors/builds/",
+        "/d2-survivors/quests/",
+        "/d2-survivors/ubers/",
+        "/d2-survivors/forge/",
+        "/d2-survivors/runewords/",
+        "/d2-survivors/beginners-guide/",
+        "/d2-survivors/saves/",
+        "/d2-survivors/druid-skills/",
+        "/d2-survivors/attack-speed/",
+        "/d2-survivors/ko/"
+      ]
+    },
+    {
+      "id": "d2-survivors-download",
+      "name": "D2 Survivors official desktop download & platform requirements",
+      "type": "page_hash",
+      "url": "https://d2survivors.lol/download/",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 1000,
+      "note": "Monitors Windows/macOS/Linux installers and platform or file requirement changes.",
+      "affected": [
+        "/d2-survivors/setup/",
+        "/d2-survivors/play/",
+        "/d2-survivors/ko/",
+        "/d2-survivors/zh/localization/"
+      ]
+    },
+    {
+      "id": "d2-survivors-zh-tool",
+      "name": "D2 Survivors community Traditional Chinese tool page",
+      "type": "page_hash",
+      "url": "https://jtnhrbpvvm-spec.github.io/taiwan_game2/D2%E4%BF%AE%E6%94%B9%E7%89%88/",
+      "extract": "<body[^>]*>(.*?)</body>",
+      "min_chars": 5000,
+      "note": "Community-maintained Traditional Chinese localization instructions; verify desktop/browser route changes before updating.",
+      "affected": [
+        "/d2-survivors/zh/localization/"
+      ]
     }
   ]
 }
