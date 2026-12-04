@@ -18,7 +18,7 @@ body.pokelit-theme{
 .pokelit-theme .article-head>p:first-child{color:var(--ember);font-weight:800;letter-spacing:.16em;font-size:.78rem}
 .pokelit-theme .article-head .answer{background:#181c38;border:1px solid var(--line);border-left:4px solid var(--ember);border-radius:10px;padding:16px 18px;color:var(--ink)}
 .pokelit-theme .article-head .answer p{margin:0 0 12px}
-.pokelit-theme .article-head .answer a{display:inline-block;background:linear-gradient(#ffd45a,#ff9b2f);color:#2a1604;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:999px;box-shadow:0 4px 18px #ff8a3d55}
+.pokelit-theme .article-head .answer>a{display:inline-block;background:linear-gradient(#ffd45a,#ff9b2f);color:#2a1604;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:999px;box-shadow:0 4px 18px #ff8a3d55}
 .pokelit-theme .prose p.answer a{display:inline-block;background:linear-gradient(#ffd45a,#ff9b2f);color:#2a1604;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px}
 .pokelit-theme .article-layout>.toc{background:#151933;border-color:var(--line)}
 .pokelit-theme .toc a{background:#0f1224;border-color:var(--line);color:#ffd980}
@@ -35,5 +35,54 @@ body.pokelit-theme{
 .pokelit-theme a:focus-visible,.pokelit-theme summary:focus-visible{outline:3px solid #ffd45a;outline-offset:3px}
 .pokelit-theme .skip{color:#2a1604;background:#ffc94a}
 @media(max-width:900px){.pokelit-theme .top .wrap{min-height:72px}}
-@media(max-width:600px){.pokelit-theme .article-head .answer{padding:13px 14px;font-size:1.05rem}.pokelit-theme .prose h2{font-size:1.3rem}}
 @media(max-width:700px){.pokelit-theme .prose .table-wrap::before{background:#1d2245;color:#ffd980}}
+
+/* PokéLit 补全组件：任务卡、精灵网格、道具对比卡、筛选栏、面包屑与相关任务 */
+.pokelit-theme .crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.pokelit-theme .crumbs a{color:#ffd980;text-decoration:none}
+.pokelit-theme .crumbs a:hover{text-decoration:underline}
+.pokelit-theme .task-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 8px}
+.pokelit-theme .task-card{display:flex;gap:12px;align-items:flex-start;background:#151933;border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink);transition:border-color .15s ease,transform .15s ease}
+.pokelit-theme .task-card:hover{border-color:var(--gold);transform:translateY(-1px)}
+.pokelit-theme .task-card strong{display:block;color:#ffc94a;font-size:1rem;margin-bottom:4px}
+.pokelit-theme .task-card span{display:block;color:var(--muted);font-size:.88rem;line-height:1.45}
+.pokelit-theme .poke-icon{width:48px;height:48px;min-width:48px;max-width:48px;object-fit:contain;image-rendering:pixelated;border-radius:8px;background:#0f1224;border:1px solid var(--line);padding:2px}
+.pokelit-theme .poke-icon-sm{width:36px;height:36px;min-width:36px;max-width:36px;object-fit:contain;image-rendering:pixelated;vertical-align:middle}
+.pokelit-theme .filter-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#151933;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0 16px}
+.pokelit-theme .filter-bar input,.pokelit-theme .filter-bar select{background:#0f1224;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:.95rem;min-height:44px}
+.pokelit-theme .filter-bar input{flex:1 1 200px;min-width:160px}
+.pokelit-theme .filter-bar select{flex:0 1 170px}
+.pokelit-theme .filter-count{margin-left:auto;color:#ffd980;font-weight:700;font-size:.9rem;white-space:nowrap}
+.pokelit-theme .mon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin:14px 0}
+.pokelit-theme .mon-card{display:flex;align-items:center;gap:10px;background:#151933;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.pokelit-theme .mon-card[hidden]{display:none}
+.pokelit-theme .mon-meta{min-width:0}
+.pokelit-theme .mon-num{display:block;font-size:.76rem;color:var(--muted)}
+.pokelit-theme .mon-name{display:block;font-weight:700;color:var(--ink);font-size:.94rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pokelit-theme .type-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.pokelit-theme .type-pill{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:999px;background:#22284f;color:#eef0fb;border:1px solid #3c437a;line-height:1.3}
+.pokelit-theme .item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.pokelit-theme .item-card{background:#151933;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px}
+.pokelit-theme .item-card h3{margin:0 0 6px;font-size:1.02rem;color:#ffc94a}
+.pokelit-theme .item-card p{margin:0;font-size:.93rem;color:var(--ink)}
+.pokelit-theme .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:14px 0}
+.pokelit-theme .up-card{background:#151933;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.pokelit-theme .up-card strong{color:#ffc94a;display:block;margin-bottom:4px}
+.pokelit-theme .up-card p{margin:0;font-size:.88rem;color:var(--muted);line-height:1.45}
+.pokelit-theme .type-matrix{font-size:.82rem;border-collapse:collapse}
+.pokelit-theme .type-matrix th,.pokelit-theme .type-matrix td{padding:5px 6px;text-align:center;min-width:38px}
+.pokelit-theme .type-matrix .m-super{background:#1a3d2f;color:#8ef0b8;font-weight:700}
+.pokelit-theme .type-matrix .m-resist{background:#3d2428;color:#ffadad}
+.pokelit-theme .type-matrix .m-imm{background:#2d1a38;color:#d6a8ff;font-weight:700}
+.pokelit-theme .faq-list{display:grid;gap:10px;margin:14px 0}
+.pokelit-theme .faq-item{background:#151933;border:1px solid var(--line);border-radius:10px;padding:12px 15px}
+.pokelit-theme .faq-item h3{margin:0 0 6px;font-size:1.02rem;color:#ffc94a}
+.pokelit-theme .faq-item p{margin:0;font-size:.94rem;color:var(--ink)}
+.pokelit-theme .related-tasks{margin:28px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+.pokelit-theme .related-tasks h2{margin:0 0 12px;font-size:1.3rem}
+.pokelit-theme .related-tasks ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.pokelit-theme .related-tasks li a{display:block;background:#151933;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:#ffd980;font-weight:700}
+.pokelit-theme .related-tasks li a:hover{border-color:var(--gold)}
+.pokelit-theme .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:860px){.pokelit-theme .task-grid{grid-template-columns:1fr}.pokelit-theme .item-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.pokelit-theme .top .wrap{min-height:54px}.pokelit-theme .crumbs{margin:0 0 6px;font-size:.82rem}.pokelit-theme .article-head{padding:8px 0 6px}.pokelit-theme .article-head>p:first-child{margin:0 0 4px}.pokelit-theme h1{font-size:1.52rem;line-height:1.14;margin:0 0 8px}.pokelit-theme .article-head .answer{padding:10px 12px;font-size:.92rem}.pokelit-theme .article-head .answer p{margin:0 0 8px;line-height:1.42}.pokelit-theme .article-head .answer>a{padding:8px 14px;font-size:.9rem}.pokelit-theme .byline{margin:6px 0 0;font-size:.82rem}.pokelit-theme .toc{flex-wrap:nowrap;overflow-x:auto;padding:8px 0;gap:6px;-webkit-overflow-scrolling:touch}.pokelit-theme .toc a{white-space:nowrap;padding:6px 10px;font-size:.84rem}.pokelit-theme .prose h2{font-size:1.28rem}.pokelit-theme .mon-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pokelit-theme .mon-card{padding:7px 8px;gap:7px}.pokelit-theme .poke-icon{width:40px;height:40px;min-width:40px;max-width:40px}.pokelit-theme .filter-bar input,.pokelit-theme .filter-bar select{width:100%;flex:1 1 100%}.pokelit-theme .filter-count{margin-left:0}}
