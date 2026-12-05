@@ -13,7 +13,7 @@ def render_new(p, shell, figure):
         f'<header class="article-head" id="guide"><span class="tag">{p["tag"]}</span>'
         f'<h1>{p["h1"]}</h1>'
         f'<div class="answer"><p>{p["answer"]}</p></div>'
-        f'<p class="meta">Megabonk.org · Updated 2026-12-05 · Patch 20261204.1</p>'
+        f'<p class="meta">Megabonk.org · Updated {p.get("updated", "2026-12-05")} · Patch {p.get("patch", "20261204.1")}</p>'
         f'</header><div class="article-layout">{toc}<article class="prose">'
     )
     for n, (i, t, c) in enumerate(p['sections']):
@@ -44,7 +44,9 @@ NEW_PAGES = [
     dict(
         slug='builds',
         fmt='entry',
-        tag='Builds & classes · Patch 20261204.1',
+        updated='2026-12-06',
+        patch='20261205.3',
+        tag='Builds & classes · Patch 20261205.3',
         title='D2 Survivors Builds & Best Classes: All 7 Hero Guides',
         h1='D2 Survivors Builds & Best Classes',
         desc='Best D2 Survivors builds and class picks for Patch 20261204.1: all 7 classes compared with starting stats, life growth, evolutions, and Terror tier setups.',
@@ -121,14 +123,27 @@ NEW_PAGES = [
 '''),
             ('mercenaries', 'Mercenaries and endgame tuning', '''
 <p>Mercenaries inherit their own gear, auras, and skills, and their kills count for your quests. A Desert Mercenary’s aura (Prayer, Defiance, Thorns, Might, Holy Freeze) applies around him and boosts nearby summons, while a Rogue Scout casts Inner Sight on shots to drop enemy defense.</p>
-<p>Once your class defeats Hell Baal, unlock Terror tiers to farm ilvl 86+ <a href="/d2-survivors/runewords/">endgame runewords</a>, temper your best gear at <a href="/d2-survivors/forge/">Charsi’s Forge</a>, and collect keys for <a href="/d2-survivors/ubers/">Hellfire Torch and Annihilus</a>.</p>
+<h3>Christmas Event Mercenary: Frost Grump (Patch 20261205.1+)</h3>
+<p>From <strong>6 December to 1 January</strong> (UTC day), Kashya offers a fifth hireling—the <strong>Frost Grump</strong> (100 gold, level 15)—who stays permanently on your class’s roster after the event once hired. He fights in melee with axes, maces, or clubs (no shield), can wear any helm or Druid pelt, and has +25 higher innate Cold Resistance than other mercenaries.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Frost Grump skill</th><th>Unlocks</th><th>Effect &amp; best pairing</th></tr></thead>
+<tbody>
+<tr><td><strong>Heart of Wolverine</strong></td><td>Lv 18 (Always on)</td><td>Adds <strong>+104%</strong> physical weapon/summon damage at Lv 45 and <strong>+181%</strong> at Lv 78, plus <strong>+8.7% / +14.9%</strong> critical strike chance for weapon attacks (does not boost spells). Top pick for Barbarian, Amazon, Summon Druid, and melee Paladin.</td></tr>
+<tr><td><strong>Maul &amp; Shock Wave</strong></td><td>Lv 15 / Lv 24</td><td>Each Maul hit stacks +20% damage (up to 6) and freezes at max charges; with Shock Wave, every 3rd hit unleashes a freezing shock wave (150 radius).</td></tr>
+<tr><td><strong>Arctic Blast &amp; Hurricane</strong></td><td>Lv 15 / Lv 30</td><td>Cold breath attack and an 8-second, 130-radius chilling storm around the mercenary.</td></tr>
+<tr><td><strong>Cyclone Armor</strong></td><td>Lv 15 (Always on)</td><td>Adds up to +40% Fire, Cold, and Lightning resistance to keep him alive in Terror tiers.</td></tr>
+</tbody>
+</table></div>
+<p><strong>Event helm target:</strong> Collecting all 12 Stolen Presents during the Christmas event awards <strong>Krampus’s Horns</strong> (+4 to All Skills, +20% Max Life, 50% MF, Cannot Be Frozen)—see <a href="/d2-survivors/quests/#christmas">Christmas: the Stolen Presents</a>. Once your class defeats Hell Baal, unlock Terror tiers to farm ilvl 86+ <a href="/d2-survivors/runewords/">endgame runewords</a>, temper your best gear at <a href="/d2-survivors/forge/">Charsi’s Forge</a>, and collect keys for <a href="/d2-survivors/ubers/">Hellfire Torch and Annihilus</a>.</p>
 '''),
         ],
     ),
     dict(
         slug='quests',
         fmt='entry',
-        tag='Quests & secrets · Patch 20261204.1',
+        updated='2026-12-06',
+        patch='20261205.3',
+        tag='Quests & secrets · Patch 20261205.3',
         title='D2 Survivors Quests, Cow Level & The Shattered Light (10 Shards)',
         h1='D2 Survivors Quests & The Shattered Light',
         desc='Complete guide to all 24 Deckard Cain quests, permanent rewards, Search for Cain, Secret Cow Level, and all 10 Worldstone Shards for The Shattered Light.',
@@ -195,8 +210,28 @@ NEW_PAGES = [
 <ul>
 <li><strong>How to spot a shard:</strong> Each shard spawns between 0:25 and 3:20 of the act (seeded per run, so CONTINUE preserves it). It has <strong>no automap icon</strong>, but emits a faint hum within 1 screen and a silver beam + twinkling star once on-screen.</li>
 <li><strong>Where shards never spawn:</strong> Secret Cow Level, Cow Tier, and Tristram.</li>
-<li><strong>Claiming Tyrael’s Wings:</strong> With 10/10 shards, defeat Baal in Act V (any difficulty or Act V Terror tier). Tyrael appears by Baal’s portal with a yellow “!”—walk up or click him to unlock <strong>Tyrael’s Wings</strong> (cosmetic toggle beside your body armor on the character screen; no stats, hidden in Druid wereforms).</li>
+<li><strong>Claiming Tyrael’s Wings:</strong> With 10/10 shards, defeat Baal in Act V (any difficulty or Act V Terror tier—Patch 20261205.3 fixed Tyrael waiting after Baal in Terror tiers too). Tyrael appears by Baal’s portal with a yellow “!”—walk up or click him to unlock <strong>Tyrael’s Wings</strong> (cosmetic toggle beside your body armor on the character screen; no stats, hidden in Druid wereforms).</li>
 </ul>
+'''),
+            ('christmas', 'Christmas: the Stolen Presents (Krampus, Horns & Daily Gifts)', '''
+<p>Added in Patch 20261205.1–20261205.3, the Christmas event runs from <strong>6 December to 1 January</strong>. Snow falls on the Rogue Encampment and a lit Christmas Tree stands by the waypoint (camp snow/tree follow your device date; daily presents and Kashya’s Frost Grump follow the server UTC day; Krampus spawns follow UTC online and device date offline).</p>
+<ul>
+<li><strong>Hunting Krampus (12 Stolen Presents):</strong> Krampus spawns at most once per run in one of the acts your run plays (he does <strong>not</strong> appear in Secret Cow Level, Tristram, The Siege, or Tools of the Trade). Defeating him drops unique-monster loot plus 1 Stolen Present that increments your save-wide Quest Log Tab V counter immediately.</li>
+<li><strong>Krampus’s Horns (12/12 reward, once per save):</strong> Click the Christmas Tree with all 12 presents to claim <strong>Krampus’s Horns</strong>, a unique Grim Helm with <strong>+4 to All Skills</strong> (buffed from +3 in Patch 20261205.2), <strong>+20% Maximum Life</strong>, <strong>50% Magic Find</strong>, <strong>100% Extra Gold</strong>, <strong>Cold Resist +30%</strong>, <strong>Cannot Be Frozen</strong>, and <strong>Level 20 Blizzard on kill</strong>. Unclaimed presents keep the tree active after 1 January; from 2 January 2027, Krampus’s Horns enters the global drop pool at Stone of Jordan rarity.</li>
+<li><strong>Event Hireling:</strong> Hire the permanent <strong>Frost Grump</strong> mercenary from Kashya before 1 January—see <a href="/d2-survivors/builds/#mercenaries">Frost Grump skills and builds</a>.</li>
+</ul>
+<h3>Daily Christmas Tree Present (Midnight UTC, ilvl 85)</h3>
+<p>Click the camp Christmas Tree once per UTC day (save-wide) for a free ilvl 85 roll. Keep at least a <strong>3-cell-tall space</strong> open in your inventory (Grand Charm size) before clicking, or the tree waits until you make room—even if your roll would have been Burning Essences:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Daily Present Reward (ilvl 85)</th><th>Drop Chance</th></tr></thead>
+<tbody>
+<tr><td>10–99 Burning Essences of Terror</td><td>35%</td></tr>
+<tr><td>Rare Jewel</td><td>25%</td></tr>
+<tr><td>Grand Charm (+1 to one of your class’s skill trees)</td><td>20%</td></tr>
+<tr><td>Unique Ring or Amulet</td><td>15%</td></tr>
+<tr><td><strong>The Stone of Jordan</strong></td><td>5%</td></tr>
+</tbody>
+</table></div>
 '''),
             ('tips', 'Tricky quest rules to avoid wasted runs', '''
 <ul>
@@ -211,7 +246,9 @@ NEW_PAGES = [
     dict(
         slug='ubers',
         fmt='entry',
-        tag='Endgame & Ubers · Patch 20261204.1',
+        updated='2026-12-06',
+        patch='20261205.3',
+        tag='Endgame & Ubers · Patch 20261205.3',
         title='D2 Survivors Ubers & Keys Guide: Torch, Organs & Annihilus',
         h1='D2 Survivors Ubers, Keys & Annihilus Guide',
         desc='How to farm and use Key of Terror, Hate, and Destruction in D2 Survivors, open Pandemonium levels for organs, clear Uber Tristram for Hellfire Torch, and spawn Diablo Clone for Annihilus.',
@@ -244,6 +281,7 @@ NEW_PAGES = [
 <ul>
 <li><strong>Where he does NOT spawn:</strong> Secret Cow Level, Pandemonium levels, Uber Tristram, The Siege, or Tools of the Trade—he waits until your next ordinary Terror tier.</li>
 <li><strong>If you die or fail:</strong> Diablo Clone stays queued for that hero’s next Terror tier until you slay him, with no second Stone of Jordan required. Buying a sold SoJ back from Charsi and reselling it does not trigger a second Clone.</li>
+<li><strong>Christmas event SoJ chance (6 Dec – 1 Jan):</strong> Clicking the camp Christmas Tree once per UTC day has a <strong>5% chance</strong> to roll a free Stone of Jordan—see <a href="/d2-survivors/quests/#christmas">Christmas daily presents</a>.</li>
 </ul>
 '''),
             ('standard-of-heroes', 'Key drop scaling & Standard of Heroes', '''
@@ -259,7 +297,9 @@ NEW_PAGES = [
     dict(
         slug='forge',
         fmt='entry',
-        tag='Crafting & upgrades · Patch 20261204.1',
+        updated='2026-12-06',
+        patch='20261205.3',
+        tag='Crafting & upgrades · Patch 20261205.3',
         title="D2 Survivors Charsi's Forge: Temper, Hellforge, Upgrade & Imbue",
         h1="Charsi's Forge: Temper, Hellforge & Imbue Guide",
         desc="Complete Charsi's Forge guide for D2 Survivors (Patch 20261204.1): Burning Essence of Terror drops, Temper chances & caps, Undo, Clean, Hellforge doubling, Upgrade, and Tools of the Trade Imbue.",
@@ -272,8 +312,8 @@ NEW_PAGES = [
 <thead><tr><th>Service</th><th>Cost</th><th>Eligible items</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><strong>Temper</strong></td><td>1 Essence</td><td>Rare, Set, Unique, Runeword, Crafted (no Magic, Charms, Jewels)</td><td>Raises 1 random blue/orange stat line (+1 skill/aura or +40% of rolled base value).</td></tr>
-<tr><td><strong>Undo</strong></td><td>3 Essences</td><td>Immediately after a successful Temper</td><td>Reverts only the last temper landed (100% deterministic; disabled after a fail or other action).</td></tr>
-<tr><td><strong>Clean</strong></td><td>1 Essence</td><td>Any tempered item</td><td>Removes all tempers and resets next Temper chance to 100%; keeps base Upgrades.</td></tr>
+<tr><td><strong>Undo</strong></td><td>3 Essences</td><td>Immediately after a successful Temper</td><td>Reverts only the last temper landed (100% deterministic; instant click with no 0.5s wait from Patch 20261205.1; disabled after a fail or other action).</td></tr>
+<tr><td><strong>Clean</strong></td><td>1 Essence</td><td>Any tempered item</td><td>Removes all tempers and resets next Temper chance to 100% (no 0.5s delay from Patch 20261205.1); keeps base Upgrades.</td></tr>
 <tr><td><strong>Hellforge</strong></td><td>1 Essence</td><td>Item at its full Temper cap (e.g. 6/6 or 10/10)</td><td><strong>70% God Tier:</strong> doubles all tempers (closes Hellforge). <strong>30% Brick:</strong> wipes tempers, but item stays intact and can re-temper to try again (20261204.1).</td></tr>
 <tr><td><strong>Upgrade</strong></td><td>Essences</td><td>Magic, Rare, Runeword, Crafted weapons &amp; armor</td><td>Upgrades base tier (Normal → Exceptional → Elite), keeping all lines and tempers. Uniques/Sets keep their own base.</td></tr>
 </tbody>
@@ -317,7 +357,7 @@ NEW_PAGES = [
 '''),
             ('imbue', 'Imbue, Horadric Malus & Tools of the Trade', '''
 <p>Charsi’s classic <strong>Imbue</strong> costs gold—or consumes a <strong>Horadric Malus</strong> from your inventory for free without raising her future gold price. You can earn up to 3 Horadric Malus rewards per class from Deckard Cain’s <a href="/d2-survivors/quests/">Act I by Name (Normal), Pindleskin (Hell), and The Cow Tier (Terror)</a> quests.</p>
-<p>Charsi also offers <strong>Tools of the Trade</strong>, a special 7-wave crafting run against The Smith where you build a custom crafted item (including Rings, Amulets, and Amazon Arrow/Bolt quivers as of Patch 20261204.1). Note that Tools of the Trade runs are <strong>never saved</strong>—using Save and Exit or closing the window forfeits the run and item in progress.</p>
+<p>Charsi also offers <strong>Tools of the Trade</strong>, a special 7-wave crafting run against The Smith where you build a custom crafted item (including Rings, Amulets, and Amazon Arrow/Bolt quivers as of Patch 20261204.1). Manually using Save and Exit or closing the window forfeits the run, though Patch 20261205.3 ensures that an online-play update mid-run now preserves both your item in progress and the Essences spent on it. Crafted helms cap at <strong>+3 to All Skills</strong> (Patch 20261205.2 also fixed pre-Christmas crafted All-Skills helms falsely showing “Not legit”).</p>
 '''),
         ],
     ),
