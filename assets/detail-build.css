@@ -1,0 +1,18 @@
+/* build 详情页外观（批次 9）：贴纸风，仅作用于 body.mb-dtl；与 builds.css 叠加。 */
+body.mb-dtl{--ink:#15110e;--panel:#12232b;--panel2:#183039;--line:#24424d;--muted:#a9bcc2;--orange:#ff7a1a;--gold:#ffc233;--cream:#fff3d6;--disp:"M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif}
+body.mb-dtl :is(h1,h2,h3,.section-title){font-family:var(--disp)!important;font-style:normal!important;color:var(--cream)!important;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:2px 3px 0 var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+body.mb-dtl h1{color:#fff!important;font-size:clamp(2rem,4.6vw,3.4rem);-webkit-text-stroke:6px var(--ink);text-shadow:4px 5px 0 var(--ink)!important}
+body.mb-dtl :is(.overview-card,.equipment-card,.timeline-item,.pitfall-card,.faq-item){background:var(--panel)!important;border:3px solid var(--ink)!important;border-radius:16px!important;box-shadow:5px 5px 0 var(--ink)!important}
+body.mb-dtl .equipment-card:hover{transform:translate(-3px,-3px)!important;box-shadow:8px 8px 0 var(--orange)!important}
+body.mb-dtl .equipment-icon{width:64px!important;height:64px!important;box-sizing:border-box;padding:4px;border:3px solid var(--ink)!important;border-radius:14px!important;background:radial-gradient(circle at 30% 25%,#ffe9a8,var(--gold) 55%,#e89a12);box-shadow:3px 3px 0 var(--ink);image-rendering:pixelated;object-fit:contain}
+body.mb-dtl .equipment-info h3{color:var(--cream)!important}
+body.mb-dtl .priority-badge{border:2px solid var(--ink);border-radius:999px;font-weight:800;color:var(--ink)!important}
+body.mb-dtl .priority-1 .priority-badge{background:var(--orange)!important}
+body.mb-dtl .priority-2 .priority-badge{background:var(--gold)!important}
+body.mb-dtl .priority-3 .priority-badge{background:#7be08f!important}
+body.mb-dtl .timeline-time{color:var(--gold)!important}
+body.mb-dtl .faq-question{font-family:var(--disp);color:var(--cream)}
+body.mb-dtl .timeline-time{color:#15110e!important}
+body.mb-dtl .item-type-badge{color:#dfe6ff!important;background:rgba(102,126,234,.35)!important}
+@media(max-width:768px){body.mb-dtl header .nav-links,body.mb-dtl nav .nav-links{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none}body.mb-dtl header .nav-links li{flex:0 0 auto}}
+@media(max-width:600px){body.mb-dtl .priority-badge{white-space:normal;max-width:100%;overflow-wrap:anywhere}body.mb-dtl .equipment-header{min-width:0}}
