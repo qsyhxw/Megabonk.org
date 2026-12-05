@@ -204,7 +204,7 @@ PAGES['builds/'] = dict(
 # ---------------------------------------------------------------- gacha
 PAGES['gacha/'] = dict(
     format='other', h1='PokéSurvivor gacha: tickets, pull costs and pity',
-    updated_iso='2026-12-05',
+    updated_iso='2026-12-06',
     desc='How to get PokéSurvivor gacha tickets, what each pull button costs, the drop odds, the ×10 Epic guarantee and the 70-pull legendary pity per region.',
     answer=('A ten-pull costs 10 tickets or one ×10 ticket; a hundred-pull costs 100 tickets or ten ×10 tickets. Every ×10 pull guarantees at least one Epic, and after 70 pulls without a Legendary on a region’s banner the next one is Legendary. '
             'You earn tickets by playing: defeated Pokémon drop them now and then, and bosses, rift legendaries and the weekly challenge give ×10 tickets.'),
@@ -228,7 +228,7 @@ PAGES['gacha/'] = dict(
              ['Lost Pokémon event', 'One ticket'],
              ['Hard / Nightmare difficulty', '×1.5 / ×2 coins and tickets'],
              ['Advent calendar (1–24 Dec)', 'Daily menu box (online account required): tickets, coins, Ice-type Pokémon, Glacial Frame (epic) and 6 Christmas skins; legendary boxes on 15, 21 and 24 December (shiny Ice-type + guaranteed Christmas skin)'],
-             ['Gift codes (Settings → Codes)', 'Tickets, coins, Pokémon (including random unowned shinies since 4 Dec) and skins; see ' + a('codes/', 'active PokéSurvivor codes')],
+             ['Gift codes (Settings → Codes)', 'Tickets, coins, random TMs (since 5 Dec), Pokémon (including random unowned shinies since 4 Dec) and skins; every Saturday (Spain time) Code Saturdays drops one Discord code and one forum code per 100 new YouTube subscribers (50,000 coins + 20 ×10 tickets each). See ' + a('codes/', 'active PokéSurvivor codes')],
              ['Community Forum ranks', 'Participation in the in-game Forum button earns Exploration Points; every rank and medal awards gacha tickets'],
          ]) + fig('run-end', 'Even a short run pays out: this 1:20 run earned 2 tickets.') + '<p>Tickets cannot be bought with real money. Tickets you pick up in a run are saved when the run ends; if the game closes halfway, you get them when you come back. For the December Advent calendar, open each day’s box on its own date or it freezes (boxes for 1 and 2 December stay openable anytime), and duplicate protection awards something you do not already own.</p>'),
         ('odds', 'Odds and guarantees',
@@ -351,7 +351,7 @@ PAGES['mobile/'] = dict(
 # ---------------------------------------------------------------- save and sync (08 F6)
 PAGES['save-and-sync/'] = dict(
     format='fix', h1='PokéSurvivor save and sync: keep your progress',
-    updated_iso='2026-12-05',
+    updated_iso='2026-12-06',
     desc='Fix missing PokéSurvivor progress: why guest progress is lost, how account saves and runs sync between devices, and what to do when coins, tickets or eggs seem missing.',
     answer='Progress is only kept with an account. If the menu says “Guest mode: not saved”, sign up before you close the game; then log in with the same account on any other device.',
     lead=ol([
@@ -378,7 +378,7 @@ PAGES['save-and-sync/'] = dict(
              'The login panel has a “Forgot your password?” link.',
              'Do not play the same account in two tabs while buying; the 14 November update fixed items lost that way.',
              'An online account is also required to claim Advent calendar daily gifts (1–24 Dec) and redeem ' + a('codes/', 'gift codes in Settings → Codes') + ' (once per account, delivered straight to your save).',
-             '<strong>Nickname changes (added 4 December 2026):</strong> you can rename your account in Settings → Account — the first change is free, the second costs 1,000,000 PokéCoins, the third 5,000,000, and each later change costs more.',
+             '<strong>Nickname changes (added 4 December 2026):</strong> you can rename your account in Settings → Account — the first change is free, the second costs 1,000,000 PokéCoins, the third 5,000,000, and 10,000,000 each time after that.',
              'Never share your password; the creator will not ask you to pay.'])
          + fig('menu')),
     ])

@@ -91,19 +91,19 @@ def extra_pages():
         dict(
             slug='codes/',
             format='codes',
-            updated=UPDATED,
+            updated='December 6, 2026',
             title='PokéSurvivor Codes (December 2026) – Active Gift Codes & How to Redeem',
             desc='Active PokéSurvivor gift codes for coins, gacha tickets and TMs, how to redeem them in Settings → Codes, December Advent calendar gifts and why codes expire.',
             h1='PokéSurvivor codes: gift codes and Advent calendar',
             answer=(
                 'Redeem PokéSurvivor gift codes inside the game under Settings → Codes (online account required; each code works once per account). '
-                'Three public codes were listed in early December 2026 for coins, gacha tickets and TMs, though many creator codes carry 350–500 total claim limits and expire once full.'
+                'Three public codes were listed in early December 2026 for coins, gacha tickets and TMs, and every Saturday (Spain time) Code Saturdays drops two new codes per 100 new YouTube subscribers — one on Discord and one on the in-game forum (50,000 coins and 20 ×10 tickets each).'
             ),
             lead='<h2>Active PokéSurvivor codes (December 2026)</h2>' + tbl(['Code', 'Listed reward', 'Status (5 Dec 2026)'], [
                 ['<code class="ps-code">MORE-COINS</code>', '150,000 PokéCoins', 'Listed · claim limit may apply'],
                 ['<code class="ps-code">ERLEV-MK4AY</code>', '150 tickets + 30 ×10 tickets', 'Listed · claim limit may apply'],
                 ['<code class="ps-code">C7RJA-P327T</code>', '5 Hex, 5 Shadow Balls, 10 Empty TMs', 'Listed · claim limit may apply'],
-            ]) + '<p>Since 4 December 2026, gift codes can also grant random prizes such as a shiny Pokémon you do not yet own. Rewards go straight to your cloud save.</p>',
+            ]) + '<p>Since 4 December 2026, gift codes can grant random prizes such as a shiny Pokémon you do not yet own, and since 5 December 2026 they can also grant random TMs. Rewards go straight to your cloud save.</p>',
             parts=[
                 ('redeem', 'How to redeem a code in PokéSurvivor',
                  ol([
@@ -114,8 +114,9 @@ def extra_pages():
                  ]) + fig('account')),
                 ('where', 'Where new codes come from (and why they expire)',
                  ul([
-                     '<strong>Creator YouTube channel:</strong> the creator drops new gift codes in videos and celebrates every 100 subscribers with a code drop.',
-                     '<strong>Official Discord:</strong> open the Discord button in the top bar of pokesurvivor.com for event codes and limited drops.',
+                     '<strong>Code Saturdays (added 5 December 2026):</strong> every Saturday from 00:00 to 00:00 (Spain time), for every 100 new subscribers on the creator’s YouTube channel, one code is posted on Discord and another on the in-game forum — each giving <strong>50,000 PokéCoins and 20 ×10 tickets</strong> (milestones hit overnight are posted when the creator wakes up).',
+                     '<strong>Menu subscriber bar &amp; 15k / 20k rewards:</strong> the subscriber progress bar sits directly above “Your partner” in the main menu and updates every minute on Saturdays; tap it to check progress toward the 15,000- and 20,000-subscriber rewards (the 20,000-subscriber surprise skin is already in the game and unlocks once the milestone is reached).',
+                     '<strong>YouTube videos &amp; official Discord:</strong> outside Saturdays, the creator drops codes in YouTube videos and in the Discord linked from the top bar of pokesurvivor.com.',
                      '<strong>Strict claim caps:</strong> many gift codes stop working after 350–500 global redemptions, so a code can fail even on the same day it was posted.',
                      '<strong>One claim per account:</strong> redeeming the same code twice returns an error; check your ticket or coin balance if you are unsure whether it went through.',
                  ])),
