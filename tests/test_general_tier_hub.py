@@ -19,7 +19,11 @@ class GeneralTierHubTests(unittest.TestCase):
             '<meta name="description" content="Megabonk tier list hub for character, weapon, item and tome rankings. Compare each category, its coverage notes and related builds.">',
             self.html,
         )
-        self.assertIn("<h1>🏆 Megabonk Tier List 2026</h1>", self.html)
+        h1 = re.search(r"<h1>(.*?)</h1>", self.html, re.S).group(1)
+        self.assertEqual(
+            re.sub(r'<img class="gi ti"[^>]*>\s*', "", h1).strip(),
+            "Megabonk Tier List 2026",
+        )
 
     def test_four_qualified_rankings_have_canonical_destinations(self):
         destinations = {
