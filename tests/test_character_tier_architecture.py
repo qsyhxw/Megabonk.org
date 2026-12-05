@@ -59,11 +59,11 @@ class CharacterTierArchitectureTests(unittest.TestCase):
     def test_hub_owns_character_directory_intent(self):
         title = re.search(r"<title>(.*?)</title>", self.hub, re.S).group(1)
         h1 = re.search(r"<h1>(.*?)</h1>", self.hub, re.S).group(1)
-        h1 = re.sub(r'<span class="emo" aria-hidden="true">(.*?)</span>', lambda m: m.group(1), h1)  # 装饰 emoji 已包进 aria-hidden span（用户确认）
+        h1 = re.sub(r'<img class="gi ti"[^>]*>\s*', '', h1)  # 装饰图标（真实游戏图标）不计入文字
         description = re.search(r'<meta name="description" content="(.*?)">', self.hub, re.S).group(1)
         self.assertEqual(title, "Megabonk Characters 2026 – Unlocks, Passives & Guides")
         self.assertEqual(description, "Browse Megabonk characters with unlock requirements, starting weapons, passives, individual guides and build links for every playable character.")
-        self.assertEqual(h1, "🎮 Megabonk Characters, Unlocks & Guides")
+        self.assertEqual(h1.strip(), "Megabonk Characters, Unlocks & Guides")  # 装饰图标已移出文字
         self.assertNotIn("Tier List", title)
         self.assertNotIn("Tier List", h1)
         self.assertIn('id="characterTableBody"', self.hub)

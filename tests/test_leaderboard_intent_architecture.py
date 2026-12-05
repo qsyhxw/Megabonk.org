@@ -86,7 +86,12 @@ class LeaderboardIntentArchitectureTests(unittest.TestCase):
                     f'<meta name="description" content="{PRESERVED_META_DESCRIPTIONS[name]}">',
                     self.sources[name],
                 )
-                self.assertIn(f"<h1>{PRESERVED_H1[name]}</h1>", self.sources[name])
+                # H1 文字必须保留；装饰 emoji/图标不计入文字比较
+                h1s = re.sub(r'<img class="gi ti"[^>]*>\s*', '', self.sources[name])
+                h1s = re.sub(r'<h1>\s*(?:<span[^>]*>)?([^<]*?)(?:</span>)?\s*</h1>', lambda m: '<h1>' + m.group(1).strip() + '</h1>', h1s, count=1)
+                strip_emoji = lambda t: re.sub(r'[🌀-🫿☀-➿️]\s*', '', t).strip()
+                expected = strip_emoji(PRESERVED_H1[name])
+                self.assertIn(f"<h1>{expected}</h1>", h1s.replace(PRESERVED_H1[name], expected))
 
     def test_all_pages_use_the_same_intent_labeled_tabs(self):
         for name, source in self.sources.items():
@@ -184,7 +189,7 @@ class LeaderboardIntentArchitectureTests(unittest.TestCase):
         self.assertNotIn("Steam Player Count", navigation)
         self.assertNotIn("https://megabonk.org/guides/builds/", source)
         for intent in ("Records", "Builds", "Verification"):
-            self.assertRegex(source, rf"<h3[^>]*>[^<]*{intent}</h3>")
+            self.assertRegex(re.sub(r'<img class="gi ti"[^>]*>\s*', '', source), rf"<h3[^>]*>[^<]*{intent}</h3>")
 
     def test_official_page_stays_focused_on_status_and_submission(self):
         source = self.sources["official"]

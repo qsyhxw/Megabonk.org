@@ -30,7 +30,8 @@ class BuildHubTests(unittest.TestCase):
             self.source,
         )
         # H1 文字保持不变；装饰性 emoji 由 apply_hub_icons.py 包进 aria-hidden 的 span（批次 8d 设计，用户确认可改）
-        self.assertIn('<h1><span class="emo" aria-hidden="true">🏆</span> Best Megabonk Build 2026</h1>', self.source)
+        h1 = re.search(r'<h1>(.*?)</h1>', self.source, re.S).group(1)
+        self.assertEqual(re.sub(r'<img class="gi ti"[^>]*>\s*', '', h1), 'Best Megabonk Build 2026')
 
     def test_hub_lists_all_21_character_builds(self):
         catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
