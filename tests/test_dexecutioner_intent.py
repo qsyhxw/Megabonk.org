@@ -19,7 +19,9 @@ class DexecutionerIntentTests(unittest.TestCase):
     def test_existing_metadata_stays_stable(self):
         title = re.search(r"<title>(.*?)</title>", self.weapon, re.S).group(1)
         self.assertEqual("Dexecutioner Guide – Unlock, Mechanics & Builds | Megabonk", title)
-        self.assertIn('<div class="weapon-title">⚡ DEXECUTIONER</div>', self.weapon)
+        weapon_title = re.search(r'<div class="weapon-title">(.*?)</div>', self.weapon, re.S)
+        self.assertIsNotNone(weapon_title)
+        self.assertEqual("DEXECUTIONER", re.sub(r"<[^>]+>", "", weapon_title.group(1)).strip())
         self.assertIn('rel="canonical" href="https://megabonk.org/database/weapons/dexecutioner"', self.weapon)
 
     def test_quick_answer_precedes_stats_and_unlock(self):

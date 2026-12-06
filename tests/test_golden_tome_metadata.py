@@ -24,7 +24,9 @@ class GoldenTomeMetadataTests(unittest.TestCase):
     def test_title_h1_and_canonical_use_complete_name(self):
         self.assertIn(f"<title>{TITLE}</title>", self.page)
         self.assertNotIn("<title>olden Tome", self.page)
-        self.assertRegex(self.page, r"<h1[^>]*>[^<]*Golden Tome</h1>")
+        h1_match = re.search(r"<h1[^>]*>(.*?)</h1>", self.page, re.S)
+        self.assertIsNotNone(h1_match)
+        self.assertEqual("Golden Tome", re.sub(r"<[^>]+>", "", h1_match.group(1)).strip())
         self.assertIn(f'<link rel="canonical" href="{URL}">', self.page)
 
     def test_open_graph_metadata_matches_page(self):
