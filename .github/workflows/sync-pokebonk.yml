@@ -27,7 +27,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Install isolated public-source reader
@@ -40,7 +40,7 @@ jobs:
         run: |
           node scripts/test_pokebonk_sync_source.cjs
           timeout 5m node scripts/pokebonk_sync_source.cjs "$RUNNER_TEMP/candidate.json"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: pokebonk-candidate
           path: ${{ runner.temp }}/candidate.json
@@ -60,10 +60,10 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: pokebonk-candidate
           path: ${{ runner.temp }}/pb-source
