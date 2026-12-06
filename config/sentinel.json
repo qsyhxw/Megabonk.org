@@ -595,6 +595,34 @@
         "co-op / Prontera / Payon / Izlude / cloud saves / account email → /midgard-survivors/co-op/",
         "downloads / languages / major update summary → /midgard-survivors/ (hub, FAQ & footer)"
       ]
+    },
+    {
+      "id": "poke-isaac-version",
+      "name": "PokéIsaac official client version & config",
+      "type": "page_hash",
+      "url": "https://pokeisaac.com/",
+      "extract": "(window\\.PI_VERSION\\s*=\\s*\"[^\"]+\")(?=.*?window\\.PI_LANGS\\s*=\\s*\\[[^\\]]+\\])",
+      "min_chars": 20,
+      "note": "Monitors the official PI_VERSION constant (while asserting PI_LANGS is present and ignoring PI_FILEV asset hashes). Re-check in-game chapter count, modes, languages and startup steps before updating /poke-isaac/.",
+      "affected": [
+        "/poke-isaac/ (version note, #about, #start & #which-game)",
+        "scripts/build_pokeisaac.py",
+        "data/poke-isaac-pages.json"
+      ]
+    },
+    {
+      "id": "poke-isaac-legal",
+      "name": "PokéIsaac official legal notice, distribution & save rules",
+      "type": "page_hash",
+      "url": "https://pokeisaac.com/legal-en.html",
+      "extract": "(<section id=\"proyecto\">.*</section>)",
+      "min_chars": 5000,
+      "note": "Check website-only distribution (no official APK), guest vs account saving, co-op direct-connection IP notice and service providers before updating /poke-isaac/ or /privacy-policy#poke-isaac.",
+      "affected": [
+        "/poke-isaac/ (#about, #save, #faq & #which-game)",
+        "/privacy-policy#poke-isaac",
+        "scripts/build_pokeisaac.py"
+      ]
     }
   ]
 }
