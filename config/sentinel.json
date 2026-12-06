@@ -103,8 +103,10 @@
       "type": "rss",
       "url": "https://github.com/JayElDragon/poke-survivor/releases.atom",
       "affected": [
-        "/poke-survivor/mobile/ (V5.1 port note)",
+        "/poke-survivor/mobile/",
         "/poke-survivor/es/mobile/",
+        "/poke-survivor/about/",
+        "scripts/poke_survivor_v320.py",
         "scripts/poke_survivor_content.py 'port' source"
       ]
     },
@@ -117,6 +119,13 @@
       "min_chars": 80,
       "note": "Structured rules (evolution levels, boss/rift minutes, Arceus item breaks, upgrade prices, co-op cap) are already synced by sync-poke-survivor.yml; check the rest.",
       "affected": [
+        "codes/gift/Advent/Code Saturdays → /poke-survivor/codes/",
+        "moves/evolutions → /poke-survivor/moves/",
+        "items/berries/orbs → /poke-survivor/items/",
+        "Mega/Dynamax/Z-Ring/Terastal/powers → /poke-survivor/powers/",
+        "shiny/shinies/Incense → /poke-survivor/shinies/",
+        "Munchlax/Rocket Casino/weather/events → /poke-survivor/events/",
+        "Mastery/achievements → /poke-survivor/mastery/",
         "evolution/level/card → /poke-survivor/beginners-guide/, /poke-survivor/zh/beginners-guide/, /poke-survivor/builds/",
         "rift/legendary/bond → /poke-survivor/rifts/, /poke-survivor/builds/#bonds",
         "Arceus/Judgment/Eternatus/boss → /poke-survivor/arceus-judgment/, hub #run-clock",
@@ -178,6 +187,80 @@
         "/poke-survivor/beginners-guide/",
         "/poke-survivor/mobile/",
         "/poke-survivor/ (FAQ)"
+      ]
+    },
+    {
+      "id": "poke-survivor-guide-moves",
+      "name": "PokéSurvivor official guide: moves & evolutions",
+      "type": "page_hash",
+      "url": "https://pokesurvivor.com/en/moves/",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 10000,
+      "note": "Check new/reworked moves or golden evolution cards and sync data/poke-survivor-moves.json.",
+      "affected": [
+        "/poke-survivor/moves/",
+        "data/poke-survivor-moves.json"
+      ]
+    },
+    {
+      "id": "poke-survivor-guide-items",
+      "name": "PokéSurvivor official guide: held items, berries & orbs",
+      "type": "page_hash",
+      "url": "https://pokesurvivor.com/en/items/",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 2000,
+      "note": "Check new/changed held items, berries or orbs and sync data/poke-survivor-items.json.",
+      "affected": [
+        "/poke-survivor/items/",
+        "data/poke-survivor-items.json"
+      ]
+    },
+    {
+      "id": "poke-survivor-guide-powers",
+      "name": "PokéSurvivor official guide: Mega, Dynamax, Z-Ring & Terastal powers",
+      "type": "page_hash",
+      "url": "https://pokesurvivor.com/en/powers/",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 1500,
+      "note": "Check minute-20 power rules and form lists.",
+      "affected": [
+        "/poke-survivor/powers/"
+      ]
+    },
+    {
+      "id": "poke-survivor-guide-events",
+      "name": "PokéSurvivor official guide: run events, weather & type chart",
+      "type": "page_hash",
+      "url": "https://pokesurvivor.com/en/events/",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 1000,
+      "note": "Check Munchlax, Rocket Casino, weather effects and type chart multipliers.",
+      "affected": [
+        "/poke-survivor/events/"
+      ]
+    },
+    {
+      "id": "poke-survivor-guide-shinies",
+      "name": "PokéSurvivor official guide: shinies",
+      "type": "page_hash",
+      "url": "https://pokesurvivor.com/en/shinies/",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 2000,
+      "note": "Check shiny odds, Rare Incense and seasonal shiny pools.",
+      "affected": [
+        "/poke-survivor/shinies/"
+      ]
+    },
+    {
+      "id": "poke-survivor-guide-mastery",
+      "name": "PokéSurvivor official guide: Mastery & achievements",
+      "type": "page_hash",
+      "url": "https://pokesurvivor.com/en/mastery/",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 800,
+      "note": "Check Mastery milestones, rewards and Forum rank rules.",
+      "affected": [
+        "/poke-survivor/mastery/"
       ]
     },
     {

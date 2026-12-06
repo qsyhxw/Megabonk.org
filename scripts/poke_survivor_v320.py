@@ -326,7 +326,7 @@ PAGES['mobile/'] = dict(
         ['Phone browser (recommended)', GAME, 'Online with an account', 'Yes'],
         ['Home-screen app', 'Browser menu → Add to Home Screen', 'Same account as the browser', 'Yes'],
         ['Offline download', '<a href="https://jpter78.itch.io/pokesurvivor" rel="noopener">itch.io</a>: unzip and open index.html', 'Only in that browser', 'No, solo only'],
-        ['Native ports (e.g. Poke Survivors by JayElDragon)', 'Third-party builds', 'Separate from pokesurvivor.com', 'Separate'],
+        ['Native ports (e.g. Poke Survivors by JayElDragon, v7.0+)', 'Third-party builds (separate rules)', 'Separate from pokesurvivor.com', 'Separate'],
     ]),
     parts=[
         ('landscape', 'Hold the phone sideways',
@@ -468,7 +468,7 @@ PAGES['es/mobile/'] = dict(
         ['Navegador del móvil (recomendado)', GAME, 'En línea con cuenta', 'Sí'],
         ['App en pantalla de inicio', 'Menú del navegador → Añadir a pantalla de inicio', 'La misma cuenta', 'Sí'],
         ['Descarga sin conexión', '<a href="https://jpter78.itch.io/pokesurvivor" rel="noopener">itch.io</a>: descomprime y abre index.html', 'Solo en ese navegador', 'No'],
-        ['Ports nativos (p. ej. Poke Survivors de JayElDragon)', 'Versiones de terceros', 'Aparte de pokesurvivor.com', 'Aparte'],
+        ['Ports nativos (p. ej. Poke Survivors de JayElDragon, v7.0+)', 'Versiones de terceros (reglas propias)', 'Aparte de pokesurvivor.com', 'Aparte'],
     ]),
     parts=[
         ('horizontal', 'Gira el móvil',
