@@ -311,6 +311,99 @@
       "affected": [
         "/d2-survivors/zh/localization/"
       ]
+    },
+    {
+      "id": "pokelit-news",
+      "name": "PokéLit official news & changelog (newest entry)",
+      "type": "page_hash",
+      "url": "https://pokelit.0d4y.cc/news/",
+      "extract": "<article[^>]*>(.*?)</article>",
+      "min_chars": 80,
+      "note": "Check new Mega releases, gameplay/control changes, promo code announcements, or balance updates before updating /pokelit/.",
+      "affected": [
+        "/pokelit/",
+        "/pokelit/moves-evolutions/",
+        "/pokelit/legendaries-rifts/",
+        "/pokelit/items-shinies/"
+      ]
+    },
+    {
+      "id": "pokelit-moves",
+      "name": "PokéLit official moves & evolutions",
+      "type": "page_hash",
+      "url": "https://pokelit.0d4y.cc/moves/",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 5000,
+      "note": "Check new or changed moves, golden evolutions, and upgrade card mappings in data/pokelit-data.json.",
+      "affected": [
+        "/pokelit/moves-evolutions/",
+        "data/pokelit-data.json"
+      ]
+    },
+    {
+      "id": "pokelit-legendaries",
+      "name": "PokéLit official legendaries & rift arenas",
+      "type": "page_hash",
+      "url": "https://pokelit.0d4y.cc/legendaries/",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 10000,
+      "note": "Check new or changed legendaries, type rift arenas, Titan Rifts, or Bond rules in data/pokelit-data.json.",
+      "affected": [
+        "/pokelit/legendaries-rifts/",
+        "data/pokelit-data.json"
+      ]
+    },
+    {
+      "id": "pokelit-items",
+      "name": "PokéLit official held items",
+      "type": "page_hash",
+      "url": "https://pokelit.0d4y.cc/items/",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 500,
+      "note": "Check added or rebalanced held items in data/pokelit-data.json.",
+      "affected": [
+        "/pokelit/items-shinies/",
+        "data/pokelit-data.json"
+      ]
+    },
+    {
+      "id": "pokelit-shinies",
+      "name": "PokéLit official shinies guide",
+      "type": "page_hash",
+      "url": "https://pokelit.0d4y.cc/shinies/",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 2000,
+      "note": "Check wild/gacha shiny odds, duplicate coin bonuses, or roster count changes.",
+      "affected": [
+        "/pokelit/items-shinies/",
+        "/pokelit/ (FAQ)"
+      ]
+    },
+    {
+      "id": "pokelit-types",
+      "name": "PokéLit official softened type chart",
+      "type": "page_hash",
+      "url": "https://pokelit.0d4y.cc/types/",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 2000,
+      "note": "Check type multipliers, cap rules, or weather effects in data/pokelit-data.json.",
+      "affected": [
+        "/pokelit/moves-evolutions/",
+        "data/pokelit-data.json"
+      ]
+    },
+    {
+      "id": "pokelit-guide",
+      "name": "PokéLit official gameplay guide",
+      "type": "page_hash",
+      "url": "https://pokelit.0d4y.cc/guide/",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 1000,
+      "note": "Check controls, PWA setup, co-op/Plaza rules, starter count, or core progression changes.",
+      "affected": [
+        "/pokelit/",
+        "/pokelit/items-shinies/"
+      ]
     }
   ]
 }
