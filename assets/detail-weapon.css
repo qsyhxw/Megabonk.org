@@ -1,0 +1,49 @@
+/* 武器详情页外观（样稿）：沿用 hub / 物品详情的贴纸风；仅作用于 body.mb-dweapon，叠加在 database.css（mb-db 深色底）之上。 */
+body.mb-dweapon{--ink:#15110e;--panel:#12232b;--panel2:#183039;--line:#24424d;--muted:#a9bcc2;--orange:#ff7a1a;--gold:#ffc233;--cream:#fff3d6;--disp:"M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif}
+body.mb-dweapon :is(h1,h2){font-family:var(--disp)!important;font-style:normal!important;color:var(--cream)!important;text-shadow:2px 3px 0 var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+body.mb-dweapon h2{-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+body.mb-dweapon .weapon-title{font-family:var(--disp);font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800;color:#fff!important;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:4px 5px 0 var(--ink)!important;line-height:1.05;background:none!important;-webkit-text-fill-color:currentColor!important}
+body.mb-dweapon :is(.weapon-header,.content-section,.build-card,.tip-card,.synergy-card,.stat-card,.faq-item,.related-items,.weapon-nav-item,.alert,.unlock-steps,.pros,.cons){border:3px solid var(--ink)!important;border-radius:16px!important;box-shadow:5px 5px 0 var(--ink)!important}
+body.mb-dweapon :is(.weapon-header,.content-section,.build-card,.tip-card,.synergy-card,.pros,.cons,.unlock-steps,.faq-item){background:var(--panel)!important}
+body.mb-dweapon .weapon-header{padding:22px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+body.mb-dweapon :is(.weapon-art,.weapon-image){flex:0 0 auto}
+body.mb-dweapon :is(.weapon-art,.weapon-image) img{width:132px;height:132px;object-fit:contain;padding:10px;border:3px solid var(--ink);border-radius:22px;background:radial-gradient(circle at 30% 25%,#ffe9a8,var(--gold) 55%,#e89a12);box-shadow:4px 4px 0 var(--ink);image-rendering:pixelated}
+body.mb-dweapon .weapon-subtitle{color:var(--muted)!important}
+body.mb-dweapon .weapon-tier{display:inline-block;background:var(--gold)!important;color:var(--ink)!important;border:3px solid var(--ink);border-radius:999px;padding:3px 12px;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+body.mb-dweapon .stat-card{background:var(--cream)!important;color:var(--ink)!important;border-radius:14px!important;box-shadow:4px 4px 0 var(--ink)!important}
+body.mb-dweapon .stat-card *{color:var(--ink)!important}
+body.mb-dweapon .stat-value{font-family:var(--disp);font-weight:800}
+body.mb-dweapon .stat-title,body.mb-dweapon .stat-label{font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.78rem}
+body.mb-dweapon .content-section{padding:20px 22px;margin-top:22px}
+body.mb-dweapon .build-card:hover,body.mb-dweapon .synergy-card:hover,body.mb-dweapon .weapon-nav-item:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--orange)!important}
+body.mb-dweapon .tip-card{background:#17222e!important}
+body.mb-dweapon .pros{background:#17302a!important}
+body.mb-dweapon .cons{background:#33261a!important}
+body.mb-dweapon :is(.pros,.cons,.unlock-steps){padding:14px 16px}
+body.mb-dweapon .weapon-nav-item{background:var(--cream)!important;color:var(--ink)!important}
+body.mb-dweapon .weapon-nav-item *{color:var(--ink)!important}
+body.mb-dweapon .faq-question{font-family:var(--disp);color:var(--cream)!important}
+body.mb-dweapon .faq-item{margin-top:12px;padding:12px 16px}
+@media(max-width:700px){body.mb-dweapon .weapon-title{-webkit-text-stroke:4px var(--ink)}body.mb-dweapon :is(.weapon-art,.weapon-image) img{width:96px;height:96px}body.mb-dweapon .weapon-header{padding:16px}}
+/* 对比度修正：页内 inline 样式的深灰步骤框、紫色标签/数值在深色面板上偏暗 */
+body.mb-dweapon .unlock-step{background:var(--panel2)!important;color:#f3f5f8!important;border:2px solid var(--line)!important}
+body.mb-dweapon .unlock-step *{color:inherit!important}
+body.mb-dweapon .synergy-rating{color:var(--cream)!important;font-weight:800}
+body.mb-dweapon .synergy-rating.rating-excellent{color:var(--ink)!important}
+body.mb-dweapon :is(.version-badge,.stat-value,.combo-title){color:#e2c2ff!important}
+body.mb-dweapon .stat-card .stat-value{color:var(--ink)!important}
+/* ---- 30 页全量对比度修正（按父容器归类；彩色底用深色字，深色底用浅色字） ---- */
+body.mb-dweapon :is(h3,h4){color:#fff3d6!important}
+body.mb-dweapon :is(.section-subtitle,.tip-title,.mechanic-title,.unlock-title,.unlock-description,.unlock-description *,.tracker-title,.build-name,.build-title){color:#f3f5f8!important}
+body.mb-dweapon .unlock-description em,body.mb-dweapon .unlock-description strong{color:#fff3d6!important}
+body.mb-dweapon :is(.tip-title,.mechanic-title,.tracker-title,.build-title,.section-subtitle){color:#e2c2ff!important}
+body.mb-dweapon .nav-links .nav-link{background:#15110e!important;color:#fff3d6!important;border:2px solid var(--gold)!important}
+body.mb-dweapon :is(.synergy-rating,.build-rating){background:#15110e!important;color:#fff3d6!important;border:2px solid var(--gold)!important}
+body.mb-dweapon :is(.build-tier,.crit-display,.kill-display,.counter-btn,.step-number,.version-badge){color:var(--ink)!important}
+body.mb-dweapon :is(.stat-number,.stat-label){color:var(--ink)!important}
+body.mb-dweapon .progress-controls button{color:#fff3d6!important}
+body.mb-dweapon span.synergy-rating,body.mb-dweapon .synergy-rating.rating-excellent,body.mb-dweapon div.synergy-rating{background:#15110e!important;color:#fff3d6!important;border:2px solid var(--gold)!important}
+body.mb-dweapon .top-runs-section{background:var(--panel)!important;color:#f3f5f8!important}
+body.mb-dweapon .top-runs-section :is(h2,h3,h4){color:#fff3d6!important}
+body.mb-dweapon .stat-item .stat-label{color:#fff3d6!important}
+body.mb-dweapon .version-badge{color:#fff3d6!important;background:#15110e!important;border:2px solid var(--gold)!important}
