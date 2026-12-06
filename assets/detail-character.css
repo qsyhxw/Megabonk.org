@@ -1,0 +1,23 @@
+/* 角色详情页外观（批次 9 样稿）：沿用 hub 的贴纸风；仅作用于 body.mb-dchar，叠加在 characters.css 之上。 */
+body.mb-dchar{--ink:#15110e;--panel:#12232b;--panel2:#183039;--line:#24424d;--muted:#a9bcc2;--orange:#ff7a1a;--gold:#ffc233;--cream:#fff3d6;--disp:"M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif}
+body.mb-dchar :is(h1,h2,h3){font-family:var(--disp)!important;font-style:normal!important;color:var(--cream)!important;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:2px 3px 0 var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+body.mb-dchar h1{color:#fff!important;font-size:clamp(2rem,4.6vw,3.4rem);-webkit-text-stroke:6px var(--ink);text-shadow:4px 5px 0 var(--ink)!important}
+body.mb-dchar :is(.section,.tip-box,.strategy-box,.luck-box,.build-card,.quick-stat,.stat-item){background:var(--panel)!important;border:3px solid var(--ink)!important;border-radius:16px!important;box-shadow:5px 5px 0 var(--ink)!important}
+body.mb-dchar .section-icon{display:inline-grid;place-items:center;width:44px;height:44px;margin-right:8px;border:3px solid var(--ink);border-radius:12px;background:radial-gradient(circle at 30% 25%,#ffe9a8,var(--gold) 55%,#e89a12);box-shadow:3px 3px 0 var(--ink);font-size:0}
+body.mb-dchar .section-icon .gi{width:34px;height:34px;image-rendering:pixelated}
+body.mb-dchar .char-nav-item{border:3px solid var(--ink)!important;border-radius:12px!important;box-shadow:3px 3px 0 var(--ink)!important;background:var(--cream)!important;color:var(--ink)!important;font-weight:800}
+body.mb-dchar .char-nav-item:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--orange)!important}
+body.mb-dchar .stat-bar{border:2px solid var(--ink);border-radius:999px;background:var(--panel2)}
+body.mb-dchar .stat-fill{background:linear-gradient(90deg,var(--orange),var(--gold))!important;border-radius:999px}
+body.mb-dchar .build-card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--orange)!important}
+body.mb-dchar .internal-link{display:inline-block;background:var(--cream);color:var(--ink)!important;border:3px solid var(--ink);border-radius:10px;box-shadow:2px 2px 0 var(--ink);padding:4px 10px;font-weight:800;text-decoration:none}
+body.mb-dchar .item-list li{border-bottom:1px dashed var(--line)}
+@media(max-width:600px){body.mb-dchar h1{-webkit-text-stroke:4px var(--ink)}}
+body.mb-dchar .char-nav-item span{color:var(--ink)!important}
+/* 对比度修正：角色页的强调色来自页内 inline 样式，在深色面板上偏暗；标题统一提亮，徽章/按钮改为高对比底色 */
+body.mb-dchar h4{color:#fff3d6!important;-webkit-text-stroke:0;text-shadow:1px 2px 0 var(--ink)!important}
+body.mb-dchar .difficulty-badge{background:var(--cream)!important;color:var(--ink)!important;border:2px solid var(--ink)!important;font-weight:800}
+body.mb-dchar .unlock-status{background:var(--cream)!important;color:var(--ink)!important;border:2px solid var(--ink)!important;border-radius:999px;padding:2px 10px}
+body.mb-dchar .btn{background:var(--orange)!important;color:var(--ink)!important;border:3px solid var(--ink)!important;box-shadow:3px 3px 0 var(--ink)}
+body.mb-dchar .character-rating{background:var(--gold)!important;color:var(--ink)!important;border:2px solid var(--ink)!important}
+body.mb-dchar .nav-link{background:var(--cream)!important;color:var(--ink)!important;border:2px solid var(--ink)!important}
