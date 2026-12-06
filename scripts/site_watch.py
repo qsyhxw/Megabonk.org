@@ -16,6 +16,7 @@ import xml.etree.ElementTree as ET
 UA = "site-watch/1.0 (+notify-only; fan site content freshness)"
 API = "https://api.github.com"
 BODY_LIMIT = 60000
+KEY_RE = re.compile(r"<!-- site-watch-key (\S+) -->")
 STATE_RE = re.compile(r"<!-- site-watch-state (\S+) -->")
 
 
@@ -50,6 +51,7 @@ class Issues:
         self.repo = os.environ.get("GITHUB_REPOSITORY", "")
         self.token = os.environ.get("GITHUB_TOKEN", "")
         self.dry = dry_run or not (self.repo and self.token)
+        self._cache = {}
 
     def _call(self, method, path, payload=None):
         req = urllib.request.Request(
@@ -65,13 +67,25 @@ class Issues:
         """Newest issue (open or closed) carrying this key's state block."""
         if not (self.repo and self.token):
             return None, None
-        q = urllib.parse.quote(f'repo:{self.repo} label:{label} "site-watch-key {key}" in:body')
-        res = self._call("GET", f"/search/issues?q={q}&sort=created&order=desc&per_page=5")
-        for it in res.get("items", []):
-            m = STATE_RE.search(it.get("body") or "")
-            if m and f"site-watch-key {key} " in it["body"]:
-                return json.loads(base64.b64decode(m.group(1))), it["html_url"]
-        return None, None
+        if label not in self._cache:
+            states = {}
+            lbl = urllib.parse.quote(label, safe="")
+            for page in range(1, 11):
+                items = self._call(
+                    "GET",
+                    f"/repos/{self.repo}/issues?labels={lbl}&state=all&sort=created&direction=desc&per_page=100&page={page}",
+                )
+                for it in items:
+                    if "pull_request" in it:
+                        continue
+                    body = it.get("body") or ""
+                    km, sm = KEY_RE.search(body), STATE_RE.search(body)
+                    if km and sm and km.group(1) not in states:
+                        states[km.group(1)] = (json.loads(base64.b64decode(sm.group(1))), it["html_url"])
+                if len(items) < 100:
+                    break
+            self._cache[label] = states
+        return self._cache[label].get(key, (None, None))
 
     def ensure_label(self, label, color):
         if self.dry:
