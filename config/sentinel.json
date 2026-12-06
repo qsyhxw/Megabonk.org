@@ -685,6 +685,24 @@
         "/privacy-policy#poke-isaac",
         "scripts/build_pokeisaac.py"
       ]
+    },
+    {
+      "id": "pokepath-official-version",
+      "name": "PokéPath TD official client version (pokepath.gg nav label)",
+      "type": "page_hash",
+      "url": "https://pokepath.gg/",
+      "extract": "data-navigation-control-label>(\\d+\\.\\d+\\.\\d+)<",
+      "min_chars": 5,
+      "note": "Notify only. A new version label means a new patch note at pokepath.gg/devlog; read it, then recheck the affected pages and update the version/checked date in data/pokepath-pages.json and scripts/pokepath_trust.py. Codes are not auto-synced: verify them by hand.",
+      "affected": [
+        "version label / Facts reviewed date → /pokepath/ (hub, version section, FAQ)",
+        "unit roles / balance / Pokédex changes → /pokepath/best-pokemon/",
+        "Route 1-1 / 1-3 / 3-3 / 5-1 / bosses → /pokepath/route-1-1/ /pokepath/route-1-3/ /pokepath/route-3-3/ /pokepath/route-5-1/ /pokepath/route-bosses/",
+        "secret Pokémon → /pokepath/secret-pokemon/",
+        "browser / mobile / save changes → /pokepath/mobile/",
+        "reward codes (check by hand) → /pokepath/codes/",
+        "trust page review dates → /pokepath/about/"
+      ]
     }
   ]
 }
