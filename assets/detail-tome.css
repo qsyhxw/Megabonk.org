@@ -1,0 +1,31 @@
+/* 天赋书详情页外观：沿用武器/物品详情的贴纸风；仅作用于 body.mb-dtome，叠加在 database.css（mb-db 深色底）之上。 */
+body.mb-dtome{--ink:#15110e;--panel:#12232b;--panel2:#183039;--line:#24424d;--muted:#a9bcc2;--orange:#ff7a1a;--gold:#ffc233;--cream:#fff3d6;--disp:"M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif}
+body.mb-dtome :is(h1,h2){font-family:var(--disp)!important;font-style:normal!important;color:var(--cream)!important;text-shadow:2px 3px 0 var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+body.mb-dtome h2{-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+body.mb-dtome h1{color:#fff!important;font-size:clamp(2rem,4.6vw,3.4rem);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:4px 5px 0 var(--ink)!important;line-height:1.05}
+body.mb-dtome :is(.hero,.section,.tome-card,.synergy-card,.highlight-box,.related-tomes,.faq-item){border:3px solid var(--ink)!important;border-radius:16px!important;box-shadow:5px 5px 0 var(--ink)!important}
+body.mb-dtome :is(.section,.synergy-card,.faq-item,.related-tomes){background:var(--panel)!important}
+body.mb-dtome .hero{padding:22px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+body.mb-dtome .tome-card{background:var(--cream)!important;color:var(--ink)!important}
+body.mb-dtome .tome-card *{color:var(--ink)!important}
+body.mb-dtome .tome-card-icon img,body.mb-dtome .tome-card-icon{width:64px;height:64px;object-fit:contain;padding:6px;border:3px solid var(--ink);border-radius:16px;background:radial-gradient(circle at 30% 25%,#ffe9a8,var(--gold) 55%,#e89a12);box-shadow:3px 3px 0 var(--ink);image-rendering:pixelated}
+body.mb-dtome .tome-card:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--orange)!important}
+body.mb-dtome .tag{display:inline-block;background:var(--gold)!important;color:var(--ink)!important;border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-weight:800}
+body.mb-dtome .highlight-box{padding:14px 16px;margin-top:14px}
+body.mb-dtome .highlight-box.info{background:#17222e!important}
+body.mb-dtome .section{padding:20px 22px;margin-top:22px}
+body.mb-dtome .btn{border:3px solid var(--ink)!important;border-radius:12px!important;box-shadow:3px 3px 0 var(--ink);font-weight:800;color:var(--ink)!important}
+body.mb-dtome .btn:not(.btn-secondary){background:linear-gradient(180deg,#ff9a3d,var(--orange))!important}
+body.mb-dtome .btn-secondary{background:var(--cream)!important}
+body.mb-dtome .synergy-card{padding:14px 16px}
+body.mb-dtome .synergy-card:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--orange)!important}
+body.mb-dtome :is(.section-title,.synergy-title,.tome-card-title){font-family:var(--disp)}
+body.mb-dtome img.gi{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block;image-rendering:pixelated;object-fit:contain;border:0;box-shadow:none;margin:0 .15em 0 0}
+@media(max-width:700px){body.mb-dtome h1{-webkit-text-stroke:4px var(--ink)}body.mb-dtome .hero{padding:16px}}
+body.mb-dtome :is(.tome-category,.unlock-badge){color:#fff3d6!important}
+/* 手机宽度：导航按钮换行，避免撑出视口 */
+body.mb-dtome .nav-buttons{flex-wrap:wrap;gap:10px}
+body.mb-dtome .nav-buttons .btn{max-width:100%;white-space:normal;text-align:center}
+/* 紫色强调在深色底上偏暗，统一提亮 */
+body.mb-dtome :is(.strategy-title,.stat-value,a[style*="accent-curse"],strong[style*="accent-curse"],span[style*="8000ff"]){color:#e2c2ff!important}
+@media(max-width:700px){body.mb-dtome main{padding:1rem!important;box-sizing:border-box;max-width:100%!important;margin-left:0!important;margin-right:0!important}}
