@@ -21,6 +21,7 @@ FORMATS = {
     'spires-desktop': r'v\d+\.\d+\.\d+',
     'spires-browser': r'\d{8}[a-z]?',
     'midgard-client': r'\d+\.\d+\.\d+',
+    'revenant-steam': r'\d+\.\d+\.\d+',  # Steam 公告标题 "Update x.y.z"
     'mythic-ios': r'\d+\.\d+(\.\d+)?',  # App Store 可能只发两段式版本，如 1.1
 }
 
@@ -54,6 +55,18 @@ def fetch(key):
     if key == 'midgard-client':
         m = get('https://raw.githubusercontent.com/Gon-Analista/midgard-survivors-updates/main/manifest.json')
         return (m.get('patch') or {}).get('version') or m['base'], None
+    if key == 'revenant-steam':
+        # Steam 公告标题 "Update x.y.z — ..."；热修 "Hotfix"、促销、原声带等标题不匹配，取最高版本号
+        news = get('https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=4617500&count=40&maxlength=1&format=json')['appnews']['newsitems']
+        found = []
+        for n in news:
+            m = re.match(r'Update (\d+\.\d+\.\d+)\b', n.get('title', ''))
+            if m and n.get('feedname') == 'steam_community_announcements':
+                found.append((parts(m.group(1)), m.group(1), datetime.fromtimestamp(n['date'], timezone.utc).date().isoformat()))
+        if not found:
+            raise Reject('no "Update x.y.z" announcement found for Revenant Survivors')
+        best = max(found)
+        return best[1], best[2]
     if key == 'mythic-ios':
         res = get('https://itunes.apple.com/lookup?id=6775568333&country=us')['results']
         if len(res) != 1 or res[0].get('trackId') != 6775568333:

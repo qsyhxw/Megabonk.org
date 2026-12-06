@@ -11,7 +11,7 @@ from site_analytics import write_html
 ROOT = Path(__file__).resolve().parents[1]
 P = '/revenant-survivors/'
 REVIEWED = '22 November 2026'
-CHECKED = '17 November 2026'
+CHECKED = '6 December 2026'
 STORE = 'https://store.steampowered.com/app/4617500/Revenant_Survivors/?l=english'
 DEMO = 'https://store.steampowered.com/app/4693240/'
 HUB = 'https://steamcommunity.com/app/4617500'
@@ -27,7 +27,7 @@ def ext(url, label):
 
 def about():
     return f'''<main class="wrap" id="main"><article class="legal"><header class="article-head" id="guide"><p class="eyebrow">Revenant Survivors · About</p><h1>About the Revenant Survivors guide</h1>
-<p class="byline">Megabonk.org editors · Facts reviewed {REVIEWED} · Game version checked: update 0.6.4</p></header>
+<p class="byline">Megabonk.org editors · Facts reviewed {REVIEWED} · Steam announcements checked {CHECKED}</p></header>
 <section id="who"><h2>Who runs this section</h2><p>This is an unofficial fan guide published by the editors of Megabonk.org, an independent site for survivors-style games. We are not Mongma Studio, who makes Revenant Survivors, and nothing here is endorsed by the studio.</p></section>
 <section id="covers"><h2>What it covers</h2><p>The <a href="{P}">guide home</a> sends you to the page for your next job: <a href="{P}demo-save-transfer/">moving a Demo save</a>, <a href="{P}permanent-progression/">retained equipment and the Forge</a>, <a href="{P}hard-mode/">Hard Mode unlocks and rewards</a>, <a href="{P}controller-auto-attack/">controller and auto-attack checks</a> and <a href="{P}stuck-after-run/">reported fixes for freezes after a run</a>.</p></section>
 <section id="sources"><h2>Where the answers come from</h2><ul>
