@@ -3,9 +3,9 @@ name: Validate published integrations
 on:
   push:
     branches: [main]
-    paths: ['**.html', '**.htm', 'scripts/**', 'assets/**', 'config/**', 'data/live-versions.json', 'data/ball-x-pit-pages.json', 'data/poke-isaac-pages.json', 'data/pokebonk-*.json', 'data/azeroth-*.json', 'data/pokelit-*.json', 'data/pokerogue-*.json', 'data/soulstone-*.json', 'data/pokearena-2d-*.json', 'data/guide-images.json', 'data/game-seo.json', 'data/game-image-captions.json', '.github/workflows/validate-integrations.yml']
+    paths: ['**.html', '**.htm', 'scripts/**', 'assets/**', 'config/**', 'data/live-versions.json', 'data/ball-x-pit-pages.json', 'data/poke-isaac-pages.json', 'data/brotato-*.json', 'data/pokebonk-*.json', 'data/azeroth-*.json', 'data/pokelit-*.json', 'data/pokerogue-*.json', 'data/soulstone-*.json', 'data/pokearena-2d-*.json', 'data/guide-images.json', 'data/game-seo.json', 'data/game-image-captions.json', '.github/workflows/validate-integrations.yml']
   pull_request:
-    paths: ['**.html', '**.htm', 'scripts/**', 'assets/**', 'config/**', 'data/live-versions.json', 'data/ball-x-pit-pages.json', 'data/poke-isaac-pages.json', 'data/pokebonk-*.json', 'data/azeroth-*.json', 'data/pokelit-*.json', 'data/pokerogue-*.json', 'data/soulstone-*.json', 'data/pokearena-2d-*.json', 'data/guide-images.json', 'data/game-seo.json', 'data/game-image-captions.json', '.github/workflows/validate-integrations.yml']
+    paths: ['**.html', '**.htm', 'scripts/**', 'assets/**', 'config/**', 'data/live-versions.json', 'data/ball-x-pit-pages.json', 'data/poke-isaac-pages.json', 'data/brotato-*.json', 'data/pokebonk-*.json', 'data/azeroth-*.json', 'data/pokelit-*.json', 'data/pokerogue-*.json', 'data/soulstone-*.json', 'data/pokearena-2d-*.json', 'data/guide-images.json', 'data/game-seo.json', 'data/game-image-captions.json', '.github/workflows/validate-integrations.yml']
 permissions:
   contents: read
 jobs:
@@ -109,7 +109,11 @@ jobs:
       - name: Rebuild reviewed Brotato tasks
         id: s18
         if: always()
-        run: python scripts/build_brotato.py
+        run: |
+          python scripts/build_brotato.py
+          python scripts/register_page.py . brotato --check
+          python scripts/content_gate.py --theme . brotato
+          python scripts/content_gate.py . --allow config/content-gate-allow.json $(find brotato -name index.html ! -path '*/about/*' ! -path '*/contact/*')
       - name: Rebuild Pokelit original-host entry
         id: s19
         if: always()

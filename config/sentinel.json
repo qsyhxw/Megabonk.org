@@ -138,12 +138,74 @@
       "name": "Brotato Steam announcements",
       "type": "steam_news",
       "appid": 1942280,
-      "title_match": "^(?!.*(% off|sale\b|soundtrack|vinyl|merch|wishlist|steam next fest)).*",
+      "title_match": "^(?!.*(% off|\\bsale\\b|soundtrack|vinyl|merch|wishlist|steam next fest|nominat|steam awards|labor of love)).*",
+      "note": "Distinguish default-branch patches/hotfixes from optional Steam beta posts; console/mobile Primal Dread launch news is also posted under AppID 1942280.",
       "affected": [
+        "/brotato/ (hub status, Item Sets & update log)",
         "/brotato/updates/",
+        "/brotato/evolution/",
         "/brotato/caveman/",
+        "/brotato/veteran/",
+        "/brotato/shop/",
+        "/brotato/bosses/",
+        "/brotato/unlocks/",
         "/brotato/co-op/",
-        "/brotato/mods/"
+        "/brotato/mods/",
+        "/brotato/platforms/",
+        "/brotato/saves/",
+        "data/brotato-pages.json"
+      ]
+    },
+    {
+      "id": "brotato-wiki-evolution",
+      "name": "Brotato Wiki: Evolution (Mecha & Mutation rules)",
+      "type": "page_hash",
+      "url": "https://brotato.wiki.spellsandguns.com/Evolution",
+      "extract": "<div id=\"mw-content-text\"[^>]*>(.*?)<div class=\"printfooter\"",
+      "min_chars": 1500,
+      "note": "Check changes to Mecha reinforcement, Mutation thresholds, drop rates or Evolution hazards before updating guides.",
+      "affected": [
+        "/brotato/evolution/",
+        "/brotato/ (#preview & FAQ)"
+      ]
+    },
+    {
+      "id": "brotato-wiki-shop",
+      "name": "Brotato Wiki: Shop (recycling, locks & reroll rules)",
+      "type": "page_hash",
+      "url": "https://brotato.wiki.spellsandguns.com/Shop",
+      "extract": "<div id=\"mw-content-text\"[^>]*>(.*?)<div class=\"printfooter\"",
+      "min_chars": 10000,
+      "note": "Check changes to base recycle share, Recycling Machine/Entrepreneur bonuses, lock behaviour or reroll cost formulas.",
+      "affected": [
+        "/brotato/shop/"
+      ]
+    },
+    {
+      "id": "brotato-wiki-enemies",
+      "name": "Brotato Wiki: Enemies (Dead Whale, Eel & boss stats)",
+      "type": "page_hash",
+      "url": "https://brotato.wiki.spellsandguns.com/Enemies",
+      "extract": "<div id=\"mw-content-text\"[^>]*>(.*?)<div class=\"printfooter\"",
+      "min_chars": 20000,
+      "note": "Check changes to Abyssal Terrors / Primal Dread boss HP, speed, damage or phase triggers.",
+      "affected": [
+        "/brotato/bosses/",
+        "/brotato/updates/"
+      ]
+    },
+    {
+      "id": "brotato-wiki-characters",
+      "name": "Brotato Wiki: Characters (unlocks & character traits)",
+      "type": "page_hash",
+      "url": "https://brotato.wiki.spellsandguns.com/Characters",
+      "extract": "<div id=\"mw-content-text\"[^>]*>(.*?)<div class=\"printfooter\"",
+      "min_chars": 50000,
+      "note": "Check changes to character unlock conditions, starting weapon pools, Caveman fog/burn rules or Veteran traits.",
+      "affected": [
+        "/brotato/unlocks/",
+        "/brotato/caveman/",
+        "/brotato/veteran/"
       ]
     },
     {
