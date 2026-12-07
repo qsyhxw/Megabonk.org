@@ -46,13 +46,21 @@
       "name": "Vampire Survivors Steam announcements",
       "type": "steam_news",
       "appid": 1794680,
-      "title_match": "^(?!.*(% off|sale\b|soundtrack|vinyl|merch|wishlist|steam next fest)).*",
+      "title_match": "^(?!.*(% off|\\bsale\\b|soundtrack|vinyl|merch|wishlist|steam next fest|nominat|steam awards|labor of love)).*",
       "affected": [
+        "/vampire-survivors/ (hub status, updates & FAQ)",
         "/vampire-survivors/evolutions/",
-        "/vampire-survivors/dlc/",
+        "/vampire-survivors/cherry-bomb-evolution/",
+        "/vampire-survivors/sonic-whip/",
         "/vampire-survivors/unlocks/",
+        "/vampire-survivors/infinite-corridor/",
+        "/vampire-survivors/how-to-beat-death/",
         "/vampire-survivors/secret-characters/",
-        "/vampire-survivors/co-op/"
+        "/vampire-survivors/ode-to-castlevania/",
+        "/vampire-survivors/collection-1-0/",
+        "/vampire-survivors/dlc/",
+        "/vampire-survivors/co-op/",
+        "data/vampire-survivors-pages.json"
       ]
     },
     {
@@ -702,6 +710,21 @@
         "browser / mobile / save changes → /pokepath/mobile/",
         "reward codes (check by hand) → /pokepath/codes/",
         "trust page review dates → /pokepath/about/"
+      ]
+    },
+    {
+      "id": "vampire-survivors-online-faq",
+      "name": "poncle Vampire Survivors official Online FAQ",
+      "type": "page_hash",
+      "url": "https://poncle.games/vs-online-faq",
+      "extract": "<section class=\"main-section\">(.*?)</section>",
+      "min_chars": 1500,
+      "note": "Check supported storefront/platform ecosystems (Steam, Xbox/MS Store, PlayStation, Switch, Epic, mobile), DLC ownership rules, room codes and disconnect behavior before updating /vampire-survivors/co-op/ or assets/vampire-survivors/compatibility.js.",
+      "affected": [
+        "/vampire-survivors/co-op/",
+        "assets/vampire-survivors/compatibility.js",
+        "/vampire-survivors/ (#faq & #play-together)",
+        "/games-like-vampire-survivors/"
       ]
     }
   ]
