@@ -10,8 +10,8 @@ from site_analytics import write_html
 ROOT = Path(__file__).resolve().parents[1]
 BASE = '/warhammer-survivors/'
 EMAIL = 'contact@megabonk.org'
-CHECKED = '13 November 2026'
-VERSION = 'Steam v2.1.6'
+CHECKED = '7 December 2026'
+VERSION = 'Steam v2.1.9'
 
 
 def shell(slug, title, desc, body):
@@ -37,7 +37,7 @@ ABOUT = f'''<header class="article-head"><p>WARHAMMER SURVIVORS · ABOUT</p><h1>
 <li><strong>Gameplay recordings:</strong> boss timings, rescue routes and build orders are checked against full-run videos, which are credited where they appear and load only when you click play.</li>
 <li><strong>Official channels:</strong> release status, platforms, patch notes and the single-player answer come from Auroch Digital's FAQ, the Steam store page and Steam announcements, and the Xbox and mobile store listings.</li>
 </ul><p>Where two sources disagree, the page gives the answer the in-game UI supports. Platform-specific limits (Switch, mobile, Xbox) are stated on the page they affect.</p></section>
-<section id="updates"><h2>How pages stay current</h2><p>Each guide shows the date it was last updated and the release it was checked against. When a patch changes weapons, bosses or unlocks, the affected pages are rechecked first; the current baseline is {VERSION} (11 November 2026 hotfix), whose console changes are scheduled to reach Switch a week later.</p></section>
+<section id="updates"><h2>How pages stay current</h2><p>Each guide shows the date it was last updated and the release it was checked against. When a patch changes weapons, bosses or unlocks, the affected pages are rechecked first; the current baseline is {VERSION} (1 December 2026 hotfix on Steam; console and mobile hotfixes follow after platform certification).</p></section>
 <section id="corrections"><h2>Found something wrong?</h2><p>Send the page URL, your platform and game version, and what you saw in game through the <a href="{BASE}contact/">contact page</a>. Corrections backed by a screenshot or a public source are usually applied in the next update.</p></section>'''
 
 CONTACT = f'''<header class="article-head"><p>WARHAMMER SURVIVORS · CONTACT</p><h1>Contact the Warhammer Survivors guide editors</h1>

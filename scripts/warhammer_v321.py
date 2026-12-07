@@ -93,7 +93,7 @@ def evolutions(text):
                        '① Hover a weapon on the level-up screen to see its Evolution Requirements: weapon + companion = evolution.')
                + frame('evo/chest-evolution.webp', 556, 488, 'Chest opening that turns Boltstorm Pistol into Typhoon Crossbow',
                        '③ The next elite/boss chest after maxing Boltstorm Pistol with Dice Cube held returns Typhoon Crossbow.')
-               + '<p><strong>Chest did not evolve?</strong> The weapon was not at max level yet when you opened it, or the passive was missing. Max the weapon first, keep the passive, and open the next boss chest. If the companion never shows up in level-up choices, it is still locked: check <a href="#weapon-checks">its unlock</a>.</p>'
+               + '<p><strong>Chest did not evolve?</strong> Check that the weapon is at max level and the passive is held, then open the next boss chest. Steam Hotfix v2.1.8 fixed a bug where green chests sometimes failed to evolve eligible weapons, and v2.1.9 fixed <em>‘Ardcoat</em> not appearing on the 40K Hobby Table (console and mobile receive hotfixes after certification). If a companion never shows up in level-up choices, it is still locked: check <a href="#weapon-checks">its unlock</a>.</p>'
                + '<h3>Watch it happen</h3>'
                + video('bq1k1U5KXaM', '12:02', 'Boltstorm Pistol evolving into Typhoon Crossbow from a boss chest', 'I evolved EVERY WEAPON to slay THOUSANDS in this Roguelite!', 'Gohjoe')
                + '</section>')
