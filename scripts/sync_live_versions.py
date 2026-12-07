@@ -20,7 +20,7 @@ UA = 'megabonk-version-sync/1.0 (+https://megabonk.org)'
 FORMATS = {
     'spires-desktop': r'v\d+\.\d+\.\d+',
     'spires-browser': r'\d{8}[a-z]?',
-    'midgard-client': r'\d+\.\d+\.\d+',
+    'midgard-client': r'\d+\.\d+\.\d+(\.\d+)?',  # 含四段式热修版本，如 0.3.4.1
     'revenant-steam': r'\d+\.\d+\.\d+',  # Steam 公告标题 "Update x.y.z"
     'mythic-ios': r'\d+\.\d+(\.\d+)?',  # App Store 可能只发两段式版本，如 1.1
 }
