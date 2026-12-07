@@ -34,7 +34,7 @@ GAMES = {
     'brotato': {'dirs': ['brotato/'], 'files': ['data/brotato-', 'scripts/brotato_'], 'scripts': ['build_brotato.py']},
     'pokelit': {'dirs': ['pokelit/'], 'files': ['data/pokelit-', 'assets/pokelit/'], 'scripts': ['build_pokelit.py']},
     'pokemon-battlegrounds': {'dirs': ['pokemon-battlegrounds/'], 'files': [], 'scripts': ['build_pokemon_battlegrounds.py']},
-    'poke-isaac': {'dirs': ['poke-isaac/'], 'files': [], 'scripts': ['build_pokeisaac.py']},
+    'poke-isaac': {'dirs': ['poke-isaac/'], 'files': ['data/poke-isaac-', 'assets/poke-isaac/'], 'scripts': ['build_pokeisaac.py']},
     'pokeversus': {'dirs': ['pokeversus/'], 'files': [], 'scripts': ['build_pokeversus.py']},
     'poke-solaire': {'dirs': ['poke-solaire/'], 'files': [], 'scripts': ['build_poke_solaire.py']},
     'pokerogue': {'dirs': ['pokerogue/'], 'files': [], 'scripts': ['build_pokerogue.py']},
