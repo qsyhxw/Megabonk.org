@@ -43,7 +43,7 @@
       "@type": "Article",
       "headline": "Megabonk Hats Guide - All 22 Hats & How to Unlock",
       "datePublished": "2026-01-29",
-      "dateModified": "2026-07-23",
+      "dateModified": "2026-12-08",
       "author": {
         "@type": "Organization",
         "name": "Megabonk.org"
@@ -73,7 +73,14 @@
         "name": "How many hats are there in Megabonk?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "There are 22 hats total in Megabonk. 21 were added in the v1.0.64 'H A T S' update (January 25, 2026), and the Wizard's Hat was added in the 2025 Christmas patch."
+          "text": "There are 22 cosmetic hats total in Megabonk: the Santa Hat added in the v1.0.49 Christmas Patch (unlocked by opening the hidden red present on Forest Stage 1) plus 21 hats added in the v1.0.64 'H A T S' update (January 25, 2026). Note that Wizard's Hat is a gameplay item that raises Tome level caps, not a cosmetic hat."
+        }
+      },{
+        "@type": "Question",
+        "name": "Do hats do anything in Megabonk?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Cosmetic hats are purely visual and give zero stat bonuses or gameplay effects. If you are looking for the Tome level-cap item, see the Wizard's Hat item page."
         }
       },{
         "@type": "Question",
@@ -540,6 +547,20 @@
                 grid-template-columns: repeat(2, 1fr);
             }
         }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 1rem; }
+            .breadcrumb { margin: 0.75rem auto; padding: 0 1rem; font-size: 0.82rem; }
+            .hero { padding: 1.25rem 1rem; margin-bottom: 1rem; }
+            .hero h1 { font-size: 1.75rem; margin-bottom: 0.45rem; }
+            .hero-subtitle { font-size: 0.95rem; margin-bottom: 0.5rem; }
+            .hero-badge { margin-top: 0.45rem; padding: 0.3rem 0.75rem; font-size: 0.82rem; }
+            .quick-stats { grid-template-columns: repeat(4, 1fr); gap: 0.35rem; margin-bottom: 0.75rem; }
+            .stat-card { padding: 0.45rem 0.25rem; }
+            .stat-number { font-size: 1.2rem; }
+            .stat-label { font-size: 0.7rem; }
+            .content-section { padding: 1.25rem 1rem; margin-bottom: 1.25rem; }
+        }
     </style>
 <script defer src="https://stats.megabonk.org/script.js" data-website-id="be597e21-a994-45fc-8c3c-5893c6cece58"></script>
 <link rel="preload" href="/assets/fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/guides.css"><link rel="stylesheet" href="/assets/nav.css"></head>
@@ -550,9 +571,9 @@
 
     <!-- Breadcrumb -->
     <div class="breadcrumb">
-        <a href="https://megabonk.org/">Home</a>
+        <a href="/">Home</a>
         <span>›</span>
-        <a href="https://megabonk.org/guides/">Guides</a>
+        <a href="/guides/">Guides</a>
         <span>›</span>
         <span>Hats</span>
     </div>
@@ -601,19 +622,20 @@
         </div>
 
         <!-- Introduction -->
-        <div class="content-section">
-            <h2>📖 About Hats in Megabonk</h2>
-            <p>Hats are purely cosmetic items that let you customize your character's appearance. They were introduced
-                in the <strong>v1.0.64 "H A T S"</strong> update on January 25, 2026, which added 21 new hats. The
-                <strong>Wizard's Hat</strong> was added earlier in the 2025 Christmas patch.</p>
+        <div class="content-section" id="about">
+            <h2>📖 About Hats in Megabonk (Do Hats Have Effects?)</h2>
+            <p><strong>Hats are purely cosmetic</strong> and give zero stat bonuses or gameplay effects. Megabonk has <strong>22 cosmetic hats</strong> in total: the <strong>Santa Hat</strong> introduced in the v1.0.49 Christmas Patch (December 25, 2025) and <strong>21 achievement hats</strong> added in the <strong>v1.0.64 "H A T S"</strong> update (January 25, 2026).</p>
 
-            <p>Each hat is unlocked by completing a specific achievement or challenge. Some are easy to obtain, while
-                others require significant time investment or mastery of specific characters and weapons.</p>
+            <p>Each hat is unlocked through a specific exploration secret, character challenge, or long-term milestone, and can be equipped from the Character Selection screen (use mouse drag or controller shoulder buttons to spin your character and preview hats).</p>
+
+            <figure style="margin: 1.25rem 0; text-align: center;">
+                <img src="/assets/megabonk/hats-update-v1064.webp" width="1200" height="675" loading="eager" alt="Megabonk Character Selection screen from v1.0.64 showing Sir Oofie wearing the Clown hat with the hat selector below" style="max-width: 100%; height: auto; max-height: min(70vh, 520px); border-radius: 10px; border: 1px solid rgba(244, 196, 48, 0.35);">
+                <figcaption style="margin-top: 0.5rem; font-size: 0.88rem; color: var(--text-muted);">Character Selection hat switcher introduced in v1.0.64 (Sir Oofie previewing the Clown hat).</figcaption>
+            </figure>
 
             <div class="tip-box">
-                <h4>💡 Quick Tip</h4>
-                <p>Hats are <strong>purely cosmetic</strong> and provide no gameplay benefits. Focus on unlocking them
-                    at your own pace while enjoying the game!</p>
+                <h4>💡 Santa Hat vs. Wizard's Hat (Common Mix-Up)</h4>
+                <p>The 2025 Christmas Patch added both the <strong>Santa Hat</strong> (a cosmetic hat found in a hidden red present on Forest Stage 1) and the <a href="/database/items/wizards-hat" style="color: var(--accent-gold);"><strong>Wizard's Hat</strong></a> (a gameplay <em>item</em> that raises Tome max levels like Pot does for weapons). Cosmetic hats give no stats; Wizard's Hat is an item, not a cosmetic hat.</p>
             </div>
         </div>
 
@@ -679,7 +701,7 @@
                     </div>
                     <p class="hat-requirement">As <strong>Ninja</strong>, complete Desert Stage 1 with at least
                         <strong>2 Boss Curse shrines</strong> activated.</p>
-                    <span class="hat-character"><a href="https://megabonk.org/guides/characters/ninja-guide">🥷 Ninja
+                    <span class="hat-character"><a href="/guides/characters/ninja-unlock-guide">🥷 Ninja
                             Required</a></span>
                 </div>
 
@@ -691,7 +713,7 @@
                     </div>
                     <p class="hat-requirement">As <strong>Athena</strong>, kill <strong>500 enemies</strong> using
                         Quin's Mask.</p>
-                    <span class="hat-character"><a href="https://megabonk.org/guides/characters/athena-guide">🏛️ Athena
+                    <span class="hat-character"><a href="/guides/characters/athena-guide">🏛️ Athena
                             Required</a></span>
                 </div>
 
@@ -712,7 +734,7 @@
                         <span class="hat-difficulty medium">Medium</span>
                     </div>
                     <p class="hat-requirement">Get <strong>300,000 kills</strong> on Forest in a single run.</p>
-                    <p style="color: var(--text-muted); font-size: 0.9rem;">Extended version of Top Hat challenge. Follow the <a href="https://megabonk.org/guides/achievements/300k-kills/">300K Kills build and pace guide</a>.</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Extended version of Top Hat challenge. Follow the <a href="/guides/achievements/300k-kills/">300K Kills build and pace guide</a>.</p>
                 </div>
 
                 <div class="hat-card medium">
@@ -770,7 +792,7 @@
                     </div>
                     <p class="hat-requirement">As <strong>Birdo</strong>, kill <strong>1000 enemies</strong> using Mines
                         <strong>while flying</strong>.</p>
-                    <span class="hat-character"><a href="https://megabonk.org/guides/characters/birdo-guide">🐦 Birdo
+                    <span class="hat-character"><a href="/guides/characters/birdo-guide">🐦 Birdo
                             Required</a></span>
                     <div class="tip-box" style="margin-top: 1rem; padding: 0.75rem;">
                         <p style="font-size: 0.85rem;">Tip: Stack jump height and duration. Place mines while airborne
@@ -786,7 +808,7 @@
                     </div>
                     <p class="hat-requirement">As <strong>CL4NK</strong>, kill any boss or miniboss in <strong>under 1
                             second</strong>.</p>
-                    <span class="hat-character"><a href="https://megabonk.org/guides/characters/cl4nk-guide">🤖 CL4NK
+                    <span class="hat-character"><a href="/guides/characters/cl4nk-guide">🤖 CL4NK
                             Required</a></span>
                     <p style="color: var(--text-muted); font-size: 0.9rem;">The final boss also counts after the v1.0.69 achievement fix.</p>
                 </div>
@@ -799,7 +821,7 @@
                     </div>
                     <p class="hat-requirement">As <strong>Calcium</strong>, finish the final boss fight on Graveyard in
                         <strong>under 60 seconds</strong>.</p>
-                    <span class="hat-character"><a href="https://megabonk.org/guides/characters/calcium-guide">💀
+                    <span class="hat-character"><a href="/guides/characters/calcium-guide">💀
                             Calcium Required</a></span>
                 </div>
 
@@ -811,7 +833,7 @@
                     </div>
                     <p class="hat-requirement">As <strong>Fox</strong>, get <strong>Firestaff, Lightning Staff & Blood
                             Magic</strong> to level 40.</p>
-                    <span class="hat-character"><a href="https://megabonk.org/guides/characters/fox-kitsune-guide">🦊
+                    <span class="hat-character"><a href="/guides/characters/fox-kitsune-guide">🦊
                             Fox Required</a></span>
                 </div>
 
@@ -823,7 +845,7 @@
                     </div>
                     <p class="hat-requirement">As <strong>Sir Oofie</strong>, defeat the final boss of Forest 3 using
                         <strong>Sword, Hero Sword, Corrupted Sword, and Scythe</strong>.</p>
-                    <span class="hat-character"><a href="https://megabonk.org/guides/characters/sir-oofie-guide">🛡️ Sir
+                    <span class="hat-character"><a href="/guides/characters/sir-oofie-guide">🛡️ Sir
                             Oofie Required</a></span>
                 </div>
 
@@ -846,7 +868,7 @@
                     </div>
                     <p class="hat-requirement">As <strong>Amog</strong>, defeat a <strong>Tier 3 final boss</strong> with <strong>8 Moldy
                             Cheese</strong> and <strong>1 Snek</strong> in inventory. Forest and Desert both count.</p>
-                    <span class="hat-character"><a href="https://megabonk.org/guides/characters/amog-guide">🌸 Amog
+                    <span class="hat-character"><a href="/guides/characters/amog-guide">🌸 Amog
                             Required</a></span>
                 </div>
 
@@ -858,7 +880,7 @@
                     </div>
                     <p class="hat-requirement">As <strong>Roberto</strong>, obtain <strong>4x Pot (stainless
                             steel)</strong> in a single run.</p>
-                    <span class="hat-character"><a href="https://megabonk.org/guides/characters/roberto-guide">🍳
+                    <span class="hat-character"><a href="/guides/characters/roberto-guide">🍳
                             Roberto Required</a></span>
                 </div>
             </div>
@@ -885,20 +907,17 @@
                     </div>
                 </div>
 
-                <div class="hat-card legendary">
+                <div class="hat-card easy" id="santa-hat">
                     <div class="hat-header">
-                        <span class="hat-icon">🧙</span>
-                        <span class="hat-name">Wizard's Hat</span>
-                        <span class="hat-difficulty legendary">Legendary</span>
+                        <span class="hat-icon">🎅</span>
+                        <span class="hat-name">Santa Hat</span>
+                        <span class="hat-difficulty easy">Christmas Patch</span>
                     </div>
-                    <p class="hat-requirement">Using <strong>Vlad</strong> with <strong>Pot (stainless steel)</strong>,
-                        upgrade any weapon above <strong>level 40</strong>.</p>
-                    <span class="hat-character"><a href="https://megabonk.org/guides/characters/vlad-guide">🧛 Vlad
-                            Required</a></span>
-                    <div class="tip-box" style="margin-top: 1rem; padding: 0.75rem;">
-                        <p style="font-size: 0.85rem;">Unlock Pot (stainless steel) by opening every chest and pot in
-                            the first Graveyard Crypt. The displayed timer may hit zero, but finish before Spooky Steve appears.</p>
-                    </div>
+                    <p class="hat-requirement">Find and open the hidden <strong>red-wrapped present</strong> on <strong>Forest Stage 1</strong>.</p>
+                    <figure style="margin: 0.85rem 0 0.4rem; text-align: center;">
+                        <img src="/assets/megabonk/christmas-santa-hat-v1049.webp" width="800" height="450" loading="lazy" alt="Dicehead, Fox, and Bush wearing the cosmetic Santa Hat from the Megabonk v1.0.49 Christmas Patch" style="max-width: 100%; height: auto; border-radius: 8px;">
+                    </figure>
+                    <p style="color: var(--text-muted); font-size: 0.88rem;">Added in v1.0.49 (December 25, 2025). Looking for the <strong>Wizard's Hat</strong> item (Vlad + Pot weapon over Lv. 40)? See the <a href="/database/items/wizards-hat" style="color: var(--accent-gold);">Wizard's Hat Item Guide</a>.</p>
                 </div>
             </div>
         </div>
@@ -924,7 +943,7 @@
 
             <div class="tip-box">
                 <h4>💾 Don't Lose Progress!</h4>
-                <p>If you ever lose your save file, use the new <a href="https://megabonk.org/guides/save-recovery"
+                <p>If you ever lose your save file, use the new <a href="/guides/save-recovery"
                         style="color: var(--success-green);">Save Recovery Feature</a> to restore progress based on your
                     Steam achievements.</p>
             </div>
@@ -933,19 +952,19 @@
         <!-- Related Pages -->
         <h2 style="color: var(--text-primary); margin: 2rem 0 1rem;">📚 Related Guides</h2>
         <div class="related-pages">
-            <a href="https://megabonk.org/guides/patch-notes/V1.0.64" class="related-card">
+            <a href="/guides/patch-notes/V1.0.64" class="related-card">
                 <h3>📋 v1.0.64 Patch Notes</h3>
                 <p>Full changelog for the H A T S update</p>
             </a>
-            <a href="https://megabonk.org/guides/characters/" class="related-card">
+            <a href="/guides/characters/" class="related-card">
                 <h3>👥 Character Guides</h3>
                 <p>Learn about all characters for hat challenges</p>
             </a>
-            <a href="https://megabonk.org/guides/save-recovery" class="related-card">
+            <a href="/guides/save-recovery" class="related-card">
                 <h3>💾 Save Recovery</h3>
                 <p>Recover lost progress using Steam achievements</p>
             </a>
-            <a href="https://megabonk.org/database/weapons/" class="related-card">
+            <a href="/database/weapons/" class="related-card">
                 <h3>⚔️ Weapons Database</h3>
                 <p>Weapons needed for specific hat challenges</p>
             </a>
@@ -958,19 +977,19 @@
             <div class="footer-section">
                 <h4>Quick Links</h4>
                 <ul class="footer-links">
-                    <li><a href="https://megabonk.org/">Home</a></li>
-                    <li><a href="https://megabonk.org/guides/">Guides</a></li>
-                    <li><a href="https://megabonk.org/database/">Database</a></li>
-                    <li><a href="https://megabonk.org/tier-lists/">Tier Lists</a></li>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/guides/">Guides</a></li>
+                    <li><a href="/database/">Database</a></li>
+                    <li><a href="/tier-lists/">Tier Lists</a></li>
                 </ul>
             </div>
             <div class="footer-section">
                 <h4>Popular Guides</h4>
                 <ul class="footer-links">
-                    <li><a href="https://megabonk.org/guides/hats">Hats Guide</a></li>
-                    <li><a href="https://megabonk.org/guides/save-recovery">Save Recovery</a></li>
-                    <li><a href="https://megabonk.org/guides/characters/">Characters</a></li>
-                    <li><a href="https://megabonk.org/guides/patch-notes/">Patch Notes</a></li>
+                    <li><a href="/guides/hats">Hats Guide</a></li>
+                    <li><a href="/guides/save-recovery">Save Recovery</a></li>
+                    <li><a href="/guides/characters/">Characters</a></li>
+                    <li><a href="/guides/patch-notes/">Patch Notes</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -983,7 +1002,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>© <span data-current-year>2026</span> Megabonk.org - Unofficial Fan Wiki | Last Updated: January 29, 2026</p>
+            <p>© <span data-current-year>2026</span> Megabonk.org - Unofficial Fan Wiki | Last Updated: December 8, 2026</p>
             <p style="font-size: 0.9rem; margin-top: 0.5rem;">Megabonk is developed by VedinadGames</p>
         </div>
     </footer>
