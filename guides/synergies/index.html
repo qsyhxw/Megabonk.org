@@ -26,7 +26,7 @@
     <meta property="og:site_name" content="Megabonk.org">
     
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Article","headline":"Megabonk Synergies & Combos Guide","description":"A definitive list of the strongest weapon, tome, and item synergies engineered to win matches in Megabonk.","datePublished":"2026-03-11","dateModified":"2026-03-11","author":{"@type":"Organization","name":"Megabonk.org"}}
+    {"@context":"https://schema.org","@type":"Article","headline":"Megabonk Synergies & Combos Guide","description":"A definitive list of the strongest weapon, tome, and item synergies engineered to win matches in Megabonk.","datePublished":"2026-03-11","dateModified":"2026-12-08","author":{"@type":"Organization","name":"Megabonk.org"}}
     </script>
 
     <style>
@@ -58,6 +58,18 @@
         .hero-banner::after { content: "✨"; position: absolute; right: 1rem; bottom: -2rem; font-size: 10rem; opacity: 0.03; transform: rotate(-15deg); }
         .hero-banner h1 { font-size: 3.2rem; margin-bottom: 1rem; color: #fff; line-height: 1.1; }
         .hero-banner p { font-size: 1.2rem; color: var(--text-off); max-width: 80%; }
+        .quick-evo { background: #141a24; border-left: 4px solid var(--brand-green); border-radius: 10px; padding: 1.4rem 1.6rem; margin-bottom: 2.2rem; }
+        .quick-evo h2 { margin: 0 0 0.6rem; font-size: 1.55rem; border: 0; padding: 0; }
+        .quick-evo p { margin-bottom: 0.65rem; font-size: 1.02rem; }
+        .proc-table-wrap { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: 10px; margin: 1.25rem 0 2rem; }
+        .proc-table { width: 100%; min-width: 560px; border-collapse: collapse; background: var(--card-bg); }
+        .proc-table th, .proc-table td { padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--border-subtle); text-align: left; }
+        .proc-table th { color: var(--brand-green); background: #151515; }
+        .proc-table td { color: var(--text-off); font-size: 0.96rem; }
+        .proc-table td strong { color: #fff; }
+        .proc-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1rem 0 1.4rem; }
+        .proc-pill { background: #171c26; border: 1px solid var(--border-subtle); border-radius: 6px; padding: 0.32rem 0.6rem; font-size: 0.86rem; color: #e2e8f0; }
+        .proc-pill b { color: var(--gold-accent); margin-right: 0.25rem; }
 
         h2 { font-size: 2.2rem; color: var(--brand-green); margin: 3rem 0 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(0,230,118,0.2); }
         p { font-size: 1.1rem; margin-bottom: 1.5rem; }
@@ -83,6 +95,13 @@
         .internal-link:hover { color: #fff; border-bottom-style: solid; }
 
         footer { text-align: center; padding: 3rem; background: var(--surface-plate); margin-top: 4rem; color: var(--text-off); border-top: 1px solid var(--border-subtle); }
+        @media (max-width: 760px) {
+            .layout-container { padding: 1.1rem 1rem; }
+            .hero-banner { padding: 1.5rem 1.2rem; margin-bottom: 1.25rem; }
+            .hero-banner h1 { font-size: 1.9rem; margin-bottom: 0.6rem; }
+            .hero-banner p { font-size: 0.98rem; max-width: 100%; margin-bottom: 0; }
+            .quick-evo { padding: 1.1rem 1.15rem; margin-bottom: 1.5rem; }
+        }
     </style>
 <script defer src="https://stats.megabonk.org/script.js" data-website-id="be597e21-a994-45fc-8c3c-5893c6cece58"></script>
 <link rel="preload" href="/assets/fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/guides.css"><link rel="stylesheet" href="/assets/nav.css"></head>
@@ -96,6 +115,21 @@
         <section class="hero-banner">
             <h1>Megabonk Synergies & Combos Guide</h1>
             <p>Don't just pick random weapons. Learn the mathematical interactions behind the game's engine. Here is the definitive formula chart for the best Weapon + Tome and Item synergies in the 2026 meta.</p>
+        </section>
+
+        <section class="quick-evo" id="evolutions">
+            <h2>Does Megabonk Have Weapon Evolutions?</h2>
+            <p><strong>No — Megabonk does not use Vampire Survivors–style weapon + passive evolutions.</strong> Weapons never merge into a new evolved weapon. Instead, late-game power spikes come from three scaling layers: pairing each weapon with its best <strong>Tomes</strong>, raising weapon and Tome level caps with <a href="/database/items/pot-stainless-steel" class="internal-link">Pot (Stainless Steel)</a> and <a href="/database/items/wizards-hat" class="internal-link">Wizard's Hat</a>, and chaining <strong>Item proc loops</strong>.</p>
+            <div class="proc-table-wrap">
+                <table class="proc-table">
+                    <thead><tr><th>If you want...</th><th>Megabonk equivalent</th><th>Key items / Tomes</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Beyond-cap weapon scaling</strong></td><td>Limit-breaking weapon levels</td><td>Pot (Stainless Steel) (+10 max weapon levels on first stack, diminishing down to +2 minimum per stack since v1.0.49)</td></tr>
+                        <tr><td><strong>Beyond-cap Tome scaling</strong></td><td>Limit-breaking Tome levels</td><td>Wizard's Hat (functions like Pot for Tomes; added in v1.0.49)</td></tr>
+                        <tr><td><strong>Screen-clearing chains</strong></td><td>Weapon + Tome + Item synergies</td><td>Quantity Tome + Cooldown Tome + Giant Fork / Kevin / Overpowered Lamp</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <h2>🔥 The "Game Breaker" Item Combos</h2>
@@ -127,6 +161,7 @@
             
             <div class="combo-desc">
                 <p><strong>How it works:</strong> <a href="/database/items/kevin" class="internal-link">Kevin</a> forces your character to passively take 1 physical damage from themselves periodically. The Spiky Shield normally waits for enemies to hit you to detonate an AoE explosion based on your Armor. Thus, Kevin forces the Spiky Shield to infinitely trigger its AoE blasts without enemies ever touching you. This forms the absolute foundation of the legendary <a href="/guides/builds/thorns-build/" class="internal-link">Athena Thorns Build</a>.</p>
+                <p style="margin-top: 0.75rem; color: var(--text-off); font-size: 0.96rem;"><strong>Post-v1.0.49 Kevin Combo notes:</strong> Kevin moved up to <strong>Purple (Epic)</strong> rarity, and <strong>Megachad's Flex passive</strong> now properly triggers from both Kevin and Leeching Crystal. Meanwhile, <strong>Golden Shield</strong> gives reduced gold when triggered by self-damage from Kevin or Leeching Crystal, so pure Kevin + Golden Shield is no longer an infinite gold exploit by itself.</p>
             </div>
         </div>
 
@@ -204,6 +239,31 @@
             <p style="margin-bottom: 0.5rem; color: var(--brand-green);"><strong>XP Tome + Luck Tome + Cursed Tome</strong></p>
             <p>This is the definitive engine for meta-progression. The Cursed Tome massively increases the number of enemies that spawn. This feeds directly into the XP tome for turbo-leveling, while the Luck tome guarantees that those extra elite spawns result in high-tier item chest drops.</p>
         </div>
+
+        <h2 id="proc-order">⚙️ Fixed Item Proc Order (v1.0.64+)</h2>
+        <p>Since <strong>v1.0.64</strong>, items no longer proc in the order you picked them up. They always evaluate in a fixed alphabetical enum order so pickup sequence never breaks a synergy:</p>
+        <div class="proc-pills" aria-label="Fixed item proc order in Megabonk v1.0.64">
+            <span class="proc-pill"><b>1</b>BloodyCleaver</span>
+            <span class="proc-pill"><b>2</b>Bonker</span>
+            <span class="proc-pill"><b>3</b>Dragonfire</span>
+            <span class="proc-pill"><b>4</b>EagleClaw</span>
+            <span class="proc-pill"><b>5</b>GloveBlood</span>
+            <span class="proc-pill"><b>6</b>GloveCurse</span>
+            <span class="proc-pill"><b>7</b>GloveLightning</span>
+            <span class="proc-pill"><b>8</b>GlovePoison</span>
+            <span class="proc-pill"><b>9</b>GlovePower</span>
+            <span class="proc-pill"><b>10</b>GrandmasSecretTonic</span>
+            <span class="proc-pill"><b>11</b>IceCrystal</span>
+            <span class="proc-pill"><b>12</b>IceCube</span>
+            <span class="proc-pill"><b>13</b>LightningOrb</span>
+            <span class="proc-pill"><b>14</b>MoldyCheese</span>
+            <span class="proc-pill"><b>15</b>QuinsMask</span>
+            <span class="proc-pill"><b>16</b>SluttyCannon</span>
+            <span class="proc-pill"><b>17</b>Snek</span>
+            <span class="proc-pill"><b>18</b>SpicyMeatball</span>
+            <span class="proc-pill"><b>19</b>UnstableTransfusion</span>
+        </div>
+        <p>Check the <a href="/guides/mechanics/proc-coefficient/" class="internal-link">Proc Coefficient Guide</a> to see which weapons trigger these 19 effects fastest, or trim unwanted procs before a run with the <a href="/guides/unlocks/toggler/" class="internal-link">Toggler Guide</a>.</p>
 
     </div>
 
