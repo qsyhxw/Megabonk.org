@@ -188,6 +188,8 @@ def build():
     apply_main_first(globals())
     from pokebonk_november import apply_november
     apply_november(globals())
+    from pokebonk_buquan_dec import apply_buquan_dec
+    apply_buquan_dec(globals())
     from pokebonk_v320 import apply_v320
     apply_v320(globals())
     from pokebonk_theme import apply_theme
