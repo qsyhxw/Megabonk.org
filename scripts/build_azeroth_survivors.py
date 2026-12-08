@@ -22,6 +22,7 @@ from azeroth_planner_reference import write_reference
 from azeroth_survivors_mods import apply_mods, home_mods
 from azeroth_survivors_tier_list import apply_tier_list, home_tier_list
 from azeroth_russian_builds import apply_russian_builds, decorate_russian_builds
+from azeroth_buquan_1208 import apply_buquan_1208, patch_zones_and_about
 from azeroth_v320 import present
 from azeroth_theme import apply as apply_theme, trust_pages, privacy as theme_privacy
 from azeroth_survivors_content import P,SOURCES,CLASSES,ref,a,ext,para,steps,table,articles,russian
@@ -112,6 +113,7 @@ def build():
  content=apply_mods(content)
  content=apply_tier_list(content)
  content=apply_russian_builds(content)
+ content=apply_buquan_1208(content)
  path,html=home()
  html=html.replace('A separate Diablo II survivors project, not an alternative name for the Aethus client.', 'A separate Diablo II survivors project, not an alternative name for the Aethus client. <a href="/d2-survivors/">D2 Survivors guides →</a> · <a href="/d2-survivors/play/">Play D2 Survivors →</a> · <a href="/d2-survivors/zh/localization/" lang="zh-Hant">繁體中文化與備份 →</a>')
  html=html.replace('<section class="section" id="start">',home_search(content)+'<section class="section" id="start">',1)
@@ -122,7 +124,7 @@ def build():
   text=connect_languages(path,text)
   if path==P+'ru/builds/':text=decorate_russian_builds(text)
   file=ROOT/path.lstrip('/') if path.endswith('.html') else ROOT/path.lstrip('/')/'index.html'
-  file.parent.mkdir(parents=True,exist_ok=True);write_html(file, apply_theme(path,present(path,editorial(path,planner_assets(path,tool_assets(path,decorate_icons(path,decorate_sync(path,decorate(path,text)))))))),encoding='utf8')
+  file.parent.mkdir(parents=True,exist_ok=True);write_html(file, patch_zones_and_about(path, apply_theme(path,present(path,editorial(path,planner_assets(path,tool_assets(path,decorate_icons(path,decorate_sync(path,decorate(path,text)))))))),),encoding='utf8')
  pv=theme_privacy()
  if pv:write_html(pv[0],pv[1],encoding='utf-8')
  # v3.24/v3.25: nav, breadcrumbs, related guides, footer and registries from data/azeroth-survivors-pages.json
