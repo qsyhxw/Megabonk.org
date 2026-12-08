@@ -199,11 +199,41 @@ def acquire_tree(commit, gdir, tmp):
     print('常驻 worktree 不可用（被占用或失败），改用临时 worktree。')
     wt = tmp / 'tree'
     subprocess.run(['git', 'worktree', 'add', '--detach', str(wt), commit],
-                   cwd=ROOT, check=True, capture_output=True)
+                   cwd=ROOT, check=True, capture_output=True, env=_clean_env())
 
     def release_tmp():
-        subprocess.run(['git', 'worktree', 'remove', '--force', str(wt)], cwd=ROOT, capture_output=True)
+        subprocess.run(['git', 'worktree', 'remove', '--force', str(wt)],
+                       cwd=ROOT, capture_output=True, env=_clean_env())
+        shutil.rmtree(wt, ignore_errors=True)
+        subprocess.run(['git', 'worktree', 'prune'], cwd=ROOT, capture_output=True, env=_clean_env())
     return wt, release_tmp
+
+
+def _prune_stale_tmp_worktrees(max_age_sec=86400):
+    """清理超过 max_age_sec（默认 24 小时）的残留 prepush-ci-* 临时目录与 worktree 记录。"""
+    now = time.time()
+    tmp_root = Path(tempfile.gettempdir())
+    removed_any = False
+    try:
+        candidates = list(tmp_root.glob('prepush-ci-*'))
+    except OSError:
+        return
+    for d in candidates:
+        if not d.is_dir():
+            continue
+        try:
+            if now - d.stat().st_mtime < max_age_sec:
+                continue
+        except OSError:
+            continue
+        wt = d / 'tree'
+        if wt.exists():
+            subprocess.run(['git', 'worktree', 'remove', '--force', str(wt)],
+                           cwd=ROOT, capture_output=True, env=_clean_env())
+        shutil.rmtree(d, ignore_errors=True)
+        removed_any = True
+    if removed_any:
+        subprocess.run(['git', 'worktree', 'prune'], cwd=ROOT, capture_output=True, env=_clean_env())
 
 
 def run_for(commit, base, full=False):
@@ -236,12 +266,15 @@ def run_for(commit, base, full=False):
     shutil.rmtree(logs, ignore_errors=True)
     logs.mkdir(parents=True)
     tmp = Path(tempfile.mkdtemp(prefix='prepush-ci-'))
-    wt, release = acquire_tree(commit, gdir, tmp)
+    release = None
     try:
+        wt, release = acquire_tree(commit, gdir, tmp)
         failures = execute(steps, wt, tmp, base, logs, commit[:8], games)
     finally:
-        release()
+        if release is not None:
+            release()
         shutil.rmtree(tmp, ignore_errors=True)
+        _prune_stale_tmp_worktrees()
 
     if not failures:
         print(f'全部 {len(steps)} 个步骤通过，允许推送。')
