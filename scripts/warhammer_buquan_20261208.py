@@ -117,10 +117,10 @@ PASSIVES = [
     ('Ardcoat', 'Both', 'Extends post-hit invulnerability window', 'Stage drop / Objective (v2.1.9 fixed 40K Hobby Table drops)', 'Smite → Fury of the Ancients (40K); Flintlock Pistols → Anti-Wizard Flintlock (AoS)'),
     ('Tactical Rock', 'Both', 'Boosts Strength, Skill, Sustain & Range; attracts tougher enemies', '40K: Imperial Shipyard (with Auspex) · AoS: Bloodwind Spoil (with Arcanoscope)', 'Ardent Blade → Weapon of the Matriarch (40K); Stormcharged Warhammer → Uskavar the Sunderer (AoS)'),
     ('Codex Astartes', '40K', 'Boosts combat stats, adds projectiles and reduces Corruption', 'Hidden passive on Death World Invasion (reveal with Auspex)', 'Power Fist → Gauntlets of Ultramar (40K)'),
-    ('Da Lucky Stikk', '40K', 'Boosts Chance and Bait (enemy spawn count)', 'Hidden passive in 40K (reveal with Auspex)', 'Power Klaw → Bale Eye (40K)'),
+    ('Da Lucky Stikk', '40K', 'Boosts Chance and Bait (enemy spawn count)', '40K: Bring Auspex to Ork Stronghold and locate Makari on the map', 'Power Klaw → Bale Eye (40K)'),
     ('Amberbone', 'AoS', 'Age of Sigmar stage relic/passive boost', 'Found on Gnarlwood (AoS) / AoS milestone', 'Fusil-Cannon → Long-Fusil (AoS)'),
     ("Kragg Blackhammer's Master Rune", 'AoS', 'Grants +1 level to all other held passive items', 'Age of Sigmar hidden passive (reveal with Arcanoscope)', 'Fyrestorm Greataxe → Zangrom-Thaz (AoS)'),
-    ('Null Pendant', 'AoS', 'Reduces damage from Manifestations and Endless Spells', 'Age of Sigmar hidden passive (reveal with Arcanoscope)', 'Uskavar the Sunderer → Ghal Maraz (AoS)'),
+    ('Null Pendant', 'AoS', 'Reduces damage from Manifestations and Endless Spells', 'AoS: Defeat Nagash on Necropolis (unlocks after beating all 3 AoS Extremis bosses)', 'Uskavar the Sunderer → Ghal Maraz (AoS)'),
 ]
 
 RELICS = [
@@ -371,7 +371,7 @@ def enhancements_body():
 <li><strong>Phase 2 — Scale damage and coin income:</strong> Level <strong>Strength</strong> (buffed in Steam Hotfix v2.1.8), <strong>Aura</strong> (larger pickup radius levels you faster than early XP boosts) and <strong>Tithe</strong> (+5% coins per rank to fund late upgrades).</li>
 <li><strong>Phase 3 — Boss consistency and late maps:</strong> Max <strong>Redeployment</strong> (extra revives for 25-minute Extremis bosses), <strong>Reroll</strong> (hit evolution passives reliably), <strong>Reload</strong> (buffed in v2.1.8) and <strong>Veterancy</strong> (hit level 50–60 map unlocks).</li>
 </ol>
-<figure><img src="{A}enhancements.webp" width="573" height="540" alt="Warhammer Survivors Enhancements menu showing permanent upgrades and rank pips" loading="lazy" decoding="async"></figure>
+<figure style="max-width:573px;margin:20px auto"><img src="{A}enhancements.webp" width="573" height="540" alt="Warhammer Survivors Enhancements menu showing permanent upgrades and rank pips" loading="lazy" decoding="async"></figure>
 </section>
 <section id="bonus-ranks"><h2>How Bonus Ranks work across 40K and Age of Sigmar</h2>
 <p>Each enhancement shows regular rank squares plus a final <strong>Bonus Rank</strong> (highlighted in a different color). Here is how it unlocks:</p>
@@ -547,7 +547,7 @@ NEW_PAGES = [
     ('enhancements',
      'Warhammer Survivors Enhancements & Bonus Ranks: Best Order',
      'Best Warhammer Survivors Enhancements upgrade order (Attacks, Save, Strength, Aura, Tithe) and how cross-universe Bonus Ranks work between 40K and Age of Sigmar.',
-     'guide', enhancements_body),
+     'other', enhancements_body),
 ]
 
 
