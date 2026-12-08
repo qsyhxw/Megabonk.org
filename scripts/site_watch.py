@@ -44,6 +44,29 @@ def http_get(url, headers=None, tries=3):
     raise WatchError(f"fetch failed {url}: {last}")
 
 
+def http_probe(url, headers=None, tries=3):
+    """Fetch status, final URL, headers and body prefix. 2xx and 4xx are recorded as state; 5xx/network errors fail."""
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                data = r.read(65536)
+                if data[:2] == b"\x1f\x8b":
+                    data = gzip.decompress(data)
+                return r.status, r.geturl(), dict(r.headers.items()), data
+        except urllib.error.HTTPError as e:
+            if 400 <= e.code < 500:
+                data = e.read(8192)
+                return e.code, e.geturl(), dict(e.headers.items()), data
+            last = e
+            time.sleep(5 * (i + 1))
+        except (urllib.error.URLError, TimeoutError) as e:
+            last = e
+            time.sleep(5 * (i + 1))
+    raise WatchError(f"probe failed {url}: {last}")
+
+
 # ---------- GitHub Issues as state + notification ----------
 
 class Issues:
@@ -229,6 +252,34 @@ def snapshot(src):
             raise WatchError(f"extracted text too short ({len(text)} chars)")
         readable = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text))).strip()
         return hashlib.sha256(text.encode()).hexdigest()[:16], {"chars": len(text), "head": readable[:600]}, []
+    if t == "host_status":
+        status, final_url, hdrs, raw = http_probe(src["url"])
+        h = {k.lower(): v.strip() for k, v in hdrs.items()}
+        csp = h.get("content-security-policy", "")
+        fa = next((p.strip() for p in csp.split(";") if p.strip().lower().startswith("frame-ancestors")), "")
+        p = urllib.parse.urlsplit(final_url)
+        clean_url = f"{p.scheme}://{p.netloc}{p.path or '/'}"
+        title, assets_fp = "", ""
+        if status == 200 and "html" in h.get("content-type", "").lower():
+            body = raw.decode("utf-8", "replace")
+            tm = re.search(r"<title[^>]*>(.*?)</title>", body, re.I | re.S)
+            if tm:
+                title = re.sub(r"\s+", " ", html.unescape(tm.group(1))).strip()[:120]
+            refs = sorted(set(re.findall(r'<script[^>]+src=["\']([^"\']+)["\']', body, re.I)))
+            if refs:
+                assets_fp = hashlib.sha256("\n".join(refs).encode()).hexdigest()[:12]
+        vals = {
+            "status": status,
+            "final_url": clean_url,
+            "platform_error": h.get("x-vercel-error", ""),
+            "x_frame_options": h.get("x-frame-options", "").lower(),
+            "frame_ancestors": fa,
+            "title": title,
+            "assets": assets_fp,
+        }
+        h_fp = hashlib.sha256(json.dumps(vals, sort_keys=True).encode()).hexdigest()[:10]
+        fp = f"HTTP {status}" + (f" {vals['platform_error']}" if vals["platform_error"] else "") + f" ({h_fp})"
+        return fp, {"values": vals}, []
     raise WatchError("unknown source type " + t)
 
 
