@@ -755,6 +755,48 @@
         "/spires-of-azeroth/about/",
         "data/spires-of-azeroth-pages.json"
       ]
+    },
+    {
+      "id": "pokemon-battlegrounds-client",
+      "name": "PB Ranked official client page (pbranked.com body, login & in-game help)",
+      "type": "page_hash",
+      "url": "https://pbranked.com/",
+      "extract": "<body[^>]*>(.*?)</body>",
+      "min_chars": 10000,
+      "note": "Notify only (PB-S1). Covers login providers, new modes/controls/help text, replay/share dialogs and address notices on pbranked.com. Verify changes manually before updating /pokemon-battlegrounds/.",
+      "affected": [
+        "/pokemon-battlegrounds/ (#play, #address, #start, #controls, #cheat, #ranked, #faq, #sources)",
+        "data/pokemon-battlegrounds-pages.json",
+        "scripts/build_pokemon_battlegrounds.py"
+      ]
+    },
+    {
+      "id": "pokemon-battlegrounds-terms",
+      "name": "PB Ranked official terms (season resets, ranked & free/no-ads wording)",
+      "type": "page_hash",
+      "url": "https://pbranked.com/terms",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 500,
+      "note": "Notify only (PB-S2). Tracks season rating reset wording, tournament/friendly rules and free/non-commercial/no-ads terms.",
+      "affected": [
+        "/pokemon-battlegrounds/ (#ranked, #account, #faq, #sources)",
+        "data/pokemon-battlegrounds-pages.json",
+        "scripts/build_pokemon_battlegrounds.py"
+      ]
+    },
+    {
+      "id": "pokemon-battlegrounds-privacy",
+      "name": "PB Ranked official privacy notice (sign-in & account storage)",
+      "type": "page_hash",
+      "url": "https://pbranked.com/privacy",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 1000,
+      "note": "Notify only (PB-S3). Tracks Discord/Google sign-in, server vs localStorage account data and developer contact policy.",
+      "affected": [
+        "/pokemon-battlegrounds/ (#account, #faq, #sources)",
+        "data/pokemon-battlegrounds-pages.json",
+        "scripts/build_pokemon_battlegrounds.py"
+      ]
     }
   ]
 }
