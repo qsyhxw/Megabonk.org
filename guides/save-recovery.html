@@ -94,6 +94,13 @@
           "@type": "Answer",
           "text": "No, the save recovery feature only restores progress tied to Steam achievements. Some in-game progress like silver currency, unlocked items not tied to achievements, and character levels may not be fully restored."
         }
+      },{
+        "@type": "Question",
+        "name": "How do I reset my progress in Megabonk?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Disable Steam Cloud for Megabonk first, back up %USERPROFILE%\\AppData\\LocalLow\\Ved\\Megabonk, delete the active save files inside Saves\\CloudDir\\<Steam ID>, then launch Megabonk to create a fresh save. Re-enable Steam Cloud only after choosing the new local save when prompted."
+        }
       }]
     }
     </script>
@@ -516,6 +523,15 @@
                 margin: 0 auto;
             }
         }
+
+        body { overflow-x: hidden; }
+        code { overflow-wrap: anywhere; word-break: break-word; }
+        .code-block { max-width: 100%; overflow-x: auto; word-break: break-all; }
+        @media (max-width: 768px) {
+            .container { padding: 0 1rem; }
+            .content-section { padding: 1.25rem 1rem; }
+            .hero { padding: 1.4rem 1rem; }
+        }
     </style>
 <script defer src="https://stats.megabonk.org/script.js" data-website-id="be597e21-a994-45fc-8c3c-5893c6cece58"></script>
 <link rel="preload" href="/assets/fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/guides.css"><link rel="stylesheet" href="/assets/nav.css"></head>
@@ -526,9 +542,9 @@
 
     <!-- Breadcrumb -->
     <div class="breadcrumb">
-        <a href="https://megabonk.org/">Home</a>
+        <a href="/">Home</a>
         <span>›</span>
-        <a href="https://megabonk.org/guides/">Guides</a>
+        <a href="/guides/">Guides</a>
         <span>›</span>
         <span>Save Recovery</span>
     </div>
@@ -597,10 +613,14 @@
                     <div class="step-number">4</div>
                     <div class="step-content">
                         <h4>Click "Recover Save"</h4>
-                        <p>Look for the <strong>"Recover Save"</strong> button and click it. The game will scan your
-                            Steam achievements and restore your progress.</p>
+                        <p>Look for the green <strong>"Use Steam Achievements to recover lost progress"</strong> button and click it. The game will scan your Steam achievements and restore your progress.</p>
                     </div>
                 </div>
+
+                <figure style="margin: 1.25rem 0 1.5rem; text-align: center;">
+                    <img src="/assets/megabonk/save-recovery-other-settings.webp" width="999" height="240" loading="eager" alt="Megabonk Settings Other tab showing the green Use Steam Achievements to recover lost progress button" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(96, 165, 250, 0.35);">
+                    <figcaption style="margin-top: 0.5rem; font-size: 0.88rem; color: var(--text-muted);">Settings &rarr; Other tab (v1.0.64+): Steam Achievement save recovery button.</figcaption>
+                </figure>
 
                 <div class="step">
                     <div class="step-number">5</div>
@@ -731,6 +751,23 @@
             </ol>
         </div>
 
+        <!-- Reset Progress -->
+        <div class="content-section" id="reset-progress">
+            <h2>🔄 How to Reset Progress in Megabonk (Fresh Start)</h2>
+            <p>If you want to start Megabonk completely from scratch without Steam Cloud restoring your old unlocks, follow this exact order:</p>
+            <ol style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                <li style="margin: 0.5rem 0;"><strong>Close Megabonk</strong> completely.</li>
+                <li style="margin: 0.5rem 0;"><strong>Disable Steam Cloud temporarily:</strong> Steam Library &rarr; Right-click Megabonk &rarr; Properties &rarr; General &rarr; uncheck <em>Keep game saves in the Steam Cloud</em>.</li>
+                <li style="margin: 0.5rem 0;"><strong>Back up first:</strong> Copy <code>%USERPROFILE%\AppData\LocalLow\Ved\Megabonk</code> to a separate folder so you can roll back later (<a href="/guides/save-file-location/" style="color: var(--text-primary);">Steam Deck &amp; Windows paths</a>).</li>
+                <li style="margin: 0.5rem 0;"><strong>Delete the live save files</strong> inside <code>Saves\CloudDir\&lt;Steam ID&gt;</code>.</li>
+                <li style="margin: 0.5rem 0;"><strong>Launch Megabonk</strong> to generate a clean save, play briefly so it writes a new timestamp, then re-enable Steam Cloud and choose <strong>Upload Local Save</strong> if a conflict prompt appears.</li>
+            </ol>
+            <div class="info-box">
+                <h4>💡 Note on Steam Achievements</h4>
+                <p>Deleting your local save resets in-game progress, but your Steam Achievements stay on your Steam account. Do not click the <em>Recover Save</em> button in <a href="/guides/best-settings/#other-tab" style="color: var(--text-primary);">Settings &rarr; Other</a> unless you want to pull those achievement unlocks back into the fresh save.</p>
+            </div>
+        </div>
+
         <!-- FAQ -->
         <div class="content-section">
             <h2>❓ Frequently Asked Questions</h2>
@@ -755,15 +792,15 @@
         <!-- Related Pages -->
         <h2 style="color: var(--text-primary); margin: 2rem 0 1rem;">📚 Related Guides</h2>
         <div class="related-pages">
-            <a href="https://megabonk.org/guides/patch-notes/V1.0.64" class="related-card">
+            <a href="/guides/patch-notes/V1.0.64" class="related-card">
                 <h3>📋 v1.0.64 Patch Notes</h3>
                 <p>Full changelog for the H A T S update</p>
             </a>
-            <a href="https://megabonk.org/guides/hats" class="related-card">
+            <a href="/guides/hats" class="related-card">
                 <h3>🎩 Hats Guide</h3>
                 <p>All 22 hats and how to unlock them</p>
             </a>
-            <a href="https://megabonk.org/guides/megabonk-beginners-guide" class="related-card">
+            <a href="/guides/megabonk-beginners-guide" class="related-card">
                 <h3>📘 Beginner's Guide</h3>
                 <p>Getting started with Megabonk</p>
             </a>
@@ -776,19 +813,19 @@
             <div class="footer-section">
                 <h4>Quick Links</h4>
                 <ul class="footer-links">
-                    <li><a href="https://megabonk.org/">Home</a></li>
-                    <li><a href="https://megabonk.org/guides/">Guides</a></li>
-                    <li><a href="https://megabonk.org/database/">Database</a></li>
-                    <li><a href="https://megabonk.org/tier-lists/">Tier Lists</a></li>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/guides/">Guides</a></li>
+                    <li><a href="/database/">Database</a></li>
+                    <li><a href="/tier-lists/">Tier Lists</a></li>
                 </ul>
             </div>
             <div class="footer-section">
                 <h4>Popular Guides</h4>
                 <ul class="footer-links">
-                    <li><a href="https://megabonk.org/guides/hats">Hats Guide</a></li>
-                    <li><a href="https://megabonk.org/guides/save-recovery">Save Recovery</a></li>
-                    <li><a href="https://megabonk.org/guides/characters/">Characters</a></li>
-                    <li><a href="https://megabonk.org/guides/patch-notes/">Patch Notes</a></li>
+                    <li><a href="/guides/hats">Hats Guide</a></li>
+                    <li><a href="/guides/save-recovery">Save Recovery</a></li>
+                    <li><a href="/guides/characters/">Characters</a></li>
+                    <li><a href="/guides/patch-notes/">Patch Notes</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -801,7 +838,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>© <span data-current-year>2026</span> Megabonk.org - Unofficial Fan Wiki | Last Updated: January 29, 2026</p>
+            <p>© <span data-current-year>2026</span> Megabonk.org - Unofficial Fan Wiki | Last Updated: December 8, 2026</p>
             <p style="font-size: 0.9rem; margin-top: 0.5rem;">Megabonk is developed by VedinadGames</p>
         </div>
     </footer>
