@@ -44,9 +44,9 @@ NEW_PAGES = [
     dict(
         slug='builds',
         fmt='entry',
-        updated='2026-12-06',
-        patch='20261205.3',
-        tag='Builds & classes · Patch 20261205.3',
+        updated='2026-12-08',
+        patch='20261207.1',
+        tag='Builds & classes · Patch 20261207.1',
         title='D2 Survivors Builds & Best Classes: All 7 Hero Guides',
         h1='D2 Survivors Builds & Best Classes',
         desc='Best D2 Survivors builds and class picks for Patch 20261204.1: all 7 classes compared with starting stats, life growth, evolutions, and Terror tier setups.',
@@ -105,7 +105,7 @@ NEW_PAGES = [
 <h3>Sorceress — Blizzard / Frozen Orb or Meteor / Hydra</h3>
 <ul>
 <li><strong>Core skills:</strong> Ice Blast → Glacial Spike (Lv 18) → Blizzard (Lv 24) + Frozen Orb (Lv 30) with Cold Mastery and Warmth; or Fire Ball (Lv 12) → Meteor (Lv 24) + Hydra (up to 6 active at once).</li>
-<li><strong>Scaling edge:</strong> Warmth and Faster Cast Rate reduce cooldowns down to 50% at cap and down to 40% past cap (half scaling past cap). Masteries lower enemy resistances directly.</li>
+<li><strong>Scaling edge:</strong> Warmth and Faster Cast Rate reduce cooldowns down to 50% at cap and down to 40% past cap (half scaling past cap). Masteries lower enemy resistances directly, and since Patch 20261207.1 Cold Mastery and Lightning Mastery also multiply your cold and lightning skills (as Enchant does for fire), while Chain Lightning jumps once more for every 5 levels items add to it.</li>
 </ul>
 <h3>Amazon — Lightning Fury Javazon / Strafe Bowazon</h3>
 <ul>
@@ -141,9 +141,9 @@ NEW_PAGES = [
     dict(
         slug='quests',
         fmt='entry',
-        updated='2026-12-06',
-        patch='20261205.3',
-        tag='Quests & secrets · Patch 20261205.3',
+        updated='2026-12-08',
+        patch='20261207.1',
+        tag='Quests & secrets · Patch 20261207.1',
         title='D2 Survivors Quests, Cow Level & The Shattered Light (10 Shards)',
         h1='D2 Survivors Quests & The Shattered Light',
         desc='Complete guide to all 24 Deckard Cain quests, permanent rewards, Search for Cain, Secret Cow Level, and all 10 Worldstone Shards for The Shattered Light.',
@@ -217,7 +217,9 @@ NEW_PAGES = [
 <p>Added in Patch 20261205.1–20261205.3, the Christmas event runs from <strong>6 December to 1 January</strong>. Snow falls on the Rogue Encampment and a lit Christmas Tree stands by the waypoint (camp snow/tree follow your device date; daily presents and Kashya’s Frost Grump follow the server UTC day; Krampus spawns follow UTC online and device date offline).</p>
 <ul>
 <li><strong>Hunting Krampus (12 Stolen Presents):</strong> Krampus spawns at most once per run in one of the acts your run plays (he does <strong>not</strong> appear in Secret Cow Level, Tristram, The Siege, or Tools of the Trade). Defeating him drops unique-monster loot plus 1 Stolen Present that increments your save-wide Quest Log Tab V counter immediately.</li>
-<li><strong>Krampus’s Horns (12/12 reward, once per save):</strong> Click the Christmas Tree with all 12 presents to claim <strong>Krampus’s Horns</strong>, a unique Grim Helm with <strong>+4 to All Skills</strong> (buffed from +3 in Patch 20261205.2), <strong>+20% Maximum Life</strong>, <strong>50% Magic Find</strong>, <strong>100% Extra Gold</strong>, <strong>Cold Resist +30%</strong>, <strong>Cannot Be Frozen</strong>, and <strong>Level 20 Blizzard on kill</strong>. Unclaimed presents keep the tree active after 1 January; from 2 January 2027, Krampus’s Horns enters the global drop pool at Stone of Jordan rarity.</li>
+<li><strong>Krampus’s Horns (12/12 reward, once per save):</strong> Click the Christmas Tree with all 12 presents to claim <strong>Krampus’s Horns</strong>, a unique Grim Helm with <strong>+4 to All Skills</strong> (buffed from +3 in Patch 20261205.2), <strong>+20% Maximum Life</strong>, <strong>50% Magic Find</strong>, <strong>100% Extra Gold</strong>, <strong>Cold Resist +30%</strong>, <strong>Cannot Be Frozen</strong>, and <strong>a Level 12 Holy Freeze aura and +3 to Blizzard</strong> (Patch 20261207.1 replaced the old Level 20 Blizzard on kill, and Horns you already own change too). Unclaimed presents keep the tree active after 1 January; from 2 January 2027, Krampus’s Horns enters the global drop pool at Stone of Jordan rarity.</li>
+<li><strong>Mercenary set after the Horns (Patch 20261207.1):</strong> Bring 12 more presents from Krampus to the Christmas tree for <strong>Krampus’s Mask</strong>, a helm for your mercenary with life steal and two sockets. After the Mask, another 12 presents give <strong>Krampus’s Lash</strong>, a Frost Grump flail with a level 12 Conviction aura. After the Lash, another 12 give <strong>Krampus’s Hide</strong>, a Frost Grump armor that curses with Lower Resist. Lower Resist from a mercenary’s gear now curses every monster near the one he hits.</li>
+<li><strong>The final letter (all 48 presents):</strong> Once all 48 presents are back, write one letter to Diablo at the Christmas tree and choose your gift.</li>
 <li><strong>Event Hireling:</strong> Hire the permanent <strong>Frost Grump</strong> mercenary from Kashya before 1 January—see <a href="/d2-survivors/builds/#mercenaries">Frost Grump skills and builds</a>.</li>
 </ul>
 <h3>Daily Christmas Tree Present (Midnight UTC, ilvl 85)</h3>
