@@ -32,6 +32,8 @@ def build():
  build_characters()
  from warhammer_fill_v323 import build as build_fill
  build_fill()
+ from warhammer_buquan_20261208 import build as build_buquan
+ build_buquan()
  from warhammer_trust import build as build_trust
  build_trust()
  # v3.24/v3.25: nav, breadcrumbs, related guides, footer and registries from data/warhammer-survivors-pages.json
