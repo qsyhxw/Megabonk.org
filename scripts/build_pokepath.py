@@ -67,7 +67,7 @@ def homepage():
     hero = h.hero(
         kicker='Independent player guides · Route tower defense', title='PokéPath TD ', sub='game &amp; player guides',
         deck='Choose a starter, place your Pokémon along a route and fix the wave that keeps beating you: team roles, save transfer, Route 1-3 and reward codes.',
-        status=['Browser · Free', 'Play page 1.7.3', 'Updated 25 Nov 2026', 'Unofficial fan guide'],
+        status=['Browser · Free', 'Play page 1.8.0', 'Updated 8 Dec 2026', 'Unofficial fan guide'],
         actions=[('Pick a guide ↓', '#guides', False), ('Open the game', '#play', True)], bg_attr=bg)
     cards = h.cards(heading='Pick the job you have right now', bg_attr=bg)
     cheat = h.cheat(pv['title'], pv['intro'], pv['rows'], bg_attr=bg)
@@ -114,15 +114,22 @@ def ads(html):
     return html.replace('</head>', tag + '</head>', 1)
 
 
-def task_main(page):
+def format_byline(updated):
+    if updated == '2026-12-08':
+        return 'Megabonk.org editors · Build 1.8.0 · Updated 8 December 2026'
+    return 'Megabonk.org editors · Build 1.7.3 · Updated 25 November 2026'
+
+
+def task_main(page, m):
     sections = []
     for position, (identifier, heading, body) in enumerate(page['sections']):
         media = figure(page['image']) if position == 0 else ''
         sections.append(f'<section id="{identifier}"><h2>{heading}</h2>{body}{media}</section>')
     toc = ''.join(f'<a href="#{identifier}">{heading}</a>' for identifier, heading, _ in page['sections'])
+    byline = format_byline(m['by'].get(page['slug'], {}).get('updated', '2026-11-25'))
     return (f'<main class="wrap" id="main"><header class="article-head" id="guide"><p class="eyebrow">PokéPath TD · Route tower defense</p>'
             f'<h1>{page["heading"]}</h1><div class="answer"><p>{page["answer"]}</p></div>'
-            f'<p class="byline">Megabonk.org editors · Build 1.7.3 · Updated 25 November 2026</p></header>'
+            f'<p class="byline">{byline}</p></header>'
             f'<div class="article-layout"><nav class="toc" aria-label="On this page">{toc}</nav><article class="prose">{"".join(sections)}'
             f'<p><a href="#guide">Back to top ↑</a></p></article></div></main>')
 
@@ -142,6 +149,7 @@ def strip_source_links(html):
 
 
 def build():
+    m = manifest()
     questions = []
     for page in PAGES:
         route = BASE + (page['slug'] + '/' if page['slug'] else '')
@@ -149,7 +157,7 @@ def build():
             main, questions = homepage()
             html = shell(route, page, 'pp-hub', f'<link rel="stylesheet" href="{A}hub.css">', main, 'website')
         else:
-            html = shell(route, page, 'pp-guide', '', task_main(page))
+            html = shell(route, page, 'pp-guide', '', task_main(page, m))
         html = strip_source_links(ads(html))
         target = ROOT / route.strip('/') / 'index.html'
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -174,7 +182,7 @@ def register_seo(questions):
     d = json.loads(f.read_text(encoding='utf8'))
     d['pages']['pokepath/index.html'] = {
         'questions': list(questions),
-        'faq_review': 'Hub FAQ from data/pokepath-pages.json (v3.26 F9); visible answers and FAQPage share one source (2026-11-22).',
+        'faq_review': 'Hub FAQ from data/pokepath-pages.json (v3.26 F9); visible answers and FAQPage share one source (2026-12-08).',
         'language_review': 'English task; no equivalent language task established.',
         'reviewed_candidates': list(questions),
     }
