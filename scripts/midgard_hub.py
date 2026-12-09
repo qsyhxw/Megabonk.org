@@ -56,7 +56,7 @@ def compose(main):
         cards += (f'<a class="mg-card{" wide" if c.get("wide") else ""}" href="{link}"><span class="mg-ico" aria-hidden="true">'
                   f'<svg viewBox="0 0 24 24">{ICONS[c["icon"]]}</svg></span><strong>{escape(c["title"])}</strong>'
                   f'<span class="mg-text">{escape(c["blurb"])}</span></a>')
-    status = ['Free · PC, Android, Mac, Linux & Web', f'Client {value("midgard-client")}', 'Updated 7 Dec 2026', 'Unofficial fan guide']
+    status = ['Free · PC, Android, Mac, Linux & Web', f'Client {value("midgard-client")}', 'Updated 9 Dec 2026', 'Unofficial fan guide']
     hero = (f'<div class="mg-hero"><div class="mg-copy"><p class="mg-kicker">nearQ · Ragnarok fan game · Guide &amp; downloads</p><h1>{title}</h1>'
             f'<p class="mg-deck">{answer}</p><ul class="mg-status" aria-label="Game status">'
             + ''.join(f'<li>{s}</li>' for s in status) + '</ul>'
