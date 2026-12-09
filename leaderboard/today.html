@@ -783,13 +783,13 @@
         }
         .lb-intent-tabs{display:flex;gap:8px;margin:0 0 22px;padding:8px;overflow-x:auto;background:#fff;border:1px solid #dee2e6;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.06);scrollbar-width:thin}.lb-intent-tabs a{flex:0 0 auto;padding:9px 13px;border-radius:8px;background:#f1f3f5;color:#495057;font-size:.9rem;font-weight:700;text-decoration:none;white-space:nowrap}.lb-intent-tabs a:hover{background:#e9ecef;color:#343a40}.lb-intent-tabs a[aria-current="page"]{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff}    </style>
 <script defer src="https://stats.megabonk.org/script.js" data-website-id="be597e21-a994-45fc-8c3c-5893c6cece58"></script>
-<link rel="preload" href="/assets/fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/leaderboard.css"></head>
-<body class="mb-lb">
+<link rel="preload" href="/assets/fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/leaderboard.css"><link rel="stylesheet" href="/assets/detail-leaderboard.css"></head>
+<body class="mb-lb mb-dlb">
     <!-- Site Header -->
     <header class="site-header">
         <div class="header-top">
             <a href="/" class="site-logo">
-                <span>🏆</span>
+                <span><img class="gi" src="/images/Tomes/Golden_Tome.png" width="20" height="20" alt="" decoding="async"></span>
                 <span>Megabonk</span>
             </a>
             <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
@@ -823,7 +823,7 @@
             <a href="/leaderboard/verified">Verification Rules</a>
         </nav>
         <div class="page-header">
-            <h1>📅 Today's Leaderboard</h1>
+            <h1><img class="gi" src="/images/Items/Item_Beacon.png" width="20" height="20" alt="" decoding="async"> Today's Leaderboard</h1>
             <p>New records first seen during the rolling past 24 hours; use Global Rankings for all-time results.</p>
             <div class="live-badge">
                 <span class="live-indicator"></span>
@@ -834,7 +834,7 @@
         <!-- Date Navigation -->
         <div class="date-nav">
             <div class="current-date">
-                <span>📆</span>
+                <span><img class="gi" src="/images/Items/Item_Beacon.png" width="20" height="20" alt="" decoding="async"></span>
                 <span id="current-date">Loading...</span>
             </div>
             <div class="date-controls">
@@ -850,7 +850,7 @@
         <!-- Stats Dashboard -->
         <div class="stats-dashboard">
             <div class="stat-card">
-                <div class="stat-icon">🔥</div>
+                <div class="stat-icon"><img class="gi" src="/images/Items/Item_Dragonfire.png" width="20" height="20" alt="" decoding="async"></div>
                 <div class="stat-label">Top Score · 24h</div>
                 <div class="stat-value" id="top-score-today">-</div>
                 <div class="stat-change positive" id="top-score-change">
@@ -860,7 +860,7 @@
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon">👥</div>
+                <div class="stat-icon"></div>
                 <div class="stat-label">Active Players</div>
                 <div class="stat-value" id="active-players">-</div>
                 <div class="stat-change neutral" id="players-change">
@@ -870,7 +870,7 @@
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon">⚡</div>
+                <div class="stat-icon"><img class="gi" src="/images/Items/Item_Lightning_Orb.png" width="20" height="20" alt="" decoding="async"></div>
                 <div class="stat-label">New Entries</div>
                 <div class="stat-value" id="new-entries">-</div>
                 <div class="stat-change positive" id="entries-change">
@@ -880,7 +880,7 @@
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon">📈</div>
+                <div class="stat-icon"><img class="gi" src="/images/Items/Item_Lightning_Orb.png" width="20" height="20" alt="" decoding="async"></div>
                 <div class="stat-label">Avg Score</div>
                 <div class="stat-value" id="avg-score-today">-</div>
                 <div class="stat-change positive" id="avg-change">
@@ -894,11 +894,11 @@
         <div class="card">
             <div class="card-header">
                 <h2 class="card-title">
-                    <span>🏆</span>
+                    <span><img class="gi" src="/images/Tomes/Golden_Tome.png" width="20" height="20" alt="" decoding="async"></span>
                     <span id="today-list-title">Last 24 Hours · Verified Submissions</span>
                 </h2>
                 <div class="update-badge" id="last-update">
-                    <span>🕐</span>
+                    <span><img class="gi" src="/images/Items/Item_Time_Bracelet.png" width="20" height="20" alt="" decoding="async"></span>
                     <span>Loading...</span>
                 </div>
             </div>
@@ -913,11 +913,11 @@
             </div>
             <div class="quick-links">
                 <a href="/leaderboard/" class="quick-link">
-                    <span>🌐</span>
+                    <span><img class="gi" src="/images/Items/Item_Beacon.png" width="20" height="20" alt="" decoding="async"></span>
                     <span>View Global Rankings</span>
                 </a>
                 <a href="/leaderboard/official" class="quick-link">
-                    <span>📤</span>
+                    <span></span>
                     <span>Official Status &amp; Submit</span>
                 </a>
                 <a href="/leaderboard/verified" class="quick-link">
@@ -925,7 +925,7 @@
                     <span>Verification Rules</span>
                 </a>
                 <a href="/leaderboard/builds" class="quick-link">
-                    <span>🏗️</span>
+                    <span><img class="gi" src="/images/Items/Item_Anvil.png" width="20" height="20" alt="" decoding="async"></span>
                     <span>Ranked Build Data</span>
                 </a>
             </div>
@@ -945,7 +945,7 @@
         <div class="card" aria-labelledby="recent-seven-day-title">
             <div class="card-header">
                 <h2 class="card-title" id="recent-seven-day-title">
-                    <span>🕐</span>
+                    <span><img class="gi" src="/images/Items/Item_Time_Bracelet.png" width="20" height="20" alt="" decoding="async"></span>
                     <span>Latest Verified Runs · Last 7 Days</span>
                 </h2>
                 <a href="/leaderboard/recent" style="color: #fff; font-weight: 700; text-decoration: none;">View all recent runs →</a>
@@ -965,7 +965,7 @@
         <div class="card">
             <div class="card-header">
                 <h2 class="card-title">
-                    <span>🔥</span>
+                    <span><img class="gi" src="/images/Items/Item_Dragonfire.png" width="20" height="20" alt="" decoding="async"></span>
                     <span>Trending · Last 24 Hours</span>
                 </h2>
             </div>
@@ -991,7 +991,7 @@
                 <div class="trending-card">
                     <div class="trending-header">
                         <div class="trending-title">Highest Climb</div>
-                        <div class="trending-badge">🚀</div>
+                        <div class="trending-badge"><img class="gi" src="/images/database/weapons/SluttyRocket.png" width="20" height="20" alt="" decoding="async"></div>
                     </div>
                     <div class="trending-value" id="biggest-climber">-</div>
                     <div class="trending-description" id="climb-info">Loading...</div>
@@ -1002,12 +1002,12 @@
         <!-- How Often Updates -->
         <div class="card">
             <div class="card-content" style="padding: 30px;">
-                <h2 style="color: #495057; margin-bottom: 20px; font-size: 1.5rem;">⏰ Update Schedule</h2>
+                <h2 style="color: #495057; margin-bottom: 20px; font-size: 1.5rem;"><img class="gi" src="/images/Items/Item_Time_Bracelet.png" width="20" height="20" alt="" decoding="async"> Update Schedule</h2>
                 <p style="color: #6c757d; line-height: 1.7; margin-bottom: 20px;">
                     The source leaderboard is checked hourly, and this page rechecks the published snapshot every 15 minutes. Each run now uses the real submission timestamp supplied by the unofficial community-run Leaderboard.gg dataset.
                 </p>
                 <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; border-left: 4px solid #667eea;">
-                    <h3 style="color: #495057; margin-bottom: 12px; font-size: 1.1rem;">📊 What Gets Updated:</h3>
+                    <h3 style="color: #495057; margin-bottom: 12px; font-size: 1.1rem;"><img class="gi" src="/images/Stats_Page.png" width="20" height="20" alt="" decoding="async"> What Gets Updated:</h3>
                     <ul style="color: #6c757d; line-height: 1.8; margin-left: 20px;">
                         <li><strong>Rankings:</strong> All position changes from new high scores</li>
                         <li><strong>New Entries:</strong> Recently submitted scores (within last 24 hours)</li>
