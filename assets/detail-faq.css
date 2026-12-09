@@ -1,0 +1,45 @@
+/* FAQ 详情页外观（样稿）：沿用其他详情页的贴纸风；仅作用于 body.mb-dfaq，叠加在 misc.css 之上。 */
+body.mb-dfaq{--ink:#15110e;--panel:#12232b;--panel2:#183039;--line:#24424d;--muted:#b4bcc8;--orange:#ff7a1a;--gold:#ffc233;--cream:#fff3d6;--disp:"M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif}
+body.mb-dfaq :is(h1,h2){font-family:var(--disp)!important;font-style:normal!important;color:var(--cream)!important;text-shadow:2px 3px 0 var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+body.mb-dfaq h2{-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+body.mb-dfaq h1{color:#fff!important;font-size:clamp(2rem,4.6vw,3.2rem);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:4px 5px 0 var(--ink)!important;line-height:1.08;background:none!important;-webkit-text-fill-color:currentColor!important}
+body.mb-dfaq h3{font-family:var(--disp);color:#fff3d6!important}
+body.mb-dfaq .hero{border-bottom:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+body.mb-dfaq :is(.card,.value-card,.side-card,.mod-box,.faq-item,.content-section,.decision,.row,.mini,.stat,.meta-pill,.pill,.chip,.source-note,.note){border:3px solid var(--ink)!important;border-radius:16px!important;box-shadow:5px 5px 0 var(--ink)!important}
+body.mb-dfaq :is(.card,.value-card,.side-card,.mod-box,.faq-item,.content-section,.decision,.row,.mini){background:var(--panel)!important}
+body.mb-dfaq :is(.card,.value-card,.side-card,.faq-item,.row,.mini):hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--orange)!important}
+body.mb-dfaq :is(.card,.value-card,.side-card,.faq-item,.row,.mini){transition:transform .15s,box-shadow .15s}
+body.mb-dfaq .content-section{padding:20px 22px;margin-top:22px}
+body.mb-dfaq .section-title{font-family:var(--disp);color:var(--cream)!important;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+body.mb-dfaq .faq-item{margin-top:12px;padding:12px 16px}
+body.mb-dfaq .faq-q{font-family:var(--disp);color:var(--cream)!important;font-weight:800}
+body.mb-dfaq .faq-a{color:#e5e9f0!important;margin-top:8px}
+body.mb-dfaq .value-card{background:var(--cream)!important;color:var(--ink)!important}
+body.mb-dfaq .value-card *{color:var(--ink)!important}
+body.mb-dfaq .value-main{font-family:var(--disp);font-weight:800}
+body.mb-dfaq .value-label{font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.78rem}
+body.mb-dfaq :is(.tag,.chip,.pill,.meta-pill){display:inline-block;background:var(--gold)!important;color:var(--ink)!important;border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-weight:800;box-shadow:2px 2px 0 var(--ink)}
+body.mb-dfaq :is(.status.available,.available){background:#17302a!important;color:#e9fff6!important;border:2px solid #45c99a!important}
+body.mb-dfaq :is(.status.limited,.limited){background:#33261a!important;color:#fff3d6!important;border:2px solid var(--gold)!important}
+body.mb-dfaq :is(.status.unavailable,.unavailable,.no){background:#3a1c22!important;color:#ffe4e8!important;border:2px solid #e95c6d!important}
+body.mb-dfaq .status{display:inline-block;border-radius:999px;padding:2px 10px;font-weight:800}
+body.mb-dfaq .btn-secondary{background:var(--cream)!important}
+body.mb-dfaq .go{display:inline-block;background:var(--cream);color:var(--ink)!important;border:2px solid var(--ink);border-radius:10px;padding:2px 10px;font-weight:800}
+body.mb-dfaq .grid{gap:14px}
+body.mb-dfaq a{color:#8fd0f5}
+body.mb-dfaq a:hover{color:var(--gold)}
+body.mb-dfaq .crumbs a,body.mb-dfaq .crumbs span{color:var(--cream)}
+body.mb-dfaq .table-wrap{overflow-x:auto;max-width:100%;margin:1rem 0}
+body.mb-dfaq table{min-width:560px;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--panel)}
+body.mb-dfaq th{background:var(--gold)!important;color:var(--ink)!important;font-weight:900;border:2px solid var(--ink)!important}
+body.mb-dfaq td{background:var(--panel);color:#e5e9f0!important;border:2px solid var(--ink)!important}
+body.mb-dfaq img.gi{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block;image-rendering:pixelated;object-fit:contain;border:0;box-shadow:none;margin:0 .15em 0 0}
+@media(max-width:700px){body.mb-dfaq h1{-webkit-text-stroke:4px var(--ink)}body.mb-dfaq main{padding:1rem!important;box-sizing:border-box;max-width:100%!important}}
+/* 按钮对比度：主按钮实心橙底深字；其余页内深底按钮统一深底 + 奶油字 */
+body.mb-dfaq .btn{border:3px solid var(--ink)!important;border-radius:12px!important;box-shadow:3px 3px 0 var(--ink);font-weight:800}
+body.mb-dfaq a.btn.primary,body.mb-dfaq a.btn-primary,body.mb-dfaq .btn:not(.btn-secondary):not(.btn-ghost):not(.good):not(.secondary):not(.primary):not(.btn-primary){background:var(--orange)!important;color:var(--ink)!important}
+body.mb-dfaq a.btn:not(.primary):not(.btn-primary):not(.btn-secondary){background:#15110e!important;color:var(--cream)!important;border-color:var(--gold)!important}
+body.mb-dfaq .btn-secondary{background:var(--cream)!important;color:var(--ink)!important}
+body.mb-dfaq .meta-pill strong{color:var(--ink)!important}
+/* 按钮式链接（黄/橙底）统一深字 */
+body.mb-dfaq a.button:not(.secondary){color:var(--ink)!important;font-weight:800}
