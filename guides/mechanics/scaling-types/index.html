@@ -812,9 +812,9 @@
     }
   </style>
 <script defer src="https://stats.megabonk.org/script.js" data-website-id="be597e21-a994-45fc-8c3c-5893c6cece58"></script>
-<link rel="preload" href="/assets/fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/guides.css"><link rel="stylesheet" href="/assets/nav.css"></head>
+<link rel="preload" href="/assets/fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/guides.css"><link rel="stylesheet" href="/assets/nav.css"><link rel="stylesheet" href="/assets/detail-mechanic.css"></head>
 
-<body class="mb-guides">
+<body class="mb-guides mb-dmech">
 
   <!-- Navigation -->
   <header class="mb-hdr"><div class="mb-hdr-main"><a class="mb-logo" href="/">Megabonk<span>.org</span></a><nav class="mb-nav" aria-label="Main navigation"><a href="/guides/" aria-current="true">Guides</a><a href="/guides/builds/">Builds</a><a href="/guides/characters/">Characters</a><a href="/database/">Database</a><a href="/tier-lists/">Tier Lists</a><a href="/leaderboard/">Leaderboard</a></nav></div><nav class="mb-sub" aria-label="More sections"><a href="/database/weapons/">Weapons</a><a href="/database/tomes/">Tomes</a><a href="/guides/bosses/">Bosses</a><a href="/guides/achievements/">Achievements</a><a href="/mods/">Mods</a><a href="/guides/patch-notes/">Patch Notes</a></nav></header>
@@ -835,7 +835,7 @@
       Each additional copy of an item adds the <strong>same flat bonus</strong> — no diminishing returns.
       Understanding when and why items scale linearly is key to optimizing your builds.
     </p>
-    <span class="hero-badge">📐 GAME MECHANICS • SCALING TYPES</span>
+    <span class="hero-badge"><img class="gi" src="/images/Items/Item_Holy_Book.png" width="20" height="20" alt="" decoding="async"> GAME MECHANICS • SCALING TYPES</span>
   </section>
 
   <!-- Main Content -->
@@ -844,7 +844,7 @@
     
     <!-- Section 1: What is Linear Scaling -->
     <section class="content-section">
-      <h2>📏 What Is Linear Scaling?</h2>
+      <h2>What Is Linear Scaling?</h2>
       <p>
         Linear Scaling is the simplest scaling mechanic in Megabonk. When an item uses linear scaling,
         <strong>every copy you pick up adds the exact same amount of bonus</strong> as the first.
@@ -860,7 +860,7 @@
       </div>
 
       <div class="example-box">
-        <div class="example-title">💡 Example: Clover (+10% Luck)</div>
+        <div class="example-title"><img class="gi" src="/images/Items/Item_Shattered_Knowledge.png" width="20" height="20" alt="" decoding="async"> Example: Clover (+10% Luck)</div>
         <p>Each Clover adds exactly <code>+10%</code> Luck. With linear scaling:</p>
         <div class="stacking-demo">
           <div class="stack-step">
@@ -892,14 +892,14 @@
 
     <!-- Section 2: Items with Linear Scaling -->
     <section class="content-section">
-      <h2>📦 Items That Use Linear Scaling</h2>
+      <h2><img class="gi" src="/images/Items/Item_Backpack.png" width="20" height="20" alt="" decoding="async"> Items That Use Linear Scaling</h2>
       <p>
         The majority of items in Megabonk use linear (additive) scaling. Here are the most commonly encountered
         linear-scaling items, grouped by their stat effect:
       </p>
 
       <h3>Flat Stat Boosts</h3>
-      <table class="stacking-table">
+      <div class="table-wrap"><table class="stacking-table">
         <thead>
           <tr>
             <th>Item</th>
@@ -970,10 +970,10 @@
             <td>YES</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h3>Damage Boosts (Main Bracket)</h3>
-      <table class="stacking-table">
+      <div class="table-wrap"><table class="stacking-table">
         <thead>
           <tr>
             <th>Item</th>
@@ -1008,10 +1008,10 @@
             <td>Scales with HP pool</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
 
       <div class="tip-box">
-        <div class="tip-title">💡 Bracket Tip</div>
+        <div class="tip-title"><img class="gi" src="/images/Items/Item_Shattered_Knowledge.png" width="20" height="20" alt="" decoding="async"> Bracket Tip</div>
         <p>
           Items within the <strong>same damage bracket</strong> combine additively. But different brackets
           <strong>multiply with each other</strong>. This means having items in multiple brackets is more powerful
@@ -1023,7 +1023,7 @@
 
     <!-- Section 3: How Exceeding 100% Works -->
     <section class="content-section">
-      <h2>🔥 What Happens Above 100%?</h2>
+      <h2><img class="gi" src="/images/Items/Item_Dragonfire.png" width="20" height="20" alt="" decoding="async"> What Happens Above 100%?</h2>
       <p>
         For proc-based items (items that trigger an effect on hit), linear scaling can push the chance
         <strong>above 100%</strong>. When this happens, the item guarantees at least one proc and
@@ -1031,7 +1031,7 @@
       </p>
 
       <div class="example-box">
-        <div class="example-title">💡 Example: Moldy Cheese (+40% Poison Chance)</div>
+        <div class="example-title"><img class="gi" src="/images/Items/Item_Shattered_Knowledge.png" width="20" height="20" alt="" decoding="async"> Example: Moldy Cheese (+40% Poison Chance)</div>
         <p>Moldy Cheese adds <code>+40%</code> chance to poison enemies on hit. With additive stacking:</p>
         <div class="stacking-demo">
           <div class="stack-step">
@@ -1059,7 +1059,7 @@
       </div>
 
       <div class="warning-box">
-        <div class="warning-title">⚠️ Important: Proc Coefficient</div>
+        <div class="warning-title"><img class="gi" src="/images/Items/Item_Cursed_Doll.png" width="20" height="20" alt="" decoding="async"> Important: Proc Coefficient</div>
         <p>
           Some items and weapons have a <strong>Proc Coefficient</strong> that affects the actual trigger chance.
           Items with a Proc Coefficient of <code>0.5</code> (like Cactus, Electric Plug, Holy Book) will halve
@@ -1071,7 +1071,7 @@
 
     <!-- Section 4: Linear vs Hyperbolic -->
     <section class="content-section">
-      <h2>⚖️ Linear vs Hyperbolic Scaling</h2>
+      <h2>Linear vs Hyperbolic Scaling</h2>
       <p>
         Not all items in Megabonk scale linearly. Some use <strong>Hyperbolic Scaling</strong>, which has
         diminishing returns. Understanding the difference is critical for build optimization.
@@ -1079,7 +1079,7 @@
 
       <div class="comparison-grid">
         <div class="comparison-card" style="border-color: var(--accent-green);">
-          <span class="card-icon">📈</span>
+          <span class="card-icon"><img class="gi" src="/images/Items/Item_Lightning_Orb.png" width="20" height="20" alt="" decoding="async"></span>
           <h3 style="color: var(--accent-green);">Linear Scaling</h3>
           <ul>
             <li>Same bonus every copy</li>
@@ -1090,7 +1090,7 @@
           </ul>
         </div>
         <div class="comparison-card" style="border-color: var(--accent-purple);">
-          <span class="card-icon">📉</span>
+          <span class="card-icon"></span>
           <h3 style="color: var(--accent-purple);">Hyperbolic Scaling</h3>
           <ul>
             <li>Each copy gives less than the last</li>
@@ -1103,7 +1103,7 @@
       </div>
 
       <div class="warning-box">
-        <div class="warning-title">⚠️ Tricky Case: "Linearly Added, Hyperbolically Applied"</div>
+        <div class="warning-title"><img class="gi" src="/images/Items/Item_Cursed_Doll.png" width="20" height="20" alt="" decoding="async"> Tricky Case: "Linearly Added, Hyperbolically Applied"</div>
         <p>
           Some items add their <strong>raw value linearly</strong> (e.g., Slippery Ring adds +15% Evasion per copy),
           but the <strong>final stat uses a hyperbolic formula</strong>. This means:
@@ -1121,7 +1121,7 @@
 
     <!-- Section 5: Build Tips -->
     <section class="content-section">
-      <h2>🧠 Build Tips for Linear Scaling Items</h2>
+      <h2><img class="gi" src="/images/Items/Item_Shattered_Knowledge.png" width="20" height="20" alt="" decoding="async"> Build Tips for Linear Scaling Items</h2>
 
       <h3>1. Diversify Across Damage Brackets</h3>
       <p>
@@ -1157,7 +1157,7 @@
 
     <!-- FAQ -->
     <section class="content-section faq-section">
-      <h2>❓ Frequently Asked Questions</h2>
+      <h2><img class="gi" src="/images/Items/Item_Holy_Book.png" width="20" height="20" alt="" decoding="async"> Frequently Asked Questions</h2>
 
       <details id="faq-what-is">
         <summary>What is Linear Scaling in Megabonk?</summary>
@@ -1208,15 +1208,15 @@
 
     <!-- CTA -->
     <section class="content-section" style="text-align: center;">
-      <h2>📚 Explore More Mechanics</h2>
+      <h2><img class="gi" src="/images/Tomes/Chaos_Tome.png" width="20" height="20" alt="" decoding="async"> Explore More Mechanics</h2>
       <p>
         Mastering scaling types is just the beginning. Dive deeper into Megabonk's damage formula and
         build optimization with our other mechanics guides.
       </p>
       <div class="cta-buttons">
-        <a href="/database/items/" class="btn btn-primary">💎 Items Database</a>
-        <a href="/guides/builds/" class="btn btn-secondary">🔧 Best Builds</a>
-        <a href="/tier-lists/items/" class="btn btn-secondary">🏆 Items Tier List</a>
+        <a href="/database/items/" class="btn btn-primary"><img class="gi" src="/images/Items/Item_Golden_Ring.png" width="20" height="20" alt="" decoding="async"> Items Database</a>
+        <a href="/guides/builds/" class="btn btn-secondary"><img class="gi" src="/images/Items/Item_Wrench.png" width="20" height="20" alt="" decoding="async"> Best Builds</a>
+        <a href="/tier-lists/items/" class="btn btn-secondary"><img class="gi" src="/images/Tomes/Golden_Tome.png" width="20" height="20" alt="" decoding="async"> Items Tier List</a>
       </div>
     </section>
   </div>

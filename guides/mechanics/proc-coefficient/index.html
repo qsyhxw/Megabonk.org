@@ -771,9 +771,9 @@
     }
   </style>
 <script defer src="https://stats.megabonk.org/script.js" data-website-id="be597e21-a994-45fc-8c3c-5893c6cece58"></script>
-<link rel="preload" href="/assets/fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/guides.css"><link rel="stylesheet" href="/assets/nav.css"></head>
+<link rel="preload" href="/assets/fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/guides.css"><link rel="stylesheet" href="/assets/nav.css"><link rel="stylesheet" href="/assets/detail-mechanic.css"></head>
 
-<body class="mb-guides">
+<body class="mb-guides mb-dmech">
 
   <!-- Navigation -->
   <header class="mb-hdr"><div class="mb-hdr-main"><a class="mb-logo" href="/">Megabonk<span>.org</span></a><nav class="mb-nav" aria-label="Main navigation"><a href="/guides/" aria-current="true">Guides</a><a href="/guides/builds/">Builds</a><a href="/guides/characters/">Characters</a><a href="/database/">Database</a><a href="/tier-lists/">Tier Lists</a><a href="/leaderboard/">Leaderboard</a></nav></div><nav class="mb-sub" aria-label="More sections"><a href="/database/weapons/">Weapons</a><a href="/database/tomes/">Tomes</a><a href="/guides/bosses/">Bosses</a><a href="/guides/achievements/">Achievements</a><a href="/mods/">Mods</a><a href="/guides/patch-notes/">Patch Notes</a></nav></header>
@@ -794,7 +794,7 @@
       can also trigger other items when they deal damage — and the <strong>Proc Coefficient</strong> determines
       how effectively they do it.
     </p>
-    <span class="hero-badge">⚡ GAME MECHANICS • PROC SYSTEM</span>
+    <span class="hero-badge"><img class="gi" src="/images/Items/Item_Lightning_Orb.png" width="20" height="20" alt="" decoding="async"> GAME MECHANICS • PROC SYSTEM</span>
   </section>
 
   <!-- Main Content -->
@@ -803,7 +803,7 @@
     
     <!-- Section 1: What Is Proc Coefficient -->
     <section class="content-section">
-      <h2>🎯 What Is Proc Coefficient?</h2>
+      <h2><img class="gi" src="/images/Items/Item_Tactical_Glasses.png" width="20" height="20" alt="" decoding="async"> What Is Proc Coefficient?</h2>
       <p>
         <strong>Proc Coefficient</strong> is a multiplier that scales the effectiveness of triggering on-hit effects.
         When an item or weapon "procs" another item, the Proc Coefficient determines the <em>actual chance</em>
@@ -827,7 +827,7 @@
       </div>
 
       <div class="example-box">
-        <div class="example-title">💡 Example: Moldy Cheese triggered by Holy Book</div>
+        <div class="example-title"><img class="gi" src="/images/Items/Item_Shattered_Knowledge.png" width="20" height="20" alt="" decoding="async"> Example: Moldy Cheese triggered by Holy Book</div>
         <p>
           <a href="/database/items/moldy-cheese">Moldy Cheese</a> has a <code>40%</code> poison chance.
           <a href="/database/items/holy-book">Holy Book</a> has a Proc Coefficient of <code>0.5</code>.
@@ -844,7 +844,7 @@
 
     <!-- Section 2: The 8 Proc Items -->
     <section class="content-section">
-      <h2>⚡ The 8 Items That Can Proc Other Items</h2>
+      <h2><img class="gi" src="/images/Items/Item_Lightning_Orb.png" width="20" height="20" alt="" decoding="async"> The 8 Items That Can Proc Other Items</h2>
       <p>
         Only <strong>8 items</strong> in Megabonk can trigger other items' effects when they deal damage.
         All other items can only be triggered by weapon attacks. These 8 items are split into two groups by
@@ -904,7 +904,7 @@
       </div>
 
       <div class="warning-box">
-        <div class="warning-title">⚠️ Not All Items Can Proc</div>
+        <div class="warning-title"><img class="gi" src="/images/Items/Item_Cursed_Doll.png" width="20" height="20" alt="" decoding="async"> Not All Items Can Proc</div>
         <p>
           Items like <a href="/database/items/moldy-cheese">Moldy Cheese</a>,
           <a href="/database/items/lightning-orb">Lightning Orb</a>, and
@@ -918,13 +918,13 @@
 
     <!-- Section 3: Proc-able Items Table -->
     <section class="content-section">
-      <h2>🎲 Common On-Hit Proc Items</h2>
+      <h2><img class="gi" src="/images/database/weapons/Dice.png" width="20" height="20" alt="" decoding="async"> Common On-Hit Proc Items</h2>
       <p>
         These are the items that <em>get triggered</em> by weapon attacks and by the 8 proc items above.
         Their base proc chance is modified by the trigger source's Proc Coefficient:
       </p>
 
-      <table class="proc-table">
+      <div class="table-wrap"><table class="proc-table">
         <thead>
           <tr>
             <th>Item</th>
@@ -996,10 +996,10 @@
             <td>Hyperbolic</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
 
       <div class="tip-box">
-        <div class="tip-title">💡 Scaling Type Matters</div>
+        <div class="tip-title"><img class="gi" src="/images/Items/Item_Shattered_Knowledge.png" width="20" height="20" alt="" decoding="async"> Scaling Type Matters</div>
         <p>
           Notice the "Scaling" column: some proc items use <a href="/guides/mechanics/scaling-types/">linear scaling</a>
           (additively stackable past 100%), while others use hyperbolic scaling (diminishing returns).
@@ -1011,13 +1011,13 @@
 
     <!-- Section 4: Weapon Proc Coefficients -->
     <section class="content-section">
-      <h2>⚔️ Weapon Proc Coefficients</h2>
+      <h2><img class="gi" src="/images/database/weapons/Katana.png" width="20" height="20" alt="" decoding="async"> Weapon Proc Coefficients</h2>
       <p>
         Weapons also have Proc Coefficients. Most single-projectile weapons have a coefficient of <code>1.0</code>,
         but multi-hit weapons are balanced with lower values to prevent them from triggering procs too frequently.
       </p>
 
-      <table class="proc-table">
+      <div class="table-wrap"><table class="proc-table">
         <thead>
           <tr>
             <th>Category</th>
@@ -1040,10 +1040,10 @@
             <td>Reduced to balance frequent hits</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
 
       <div class="example-box">
-        <div class="example-title">💡 Example: Black Hole Nerf</div>
+        <div class="example-title"><img class="gi" src="/images/Items/Item_Shattered_Knowledge.png" width="20" height="20" alt="" decoding="async"> Example: Black Hole Nerf</div>
         <p>
           The <strong>Black Hole</strong> weapon had its Proc Coefficient reduced from <code>0.9</code> to
           <code>0.7</code> in a patch update. This was because Black Hole hits many enemies continuously,
@@ -1055,7 +1055,7 @@
 
     <!-- Section 5: Overpowered Lamp -->
     <section class="content-section">
-      <h2>💡 The Overpowered Lamp</h2>
+      <h2><img class="gi" src="/images/Items/Item_Shattered_Knowledge.png" width="20" height="20" alt="" decoding="async"> The Overpowered Lamp</h2>
       <p>
         The <strong>Overpowered Lamp</strong> is a unique item that gives each on-hit proc
         <strong>one additional roll</strong> to trigger. It does NOT simply double the percentage — it adds
@@ -1063,7 +1063,7 @@
       </p>
 
       <div class="example-box">
-        <div class="example-title">📊 How Overpowered Lamp Works</div>
+        <div class="example-title"><img class="gi" src="/images/Items/Item_Holy_Book.png" width="20" height="20" alt="" decoding="async"> How Overpowered Lamp Works</div>
         <p>Without Lamp: Moldy Cheese has <code>40%</code> chance → <strong>40%</strong> to proc</p>
         <p>With 1 Lamp: Two independent <code>40%</code> rolls:</p>
         <ul>
@@ -1077,7 +1077,7 @@
       </div>
 
       <div class="tip-box">
-        <div class="tip-title">🏆 Overpowered Lamp + Proc Synergy</div>
+        <div class="tip-title"><img class="gi" src="/images/Tomes/Golden_Tome.png" width="20" height="20" alt="" decoding="async"> Overpowered Lamp + Proc Synergy</div>
         <p>
           The Lamp is especially powerful with items that have moderate proc chances (25–40%).
           It also synergizes well with the 8 items that can proc other items — giving those proc chains
@@ -1090,7 +1090,7 @@
 
     <!-- Section 6: Build Tips -->
     <section class="content-section">
-      <h2>🧠 Build Tips for Proc Builds</h2>
+      <h2><img class="gi" src="/images/Items/Item_Shattered_Knowledge.png" width="20" height="20" alt="" decoding="async"> Build Tips for Proc Builds</h2>
 
       <h3>1. Chain Proc Items for Maximum Value</h3>
       <p>
@@ -1123,7 +1123,7 @@
 
     <!-- FAQ -->
     <section class="content-section faq-section">
-      <h2>❓ Frequently Asked Questions</h2>
+      <h2><img class="gi" src="/images/Items/Item_Holy_Book.png" width="20" height="20" alt="" decoding="async"> Frequently Asked Questions</h2>
 
       <details id="faq-what-is">
         <summary>What is Proc Coefficient in Megabonk?</summary>
@@ -1172,15 +1172,15 @@
 
     <!-- CTA -->
     <section class="content-section" style="text-align: center;">
-      <h2>📚 Explore More Mechanics</h2>
+      <h2><img class="gi" src="/images/Tomes/Chaos_Tome.png" width="20" height="20" alt="" decoding="async"> Explore More Mechanics</h2>
       <p>
         Understanding proc coefficients unlocks advanced build strategies. Continue learning with our
         other mechanics guides.
       </p>
       <div class="cta-buttons">
-        <a href="/guides/mechanics/scaling-types/" class="btn btn-primary">📏 Linear Scaling</a>
-        <a href="/guides/mechanics/damage-brackets/" class="btn btn-secondary">⚔️ Damage Brackets</a>
-        <a href="/database/items/" class="btn btn-secondary">💎 Items Database</a>
+        <a href="/guides/mechanics/scaling-types/" class="btn btn-primary">Linear Scaling</a>
+        <a href="/guides/mechanics/damage-brackets/" class="btn btn-secondary"><img class="gi" src="/images/database/weapons/Katana.png" width="20" height="20" alt="" decoding="async"> Damage Brackets</a>
+        <a href="/database/items/" class="btn btn-secondary"><img class="gi" src="/images/Items/Item_Golden_Ring.png" width="20" height="20" alt="" decoding="async"> Items Database</a>
       </div>
     </section>
   </div>
