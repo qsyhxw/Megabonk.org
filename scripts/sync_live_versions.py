@@ -8,7 +8,7 @@ spans on each entry's pages, data/content-dates.json and the sitemap <lastmod>
 of those pages. Any rejected entry (bad format, older version, major-version
 jump, missing span, fetch failure) stops the whole run before writing.
 """
-import argparse, json, os, re, sys, urllib.request
+import argparse, json, os, re, sys, time, urllib.error, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -30,14 +30,26 @@ class Reject(Exception):
     pass
 
 
-def get(url, raw=False):
+def get(url, raw=False, retries=3):
     headers = {'User-Agent': UA}
     if url.startswith('https://api.github.com/') and os.environ.get('GITHUB_TOKEN'):
         headers['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']  # shared runner IPs hit the anonymous limit
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        body = r.read().decode('utf8')
-    return body if raw else json.loads(body)
+    for attempt in range(1, retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                body = r.read().decode('utf8')
+            return body if raw else json.loads(body)
+        except urllib.error.HTTPError as e:
+            if attempt < retries and (e.code == 429 or 500 <= e.code < 600):
+                time.sleep(attempt * 3)
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError):
+            if attempt < retries:
+                time.sleep(attempt * 3)
+                continue
+            raise
 
 
 def fetch(key):
