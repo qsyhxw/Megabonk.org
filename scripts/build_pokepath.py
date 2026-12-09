@@ -67,7 +67,7 @@ def homepage():
     hero = h.hero(
         kicker='Independent player guides · Route tower defense', title='PokéPath TD ', sub='game &amp; player guides',
         deck='Choose a starter, place your Pokémon along a route and fix the wave that keeps beating you: team roles, save transfer, Route 1-3 and reward codes.',
-        status=['Browser · Free', 'Play page 1.8.0', 'Updated 8 Dec 2026', 'Unofficial fan guide'],
+        status=['Browser · Free', 'Play page 1.8.1', 'Updated 10 Dec 2026', 'Unofficial fan guide'],
         actions=[('Pick a guide ↓', '#guides', False), ('Open the game', '#play', True)], bg_attr=bg)
     cards = h.cards(heading='Pick the job you have right now', bg_attr=bg)
     cheat = h.cheat(pv['title'], pv['intro'], pv['rows'], bg_attr=bg)
@@ -115,6 +115,8 @@ def ads(html):
 
 
 def format_byline(updated):
+    if updated == '2026-12-10':
+        return 'Megabonk.org editors · Build 1.8.1 · Updated 10 December 2026'
     if updated == '2026-12-08':
         return 'Megabonk.org editors · Build 1.8.0 · Updated 8 December 2026'
     return 'Megabonk.org editors · Build 1.7.3 · Updated 25 November 2026'

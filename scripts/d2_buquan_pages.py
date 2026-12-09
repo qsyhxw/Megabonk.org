@@ -44,9 +44,9 @@ NEW_PAGES = [
     dict(
         slug='builds',
         fmt='entry',
-        updated='2026-12-08',
-        patch='20261207.1',
-        tag='Builds & classes · Patch 20261207.1',
+        updated='2026-12-10',
+        patch='20261209.1',
+        tag='Builds & classes · Patch 20261209.1',
         title='D2 Survivors Builds & Best Classes: All 7 Hero Guides',
         h1='D2 Survivors Builds & Best Classes',
         desc='Best D2 Survivors builds and class picks for Patch 20261204.1: all 7 classes compared with starting stats, life growth, evolutions, and Terror tier setups.',
@@ -90,7 +90,7 @@ NEW_PAGES = [
 <ul>
 <li><strong>Core skills:</strong> Draft Offensive Auras (Might, Holy Shock, Fanaticism, Conviction) alongside Defensive Auras (Prayer, Defiance, Salvation). Unlike classic D2, every aura you draft runs together.</li>
 <li><strong>Key evolutions:</strong> Herald of Zakarum (Lv 18), Passion (Lv 18), Exile (Lv 30), Fist of the Heavens (Lv 30).</li>
-<li><strong>Gear &amp; Forge priority:</strong> +All Skills, Damage Reduced (Terror tiers raise the cap to 75%), and tempered <a href="/d2-survivors/runewords/">Exile, Enigma, or Dream</a> runewords.</li>
+<li><strong>Gear &amp; Forge priority:</strong> +All Skills, Damage Reduced (Terror tiers raise the cap to 75%), and tempered <a href="/d2-survivors/runewords/">Exile, Enigma, or Dream</a> runewords. Since Patch 20261207.1, Blessed Hammer, Holy Bolt, and Fist of the Heavens scale with items’ +% Magic/Lightning Skill Damage, and Concentration multiplies hammers and Fist of the Heavens by +8% per level.</li>
 </ul>
 <h3>Barbarian — Throw (Lacerator) &amp; Berserk</h3>
 <ul>
@@ -118,13 +118,14 @@ NEW_PAGES = [
 </ul>
 <h3>Necromancer — Poison Nova / Bone Spirit</h3>
 <ul>
-<li><strong>Core skills:</strong> Bone Spear (Lv 18) → Bone Spirit (Lv 30) or Poison Nova (Lv 30), paired with Decrepify (Lv 24) to slow act bosses and Iron/Fire Golem. Stack Energy and caster jewels (+% Skill Damage and -% Enemy Resistance).</li>
+<li><strong>Core skills:</strong> Bone Spear (Lv 18) → Bone Spirit (Lv 30) or Poison Nova (Lv 30), paired with Decrepify (Lv 24) to slow act bosses and Iron/Fire Golem. Stack Energy and caster jewels (+% Skill Damage and -% Enemy Resistance). Since Patch 20261209.1, Bone Wall and Lower Resist multiply bone and poison spells by +20% per level (just as Skeleton Mastery multiplies summons).</li>
 </ul>
+<p><strong>Patch 20261209.1 build QoL:</strong> Turn on <strong>AUTO SWAP</strong> in GAME OPTIONS (off by default) to automatically swap to weapon set II to cast lasting buffs and summons such as Battle Orders and golems. Unlearned “+N to a skill” items for your own class now also receive full damage synergies from your learned points.</p>
 '''),
             ('mercenaries', 'Mercenaries and endgame tuning', '''
 <p>Mercenaries inherit their own gear, auras, and skills, and their kills count for your quests. A Desert Mercenary’s aura (Prayer, Defiance, Thorns, Might, Holy Freeze) applies around him and boosts nearby summons, while a Rogue Scout casts Inner Sight on shots to drop enemy defense.</p>
 <h3>Christmas Event Mercenary: Frost Grump (Patch 20261205.1+)</h3>
-<p>From <strong>6 December to 1 January</strong> (UTC day), Kashya offers a fifth hireling—the <strong>Frost Grump</strong> (100 gold, level 15)—who stays permanently on your class’s roster after the event once hired. He fights in melee with axes, maces, or clubs (no shield), can wear any helm or Druid pelt, and has +25 higher innate Cold Resistance than other mercenaries.</p>
+<p>From <strong>6 December to 1 January</strong> (UTC day), Kashya offers a fifth hireling—the <strong>Frost Grump</strong> (100 gold, level 15)—who stays permanently on your class’s roster after the event once hired. He fights in melee with axes, maces, or clubs (no shield), can wear any helm or Druid pelt, and has +25 higher innate Cold Resistance than other mercenaries. <strong>Patch 20261209.1 dual-wield:</strong> Frost Grump can now hold a second one-handed axe, mace, or club in his left hand and alternates attacks between both weapons.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Frost Grump skill</th><th>Unlocks</th><th>Effect &amp; best pairing</th></tr></thead>
 <tbody>
@@ -134,7 +135,7 @@ NEW_PAGES = [
 <tr><td><strong>Cyclone Armor</strong></td><td>Lv 15 (Always on)</td><td>Adds up to +40% Fire, Cold, and Lightning resistance to keep him alive in Terror tiers.</td></tr>
 </tbody>
 </table></div>
-<p><strong>Event helm target:</strong> Collecting all 12 Stolen Presents during the Christmas event awards <strong>Krampus’s Horns</strong> (+4 to All Skills, +20% Max Life, 50% MF, Cannot Be Frozen)—see <a href="/d2-survivors/quests/#christmas">Christmas: the Stolen Presents</a>. Once your class defeats Hell Baal, unlock Terror tiers to farm ilvl 86+ <a href="/d2-survivors/runewords/">endgame runewords</a>, temper your best gear at <a href="/d2-survivors/forge/">Charsi’s Forge</a>, and collect keys for <a href="/d2-survivors/ubers/">Hellfire Torch and Annihilus</a>.</p>
+<p><strong>Event gear chain (12–48 presents):</strong> Collecting Stolen Presents during the Christmas event unlocks <strong>Krampus’s Horns</strong> (12 presents: +4 All Skills, Lv 12 Holy Freeze aura, +3 Blizzard), <strong>Krampus’s Mask</strong> (24), <strong>Krampus’s Lash</strong> (36: Lv 12 Conviction flail for Frost Grump), <strong>Krampus’s Hide</strong> (48: Lower Resist armor), and a final gift letter to Diablo—see <a href="/d2-survivors/quests/#christmas">Christmas: the Stolen Presents</a>. Once your class defeats Hell Baal, unlock Terror tiers to farm ilvl 86+ <a href="/d2-survivors/runewords/">endgame runewords</a>, temper your best gear at <a href="/d2-survivors/forge/">Charsi’s Forge</a>, and collect keys for <a href="/d2-survivors/ubers/">Hellfire Torch and Annihilus</a>.</p>
 '''),
         ],
     ),
@@ -248,9 +249,9 @@ NEW_PAGES = [
     dict(
         slug='ubers',
         fmt='entry',
-        updated='2026-12-06',
-        patch='20261205.3',
-        tag='Endgame & Ubers · Patch 20261205.3',
+        updated='2026-12-10',
+        patch='20261209.1',
+        tag='Endgame & Ubers · Patch 20261209.1',
         title='D2 Survivors Ubers & Keys Guide: Torch, Organs & Annihilus',
         h1='D2 Survivors Ubers, Keys & Annihilus Guide',
         desc='How to farm and use Key of Terror, Hate, and Destruction in D2 Survivors, open Pandemonium levels for organs, clear Uber Tristram for Hellfire Torch, and spawn Diablo Clone for Annihilus.',
@@ -282,7 +283,7 @@ NEW_PAGES = [
 </ol>
 <ul>
 <li><strong>Where he does NOT spawn:</strong> Secret Cow Level, Pandemonium levels, Uber Tristram, The Siege, or Tools of the Trade—he waits until your next ordinary Terror tier.</li>
-<li><strong>If you die or fail:</strong> Diablo Clone stays queued for that hero’s next Terror tier until you slay him, with no second Stone of Jordan required. Buying a sold SoJ back from Charsi and reselling it does not trigger a second Clone.</li>
+<li><strong>If you die or fail:</strong> Diablo Clone stays queued for that hero’s next Terror tier until you slay him, with no second Stone of Jordan required. As of Patch 20261207.1, a Stone of Jordan sold with Terror tiers open is consumed outright and no longer appears in Charsi’s Buy Back tab.</li>
 <li><strong>Christmas event SoJ chance (6 Dec – 1 Jan):</strong> Clicking the camp Christmas Tree once per UTC day has a <strong>5% chance</strong> to roll a free Stone of Jordan—see <a href="/d2-survivors/quests/#christmas">Christmas daily presents</a>.</li>
 </ul>
 '''),
@@ -290,6 +291,7 @@ NEW_PAGES = [
 <ul>
 <li><strong>Faster key farming:</strong> Deeper Terror tiers raise key drop rates, and <strong>The Infernal Siege</strong> drops keys 1.5× as often at every depth (overflowing past 100% into a chance at a second key).</li>
 <li><strong>Acts III and IV bonus:</strong> Because Acts III and IV do not have key droppers, their Terror tier bosses drop an extra <strong>Burning Essence of Terror</strong> for <a href="/d2-survivors/forge/">Charsi’s Forge</a> instead.</li>
+<li><strong>Terror tier notes (Patch 20261207.1–20261209.1):</strong> Crushing Blow removes less life past Terror tier 266 the deeper you push; clearing a Terror tier now opens a named red portal for each of the waypoint’s offers so Acts IV and V can also be entered by portal.</li>
 <li><strong>What does Standard of Heroes do?</strong> Dropped alongside Hellfire Torch in Uber Tristram, Standard of Heroes is a trophy item with no combat stat; it can be stored in shared stash or sold to Charsi at a unique’s gold value.</li>
 </ul>
 <p>Before taking on Uber Tristram, make sure your build caps resistances and Damage Reduced (up to 75% in Terror tiers)—see <a href="/d2-survivors/builds/">Best Builds &amp; Classes</a> and <a href="/d2-survivors/runewords/">Runewords &amp; Loot Filter</a>.</p>
@@ -299,9 +301,9 @@ NEW_PAGES = [
     dict(
         slug='forge',
         fmt='entry',
-        updated='2026-12-06',
-        patch='20261205.3',
-        tag='Crafting & upgrades · Patch 20261205.3',
+        updated='2026-12-10',
+        patch='20261209.1',
+        tag='Crafting & upgrades · Patch 20261209.1',
         title="D2 Survivors Charsi's Forge: Temper, Hellforge, Upgrade & Imbue",
         h1="Charsi's Forge: Temper, Hellforge & Imbue Guide",
         desc="Complete Charsi's Forge guide for D2 Survivors (Patch 20261204.1): Burning Essence of Terror drops, Temper chances & caps, Undo, Clean, Hellforge doubling, Upgrade, and Tools of the Trade Imbue.",
@@ -316,11 +318,11 @@ NEW_PAGES = [
 <tr><td><strong>Temper</strong></td><td>1 Essence</td><td>Rare, Set, Unique, Runeword, Crafted (no Magic, Charms, Jewels)</td><td>Raises 1 random blue/orange stat line (+1 skill/aura or +40% of rolled base value).</td></tr>
 <tr><td><strong>Undo</strong></td><td>3 Essences</td><td>Immediately after a successful Temper</td><td>Reverts only the last temper landed (100% deterministic; instant click with no 0.5s wait from Patch 20261205.1; disabled after a fail or other action).</td></tr>
 <tr><td><strong>Clean</strong></td><td>1 Essence</td><td>Any tempered item</td><td>Removes all tempers and resets next Temper chance to 100% (no 0.5s delay from Patch 20261205.1); keeps base Upgrades.</td></tr>
-<tr><td><strong>Hellforge</strong></td><td>1 Essence</td><td>Item at its full Temper cap (e.g. 6/6 or 10/10)</td><td><strong>70% God Tier:</strong> doubles all tempers (closes Hellforge). <strong>30% Brick:</strong> wipes tempers, but item stays intact and can re-temper to try again (20261204.1).</td></tr>
+<tr><td><strong>Hellforge</strong></td><td>1 Essence</td><td>Item at its full Temper cap (e.g. 6/6 or 10/10)</td><td><strong>70% God Tier:</strong> doubles all tempers. From Patch 20261209.1, even a doubled item can return to the Hellforge after you Clean it and temper back to cap (including items previously Cleaned after doubling). <strong>30% Fail:</strong> wipes tempers, no longer displays red “Hellforge Failed”, and can re-temper to cap and try again.</td></tr>
 <tr><td><strong>Upgrade</strong></td><td>Essences</td><td>Magic, Rare, Runeword, Crafted weapons &amp; armor</td><td>Upgrades base tier (Normal → Exceptional → Elite), keeping all lines and tempers. Uniques/Sets keep their own base.</td></tr>
 </tbody>
 </table></div>
-<p><strong>How to open:</strong> Click Charsi in camp → <strong>Forge</strong>, then Shift-click an item in your inventory to place it on the anvil. Hover the item to see color-coded lines: <strong>orange</strong> = already tempered, <strong>blue</strong> = eligible, <strong>white</strong> = last tempered, <strong>grey</strong> = ineligible (Cannot Be Frozen, sockets, set green bonuses, socketed jewel lines, base weapon/armor damage or defense).</p>
+<p><strong>How to open:</strong> Click Charsi in camp → <strong>Forge</strong>, then Shift-click an item in your inventory to place it on the anvil. Hover the item to see color-coded lines: <strong>orange</strong> = already tempered, <strong>blue</strong> = eligible, <strong>white</strong> = last tempered, <strong>grey</strong> = ineligible (Cannot Be Frozen, sockets, set green bonuses, socketed jewel lines, base weapon/armor damage or defense). Patch 20261207.1 also fixed online tempering lag/dropped Undo and highlighted runeword base-added lines (such as Phoenix’s Enhanced Damage on a Paladin shield).</p>
 '''),
             ('temper-odds', 'Temper caps, success rates, and average Essence cost', '''
 <p>Each eligible line grants 2 tempers to the item’s total cap (maximum 10 tempers before Hellforge). On crafted items from <em>Tools of the Trade</em>, sockets and Cannot Be Frozen each count toward the cap line total (so 4 temperable lines + both reaches 10 tempers).</p>

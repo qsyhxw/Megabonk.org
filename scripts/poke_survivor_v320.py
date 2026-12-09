@@ -386,7 +386,7 @@ PAGES['save-and-sync/'] = dict(
 # ---------------------------------------------------------------- multiplayer (08 F7)
 PAGES['multiplayer/'] = dict(
     format='platform', h1='PokéSurvivor multiplayer: co-op with friends',
-    updated_iso='2026-12-04',
+    updated_iso='2026-12-10',
     desc='Play PokéSurvivor co-op with up to [[coop]] friends: account requirement, adding friends and rooms, co-op rules for rifts, bosses and Arceus, and fixing lag with the ping display.',
     answer=('Yes: PokéSurvivor has online co-op for up to [[coop]] players. Everyone needs an account on pokesurvivor.com; add friends in the Friends menu, '
             'invite them to a room and the host starts the run. A downed teammate can be revived.'),
@@ -416,7 +416,7 @@ PAGES['multiplayer/'] = dict(
          + ul(['Turn on <strong>Settings → Graphics → Show ping</strong>: green below 100 ms, yellow up to 200 ms, red above. The player with the best connection should host.',
                'Lower Quality and set Pokémon effects to “Only my partner” if everyone stutters in big fights.',
                'If the host switches tabs or stops responding, the others wait 30 seconds; after that the host passes to another player and the run goes on. Keep the game tab in front. If you yourself are away longer than the group waits (about one minute), your run ends with what you had; rewards earned while the game is hidden, locked or offline go to the group, not to you.',
-               'A host leaving after everyone picked a card no longer freezes the run, and “X is choosing…” stuck screens were fixed on 14 November: reload once if you still see one. Since 18 November, co-op no longer shows “reconnecting…” forever after a host change.',
+               'A host leaving after everyone picked a card no longer freezes the run, and “X is choosing…” stuck screens were fixed on 14 November: reload once if you still see one. Since 18 November, co-op no longer shows “reconnecting…” forever after a host change. <strong>Group play host-transfer fix (9 December 2026):</strong> if the host leaves in the middle of a horde, the run no longer breaks for the player who takes over — it now carries on normally.',
                '<strong>Real damage &amp; laggy co-op fixes (3 December 2026):</strong> non-host final summary “Damage” no longer spikes into hundreds of millions under lag — the host now counts actual HP removed hit by hit for every player (excluding overkill, so totals look lower even though hits deal the same damage). In laggy co-op, enemies finished off by non-host players also fall immediately on screen without waiting for the host, so attacks move straight to the next target.',
                'More fixes: ' + a('troubleshooting/', 'loading, freezes and lag') + '.'])),
     ])
@@ -424,7 +424,7 @@ PAGES['multiplayer/'] = dict(
 # ---------------------------------------------------------------- troubleshooting (08 F6)
 PAGES['troubleshooting/'] = dict(
     format='fix', h1='PokéSurvivor not working: freezes, lag and loading',
-    updated_iso='2026-12-05',
+    updated_iso='2026-12-10',
     desc='Fix PokéSurvivor not loading, freezing or lagging: graphics settings that cut stutter, phone orientation, co-op ping, and what to try when a run or room gets stuck.',
     answer='Most stutter and freezes go away with lower graphics settings. Reload pokesurvivor.com in its own tab, then set Quality to Low and Pokémon effects to “Only my partner”.',
     lead=ol([
@@ -451,7 +451,7 @@ PAGES['troubleshooting/'] = dict(
          ]) + fig('graphics')),
         ('stuck', 'Stuck runs and rooms',
          ul(['“X is choosing…” forever in co-op: fixed 14 November; reload if it still happens.',
-             'The host left mid-run: the run now continues for the others.',
+             'The host left mid-run (including mid-horde): the 9 December 2026 Group play fix resolved runs breaking for the player who takes over as host; the run now carries on normally.',
              'Tickets from a run that closed halfway arrive when you come back.',
              'Saves and missing progress: ' + a('save-and-sync/', 'save and sync checks') + '; co-op setup: ' + a('multiplayer/', 'friends and co-op') + '.'])
          + fig('run-hud')),

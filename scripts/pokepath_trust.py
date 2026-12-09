@@ -10,13 +10,13 @@ from site_analytics import write_html
 
 ROOT = Path(__file__).resolve().parents[1]
 P = '/pokepath/'
-REVIEWED = '8 December 2026'
+REVIEWED = '10 December 2026'
 CONTACT_REVIEWED = '22 November 2026'
 CHECKED = '9 November 2026'
 HOME = 'https://pokepath.gg/'
 LEGAL = HOME + 'legal'
 FAQ = HOME + 'wiki/faq/'
-PATCH = HOME + 'devlog/patch-notes-1-8-0/'
+PATCH = HOME + 'devlog/patch-notes-1-8-1/'
 
 
 def email():
@@ -29,15 +29,15 @@ def ext(url, label):
 
 def about():
     return f'''<main class="wrap" id="main"><article class="legal"><header class="article-head" id="guide"><p class="eyebrow">PokéPath TD · About</p><h1>About the PokéPath TD guide</h1>
-<p class="byline">Megabonk.org editors · Facts reviewed {REVIEWED} · Play page listed: 1.8.0 (8 December 2026)</p></header>
+<p class="byline">Megabonk.org editors · Facts reviewed {REVIEWED} · Play page listed: 1.8.1 (10 December 2026)</p></header>
 <section id="who"><h2>Who runs this section</h2><p>This is an unofficial fan guide published by the editors of Megabonk.org, an independent site for survivors-style and Pokémon-themed games. The original game and its website come from other people: the {ext(LEGAL, 'original legal page')} names Khydra as the game developer and Nox as the site maintainer. We work with neither, and nothing here is endorsed by them or by the owners of the Pokémon names and artwork the game uses.</p></section>
 <section id="covers"><h2>What it covers</h2><p>The <a href="{P}">guide home</a> sends you to the page for your next job: <a href="{P}best-pokemon/">team roles and upgrade choices</a>, <a href="{P}mobile/">phone limits and save transfer</a>, <a href="{P}route-1-3/">Route 1-3 and Lunala</a> and <a href="{P}codes/">reward codes and redemption fields</a>.</p></section>
 <section id="sources"><h2>Where the answers come from</h2><ul>
-<li><strong>The original site’s own pages:</strong> the {ext(HOME + 'pokedex/', 'Pokédex')}, bestiary, map pages, the {ext(FAQ, 'device FAQ')}, the non-shop unlock guide and the {ext(PATCH, '1.8.0 patch notes')} supply unit abilities, enemy rules, save steps and listed codes.</li>
+<li><strong>The original site’s own pages:</strong> the {ext(HOME + 'pokedex/', 'Pokédex')}, bestiary, map pages, the {ext(FAQ, 'device FAQ')}, the non-shop unlock guide and the {ext(PATCH, '1.8.1 patch notes')} supply unit abilities, enemy rules, save steps and listed codes.</li>
 <li><strong>The browser client:</strong> the profile-creation screen and the Route 1-1 tutorial were opened on {CHECKED}. A full route clear, a save transfer and a code redemption were not completed, and the pages say so where it matters.</li>
 <li><strong>Public player threads:</strong> Reddit discussions are used as symptom reports and labelled with the build they describe; they are not treated as proof of a working setup.</li>
 <li><strong>Images:</strong> the profile screenshot is our capture of the original client; the route terrain and Pokémon artwork come from the original project’s own pages, checked {CHECKED}.</li></ul></section>
-<section id="updates"><h2>How pages stay current</h2><p>Each guide shows the date it was checked and the play-page version it was checked against. The section as a whole was last reviewed on {REVIEWED}; the content was last checked against the play page version 1.8.0 on 8 December 2026; the hands-on browser check on {CHECKED} used 1.7.2. The game changes abilities, items and attackers between patches, so the pages that depend on those numbers are rechecked after a new patch, and a page’s date changes only when its answer was confirmed again.</p></section>
+<section id="updates"><h2>How pages stay current</h2><p>Each guide shows the date it was checked and the play-page version it was checked against. The section as a whole was last reviewed on {REVIEWED}; the content was last checked against the play page version 1.8.1 on 10 December 2026; the hands-on browser check on {CHECKED} used 1.7.2. The game changes abilities, items and attackers between patches, so the pages that depend on those numbers are rechecked after a new patch, and a page’s date changes only when its answer was confirmed again.</p></section>
 <section id="identity"><h2>Which game this guide is about</h2><p>These pages cover PokéPath TD, the route tower defense game at pokepath.gg. PokeBonk, PokéSurvivor, PokéRogue and PokéClicker are separate projects with their own progression, and other sites and hosts may add their own features to a copy of the same game, so guidance here follows the original site.</p></section>
 <section id="corrections"><h2>Send a correction</h2><p>Send the page URL, the game version shown on your play page and what you saw through the <a href="{P}contact/">contact page</a>. Corrections backed by a screenshot or the original site’s own statement are reviewed first.</p></section>
 </article></main>'''

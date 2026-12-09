@@ -91,7 +91,7 @@ def extra_pages():
         dict(
             slug='codes/',
             format='codes',
-            updated='December 6, 2026',
+            updated='December 10, 2026',
             title='PokéSurvivor Codes (December 2026) – Active Gift Codes & How to Redeem',
             desc='Active PokéSurvivor gift codes for coins, gacha tickets and TMs, how to redeem them in Settings → Codes, December Advent calendar gifts and why codes expire.',
             h1='PokéSurvivor codes: gift codes and Advent calendar',
@@ -116,7 +116,8 @@ def extra_pages():
                  ul([
                      '<strong>Code Saturdays (added 5 December 2026):</strong> every Saturday from 00:00 to 00:00 (Spain time), for every 100 new subscribers on the creator’s YouTube channel, one code is posted on Discord and another on the in-game forum — each giving <strong>50,000 PokéCoins and 20 ×10 tickets</strong> (milestones hit overnight are posted when the creator wakes up).',
                      '<strong>Menu subscriber bar &amp; 15k / 20k rewards:</strong> the subscriber progress bar sits directly above “Your partner” in the main menu and updates every minute on Saturdays; tap it to check progress toward the 15,000- and 20,000-subscriber rewards (the 20,000-subscriber surprise skin is already in the game and unlocks once the milestone is reached).',
-                     '<strong>YouTube videos &amp; official Discord:</strong> outside Saturdays, the creator drops codes in YouTube videos and in the Discord linked from the top bar of pokesurvivor.com.',
+                     '<strong>Live streams (added 9 December 2026):</strong> when the creator is live, a sign appears under the red “LIVE” button noting that gift codes are given out on stream.',
+                     '<strong>YouTube videos &amp; official Discord:</strong> outside Saturdays and streams, the creator drops codes in YouTube videos and in the Discord linked from the top bar of pokesurvivor.com.',
                      '<strong>Strict claim caps:</strong> many gift codes stop working after 350–500 global redemptions, so a code can fail even on the same day it was posted.',
                      '<strong>One claim per account:</strong> redeeming the same code twice returns an error; check your ticket or coin balance if you are unsure whether it went through.',
                  ])),

@@ -265,14 +265,23 @@ def update_evolutions():
         '<li><strong>Whirlwind Battery → Orbital Bombardment (40K):</strong> First unlock <strong>Captain Tor Garadon</strong> by defeating <strong>10,000 total enemies</strong>, then survive <strong>10 minutes</strong> with Tor Garadon to add Whirlwind Battery to your general weapon pool. Evolve it at rank 8 with <strong>Liquid Green Stuff</strong> (the old demo used Tape Measure; full release uses Liquid Green Stuff).</li>'
         '<li><strong>Spear of the Faithful → Thorn of the White Rose (40K):</strong> To unlock Spear of the Faithful first, play <strong>Celestian Sacresant Aveline Aboyé</strong> and perform <strong>20 Secondary Strikes</strong> in one run by alternating Up/Down movement inputs right as the spear thrust begins. Full details on our <a href="/warhammer-survivors/achievements/#secondary-strikes">achievements &amp; Secondary Strikes guide</a>.</li>'
         '</ul></section>'
+        '<section id="free-update-1-weapons"><h2>Free Update 1: 5 new base weapons &amp; 5 evolutions (9 December 2026)</h2>'
+        '<p>Free Update 1 added 10 weapons (5 standard + 5 evolutions) alongside 4 new champions. Hover each weapon on the level-up screen to confirm its exact companion passive in game:</p>'
+        '<div class="table-wrap" tabindex="0" role="region" aria-label="Free Update 1 weapons and evolutions"><table><thead><tr><th>Base weapon</th><th>Evolution</th><th>Champion / Notes</th></tr></thead><tbody>'
+        '<tr><td><strong>Condemnor</strong></td><td><strong>Vortex Grenade</strong></td><td>Inquisitor Greyfax (40K)</td></tr>'
+        '<tr><td><strong>Narthecium</strong></td><td><strong>Vivispectrum</strong></td><td>Brother Vesparin (40K) — protects from damage and heals</td></tr>'
+        '<tr><td><strong>War-Iron</strong></td><td><strong>Runic Power</strong></td><td>Lugash (AoS) — vertical strikes above and below</td></tr>'
+        '<tr><td><strong>Heartseeker Bow</strong></td><td><strong>Blood Arrows</strong></td><td>Kyrae (AoS) — charges while stationary</td></tr>'
+        '<tr><td><strong>Battle Horn</strong></td><td><strong>Banner of Apotheosis</strong></td><td>Musical support weapon added in Free Update 1</td></tr>'
+        '</tbody></table></div></section>'
     )
     html = html.replace('<section id="next">', extra + '<section id="next">', 1)
     html = re.sub(
         r'<nav class="toc"[^>]*>.*?</nav>',
-        '<nav class="toc" aria-label="On this page"><a href="#recipes">All 38 recipes</a><a href="#sequence">How to evolve</a><a href="#version">Old demo changes</a><a href="#weapon-checks">Unlock checks</a><a href="#special-evolutions">Special triggers</a><a href="#next">Next task</a></nav>',
+        '<nav class="toc" aria-label="On this page"><a href="#recipes">All 38 recipes</a><a href="#sequence">How to evolve</a><a href="#version">Old demo changes</a><a href="#weapon-checks">Unlock checks</a><a href="#special-evolutions">Special triggers</a><a href="#free-update-1-weapons">Free Update 1</a><a href="#next">Next task</a></nav>',
         html, count=1, flags=re.S,
     )
-    html = re.sub(r'Updated [0-9]+ [A-Za-z]+ 2026 · [^<]+', f'Updated {UPDATED} · {VERSION}', html, count=1)
+    html = re.sub(r'Updated [0-9]+ [A-Za-z]+ 2026 · [^<]+', 'Updated 10 December 2026 · Free Update 1', html, count=1)
     write_html(path, html, encoding='utf8')
 
 
@@ -308,10 +317,10 @@ def update_hub():
 
     extra = (
         '<section class="band" id="updates-mods"><div class="band-head"><h2>Updates, DLC roadmap, mods &amp; cheats</h2>'
-        '<p>Post-launch schedule checked 8 December 2026 (Steam v2.1.9).</p></div>'
+        '<p>Post-launch schedule checked 10 December 2026 (Free Update 1).</p></div>'
         '<div class="realms">'
-        '<div class="realm k40"><h3>Free updates &amp; DLC roadmap</h3>'
-        '<p>Auroch Digital’s post-launch schedule includes a <strong>December 2026</strong> free content update (new champions, weapons and evolutions), two <strong>January 2027</strong> updates adding quality-of-life fixes and broader cross-save, a second content drop in <strong>Q1 2027</strong>, and a larger expansion teased for <strong>Q2 2027+</strong>. Official patch notes publish via Steam News, with active build discussions on r/WarhammerSurvivors.</p>'
+        '<div class="realm k40"><h3>Free Update 1 (live) &amp; DLC roadmap</h3>'
+        '<p><strong>Free Update 1 launched on 9 December 2026</strong> across platforms with 4 new champions (Brother Vesparin, Inquisitor Greyfax, Kyrae, Lugash) and 10 new weapons (5 base + 5 evolutions). A <strong>15 December hotfix</strong> follows with new Gallowdark enemy events, pause-menu character descriptions, self-destructing miniboss chests, Max Mahon’s +1% Strength/level fix, out-of-bounds chest &amp; Bale Eye crash fixes, and mobile tap-and-release level-up controls. Beyond December: January 2027 QoL/cross-save patches, a Q1 2027 content drop and a Q2 2027+ expansion.</p>'
         '<p>Looking for Chinese? Read our <a href="/warhammer-survivors/zh/beginners-guide/">简体中文完整入门攻略 →</a></p></div>'
         '<div class="realm aos"><h3>Mods, cheats &amp; Mod APK safety</h3>'
         '<p>PC players can browse community utility mods (such as in-game mod option menus) on Nexus Mods; verify version compatibility after each hotfix. '

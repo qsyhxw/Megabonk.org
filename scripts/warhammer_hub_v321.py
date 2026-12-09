@@ -55,7 +55,7 @@ def body(help_items, videos):
 <h1>Warhammer Survivors <span>Guide &amp; Wiki</span></h1>
 <p class="hub-lead">Every weapon evolution, champion unlock and relic route for both universes, written from release-version gameplay. Pick a task and get the answer on the first screen.</p>
 <div class="hub-actions"><a class="btn btn-gold" href="{B}evolutions/">Evolution recipes <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="{B}legend-of-catachan/">Unlock Catachan <span aria-hidden="true">→</span></a></div>
-<div class="status"><div><small>Released</small><strong>10 Nov 2026</strong></div><div><small>Version</small><strong>v2.1.9 (Steam)</strong></div><div><small>Price</small><strong>$7.99 / £6.39</strong></div><div><small>Players</small><strong>Single-player</strong></div></div>
+<div class="status"><div><small>Released</small><strong>10 Nov 2026</strong></div><div><small>Version</small><strong>Free Update 1</strong></div><div><small>Price</small><strong>$7.99 / £6.39</strong></div><div><small>Players</small><strong>Single-player</strong></div></div>
 </div></section>
 <div class="hazard" aria-hidden="true"></div>
 <div class="wrap">
@@ -71,7 +71,7 @@ def body(help_items, videos):
 <div class="access"><div><p>Launch price is $7.99 / £6.39 / €7.49 before regional discounts. <strong>Game Pass Ultimate and PC Game Pass</strong> include it from 10 November on Xbox Series X|S, PC, handheld and cloud, so check your membership before buying.</p><p>Demo progress does not carry into the full game. Only Xbox Play Anywhere (Xbox ↔ Microsoft PC) shares saves across devices; see <a href="{B}cross-save/">cross-save</a>.</p></div><div class="stores">{stores}</div></div></section>
 <section class="band help-section" id="faq"><div class="band-head"><h2>FAQ</h2><p>Quick answers; each links to the full guide.</p></div>{faq}</section>
 <section class="band help-section" id="before-you-start"><div class="band-head"><h2>Before you start</h2><p>Demo, platforms and launch-day problems.</p></div>{help_items}</section>
-<div class="editorial-note"><p>Independent fan guide by Megabonk.org · Updated 7 December 2026 · Steam v2.1.9</p><a href="#guide">Back to top ↑</a></div>
+<div class="editorial-note"><p>Independent fan guide by Megabonk.org · Updated 10 December 2026 · Free Update 1</p><a href="#guide">Back to top ↑</a></div>
 </div></main>'''
 
 
