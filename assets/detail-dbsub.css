@@ -1,0 +1,35 @@
+/* database 子页外观（样稿）：与 hub-database 同一套贴纸风；仅作用于 body.mb-ddb，叠加在 database.css（mb-db 深色底）之上。 */
+body.mb-ddb{--ink:#15110e;--panel:#12232b;--panel2:#183039;--line:#24424d;--muted:#a9bcc2;--orange:#ff7a1a;--gold:#ffc233;--cream:#fff3d6;--disp:"M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif}
+body.mb-ddb :is(h1,h2,h3){font-family:var(--disp)!important;font-style:normal!important;color:var(--cream)!important;text-shadow:2px 3px 0 var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+body.mb-ddb h1{color:#fff!important;font-size:clamp(2rem,4.4vw,3.2rem);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:4px 5px 0 var(--ink)!important;line-height:1.08}
+body.mb-ddb h2{-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+body.mb-ddb :is(.card,.item-card,.tome-card,.weapon-header,.weapon-footer,.char-card,.faq-item,.rules-grid>*,.route,.quick-answer,.wisp-card,.section,.hero-card){border:3px solid var(--ink)!important;border-radius:16px!important;box-shadow:5px 5px 0 var(--ink)!important;background:var(--panel)!important}
+body.mb-ddb :is(.item-card,.tome-card,.char-card,.card):hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--orange)!important}
+body.mb-ddb :is(.item-card,.tome-card,.char-card,.card){transition:transform .15s,box-shadow .15s}
+body.mb-ddb :is(.item-name,.tome-name,.weapon-name,.tome-table-name,.weapon-table-name){font-family:var(--disp);color:var(--cream)!important;font-weight:800}
+body.mb-ddb :is(.item-rarity,.tag,.weapon-type,.tome-unlock,.weapon-unlock){display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-weight:800;box-shadow:2px 2px 0 var(--ink)}
+body.mb-ddb .tag,body.mb-ddb .weapon-type,body.mb-ddb .tome-unlock,body.mb-ddb .weapon-unlock{background:var(--gold)!important;color:var(--ink)!important}
+body.mb-ddb :is(.item-rarity){color:var(--ink)!important}
+body.mb-ddb :is(.item-rarity.rarity-common){background:#d9e2ea!important}
+body.mb-ddb :is(.item-rarity.rarity-rare){background:#8fd0f5!important}
+body.mb-ddb :is(.item-rarity.rarity-epic){background:#d8b4fe!important}
+body.mb-ddb :is(.item-rarity.rarity-legendary){background:var(--gold)!important}
+body.mb-ddb :is(.btn,.button,.hero-actions a,.cta-button,.db-nav-link):not(.secondary){border:3px solid var(--ink)!important;border-radius:12px!important;box-shadow:3px 3px 0 var(--ink);font-weight:800;background:var(--orange)!important;color:var(--ink)!important}
+body.mb-ddb :is(.btn-secondary,.button.secondary){background:var(--cream)!important;color:var(--ink)!important}
+body.mb-ddb .db-nav-link{background:var(--cream)!important;color:var(--ink)!important}
+body.mb-ddb .faq-q{font-family:var(--disp);color:var(--cream)!important;font-weight:800}
+body.mb-ddb .faq-item{margin-top:12px;padding:12px 16px}
+body.mb-ddb :is(p,li,td,.faq-a){color:#e5e9f0}
+body.mb-ddb table{border:3px solid var(--ink);border-radius:14px;overflow:hidden}
+body.mb-ddb th{background:var(--gold)!important;color:var(--ink)!important;font-weight:900;border:2px solid var(--ink)!important}
+body.mb-ddb td{border:2px solid var(--ink)!important}
+body.mb-ddb img.gi{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block;image-rendering:pixelated;object-fit:contain;border:0;box-shadow:none;margin:0 .15em 0 0}
+body.mb-ddb a:not([class]){color:#8fd0f5}
+body.mb-ddb a:not([class]):hover{color:var(--gold)}
+body.mb-ddb .table-wrap,body.mb-ddb .scan-table-wrap{overflow-x:auto;max-width:100%}
+@media(max-width:700px){body.mb-ddb h1{-webkit-text-stroke:4px var(--ink)}body.mb-ddb main,body.mb-ddb .container{max-width:100%!important;box-sizing:border-box}}
+/* 对比度修正：金底解锁框内文字统一深色；橙底按钮统一深色字；页内紫色路线胶囊改为深色字（原为青字在紫底） */
+body.mb-ddb .weapon-unlock *,body.mb-ddb .tome-unlock *,body.mb-ddb .unlock-title,body.mb-ddb .unlock-requirement{color:var(--ink)!important}
+body.mb-ddb :is(.view-guide-btn,.view-btn,.view-toggle){background:var(--orange)!important;color:var(--ink)!important;font-weight:800;border:2px solid var(--ink)!important}
+body.mb-ddb .view-btn.active{background:var(--gold)!important}
+body.mb-ddb .ranking-route a{background:var(--gold)!important;color:var(--ink)!important;border:2px solid var(--ink)}
