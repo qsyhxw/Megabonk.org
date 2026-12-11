@@ -19,11 +19,11 @@ def manifest():
 
 
 def href(slug):
-    return slug if slug.startswith('#') else P + (slug + '/' if slug else '')
+    return slug if slug.startswith(('#', P)) else P + (slug + '/' if slug else '')
 
 
 def hero(figure_html):
-    status = ['Arena shooter roguelite by Blobfish', 'PC · Primal Dread DLC out', 'Updated 4 Dec 2026 · Hotfix 1.2.0.6', 'Unofficial fan guide']
+    status = ['Arena shooter roguelite by Blobfish', 'PC · Primal Dread DLC out', 'Default 1.2.0.6 · Beta 1.2.0.7.beta-1', 'Unofficial fan guide']
     sts = ''.join(f'<li>{escape(s)}</li>' for s in status)
     return (f'<header class="hub-hero" id="guide"><div class="hero-copy"><p class="eyebrow">INDEPENDENT GUIDES / PRIMAL DREAD FIELD NOTES</p>'
             '<p class="hub-name">Brotato<span>Guide &amp; Wiki</span></p><h1>Make the next shop count.</h1>'

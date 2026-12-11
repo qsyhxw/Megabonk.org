@@ -44,12 +44,12 @@ NEW_PAGES = [
     dict(
         slug='builds',
         fmt='entry',
-        updated='2026-12-10',
-        patch='20261209.1',
-        tag='Builds & classes · Patch 20261209.1',
+        updated='2026-12-12',
+        patch='20261211.1',
+        tag='Builds & classes · Patch 20261211.1',
         title='D2 Survivors Builds & Best Classes: All 7 Hero Guides',
         h1='D2 Survivors Builds & Best Classes',
-        desc='Best D2 Survivors builds and class picks for Patch 20261204.1: all 7 classes compared with starting stats, life growth, evolutions, and Terror tier setups.',
+        desc='Best D2 Survivors builds and class picks for Patch 20261211.1: all 7 classes compared with starting stats, life growth, evolutions, and Terror tier setups.',
         image='druid-select',
         alt='D2 Survivors class selection screen showing the seven Diablo II hero classes',
         answer='For the smoothest climb from Normal into Terror tiers, start with Paladin (every drafted aura runs simultaneously), Assassin (Traps scale with weapon stats and clear off-screen), or Sorceress (Faster Cast Rate and Warmth shorten Blizzard, Meteor, Frozen Orb, and Hydra cooldowns). For deep Terror pushing, Barbarian (Throw/Lacerator or Berserk) and Paladin aura-stacking remain top endgame performers.',
@@ -110,6 +110,7 @@ NEW_PAGES = [
 <h3>Amazon — Lightning Fury Javazon / Strafe Bowazon</h3>
 <ul>
 <li><strong>Core skills:</strong> Charged Strike (Lv 18) + Lightning Fury (Lv 30) with Pierce, Critical Strike, and Valkyrie; or Multiple Shot → Strafe (Lv 24) + Freezing Arrow (Lv 30).</li>
+<li><strong>Controller tip:</strong> In Tools of the Trade, move between cards with the stick and use the buttons to select, reroll or raise a card. The gem shrine after The Smith now gives a collectible jewel.</li>
 <li><strong>Crafting tip:</strong> From Patch 20261203.1 onward, Charsi’s Tools of the Trade offers Arrow and Bolt quivers as craftable bases for Amazon.</li>
 </ul>
 <h3>Druid — Summon Zoo or Elemental Caster</h3>
@@ -120,7 +121,7 @@ NEW_PAGES = [
 <ul>
 <li><strong>Core skills:</strong> Bone Spear (Lv 18) → Bone Spirit (Lv 30) or Poison Nova (Lv 30), paired with Decrepify (Lv 24) to slow act bosses and Iron/Fire Golem. Stack Energy and caster jewels (+% Skill Damage and -% Enemy Resistance). Since Patch 20261209.1, Bone Wall and Lower Resist multiply bone and poison spells by +20% per level (just as Skeleton Mastery multiplies summons).</li>
 </ul>
-<p><strong>Patch 20261209.1 build QoL:</strong> Turn on <strong>AUTO SWAP</strong> in GAME OPTIONS (off by default) to automatically swap to weapon set II to cast lasting buffs and summons such as Battle Orders and golems. Unlearned “+N to a skill” items for your own class now also receive full damage synergies from your learned points.</p>
+<p><strong>Using a second set on 20261211.1:</strong> Turn on <strong>AUTO SWAP</strong> in GAME OPTIONS (off by default) to automatically swap to weapon set II to cast lasting buffs and summons such as Battle Orders and golems. Allow at least one second after returning to your first set before another automatic swap. Check the camp tree for a class skill granted by gear. It counts as learned for modifiers, including the five-second wait skip on Static Field. Compare golem damage by type in the meter.</p>
 '''),
             ('mercenaries', 'Mercenaries and endgame tuning', '''
 <p>Mercenaries inherit their own gear, auras, and skills, and their kills count for your quests. A Desert Mercenary’s aura (Prayer, Defiance, Thorns, Might, Holy Freeze) applies around him and boosts nearby summons, while a Rogue Scout casts Inner Sight on shots to drop enemy defense.</p>
@@ -142,9 +143,9 @@ NEW_PAGES = [
     dict(
         slug='quests',
         fmt='entry',
-        updated='2026-12-08',
-        patch='20261207.1',
-        tag='Quests & secrets · Patch 20261207.1',
+        updated='2026-12-12',
+        patch='20261211.1',
+        tag='Quests & secrets · Patch 20261211.1',
         title='D2 Survivors Quests, Cow Level & The Shattered Light (10 Shards)',
         h1='D2 Survivors Quests & The Shattered Light',
         desc='Complete guide to all 24 Deckard Cain quests, permanent rewards, Search for Cain, Secret Cow Level, and all 10 Worldstone Shards for The Shattered Light.',
@@ -249,9 +250,9 @@ NEW_PAGES = [
     dict(
         slug='ubers',
         fmt='entry',
-        updated='2026-12-10',
-        patch='20261209.1',
-        tag='Endgame & Ubers · Patch 20261209.1',
+        updated='2026-12-12',
+        patch='20261211.1',
+        tag='Endgame & Ubers · Patch 20261211.1',
         title='D2 Survivors Ubers & Keys Guide: Torch, Organs & Annihilus',
         h1='D2 Survivors Ubers, Keys & Annihilus Guide',
         desc='How to farm and use Key of Terror, Hate, and Destruction in D2 Survivors, open Pandemonium levels for organs, clear Uber Tristram for Hellfire Torch, and spawn Diablo Clone for Annihilus.',
@@ -291,6 +292,7 @@ NEW_PAGES = [
 <ul>
 <li><strong>Faster key farming:</strong> Deeper Terror tiers raise key drop rates, and <strong>The Infernal Siege</strong> drops keys 1.5× as often at every depth (overflowing past 100% into a chance at a second key).</li>
 <li><strong>Acts III and IV bonus:</strong> Because Acts III and IV do not have key droppers, their Terror tier bosses drop an extra <strong>Burning Essence of Terror</strong> for <a href="/d2-survivors/forge/">Charsi’s Forge</a> instead.</li>
+<li><strong>Amazon in Terror:</strong> Check Dodge, Avoid and Evade in the character panel. The 11 December display fix shows the higher Terror values (82.5% or 87.5%). The old 65% and 75% readings understated them.</li>
 <li><strong>Terror tier notes (Patch 20261207.1–20261209.1):</strong> Crushing Blow removes less life past Terror tier 266 the deeper you push; clearing a Terror tier now opens a named red portal for each of the waypoint’s offers so Acts IV and V can also be entered by portal.</li>
 <li><strong>What does Standard of Heroes do?</strong> Dropped alongside Hellfire Torch in Uber Tristram, Standard of Heroes is a trophy item with no combat stat; it can be stored in shared stash or sold to Charsi at a unique’s gold value.</li>
 </ul>
@@ -301,12 +303,12 @@ NEW_PAGES = [
     dict(
         slug='forge',
         fmt='entry',
-        updated='2026-12-10',
-        patch='20261209.1',
-        tag='Crafting & upgrades · Patch 20261209.1',
+        updated='2026-12-12',
+        patch='20261211.1',
+        tag='Crafting & upgrades · Patch 20261211.1',
         title="D2 Survivors Charsi's Forge: Temper, Hellforge, Upgrade & Imbue",
         h1="Charsi's Forge: Temper, Hellforge & Imbue Guide",
-        desc="Complete Charsi's Forge guide for D2 Survivors (Patch 20261204.1): Burning Essence of Terror drops, Temper chances & caps, Undo, Clean, Hellforge doubling, Upgrade, and Tools of the Trade Imbue.",
+        desc="Complete Charsi's Forge guide for D2 Survivors (Patch 20261211.1): Burning Essence of Terror drops, Temper chances & caps, Undo, Clean, Hellforge doubling, Upgrade, and Tools of the Trade Imbue.",
         image='character',
         alt='D2 Survivors character panel displaying equipped gear and stats',
         answer='Use Charsi’s Forge in camp to spend Burning Essence of Terror on Rare, Set, Unique, Runeword, and Crafted gear. Temper raises a random eligible stat by +40% of its rolled value (or +1 skill/aura level) up to 2× the item’s eligible lines (max 10). Once capped, run The Hellforge for a 70% chance to double every temper (up to 20)—and as of Patch 20261204.1, a 30% Hellforge brick no longer permanently locks the item; re-temper to cap and try again.',
@@ -318,7 +320,7 @@ NEW_PAGES = [
 <tr><td><strong>Temper</strong></td><td>1 Essence</td><td>Rare, Set, Unique, Runeword, Crafted (no Magic, Charms, Jewels)</td><td>Raises 1 random blue/orange stat line (+1 skill/aura or +40% of rolled base value).</td></tr>
 <tr><td><strong>Undo</strong></td><td>3 Essences</td><td>Immediately after a successful Temper</td><td>Reverts only the last temper landed (100% deterministic; instant click with no 0.5s wait from Patch 20261205.1; disabled after a fail or other action).</td></tr>
 <tr><td><strong>Clean</strong></td><td>1 Essence</td><td>Any tempered item</td><td>Removes all tempers and resets next Temper chance to 100% (no 0.5s delay from Patch 20261205.1); keeps base Upgrades.</td></tr>
-<tr><td><strong>Hellforge</strong></td><td>1 Essence</td><td>Item at its full Temper cap (e.g. 6/6 or 10/10)</td><td><strong>70% God Tier:</strong> doubles all tempers. From Patch 20261209.1, even a doubled item can return to the Hellforge after you Clean it and temper back to cap (including items previously Cleaned after doubling). <strong>30% Fail:</strong> wipes tempers, no longer displays red “Hellforge Failed”, and can re-temper to cap and try again.</td></tr>
+<tr><td><strong>Hellforge</strong></td><td>1 Essence</td><td>Item at its full Temper cap (e.g. 6/6 or 10/10)</td><td><strong>70% God Tier:</strong> doubles the temper count on each line. Hover before confirming to preview each result. The base stat itself does not double. From Patch 20261209.1, even a doubled item can return to the Hellforge after you Clean it and temper back to cap (including items previously Cleaned after doubling). <strong>30% Fail:</strong> wipes tempers, no longer displays red “Hellforge Failed”, and can re-temper to cap and try again.</td></tr>
 <tr><td><strong>Upgrade</strong></td><td>Essences</td><td>Magic, Rare, Runeword, Crafted weapons &amp; armor</td><td>Upgrades base tier (Normal → Exceptional → Elite), keeping all lines and tempers. Uniques/Sets keep their own base.</td></tr>
 </tbody>
 </table></div>
@@ -366,9 +368,9 @@ NEW_PAGES = [
         ],
     ),
     dict(
-        slug='runewords',
+        slug='runewords', updated='2026-12-12', patch='20261211.1',
         fmt='entry',
-        tag='Items & Runewords · Patch 20261204.1',
+        tag='Items & Runewords · Patch 20261211.1',
         title='D2 Survivors Runewords & Items: Drops, Sockets, Jewels & Loot Filter',
         h1='D2 Survivors Runewords, Sockets & Loot Filter',
         desc='How all 94 Runewords drop in D2 Survivors (no rune cubing required), ilvl 86 top-rune threshold, Larzuk Essence sockets, caster jewels, charms, and how to drop or filter items.',
@@ -378,6 +380,7 @@ NEW_PAGES = [
         sections=[
             ('how-runewords-drop', 'How Runewords drop and scale in D2 Survivors', '''
 <ul>
+<li><strong>Collection ties:</strong> With identical stats the ethereal Runeword replaces its plain counterpart in the collection. Check the translucent icon in Buy Back if you sold one by mistake.</li>
 <li><strong>Pre-assembled drops:</strong> A Runeword rolls right after the Unique roll using 25% of the drop’s Unique bonus (Magic Find applies). You never collect loose runes or white bases, and you cannot put jewels or Larzuk’s Essence into a Runeword.</li>
 <li><strong>Item level &amp; ilvl 86 gate:</strong> Each Runeword’s minimum ilvl equals its highest rune’s level (from 13 for Nadir/Steel). Top-tier Runewords using <strong>Lo, Sur, Ber, Jah, Cham, or Zod</strong> require <strong>ilvl 86</strong>, which every Terror tier (from Tier 1) and The Siege meets.</li>
 <li><strong>Smart class bases:</strong> Rare Runewords roll on top-tier bases your class can equip, and 1 in 20 drops Ethereal (+50% base damage/defense, -10 STR/DEX requirement for mercenaries).</li>

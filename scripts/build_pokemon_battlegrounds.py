@@ -19,7 +19,7 @@ OLD_HOST = 'ranked.pokemonbattlegrounds.com'
 CHANNEL = 'https://pokemonbattlegrounds.com/'
 CHECKED = '5 November 2026'
 ADDRESS_CHECKED = '22 November 2026'
-MODES_CHECKED = '9 December 2026'
+MODES_CHECKED = '12 December 2026'
 ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
 
 
@@ -79,12 +79,13 @@ def sections():
     out.append(sec('address', f'''<h2>Use the new address: pbranked.com</h2>
 <p class="pbg-notice"><strong>PB Ranked has a new address.</strong> On {ADDRESS_CHECKED} the old {OLD_HOST} address showed a notice that your account, rank, teams and settings come with you, and that the old address forwards to the new one on its own. Use {ext(GAME, 'pbranked.com')} directly.</p><p><strong>Where to play:</strong> in a web browser at pbranked.com, on a computer or a phone. The official pages describe no download or install step.</p>
 <p>If you see a gallery of animated battles or a Masters Eight ballot, you are on the channel website, not the PB Ranked client. The channel site is a different destination; see <a href="#which-game">the table below</a>.</p>'''))
-    out.append(sec('start', '''<h2>Start with the right account and mode</h2><p><strong>Start with an Easy practice battle to learn your team without risking rating.</strong> You will need to sign in before choosing your Pokémon and entering practice.</p><ol><li><strong>Open the game.</strong> Use the button at the top of this page; it opens pbranked.com in a new tab.</li><li><strong>Check whether you are returning.</strong> Existing players should sign in with the same Discord or Google account. New players are prompted to pick a trainer name of 2–16 characters and a trainer before signing in. Some trainer choices show rating or star requirements; do not assume every portrait is available immediately.</li><li><strong>Read the help before queuing.</strong> The top-bar <strong>?</strong> opens How battles work even on the sign-in screen. Use the controller icon to inspect current key bindings.</li><li><strong>After sign-in, prepare your team, then choose Practice vs bot → Easy.</strong> For the inspected 3v3 format, Your team shows three slots. Use the Pokémon list to fill your team and click a team member to inspect its moves. The practice chooser offers Easy, Casual, Normal, Hard and Hardest, with no rating on the line. Read the selected moves and try Auto before switching to Manual. Use <strong>Find battle</strong> when you intend to seek an opponent; practice is a separate button, not the Ranked/Unranked selector.</li></ol><p>If you cannot reach the team screen, use the original client’s help or choose <a href="#more-games">another browser game</a>. PB Ranked requires sign-in; a guest route has not been verified.</p>'''))
+    out.append(sec('start', '''<h2>Start with the right account and mode</h2><p><strong>Choose Solo play → Dojo to rehearse a single move or Practice vs bot for a match without rating risk.</strong> You will need to sign in before choosing your Pokémon and entering practice.</p><ol><li><strong>Open the game.</strong> Use the button at the top of this page; it opens pbranked.com in a new tab.</li><li><strong>Check whether you are returning.</strong> Existing players should sign in with the same Discord or Google account. New players are prompted to pick a trainer name of 2–16 characters and a trainer before signing in. Some trainer choices show rating or star requirements; do not assume every portrait is available immediately.</li><li><strong>Read the help before queuing.</strong> The top-bar <strong>?</strong> opens How battles work even on the sign-in screen. Use the controller icon to inspect current key bindings.</li><li><strong>After sign-in, prepare your team, then choose Practice vs bot → Easy.</strong> For the inspected 3v3 format, Your team shows three slots. Use the Pokémon list to fill your team and click a team member to inspect its moves. The practice chooser offers Easy, Casual, Normal, Hard and Hardest, with no rating on the line. Read the selected moves and try Auto before switching to Manual. Use <strong>Find battle</strong> when you intend to seek an opponent; practice is a separate button, not the Ranked/Unranked selector.</li></ol><p>If you cannot reach the team screen, use the original client’s help or choose <a href="#more-games">another browser game</a>. PB Ranked requires sign-in; a guest route has not been verified.</p>'''))
     out.append(sec('ranked', '<h2>Solo play, Online modes &amp; rating</h2>'
                    '<p>PB Ranked now splits its modes into <strong>Solo play</strong> and <strong>Online play</strong> right on the start screen:</p>'
                    + table('PB Ranked Solo and Online modes', ['Category', 'Modes', 'What to expect'], [
-                       ['Solo play', 'Hollen Adventure (Playtest)', 'Explore a full region, catch Pokémon, challenge Gyms and optionally run Nuzlocke rules.'],
+                       ['Solo play', 'Hollen Adventure (Playtest)', 'Check Discord for playtest access. Explore a full region, catch Pokémon, challenge Gyms and optionally run Nuzlocke rules.'],
                        ['Solo play', 'Battle Tower', 'Draft a team and climb floor by floor under one-run, one-life survival rules.'],
+                       ['Solo play', 'Dojo', 'Choose a stationary dummy to check range, loop one move to practice a dodge, then let the dummy fight back. Results do not count or get sent.'],
                        ['Solo play', 'Practice · PB Grid', 'Test teams against Easy–Hardest bots with no rating at stake, or solve the daily PB Grid Pokémon puzzle.'],
                        ['Online play', 'Ranked · Friendly · Tournaments', 'Climb the ranked ladder (ratings may reset at season start), or join Friendly matches and Tournaments with no rating change.'],
                    ])
@@ -103,21 +104,16 @@ def sections():
     return out
 
 
-def sources():
-    return f'''<section class="sources pbg-sec" id="sources" data-play-background><h2>Sources &amp; checks</h2>
-<p>Client front-page modes and session notices updated {MODES_CHECKED} (pbranked.com; terms &amp; privacy updated 1 November 2026). Checked {CHECKED}: sign-in, in-game help, team selection and an Easy practice battle through its result screen. The new address was confirmed on {ADDRESS_CHECKED}: pbranked.com loads the game, and the old address shows a forwarding notice. Gameplay instructions follow the client’s help; competitive performance and account transfer were not tested.</p>
-<ul>
-<li>{ext(GAME, 'PB Ranked')} — game entry, controls and practice options.</li>
-<li>{ext('https://www.youtube.com/watch?v=23gz_hdNsrc', 'Creator’s announcement')} — identifies the ranked game; 30 October 2026.</li>
-<li>{ext(GAME + 'privacy', 'PB Ranked privacy')} / {ext(GAME + 'terms', 'terms')} — account storage and season resets; both updated 1 November 2026.</li>
-<li>{ext('https://pokemonapexarena.com/', 'Apex Arena')} — creator’s statement that it is a separate project.</li>
-</ul></section>'''
+def client_checks():
+    return f'''<section class="pbg-sec" id="sources" data-play-background><h2>Check the client before playing</h2>
+<p>At pbranked.com, look for Solo play and Online play after signing in. For training without a recorded result, choose Dojo. If you see Play here, check for an active session on your other device before switching.</p>
+<p>Client menu reviewed {MODES_CHECKED}. The Easy bot match was checked {CHECKED}, before the address change on {ADDRESS_CHECKED}. These dates refer to guide checks, not the game’s release.</p></section>'''
 
 
 def homepage(m):
     h = hub(m)
     s = sections()
-    body = hero() + h.cards() + cheat() + s[0] + s[1] + s[2] + s[3] + s[4] + h.updates() + h.groups() + h.faq() + sources() + recommendations('pokemon-battlegrounds')
+    body = hero() + h.cards() + cheat() + ''.join(s) + h.updates() + h.groups() + h.faq() + client_checks() + recommendations('pokemon-battlegrounds')
     return f'<main class="wrap" id="main">{body}</main>', h.faq_questions()
 
 

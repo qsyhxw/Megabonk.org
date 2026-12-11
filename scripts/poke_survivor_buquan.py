@@ -49,7 +49,7 @@ def _moves_table_html():
         '<input id="ps-move-q" type="search" placeholder="Search move, effect or stat card…" aria-label="Search moves">'
         f'<select id="ps-move-type" aria-label="Filter by type"><option value="">All 18 types</option>{type_opts}</select>'
         f'<select id="ps-move-cat" aria-label="Filter by category"><option value="">All categories</option>{cat_opts}</select>'
-        '<label class="ps-check"><input id="ps-move-evo" type="checkbox"> Evolvable only (149)</label>'
+        '<label class="ps-check"><input id="ps-move-evo" type="checkbox"> Evolvable only (349)</label>'
         '</div>'
         f'<p class="ps-filter-count" id="ps-move-count">Showing {len(moves)} of {len(moves)} moves</p>'
     )
@@ -91,7 +91,7 @@ def extra_pages():
         dict(
             slug='codes/',
             format='codes',
-            updated='December 10, 2026',
+            updated='December 12, 2026',
             title='PokéSurvivor Codes (December 2026) – Active Gift Codes & How to Redeem',
             desc='Active PokéSurvivor gift codes for coins, gacha tickets and TMs, how to redeem them in Settings → Codes, December Advent calendar gifts and why codes expire.',
             h1='PokéSurvivor codes: gift codes and Advent calendar',
@@ -115,7 +115,7 @@ def extra_pages():
                 ('where', 'Where new codes come from (and why they expire)',
                  ul([
                      '<strong>Code Saturdays (added 5 December 2026):</strong> every Saturday from 00:00 to 00:00 (Spain time), for every 100 new subscribers on the creator’s YouTube channel, one code is posted on Discord and another on the in-game forum — each giving <strong>50,000 PokéCoins and 20 ×10 tickets</strong> (milestones hit overnight are posted when the creator wakes up).',
-                     '<strong>Menu subscriber bar &amp; 15k / 20k rewards:</strong> the subscriber progress bar sits directly above “Your partner” in the main menu and updates every minute on Saturdays; tap it to check progress toward the 15,000- and 20,000-subscriber rewards (the 20,000-subscriber surprise skin is already in the game and unlocks once the milestone is reached).',
+                     '<strong>Party Psyduck:</strong> Tap the subscriber bar above Your partner in the menu to claim the 20,000 reward directly. No code is needed. The next skin milestone is 30,000.',
                      '<strong>Live streams (added 9 December 2026):</strong> when the creator is live, a sign appears under the red “LIVE” button noting that gift codes are given out on stream.',
                      '<strong>YouTube videos &amp; official Discord:</strong> outside Saturdays and streams, the creator drops codes in YouTube videos and in the Discord linked from the top bar of pokesurvivor.com.',
                      '<strong>Strict claim caps:</strong> many gift codes stop working after 350–500 global redemptions, so a code can fail even on the same day it was posted.',
@@ -140,16 +140,17 @@ def extra_pages():
         dict(
             slug='moves/',
             format='database',
-            updated=UPDATED,
-            title='PokéSurvivor Moves List: All 176 Attacks & 149 Evolutions',
-            desc='Searchable database of all 176 PokéSurvivor moves with type, physical or special category, attack pattern, effect and all 149 golden evolution recipes.',
-            h1='PokéSurvivor moves: all 176 attacks and evolutions',
+            updated='December 12, 2026',
+            title='PokéSurvivor Moves List: All 442 Moves & 349 Evolutions',
+            desc='Searchable database of all 442 PokéSurvivor moves with type, damage or support category, attack pattern, effect and all 349 golden evolution recipes.',
+            h1='PokéSurvivor moves: all 442 moves and evolutions',
             answer=(
-                'PokéSurvivor has 176 moves across all 18 types, and 149 of them evolve into a stronger “+” version. '
-                'To evolve a move, level it to 5 and pick its matching passive stat card (Power, Vigor, Reflexes, Sprint, Armor or Magnet) so the golden evolution card appears.'
+                'PokéSurvivor has 442 moves across all 18 types, and 349 of them evolve into a stronger “+” version. '
+                'To evolve a move, level it to 5 and pick its matching passive stat card (Power, Vigor, Reflexes, Sprint, Armor, Magnet, Synthesis or Learning) so the golden evolution card appears.'
             ),
-            lead='<h2>Search all 176 moves and 149 evolutions</h2><p>Data: pokesurvivor.com moves list (176 moves, 149 evolvable, checked 5 December 2026). Filter by name, type, Physical/Special category or evolvable status below.</p>' + _moves_table_html(),
+            lead='<h2>Search all 442 moves and 349 evolutions</h2><p>Data: pokesurvivor.com moves list (442 moves, 349 evolvable, checked 12 December 2026). Filter by name, type, Physical, Special or Support category or evolvable status below.</p>' + _moves_table_html(),
             parts=[
+                ('december-update', 'Card or TM?', '<p>Check how your partner learns the move. Level-up and egg moves appear on cards. For a tutor or TM move, check Kecleon’s 247 TMs. A dash in the evolution column means there is no golden recipe. Search “with Sprint” to see recipes that share a card.</p>'),
                 ('rules', 'How move evolutions work',
                  ul([
                      '<strong>Step 1 – Match your partner’s strong side:</strong> physical partners deal 100% with Physical moves and reduced damage with Special moves (and vice versa). See ' + a('builds/', 'physical and special builds') + '.',
@@ -159,11 +160,14 @@ def extra_pages():
                  ]) + fig('levelup-physical')),
                 ('slots', 'Best stat cards to pair with your moves',
                  tbl(['Stat card', 'What it evolves', 'When to take it'], [
-                     ['Power', 'Heavy physical hits (Body Slam, Crunch, Flare Blitz, Close Combat…)', 'Core pick on physical partners'],
-                     ['Reflexes', 'Fast ranged &amp; special projectiles (Confusion, Hyper Voice, Shadow Ball, Surf…)', 'Core pick on special partners; also cuts cooldowns'],
-                     ['Vigor', 'Close-range &amp; sustain moves (Tackle, Leech Life, Giga Drain…)', 'Great when you want extra HP plus 360° melee coverage'],
-                     ['Sprint', 'Dash &amp; mobility attacks (Quick Attack, Flame Charge, Extreme Speed…)', 'High value before Judgment of Arceus'],
-                     ['Armor', 'Defensive &amp; decoy moves (Substitute, Iron Head, Metal Burst…)', 'Take after your first two damage moves are set'],
+                     ['Power', 'Body Slam, Hyper Beam, Slash', 'Core pick on physical partners'],
+                     ['Reflexes', 'Hyper Voice, Judgment, Flamethrower', 'Core pick on special partners; also cuts cooldowns'],
+                     ['Vigor', 'Tackle, Flare Blitz, Double-Edge', 'Great when you want extra HP plus 360° melee coverage'],
+                     ['Magnet', 'Psychic, Hidden Power, Focus Blast', 'Check before spending a reroll on Power'],
+                     ['Synthesis', 'Uproar', 'Look for this card when building around Uproar'],
+                     ['Learning', 'Stored Power', 'Only Stored Power requires this card'],
+                     ['Sprint', 'Quick Attack, Surf, Flame Charge, Extreme Speed', 'High value before Judgment of Arceus'],
+                     ['Armor', 'Substitute, Dive, Counter', 'Take after your first two damage moves are set'],
                  ]) + '<p>Pair two evolved moves on your strong side with ' + a('rifts/', 'rift bonds') + ' so both fire from a single slot, then add ' + a('items/', 'held items') + ' that fit your attack pattern.</p>'),
             ],
             sources=[],
@@ -175,7 +179,7 @@ def extra_pages():
         dict(
             slug='items/',
             format='database',
-            updated=UPDATED,
+            updated='December 12, 2026',
             title='PokéSurvivor Items Guide: All 24 Held Items, Berries & Orbs',
             desc='Complete list of all 24 PokéSurvivor held items, 8 single-use berries and mochis, and 6 Mystery Dungeon orbs, plus the best items for damage, coins, shinies and Arceus.',
             h1='PokéSurvivor items: all 24 held items, berries and orbs',
@@ -190,6 +194,7 @@ def extra_pages():
                 ['Hunting wild shinies', _icon_label('rareincense.svg', 'Rare Incense') + ' · ' + _icon_label('radargoggles.svg', 'Radar Goggles'), 'Doubles wild shiny rate (host carries in co-op) and shows nearby shinies on the minimap'],
             ]),
             parts=[
+                ('december-update', 'Shop quantities and Chase items', '<p>Choose up to 99 per purchase if your Bag has room. In Christmas Chase you can keep the same starting item across attempts. Check your Bag before buying spares.</p>'),
                 ('held', 'All 24 held items',
                  '<p>Held items last for the whole run. With the <strong>Starting item</strong> upgrade ([[up:Starting item]]), you can begin a run with an item bought in the Kecleon Shop for 500 coins (experience items are excluded).</p>'
                  + held_tbl),
@@ -216,7 +221,7 @@ def extra_pages():
         dict(
             slug='powers/',
             format='other',
-            updated=UPDATED,
+            updated='December 12, 2026',
             title='PokéSurvivor Powers: Mega Evolution, Dynamax, Z-Moves & Terastal',
             desc='How to unlock and choose Mega Evolution, Dynamax, Gigantamax, Z-Power Ring and Terastal after beating Eternatus at minute 20, plus all four Pokémon form types.',
             h1='PokéSurvivor powers: Mega Evolution, Dynamax, Z-Moves and Terastal',
@@ -231,6 +236,7 @@ def extra_pages():
                 [_icon_label('ptera.svg', 'Terastal'), '30 s', '75 s', 'Pick any type to boost matching moves (or Stellar for ×1.3 on all moves)'],
             ]),
             parts=[
+                ('december-update', 'Choosing a power in Christmas Chase', '<p>Use the earlier rifts to fuse moves. The last rift into the North Pole Workshop offers Mega, Z-Move, Terastal or Dynamax/Gigantamax before the three-phase Santa Snorlax fight. You do not need to wait for the normal run clock here.</p>'),
                 ('unlock', 'How to get a power in a run',
                  ol([
                      'Survive to minute [[et]] and enter the Top of the Tower arena to fight <strong>Eternamax Eternatus</strong>.',
@@ -262,7 +268,7 @@ def extra_pages():
         dict(
             slug='shinies/',
             format='other',
-            updated=UPDATED,
+            updated='December 12, 2026',
             title='PokéSurvivor Shinies: Odds (1/4096 & 1/100) and How to Get Them',
             desc='Every way to get Shiny Pokémon in PokéSurvivor: 1/4096 wild spawns, Rare Incense double odds, 1/100 gacha pulls, duplicate triple coins, December Advent boxes and gift codes.',
             h1='PokéSurvivor shinies: odds and fastest ways to get them',
@@ -279,6 +285,7 @@ def extra_pages():
                 ['Gift codes (Settings → Codes)', 'Event / random drops', 'Since 4 December 2026, codes can grant an unowned shiny'],
             ]),
             parts=[
+                ('december-update', 'Ice shiny hunting through January 6', '<p>Frozen Christmas triples shiny odds for its pool of 56 Ice Pokémon. This bonus applies to that banner. In normal runs the holiday increases Ice encounters. Dark Crystal Gardevoir and Crystal Gothitelle also gained shiny skin variants.</p>'),
                 ('farming', 'Fastest shiny farming setup',
                  ol([
                      '<strong>Stack tickets first:</strong> run Hard (×1.5) or Nightmare (×2) when you can clear rifts cleanly, beat every calendar boss (1 in 3 drops a ×10 ticket) and finish the weekly challenge.',
@@ -302,7 +309,7 @@ def extra_pages():
         dict(
             slug='events/',
             format='other',
-            updated=UPDATED,
+            updated='December 12, 2026',
             title='PokéSurvivor Events, Weather, Map Objects & Type Chart',
             desc='Every PokéSurvivor run event (every 4–5 minutes), Hungry Munchlax, Coin Thieves, Team Rocket Casino, all 5 weather multipliers, map objects and the softened type chart.',
             h1='PokéSurvivor run events, weather and type chart',
@@ -319,6 +326,7 @@ def extra_pages():
                 [_icon_label('dice.svg', 'Team Rocket Casino'), 'Solo only · 1 in 3 runs reaching Arceus (clock pauses)', 'Slots jackpot unlocks the exclusive Team Rocket trail; leave anytime'],
             ]),
             parts=[
+                ('december-update', 'Christmas Chase and candy canes through January 6', '<p>Select Christmas Chase in the menu. Keep Santa Snorlax in sight but leave room to dodge his swipe and rolling gifts. Break his sack and follow him through each rift to fuse a move. Choose your power at the final rift. Your first win unlocks the Great Sleigh Frame and Sleigh Tracks. Endless continues with your remaining lives.</p><p>In regular runs, race Sneasel to the six presents instead of attacking it. Three recoveries earn an item and six add an Exp. Candy. Each present also gives a cane and XP. Ice Pokémon drop more canes, and reaching Arceus adds 60. Old Halloween candy converts one for one.</p><p>Open Kecleon → Christmas. Each of nine featured skins costs 200 canes. A Santa-hat starter costs 50 canes or 30,000 PokéCoins. Spend coins on hats if you are saving for a featured skin.</p>'),
                 ('weather', 'All 5 weather effects (minute 3+, 55–75 s)',
                  '<p>Weather affects both your attacks and enemy attacks. Carry <strong>Safety Goggles</strong> if you want to ignore weather penalties while keeping its boosts.</p>'
                  + tbl(['Weather', 'Boosts', 'Weakens', 'Extra effect'], [
@@ -353,7 +361,7 @@ def extra_pages():
         dict(
             slug='mastery/',
             format='other',
-            updated=UPDATED,
+            updated='December 12, 2026',
             title='PokéSurvivor Mastery, All 19 Upgrades & 149 Achievements',
             desc='Complete PokéSurvivor progression guide: Mastery point formula and 10k–100k rewards, all 19 permanent upgrades with exact PokéCoin costs, 149 achievements and Forum ranks.',
             h1='PokéSurvivor mastery, upgrades and achievements',
@@ -368,6 +376,7 @@ def extra_pages():
                 ['100,000', 'Master golden aura and sparkles visible to your co-op group', '~63 full runs'],
             ]) + '<p>Mastery points always credit the partner you picked at the start (even if it evolves mid-run). Weekly challenges and tampered runs do not grant Mastery points.</p>',
             parts=[
+                ('december-update', 'When should you Prestige?', '<p>Max every upgrade on one Pokémon and check its defeat, Judgment and shiny goals in Upgrades. Prestige resets those upgrades to zero. Save enough coins to rebuild before attempting a difficult run. Each reset adds a permanent 0.1% to HP, attack and speed, up to 10% after 100 resets. Multiply the next rank by 1,000 PokéCoins for the cost. Rank 60 costs 60,000.</p>'),
                 ('upgrades', 'All 19 permanent upgrades and exact costs',
                  '<p>Permanent upgrades are bought per Pokémon with PokéCoins and do not apply in the Weekly Challenge (where the partner is on loan). Maxing all 19 upgrades costs <strong>[[uptotal]] PokéCoins</strong> per Pokémon and raises overall power and durability by roughly ×1.3.</p>'
                  + _upgrades_full_table()

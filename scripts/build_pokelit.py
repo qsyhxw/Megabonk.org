@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTACT_EMAIL = json.loads((ROOT / 'config/site-contact.json').read_text(encoding='utf8'))['email']
 DATA = json.loads((ROOT / 'data/pokelit-data.json').read_text(encoding='utf8'))
 THEME_V = '20261205'
-UPDATED = 'December 10, 2026'
+UPDATED = 'December 12, 2026'
 UPDATED_OLD = 'December 5, 2026'
 
 TYPE_ABBR = ['Nor', 'Fir', 'Wat', 'Gra', 'Ele', 'Ice', 'Fig', 'Poi', 'Gro', 'Fly', 'Psy', 'Bug', 'Roc', 'Gho', 'Dra', 'Dar', 'Ste', 'Fai']
@@ -138,6 +138,7 @@ def build_home():
             '<li><strong>Target healers, shield-casters, and move evolutions.</strong> Level-up cards grant new moves, upgrades up to level 5, or passive stats. Maxing a move with its matching upgrade card (Power, Reflexes, Sprint, Synthesis, Vigor, Armor, or Magnet) unlocks its golden evolution card—check the <a href="/pokelit/moves-evolutions/">all 64 moves &amp; evolutions table</a>.</li>'
             '<li><strong>Enter rifts for Bonds and ×10 tickets.</strong> Rifts open at least every 2.5 minutes. Defeating a rift legendary awards a ×10 gacha ticket and a Bond that fuses up to 4 moves into a single slot—see <a href="/pokelit/legendaries-rifts/">legendaries, rifts &amp; Titan Rifts</a>.</li>'
             '<li><strong>Pick one held item per run and spend coins between runs.</strong> Chests and bosses drop 13 held items, and you can only carry one at a time. Compare all 13 effects and starter picks in <a href="/pokelit/items-shinies/">items, starters &amp; shinies</a>.</li>'
+            '<li><strong>Save tickets for the right banner.</strong> The <a href="/pokelit/items-shinies/#arsenal">Arsenal</a> spends the same ×1 tickets as Pokémon pulls. Choose it for gear. For a new partner, stay on a Pokémon banner.</li>'
             '<li><strong>Join PokéLit Plaza, Bazaar rentals, or 4-player co-op.</strong> Use the Hub button to visit PokéLit Plaza (live chat, emotes, trainer wardrobe, friend requests, and group portals). Co-op rooms support up to 4 players with shared XP and stand-nearby revives. As of 9 December 2026, gacha banners include a <strong>Pull all</strong> button, the Bazaar supports Pokémon rentals by the hour (1–72h), by runs (1–50 runs, ≥1 min each, 14-day max), or by the day (1–14 days), and the 10-Beacon pool adds the <strong>IV Beacon</strong> (IV Hour: ×2 IV points, ×3 with Boost Pass Lv. 3).</li>'
             '</ol>'
         )),
@@ -286,7 +287,7 @@ def build_moves():
     ]
 
     return render_page(
-        rel_url='/pokelit/moves-evolutions/',
+        rel_url='/pokelit/moves-evolutions/', updated='December 10, 2026',
         title='PokéLit Moves & Evolutions: All 64 Attacks, 59 Recipes & Type Chart',
         desc='Filter all 64 PokéLit moves, 59 golden evolution recipes, the 7 required upgrade cards, and the softened 18-type effectiveness and weather chart.',
         h1='PokéLit Moves, Evolutions & Type Chart',
@@ -441,6 +442,13 @@ def build_items_shinies():
         ('starters', 'All 29 starter Pokémon', (
             '<p>PokéLit includes 985 playable Pokémon across all 9 regions (Kanto to Paldea). You begin by choosing from these 29 starter partners—including all 27 regional starters plus Psyduck and Slowpoke—then unlock the rest through regional slot-machine gacha tickets earned from enemies, bosses, and <a href="/pokelit/legendaries-rifts/">rift legendaries</a>.</p>'
             f'{starter_filter}'
+        )),
+        ('arsenal', 'Arsenal banners, gear and dismantling', (
+            '<ul>'
+            '<li><strong>Arsenal gear.</strong> Open Bag → Weapons, select a weapon and tap Gear on its intended partner. You can also drag it there. Swapping is free. Each Pokémon can wear one weapon and each copy can serve one partner at a time.</li>'
+            '<li><strong>Choose a weapon banner.</strong> Both draw from 540 weapons across 10 families and 18 types. Only the Shadow Mewtwo event pool adds Horizon Scythe (1 in 1,250,000) and Umbral Genesis (1 in 2,500,000). The 3★ / 4★ / 5★ split is 76% / 23% / 1%. Each pull costs one ×1 ticket, even in batches of 10 or 100. There is no pity counter. A pull can also award an Arsenal Core (1 in 150).</li>'
+            '<li><strong>Before dismantling:</strong> Spend Fragments first if you are near 999,999. The Forge now allows dismantling at the cap and discards overflow. Since 11 December the confirmation appears above the Forge and the list extends beyond 140 entries. Filter by 3★ or 4★ to find lower ranks.</li>'
+            '</ul>'
         )),
         ('shinies', 'Shiny odds and shiny hunting rules', (
             '<ul>'

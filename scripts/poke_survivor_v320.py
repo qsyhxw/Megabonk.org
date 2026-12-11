@@ -90,7 +90,7 @@ PAGES = {}
 # ---------------------------------------------------------------- beginner guide (08 F8)
 PAGES['beginners-guide/'] = dict(
     format='beginner', h1='PokéSurvivor beginner guide: your first run',
-    updated_iso='2026-12-05',
+    updated_iso='2026-12-12',
     answer=('Open pokesurvivor.com, pick a partner and keep moving: your active move fires on its own while you dodge. '
             'Take one card per level, decide on evolution at levels [[evo]], and spend PokéCoins on your main partner’s upgrades between runs. '
             'Sign up first if you want to keep your progress.'),
@@ -104,6 +104,7 @@ PAGES['beginners-guide/'] = dict(
         'After the run, buy Magnet, Vitality and Strength levels for the partner you will keep using.',
     ]),
     parts=[
+        ('december-update', 'How to find a missing move', '<p>Level-up and egg moves can appear on cards. If your partner learns a move by TM or tutor, check the 247 TMs at Kecleon instead of spending rerolls. Open Pause → Run stats (F3 by default) to compare damage before you invest more levels. Enemy numbers increase by another 10% every five minutes.</p>'),
         ('controls', 'Controls on PC, phone and controller',
          tbl(['Action', 'Keyboard', 'Phone (landscape)', 'Controller'], [
              ['Move', 'WASD or arrow keys', 'Drag anywhere; the joystick appears where you touch', 'Left stick or D-pad'],
@@ -117,7 +118,7 @@ PAGES['beginners-guide/'] = dict(
          '<p>Each card shows whether a move is <strong>Physical</strong> or <strong>Special</strong> and how well it fits your partner, for example “With Scorbunny it deals 84%: it hits harder with physical moves”. Take moves on your partner’s strong side.</p>'
          + fig('levelup-physical')
          + ul(['<strong>Levels 2–6:</strong> get a second damaging move on your strong side, then upgrade your main move.',
-               '<strong>Max a move to level 5</strong> and take the upgrade card it asks for (Power, Vigor, Reflexes, Sprint…): a golden evolution card appears, such as Ember into Fire Blast or Bubble into Surf.',
+               '<strong>Max a move to level 5</strong> and take the upgrade card it asks for (Power, Vigor, Reflexes, Sprint…): a golden evolution card appears, for example Tackle + with Vigor or Surf + with Sprint.',
                '<strong>Buffs deal no damage</strong> (Harden, Agility, Swords Dance, Nasty Plot): they work while they are the active move, so take them after your attacks are in place.',
                '<strong>Sitrus Berry</strong> restores 45% of your HP at once; <strong>Move Deleter</strong> swaps out a move you regret; <strong>Reroll</strong> (R) redraws the four cards.'])
          + '<p>The full move-by-move advice is in ' + a('builds/', 'the PokéSurvivor builds guide') + '.</p>'),
@@ -145,11 +146,12 @@ PAGES['beginners-guide/'] = dict(
 # ---------------------------------------------------------------- builds (mechanics + concrete setups)
 PAGES['builds/'] = dict(
     format='other', h1='PokéSurvivor builds: physical, special and bonds',
-    updated_iso='2026-12-05',
+    updated_iso='2026-12-12',
     desc='Build PokéSurvivor moves around your partner’s Attack or Special Attack, pick the matching buff, link moves with rift bonds and choose the upgrades and items that fit.',
     answer=('Build around your partner’s stronger attack stat. A physical attacker wants physical moves plus Swords Dance or Dragon Dance; '
             'a special attacker wants special moves plus Nasty Plot. The level-up card tells you which side fits: “With Scorbunny it deals 84%: it hits harder with physical moves.”'),
     parts=[
+        ('december-update', 'Check damage before changing your build', '<p>Use F3 or pause and open Run stats to compare damage per second and regeneration. For a move that spends HP, watch your health over several attacks before adding more speed. On a combo move, let the third hit land before switching. The December rework kept levels and mastery on existing moves.</p>'),
         ('stat', 'Physical or special: the one rule that decides a build',
          '<p>Physical moves hit with your Pokémon’s Attack and special moves with its Special Attack. Moves on the strong side hit at 100%; moves on the other side hit in proportion, so a Pokémon with 120 Attack and 60 Special Attack deals half damage with special moves. A move’s type (Fire, Psychic…) is separate from its physical or special category. Partners that start already evolved (Gallade, Lucario, Volcarona) fight with their first stage’s stats until level 40.</p>'
          + fig('levelup-physical')
@@ -164,7 +166,7 @@ PAGES['builds/'] = dict(
              ['Arceus', 'Balanced (Plate)', 'Pick one side early (usually Special with Judgment + and Hyper Voice +) plus Nasty Plot; pair with Choice Scarf or Leftovers'],
              ['Eternatus', 'Special', 'Special Dragon and Poison moves with Nasty Plot; pair with Terastal or Z-Power Ring at minute 20'],
              ['Rayquaza', 'Physical / Mixed', 'Physical Dragon/Flying moves with Swords Dance or Dragon Dance; Mega Rayquaza at minute 20'],
-             ['Kyogre', 'Special', 'Special Water moves (Bubble → Surf +, Hydro Pump) with Nasty Plot; Primal Kyogre brings rain (Water ×1.5)'],
+             ['Kyogre', 'Special', 'Special Water moves (Surf +, Hydro Pump) with Nasty Plot; Primal Kyogre brings rain (Water ×1.5)'],
              ['Dialga', 'Special', 'Special Dragon and Steel moves (Roar of Time +) with Nasty Plot; Reflexes + Quick Claw for uptime'],
              ['Keldeo', 'Special', 'Special Water moves first, Nasty Plot as the only buff'],
              ['Gengar', 'Special', 'Special Ghost/Poison moves (Shadow Ball, Hex) with Nasty Plot; Mega Gengar at minute 20'],
@@ -172,7 +174,7 @@ PAGES['builds/'] = dict(
              ['Kartana', 'Physical', 'Physical Grass and Steel moves with Swords Dance'],
              ['Lucario', 'Physical / Mixed', 'Physical Fighting/Steel moves (Close Combat, Meteor Mash) with Swords Dance; note evolved starters use first-stage stats until level 40'],
              ['Dragonite / Zekrom', 'Physical', 'Physical Dragon/Electric moves with Dragon Dance or Swords Dance; pair with Sprint/Quick Attack for Arceus kiting'],
-             ['Slaking', 'Physical', 'Body Slam and other physical melee moves with Swords Dance'],
+             ['Slaking', 'Physical', 'Body Slam and other physical attacks with Swords Dance'],
              ['Scorbunny (starter)', 'Physical', 'Embers early, then Flame Charge and Quick Attack; the game marks Heat Wave at 84%'],
          ])
          + '<p>Type matchups are softened to ×1.6 super effective, ×0.6 not very effective and ×0.3 for classic immunities (dual types cap at ×2.4). Older videos that pair Swords Dance with Mewtwo’s Psychic or Confusion come from before the physical/special split (18 October 2026); in the current game only Nasty Plot raises those moves.</p>'),
@@ -183,11 +185,11 @@ PAGES['builds/'] = dict(
                'Win the rifts: losing sends you back to the map with no bond and no ticket. ' + a('rifts/', 'Rift arenas and rewards') + '.']))
         ,
         ('evolve', 'Evolve your main move',
-         '<p>149 of the 176 moves can evolve (including legendary signature moves since 19 November 2026). Raise the move to level 5, then take the upgrade card it asks for and a golden evolution card appears. Browse every recipe in ' + a('moves/', 'all 176 moves and evolutions') + '.</p>'
+         '<p>349 of the 442 moves can evolve (including legendary signature moves since 19 November 2026). Raise the move to level 5, then take the upgrade card it asks for and a golden evolution card appears. Browse every recipe in ' + a('moves/', 'all 442 moves and evolutions') + '.</p>'
          + tbl(['Move', 'Needs', 'Evolved effect'], [
              ['Tackle (physical)', 'Vigor', '×1.9 damage, more range, hits in 360°'],
              ['Quick Attack (physical)', 'Sprint', '×1.9 damage, longer dash, shorter cooldown'],
-             ['Body Slam (physical)', 'Power', '×1.9 damage, more range, hits in 360°'],
+             ['Body Slam (physical)', 'Power', '×1.8 damage and a larger shockwave'],
              ['Hyper Voice (special)', 'Reflexes', '+6 projectiles, ×1.6 damage, +1 pierce'],
              ['Confusion (special)', 'Reflexes', '×1.8 damage, +2 projectiles, +2 pierce'],
              ['Substitute (physical)', 'Armor', '×1.8 damage, one more decoy, fires faster'],
@@ -204,11 +206,12 @@ PAGES['builds/'] = dict(
 # ---------------------------------------------------------------- gacha
 PAGES['gacha/'] = dict(
     format='other', h1='PokéSurvivor gacha: tickets, pull costs and pity',
-    updated_iso='2026-12-06',
+    updated_iso='2026-12-12',
     desc='How to get PokéSurvivor gacha tickets, what each pull button costs, the drop odds, the ×10 Epic guarantee and the 70-pull legendary pity per region.',
     answer=('A ten-pull costs 10 tickets or one ×10 ticket; a hundred-pull costs 100 tickets or ten ×10 tickets. Every ×10 pull guarantees at least one Epic, and after 70 pulls without a Legendary on a region’s banner the next one is Legendary. '
             'You earn tickets by playing: defeated Pokémon drop them now and then, and bosses, rift legendaries and the weekly challenge give ×10 tickets.'),
     parts=[
+        ('december-update', 'Frozen Christmas banner', '<p>For an Ice shiny, select Frozen Christmas before spending tickets. Its 56 Ice Pokémon have triple shiny odds and a separate Legendary pity counter. Check that counter on the event banner before switching back.</p>'),
         ('costs', 'Pull buttons and costs',
          tbl(['Button', 'Pays with', 'Results'], [
              ['Pull ×10 · 10', '10 tickets', '10 Pokémon'],
@@ -276,11 +279,12 @@ PAGES['rifts/'] = dict(
 # ---------------------------------------------------------------- Arceus
 PAGES['arceus-judgment/'] = dict(
     format='other', h1='PokéSurvivor Judgment of Arceus: how to last longer',
-    updated_iso='2026-12-05',
+    updated_iso='2026-12-12',
     desc='How the PokéSurvivor Judgment of Arceus works at minute [[ar]]: its attacks by time, the items it breaks, how fast it chases you and how to score more time and damage.',
     answer=('At minute [[ar]] Arceus takes you to the Hall of Origin. It cannot be beaten: your score is how long you last and how much damage you deal. '
             'It breaks one held item at [[brk]] minutes, ignores Protect, Sturdy and Focus Sash, and is faster than you after 3 minutes; lasting 10 minutes (about [[ar10]]:00 of run time) is a top result.'),
     parts=[
+        ('december-update', 'Christmas rewards on arrival', '<p>Reach Arceus by January 6 for 60 candy canes and a chance at a Christmas box. Arrival grants the canes even if your damage score is low. The ranking now shows time survived alongside damage.</p>'),
         ('before', 'Before minute [[ar]]',
          ul(['Beat Eternamax Eternatus at [[et]]:00 for a power: Mega Evolution (40 s uptime) or Stellar Terastal (×1.3 all moves) give the highest sustained damage, while Dynamax/Gigantamax gives an emergency double-HP window. See ' + a('powers/', 'all four powers compared') + '.',
              'Collect every bit of experience, coins and heals on the ground before [[ar]]:00: it disappears when you travel.',
@@ -318,6 +322,7 @@ PAGES['arceus-judgment/'] = dict(
 
 # ---------------------------------------------------------------- mobile (08 F7)
 PAGES['mobile/'] = dict(
+    updated_iso='2026-12-12',
     format='platform', h1='PokéSurvivor on mobile: Android, iPhone and app',
     desc='Play PokéSurvivor on Android or iPhone in the browser, held in landscape, with no APK: add it to your home screen, keep saves with an account and fix touch and battery settings.',
     answer=('Play in your phone’s browser at pokesurvivor.com, held in landscape; you do not need an APK. For an app icon use “Add to Home Screen”. '
@@ -329,6 +334,7 @@ PAGES['mobile/'] = dict(
         ['Native ports (e.g. Poke Survivors by JayElDragon, v7.0+)', 'Third-party builds (separate rules)', 'Separate from pokesurvivor.com', 'Separate'],
     ]),
     parts=[
+        ('december-update', 'Keep touch controls clear', '<p>In Settings → In-game interface, move or resize the health display, minimap, moves and orbs. Leave your thumb path clear, then pause to read Run stats without a keyboard.</p>'),
         ('landscape', 'Hold the phone sideways',
          '<p>On an upright phone the game only shows a “Rotate your phone” message; turn it to landscape and the menu appears.</p>'
          + fig('phone-rotate') + fig('phone-landscape')),
@@ -386,7 +392,7 @@ PAGES['save-and-sync/'] = dict(
 # ---------------------------------------------------------------- multiplayer (08 F7)
 PAGES['multiplayer/'] = dict(
     format='platform', h1='PokéSurvivor multiplayer: co-op with friends',
-    updated_iso='2026-12-10',
+    updated_iso='2026-12-12',
     desc='Play PokéSurvivor co-op with up to [[coop]] friends: account requirement, adding friends and rooms, co-op rules for rifts, bosses and Arceus, and fixing lag with the ping display.',
     answer=('Yes: PokéSurvivor has online co-op for up to [[coop]] players. Everyone needs an account on pokesurvivor.com; add friends in the Friends menu, '
             'invite them to a room and the host starts the run. A downed teammate can be revived.'),
@@ -397,9 +403,10 @@ PAGES['multiplayer/'] = dict(
         ['Offline download', '1', '—', 'No co-op'],
     ]),
     parts=[
+        ('december-update', 'Christmas Chase with up to four players', '<p>Press Christmas Chase in the friends lobby. The group shares three lives and all cane pickups. Stand beside a fallen teammate to revive them sooner than the automatic 12 seconds. A wipe or an escape costs the group a life. Keep someone close to Santa while another player revives.</p>'),
         ('join', 'Start a co-op run',
          ol(['Each player signs up on pokesurvivor.com (guests see “Create an account to play with friends”).',
-             'Open <strong>Friends</strong> and add each other.',
+             'Invite by nickname from <strong>Friends</strong> or the lobby. You can invite someone outside your friends list.',
              'The host creates a room and invites; wait until everyone is in the room.',
              'The host starts the run. If you go down, you can watch a standing teammate (Q / E) while you wait to be revived; after the run, “Play again” keeps the room together.'])
          + fig('friends-account')),
@@ -424,7 +431,7 @@ PAGES['multiplayer/'] = dict(
 # ---------------------------------------------------------------- troubleshooting (08 F6)
 PAGES['troubleshooting/'] = dict(
     format='fix', h1='PokéSurvivor not working: freezes, lag and loading',
-    updated_iso='2026-12-10',
+    updated_iso='2026-12-12',
     desc='Fix PokéSurvivor not loading, freezing or lagging: graphics settings that cut stutter, phone orientation, co-op ping, and what to try when a run or room gets stuck.',
     answer='Most stutter and freezes go away with lower graphics settings. Reload pokesurvivor.com in its own tab, then set Quality to Low and Pokémon effects to “Only my partner”.',
     lead=ol([
@@ -435,6 +442,7 @@ PAGES['troubleshooting/'] = dict(
         'If a run is stuck on a choice screen, reload: progress from finished runs is saved with an account.',
     ]),
     parts=[
+        ('december-update', 'Wrong starter move or stale Prestige progress?', '<p>Reopen Upgrades after a run to refresh the defeat count. The December fix also restores your selected starting move. For controller conflicts select the active controller, then press the right stick or M to switch between automatic and manual aim.</p>'),
         ('symptoms', 'Symptom, cause and fix',
          tbl(['Symptom', 'Likely cause', 'Fix'], [
              ['Black or blank screen', 'Page still loading or blocked', 'Reload in its own tab; disable extensions that block scripts'],
@@ -461,6 +469,7 @@ PAGES['troubleshooting/'] = dict(
 
 # ---------------------------------------------------------------- Spanish mobile
 PAGES['es/mobile/'] = dict(
+    updated_iso='2026-12-12',
     format='platform', h1='PokéSurvivor en móvil: jugar y descargar',
     answer=('Juega en el navegador del móvil en pokesurvivor.com, en horizontal; no necesitas APK. Para tener un icono usa «Añadir a pantalla de inicio». '
             'Crea una cuenta para guardar: el progreso de invitado no se guarda al salir.'),
@@ -471,6 +480,7 @@ PAGES['es/mobile/'] = dict(
         ['Ports nativos (p. ej. Poke Survivors de JayElDragon, v7.0+)', 'Versiones de terceros (reglas propias)', 'Aparte de pokesurvivor.com', 'Aparte'],
     ]),
     parts=[
+        ('december-update', 'Deja espacio para los pulgares', '<p>En Ajustes, abre la interfaz de partida y cambia el tamaño o la posición del minimapa, la barra de vida y los movimientos. Para consultar el daño por segundo sin teclado, abre las estadísticas desde la pausa.</p>'),
         ('horizontal', 'Gira el móvil',
          '<p>Con el móvil en vertical solo aparece «Rotate your phone»; gíralo a horizontal y verás el menú.</p>' + fig('phone-rotate') + fig('phone-landscape')),
         ('controles', 'Controles táctiles',
@@ -489,6 +499,7 @@ PAGES['es/mobile/'] = dict(
 
 # ---------------------------------------------------------------- Chinese beginner guide
 PAGES['zh/beginners-guide/'] = dict(
+    updated_iso='2026-12-12',
     format='beginner', h1='PokéSurvivor 中文入门攻略',
     answer='打开 pokesurvivor.com，在设置里把语言改成简体或繁体中文，选好伙伴后只管移动躲避：当前招式会自动攻击。每次升级选一张卡，[[evo1]] 级和 [[evo2]] 级可选择是否进化；想保留进度先注册账号，访客进度离开就会丢失。',
     lead=ol([
@@ -501,6 +512,7 @@ PAGES['zh/beginners-guide/'] = dict(
         '结束后用 PokéCoins 在 Upgrades 里给主力伙伴买 Magnet、Vitality、Strength。',
     ]),
     parts=[
+        ('december-update', '想要的招式一直不出怎么办', '<p>升级招式和蛋招式可以从卡牌中获得。若伙伴靠招式学习器或教学才能学会该招式，先去变隐龙商店查找对应的学习器，店内共有 247 种。每过五分钟，敌人数量再增加 10%。暂停后查看本局统计（默认 F3），对比每秒伤害再决定强化哪一招。</p>'),
         ('language', '把游戏切换成中文',
          '<p>游戏自带 简体中文 和 繁體中文：设置 → Graphics 最上面的 Language 一栏，选好后游戏会重新载入，不需要第三方汉化。</p>' + fig('graphics-language')),
         ('controls', '操作',
@@ -514,7 +526,7 @@ PAGES['zh/beginners-guide/'] = dict(
          '<p>卡片会标明招式是物理（Physical）还是特殊（Special），并提示与伙伴的契合度，例如“With Scorbunny it deals 84%: it hits harder with physical moves”。优先拿伙伴强项那一边的招式。</p>'
          + fig('levelup-physical')
          + ul(['前几级先拿第二个同侧伤害招式，再升级主力招式。',
-               '招式升到 5 级并拿到它要求的属性卡（Power、Vigor、Reflexes、Sprint 等）后，会出现金色进化卡，例如 Ember 进化成 Fire Blast。',
+               '招式升到 5 级并拿到它要求的属性卡（Power、Vigor、Reflexes、Sprint 等）后，会出现金色进化卡，例如 Tackle 配 Vigor，Surf 配 Sprint。',
                'Harden、Agility、Swords Dance、Nasty Plot 不造成伤害，只在作为当前招式时生效，等攻击招式成型后再拿。',
                '物理伙伴配 Swords Dance，特殊伙伴（如超梦 Mewtwo）配 Nasty Plot。详细构筑见 ' + a('builds/', '英文构筑指南') + '。'])),
         ('run', '一局里会发生什么',
