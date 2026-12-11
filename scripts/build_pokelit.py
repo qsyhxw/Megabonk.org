@@ -13,7 +13,7 @@ CONTACT_EMAIL = json.loads((ROOT / 'config/site-contact.json').read_text(encodin
 DATA = json.loads((ROOT / 'data/pokelit-data.json').read_text(encoding='utf8'))
 THEME_V = '20261205'
 UPDATED = 'December 12, 2026'
-UPDATED_OLD = 'December 5, 2026'
+DEX_COUNT = DATA["dex_count"]
 
 TYPE_ABBR = ['Nor', 'Fir', 'Wat', 'Gra', 'Ele', 'Ice', 'Fig', 'Poi', 'Gro', 'Fly', 'Psy', 'Bug', 'Roc', 'Gho', 'Dra', 'Dar', 'Ste', 'Fai']
 ALL_TYPES = ['Normal', 'Fire', 'Water', 'Grass', 'Electric', 'Ice', 'Fighting', 'Poison', 'Ground', 'Flying', 'Psychic', 'Bug', 'Rock', 'Ghost', 'Dragon', 'Dark', 'Steel', 'Fairy']
@@ -110,13 +110,13 @@ def build_home():
     h1 = 'PokéLit game & starting guide'
     answer_html = (
         '<p>Play PokéLit free in your browser at <strong>pokelit.0d4y.cc</strong> on PC or mobile—no APK download needed. '
-        'Pick from 985 playable Pokémon across 9 regions (all with shiny forms as of 9 December 2026), evolve 59 of 64 core auto-firing moves, and join up to 4-player co-op rifts.</p>'
+        f'Pick from {DEX_COUNT} playable Pokémon across 9 regions (including Shadow Mewtwo), evolve 59 of 64 core auto-firing moves, and join up to 4-player co-op rifts.</p>'
         f'{external("https://pokelit.0d4y.cc/", "Open original PokéLit game")}'
     )
     task_cards = (
         '<div class="task-grid">'
         f'<a class="task-card" href="/pokelit/moves-evolutions/">{sprite_img(6, "Charizard", eager=True)}<div><strong>Moves &amp; Evolutions</strong><span>All 64 moves, 59 evolution recipes, 7 upgrade cards, and the softened 18-type chart.</span></div></a>'
-        f'<a class="task-card" href="/pokelit/legendaries-rifts/">{sprite_img(150, "Mewtwo", eager=True)}<div><strong>Legendaries &amp; Rifts</strong><span>All 89 legendaries, 18 type arenas, Titan Rifts, Bonds, and minute-30 Arceus.</span></div></a>'
+        f'<a class="task-card" href="/pokelit/legendaries-rifts/">{sprite_img(150, "Mewtwo", eager=True)}<div><strong>Legendaries &amp; Rifts</strong><span>All 89 rift legendaries, 18 type arenas, Titan Rifts, Bonds, and minute-30 Arceus.</span></div></a>'
         f'<a class="task-card" href="/pokelit/items-shinies/">{sprite_img(25, "Pikachu", eager=True)}<div><strong>Items, Starters &amp; Shinies</strong><span>All 13 held items compared, all 29 starters, and 1/4096 wild vs 1/100 gacha shiny odds.</span></div></a>'
         '</div>'
     )
@@ -152,7 +152,7 @@ def build_home():
             '<p>In co-op, if the room host switches browser tabs, the run pauses for everyone until the host returns. Enable Auto-rift in settings if you want the game to pull you automatically into every rift, including Titan Rifts.</p>'
         )),
         ('identity', 'Distinguish PokéLit from similar names', (
-            '<p><strong>PokéLit</strong> (at pokelit.0d4y.cc) is a browser survival game built on PokéSurvivor by JPTER78, with its own accounts, 985-Pokémon roster, PokéLit Plaza, and 18 type rift arenas. It does not share saves with other survivor fan projects.</p>'
+            f'<p><strong>PokéLit</strong> (at pokelit.0d4y.cc) is a browser survival game built on PokéSurvivor by JPTER78, with its own accounts, {DEX_COUNT}-Pokémon roster, PokéLit Plaza, and 18 type rift arenas. It does not share saves with other survivor fan projects.</p>'
             '<ul>'
             '<li><a href="/poke-survivor/">PokéSurvivor</a> — separate project with its own progression and guides.</li>'
             '<li><a href="/pokebonk/">PokeBonk</a> — separate 3D browser survivor with its own partner kits and Lab upgrades.</li>'
@@ -343,6 +343,14 @@ def build_legendaries():
             '<p>Missing legendaries are weighted to appear more often in rifts. Defeating a legendary grants a ×10 gacha ticket and unlocks its dedicated achievement medal. Losing returns you to the main map with no rift reward.</p>'
             f'{filter_ui}'
         )),
+        ('shadow-mewtwo', 'Shadow Mewtwo and level 50 Awakenings', (
+            '<p>For Shadow Mewtwo, open the Shadow banner instead of farming the regular Mewtwo rift. Its copies, levels and pity counter are separate. Check the counter in the banner before committing tickets. The advertised odds per summon are 1 in 1,000,000 for Shadow Mewtwo and 1 in 1,300,000 for its Umbral form. Lucky Tickets double these odds. You can also exchange 15 Obols for a copy.</p>'
+            '<p>Keep targets inside the Event Horizon ring. After 350 defeats there, Singularity adds a black hole to each move for eight seconds. Use Void Collapse to bring scattered enemies together.</p>'
+            '<p>For Shadows and Primordials, the HP and damage bonus from copies stops at +54% at level 10. Levels 11–50 unlock Awakenings. Check the Pokédex for the next milestone before spending on more copies.</p>'
+        )),
+        ('hall-of-origin', 'Choosing Hall of Origin portals', (
+            '<p>Press P to show or hide the portal board. Choose with 1–4 or click a gate. The listed payout already includes the severity bonus (+15% for tier 2 or +35% for tier 3). Every tenth boss is a Warden. Dodge the line of blasts, then leave room for two shrinking rings at half HP. The portal and Hall XP both pay double. Auto level now follows your card list here even without a Judgment encounter.</p>'
+        )),
         ('arenas', 'All 18 type rift arenas', (
             '<p>Each legendary fights in an arena matching its type (dual-type legendaries pick one of their two types at random). Arena terrain and weather actively affect the fight: lava burns, ice is slippery, and water slows movement.</p>'
             '<div class="table-wrap" tabindex="0" role="region" aria-label="All 18 PokéLit rift arenas">'
@@ -376,7 +384,6 @@ def build_legendaries():
         answer_html=answer_html,
         sections=sections,
         extra_scripts=('/assets/pokelit/filter.js?v=' + THEME_V,),
-        updated=UPDATED_OLD,
     )
 
 
@@ -440,7 +447,7 @@ def build_items_shinies():
             f'<table><thead><tr><th>Held Item</th><th>Exact Effect</th></tr></thead><tbody>{item_rows}</tbody></table></div>'
         )),
         ('starters', 'All 29 starter Pokémon', (
-            '<p>PokéLit includes 985 playable Pokémon across all 9 regions (Kanto to Paldea). You begin by choosing from these 29 starter partners—including all 27 regional starters plus Psyduck and Slowpoke—then unlock the rest through regional slot-machine gacha tickets earned from enemies, bosses, and <a href="/pokelit/legendaries-rifts/">rift legendaries</a>.</p>'
+            f'<p>PokéLit includes {DEX_COUNT} playable Pokémon across all 9 regions (Kanto to Paldea). You begin by choosing from these 29 starter partners—including all 27 regional starters plus Psyduck and Slowpoke—then collect more partners through regional banners with tickets earned from enemies, bosses, and <a href="/pokelit/legendaries-rifts/">rift legendaries</a>.</p>'
             f'{starter_filter}'
         )),
         ('arsenal', 'Arsenal banners, gear and dismantling', (
@@ -455,7 +462,7 @@ def build_items_shinies():
             '<li><strong>Wild shiny rate — 1 in 4096:</strong> Every wild spawn rolls 1/4096. When a shiny spawns, it sparkles with an on-screen alert; defeat it to unlock it permanently.</li>'
             '<li><strong>Gacha shiny rate — 1 in 100:</strong> Every regional gacha pull rolls 1/100 for a shiny form. Pulling a duplicate shiny awards <strong>triple PokéCoins</strong>.</li>'
             '<li><strong>Toggling shiny appearance:</strong> Once you own a partner’s shiny form, switch between its normal and shiny sprite directly in your collection menu.</li>'
-            '<li><strong>All 985 Pokémon have shiny forms (9 December 2026):</strong> The 9 December update added shiny forms, shiny moves, shiny TMs, and Prismatics for the remaining 17 species (Karrablast, Stunfisk, Aromatisse, Toucannon, Greedent, Barraskewda, Milcery, Glastrier, Oinkologne, Dolliv, Naclstack, Grafaiai, Iron Treads, Ting-Lu, Koraidon, Gouging Fire, and Raging Bolt).</li>'
+            f'<li><strong>All {DEX_COUNT} entries have shiny forms:</strong> The 9 December update added shiny forms, shiny moves, shiny TMs, and Prismatics for the remaining 17 species (Karrablast, Stunfisk, Aromatisse, Toucannon, Greedent, Barraskewda, Milcery, Glastrier, Oinkologne, Dolliv, Naclstack, Grafaiai, Iron Treads, Ting-Lu, Koraidon, Gouging Fire, and Raging Bolt).</li>'
             '<li><strong>Gacha Pull all, Beacons &amp; IV transfers (9 December 2026):</strong> Use the <strong>Pull all</strong> button to spend all tickets on a banner (biggest pulls first, saved immediately to History). Shimmer Beacon doubles shiny odds during Shimmer Hour, while the new <strong>IV Beacon</strong> (10th Beacon in the Unlit Beacon pool) activates IV Hour for 1 hour (×2 IV gem points, ×3 with Boost Pass level 3). Overflow IV transfer points can also route 1:1 into the matching “+” IV (Speed into Elemental Resistance).</li>'
             '<li><strong>Faster gacha tickets:</strong> Prioritize rift arenas and bosses—they drop <strong>×10 tickets</strong>, giving far faster shiny rolls than wild 1/4096 hunting alone.</li>'
             '</ul>'
