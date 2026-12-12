@@ -7987,6 +7987,29 @@
       ]
     },
     {
+      "id": "pokelit-wiki-moves",
+      "kind": "functional",
+      "enabled": true,
+      "authorization": "2026-12-12 user-requested sentinel maintenance #132. Local move search and pagination, same-origin static JSON only, no storage.",
+      "include": [
+        "pokelit/moves-evolutions/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "tag": "script",
+          "attrs": {
+            "src": "/assets/pokelit/wiki-moves.js?v=20261212"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "location": "head",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "pokelit-filter",
       "kind": "functional",
       "enabled": true,
@@ -8035,7 +8058,7 @@
       ]
     }
   ],
-  "change_reference": "ROADMAP PS-BUQUAN-1205: 7 new PokéSurvivor pages inherit existing adsense-1; local-only moves.js on /poke-survivor/moves/",
+  "change_reference": "2026-12-12 Pokelit #132 local move lookup only. No advertising or analytics changes.",
   "protected_containers": {
     "database/tomes/chaos-tome.html": [
       {
