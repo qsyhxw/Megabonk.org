@@ -110,12 +110,12 @@ def build_home():
     h1 = 'PokéLit game & starting guide'
     answer_html = (
         '<p>Play PokéLit free in your browser at <strong>pokelit.0d4y.cc</strong> on PC or mobile—no APK download needed. '
-        f'Pick from {DEX_COUNT} playable Pokémon across 9 regions (including Shadow Mewtwo), evolve 59 of 64 core auto-firing moves, and join up to 4-player co-op rifts.</p>'
+        f'Pick from {DEX_COUNT} playable Pokémon across 9 regions (including Shadow Mewtwo), compare 3,507 move entries, and join up to 4-player co-op rifts.</p>'
         f'{external("https://pokelit.0d4y.cc/", "Open original PokéLit game")}'
     )
     task_cards = (
         '<div class="task-grid">'
-        f'<a class="task-card" href="/pokelit/moves-evolutions/">{sprite_img(6, "Charizard", eager=True)}<div><strong>Moves &amp; Evolutions</strong><span>All 64 moves, 59 evolution recipes, 7 upgrade cards, and the softened 18-type chart.</span></div></a>'
+        f'<a class="task-card" href="/pokelit/moves-evolutions/">{sprite_img(6, "Charizard", eager=True)}<div><strong>Moves &amp; Evolutions</strong><span>Find Max moves, compare cooldowns and check the 18-type chart.</span></div></a>'
         f'<a class="task-card" href="/pokelit/legendaries-rifts/">{sprite_img(150, "Mewtwo", eager=True)}<div><strong>Legendaries &amp; Rifts</strong><span>All 89 rift legendaries, 18 type arenas, Titan Rifts, Bonds, and minute-30 Arceus.</span></div></a>'
         f'<a class="task-card" href="/pokelit/items-shinies/">{sprite_img(25, "Pikachu", eager=True)}<div><strong>Items, Starters &amp; Shinies</strong><span>All 13 held items compared, all 29 starters, and 1/4096 wild vs 1/100 gacha shiny odds.</span></div></a>'
         '</div>'
@@ -135,7 +135,7 @@ def build_home():
             '<ol>'
             '<li><strong>Finish sign-in and link recovery.</strong> Use the same account on every device for cloud saves. If you register with a username and password, link your Gmail in settings so Google sign-in recovers your account.</li>'
             '<li><strong>Pick one of 29 starters and steer in wide circles.</strong> Moves fire automatically (up to 4 active slots). Circle around hordes so enemies trail in a line while you stay out of filling ground telegraph markers.</li>'
-            '<li><strong>Target healers, shield-casters, and move evolutions.</strong> Level-up cards grant new moves, upgrades up to level 5, or passive stats. Maxing a move with its matching upgrade card (Power, Reflexes, Sprint, Synthesis, Vigor, Armor, or Magnet) unlocks its golden evolution card—check the <a href="/pokelit/moves-evolutions/">all 64 moves &amp; evolutions table</a>.</li>'
+            '<li><strong>Check your move before picking a passive.</strong> The current wiki lists Max Ember for Ember. If your game offers a different reward, follow the in-game preview. Compare the <a href="/pokelit/moves-evolutions/">move index and older card recipes</a>.</li>'
             '<li><strong>Enter rifts for Bonds and ×10 tickets.</strong> Rifts open at least every 2.5 minutes. Defeating a rift legendary awards a ×10 gacha ticket and a Bond that fuses up to 4 moves into a single slot—see <a href="/pokelit/legendaries-rifts/">legendaries, rifts &amp; Titan Rifts</a>.</li>'
             '<li><strong>Pick one held item per run and spend coins between runs.</strong> Chests and bosses drop 13 held items, and you can only carry one at a time. Compare all 13 effects and starter picks in <a href="/pokelit/items-shinies/">items, starters &amp; shinies</a>.</li>'
             '<li><strong>Save tickets for the right banner.</strong> The <a href="/pokelit/items-shinies/#arsenal">Arsenal</a> spends the same ×1 tickets as Pokémon pulls. Choose it for gear. For a new partner, stay on a Pokémon banner.</li>'
@@ -229,8 +229,9 @@ def build_moves():
         tc_rows.append(f'<tr><th>{esc(row["attack"])}</th>{"".join(cells)}</tr>')
 
     answer_html = (
-        '<p>PokéLit has <strong>64 moves across 18 types</strong>, and <strong>59 can evolve</strong> once you reach level 5 and hold the matching passive upgrade card. '
-        'Prioritize ranged moves for late-game swarms, pair <strong>Swords Dance</strong> with high-scaling projectiles, and use <a href="/pokelit/legendaries-rifts/#bonds">rift Bonds</a> to fuse up to 4 moves into one slot.</p>'
+        '<p>Search <strong>3,507 move entries</strong> by name, type or Max form. The wiki flags 2,966 as shiny. Choose Standard to narrow the list to the other 541. Try Ember for a 0.7-second base cooldown or Bubble for 1.15 seconds.</p>'
+        '<p>The <a href="https://pokelit.0d4y.cc/guide/" target="_blank" rel="noopener noreferrer">official guide ↗</a> pairs Ember with Fire Blast, while the <a href="https://pokelit.0d4y.cc/wiki/#moves" target="_blank" rel="noopener noreferrer">live wiki ↗</a> shows Max Ember. Check your level-up preview before spending a passive pick on an older recipe.</p>'
+
         f'{external("https://pokelit.0d4y.cc/", "Play PokéLit")}'
     )
 
@@ -255,21 +256,30 @@ def build_moves():
     )
 
     sections = [
-        ('all-moves', 'All 64 moves and 59 evolution recipes', (
-            '<p>Level a move to 5 and pick its required upgrade card to make the golden evolution card appear in your level-up choices. Five support/buff moves (such as Swords Dance, Agility, and Harden) do not evolve.</p>'
+        ('move-index', 'Find a move and its Max form', (
+            '<p>Each row shows the level-one interval. Sort by cooldown to compare how often moves fire. A shorter interval alone cannot tell you which move deals more damage per second.</p>'
+            '<div id="wiki-moves"><div class="filter-bar"><input type="search" aria-label="Search wiki moves" placeholder="Move or Max form">'
+            '<select aria-label="Wiki move type"><option value="">All types</option>' + ''.join(f'<option>{esc(t)}</option>' for t in ALL_TYPES) + '</select>'
+            '<select aria-label="Move variant"><option value="">All variants</option><option>Standard</option><option>Shiny</option></select>'
+            '<select aria-label="Order moves"><option>Name</option><option>Shortest cooldown</option></select></div>'
+            '<p role="status">Loading the December 12 move index…</p><div class="table-wrap" tabindex="0" role="region" aria-label="Wiki move results"><table><thead><tr><th>Move</th><th>Type</th><th>Base cooldown</th><th>Variant</th><th>Evolution</th></tr></thead><tbody></tbody></table></div>'
+            '<div class="filter-bar"><button type="button" disabled>Previous</button><button type="button" disabled>Next</button></div></div>'
+        )),
+        ('all-moves', 'Older reference: 64 moves and 59 card recipes', (
+            '<p>Use this archived table only if the game shows a matching passive requirement. Its five buff entries lack recipes in the old list. The current wiki gives Swords Dance a Max form.</p>'
             f'{filter_ui}'
         )),
-        ('upgrade-cards', 'Evolution recipes grouped by the 7 upgrade cards', (
-            '<p>Plan your passive picks around your main damage move. <strong>Power</strong> evolves 24 moves—more than any other card—making it the safest early passive when you have not locked in your full four-move loadout.</p>'
+        ('upgrade-cards', 'Older recipes grouped by the 7 upgrade cards', (
+            '<p>In the older table, Power appears in 24 recipes. Use these groups to identify a combination you remember from a previous run.</p>'
             f'<div class="card-grid">{"".join(card_blocks)}</div>'
         )),
         ('loadout-tips', 'Practical move-slot and Bond priorities', (
             '<ul>'
             '<li><strong>Mix ranged coverage over pure melee:</strong> Melee swings clear early waves fast, but late-game bosses and dense swarms punish close range—keep at least two Projectile, Beam, Burst, or Aura evolutions.</li>'
-            '<li><strong>Swords Dance scales every slot:</strong> Among the non-evolving buffs, Swords Dance boosts ATTACK across your entire kit, while Harden falls off once bosses deal heavy bursts.</li>'
+            '<li><strong>Compare the buff preview.</strong> Swords Dance grants attack charges and its Max form increases power by 30%.</li>'
             '<li><strong>Spread your types:</strong> Because PokéLit applies the type chart to every auto-fired hit, mixing two or three distinct attack types prevents you from stalling against resistant waves.</li>'
             '<li><strong>Combine Bonds with held items:</strong> Pair high-cooldown evolutions with Quick Claw (-20% cooldown) or Choice Scarf (-10% cooldown, +20% speed) from the <a href="/pokelit/items-shinies/">held items guide</a>.</li>'
-            '<li><strong>Prismatic second moves (9 December 2026):</strong> Once you own a Pokémon’s Prismatic form, its Prismatic moves and Prismatic TMs can be selected as your second move—and can also be banned from the pool—alongside the 3,505 species-specific moves in the official wiki data.</li>'
+            '<li><strong>Prismatic second moves (9 December 2026):</strong> Once you own a Pokémon’s Prismatic form, its Prismatic moves and Prismatic TMs can be selected as your second move—and can also be banned from the pool—alongside the 3,507 move entries in the official wiki data.</li>'
             '</ul>'
         )),
         ('type-chart', 'Softened 18-type chart and weather multipliers', (
@@ -287,15 +297,15 @@ def build_moves():
     ]
 
     return render_page(
-        rel_url='/pokelit/moves-evolutions/', updated='December 10, 2026',
-        title='PokéLit Moves & Evolutions: All 64 Attacks, 59 Recipes & Type Chart',
-        desc='Filter all 64 PokéLit moves, 59 golden evolution recipes, the 7 required upgrade cards, and the softened 18-type effectiveness and weather chart.',
+        rel_url='/pokelit/moves-evolutions/', updated='December 12, 2026',
+        title='PokéLit Moves & Evolutions: 3,507 Entries, Cooldowns & Type Chart',
+        desc='Search PokéLit moves by type, shiny status, cooldown and Max form. Compare the 18-type chart and check older upgrade card recipes separately.',
         h1='PokéLit Moves, Evolutions & Type Chart',
         eyebrow='POKÉLIT · MOVES DATABASE',
         format_name='database',
         answer_html=answer_html,
         sections=sections,
-        extra_scripts=('/assets/pokelit/filter.js?v=' + THEME_V,),
+        extra_scripts=('/assets/pokelit/filter.js?v=' + THEME_V, '/assets/pokelit/wiki-moves.js?v=20261212',),
     )
 
 
