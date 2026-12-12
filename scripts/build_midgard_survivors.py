@@ -1,4 +1,4 @@
-"""Midgard Survivors guides, updated 2026-12-09 for Patch 0.3.5. No game client hosted."""
+"""Midgard Survivors guides, updated 2026-12-12 for Patch 0.3.6.1. No game client hosted."""
 from pathlib import Path
 from html import escape
 from site_analytics import write_html
@@ -11,8 +11,8 @@ P = '/midgard-survivors/'
 ITCH = 'https://nearq.itch.io/midgard-survivors'
 OFFICIAL = 'https://midgardsurvivors.com/'
 WEB_PLAY = 'https://midgardsurvivors.com/play/'
-UPDATED = '9 December 2026'
-PATCH = 'Patch 0.3.5'
+UPDATED = '12 December 2026'
+PATCH = 'Patch 0.3.6.1'
 
 
 def link(url, text):
@@ -130,13 +130,14 @@ def build():
         '',
         'Midgard Survivors Download & Getting Started',
         'Find nearQ’s Midgard Survivors, choose a platform download, learn the controls and find Android, Mac, equipment and co-op help.',
-        'Download nearQ’s free Ragnarok Online-inspired survivors-like from itch.io for Windows, Android, Mac or Linux, or play in Safari on iPhone and iPad. The Wild Hunt updates (v0.3.0–0.3.5) add the Druid → Karnos class, Horde Mode, MVP Rush, Hell 16, three new maps (Amatsu, Gonryun, Kiel), Plagiarism 2.0, 4-player co-op and v0.3.5 native-code FPS optimization, Dark Mode, 1,000-slot Kafra storage and uncapped skill attributes.',
+        'Download Midgard Survivors for Windows, Android, Mac or Linux, or play in Safari on iPhone and iPad. If your old Tower build is greyed out, save a fresh Lv 80+ build. The Endless finale moved to 30:00 in 0.3.6 and older builds retired.',
         [
             ('download', 'Choose your platform',
              f'<p>{link(ITCH, "Download on nearQ’s itch.io page")} · {link(WEB_PLAY, "Play in browser (iOS Safari / Web)")}</p>'
              f'{downloads}'
              f'<p>Current client version in the update manifest: <strong>{value("midgard-client")}</strong> (recorded {when("midgard-client")}). '
              f'Supported interface languages: English, Español, Português (BR), Русский, Deutsch, 繁體中文, Français, ไทย and 日本語 (switch in Options).</p>'
+             f'<p>{link(OFFICIAL + "news/", "Patch 0.3.6.1")} fixes legendary damage loops and adds Wizard Resonance. Stack reactions against one target, keeping gaps within four seconds. For a basic attack build, look for Edge of Tyr in Payon or Orc Village.</p>'
              f'<p>Major update &amp; seasonal note: Patches 0.3.0–0.3.5 (<em>The Wild Hunt</em>) added Druid → Karnos, Horde Mode, MVP Rush, Hell 16 (Eyes of Odin), ★5 Card awakening and Payon/Izlude towns alongside the Christmas Update (December 1 to January 6). Patch 0.3.5 moved solo monster AI/paths/burns/loot into native code for higher FPS, added Dark Mode (Options → Graphics → Interface or Esc pause menu), Merchant Cart Decoration (8 classic designs), 1,000-slot Kafra storage, Aruna’s Temple god exclusions, uncapped attributes for skills, +300% Punish, Pact of the Halo and Horde Mode changes (Hell 15 unlock, zeny ×0.5).</p>'
              + image('field', eager=True)),
             ('safe', 'Is Midgard Survivors safe? Antivirus & crash fixes',
@@ -163,19 +164,19 @@ def build():
     )
 
     # 2. BUILDS & CLASSES (TDK/H1/canonical preserved except Patch version synced to v0.3.5 per 00 §5A)
-    quick_picks = table(['Goal', 'Recommended class & path (v0.3.5)', 'Core skills & weapons', 'Why it works right now'], [
+    quick_picks = table(['Goal', 'Recommended class & path (v0.3.6.1)', 'Core skills & weapons', 'Why it works right now'], [
         ['Best all-round bruiser & bossing', 'Paladin (Crusader line)', 'Shield of Faith + Shield Boomerang EX + Shield Chain EX + Holy Cross EX + Imperial Guard', 'Shield of Faith class rule plus Holy Cross EX mark (×1.5 to all shield skills), v0.3.5 Punish (+300% / ×5.2 on broken Poise) on Shield Chain EX and doubled Imperial Guard Bulwark wave make Paladin a premier tank-boss killer.'],
         ['Fastest melee cleave & MVP melt', 'Lord Knight (Spear or 2H Sword)', 'Double Edge + Spear Spiral Pierce / Muramasa 2H + Parrying + Berserk + Lord Knight Seyren pet', 'Double Edge class rule, uncapped skill attributes in v0.3.5 and buffed Lord Knight Seyren pet (+40% sweeps/Spiral Pierce) shred maps and MVP Rush arenas.'],
         ['New class burst & Poise punish', 'Druid → Karnos (v0.3.0–0.3.5)', 'Wild Cycle synergy + wind/earth/beast Punish skills', 'v0.3.5 granted +300% Punish (×5.2 with break) to Druid/Karnos wind, earth and beast skills on top of uncapped skill attributes and Wild Cycle burst.'],
-        ['Aura & song scaling carries (v0.3.5)', 'Star Gladiator, High Priest or Clown / Gypsy', 'Star Glad: Warmth of Sun/Moon/Stars + Stellar Judgment · Priest: Gospel EX · Clown/Gypsy: Metronome + Pact of the Halo', 'v0.3.5 scales auras by duration ÷ cooldown with no cap, makes every Gospel verse strike, widens Star Gladiator auras ×1.2 (Stellar Judgment 50%), adds Pact of the Halo (+30% dmg / +25% reach / up to ×1.6 charges) and relaxes Metronome timing.'],
+        ['Aura & song scaling carries (v0.3.5)', 'Star Gladiator, High Priest or Clown / Gypsy', 'Star Glad: Warmth of Sun/Moon/Stars + Stellar Judgment · Priest: Gospel EX · Clown/Gypsy: Spotlight + Pact of the Halo', 'v0.3.5 scales auras by duration ÷ cooldown with no cap, makes every Gospel verse strike, widens Star Gladiator auras ×1.2 (Stellar Judgment 50%), adds Pact of the Halo (+30% dmg / +25% reach / up to ×1.6 charges).'],
         ['Katar poison, ranged & caster carries', 'Assassin Cross, Rebellion, High Wizard or Sniper', 'Katar Mastery + Sonic Blow/Soul Destroyer EX · Rebellion: Adjustment + Platinum Altar · High Wizard: Tetra Vortex · Sniper: Blitz Beat EX + Metal Bow', 'v0.3.5 gave Katar Mastery poison stacks/corrosion/20% Parry, gave Gunslinger/Rebellion Adjustment 15–40% DR + 3.7 m knockback, added Punish to Blitz Beat and tripled Metal Bow bombardment scaling.'],
         ['Endless farming & +30 gear', 'Whitesmith (Merchant line)', 'Refine +30 class rule + Oridecon Research + Forge Break + Pushcart (+8 Cart Decorations)', 'Whitesmith’s class rule raises in-run refining to +30 alongside Fortune, upgraded Pushcart clear and v0.3.5 Merchant Cart Decorations.'],
     ])
 
-    all_classes = table(['Base class', '2nd / Transcendent jobs', 'Primary scaling', 'Signature v0.3.5 build identity & Class Rule'], [
+    all_classes = table(['Base class', '2nd / Transcendent jobs', 'Primary scaling', 'Signature v0.3.6.1 build identity & Class Rule'], [
         ['Swordsman', 'Knight → Lord Knight · Crusader → Paladin', 'STR / HP / DEF', 'Lord Knight (Double Edge) splits into Spear skills or Muramasa 2H parry (Seyren pet buffed in v0.3.5). Paladin (Shield of Faith) stacks DEF/HP for Shield Chain EX (+300% Punish in v0.3.5), Holy Cross EX and Imperial Guard.'],
-        ['Mage', 'Wizard → High Wizard · Sage → Professor', 'INT / Recharge / Area', 'High Wizard (Limitless Magic) combines Tetra Vortex, Energy Coat, uncapped skill INT and v0.3.5 half-crit burns on bosses/MVPs. Professor (Arcane Conclave) dominates multicast and ground zones with faster layered-hit frames.'],
-        ['Archer', 'Hunter → Sniper · Bard / Dancer → Clown / Gypsy', 'AGI / DEX / Skill', 'Sniper (Elite Marksman) gained Guardian Falcon (v0.3.4), Blitz Beat Punish (+300%) and ×3→×30 Metal Bow scaling in v0.3.5. Clown/Gypsy gained wider Metronome windows (0.4 s / 0.5 s phone), waist placement and Pact of the Halo song buffs.'],
+        ['Mage', 'Wizard → High Wizard · Sage → Professor', 'INT / Recharge / Area', 'High Wizard (Boundless Magic) combines Tetra Vortex, Energy Coat, uncapped skill INT and v0.3.5 half-crit burns on bosses/MVPs. Professor (Arcane Conclave) dominates multicast and ground zones with faster layered-hit frames.'],
+        ['Archer', 'Hunter → Sniper · Bard / Dancer → Clown / Gypsy', 'AGI / DEX / Skill', 'Sniper (Elite Marksman) gained Guardian Falcon (v0.3.4), Blitz Beat Punish (+300%) and ×3→×30 Metal Bow scaling in v0.3.5. Clown/Gypsy now use the Spotlight. Enter the circle before the ring closes and stay inside at closure. Eight successful stacks raise Rhythm to ×2.2.'],
         ['Thief', 'Assassin → Assassin Cross · Rogue → Stalker', 'Crit / STR+INT / Bow', 'v0.3.5 overhauled Katar Mastery (poison stacks, +55% poison dmg, +65% corrosion, +30% lethal/assassination, 20% Parry) and raised Improve Dodge Shadow Flee cut cap to 50%. Stalker co-op Plagiarism now works for all attackers including guests.'],
         ['Acolyte', 'Priest → High Priest · Monk → Champion', 'INT / DEX / Max HP', 'High Priest (Holy Wrath) gained uncapped duration ÷ cooldown Gospel scaling where every verse strikes in v0.3.5 plus Pact of the Halo. Champion (Ashura Avatar) bursts MVPs with Asura Strike.'],
         ['Merchant', 'Blacksmith → Whitesmith · Alchemist → Creator', 'STR / Zeny / Summons', 'Whitesmith (Refine +30 + Fortune) auto-refines gear up to +30. Creator (Second Soul) scales Homunculus and plant summons. Merchants can pick 8 classic Cart Decorations in Profile (v0.3.5).'],
@@ -189,11 +190,13 @@ def build():
 
     render(
         'builds/',
-        'Midgard Survivors Builds & Classes Guide (Patch 0.3.5)',
-        'All 12 Midgard Survivors classes including Druid/Karnos, best v0.3.5 build setups, uncapped skill attributes, Star Potential +60% cap, +300% Punish, Pact of the Halo and Plagiarism 2.0.',
-        'In Patch 0.3.5, skills ignore the attribute cap (taking 100% of STR/INT/AGI/DEX/VIT/LUK past the cap), the +60% attribute % cap applies only to Star Potential lines, Punish jumps to +300% (×5.2 on broken Poise) and auras gain uncapped duration ÷ cooldown scaling plus Pact of the Halo. Paladin, Lord Knight, Druid → Karnos, Star Gladiator, Professor, Assassin Cross (Katar) and Rebellion lead the current meta.',
+        'Midgard Survivors Builds & Classes Guide (Patch 0.3.6.1)',
+        'All 12 Midgard Survivors classes including Druid/Karnos, best v0.3.6.1 build setups, uncapped skill attributes, Star Potential +60% cap, +300% Punish, Pact of the Halo and Plagiarism 2.0.',
+        'For a Wizard boss build, trigger elemental reactions on the same enemy at intervals of four seconds or less. For Clown or Gypsy, move into the Spotlight after Encore. For a basic attack build, start with two pieces of Edge of Tyr.',
         [
-            ('choose-class', 'Best builds by goal (Patch 0.3.5)',
+            ('choose-class', 'Best builds by goal (Patch 0.3.6.1)',
+             '<p><strong>Wizard and High Wizard.</strong> Each reaction adds 6% to later reactions on that enemy. Common enemies cap at 20 stacks (+120%). Bosses and MVPs allow 200 (+1,200%). Pact of the Elements and Plagiarism copies cannot build stacks. Boundless Magic now allows +500% area on High Wizard.</p>'
+             '<p><strong>Summoner.</strong> Scar of Tarou and Picky Peck still end after 20 seconds. Extra duration now increases hit damage. A 30-second duration gives 30 ÷ 20 = 1.5 times the damage per hit.</p>'
              '<p>Patch 0.3.5 reshaped endgame scaling: your own skills now take every attribute point in full past the cap, the +60% attribute % cap only restricts Star Potential lines, Punish doubled to +300%, burns gain half your crit on elites/bosses/MVPs, and auras (Warmth / Gospel) plus Katar Mastery, Gunslinger/Rebellion and Clown/Gypsy received major buffs. Start with the role that matches your goal:</p>'
              + quick_picks
              + image('knight', eager=True)),
@@ -226,7 +229,8 @@ def build():
     )
 
     # 3. EQUIPMENT & PROGRESSION (UPDATE, TDK/H1/canonical preserved)
-    sets_table = table(['Legendary set', 'Maps where it drops (boss & elite chests)', 'Key synergy (v0.3.5)'], [
+    sets_table = table(['Legendary set', 'Maps where it drops (boss & elite chests)', 'Key synergy (v0.3.6.1)'], [
+        ['Edge of Tyr', 'Payon · Orc Village', 'Use two pieces for +50% basic attack damage and a spear every sixth attack. Four pieces give ×2.8 total basic damage and three spear lines every fourth attack. Pact of the Bare Blade keeps the set active.'],
         ['Aegis of the Valkyries', 'Prontera Field, Cursed Abbey', 'Dodging/blocking charges a holy wave (10× basic attack + 3s Poise; ×2 with 4 pc).'],
         ['Diabolus: Venom', 'Prontera Culvert, Cursed Abbey', '+40% / +60% poison damage; spreads half poison stacks to 2–4 nearby enemies on death.'],
         ['Odin’s Grace', 'Payon Forest, Ice Cave', 'Defensive/grace scaling (tuned down slightly in v0.3.0 while the 5 weakest sets were buffed).'],
@@ -244,7 +248,7 @@ def build():
         ['Dream of Morpheus', 'Clock Tower, Toy Factory, Gonryun Dungeon', '+20% (+30% at 4 pc) damage, active on bosses/elites at ≥50% Poise bar (added to Gonryun in v0.3.0).'],
     ])
 
-    altair_table = table(['System / NPC', 'Exact cost or rule (v0.3.5)', 'Best practice'], [
+    altair_table = table(['System / NPC', 'Exact cost or rule (v0.3.6.1)', 'Best practice'], [
         ['Altair — Star Transfer', 'Zeny only: Rare 5M · Epic 15M · Legendary 40M (same slot)', 'Move a god-roll Star Potential (rank + lines) onto a newly dropped endgame base; the donor piece loses its Star Potential.'],
         ['Altair — +60% Star Potential cap & Auto-reroll (v0.3.5)', 'Base Star Crumbs + 3 per locked line; red warning counts Star Potential +% all stats lines only', 'In v0.3.5, the +60% cap applies only to Star Potential +% all stats lines (and ★5 awakenings of that kind). Hall of the Einherjar, item-innate all-stats %, single-stat % and normal cards add on top with no cap.'],
         ['Kafra Storage & Aruna’s Temple (v0.3.5)', 'Kafra max Lv 98 (1,000 slots; Lv 49–98 costs 140M zeny total); Aruna Lv III excludes gods', 'Expand storage up to 1,000 slots with faster ~0.3 s lazy opening; from Aruna Temple Lv III, mark Eir, Skaði or Víðarr «Out of the draw» per class so Preferred/Favored altars repeat more often.'],
@@ -257,7 +261,7 @@ def build():
         'equipment/',
         'Midgard Survivors Equipment & Between-Run Progression',
         'Follow the reported gear-selection route, distinguish in-run skills from retained equipment, and check refining before spending materials.',
-        'Press C anywhere in town or character select to open the unified Character menu (including Kafra Storage and Build Manager). In Patch 0.3.5, Kafra Storage expands to 1,000 slots, the +60% attribute % cap applies only to Star Potential lines, Aruna’s Temple Lv III lets you exclude gods from the draw, and tooltips drop [+] in favor of [×] separate-multiplier marks plus an Extra damage row.',
+        'Press C in town or at character select to manage gear. For basic attacks, farm Payon or Orc Village for Edge of Tyr. For damage-based legendaries, compare your training dummy results again after the 0.3.6.1 fix.',
         [
             ('equip', 'How to equip gear & open Kafra Storage anywhere',
              '<p>Looking for class skill setups instead? Jump straight to the <a href="/midgard-survivors/builds/">Builds &amp; classes guide</a>.</p>'
@@ -269,8 +273,9 @@ def build():
              '</ol>'
              '<p>Storage tip: pieces with Star Potential, Eternal Cards or Abstract slots ask for confirmation before selling, and duplicate unrefined legendaries/uniques can be cleared in one click with <em>Sell all N</em>.</p>'
              + image('tower', eager=True)),
-            ('sets', 'All 15 legendary sets & where each drops',
-             '<p>Each map’s boss, elite and Satan Morroc chests drop its assigned sets (plus your class weapons and skill legendaries). Patch 0.3.0 added three new maps — <strong>Amatsu Dungeon</strong> (Bloody Oath), <strong>Gonryun Dungeon</strong> (Dream of Morpheus) and <strong>Kiel Hyre</strong> (Bradium) — along with 20 new cards (including Alice Armor −15% boss/MVP damage and Kiel D-01 Headgear +15% skill/basic damage, −12% cooldown). Finishing Endless at <strong>40:00</strong> guarantees one piece from that map’s sets, prioritizing missing pieces.</p>'
+            ('sets', 'All 16 legendary sets & where each drops',
+             '<p><strong>Testing Bradium Burst, Contagious Dream or Gods’ Thunder.</strong> These effects now calculate damage from your other attacks and cannot feed their own damage back into the next hit. They also cannot amplify the Star Gladiator cannon in a loop. Compare the separate meter rows over the same time window. These hits cannot crit or trigger lethal damage.</p>'
+             '<p>Each map’s boss, elite and Satan Morroc chests drop its assigned sets (plus your class weapons and skill legendaries). Patch 0.3.0 added three new maps — <strong>Amatsu Dungeon</strong> (Bloody Oath), <strong>Gonryun Dungeon</strong> (Dream of Morpheus) and <strong>Kiel Hyre</strong> (Bradium) — along with 20 new cards (including Alice Armor −15% boss/MVP damage and Kiel D-01 Headgear +15% skill/basic damage, −12% cooldown). Finishing Endless at <strong>30:00</strong> guarantees one piece from that map’s sets, prioritizing missing pieces.</p>'
              + sets_table),
             ('retained', 'Altair Star Potential, ★5 Card Awakening & Bonus Map',
              '<p>Between runs, prioritize five upgrades without wasting Zeny or Star Crumbs: <strong>Kafra/Sage &amp; Aruna’s Temple</strong> (rebuilding Aruna’s Temple gives more control over altars), <strong>Altair Star Potential</strong>, <strong>★5 Card Awakening</strong> (via Horde Mode Eternal Cards), <strong>chef dishes &amp; MVP pets</strong>, and <strong>Refining</strong>.</p>'
@@ -290,8 +295,8 @@ def build():
     )
 
     # 4. ENDLESS TOWER & ENDGAME (TDK/H1/canonical preserved; updated for v0.3.5)
-    tower_compare = table(['Mode', 'How to enter', 'Save & record rules (v0.3.5)', 'Unique rewards & scaling'], [
-        ['Endless Mode (40:00)', 'Select any of the 23 maps and survive to 40:00', 'Beating Satan Morroc I saves your build immediately; lives lost to Morroc II+ do not reduce saved lives.', 'Guaranteed missing piece from that map’s legendary set at 40:00; regular monsters cap at 95% of your speed.'],
+    tower_compare = table(['Mode', 'How to enter', 'Save & record rules (v0.3.6.1)', 'Unique rewards & scaling'], [
+        ['Endless Mode (30:00)', 'Select any of the 23 maps and survive to 30:00', 'Beating Satan Morroc I saves your build immediately; lives lost to Morroc II+ do not reduce saved lives.', 'Guaranteed missing piece from that map’s legendary set at 30:00; regular monsters cap at 95% of your speed.'],
         ['Endless Tower', 'Meet the Hell unlock goal and click the Tower pin in Prontera; requires a saved Lv 80+ build', 'Mid-climb progress auto-saves per floor (resume via Saved game without spending another build). Event floors (every 5th) keep Frenzy 2× speed.', 'Exclusive Tower-only gear and Wings; floor count feeds your weekly job ranking.'],
         ['Tower of Hel', 'Endgame challenge tier with rotating Hel rules (Niflheim fog, ambushes, Marks of Hel)', 'Same mid-climb auto-save, 10-floor record protection and Frenzy on event floors. Each Hel floor counts as 100 + 5 × floor in weekly job rankings.', 'High-tier ranking prestige, Hel’s Requiem wings and Weekly Hel Champion (+5% drop).'],
         ['Horde Mode (v0.3.5)', 'Beat any MVP on Hell 15+ → talk to nearQ (solo only; saved build is never spent)', 'Starts on a random Biosphere field (rotates every 5 min with freeze bug fixed); does not consume your first-run-of-the-day +50% zeny bonus; Fury pauses at ≥6 kills/s before 30:00 and ≥9 kills/s past 30:00.', '1 Eternal Card per 2,000 kills (★5 awakening), unchanged EXP/cards, zeny scaled to ×0.5 in v0.3.5. Past 30:00 HP grows +12%/min. Weekly #1 earns Horde Champion (+5% loot).'],
@@ -300,7 +305,7 @@ def build():
     ])
 
     morroc_table = table(['Satan Morroc rematch', 'HP & damage scaling', 'Reward on clear', 'Danger & timer rule'], [
-        ['Morroc I (40:00)', 'Base Danger + Oath scaling', '1 guaranteed piece from the map’s legendary sets + build saved', 'Standard fight; beating him opens the «Fight again?» prompt.'],
+        ['Morroc I (30:00)', 'Base Danger + Oath scaling', '1 guaranteed piece from the map’s legendary sets + build saved', 'Standard fight; beating him opens the «Fight again?» prompt.'],
         ['Morroc II', '×1.5 HP · ×1.2 damage · mechanics +15% dmg / 4% faster', '10 Oridecon + 10 Elunium + 2 Star Crumbs + 5% Poring Coin', 'Short 8s omen, empty arena (no waves). After 90s he grows impatient (+5% dmg & +1% speed/s up to ×2).'],
         ['Morroc III+', 'Stacks ×1.5 HP & ×1.2 dmg per tier (mechanics speed up to 40% faster)', '5×N Oridecon + 5×N Elunium + N Star Crumbs + 5% Poring Coin', 'Falling to Morroc II+ still counts as a victory with all earlier rewards kept.'],
     ])
@@ -309,9 +314,11 @@ def build():
         'endless-tower/',
         'Midgard Survivors Endless Tower, Tower of Hel & Satan Morroc Guide',
         'How to unlock and enter Endless Tower in Midgard Survivors, save Lv 80+ builds, climb Tower of Hel, rematch Satan Morroc II–III and earn weekly champion drop bonuses.',
-        'To enter Endless Tower, finish a normal run at Lv 80+ to save a build, meet the Hell unlock requirement and click the Tower pin in Prontera. In Patch 0.3.5, MVP Rush still unlocks after any Hell 10+ MVP kill while Horde Mode now opens at Hell 15+ (with zeny ×0.5, random rotating Biosphere fields, no first-run bonus consumed and 9 kills/s Fury past 30:00).',
+        'A grey Retired entry in Manage builds means you need a new run. Finish a normal run at Base Lv 80 or higher, then use the Tower pin in Prontera once you meet its Hell requirement. A Tower climb or Horde save tied to an old build cannot resume.',
         [
             ('enter', 'How to unlock Endless Tower, Horde Mode & MVP Rush',
+             '<p>Patch 0.3.6 moved the Endless finale to 30:00. Watch for warnings at 25:00 and 29:00. The finale pays two Poring Coins per hero and multiplies your score by 1.5. Rankings reset and now use points. Runs from 0.3.5 and earlier no longer qualify.</p>'
+             '<p>Endless Tower and Tower of Hel enemies now have 10% of their former HP and deal half damage. MVP Rush starts at 10 billion HP with half MVP damage. The early difficulty increases apply to normal and Endless runs, so a tougher Danger MVP does not predict a tougher Tower.</p>'
              '<ol>'
              '<li><strong>Save a Lv 80+ build:</strong> every normal run finished at <strong>Base Lv 80 or higher</strong> automatically saves its build (the end screen shows <em>Build saved</em>). Saved builds enter Horde Mode, Emperium Festival and MVP Rush with lent gear just like in the Towers.</li>'
              '<li><strong>Unlock Endless Tower:</strong> reaching the <strong>Hell difficulty</strong> unlock milestone opens the Endless Tower pin in Prontera.</li>'
@@ -323,7 +330,8 @@ def build():
              '<p>Endgame now spans four distinct pillars: run regular maps to farm <a href="/midgard-survivors/equipment/#sets">legendary sets</a> and save Lv 80+ builds, push <strong>Endless Tower / Tower of Hel</strong> for exclusive gear and floor rankings, farm <strong>Horde Mode</strong> for Eternal Cards (★5 awakening), and test boss DPS in weekly <strong>MVP Rush</strong> and World Boss.</p>'
              + tower_compare),
             ('morroc', 'End of Endless: Satan Morroc II, III & Endless continuation',
-             '<p>Defeating the first Satan Morroc at 40:00 immediately snapshots your build (preserving the lives you had left). You then get three choices: challenge <strong>Morroc II</strong>, select <strong>Keep going in Endless</strong> (no time limit and no more Morroc; since v0.3.4 regular monsters never run faster than <strong>95% of your hero’s speed</strong> across all modes, except Horde Fury ×8 at 110%), or end the run.</p>'
+             '<p>When Satan Morroc rises into the air, switch targets to the four incarnations. Defeat all four before attacking him again. Homing shots and summons no longer damage him in the air.</p>'
+             '<p>Defeating the first Satan Morroc at 30:00 immediately snapshots your build (preserving the lives you had left). You then get three choices: challenge <strong>Morroc II</strong>, select <strong>Keep going in Endless</strong> (no time limit and no more Morroc; since v0.3.4 regular monsters never run faster than <strong>95% of your hero’s speed</strong> across all modes, except Horde Fury ×8 at 110%), or end the run.</p>'
              + morroc_table),
             ('oaths', 'Hell 16 (Eyes of Odin), Cursed Blood (v0.3.4) & weekly titles',
              '<ul>'
@@ -333,7 +341,7 @@ def build():
              '<li><strong>Niflheim fog (Hell 14 &amp; Hel fog rule):</strong> stepping outside Yggdrasil’s light deals 5% max HP/s scaling by +2.5%/s up to 20%/s, reduces damage by 30% and halves healing. Stay inside the light circle during boss phases.</li>'
              '<li><strong>Weekly champion drop bonuses:</strong> every Monday, the #1 solo player per job earns a class champion title (+5% loot; Horde Champion and Rush Champion each grant +5% loot, not stacking with a class champion title), alongside <em>Weekly Hel Champion</em> (+5%) and <em>World Boss Champion</em> (+10%).</li>'
              '</ul>'
-             '<p>Need a stronger climb build? Check the <a href="/midgard-survivors/builds/">Patch 0.3.5 class builds</a> or farm your missing set during the <a href="/midgard-survivors/equipment/#retained">2-hour Bonus Map</a>.</p>'),
+             '<p>Need a stronger climb build? Check the <a href="/midgard-survivors/builds/">Patch 0.3.6.1 class builds</a> or farm your missing set during the <a href="/midgard-survivors/equipment/#retained">2-hour Bonus Map</a>.</p>'),
         ],
         fmt='entry',
         og_stem='whitesmith',
@@ -344,7 +352,7 @@ def build():
         ['The game launches normally', 'Keep the working renderer (Vulkan gives the best graphics and performance on most phones).'],
         ['Vulkan opens to a black screen or closes immediately', 'Install the OpenGL APK directly over the existing installation — your progress is kept.'],
         ['Android refuses to install the APK', 'Check free storage (~610 MB+), confirm the file came from nearQ’s itch.io page and enable install from unknown sources for your browser/file manager.'],
-        ['Storage taps equip/sell by mistake or feel sticky', 'Update to Patch 0.3.5 — wider phone scrollbars, tap-slider trading («How many?» + All), single-view Build Manager and native-code FPS improvements are included.'],
+        ['Storage taps equip/sell by mistake or feel sticky', 'Update to Patch 0.3.6.1 — wider phone scrollbars, tap-slider trading («How many?» + All), single-view Build Manager and native-code FPS improvements are included.'],
         ['Playing on iPhone or iPad', 'Do not search for an IPA/APK. Open midgardsurvivors.com/play/ in Safari — v0.3.0 reduced crashes/stutter and added sound in silent mode.'],
     ])
     render(
@@ -360,7 +368,7 @@ def build():
              + image('field', eager=True)),
             ('black-screen', 'Fix black screen or launch crash on Android',
              '<ol>'
-             '<li>Confirm you downloaded <code>MidgardSurvivors_vulkan.apk</code> from nearQ’s itch.io listing and check the current client version (v0.3.5).</li>'
+             '<li>Confirm you downloaded <code>MidgardSurvivors_vulkan.apk</code> from nearQ’s itch.io listing and check the current client version (v0.3.6.1).</li>'
              '<li>Close the game completely without uninstalling it.</li>'
              '<li>Download <code>MidgardSurvivors_opengl.apk</code> and install it <strong>over</strong> the existing app so Android keeps your local save directory.</li>'
              '<li>Launch the game and check whether Prontera and the controls load cleanly.</li>'
@@ -368,7 +376,7 @@ def build():
              '<p>Mobile data &amp; controls: since v0.2.9 the Android client no longer re-downloads news every 3 minutes, and the free joystick scales from <strong>80% to 220%</strong> in Options. Patch 0.3.5 adds native-code monster/loot performance, Dark Mode, wider phone scrollbars, tap-to-trade quantity sliders (with an <em>All</em> button, no keyboard needed) and fixed resumed runs that preserve «+N this run» Star Crumbs/coins if your phone drops the app.</p>'),
             ('progress', 'Keep progress & avoid cloud-save version warnings',
              '<p>Installing OpenGL over Vulkan preserves local progress. Avoid uninstalling a working copy unless you have already signed into a <strong>Cloud Save account</strong> (see the <a href="/midgard-survivors/co-op/#save">Co-op &amp; cloud save guide</a> for backup recovery).</p>'
-             '<p><strong>Important for older APKs (v0.3.4–0.3.5):</strong> do not open a newer cloud save on an outdated 0.2.x Android install, and note that <strong>12 hours after any update reaches your platform</strong>, older versions stop uploading cloud saves, trading, joining World Boss or submitting rankings until you update to v0.3.5 (v0.3.5 now explicitly displays <em>«Update the game to save to the cloud»</em>).</p>'),
+             '<p><strong>Important for older APKs (v0.3.4–0.3.5):</strong> do not open a newer cloud save on an outdated 0.2.x Android install, and note that <strong>12 hours after any update reaches your platform</strong>, older versions stop uploading cloud saves, trading, joining World Boss or submitting rankings until you update to v0.3.6.1 (v0.3.5 now explicitly displays <em>«Update the game to save to the cloud»</em>).</p>'),
             ('ios', 'iPhone and iPad browser version',
              f'<p>iOS users can play directly in Safari at {link(WEB_PLAY, "midgardsurvivors.com/play/")}. Patch 0.2.14 brought native C++ combat (2.3×–2.8× faster per hit), and Patch 0.3.0 further cut crashes and stutter while enabling sound even when your device is in silent mode.</p>'
              '<p>For unresolved mobile bugs, send your phone model, Android/iOS version, renderer (Vulkan/OpenGL/Safari) and client version through the in-game feedback menu (F8 on PC) or the Discord linked on itch.io.</p>'),
@@ -405,7 +413,7 @@ def build():
     )
 
     # 7. CO-OP & CLOUD SAVES (UPDATE, TDK/H1/canonical preserved)
-    coop_table = table(['Feature', 'Current v0.3.5 behavior', 'Key detail to know'], [
+    coop_table = table(['Feature', 'Current v0.3.6.1 behavior', 'Key detail to know'], [
         ['Online co-op party', 'Up to 4 players via room code, town right-click invite or Quick Party Search', 'Each player needs the same client version; the party panel can be dragged (middle click resets it), Aruna god exclusions follow the party leader, and Merchant Cart Decorations show in co-op.'],
         ['Co-op loot, Plagiarism & dice (v0.3.5)', 'Solo-equivalent loot, 36% 4-player EXP, smaller top dice & shared boss Plagiarism', 'v0.3.5 fixed co-op Plagiarism so every Rogue/Stalker who damaged a boss/MVP copies its skill (including guests, not only the killing blow). Dice support «Always: Pass + uniques».'],
         ['Online towns & channels (v0.3.0–0.3.5)', 'Prontera, Payon and Izlude open (switch town from channel list; up to 18 players/channel)', 'Trading requires both players to be on the exact same patch version (phone trading uses a tap quantity slider in v0.3.5) and an unblocked account.'],
@@ -420,7 +428,7 @@ def build():
         [
             ('join', 'Join friends & use town chat rooms',
              '<ol>'
-             '<li>Confirm every player is on the same patch version (currently <strong>v0.3.5</strong>; restart the client if an update banner appears).</li>'
+             '<li>Confirm every player is on the same patch version (currently <strong>v0.3.6.1</strong>; restart the client if an update banner appears).</li>'
              '<li>To play with friends directly, open a room and share its <strong>room code</strong>, or right-click a player in Prontera, Payon or Izlude (switch towns from the channel list) to send a party invite.</li>'
              '<li>To find teammates, use <strong>Quick Party Search</strong> or click the chat’s <strong>Room</strong> button to open a 2–18 seat <em>Looking for party</em>, <em>Trade</em> or <em>Chat</em> room (hosts can invite everyone in an LFG room at once).</li>'
              '<li>Check the party member list (draggable in v0.3.4.1; middle click resets its position) and confirm everyone’s build/class before launching the map.</li>'
@@ -436,7 +444,7 @@ def build():
              '</ul>'),
             ('save', 'Cloud save, recovery email & connection checks',
              '<p><strong>Cloud Save, Recovery Email &amp; Backups:</strong> under <em>Account</em>, use <strong>Link email</strong> to attach a recovery address (changing it later requires your password). If you forget your password, select <em>I have a linked email</em> to receive a 6-digit code (valid 15 minutes, up to 5 per day), or recover via another device’s code, security questions or Discord. Whenever a cloud save overwrites local progress, the game automatically keeps your <strong>last 5 local backups</strong>.</p>'
-             f'<p><strong>Connection &amp; 12-hour version cutoff (v0.3.4–0.3.5):</strong> 12 hours after a new patch reaches your platform, older clients stop uploading cloud saves, trading, joining World Boss or submitting Horde/MVP Rush rankings until updated (v0.3.5 shows <em>«Update the game to save to the cloud»</em> instead of an unrecognized-device message). Verify both players are on <strong>v0.3.5</strong>, re-enter the room code without spaces and make sure antivirus software (such as Avast/Windows Defender) is not blocking the executable or update manifest. For live server status or account recovery, use the developer Discord linked from {link(ITCH, "nearQ’s itch.io page")}.</p>'),
+             f'<p><strong>Connection &amp; 12-hour version cutoff (v0.3.4–0.3.6.1):</strong> 12 hours after a new patch reaches your platform, older clients stop uploading cloud saves, trading, joining World Boss or submitting Horde/MVP Rush rankings until updated (v0.3.6.1 shows <em>«Update the game to save to the cloud»</em> instead of an unrecognized-device message). Verify both players are on <strong>v0.3.6.1</strong>, re-enter the room code without spaces and make sure antivirus software (such as Avast/Windows Defender) is not blocking the executable or update manifest. For live server status or account recovery, use the developer Discord linked from {link(ITCH, "nearQ’s itch.io page")}.</p>'),
         ],
         fmt='fix',
         og_stem='field',
