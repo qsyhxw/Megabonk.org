@@ -91,19 +91,19 @@ def extra_pages():
         dict(
             slug='codes/',
             format='codes',
-            updated='December 12, 2026',
+            updated='December 13, 2026',
             title='PokéSurvivor Codes (December 2026) – Active Gift Codes & How to Redeem',
             desc='Active PokéSurvivor gift codes for coins, gacha tickets and TMs, how to redeem them in Settings → Codes, December Advent calendar gifts and why codes expire.',
             h1='PokéSurvivor codes: gift codes and Advent calendar',
             answer=(
                 'Redeem PokéSurvivor gift codes inside the game under Settings → Codes (online account required; each code works once per account). '
-                'Three public codes were listed in early December 2026 for coins, gacha tickets and TMs, and every Saturday (Spain time) Code Saturdays drops two new codes per 100 new YouTube subscribers — one on Discord and one on the in-game forum (50,000 coins and 20 ×10 tickets each).'
+                'Three public codes were listed in early December 2026 for coins, gacha tickets and TMs, and every Saturday (Spain time) Code Saturdays drops two new codes per 100 new YouTube subscribers — one on Discord and one on the in-game forum (10,000 coins and 20 ×10 tickets each).'
             ),
             lead='<h2>Active PokéSurvivor codes (December 2026)</h2>' + tbl(['Code', 'Listed reward', 'Status (5 Dec 2026)'], [
                 ['<code class="ps-code">MORE-COINS</code>', '150,000 PokéCoins', 'Listed · claim limit may apply'],
                 ['<code class="ps-code">ERLEV-MK4AY</code>', '150 tickets + 30 ×10 tickets', 'Listed · claim limit may apply'],
                 ['<code class="ps-code">C7RJA-P327T</code>', '5 Hex, 5 Shadow Balls, 10 Empty TMs', 'Listed · claim limit may apply'],
-            ]) + '<p>Since 4 December 2026, gift codes can grant random prizes such as a shiny Pokémon you do not yet own, and since 5 December 2026 they can also grant random TMs. Rewards go straight to your cloud save.</p>',
+            ]) + '<p>Since 4 December 2026, gift codes can grant random prizes such as a shiny Pokémon you do not yet own, and since 5 December 2026 they can also grant random TMs. Rewards go straight to your cloud save. Gifts sent directly by the team now open a reward window automatically, including any boxes. You do not need a code for those gifts.</p>',
             parts=[
                 ('redeem', 'How to redeem a code in PokéSurvivor',
                  ol([
@@ -114,7 +114,7 @@ def extra_pages():
                  ]) + fig('account')),
                 ('where', 'Where new codes come from (and why they expire)',
                  ul([
-                     '<strong>Code Saturdays (added 5 December 2026):</strong> every Saturday from 00:00 to 00:00 (Spain time), for every 100 new subscribers on the creator’s YouTube channel, one code is posted on Discord and another on the in-game forum — each giving <strong>50,000 PokéCoins and 20 ×10 tickets</strong> (milestones hit overnight are posted when the creator wakes up).',
+                     '<strong>Code Saturdays (rewards changed December 12):</strong> On Saturdays (Spain time), for every 100 new subscribers on the creator’s YouTube channel, one code is posted on Discord and another on the in-game forum — each giving <strong>10,000 PokéCoins and 20 ×10 tickets</strong> (milestones hit overnight are posted when the creator wakes up).',
                      '<strong>Party Psyduck:</strong> Tap the subscriber bar above Your partner in the menu to claim the 20,000 reward directly. No code is needed. The next skin milestone is 30,000.',
                      '<strong>Live streams (added 9 December 2026):</strong> when the creator is live, a sign appears under the red “LIVE” button noting that gift codes are given out on stream.',
                      '<strong>YouTube videos &amp; official Discord:</strong> outside Saturdays and streams, the creator drops codes in YouTube videos and in the Discord linked from the top bar of pokesurvivor.com.',
@@ -140,7 +140,7 @@ def extra_pages():
         dict(
             slug='moves/',
             format='database',
-            updated='December 12, 2026',
+            updated='December 13, 2026',
             title='PokéSurvivor Moves List: All 442 Moves & 349 Evolutions',
             desc='Searchable database of all 442 PokéSurvivor moves with type, damage or support category, attack pattern, effect and all 349 golden evolution recipes.',
             h1='PokéSurvivor moves: all 442 moves and evolutions',
@@ -150,7 +150,7 @@ def extra_pages():
             ),
             lead='<h2>Search all 442 moves and 349 evolutions</h2><p>Data: pokesurvivor.com moves list (442 moves, 349 evolvable, checked 12 December 2026). Filter by name, type, Physical, Special or Support category or evolvable status below.</p>' + _moves_table_html(),
             parts=[
-                ('december-update', 'Card or TM?', '<p>Check how your partner learns the move. Level-up and egg moves appear on cards. For a tutor or TM move, check Kecleon’s 247 TMs. A dash in the evolution column means there is no golden recipe. Search “with Sprint” to see recipes that share a card.</p>'),
+                ('december-update', 'Card or TM?', '<p>Check how your partner learns the move. Level-up and egg moves appear on cards. For a tutor or TM move, check Kecleon’s catalog of 247 TMs.</p><p><strong>Missing from today’s stock?</strong> Buy any TM you want from the current selection first. For 50,000 coins, Kecleon replaces the selection with eight other TMs for your account only. Three swaps cost 150,000 coins and exhaust the daily limit. A swap does not guarantee the move you want. A dash in the evolution column means there is no golden recipe. Search “with Sprint” to see recipes that share a card.</p>'),
                 ('rules', 'How move evolutions work',
                  ul([
                      '<strong>Step 1 – Match your partner’s strong side:</strong> physical partners deal 100% with Physical moves and reduced damage with Special moves (and vice versa). See ' + a('builds/', 'physical and special builds') + '.',
@@ -179,7 +179,7 @@ def extra_pages():
         dict(
             slug='items/',
             format='database',
-            updated='December 12, 2026',
+            updated='December 13, 2026',
             title='PokéSurvivor Items Guide: All 24 Held Items, Berries & Orbs',
             desc='Complete list of all 24 PokéSurvivor held items, 8 single-use berries and mochis, and 6 Mystery Dungeon orbs, plus the best items for damage, coins, shinies and Arceus.',
             h1='PokéSurvivor items: all 24 held items, berries and orbs',
@@ -194,7 +194,7 @@ def extra_pages():
                 ['Hunting wild shinies', _icon_label('rareincense.svg', 'Rare Incense') + ' · ' + _icon_label('radargoggles.svg', 'Radar Goggles'), 'Doubles wild shiny rate (host carries in co-op) and shows nearby shinies on the minimap'],
             ]),
             parts=[
-                ('december-update', 'Shop quantities and Chase items', '<p>Choose up to 99 per purchase if your Bag has room. In Christmas Chase you can keep the same starting item across attempts. Check your Bag before buying spares.</p>'),
+                ('december-update', 'Shop quantities and Chase items', '<p>Choose up to 99 per purchase if your Bag has room. In Christmas Chase you can keep the same starting item across attempts. The December 12 fix returned starting items spent on retries and other items lost after finishing the chase. Check your Bag before buying replacements.</p>'),
                 ('held', 'All 24 held items',
                  '<p>Held items last for the whole run. With the <strong>Starting item</strong> upgrade ([[up:Starting item]]), you can begin a run with an item bought in the Kecleon Shop for 500 coins (experience items are excluded).</p>'
                  + held_tbl),
@@ -309,7 +309,7 @@ def extra_pages():
         dict(
             slug='events/',
             format='other',
-            updated='December 12, 2026',
+            updated='December 13, 2026',
             title='PokéSurvivor Events, Weather, Map Objects & Type Chart',
             desc='Every PokéSurvivor run event (every 4–5 minutes), Hungry Munchlax, Coin Thieves, Team Rocket Casino, all 5 weather multipliers, map objects and the softened type chart.',
             h1='PokéSurvivor run events, weather and type chart',
@@ -326,7 +326,7 @@ def extra_pages():
                 [_icon_label('dice.svg', 'Team Rocket Casino'), 'Solo only · 1 in 3 runs reaching Arceus (clock pauses)', 'Slots jackpot unlocks the exclusive Team Rocket trail; leave anytime'],
             ]),
             parts=[
-                ('december-update', 'Christmas Chase and candy canes through January 6', '<p>Select Christmas Chase in the menu. Keep Santa Snorlax in sight but leave room to dodge his swipe and rolling gifts. Break his sack and follow him through each rift to fuse a move. Choose your power at the final rift. Your first win unlocks the Great Sleigh Frame and Sleigh Tracks. Endless continues with your remaining lives.</p><p>In regular runs, race Sneasel to the six presents instead of attacking it. Three recoveries earn an item and six add an Exp. Candy. Each present also gives a cane and XP. Ice Pokémon drop more canes, and reaching Arceus adds 60. Old Halloween candy converts one for one.</p><p>Open Kecleon → Christmas. Each of nine featured skins costs 200 canes. A Santa-hat starter costs 50 canes or 30,000 PokéCoins. Spend coins on hats if you are saving for a featured skin.</p><p><strong>Seeing a full-screen video prompt?</strong> The December 10 menu update shows a trailer alert on your next visit after a release. The watch button opens YouTube. To play the event, choose Christmas Chase in the game menu.</p>'),
+                ('december-update', 'Christmas Chase and candy canes through January 6', '<p>Select Christmas Chase in the menu. Keep Santa Snorlax in sight but leave room to dodge his swipe and rolling gifts. Break his sack and follow him through each rift to fuse a move. Choose your power at the final rift. Your first win unlocks the Great Sleigh Frame and Sleigh Tracks. Endless continues with your remaining lives.</p><p>Choose a partner whose Mastery or Prestige you want to advance. The chase now credits that Pokémon for time survived and enemies defeated. To hear the usual soundtrack during Christmas, set Settings → Sound → Event music to No.</p><p>In regular runs, race Sneasel to the six presents instead of attacking it. Three recoveries earn an item and six add an Exp. Candy. Each present also gives a cane and XP. Ice Pokémon drop more canes, and reaching Arceus adds 60. Old Halloween candy converts one for one.</p><p>Open Kecleon → Christmas. Each of nine featured skins costs 200 canes. A Santa-hat starter costs 50 canes or 30,000 PokéCoins. Spend coins on hats if you are saving for a featured skin.</p><p><strong>Seeing a full-screen video prompt?</strong> The December 10 menu update shows a trailer alert on your next visit after a release. The watch button opens YouTube. To play the event, choose Christmas Chase in the game menu.</p>'),
                 ('weather', 'All 5 weather effects (minute 3+, 55–75 s)',
                  '<p>Weather affects both your attacks and enemy attacks. Carry <strong>Safety Goggles</strong> if you want to ignore weather penalties while keeping its boosts.</p>'
                  + tbl(['Weather', 'Boosts', 'Weakens', 'Extra effect'], [
@@ -361,7 +361,7 @@ def extra_pages():
         dict(
             slug='mastery/',
             format='other',
-            updated='December 12, 2026',
+            updated='December 13, 2026',
             title='PokéSurvivor Mastery, All 19 Upgrades & 149 Achievements',
             desc='Complete PokéSurvivor progression guide: Mastery point formula and 10k–100k rewards, all 19 permanent upgrades with exact PokéCoin costs, 149 achievements and Forum ranks.',
             h1='PokéSurvivor mastery, upgrades and achievements',
@@ -376,7 +376,7 @@ def extra_pages():
                 ['100,000', 'Master golden aura and sparkles visible to your co-op group', '~63 full runs'],
             ]) + '<p>Mastery points always credit the partner you picked at the start (even if it evolves mid-run). Weekly challenges and tampered runs do not grant Mastery points.</p>',
             parts=[
-                ('december-update', 'When should you Prestige?', '<p>Max every upgrade on one Pokémon and check its defeat, Judgment and shiny goals in Upgrades. Prestige resets those upgrades to zero. Save enough coins to rebuild before attempting a difficult run. Each reset adds a permanent 0.1% to HP, attack and speed, up to 10% after 100 resets. Multiply the next rank by 1,000 PokéCoins for the cost. Rank 60 costs 60,000.</p>'),
+                ('december-update', 'When should you Prestige?', '<p>Short on defeats? Take that Pokémon into Christmas Chase. Since December 12, defeats and time there count toward Mastery and Prestige just as in regular runs.</p><p>Max every upgrade on one Pokémon and check its defeat, Judgment and shiny goals in Upgrades. Prestige resets those upgrades to zero. Save enough coins to rebuild before attempting a difficult run. Each reset adds a permanent 0.1% to HP, attack and speed, up to 10% after 100 resets. Multiply the next rank by 1,000 PokéCoins for the cost. Rank 60 costs 60,000.</p>'),
                 ('upgrades', 'All 19 permanent upgrades and exact costs',
                  '<p>Permanent upgrades are bought per Pokémon with PokéCoins and do not apply in the Weekly Challenge (where the partner is on loan). Maxing all 19 upgrades costs <strong>[[uptotal]] PokéCoins</strong> per Pokémon and raises overall power and durability by roughly ×1.3.</p>'
                  + _upgrades_full_table()
