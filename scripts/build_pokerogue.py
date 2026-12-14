@@ -92,6 +92,7 @@ def eternatus():
             ('Endless Eternatus or a trainer’s Pokémon', 'Keep your ball. These encounters block capture regardless of its strength.')], 'Eternatus capture rules')),
         ('fight', 'Prepare for the change to Eternamax',
          '<p>When Phase 1 reaches its final HP bar it transforms into Eternamax Eternatus and refills its health for a double battle. Bring a second battle-ready Pokémon so both slots contribute. Stat changes carry over, while volatile effects like Leech Seed are cleared on transformation—save or reapply your DoT move in Phase 2.</p>'
+         '<p><strong>Release v1.12.3.0 learnset note:</strong> Player-caught Eternatus now learns Sludge Wave at Level 64, and Cosmic Power moved to Level 72 alongside Recover. Wave 200 capture rules and Destiny Bond / Perish Song immunity are unchanged.</p>'
          '<p>For official mode rules, see the ' + link('https://wiki.pokerogue.net/gameplay:modes:classic', 'Classic mode wiki') + '.</p>'),
     ]
     return render(
@@ -100,7 +101,7 @@ def eternatus():
         'Prepare for the Elite Four, rival Rayquaza and Eternatus. Check your mode, starters and boss shields before using a ball.',
         'How to fight and catch Eternatus in PokeRogue',
         '<strong>At wave 200 of ordinary Classic, fight for the clear unless every other starter is unlocked.</strong> Eternatus is Poison/Dragon (weak to Ground, Psychic, Ice and Dragon) and is immune to Destiny Bond and Perish Song.',
-        parts, '890.png', 'Eternatus in its first form', '', size=(97, 66), checked='4 December 2026', patch='v1.12.2.8',
+        parts, '890.png', 'Eternatus in its first form', '', size=(97, 66), checked='14 December 2026', patch='v1.12.3.0',
     )
 
 
@@ -131,7 +132,8 @@ def forms():
             ('Mega Evolutions & Primal forms (98 triggers)', 'Mega Bracelet', 'The matching Mega Stone (or Red/Blue Orb for Groudon/Kyogre). Rayquaza uses Rayquazite in PokéRogue rather than Dragon Ascent alone.'),
             ('Mega Magearna', 'Mega Bracelet', 'Magearnite works for both standard and Original Color Magearna.'),
         ], 'Form unlock steps')
-         + '<p><strong>What does Gigantamax / Max Mushrooms do in PokéRogue?</strong> Unlike mainline games, Max Mushrooms do not last only three turns. Once applied to an eligible species, the Gigantamax form stays active across waves and switches, raising its base stats (especially HP). You can toggle any Mega Stone or Max Mushrooms off and back on inside <strong>Check Team</strong>.</p>'),
+         + '<p><strong>What does Gigantamax / Max Mushrooms do in PokéRogue?</strong> Unlike mainline games, Max Mushrooms do not last only three turns. Once applied to an eligible species, the Gigantamax form stays active across waves and switches, raising its base stats (especially HP). You can toggle any Mega Stone or Max Mushrooms off and back on inside <strong>Check Team</strong>.</p>'
+         + '<p><strong>Release v1.12.3.0 form &amp; evolution item changes:</strong> Evolution Items no longer appear before Wave 11, but scale earlier afterward—Great Tier rises by 1 every 10 waves (max 10, was 1 every 15 / max 8) and Ultra Tier rises by 4 every 10 waves (max 40, was 4 every 15 / max 32). Mega Heatran’s ability is now Water Compaction, Mega Tatsugiri uses Special Order, and Gigantamax Kingler, Snorlax, Centiskorch, Hatterene, Grimmsnarl and Alcremie received stat adjustments.</p>'),
         ('gmax-list', f'All {len(gmax)} Pokémon that can Gigantamax (Max Mushrooms)',
          '<p>Every species below can use <strong>Max Mushrooms</strong> once you hold the Dynamax Band (v1.12.2.8). Note that Eternatus transforms into Eternamax as the Wave 200 boss and uses its special form trigger; all other species below are standard player Gigantamax forms:</p>'
          + table(['Eligible species (1)', 'Eligible species (2)', 'Eligible species (3)'], gmax_rows, 'All Gigantamax Pokémon in PokeRogue')),
@@ -147,7 +149,7 @@ def forms():
         'Match the Dynamax Band or Mega Bracelet to the next reward for Garbodor, Rayquaza or Magearna, then activate or reverse the form.',
         'How to use the Dynamax Band and Mega Bracelet',
         f'<strong>The Dynamax Band unlocks Max Mushrooms for {len(gmax)} eligible species; the Mega Bracelet unlocks {len(mega_rows)} Mega Stone and Primal Orb triggers.</strong> Both routes require the band/bracelet first and keep the form active until you toggle it off.',
-        parts, '569-gigantamax.png', 'Animation frames of Gigantamax Garbodor', 'Gigantamax Garbodor animation frames.', size=(419, 261), checked='4 December 2026', patch='v1.12.2.8',
+        parts, '569-gigantamax.png', 'Animation frames of Gigantamax Garbodor', 'Gigantamax Garbodor animation frames.', size=(419, 261), checked='14 December 2026', patch='v1.12.3.0',
     )
 
 
@@ -419,7 +421,8 @@ def candy_passives():
          ], 'Friendship gain rates')
          + '<ol><li>Start a <a href="/pokerogue/classic-guide/">Classic run</a> with your target starter as the lead carry (or paired in double battles).</li><li>Pick <strong>Lures</strong> whenever offered so double battles grant double friendship per wave.</li><li>Stack <strong>Soothe Bells</strong> on the target Pokémon and feed it every Rare Candy you see.</li><li>Hatching or catching duplicates of that species also awards bonus candies directly (with extra candies for shinies and bosses).</li></ol>'),
         ('priority', 'What to unlock first with Starter Candies',
-         '<ul><li><strong>1st priority — Passive Ability:</strong> Often transforms a starter’s viability (e.g., Beast Boost, Huge Power, Prankster or Sturdy) for both Classic and Endless.</li><li><strong>2nd priority — Cost Reduction 1:</strong> Lets you fit a carry plus utility/shinies into the 10-point Classic budget.</li><li><strong>3rd priority — Same-Species Eggs:</strong> Best way to hunt a specific starter’s Rare Egg Move and <a href="/pokerogue/shiny-luck-eggs/">1/12 shiny variants</a> once Passive and Cost Reduction are done.</li></ul>'),
+         '<ul><li><strong>1st priority — Passive Ability:</strong> Often transforms a starter’s viability (e.g., Beast Boost, Huge Power, Prankster or Sturdy) for both Classic and Endless.</li><li><strong>2nd priority — Cost Reduction 1:</strong> Lets you fit a carry plus utility/shinies into the 10-point Classic budget.</li><li><strong>3rd priority — Same-Species Eggs:</strong> Best way to hunt a specific starter’s Rare Egg Move and <a href="/pokerogue/shiny-luck-eggs/">1/12 shiny variants</a> once Passive and Cost Reduction are done.</li></ul>'
+         '<p><strong>Release v1.12.3.0 balance note:</strong> 20 starters received Egg Move adjustments and 24 species/forms had their Passives updated in v1.12.3.0; verify your target starter’s current Passive in-game before spending candies. Candy and friendship thresholds above are unchanged.</p>'),
     ]
     return render(
         'candy-passives',
@@ -427,7 +430,7 @@ def candy_passives():
         'Complete v1.12.2.8 PokeRogue Starter Candy & Friendship table: exact points per candy, Passive unlock and cost reduction prices, plus 3× Classic farming.',
         'PokeRogue Candies, Friendship & Passives guide',
         '<strong>Farm Starter Candies in Classic Mode (3× candy friendship multiplier) using Lures for double battles, Rare Candies (+18 in Classic) and Soothe Bells.</strong> Unlock the Passive Ability first before Cost Reductions or Same-Species Eggs.',
-        parts, 'soothe_bell.png', 'Soothe Bell item icon from PokeRogue', '', size=(32, 32), checked='4 December 2026', patch='v1.12.2.8',
+        parts, 'soothe_bell.png', 'Soothe Bell item icon from PokeRogue', '', size=(32, 32), checked='14 December 2026', patch='v1.12.3.0',
     )
 
 
@@ -489,7 +492,7 @@ def homepage():
     hero = h.hero(
         kicker='Turn-based Pokémon roguelite · Independent guides', title='PokeRogue ', sub='play online &amp; encounter guides',
         deck='Build a team, battle through Classic or Endless runs, and weigh the choices you cannot take back. Open the original browser game in its own tab; a game account is required.',
-        status=['Browser game · Account required', 'Release v1.12.2.8 checked', 'Updated 4 Dec 2026', 'Unofficial fan guide'],
+        status=['Browser game · Account required', 'Release v1.12.3.0 checked', 'Updated 14 Dec 2026', 'Unofficial fan guide'],
         actions=[('Play on pokerogue.net ↓', '#play', False), ('Pick a guide', '#guides', True)], bg_attr=bg)
     cards = h.cards(heading='Pick the job you have right now', bg_attr=bg)
     cheat = h.cheat(m['preview']['title'], m['preview']['intro'], CHEAT, bg_attr=bg)
@@ -511,7 +514,7 @@ def homepage():
         '<section class="pr-band" id="about-game"><h2>About this game entry</h2><p>PokéRogue is a fan-made, turn-based Pokémon roguelite by the Pagefault Games project. '
         'This independent page links to the original ' + link('https://pokerogue.net/', 'pokerogue.net') + ' game; Megabonk.org does not operate the game, accounts or saves. '
         'It is a different game from <strong>Pokémon Emerald Rogue</strong> (a GBA ROM hack) and from <strong>PokeBonk</strong> (a real-time survivors-like fan game).</p>'
-        '<p>Checked 4 December 2026 against release v1.12.2.8 and the '
+        '<p>Checked 14 December 2026 against release v1.12.3.0 and the '
         + link('https://github.com/pagefaultgames/pokerogue', 'project repository') + '. Pokémon names and artwork belong to their respective owners.</p></section>'
     )
     first_run = (
