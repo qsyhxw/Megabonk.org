@@ -190,6 +190,8 @@ def build():
     apply_november(globals())
     from pokebonk_buquan_dec import apply_buquan_dec
     apply_buquan_dec(globals())
+    from pokebonk_season5 import apply_season5
+    apply_season5(globals())
     from pokebonk_v320 import apply_v320
     apply_v320(globals())
     from pokebonk_theme import apply_theme

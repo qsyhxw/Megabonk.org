@@ -49,7 +49,7 @@ def apply_buquan_dec(ctx):
             ('Christmas Pass', '50 free levels earned with Jingle Bells (avatars, frames, backgrounds, plates, aura, trail, emotes, Frost look)'),
             ('League cosmetic', 'Christmas Hat unlocked for your whole League'),
             ('Endless leaderboard', 'The Great Blizzard (milestones at Wave 30 and Wave 60; prizes distributed when the event ends)'),
-            ('Recent QOL (v0.11.10–11)', 'Copy towers in PokéDefense, Ultimates by Pokémon, wider map visibility, Garden bed memory'),
+            ('Recent QOL (v0.11.10–14)', 'Copy towers in PokéDefense, Ultimates by Pokémon, wider map view, Garden bed memory, eased levels 1-6 & 3-7 (v0.11.13), reload indicator (v0.11.14), and readable dark-mode upgrades'),
         ]
     )
     pd_strip = _portrait_strip([
@@ -79,7 +79,7 @@ def apply_buquan_dec(ctx):
              '<p>Alongside PokéDefense, v0.11.10 updates the <strong>Garden</strong> so each bed remembers its previous planting, and v0.11.8 makes the <strong>Daily Reward</strong> claimable from any screen. If you are returning from the ended <a href="/pokebonk/great-expedition/">Great Expedition</a>, Delibird’s Christmas is the active seasonal event to farm first.</p>'),
         ],
         [],
-        [('updates/', 'All Season 5 v0.11.x changes'), ('relics-rifts/', 'Rifts, Mythic Rifts & Relics'), ('lab/', 'Lab upgrades & Affinity')],
+        [('season-5/', 'Full Season 5 guide (Hoenn, Day Care & Versus)'), ('updates/', 'All Season 5 v0.11.x changes'), ('relics-rifts/', 'Rifts, Mythic Rifts & Relics'), ('lab/', 'Lab upgrades & Affinity')],
     )
     p_pd = pages[P + 'pokedefense/']
     p_pd['html'] = re.sub(r'<figure>.*?</figure>', '', p_pd['html'], count=1, flags=re.S)
@@ -93,7 +93,7 @@ def apply_buquan_dec(ctx):
         ['Type', 'Status (v0.11.11)', 'Where to use'],
         [
             ('Promo / Gift codes', 'None', 'No redeem box in game'),
-            ('Build codes (PBB1…)', 'Active', 'Builds → Import code / Rental'),
+            ('Build codes (PBB1…)', 'Active', 'Builds → Import code / Rental (v0.11.15 Strategist Path)'),
         ]
     )
     bc_strip = _portrait_strip([
@@ -110,7 +110,7 @@ def apply_buquan_dec(ctx):
         [
             ('codes-check', 'Promo codes vs. PBB1 Build Codes',
              codes_table + bc_strip +
-             '<p>If you searched for free Stardust or Pokémon redeem codes, there is no coupon or gift-code redemption menu in the v0.11.11 client. Progress comes from Classic runs, Daily Rewards, Season Pass, Clan Raids and active events like <a href="/pokebonk/pokedefense/">Delibird’s Christmas (PokéDefense)</a>.</p>'),
+             '<p>If you searched for free Stardust or Pokémon redeem codes, there is no coupon or gift-code redemption menu in the v0.11.26 client. Progress comes from Classic runs, Daily Rewards, Season Pass, Clan Raids, <a href="/pokebonk/season-5/#treasures-rental-clans">Hoenn Treasures</a>, and active events like <a href="/pokebonk/pokedefense/">Delibird’s Christmas (PokéDefense)</a>. From <strong>v0.11.15</strong>, registered accounts can also publish builds in <strong>Builds → Rental</strong> (with goal, level and style tags) to earn weekly Stardust and unlock <strong>35 Strategist Path cosmetics</strong> whenever other trainers win with them.</p>'),
             ('how-to-import', 'How to import a PBB1 build code',
              '<ol><li>Copy a valid PokeBonk build code (starts with <code>PBB1</code>) from a friend or community build share.</li><li>Open ' + ext('https://pokebonk.com/?lang=en', 'pokebonk.com') + ' and go to <strong>Builds → Import code</strong>.</li><li>Paste the <code>PBB1…</code> string and confirm. The imported setup is saved directly into that Pokémon’s Build Plan.</li><li>Inspect the warning icons before starting a run: locked moves, missing items, or archived entries are flagged automatically so you know what is not yet unlocked on your account.</li></ol>'
              '<p class="note">Links created by our web <a href="/pokebonk/build-planner/">Build Planner</a> save drafts on Megabonk.org only—they are not native <code>PBB1</code> codes and cannot be pasted into the game’s Import code box.</p>'),
@@ -283,17 +283,18 @@ def apply_buquan_dec(ctx):
         + '<p><em>Tip for Lab priority:</em> Unlock <strong>4th Move</strong> (1,275), <strong>Fourth Option</strong> (2,550) and <strong>Archive Lv 1</strong> (510) first, then invest in <strong>Affinity Lv 3–7</strong> once you start using <a href="/pokebonk/build-codes/">PBB1 Build Plans</a> with off-kit Favorites.</p>'
     )
 
-    # U2: /pokebonk/updates/ — Season 5 v0.11.0–0.11.11 highlights
+    # U2: /pokebonk/updates/ — Season 5 v0.11.0–0.11.26 highlights
     prepend_section(
         'updates',
         'season-five',
-        'Season 5 highlights (v0.11.0 – v0.11.11)',
-        '<p>PokeBonk is currently on <strong>Season 5 (v0.11.11)</strong>. The major additions since Season 3 include:</p>'
+        'Season 5 highlights (v0.11.0 – v0.11.26)',
+        '<p>PokeBonk is currently on <strong>Season 5 (v0.11.26)</strong>. For the full walkthrough of Hoenn maps, Day Care, Mega vs Max and Versus, open the dedicated <a href="/pokebonk/season-5/">Season 5 guide →</a>. Major additions since Season 3:</p>'
         '<ul>'
-        '<li><strong>Delibird’s Christmas & PokéDefense (v0.11.9–v0.11.11):</strong> New 5-world, 35-level tower defense mode with 18 evolving towers, a free 50-level Christmas Pass, a League-wide Christmas Hat, and The Great Blizzard endless leaderboard. <a href="/pokebonk/pokedefense/">Read the PokéDefense guide →</a></li>'
-        '<li><strong>Hoenn & four new maps (v0.11.0):</strong> Gen 3 Hoenn roster expansion (386 total Pokédex species across Kanto, Johto and Hoenn), four new maps, Season Pass and <strong>Clan Raids</strong>.</li>'
-        '<li><strong>Mythic Rifts & 15 new Relics (v0.11.0–v0.11.2):</strong> Rare Mythic Rifts let you choose from 4 risk-reward cards, alongside 15 new regular Relics (62 total). <a href="/pokebonk/relics-rifts/">Browse all 62 Relics →</a></li>'
-        '<li><strong>Lab & Build Plan QOL (v0.11.0–v0.11.11):</strong> White Flute moved to the Lab (5 toggleable levels), Wanted Pokémon (3 levels), Affinity (18 levels), up to 3 Relics in <a href="/pokebonk/build-codes/">PBB1 Build Codes</a>, Daily Reward claimable from any screen (v0.11.8), and Garden bed memory (v0.11.10).</li>'
+        '<li><strong>Day Care &amp; Rental revamp (v0.11.15–v0.11.26):</strong> Offline Friendship growth by the clock, Poffins (+40% favorite flavor / +20% other for 6 h), Cook controls, Egg parents &amp; Nest, Pokédex guest sorting, pause-screen fusion plan, Survival boss-fight autosave, and revamped <strong>Builds → Rental</strong> with 35 Strategist Path cosmetics. <a href="/pokebonk/season-5/#day-care">Day Care &amp; Strategist guide →</a></li>'
+        '<li><strong>Hoenn Treasures &amp; Sootopolis/Rayquaza tuning (v0.11.17–v0.11.21):</strong> Six new Hoenn Treasures wheels (3D frames, auras, 6 gems + 7th set gem), longer meteorite-crack window on Rayquaza, and wall/building collision fixes on Route 119, Whirl Grotto and Sootopolis City.</li>'
+        '<li><strong>Delibird’s Christmas &amp; PokéDefense (v0.11.9–v0.11.14):</strong> 5-world, 35-level tower defense mode with 18 evolving towers, 50-level free Christmas Pass, The Great Blizzard leaderboard, plus v0.11.13–v0.11.14 balance fixes for levels 1-6 &amp; 3-7 and a reload indicator. <a href="/pokebonk/pokedefense/">Read the PokéDefense guide →</a></li>'
+        '<li><strong>Hoenn 386, 4 new maps, 22 Megas &amp; Clan Raids (v0.11.0):</strong> Gen 3 Hoenn roster (386 total species), four new maps (all in Versus), 22 new Mega Evolutions + Primal Kyogre/Groudon, Tournament Lab and Clan Raids.</li>'
+        '<li><strong>Mythic Rifts, 15 new Relics &amp; Lab QOL (v0.11.0–v0.11.11):</strong> Mythic Rifts (4 risk-reward cards), 62 total Relics (<a href="/pokebonk/relics-rifts/">Relics database →</a>), White Flute moved to Lab, Wanted Pokémon, Affinity (18 levels) and up to 3 Relics in <a href="/pokebonk/build-codes/">PBB1 Build Codes</a>.</li>'
         '</ul>'
     )
 
