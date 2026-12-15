@@ -149,7 +149,7 @@ def extra_pages():
                 'PokéSurvivor has 442 moves across all 18 types, and 349 of them evolve into a stronger “+” version. '
                 'To evolve a move, level it to 5 and pick its matching passive stat card (Power, Vigor, Reflexes, Sprint, Armor, Magnet, Synthesis or Learning) so the golden evolution card appears.'
             ),
-            lead='<h2>Search all 442 moves and 349 evolutions</h2><p>Data: pokesurvivor.com moves list (442 moves, 349 evolvable, checked 12 December 2026). Filter by name, type, Physical, Special or Support category or evolvable status below.</p>' + _moves_table_html(),
+            lead='<h2>Search all 442 moves and 349 evolutions</h2><p>Data: pokesurvivor.com moves list (442 moves, 349 evolvable, checked 15 December 2026). Filter by name, type, Physical, Special or Support category or evolvable status below.</p>' + _moves_table_html(),
             parts=[
                 ('december-update', 'Card or TM?', '<p>Check how your partner learns the move. Level-up and egg moves appear on cards. For a tutor or TM move, check Kecleon’s catalog of 247 TMs.</p><p><strong>Missing from today’s stock?</strong> Buy any TM you want from the current selection first. For 50,000 coins, Kecleon replaces the selection with eight other TMs for your account only. Three swaps cost 150,000 coins and exhaust the daily limit. A swap does not guarantee the move you want. A dash in the evolution column means there is no golden recipe. Search “with Sprint” to see recipes that share a card.</p>'),
                 ('rules', 'How move evolutions work',
@@ -170,7 +170,8 @@ def extra_pages():
                      ['Sprint', 'Quick Attack, Surf, Flame Charge, Extreme Speed', 'High value before Judgment of Arceus'],
                      ['Armor', 'Substitute, Dive, Counter', 'Take after your first two damage moves are set'],
                  ]) + '<p>Pair two evolved moves on your strong side with ' + a('rifts/', 'rift bonds') + ' so both fire from a single slot, then add ' + a('items/', 'held items') + ' that fit your attack pattern.</p>'
-                    '<p><strong>December 13 balance &amp; damage tracking:</strong> <em>Wildbolt Storm</em> now fires up to 9 bolts (was 10), and <em>Thunderbolt</em> and <em>Hex</em> deal 15% less damage. The pause menu and end-of-run summary now show a <strong>“To Arceus”</strong> column with each move’s real damage dealt to Arceus (including broken moves), and F3 / pause totals exclude overkill.</p>'),
+                    '<p><strong>December 13 balance &amp; damage tracking:</strong> <em>Wildbolt Storm</em> now fires up to 9 bolts (was 10), and <em>Thunderbolt</em> and <em>Hex</em> deal 15% less damage. The pause menu and end-of-run summary now show a <strong>“To Arceus”</strong> column with each move’s real damage dealt to Arceus (including broken moves), and F3 / pause totals exclude overkill.</p>'
+                    '<p><strong>December 14 buff nerf:</strong> the damage buffs now add less. With full stacks, <em>Nasty Plot</em> and <em>Swords Dance</em> give ×1.42 at level 1 (was ×1.65), ×1.70 from level 3 (was ×2.09) and ×2.14 at max level (was ×2.78). <em>Dragon Dance</em> was cut by the same proportion (×1.35, ×1.59 and ×1.97; was ×1.55, ×1.92 and ×2.51) and still charges faster than Swords Dance. <em>Wildbolt Storm</em> had been dealing about 20 times a Thunder bolt (about 40 times evolved); each bolt now hits like Thunder with a slightly bigger radius, and the evolved move no longer adds bolts (9 at most).</p>'),
             ],
             sources=[],
             related=[('builds/', 'Physical, special and bond builds'), ('items/', 'All 24 held items and orbs'), ('rifts/', 'Rifts and bonds')],

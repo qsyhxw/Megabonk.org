@@ -44,12 +44,12 @@ NEW_PAGES = [
     dict(
         slug='builds',
         fmt='entry',
-        updated='2026-12-12',
-        patch='20261211.1',
-        tag='Builds & classes · Patch 20261211.1',
+        updated='2026-12-15',
+        patch='20261214.1',
+        tag='Builds & classes · Patch 20261214.1',
         title='D2 Survivors Builds & Best Classes: All 7 Hero Guides',
         h1='D2 Survivors Builds & Best Classes',
-        desc='Best D2 Survivors builds and class picks for Patch 20261211.1: all 7 classes compared with starting stats, life growth, evolutions, and Terror tier setups.',
+        desc='Best D2 Survivors builds and class picks for Patch 20261214.1: all 7 classes compared with starting stats, life growth, evolutions, and Terror tier setups.',
         image='druid-select',
         alt='D2 Survivors class selection screen showing the seven Diablo II hero classes',
         answer='For the smoothest climb from Normal into Terror tiers, start with Paladin (every drafted aura runs simultaneously), Assassin (Traps scale with weapon stats and clear off-screen), or Sorceress (Faster Cast Rate and Warmth shorten Blizzard, Meteor, Frozen Orb, and Hydra cooldowns). For deep Terror pushing, Barbarian (Throw/Lacerator or Berserk) and Paladin aura-stacking remain top endgame performers.',
@@ -122,6 +122,7 @@ NEW_PAGES = [
 <li><strong>Core skills:</strong> Bone Spear (Lv 18) → Bone Spirit (Lv 30) or Poison Nova (Lv 30), paired with Decrepify (Lv 24) to slow act bosses and Iron/Fire Golem. Stack Energy and caster jewels (+% Skill Damage and -% Enemy Resistance). Since Patch 20261209.1, Bone Wall and Lower Resist multiply bone and poison spells by +20% per level (just as Skeleton Mastery multiplies summons).</li>
 </ul>
 <p><strong>Using a second set on 20261211.1:</strong> Turn on <strong>AUTO SWAP</strong> in GAME OPTIONS (off by default) to automatically swap to weapon set II to cast lasting buffs and summons such as Battle Orders and golems. Allow at least one second after returning to your first set before another automatic swap. Check the camp tree for a class skill granted by gear. It counts as learned for modifiers, including the five-second wait skip on Static Field. Compare golem damage by type in the meter.</p>
+<p><strong>Patch 20261214.1 (14 December):</strong> Fire Blast, Wake of Fire and Wake of Inferno deal 20% more damage, and Blade Sentinel, Blade Fury and Blade Shield now grow with each other’s levels. The Necromancer’s Lure also draws uniques, as the Barbarian’s Grim Ward Lure does, and a class skill from an item’s +skill line no longer recharges faster than the same skill learned, so Grim Ward totems stop piling up. Claws of Thunder with Thunderclap no longer doubles its damage each time a finisher releases kept charges. The Act I Rogue can wear an Arrows quiver in her left hand, and she and the Iron Wolf now shoot while your hero moves. The damage meter also shows your hero’s peak damage per second for the run, and a click on weapon set I / II above the left skill button swaps weapons like W.</p>
 '''),
             ('mercenaries', 'Mercenaries and endgame tuning', '''
 <p>Mercenaries inherit their own gear, auras, and skills, and their kills count for your quests. A Desert Mercenary’s aura (Prayer, Defiance, Thorns, Might, Holy Freeze) applies around him and boosts nearby summons, while a Rogue Scout casts Inner Sight on shots to drop enemy defense.</p>
@@ -303,12 +304,12 @@ NEW_PAGES = [
     dict(
         slug='forge',
         fmt='entry',
-        updated='2026-12-12',
-        patch='20261211.1',
-        tag='Crafting & upgrades · Patch 20261211.1',
+        updated='2026-12-15',
+        patch='20261214.1',
+        tag='Crafting & upgrades · Patch 20261214.1',
         title="D2 Survivors Charsi's Forge: Temper, Hellforge, Upgrade & Imbue",
         h1="Charsi's Forge: Temper, Hellforge & Imbue Guide",
-        desc="Complete Charsi's Forge guide for D2 Survivors (Patch 20261211.1): Burning Essence of Terror drops, Temper chances & caps, Undo, Clean, Hellforge doubling, Upgrade, and Tools of the Trade Imbue.",
+        desc="Complete Charsi's Forge guide for D2 Survivors (Patch 20261214.1): Burning Essence of Terror drops, Temper chances & caps, Undo, Clean, Hellforge doubling, Upgrade, and Tools of the Trade Imbue.",
         image='character',
         alt='D2 Survivors character panel displaying equipped gear and stats',
         answer='Use Charsi’s Forge in camp to spend Burning Essence of Terror on Rare, Set, Unique, Runeword, and Crafted gear. Temper raises a random eligible stat by +40% of its rolled value (or +1 skill/aura level) up to 2× the item’s eligible lines (max 10). Once capped, run The Hellforge for a 70% chance to double every temper (up to 20)—and as of Patch 20261204.1, a 30% Hellforge brick no longer permanently locks the item; re-temper to cap and try again.',
@@ -324,6 +325,7 @@ NEW_PAGES = [
 <tr><td><strong>Upgrade</strong></td><td>Essences</td><td>Magic, Rare, Runeword, Crafted weapons &amp; armor</td><td>Upgrades base tier (Normal → Exceptional → Elite), keeping all lines and tempers. Uniques/Sets keep their own base.</td></tr>
 </tbody>
 </table></div>
+<p><strong>Patch 20261214.1 (14 December):</strong> the forge now counts a crafted item’s four single resistances as four lines, so tempers already on them raise Fire Resist only, and it tempers a runeword’s line summed with its base’s own magic as one line (Phoenix’s Enhanced Damage rises 40% of its total). Tools of the Trade can also put Knockback on crafted gloves.</p>
 <p><strong>How to open:</strong> Click Charsi in camp → <strong>Forge</strong>, then Shift-click an item in your inventory to place it on the anvil. Hover the item to see color-coded lines: <strong>orange</strong> = already tempered, <strong>blue</strong> = eligible, <strong>white</strong> = last tempered, <strong>grey</strong> = ineligible (Cannot Be Frozen, sockets, set green bonuses, socketed jewel lines, base weapon/armor damage or defense). Patch 20261207.1 also fixed online tempering lag/dropped Undo and highlighted runeword base-added lines (such as Phoenix’s Enhanced Damage on a Paladin shield).</p>
 '''),
             ('temper-odds', 'Temper caps, success rates, and average Essence cost', '''
