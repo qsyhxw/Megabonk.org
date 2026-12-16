@@ -283,30 +283,38 @@ def build_builds(data):
 
     # First-screen loadout cards (F2 requirement: .loadout before first H2 + >=8 real icons/images)
     # Weight badges are computed dynamically from data["runes"] to keep builds and calculator 100% in sync.
-    def calc_build_weight(core_runes):
+    def calc_build_weight(build_obj):
+        core_runes = build_obj["core_runes"]
         known = [(rn, runes_by_name[rn]["weight"]) for rn in core_runes if runes_by_name[rn]["weight"] is not None]
         unlisted = [rn for rn in core_runes if runes_by_name[rn]["weight"] is None]
-        total = sum(w for _, w in known)
-        if not known:
+        core_total = sum(w for _, w in known)
+        gem_weights = build_obj.get("gem_weights") or {}
+        gem_total = sum(int(v) for v in gem_weights.values())
+        full_total = core_total + gem_total
+        if not known and gem_total == 0:
             badge = f"No published weight ({len(unlisted)} unlisted)"
+        elif gem_total > 0:
+            gem_names = " + ".join(gem_weights.keys())
+            extra = f" ({len(unlisted)} unlisted)" if unlisted else ""
+            badge = f"Core: {core_total} · With {gem_names}: {full_total}{extra}"
         elif unlisted:
-            badge = f"{total} published weight ({len(unlisted)} unlisted)"
+            badge = f"{core_total} published weight ({len(unlisted)} unlisted)"
         else:
-            badge = f"{total} published weight"
-        return total, known, unlisted, badge
+            badge = f"{core_total} published weight"
+        return core_total, full_total, known, unlisted, badge
 
     loadout_cards = []
-    first_total, first_known, first_unlisted, _ = calc_build_weight(data["builds"][0]["core_runes"])
+    first_total, _, first_known, first_unlisted, _ = calc_build_weight(data["builds"][0])
     first_breakdown = ", ".join(f"{rn} +{w}" for rn, w in first_known)
     for b in data["builds"]:
-        b_total, _, _, b_badge = calc_build_weight(b["core_runes"])
+        b_core, b_full, _, _, b_badge = calc_build_weight(b)
         rune_chips = "".join(
             f'<span class="icon-badge">{icon_img(RUNE_ICONS[runes_by_name[rn]["id"]], "", 26)}<span>{escape(rn)}</span></span>'
             for rn in b["core_runes"]
         )
         gem_list = " · ".join(escape(x) for x in b["key_gems"])
         loadout_cards.append(
-            f'<div class="loadout" id="build-{b["id"]}" data-published-weight="{b_total}">'
+            f'<div class="loadout" id="build-{b["id"]}" data-published-weight="{b_core}" data-published-weight-with-gems="{b_full}">'
             f'<div class="loadout-head"><h3>{escape(b["name"])}</h3><span class="pill">{escape(b_badge)}</span></div>'
             f'<p><strong>Goal:</strong> {escape(b["goal"])}</p>'
             f'<div class="slot-row">{rune_chips}</div>'
@@ -368,7 +376,7 @@ def build_builds(data):
 
     <section id="weight-calc-sec">
       <h2>Interactive Rune Weight Calculator</h2>
-      <p>Tick the weighted runes and Silver Gem in your current run to sum your <strong>published Weight subtotal</strong> before picking up heavy gates like Pierce (+80), Burst (+80), or Destroyer (+180). Runes without a published weight card are excluded from this subtotal—do not assume unlisted runes have zero hidden weight.</p>
+      <p>Tick the weighted runes and Silver Gem in your current run to sum your <strong>published Weight subtotal</strong> before picking up heavy gates like Pierce (+80), Burst (+80), or Destroyer (+180). Runes without a published weight card are excluded from this subtotal—do not assume unlisted runes have zero hidden weight. Lightning uses 20 as its baseline (some early community guides list 25).</p>
       <div class="tool-box" id="weight-calc">
         <div class="calc-grid">{calc_boxes}</div>
         <div class="calc-tray" role="status" aria-live="polite">
@@ -444,7 +452,7 @@ def build_runes_tier(data):
     def tier_row_html(t, label_cls):
         chips = "".join(
             f'<a class="tier-chip" href="#rune-{r["id"]}">'
-            f'{icon_img(RUNE_ICONS[r["id"]], r["name"], 26)}<span>{escape(r["name"])}</span></a>'
+            f'{icon_img(RUNE_ICONS[r["id"]], "", 26)}<span>{escape(r["name"])}</span></a>'
             for r in tiers[t]
         )
         return f'<div class="tier-row {label_cls}"><div class="tier-label">{t}</div><div class="tier-items">{chips}</div></div>'
@@ -739,7 +747,7 @@ def build_bosses(data):
     )
 
     faqs = [
-        ("What happens if I enter The Sorbonne while carrying Scrolls?", "Entering The Sorbonne wipes any Scrolls still in your inventory and locks you out of the Secret Ending for that run. Always bank Scrolls on the Naples bookshelf before clearing your 5th combat stage."),
+        ("What happens if I enter The Sorbonne while carrying Scrolls?", "Entering The Sorbonne wipes any Scrolls still in your inventory and locks you out of the Secret Ending for that run. After defeating your 5th historical boss and picking up the 5th Scroll, stop in Naples to place all 5 Scrolls on the bookshelf and trigger \"Knowledge preserved!\" before taking the next combat exit into The Sorbonne."),
         ("Why did I not get a Scroll after choosing Forgive?", "Choosing Forgive drops a physical Scroll on the floor—it does not auto-collect. You must manually click the Scroll to pick it up before leaving the room."),
         ("How do you unlock Endless Mode in KORRIDOR?", "Clear 5 combat stages to enter The Sorbonne and defeat the final boss, Sloth. Winning opens Endless scaling (hard-capped at 10,000 bullets/sec since the 11 Dec patch) and leaderboard runs."),
     ]
@@ -774,12 +782,12 @@ def build_bosses(data):
       </ul>
       <ol>
         <li><strong>Unlock the Lisbon detour first:</strong> You need access to <strong>Wastes of Inab</strong> (Bernard of Clairvaux) through Lisbon to collect all 5 unique Scrolls. Use our <a href="/korridor/catacombs-map/">Catacombs Key Chain</a> if Lisbon is still locked.</li>
-        <li><strong>Pick Forgive and click the dropped Scroll:</strong> Walking past the Scroll leaves it behind—always click it manually.</li>
-        <li><strong>Deliver Scrolls to Naples:</strong> Stand behind the Bookshelf shopkeeper in <strong>Naples</strong> and place your collected Scrolls onto the shelf one by one.</li>
-        <li><strong>Confirm "Knowledge preserved!" before Stage 6:</strong> After placing the 5th Scroll, click the bookshelf again until <em>"Knowledge preserved!"</em> triggers. Patches on 30 Nov and 1 Dec enforce placing all Scrolls in the library before the Secret Ending can trigger.</li>
+        <li><strong>Follow a clean 5-boss route without repeating combat stages:</strong> Clear <strong>Anagni (1) → Cluny (2) → Toulouse (3) → Marseille (4)</strong>, then detour through <strong>Lisbon → Wastes of Inab (5)</strong> (so you reach all 5 distinct historical bosses before Stage 6).</li>
+        <li><strong>Pick Forgive and click every dropped Scroll:</strong> Walking past a Scroll leaves it behind—always click it manually on the ground.</li>
+        <li><strong>Bank Scrolls in Naples before taking the Sorbonne exit:</strong> After Marseille you can bank your first 4 Scrolls in Naples, or after clearing Inab (5th boss) walk from <strong>Antioch → Naples</strong>, place all 5 Scrolls on the bookshelf behind the shopkeeper, and click the shelf again until <em>"Knowledge preserved!"</em> triggers—<strong>before</strong> stepping through your next combat exit into The Sorbonne. Patches on 30 Nov and 1 Dec enforce placing all Scrolls in the library before the Secret Ending can trigger.</li>
       </ol>
       <div class="callout callout-danger">
-        <strong>Warning — Sorbonne wipes carried Scrolls:</strong> After clearing 5 combat stages in one run, the next combat exit forces you into The Sorbonne and deletes any unbanked Scrolls in your inventory. Store Scrolls in Naples as soon as you pass through after Marseille or Antioch.
+        <strong>Warning — Sorbonne wipes carried Scrolls:</strong> After clearing 5 combat stages in one run, the next combat exit forces you into The Sorbonne and deletes any unbanked Scrolls in your inventory. Always finish banking your 5th Scroll in Naples (via Antioch after Inab) and trigger <em>"Knowledge preserved!"</em> before entering another combat door.
       </div>
     </section>
 
@@ -847,7 +855,8 @@ def build_trust_and_404(data, email):
     </section>
     <section id="methodology">
       <h2>How Facts &amp; Patch Numbers Are Verified</h2>
-      <p>Game facts, pricing, platform details, and balance changes are verified against official Steam store listings, TinyToad's Steam patch notes (including the 11 December 2026 Week +3 Patch and 9 December 2026 roadmap), and cross-checked Steam Community gameplay guides and captures. Published values are updated when official patches alter rune stats, gem prices, or mechanics.</p>
+      <p>Game facts, pricing, platform details, and balance changes are verified against official Steam store listings, TinyToad's Steam patch notes (including the 11 December 2026 Week +3 Patch and 9 December 2026 roadmap), and cross-checked Steam Community gameplay guides. Published values are updated when official patches alter rune stats, gem prices, or mechanics.</p>
+      <p><strong>Visual assets:</strong> The hub hero image comes from the official Steam Store page for KORRIDOR (AppID 3739580). Inner-page gameplay screenshots and 64×64 HUD icons are cropped from public Steam Community gameplay captures of KORRIDOR and are used strictly for visual reference; common category icons are shared across related rune/gem rows where individual unique art is not separately isolated.</p>
     </section>
     <section id="disambiguation">
       <h2>Which KORRIDOR This Guide Covers</h2>

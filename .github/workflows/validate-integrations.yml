@@ -1,11 +1,11 @@
 name: Validate published integrations
-# 触发路径不包含 pages_list.txt；修改该文件时需同时改动下列路径中的文件才会运行本流程。
+# 触发路径覆盖页面、脚本、资源、配置及核心共享清单文件，防重建产物或登记文件漂移。
 on:
   push:
     branches: [main]
-    paths: ['**.html', '**.htm', 'scripts/**', 'assets/**', 'config/**', 'data/live-versions.json', 'data/ball-x-pit-pages.json', 'data/poke-isaac-pages.json', 'data/vampire-survivors-pages.json', 'data/brotato-*.json', 'data/pokebonk-*.json', 'data/azeroth-*.json', 'data/pokelit-*.json', 'data/pokerogue-*.json', 'data/soulstone-*.json', 'data/pokearena-2d-*.json', 'data/korridor-*.json', 'data/guide-images.json', 'data/game-seo.json', 'data/game-image-captions.json', '.github/workflows/validate-integrations.yml']
+    paths: ['**.html', '**.htm', 'scripts/**', 'assets/**', 'config/**', 'data/live-versions.json', 'data/ball-x-pit-pages.json', 'data/poke-isaac-pages.json', 'data/vampire-survivors-pages.json', 'data/brotato-*.json', 'data/pokebonk-*.json', 'data/azeroth-*.json', 'data/pokelit-*.json', 'data/pokerogue-*.json', 'data/soulstone-*.json', 'data/pokearena-2d-*.json', 'data/korridor-*.json', 'data/game-sections.json', 'data/content-dates.json', 'data/guide-images.json', 'data/game-seo.json', 'data/game-image-captions.json', 'pages_list.txt', 'sitemap.xml', 'ads.txt', '.github/workflows/validate-integrations.yml']
   pull_request:
-    paths: ['**.html', '**.htm', 'scripts/**', 'assets/**', 'config/**', 'data/live-versions.json', 'data/ball-x-pit-pages.json', 'data/poke-isaac-pages.json', 'data/vampire-survivors-pages.json', 'data/brotato-*.json', 'data/pokebonk-*.json', 'data/azeroth-*.json', 'data/pokelit-*.json', 'data/pokerogue-*.json', 'data/soulstone-*.json', 'data/pokearena-2d-*.json', 'data/korridor-*.json', 'data/guide-images.json', 'data/game-seo.json', 'data/game-image-captions.json', '.github/workflows/validate-integrations.yml']
+    paths: ['**.html', '**.htm', 'scripts/**', 'assets/**', 'config/**', 'data/live-versions.json', 'data/ball-x-pit-pages.json', 'data/poke-isaac-pages.json', 'data/vampire-survivors-pages.json', 'data/brotato-*.json', 'data/pokebonk-*.json', 'data/azeroth-*.json', 'data/pokelit-*.json', 'data/pokerogue-*.json', 'data/soulstone-*.json', 'data/pokearena-2d-*.json', 'data/korridor-*.json', 'data/game-sections.json', 'data/content-dates.json', 'data/guide-images.json', 'data/game-seo.json', 'data/game-image-captions.json', 'pages_list.txt', 'sitemap.xml', 'ads.txt', '.github/workflows/validate-integrations.yml']
 permissions:
   contents: read
 jobs:
@@ -172,6 +172,7 @@ jobs:
         if: always()
         run: |
           python scripts/build_korridor.py
+          git diff --exit-code -- korridor/ data/korridor-data.json data/korridor-pages.json data/game-seo.json data/content-dates.json pages_list.txt
           python scripts/register_page.py . korridor --check
           python scripts/content_gate.py --theme . korridor
           python scripts/content_gate.py . korridor/index.html korridor/builds/index.html korridor/runes-tier-list/index.html korridor/catacombs-map/index.html korridor/bosses-scrolls-ending/index.html

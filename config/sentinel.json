@@ -736,8 +736,8 @@
       "name": "KORRIDOR Steam announcements & patch notes",
       "type": "steam_news",
       "appid": 3739580,
-      "title_match": "^(?!.*(% off|\\bsale\\b|soundtrack|\\bost\\b|vinyl|merch|wishlist|steam next fest|nominat|steam awards|labor of love)).*",
-      "note": "Notify only (KOR-S1). Tracks TinyToad patch notes, rune/gem balance changes, Weight/fire-rate caps, catacomb unlocks, Steam Deck fixes and the Jan 2027 platform ports announcement. Verify changes before updating data/korridor-data.json and rebuilding /korridor/.",
+      "title_match": "^(?=.*\\b(patch|hotfix|balance|optimi[sz]\\w*|bugfix|roadmap|ports?|platform|update|content|nerf|buff|fix(?:es)?)\\b).*|^(?!.*(% off|\\bsale\\b|soundtrack|\\bost\\b|\\bvinyl\\b|\\bmerch\\b|wishlist|steam next fest|nominat|steam awards|labor of love)).*",
+      "note": "Notify only (KOR-S1). Keeps mixed patch/balance/optimization/roadmap/ports posts even if combined with Winter Sale or OST, while excluding pure discount, merch, soundtrack or award posts. Verify changes before updating data/korridor-data.json and rebuilding /korridor/.",
       "affected": [
         "/korridor/ (hub status, meta snapshot, platforms & 2027 roadmap)",
         "/korridor/builds/ (loadouts, Weight calculator & Bullet Noise rules)",

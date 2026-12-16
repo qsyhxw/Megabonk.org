@@ -111,6 +111,31 @@
       });
     }
     applyRunes();
+
+    function revealRuneByHash(hash) {
+      if (!hash || hash.indexOf("#rune-") !== 0) return;
+      var target = document.getElementById(hash.slice(1));
+      if (!target || !runeTable.contains(target)) return;
+      if (target.hidden) {
+        if (rSearch) rSearch.value = "";
+        if (rArea) rArea.value = "all";
+        if (rTier) rTier.value = "all";
+        applyRunes();
+      }
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    Array.prototype.slice.call(document.querySelectorAll('a.tier-chip[href^="#rune-"]')).forEach(function (a) {
+      a.addEventListener("click", function () {
+        revealRuneByHash(a.getAttribute("href"));
+      });
+    });
+    window.addEventListener("hashchange", function () {
+      revealRuneByHash(window.location.hash);
+    });
+    if (window.location.hash && window.location.hash.indexOf("#rune-") === 0) {
+      revealRuneByHash(window.location.hash);
+    }
   }
 
   // 3. All 35 Unique Gems Shop Filter (/korridor/runes-tier-list/#unique-gems)
