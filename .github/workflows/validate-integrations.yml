@@ -3,9 +3,9 @@ name: Validate published integrations
 on:
   push:
     branches: [main]
-    paths: ['**.html', '**.htm', 'scripts/**', 'assets/**', 'config/**', 'data/live-versions.json', 'data/ball-x-pit-pages.json', 'data/poke-isaac-pages.json', 'data/vampire-survivors-pages.json', 'data/brotato-*.json', 'data/pokebonk-*.json', 'data/azeroth-*.json', 'data/pokelit-*.json', 'data/pokerogue-*.json', 'data/soulstone-*.json', 'data/pokearena-2d-*.json', 'data/guide-images.json', 'data/game-seo.json', 'data/game-image-captions.json', '.github/workflows/validate-integrations.yml']
+    paths: ['**.html', '**.htm', 'scripts/**', 'assets/**', 'config/**', 'data/live-versions.json', 'data/ball-x-pit-pages.json', 'data/poke-isaac-pages.json', 'data/vampire-survivors-pages.json', 'data/brotato-*.json', 'data/pokebonk-*.json', 'data/azeroth-*.json', 'data/pokelit-*.json', 'data/pokerogue-*.json', 'data/soulstone-*.json', 'data/pokearena-2d-*.json', 'data/korridor-*.json', 'data/guide-images.json', 'data/game-seo.json', 'data/game-image-captions.json', '.github/workflows/validate-integrations.yml']
   pull_request:
-    paths: ['**.html', '**.htm', 'scripts/**', 'assets/**', 'config/**', 'data/live-versions.json', 'data/ball-x-pit-pages.json', 'data/poke-isaac-pages.json', 'data/vampire-survivors-pages.json', 'data/brotato-*.json', 'data/pokebonk-*.json', 'data/azeroth-*.json', 'data/pokelit-*.json', 'data/pokerogue-*.json', 'data/soulstone-*.json', 'data/pokearena-2d-*.json', 'data/guide-images.json', 'data/game-seo.json', 'data/game-image-captions.json', '.github/workflows/validate-integrations.yml']
+    paths: ['**.html', '**.htm', 'scripts/**', 'assets/**', 'config/**', 'data/live-versions.json', 'data/ball-x-pit-pages.json', 'data/poke-isaac-pages.json', 'data/vampire-survivors-pages.json', 'data/brotato-*.json', 'data/pokebonk-*.json', 'data/azeroth-*.json', 'data/pokelit-*.json', 'data/pokerogue-*.json', 'data/soulstone-*.json', 'data/pokearena-2d-*.json', 'data/korridor-*.json', 'data/guide-images.json', 'data/game-seo.json', 'data/game-image-captions.json', '.github/workflows/validate-integrations.yml']
 permissions:
   contents: read
 jobs:
@@ -167,6 +167,14 @@ jobs:
         id: s29
         if: always()
         run: python scripts/build_mythic_survivors.py
+      - name: Rebuild KORRIDOR guides
+        id: s29b
+        if: always()
+        run: |
+          python scripts/build_korridor.py
+          python scripts/register_page.py . korridor --check
+          python scripts/content_gate.py --theme . korridor
+          python scripts/content_gate.py . korridor/index.html korridor/builds/index.html korridor/runes-tier-list/index.html korridor/catacombs-map/index.html korridor/bosses-scrolls-ending/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()
