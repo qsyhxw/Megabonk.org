@@ -1,7 +1,7 @@
 {
   "site": "megabonk.org",
   "label": "auto-sentinel",
-  "_scope": "Sections without their own sync workflow. Megabonk (update-patch-notes / player-count / leaderboard / wiki entities), PokeBonk (sync-pokebonk) and Azeroth Survivors (sync-azeroth) are already covered and intentionally absent. Midgard client, Mythic iOS and Spires desktop/browser versions moved to sync-live-versions (AUTO_SYNC) on 2026-11-13. PokéSurvivor changelog and guides added 2026-11-16 (S1/S2, notify only; structured rules AUTO_SYNC in sync-poke-survivor).",
+  "_scope": "Sections without their own sync workflow. Megabonk (update-patch-notes / player-count / leaderboard / wiki entities), PokeBonk (sync-pokebonk) and Azeroth Survivors (sync-azeroth) are already covered and intentionally absent. Mythic iOS and Spires desktop/browser versions moved to sync-live-versions (AUTO_SYNC) on 2026-11-13; Midgard Survivors closed on 2026-12-15 at the copyright holder's request, so midgard-client AUTO_SYNC was retired and midgard-survivors-news was replaced by midgard-survivors-host. PokéSurvivor changelog and guides added 2026-11-16 (S1/S2, notify only; structured rules AUTO_SYNC in sync-poke-survivor).",
   "sources": [
     {
       "id": "ball-x-pit-steam",
@@ -589,21 +589,18 @@
       ]
     },
     {
-      "id": "midgard-survivors-news",
-      "name": "Midgard Survivors official patch notes (newest entry)",
-      "type": "page_hash",
-      "url": "https://midgardsurvivors.com/news/",
-      "extract": "<article[^>]*>(.*?)</article>",
-      "min_chars": 300,
-      "note": "Client version label on /midgard-survivors/ is synced by sync-live-versions.yml; check this patch note for balance, new classes, modes, maps, equipment, platform or co-op changes.",
+      "id": "midgard-survivors-host",
+      "name": "Midgard Survivors official host status & closure notice",
+      "type": "host_status",
+      "url": "https://midgardsurvivors.com/",
+      "note": "Notify only. Midgard Survivors closed on 2026-12-15 at the copyright holder's request (/news/, /play/ and /build/ redirect to the closure notice). Tracks whether the domain goes offline, redirects elsewhere or posts a new notice.",
       "affected": [
-        "new class / balance / pacts / Plagiarism → /midgard-survivors/builds/",
-        "equipment / sets / cards / Altair / Star Potential → /midgard-survivors/equipment/",
-        "Endless Tower / Tower of Hel / Horde Mode / MVP Rush / Hell 16 → /midgard-survivors/endless-tower/",
-        "Android / iOS / browser play → /midgard-survivors/android/",
-        "Mac / macOS → /midgard-survivors/mac/",
-        "co-op / Prontera / Payon / Izlude / cloud saves / account email → /midgard-survivors/co-op/",
-        "downloads / languages / major update summary → /midgard-survivors/ (hub, FAQ & footer)"
+        "/midgard-survivors/ (closure status, FAQ & footer)",
+        "/midgard-survivors/android/",
+        "/midgard-survivors/co-op/",
+        "/midgard-survivors/about/",
+        "data/midgard-survivors-pages.json",
+        "scripts/build_midgard_survivors.py"
       ]
     },
     {

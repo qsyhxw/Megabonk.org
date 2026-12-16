@@ -1,22 +1,28 @@
-"""Midgard Survivors guides, updated 2026-12-14 for Patch 0.3.7.3. No game client hosted."""
+"""Midgard Survivors guides, updated 2026-12-16 for the 2026-12-15 official closure (archived at Patch 0.3.7.3). No game client hosted."""
 from pathlib import Path
 from html import escape
 from site_analytics import write_html
 from midgard_design import adapt
 from build_pokebonk import table
-from live_versions import value, when
 
 ROOT = Path(__file__).resolve().parents[1]
 P = '/midgard-survivors/'
 ITCH = 'https://nearq.itch.io/midgard-survivors'
 OFFICIAL = 'https://midgardsurvivors.com/'
-WEB_PLAY = 'https://midgardsurvivors.com/play/'
-UPDATED = '14 December 2026'
-PATCH = 'Patch 0.3.7.3'
+UPDATED = '16 December 2026'
+PATCH = 'Closed 15 Dec 2026 · Archived at Patch 0.3.7.3'
 
 
 def link(url, text):
     return f'<a href="{url}" target="_blank" rel="noopener noreferrer">{text} ↗</a>'
+
+
+CLOSURE_BANNER = (
+    '<p class="closure-banner"><strong>Project closed (15 December 2026):</strong> '
+    'Midgard Survivors was closed at the request of the copyright holder — development has ended and the game is no longer distributed '
+    f'({link(OFFICIAL, "official closure notice")}). '
+    'Any copy hosted on third-party websites is unofficial. This guide remains here as a Patch 0.3.7.3 reference archive.</p>'
+)
 
 
 IMAGES = {
@@ -95,10 +101,12 @@ def render(slug, title, description, answer, sections, fmt='guide', og_stem='fie
     toc = ''.join(f'<a href="#{key}">{heading}</a>' for key, heading, _ in sections)
     content = ''.join(f'<section id="{key}"><h2>{heading}</h2>{body}</section>' for key, heading, body in sections)
     related = ''.join(f'<li><a href="{P + s}">{label}</a></li>' for s, label in TASKS if s != slug)
+    banner = CLOSURE_BANNER if slug else ''
     body = (
         f'<header class="article-head"><p>NEARQ · RAGNAROK FAN GAME</p>'
         f'<h1>{escape(title)}</h1>'
         f'<div class="answer"><p>{answer}</p></div>'
+        f'{banner}'
         f'<p class="byline">Megabonk.org · Updated {UPDATED} · {PATCH}</p></header>'
         f'<div class="article-layout"><nav class="toc" aria-label="On this page">{toc}</nav>'
         f'<article class="prose">{content}'
@@ -113,12 +121,12 @@ def render(slug, title, description, answer, sections, fmt='guide', og_stem='fie
 
 def build():
     # 1. HUB HOME (TDK/H1/canonical preserved)
-    downloads = table(['Device', 'Recommended option', 'Update & setup notes'], [
-        ['Windows (64-bit)', 'Windows ZIP (~610 MB)', 'Windows 10/11. Unzip and play with no installer; patches download automatically on launch.'],
-        ['Android', 'Vulkan APK (or OpenGL APK)', 'Start with Vulkan. If it shows a black screen or closes on launch, install OpenGL over it to keep progress.'],
-        ['iPhone / iPad / Web', 'Official browser version', 'Play directly in Safari or a modern browser at midgardsurvivors.com/play/ (runs C++ combat since v0.2.14).'],
-        ['macOS', 'itch.io app or Mac ZIP (alpha)', 'Use the itch.io app to avoid Gatekeeper warnings. Apple Silicon supports OpenGL or Metal in Options > Renderer.'],
-        ['Linux / Steam Deck', 'Linux ZIP (alpha)', 'Early alpha build; not sold on Steam. Add the unzipped executable as a non-Steam game on Steam Deck.'],
+    downloads = table(['Device', 'Pre-closure build (archived)', 'Status after 15 Dec 2026'], [
+        ['Windows (64-bit)', 'Windows ZIP', 'Official distribution ended on 15 Dec 2026; do not download unofficial mirrors or re-uploads from third-party sites.'],
+        ['Android', 'Vulkan APK / OpenGL APK', 'Official distribution ended on 15 Dec 2026; avoid third-party APK re-uploads. Existing installs can still use our archived renderer notes.'],
+        ['iPhone / iPad / Web', 'midgardsurvivors.com/play/', 'Closed — midgardsurvivors.com/play/ now redirects to the official closure notice on midgardsurvivors.com.'],
+        ['macOS', 'Mac ZIP / itch.io app (alpha)', 'Official distribution ended on 15 Dec 2026; do not run xattr workarounds on unofficial third-party copies.'],
+        ['Linux / Steam Deck', 'Linux ZIP (alpha)', 'Official distribution ended on 15 Dec 2026; the game was never released on Steam.'],
     ])
     identity_table = table(['Project name', 'Developer / platform', 'Covered here?'], [
         ['Midgard Survivors (formerly Ragnarok Survivors)', 'nearQ / Pawgres Studios (itch.io & midgardsurvivors.com)', 'Yes — renamed from Ragnarok Survivors in October 2026.'],
@@ -129,24 +137,24 @@ def build():
     render(
         '',
         'Midgard Survivors Download & Getting Started',
-        'Find nearQ’s Midgard Survivors, choose a platform download, learn the controls and find Android, Mac, equipment and co-op help.',
-        'Download Midgard Survivors for Windows, Android, Mac or Linux, or play in Safari on iPhone and iPad. If your old Tower build is greyed out, save a fresh Lv 80+ build. The Endless finale moved to 30:00 in 0.3.6 and older builds retired.',
+        'Official closure notice (15 December 2026) for nearQ’s Midgard Survivors, why downloads and browser play stopped, and archived Patch 0.3.7.3 guides.',
+        'Midgard Survivors closed on 15 December 2026 at the request of the copyright holder — development has ended and the game is no longer distributed. The browser version (midgardsurvivors.com/play/) and patch notes now redirect to the official closure notice; our Patch 0.3.7.3 builds, equipment and Endless Tower guides remain here as a reference archive.',
         [
-            ('download', 'Choose your platform',
-             f'<p>{link(ITCH, "Download on nearQ’s itch.io page")} · {link(WEB_PLAY, "Play in browser (iOS Safari / Web)")}</p>'
+            ('download', 'Closure status & archived platform details',
+             f'<div class="closure-banner"><strong>Official closure notice (15 December 2026):</strong> On {link(OFFICIAL, "midgardsurvivors.com")}, nearQ announced that Midgard Survivors closed on 15 December 2026 at the request of the copyright holder. Development has ended, the game is no longer distributed, and <code>/play/</code>, <code>/news/</code> and <code>/build/</code> all redirect to the closure statement (contact: <code>contact@midgardsurvivors.com</code>). The developer explicitly warns that <em>any copy of the game found on other websites is unofficial and has nothing to do with them</em>.</div>'
              f'{downloads}'
-             f'<p>Current client version in the update manifest: <strong>{value("midgard-client")}</strong> (recorded {when("midgard-client")}). '
-             f'Supported interface languages: English, Español, Português (BR), Русский, Deutsch, 繁體中文, Français, ไทย and 日本語 (switch in Options).</p>'
-             f'<p>{link(OFFICIAL + "news/", "Patches 0.3.7.2 &amp; 0.3.7.3 (13 Dec 2026)")} stop “N s of your damage” legendaries from self-compounding in MVP Rush or double-counting boss frailties, turn Blessing, Increase AGI, Improve Concentration, Ninja Aura, Lullaby and Tarot Card of Fate into passives (no active skill slot needed), add A Poem of Bragi EX and Assassin Cross of Sunset EX, boost Hell (+2%/level) and Oath (+1%/point) EXP, soften Horde orders/attacks to ×0.90 of original damage and raise mobile Horde FPS.</p>'
-             f'<p>Major update &amp; seasonal note: Patches 0.3.0–0.3.5 (<em>The Wild Hunt</em>) added Druid → Karnos, Horde Mode, MVP Rush, Hell 16 (Eyes of Odin), ★5 Card awakening and Payon/Izlude towns alongside the Christmas Update (December 1 to January 6). Patch 0.3.5 moved solo monster AI/paths/burns/loot into native code for higher FPS, added Dark Mode (Options → Graphics → Interface or Esc pause menu), Merchant Cart Decoration (8 classic designs), 1,000-slot Kafra storage, Aruna’s Temple god exclusions, uncapped attributes for skills, +300% Punish, Pact of the Halo and Horde Mode changes (Hell 15 unlock, zeny ×0.5).</p>'
+             '<p>Final public update manifest version recorded before closure: <strong>0.3.7.5</strong> (guides below are archived at <strong>Patch 0.3.7.3</strong>, reviewed 14 December 2026; automatic version syncing has been retired). '
+             'Before closure, the client supported English, Español, Português (BR), Русский, Deutsch, 繁體中文, Français, ไทย and 日本語.</p>'
+             '<p><strong>Archived final patch summary (Patches 0.3.7.2 &amp; 0.3.7.3, 13 Dec 2026):</strong> stopped “N s of your damage” legendaries from self-compounding in MVP Rush or double-counting boss frailties, turned Blessing, Increase AGI, Improve Concentration, Ninja Aura, Lullaby and Tarot Card of Fate into passives, added A Poem of Bragi EX and Assassin Cross of Sunset EX, boosted Hell (+2%/level) and Oath (+1%/point) EXP, softened Horde orders/attacks to ×0.90 of original damage and raised mobile Horde FPS.</p>'
+             '<p><strong>Earlier major updates (Patches 0.3.0–0.3.5, <em>The Wild Hunt</em>):</strong> added Druid → Karnos, Horde Mode, MVP Rush, Hell 16 (Eyes of Odin), ★5 Card awakening, Payon/Izlude towns, native-code solo monster AI/loot, Dark Mode, Merchant Cart Decorations, 1,000-slot Kafra storage, Aruna’s Temple god exclusions, uncapped attributes for skills, +300% Punish and Pact of the Halo.</p>'
              + image('field', eager=True)),
-            ('safe', 'Is Midgard Survivors safe? Antivirus & crash fixes',
-             '<p><strong>Yes — Windows Defender, SmartScreen and Avast warnings are unsigned-executable false positives.</strong> '
-             'Midgard Survivors is a free non-commercial Godot fan project without a paid code-signing certificate, so Windows flags new builds until reputation builds up.</p>'
+            ('safe', 'Is Midgard Survivors safe? Unofficial copies & archived antivirus notes',
+             '<p><strong>Avoid third-party download mirrors after the 15 December 2026 closure.</strong> '
+             f'The official notice on {link(OFFICIAL, "midgardsurvivors.com")} states that the game is no longer distributed and warns that <em>any copy you find on other websites is unofficial</em>. Do not run executables or APKs uploaded by third-party mirror sites.</p>'
+             '<p><strong>Archived note for existing official installs:</strong> while the project was active, Windows Defender, SmartScreen and Avast frequently flagged the free Godot client as an unsigned-executable false positive because it did not carry a paid code-signing certificate.</p>'
              '<ul>'
-             '<li><strong>Windows SmartScreen:</strong> click <em>More info</em> → <em>Run anyway</em> (only on files downloaded directly from nearQ’s itch.io or midgardsurvivors.com).</li>'
-             '<li><strong>Avast / AVG quarantine or blocked updates:</strong> restore the file and add an exclusion for the game folder so automatic patches can download.</li>'
-             '<li><strong>Windows crash on startup:</strong> if a corrupted shader cache closes the client on every renderer, run the bundled <code>Midgard Survivors (repair graphics cache)</code> launcher next to the executable; saves and settings stay intact.</li>'
+             '<li><strong>SmartScreen / Avast (existing official copies only):</strong> only ever trust files originally obtained directly from nearQ before closure — never bypass SmartScreen for third-party repacks.</li>'
+             '<li><strong>Windows crash on startup:</strong> if an existing install has a corrupted shader cache that closes on every renderer, run the bundled <code>Midgard Survivors (repair graphics cache)</code> launcher next to the executable; local saves and settings stay intact.</li>'
              '</ul>'),
             ('start', 'Start a first run & core controls',
              '<ol>'
@@ -218,7 +226,7 @@ def build():
              '<li><strong>Check «Status at start» before a run (v0.3.5):</strong> in Prontera, run setup, Build Manager or Character (<strong>C</strong>), click <strong>Status at start</strong> inside a class’s Bonus summary to inspect exact Lv 1 stats (move speed/cap, cooldown, area, duration) with gear, cards, dishes, pet and pacts applied. Build Manager also adds a per-slot storage search and displays each class’s Class Rule chip.</li>'
              '<li><strong>Exclude unwanted gods at Aruna’s Temple (v0.3.5):</strong> from Temple Lv III, mark Eir, Skaði or Víðarr <strong>Out of the draw</strong> per class (saved with builds; party leader’s choice rules in co-op) so Preferred/Favored gods appear more often.</li>'
              '<li><strong>Set Upgrade Priority &amp; Pacts per 2nd job:</strong> use the <em>Hide banished</em> toggle, type priority ranks directly, and separate tabs per 2nd job for <em>Upgrade priority</em>, <em>Banishes</em> and Gray’s pacts. PC UI scale supports 70%/60%, and Dark Mode toggles instantly in <em>Options → Graphics → Interface</em> or the Esc pause menu.</li>'
-             '<li><strong>Benchmark &amp; share builds in all 9 languages:</strong> test in the Training Ground Lab (save up to 20 DPS reports) and click <em>Export build</em> to generate a shareable link or PDF on midgardsurvivors.com/build/ (v0.3.5 gives Pet and Pacts dedicated sections).</li>'
+             '<li><strong>Training Ground &amp; archived build links:</strong> you can still test locally in the Training Ground Lab (saving up to 20 DPS reports) on an existing client, but the online build-share page (<code>midgardsurvivors.com/build/</code>) now redirects to the 15 December 2026 closure notice.</li>'
              '</ol>'
              + image('priest')),
             ('tier-note', 'Why there is no fixed S/A/B tier list yet',
@@ -350,38 +358,29 @@ def build():
     )
 
     # 5. ANDROID & IOS (UPDATE, TDK/H1/canonical preserved)
-    android_symptoms = table(['What happens', 'Next action'], [
-        ['The game launches normally', 'Keep the working renderer (Vulkan gives the best graphics and performance on most phones).'],
-        ['Vulkan opens to a black screen or closes immediately', 'Install the OpenGL APK directly over the existing installation — your progress is kept.'],
-        ['Android refuses to install the APK', 'Check free storage (~610 MB+), confirm the file came from nearQ’s itch.io page and enable install from unknown sources for your browser/file manager.'],
-        ['Storage taps equip/sell by mistake or feel sticky', 'Update to Patch 0.3.7.3 — wider phone scrollbars, tap-slider trading («How many?» + All), single-view Build Manager, native-code FPS and 60-body mobile Horde cap are included.'],
-        ['Playing on iPhone or iPad', 'Do not search for an IPA/APK. Open midgardsurvivors.com/play/ in Safari — v0.3.0 reduced crashes/stutter and added sound in silent mode.'],
+    android_symptoms = table(['What happens', 'Archived guidance (pre-closure installs)'], [
+        ['Looking for a new Android APK or iOS play link', 'Official distribution and browser play ended on 15 Dec 2026 at the copyright holder’s request; midgardsurvivors.com/play/ now redirects to the closure notice. Avoid third-party APK/IPA mirrors.'],
+        ['Existing install launches normally', 'Keep the working renderer (Vulkan gave the best performance on most phones).'],
+        ['Vulkan opens to a black screen or closes immediately', 'Historically fixed by installing the official OpenGL APK over Vulkan to preserve local saves — do not install unverified third-party APK re-uploads.'],
+        ['Playing on iPhone or iPad', 'No longer available — the official Safari web version at midgardsurvivors.com/play/ was closed on 15 Dec 2026 and redirects to the closure notice.'],
     ])
     render(
         'android/',
         'Midgard Survivors Android — Vulkan or OpenGL?',
-        'Choose the Midgard Survivors Android APK and follow symptom-specific checks for a black screen, launch crash or installation failure.',
-        'Install nearQ’s Vulkan APK first for the best performance. If your phone shows a black screen or closes immediately (common on some Xiaomi and Mali GPUs), install the OpenGL APK directly over it to keep your progress. On iPhone and iPad, play the official Safari web version instead.',
+        'Closure status for Midgard Survivors Android APKs and iOS Safari web play (ended 15 December 2026), plus archived Vulkan vs OpenGL troubleshooting.',
+        'Midgard Survivors closed on 15 December 2026 at the copyright holder’s request: official APK distribution has ended and the iOS Safari browser version (midgardsurvivors.com/play/) now redirects to the closure notice. Do not download unofficial APKs or IPAs from third-party sites; the Vulkan vs OpenGL notes below are kept as an archive for existing installs.',
         [
-            ('choose', 'Choose an Android build (or iOS Safari)',
-             f'<p>{link(ITCH, "Download Android APKs from nearQ on itch.io")} · {link(WEB_PLAY, "Play on iPhone / iPad Safari")}</p>'
-             '<p>Both Android APKs contain the same game, C++ combat engine (since v0.2.13) and save data. Pick by launch behavior:</p>'
+            ('choose', 'Android & iOS status after closure (15 Dec 2026)',
+             f'<p>See the {link(OFFICIAL, "official closure notice on midgardsurvivors.com")} — both official distribution and the iOS/Web browser version ended on 15 December 2026. The table below summarizes the archived Android renderer notes for players who already had an official copy installed:</p>'
              + android_symptoms
              + image('field', eager=True)),
-            ('black-screen', 'Fix black screen or launch crash on Android',
-             '<ol>'
-             '<li>Confirm you downloaded <code>MidgardSurvivors_vulkan.apk</code> from nearQ’s itch.io listing and check the current client version (v0.3.7.3).</li>'
-             '<li>Close the game completely without uninstalling it.</li>'
-             '<li>Download <code>MidgardSurvivors_opengl.apk</code> and install it <strong>over</strong> the existing app so Android keeps your local save directory.</li>'
-             '<li>Launch the game and check whether Prontera and the controls load cleanly.</li>'
-             '</ol>'
-             '<p>Mobile data &amp; controls: since v0.2.9 the Android client no longer re-downloads news every 3 minutes, and the free joystick scales from <strong>80% to 220%</strong> in Options. Patch 0.3.5 adds native-code monster/loot performance, Dark Mode, wider phone scrollbars, tap-to-trade quantity sliders (with an <em>All</em> button, no keyboard needed) and fixed resumed runs that preserve «+N this run» Star Crumbs/coins if your phone drops the app.</p>'),
-            ('progress', 'Keep progress & avoid cloud-save version warnings',
-             '<p>Installing OpenGL over Vulkan preserves local progress. Avoid uninstalling a working copy unless you have already signed into a <strong>Cloud Save account</strong> (see the <a href="/midgard-survivors/co-op/#save">Co-op &amp; cloud save guide</a> for backup recovery).</p>'
-             '<p><strong>Important for older APKs (v0.3.4–0.3.7):</strong> do not open a newer cloud save on an outdated 0.2.x Android install, and note that <strong>12 hours after any update reaches your platform</strong>, older versions stop uploading cloud saves, trading, joining World Boss or submitting rankings until you update to v0.3.7.3 (v0.3.5+ explicitly displays <em>«Update the game to save to the cloud»</em>). In v0.3.7.3, Horde Mode on phones, tablets and iOS Safari also caps simultaneous enemy bodies at <strong>60 solo / 75 in a party</strong> (was 90 / 110), packing more monsters, HP, kills and rewards into each body for smoother FPS.</p>'),
-            ('ios', 'iPhone and iPad browser version',
-             f'<p>iOS users can play directly in Safari at {link(WEB_PLAY, "midgardsurvivors.com/play/")}. Patch 0.2.14 brought native C++ combat (2.3×–2.8× faster per hit), and Patch 0.3.0 further cut crashes and stutter while enabling sound even when your device is in silent mode.</p>'
-             '<p>For unresolved mobile bugs, send your phone model, Android/iOS version, renderer (Vulkan/OpenGL/Safari) and client version through the in-game feedback menu (F8 on PC) or the Discord linked on itch.io.</p>'),
+            ('black-screen', 'Archived note: black screen or launch crash on Android',
+             '<p>Before closure, nearQ shipped two Android builds (<code>MidgardSurvivors_vulkan.apk</code> and <code>MidgardSurvivors_opengl.apk</code>) with the same C++ combat engine and save format. On some Xiaomi and Mali GPUs where Vulkan opened to a black screen, installing the official OpenGL APK over the existing app kept the local save directory intact. Because official distribution has ended, do not attempt this with unofficial third-party APK downloads.</p>'
+             '<p>Archived mobile features (through Patch 0.3.7.3): the free joystick scaled from <strong>80% to 220%</strong> in Options, Patch 0.3.5 added native-code performance, Dark Mode, wider phone scrollbars and tap-to-trade sliders, and Patch 0.3.7.3 capped mobile Horde Mode at <strong>60 solo / 75 party</strong> simultaneous bodies for smoother FPS.</p>'),
+            ('progress', 'Local progress & cloud-save status',
+             '<p>Avoid uninstalling a working offline copy if you want to keep your local save directory on your device, as official online services and cloud-save updates are no longer actively maintained after the 15 December 2026 closure (see the <a href="/midgard-survivors/co-op/#save">archived co-op &amp; cloud save notes</a>).</p>'),
+            ('ios', 'iPhone and iPad browser version (closed)',
+             f'<p>The official Safari browser version previously hosted at <code>midgardsurvivors.com/play/</code> closed on 15 December 2026 and now redirects to the {link(OFFICIAL, "closure notice on midgardsurvivors.com")}. There is no official App Store app or IPA release; avoid unofficial third-party sites claiming to host the game.</p>'),
         ],
         fmt='platform',
         og_stem='field',
@@ -391,62 +390,62 @@ def build():
     render(
         'mac/',
         'Midgard Survivors Mac — “App Is Damaged” Help',
-        'Find the Mac alpha, compare itch.io app installation with the developer’s reported damaged-app workaround, and check how Mac updates work.',
-        'Install the Mac build through the itch.io desktop app so it opens without Gatekeeper warnings. If you downloaded the ZIP in a browser and macOS says “Midgard Survivors is damaged,” move the app to Applications and run the xattr command below in Terminal.',
+        'Closure status for the Midgard Survivors Mac build (ended 15 December 2026), safety warning on unofficial copies, and archived Gatekeeper xattr notes.',
+        'Midgard Survivors closed on 15 December 2026 at the request of the copyright holder and is no longer officially distributed. Never run Gatekeeper bypass commands (xattr -cr) on copies downloaded from third-party websites; the notes below are kept strictly as an archive for existing official Mac copies.',
         [
-            ('install', 'Start with the current Mac download',
-             f'<p>Open {link(ITCH, "nearQ’s itch.io listing")} and choose the Mac build (still labelled alpha). Native C++ combat is bundled in patches from v0.2.13 onward.</p>'
+            ('install', 'Mac availability after 15 Dec 2026',
+             f'<p>Per the {link(OFFICIAL, "official closure notice on midgardsurvivors.com")}, development ended on 15 December 2026 and the game is no longer distributed. Any Mac archive hosted on third-party sites is unofficial and should not be downloaded or trusted.</p>'
+             '<p><strong>Archived notes for existing official Mac installs:</strong></p>'
              '<ol>'
-             '<li><strong>Easiest route:</strong> install via the itch.io desktop app — it opens without the quarantine warning.</li>'
-             '<li><strong>Browser ZIP route:</strong> unzip the archive and drag <code>Midgard Survivors.app</code> into your <code>/Applications</code> folder before launching.</li>'
-             '<li><strong>Apple Silicon renderer (v0.2.13+):</strong> on M-series Macs, switch between <strong>OpenGL</strong> and <strong>Metal</strong> under <em>Options &gt; Renderer</em>. If Metal fails to start, the game automatically falls back to OpenGL.</li>'
+             '<li><strong>Applications folder:</strong> keep <code>Midgard Survivors.app</code> inside <code>/Applications</code> rather than running from a temporary folder.</li>'
+             '<li><strong>Apple Silicon renderer (v0.2.13+):</strong> on M-series Macs, switch between <strong>OpenGL</strong> and <strong>Metal</strong> under <em>Options &gt; Renderer</em>. If Metal fails to start, the client falls back to OpenGL automatically.</li>'
              '</ol>'
              + image('field', eager=True)),
-            ('damaged', 'Fix the “App Is Damaged” message in Terminal',
-             '<p>macOS shows “is damaged” for browser-downloaded apps that are not notarized by Apple. The file is not broken — move it to <code>/Applications</code>, open Terminal and run:</p>'
+            ('damaged', 'Archived note: why macOS showed “App Is Damaged”',
+             '<p>Because the free fan project was not notarized by Apple, macOS Gatekeeper previously showed “is damaged” for browser-downloaded ZIPs obtained directly from nearQ. For an already-verified official copy stored in <code>/Applications</code>, the developer’s workaround cleared the quarantine flag via:</p>'
              '<pre><code>xattr -cr "/Applications/Midgard Survivors.app"</code></pre>'
-             '<p>This clears macOS quarantine extended attributes on that app bundle. Run it only on the official copy from nearQ’s itch.io page, make sure the path matches where you placed the app, then open Midgard Survivors again.</p>'),
-            ('update', 'Mac updates and crash troubleshooting',
-             '<p>Small client patches (such as 0.3.4.1 → 0.3.5, which adds Dark Mode and native-code FPS improvements) are published in the update manifest, while major base builds (such as jumping from 0.2.x to base 0.3.x) may require downloading the fresh Mac ZIP from itch.io or updating through the itch.io desktop app. Keep your existing save or turn on <a href="/midgard-survivors/co-op/#save">Cloud Save</a> before replacing the app bundle, and update within 12 hours of a release to keep online features active.</p>'
-             '<p>If the game crashes after opening, include your macOS version, Intel vs Apple Silicon chip, selected renderer (OpenGL/Metal) and client version when reporting on the developer’s Discord.</p>'),
+             '<p><strong>Important warning:</strong> do <em>not</em> run <code>xattr -cr</code> on files obtained from third-party websites or mirror links after the closure, as doing so bypasses macOS malware and notarization checks on untrusted binaries.</p>'),
+            ('update', 'Mac updates & support status',
+             '<p>Development and official updates ended on 15 December 2026 (final public manifest entry: 0.3.7.5). Do not expect further Mac patches or official launcher updates; keep local backups if you have an existing working copy.</p>'),
         ],
         fmt='fix',
         og_stem='field',
     )
 
     # 7. CO-OP & CLOUD SAVES (UPDATE, TDK/H1/canonical preserved)
-    coop_table = table(['Feature', 'Current v0.3.7.3 behavior', 'Key detail to know'], [
-        ['Online co-op party', 'Up to 4 players via room code, town right-click invite or Quick Party Search', 'Each player needs the same client version; the party panel can be dragged (middle click resets it), Aruna god exclusions follow the party leader, and Merchant Cart Decorations show in co-op.'],
-        ['Co-op loot, Plagiarism & dice (v0.3.5)', 'Solo-equivalent loot, 36% 4-player EXP, smaller top dice & shared boss Plagiarism', 'v0.3.5 fixed co-op Plagiarism so every Rogue/Stalker who damaged a boss/MVP copies its skill (including guests, not only the killing blow). Dice support «Always: Pass + uniques».'],
-        ['Online towns & channels (v0.3.0–0.3.5)', 'Prontera, Payon and Izlude open (switch town from channel list; up to 18 players/channel)', 'Trading requires both players to be on the exact same patch version (phone trading uses a tap quantity slider in v0.3.5) and an unblocked account.'],
-        ['Chat rooms & Discord World chat (v0.3.2)', '2–18 seat Chat, Trade or LFG rooms; each World room links two-way with Discord #world-chat', 'Messages typed in Discord appear in-game as «name (Discord)»; Discord posting requires a language role and 24h+ on the server.'],
-        ['Cloud Save & 12h version rule (v0.3.5)', 'Cloud sync + last 5 local backups + linkable recovery email + safer startup sync', 'v0.3.5 prevents gifts from being claimed before cloud startup sync finishes, warns clearly when local progress belongs to another cloud account, and tells outdated clients «Update the game to save to the cloud».'],
+    coop_table = table(['Feature', 'Archived v0.3.7.3 behavior', 'Key detail to know'], [
+        ['Online co-op party', 'Up to 4 players via room code, town right-click invite or Quick Party Search', 'Each player needed the same client version; the party panel could be dragged (middle click reset it), Aruna god exclusions followed the party leader, and Merchant Cart Decorations showed in co-op.'],
+        ['Co-op loot, Plagiarism & dice (v0.3.5)', 'Solo-equivalent loot, 36% 4-player EXP, smaller top dice & shared boss Plagiarism', 'v0.3.5 fixed co-op Plagiarism so every Rogue/Stalker who damaged a boss/MVP copied its skill (including guests). Dice supported «Always: Pass + uniques».'],
+        ['Online towns & channels (v0.3.0–0.3.5)', 'Prontera, Payon and Izlude (up to 18 players/channel)', 'Trading required both players to be on the exact same patch version and an unblocked account.'],
+        ['Chat rooms & Discord World chat (v0.3.2)', '2–18 seat Chat, Trade or LFG rooms linked two-way with Discord #world-chat', 'Messages typed in Discord appeared in-game as «name (Discord)».'],
+        ['Cloud Save & local backups (v0.3.5)', 'Cloud sync + last 5 local backups + linkable recovery email', 'Whenever a cloud save overwrote local progress, the client automatically kept the last 5 local backups on disk.'],
     ])
     render(
         'co-op/',
         'Midgard Survivors Co-op — Rooms, Codes & Accounts',
-        'Join friends in nearQ’s Midgard Survivors using Prontera parties or room codes, with account and cross-save limits explained.',
-        'Midgard Survivors supports 4-player online co-op via room codes, town right-click invites (in Prontera, Payon or Izlude), Looking-for-party chat rooms or Quick Party Search. Patch 0.3.5 fixed co-op Plagiarism so every Rogue/Stalker who damages a boss (including guests) copies its skill, synced party leader Aruna exclusions and hardened cloud-save startup/gift protection.',
+        'Closure status for Midgard Survivors online co-op and cloud saves (project closed 15 December 2026), plus archived v0.3.7.3 multiplayer rules.',
+        'Midgard Survivors closed on 15 December 2026 at the copyright holder’s request; development has ended and official online services are no longer maintained. The 4-player co-op, town channel, trading and cloud-save rules below are preserved as a Patch 0.3.7.3 reference archive.',
         [
-            ('join', 'Join friends & use town chat rooms',
+            ('join', 'Online status & archived co-op rules',
+             f'<p>Because nearQ closed the project on 15 December 2026 ({link(OFFICIAL, "official closure notice")}), official online multiplayer, towns, rankings and cloud-save services should be treated as discontinued. Historically, co-op worked as follows through Patch 0.3.7.3:</p>'
              '<ol>'
-             '<li>Confirm every player is on the same patch version (currently <strong>v0.3.7.3</strong>; restart the client if an update banner appears).</li>'
-             '<li>To play with friends directly, open a room and share its <strong>room code</strong>, or right-click a player in Prontera, Payon or Izlude (switch towns from the channel list) to send a party invite.</li>'
-             '<li>To find teammates, use <strong>Quick Party Search</strong> or click the chat’s <strong>Room</strong> button to open a 2–18 seat <em>Looking for party</em>, <em>Trade</em> or <em>Chat</em> room (hosts can invite everyone in an LFG room at once).</li>'
-             '<li>Check the party member list (draggable in v0.3.4.1; middle click resets its position) and confirm everyone’s build/class before launching the map.</li>'
+             '<li>All players had to match the exact same client patch version.</li>'
+             '<li>Friends joined via a <strong>room code</strong> or by right-clicking another player in Prontera, Payon or Izlude (switching towns via the channel list).</li>'
+             '<li>Public parties used <strong>Quick Party Search</strong> or 2–18 seat <em>Looking for party</em>, <em>Trade</em> and <em>Chat</em> rooms.</li>'
+             '<li>Party members checked builds in the draggable party list before entering a map.</li>'
              '</ol>'
              + coop_table
              + image('field', eager=True)),
-            ('account', 'Online towns, Discord World chat, trading & co-op loot',
-             '<p>You can play locally without an account and rename your character at character selection, while a Cloud Save account unlocks cross-device sync, weekly rankings and trading.</p>'
+            ('account', 'Archived rules: online towns, Discord World chat, trading & loot',
+             '<p>Midgard Survivors allowed local offline play without an account, while a Cloud Save account unlocked cross-device sync, weekly rankings and trading while the servers were active.</p>'
              '<ul>'
-             '<li><strong>Co-op rewards &amp; dice (v0.3.4.1):</strong> each hero in a party finds the same loot as solo, 4-player EXP is 36% per monster, loot dice appear smaller at the top without darkening the screen (only if you asked for the item), and <em>«Always: Pass + uniques»</em> lets you auto-pass while rolling on uniques.</li>'
-             '<li><strong>World chat linked to Discord (v0.3.2):</strong> each World room connects two-way with its <code>#world-chat</code> channel on the official Discord (text only, 150-char limit from Discord).</li>'
-             '<li><strong>Trading rules:</strong> only duplicate Gacha cosmetics (spares) and eligible items can be traded, both players must run the same game version, and blocked accounts cannot trade.</li>'
+             '<li><strong>Co-op rewards &amp; dice (v0.3.4.1):</strong> each hero in a party found the same loot as solo, 4-player EXP was 36% per monster, loot dice appeared compactly at the top, and <em>«Always: Pass + uniques»</em> auto-passed non-uniques.</li>'
+             '<li><strong>World chat linked to Discord (v0.3.2):</strong> each World room connected two-way with its <code>#world-chat</code> channel on the developer Discord.</li>'
+             '<li><strong>Trading rules:</strong> only duplicate Gacha cosmetics (spares) and eligible items could be traded between players on the same version.</li>'
              '</ul>'),
-            ('save', 'Cloud save, recovery email & connection checks',
-             '<p><strong>Cloud Save, Recovery Email &amp; Backups:</strong> under <em>Account</em>, use <strong>Link email</strong> to attach a recovery address (changing it later requires your password). If you forget your password, select <em>I have a linked email</em> to receive a 6-digit code (valid 15 minutes, up to 5 per day), or recover via another device’s code, security questions or Discord. Whenever a cloud save overwrites local progress, the game automatically keeps your <strong>last 5 local backups</strong>.</p>'
-             f'<p><strong>Connection &amp; 12-hour version cutoff (v0.3.4–0.3.7.3):</strong> 12 hours after a new patch reaches your platform, older clients stop uploading cloud saves, trading, joining World Boss or submitting Horde/MVP Rush rankings until updated (v0.3.7.3 shows <em>«Update the game to save to the cloud»</em> instead of an unrecognized-device message). Verify both players are on <strong>v0.3.7.3</strong>, re-enter the room code without spaces and make sure antivirus software (such as Avast/Windows Defender) is not blocking the executable or update manifest. For live server status or account recovery, use the developer Discord linked from {link(ITCH, "nearQ’s itch.io page")}.</p>'),
+            ('save', 'Local backups & developer contact after closure',
+             '<p><strong>Local backups:</strong> on existing PC/Android installs, local saves remain on your device unless uninstalled, and the client kept the <strong>last 5 local backups</strong> whenever a cloud sync previously overwrote local progress.</p>'
+             f'<p><strong>Discontinued online features:</strong> because the project closed on 15 December 2026, do not rely on cloud-save uploads, password-reset emails or online rankings continuing to operate. For direct inquiries to the creator, the {link(OFFICIAL, "official closure notice")} lists <code>contact@midgardsurvivors.com</code>.</p>'),
         ],
         fmt='fix',
         og_stem='field',

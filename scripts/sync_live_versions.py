@@ -20,7 +20,7 @@ UA = 'megabonk-version-sync/1.0 (+https://megabonk.org)'
 FORMATS = {
     'spires-desktop': r'v\d+\.\d+\.\d+',
     'spires-browser': r'\d{8}[a-z]?',
-    'midgard-client': r'\d+\.\d+\.\d+(\.\d+)?',  # 含四段式热修版本，如 0.3.4.1
+    # midgard-client retired 2026-12-16 (Midgard Survivors closed on 2026-12-15)
     'revenant-steam': r'\d+\.\d+\.\d+',  # Steam 公告标题 "Update x.y.z"
     'mythic-ios': r'\d+\.\d+(\.\d+)?',  # App Store 可能只发两段式版本，如 1.1
 }
@@ -64,9 +64,6 @@ def fetch(key):
         if not m:
             raise Reject('BUILD constant not found in version.js')
         return m.group(1), None
-    if key == 'midgard-client':
-        m = get('https://raw.githubusercontent.com/Gon-Analista/midgard-survivors-updates/main/manifest.json')
-        return (m.get('patch') or {}).get('version') or m['base'], None
     if key == 'revenant-steam':
         # Steam 公告标题 "Update x.y.z — ..."；热修 "Hotfix"、促销、原声带等标题不匹配，取最高版本号
         news = get('https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=4617500&count=40&maxlength=1&format=json')['appnews']['newsitems']

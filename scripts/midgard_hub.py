@@ -9,8 +9,6 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-from live_versions import value
-
 ROOT = Path(__file__).resolve().parents[1]
 P = '/midgard-survivors/'
 
@@ -56,12 +54,17 @@ def compose(main):
         cards += (f'<a class="mg-card{" wide" if c.get("wide") else ""}" href="{link}"><span class="mg-ico" aria-hidden="true">'
                   f'<svg viewBox="0 0 24 24">{ICONS[c["icon"]]}</svg></span><strong>{escape(c["title"])}</strong>'
                   f'<span class="mg-text">{escape(c["blurb"])}</span></a>')
-    status = ['Free · PC, Android, Mac, Linux & Web', f'Client {value("midgard-client")}', 'Updated 9 Dec 2026', 'Unofficial fan guide']
-    hero = (f'<div class="mg-hero"><div class="mg-copy"><p class="mg-kicker">nearQ · Ragnarok fan game · Guide &amp; downloads</p><h1>{title}</h1>'
+    status = [
+        ('status-closed', 'Closed 15 Dec 2026'),
+        ('', 'No longer distributed'),
+        ('', 'Archived at Patch 0.3.7.3'),
+        ('', 'Unofficial fan guide'),
+    ]
+    hero = (f'<div class="mg-hero"><div class="mg-copy"><p class="mg-kicker">nearQ · Ragnarok fan game · Closure notice &amp; archived guides</p><h1>{title}</h1>'
             f'<p class="mg-deck">{answer}</p><ul class="mg-status" aria-label="Game status">'
-            + ''.join(f'<li>{s}</li>' for s in status) + '</ul>'
-            '<div class="mg-actions"><a class="mg-btn primary" href="#download">Choose your download</a>'
-            f'<a class="mg-btn secondary" href="{P}builds/">Browse class builds →</a></div>'
+            + ''.join(f'<li{" class=\"" + cls + "\"" if cls else ""}>{s}</li>' for cls, s in status) + '</ul>'
+            '<div class="mg-actions"><a class="mg-btn primary" href="#download">Read closure status</a>'
+            f'<a class="mg-btn secondary" href="{P}builds/">Browse archived builds →</a></div>'
             '</div>'
             f'<div class="mg-media">{figure}</div></div>')
     tasks = f'<section class="mg-tasks" id="guides"><h2>What are you trying to do?</h2><div class="mg-cards">{cards}</div></section>'
@@ -81,8 +84,8 @@ def compose(main):
         f'<a class="more" href="{f["link"] if f["link"].startswith("#") else href(f["link"])}">{"Jump to the answer" if f["link"].startswith("#") else "Full guide"} →</a></details>'
         for f in m['faq'])
     faq = f'<section class="mg-win" id="faq"><h2>FAQ</h2><div class="mg-faq">{faq_items}</div></section>'
-    about = ('<section class="mg-win" id="about-game"><h2>About this guide</h2><p>Midgard Survivors is nearQ’s free Ragnarok Online-inspired survivors-like: 11 classes with 2nd jobs and rebirth, '
-             '20 maps, 24 MVPs, 160+ cards, Endless Tower and online co-op. '
+    about = ('<section class="mg-win" id="about-game"><h2>About this guide</h2><p>Midgard Survivors was nearQ’s free Ragnarok Online-inspired survivors-like (12 classes with 2nd jobs and rebirth, '
+             '23 maps, Endless Tower, Horde Mode, MVP Rush and 4-player co-op). The developer closed the project on 15 December 2026 at the copyright holder’s request; these guides remain archived at Patch 0.3.7.3. '
              f'Read <a href="{P}about/">how this section is maintained</a> or <a href="{P}contact/">report an outdated detail</a>.</p></section>')
 
     main.clear()
