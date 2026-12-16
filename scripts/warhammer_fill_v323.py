@@ -68,7 +68,7 @@ PART_ICON = {'Dice Cube': None, 'D6 Dice': 'd6-dice', 'Bandolier': 'bandolier', 
 BUILDS = [  # title, champion (unlock), core, support, why, anchor
     ('Eviscerator Chainsword (easiest strong start)', 'Sister Superior Amalia Novena (400 coins)',
      ['Chainsword → max', 'Tape Measure (any level, max later)', 'Shield of Faith'],
-     'Nuln Oil, Magnet', 'Amalia gains +10% range every 10 levels and Shield of Faith blocks lanes, so the evolved chainsword sweeps whole screens. Tape Measure unlocks after surviving 1 minute.', 'chainsword'),
+     'Nuln Oil, Magnet', 'Amalia gains +10% range every 10 levels and Shield of Faith blocks lanes, so the evolved chainsword sweeps whole screens. Since Steam Hotfix v3.0.2 (15 December 2026), Chainsword always targets left and right of the player regardless of facing direction. Tape Measure unlocks after surviving 1 minute.', 'chainsword'),
     ('Heavy Bolter (best ranged 40K)', 'Brother Luca Amasius (200 coins)',
      ['Boltgun → max', 'Dice Cube', 'Shield of Faith'],
      'Tape Measure, D6 Dice', 'Hotfix v2.1.8 added aim-assist to the Boltgun toward nearby enemies in your facing direction, smoothing out early levels before the Heavy Bolter barrage takes over. Dice Cube unlocks by getting D6 Dice to level 6 in 40K.', 'boltgun'),

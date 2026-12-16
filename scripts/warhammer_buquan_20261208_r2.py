@@ -317,10 +317,10 @@ def update_hub():
 
     extra = (
         '<section class="band" id="updates-mods"><div class="band-head"><h2>Updates, DLC roadmap, mods &amp; cheats</h2>'
-        '<p>Post-launch schedule checked 10 December 2026 (Free Update 1).</p></div>'
+        '<p>Post-launch schedule checked 16 December 2026 (Hotfix v3.0.2 on Steam).</p></div>'
         '<div class="realms">'
-        '<div class="realm k40"><h3>Free Update 1 (live) &amp; DLC roadmap</h3>'
-        '<p><strong>Free Update 1 launched on 9 December 2026</strong> across platforms with 4 new champions (Brother Vesparin, Inquisitor Greyfax, Kyrae, Lugash) and 10 new weapons (5 base + 5 evolutions). A <strong>15 December hotfix</strong> follows with new Gallowdark enemy events, pause-menu character descriptions, self-destructing miniboss chests, Max Mahon’s +1% Strength/level fix, out-of-bounds chest &amp; Bale Eye crash fixes, and mobile tap-and-release level-up controls. Beyond December: January 2027 QoL/cross-save patches, a Q1 2027 content drop and a Q2 2027+ expansion.</p>'
+        '<div class="realm k40"><h3>Free Update 1, Hotfix v3.0.2 &amp; DLC roadmap</h3>'
+        '<p><strong>Free Update 1 launched on 9 December 2026</strong> across platforms with 4 new champions (Brother Vesparin, Inquisitor Greyfax, Kyrae, Lugash) and 10 new weapons (5 base + 5 evolutions). <strong>Hotfix v3.0.2 went live on Steam on 15 December 2026</strong> (console and mobile follow after platform certification), adding Gallowdark enemy events, pause-menu map panning and character descriptions, a new rescue icon replacing the map ?, Paint Pot progress bars, self-destructing miniboss chests, left/right Chainsword targeting, and fixes for Max Mahon’s +1% Strength/level, Marneus Calgar’s extra Chainsword, Valius’s Paint Pot count, Bale Eye crashes, out-of-bounds chests, the 30-minute Perils of the Warp softlock, and mobile tap-and-release level-ups. Beyond December: January 2027 QoL/cross-save patches, a Q1 2027 content drop and a Q2 2027+ expansion.</p>'
         '<p>Looking for Chinese? Read our <a href="/warhammer-survivors/zh/beginners-guide/">简体中文完整入门攻略 →</a></p></div>'
         '<div class="realm aos"><h3>Mods, cheats &amp; Mod APK safety</h3>'
         '<p>PC players can browse community utility mods (such as in-game mod option menus) on Nexus Mods; verify version compatibility after each hotfix. '

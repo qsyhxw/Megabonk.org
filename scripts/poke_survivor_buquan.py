@@ -116,14 +116,14 @@ def extra_pages():
                  ul([
                      '<strong>Code Saturdays (rewards changed December 12):</strong> On Saturdays (Spain time), for every 100 new subscribers on the creator’s YouTube channel, one code is posted on Discord and another on the in-game forum — each giving <strong>10,000 PokéCoins and 20 ×10 tickets</strong> (milestones hit overnight are posted when the creator wakes up).',
                      '<strong>Mailbox in Settings (added December 13):</strong> Direct gifts from the game team (prizes, compensations and messages) now arrive in <strong>Settings → Mailbox</strong> rather than needing a manual code. A red dot appears on Settings whenever something is waiting; claim it whenever you want, and claimed items remain visible for 30 days.',
-                     '<strong>Party Psyduck:</strong> Tap the subscriber bar above Your partner in the menu to claim the 20,000 reward directly. No code is needed. The next skin milestone is 30,000.',
+                     '<strong>Party Psyduck (20k subscribers):</strong> Since 15 December 2026, the 20,000-subscriber Psyduck skin is granted automatically when you enter the menu if you do not already own it (no manual claim or code needed). Check the Wardrobe skin collection to view all owned and missing skins and where each one comes from. The next skin milestone is 30,000.',
                      '<strong>Live streams (added 9 December 2026):</strong> when the creator is live, a sign appears under the red “LIVE” button noting that gift codes are given out on stream.',
                      '<strong>YouTube videos &amp; official Discord:</strong> outside Saturdays and streams, the creator drops codes in YouTube videos and in the Discord linked from the top bar of pokesurvivor.com.',
                      '<strong>Strict claim caps:</strong> many gift codes stop working after 350–500 global redemptions, so a code can fail even on the same day it was posted.',
                      '<strong>One claim per account:</strong> redeeming the same code twice returns an error; check your ticket or coin balance if you are unsure whether it went through.',
                  ])),
                 ('advent', 'December Advent calendar (1–24 December)',
-                 '<p>From 1 to 24 December, tap the Advent calendar button on the main menu to open a daily Delibird box (online account required). Boxes reward tickets, coins, Ice-type Pokémon, the Glacial Frame (epic boxes) and six Christmas skins.</p>'
+                 '<p>From 1 to 24 December, tap the Advent calendar button on the main menu to open a daily Delibird box (online account required; since 15 December 2026 the calendar no longer pops up automatically on launch, so open it from its menu button). Boxes reward tickets, coins, Ice-type Pokémon, the Glacial Frame (epic boxes) and six Christmas skins.</p>'
                  + tbl(['Date', 'Box tier', 'Key rule'], [
                      ['1–2 December', 'Standard / catch-up', 'Remain openable on any day if you started late'],
                      ['3–14, 16–20, 22–23 Dec', 'Daily box', 'Must be opened on its own date or it freezes'],
