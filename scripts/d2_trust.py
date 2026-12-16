@@ -12,8 +12,8 @@ from site_analytics import write_html
 
 ROOT = Path(__file__).resolve().parents[1]
 P = '/d2-survivors/'
-CHECKED = '3 November 2026'
-BUILD = '20261102.2'
+CHECKED = '16 December 2026'
+BUILD = '20261214.1'
 
 
 def email():
@@ -28,12 +28,12 @@ def about():
     return f'''<article class="legal" id="guide"><header class="article-head"><span class="tag">D2 Survivors · About</span><h1>About the D2 Survivors guide</h1>
 <p class="byline">Megabonk.org editors · Facts reviewed {CHECKED} · Checked against original build {BUILD}</p></header>
 <section id="who"><h2>Who runs this section</h2><p>This is an unofficial fan guide published by the editors of Megabonk.org, an independent site for survivors-style games. We are not framara, who makes D2 Survivors, and we are not Blizzard Entertainment; nothing here is an official announcement. Diablo II names and artwork belong to their owners.</p><p>The game is a fan project inspired by Diablo II. It is not a patch or remake of Diablo II or Diablo II: Resurrected, and the original’s own menu says it is unaffiliated with Blizzard.</p></section>
-<section id="covers"><h2>What it covers</h2><p>The section answers the questions players hit before and during a first run: which edition they are looking at (<a href="{P}#versions">edition check</a>), how to <a href="{P}play/">play in a game window</a>, how to <a href="{P}setup/">prepare the original’s files</a>, how to <a href="{P}saves/">find and back up a saved run</a>, and two skill questions: <a href="{P}druid-skills/">resting or re-drafting a Druid skill</a> and <a href="{P}attack-speed/">attack speed against Faster Cast Rate</a>. Traditional Chinese and Korean entry points are on <a href="{P}zh/localization/" lang="zh-Hant">the Chinese localization page</a> and <a href="{P}ko/" lang="ko">the Korean start guide</a>.</p><p>It does not rank classes or publish a best-build list.</p></section>
+<section id="covers"><h2>What it covers</h2><p>The section covers <a href="{P}builds/">all 7 hero builds and 5 mercenaries</a>, <a href="{P}quests/">24 Deckard Cain quests, Secret Cow Level, Christmas event and The Shattered Light</a>, <a href="{P}ubers/">Ubers, Keys and Annihilus</a>, <a href="{P}forge/">Charsi’s Forge</a>, <a href="{P}runewords/">94 Runewords, 5×4 Charm Window, Uniques tab and Loot Filter</a>, plus edition checks (<a href="{P}#versions">edition check</a>), <a href="{P}play/">browser Play window</a>, <a href="{P}setup/">desktop setup</a>, <a href="{P}saves/">saves</a>, <a href="{P}beginners-guide/">camp NPCs and Hardcore rules</a>, <a href="{P}druid-skills/">Druid skills</a> and <a href="{P}attack-speed/">IAS vs FCR</a>. Traditional Chinese and Korean entry points are on <a href="{P}zh/localization/" lang="zh-Hant">the Chinese localization page</a> and <a href="{P}ko/" lang="ko">the Korean start guide</a>.</p></section>
 <section id="sources"><h2>Where the answers come from</h2><ul>
-<li><strong>The original game and its documentation:</strong> menus, the class selector, the SAVES dialog, the skill tree and the character panel are captured from the original’s browser game; platform, file and save rules are read from its {ext('https://d2survivors.lol/faq/', 'FAQ')} and {ext('https://d2survivors.lol/wiki/', 'wiki')}.</li>
-<li><strong>The third-party Play window:</strong> the edition on our Play page comes from a different host, whose displayed build labels are older than the original’s. We checked that it starts and accepts movement, nothing more.</li>
-<li><strong>Community tools:</strong> the Traditional Chinese tool is maintained by another player. We link to its author and have not installed or run it.</li></ul>
-<p>Where the original’s current documentation and an older playable build disagree, the page says which one a step describes. We have not completed a full run, moved a save between hosts or tested on a physical phone, and the pages do not claim to.</p></section>
+<li><strong>The original game and its documentation:</strong> interface captures come from framara’s D2 Survivors; platform, file, save, item, mercenary and patch rules are read directly from its {ext('https://d2survivors.lol/wiki/', 'official wiki')}, {ext('https://d2survivors.lol/download/', 'desktop download page')} and {ext('https://d2survivors.lol/patch-notes/', 'patch notes')}.</li>
+<li><strong>The third-party Play window:</strong> the edition on our Play page comes from a different host, whose displayed build labels are older than the original’s desktop app.</li>
+<li><strong>Community tools:</strong> the Traditional Chinese tool is maintained by another player; we link directly to its author rather than hosting or bundling it.</li></ul>
+<p>Where the original’s current desktop documentation and an older hosted build disagree, each guide specifies the build it describes.</p></section>
 <section id="updates"><h2>How pages stay current</h2><p>Each guide shows the date it was checked. When the original publishes a new build, the pages that depend on its menus and save rules are rechecked first; the current baseline is build {BUILD}, read on {CHECKED}. A new build does not automatically validate every older answer.</p></section>
 <section id="corrections"><h2>Found something wrong?</h2><p>Send the page URL, the host you used (original, our Play window or another site), the build shown on the menu and what you saw through the <a href="{P}contact/">contact page</a>. Corrections backed by a screenshot or a public reference are usually applied in the next update.</p></section></article>'''
 
@@ -48,7 +48,7 @@ def contact():
 <li>A wrong skill, stat or Druid rule, with the screen where you saw it;</li>
 <li>A broken link, image or translation on a D2 Survivors page.</li></ul>
 <p>Include the page URL, the host (original, our Play window or another site), the build shown on the menu and your browser or operating system. A screenshot helps us confirm the fix quickly.</p></section>
-<section id="cannot"><h2>What we cannot help with</h2><p>We are not framara or game support, so we cannot recover a lost save, read the storage of another website, install tools for you or change how the game works. For those, use the project’s own {ext('https://d2survivors.lol/faq/', 'FAQ')} and keep the backups described in the <a href="{P}saves/">saves guide</a>.</p></section></article>'''
+<section id="cannot"><h2>What we cannot help with</h2><p>We are not framara or game support, so we cannot recover a lost save, read the storage of another website, install tools for you or change how the game works. For those, use the project’s own {ext('https://d2survivors.lol/wiki/', 'official wiki')} and keep the backups described in the <a href="{P}saves/">saves guide</a>.</p></section></article>'''
 
 
 def build(shell):
