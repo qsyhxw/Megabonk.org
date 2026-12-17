@@ -182,7 +182,7 @@ def extra_pages():
         dict(
             slug='items/',
             format='database',
-            updated='December 13, 2026',
+            updated='December 17, 2026',
             title='PokéSurvivor Items Guide: All 24 Held Items, Berries & Orbs',
             desc='Complete list of all 24 PokéSurvivor held items, 8 single-use berries and mochis, and 6 Mystery Dungeon orbs, plus the best items for damage, coins, shinies and Arceus.',
             h1='PokéSurvivor items: all 24 held items, berries and orbs',
@@ -197,7 +197,7 @@ def extra_pages():
                 ['Hunting wild shinies', _icon_label('rareincense.svg', 'Rare Incense') + ' · ' + _icon_label('radargoggles.svg', 'Radar Goggles'), 'Doubles wild shiny rate (host carries in co-op) and shows nearby shinies on the minimap'],
             ]),
             parts=[
-                ('december-update', 'Shop quantities and Chase items', '<p>Choose up to 99 per purchase if your Bag has room. In Christmas Chase you can keep the same starting item across attempts. The December 12 fix returned starting items spent on retries and other items lost after finishing the chase. Check your Bag before buying replacements.</p>'),
+                ('december-update', 'Shop quantities, healing scaling and Chase items', '<p>Choose up to 99 per purchase if your Bag has room. In Christmas Chase you can keep the same starting item across attempts; the December 12 fix returned starting items spent on retries and other items lost after finishing the chase. Since <strong>16 December 2026</strong>, <strong>Leftovers</strong> (along with the HP-regenerating abilities <strong>Regenerator</strong>, <strong>Natural Cure</strong> and <strong>Healer</strong>) scales with your <strong>current max HP</strong> — including max HP gained during the run from upgrades such as Vigor or Health Mochi — rather than staying fixed to starting HP. Picking up an Exp. Candy at the same time as a big chest now awards both levels.</p>'),
                 ('held', 'All 24 held items',
                  '<p>Held items last for the whole run. With the <strong>Starting item</strong> upgrade ([[up:Starting item]]), you can begin a run with an item bought in the Kecleon Shop for 500 coins (experience items are excluded).</p>'
                  + held_tbl),
@@ -312,7 +312,7 @@ def extra_pages():
         dict(
             slug='events/',
             format='other',
-            updated='December 13, 2026',
+            updated='December 17, 2026',
             title='PokéSurvivor Events, Weather, Map Objects & Type Chart',
             desc='Every PokéSurvivor run event (every 4–5 minutes), Hungry Munchlax, Coin Thieves, Team Rocket Casino, all 5 weather multipliers, map objects and the softened type chart.',
             h1='PokéSurvivor run events, weather and type chart',
@@ -329,7 +329,7 @@ def extra_pages():
                 [_icon_label('dice.svg', 'Team Rocket Casino'), 'Solo only · 1 in 3 runs reaching Arceus (clock pauses)', 'Slots jackpot unlocks the exclusive Team Rocket trail; leave anytime'],
             ]),
             parts=[
-                ('december-update', 'Christmas Chase and candy canes through January 6', '<p>Select Christmas Chase in the menu. Keep Santa Snorlax in sight but leave room to dodge his swipe and rolling gifts. Break his sack and follow him through each rift to fuse a move. Choose your power at the final rift. Your first win unlocks the Great Sleigh Frame and Sleigh Tracks. Endless continues with your remaining lives.</p><p>Choose a partner whose Mastery or Prestige you want to advance. The chase now credits that Pokémon for time survived and enemies defeated. To hear the usual soundtrack during Christmas, set Settings → Sound → Event music to No.</p><p>In regular runs, race Sneasel to the six presents instead of attacking it. Three recoveries earn an item and six add an Exp. Candy. Each present also gives a cane and XP. Ice Pokémon drop more canes, and reaching Arceus adds 60. Old Halloween candy converts one for one.</p><p>Open Kecleon → Christmas. Each of nine featured skins costs 200 canes. A Santa-hat starter costs 50 canes or 30,000 PokéCoins. Spend coins on hats if you are saving for a featured skin.</p><p><strong>Seeing a full-screen video prompt?</strong> The December 10 menu update shows a trailer alert on your next visit after a release. The watch button opens YouTube. To play the event, choose Christmas Chase in the game menu.</p>'),
+                ('december-update', 'Christmas Chase and candy canes through January 6', '<p>Select Christmas Chase in the menu. Keep Santa Snorlax in sight but leave room to dodge his swipe and rolling gifts. Break his sack and follow him through each rift to fuse a move. Choose your power at the final rift. Your first win unlocks the Great Sleigh Frame and Sleigh Tracks. Endless continues with your remaining lives. Since <strong>16 December 2026</strong>, if a Chase run is cut off (logout, page reload or connection drop), any candy canes you earned are paid when you return to the menu, and Carbink shields or enemy heals no longer affect Santa Snorlax.</p><p>Choose a partner whose Mastery or Prestige you want to advance. The chase now credits that Pokémon for time survived and enemies defeated. To hear the usual soundtrack during Christmas, set Settings → Sound → Event music to No.</p><p>In regular runs, race Sneasel to the six presents instead of attacking it. Three recoveries earn an item and six add an Exp. Candy. Each present also gives a cane and XP. Ice Pokémon drop more canes, and reaching Arceus adds 60. Old Halloween candy converts one for one. The December 16 patch also fixed Delibird’s banner counting extra ground gifts beyond the 3 required and stopped longer events from starting right before Eternatus with no time to claim their reward.</p><p>Open Kecleon → Christmas. Each of nine featured skins costs 200 canes. A Santa-hat starter costs 50 canes or 30,000 PokéCoins. Spend coins on hats if you are saving for a featured skin.</p><p><strong>Seeing a full-screen video prompt?</strong> The December 10 menu update shows a trailer alert on your next visit after a release. The watch button opens YouTube. To play the event, choose Christmas Chase in the game menu.</p>'),
                 ('weather', 'All 5 weather effects (minute 3+, 55–75 s)',
                  '<p>Weather affects both your attacks and enemy attacks. Carry <strong>Safety Goggles</strong> if you want to ignore weather penalties while keeping its boosts.</p>'
                  + tbl(['Weather', 'Boosts', 'Weakens', 'Extra effect'], [
@@ -343,7 +343,7 @@ def extra_pages():
                  tbl(['Map object', 'How it works'], [
                      ['Power altar', 'Touch for a 25 s buff: ×2 damage, +45% speed, ×4 magnet or −40% cooldown (Mirror Herb doubles duration to 50 s)'],
                      ['Spring', 'Stand on it to heal 14% HP/s until it dries up; refills while you stay nearby'],
-                     ['Locked chest', 'Stand beside it for 3.5 s for coins, tickets, orbs, held items and a full level of XP'],
+                     ['Locked chest', 'Stand beside it for 3.5 s for coins, tickets, orbs, held items and a full level of XP (picking up an Exp. Candy at the same time now grants both levels)'],
                      ['Traps', 'Poison, sticky or explosive traps trigger on enemies too — kite hordes across them'],
                  ])),
                 ('types', 'Softened type chart rules',
@@ -364,7 +364,7 @@ def extra_pages():
         dict(
             slug='mastery/',
             format='other',
-            updated='December 13, 2026',
+            updated='December 17, 2026',
             title='PokéSurvivor Mastery, All 19 Upgrades & 149 Achievements',
             desc='Complete PokéSurvivor progression guide: Mastery point formula and 10k–100k rewards, all 19 permanent upgrades with exact PokéCoin costs, 149 achievements and Forum ranks.',
             h1='PokéSurvivor mastery, upgrades and achievements',
@@ -393,7 +393,7 @@ def extra_pages():
                      ['Combat', '12', 'Damage, move evolutions and combat feats'],
                      ['Missions &amp; more', '5', 'Missions, Mastery and special milestones'],
                      ['Rifts', '3', 'Rift clears and bond milestones'],
-                 ]) + '<p><strong>Community Forum ranks (added 20 November 2026):</strong> opening <strong>Forum</strong> in the main menu uses the same PokéSurvivor account. Participating in builds, suggestions and wiki posts earns Exploration Points; every Forum rank and medal awards in-game gacha tickets, and reaching <strong>Master</strong> rank unlocks the exclusive <strong>Xenomorph Deoxys</strong> skin (no longer sold in the Kecleon Shop).</p>'),
+                 ]) + '<p><strong>Rifts &amp; community roles (updated 16 December 2026):</strong> rifts now lean toward arenas of types you have not beaten yet to make the <strong>“Rift traveler”</strong> achievement easier to complete, and the game’s artists and content creators (Tier 1–3) display their role next to their title on profiles, leaderboards and the forum.</p><p><strong>Community Forum ranks (added 20 November 2026):</strong> opening <strong>Forum</strong> in the main menu uses the same PokéSurvivor account. Participating in builds, suggestions and wiki posts earns Exploration Points; every Forum rank and medal awards in-game gacha tickets, and reaching <strong>Master</strong> rank unlocks the exclusive <strong>Xenomorph Deoxys</strong> skin (no longer sold in the Kecleon Shop).</p>'),
             ],
             sources=[],
             related=[('beginners-guide/', 'Beginner guide: your first run'), ('items/', 'Held items (Second & Third item)'), ('gacha/', 'Tickets and gacha pulls')],

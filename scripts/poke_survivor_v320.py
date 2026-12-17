@@ -90,7 +90,7 @@ PAGES = {}
 # ---------------------------------------------------------------- beginner guide (08 F8)
 PAGES['beginners-guide/'] = dict(
     format='beginner', h1='PokéSurvivor beginner guide: your first run',
-    updated_iso='2026-12-13',
+    updated_iso='2026-12-17',
     answer=('Open pokesurvivor.com, pick a partner and keep moving: your active move fires on its own while you dodge. '
             'Take one card per level, decide on evolution at levels [[evo]], and spend PokéCoins on your main partner’s upgrades between runs. '
             'Sign up first if you want to keep your progress.'),
@@ -119,7 +119,8 @@ PAGES['beginners-guide/'] = dict(
          + fig('levelup-physical')
          + ul(['<strong>Levels 2–6:</strong> get a second damaging move on your strong side, then upgrade your main move.',
                '<strong>Max a move to level 5</strong> and take the upgrade card it asks for (Power, Vigor, Reflexes, Sprint…): a golden evolution card appears, for example Tackle + with Vigor or Surf + with Sprint.',
-               '<strong>Buffs deal no damage</strong> (Harden, Agility, Swords Dance, Nasty Plot): they work while they are the active move, so take them after your attacks are in place.',
+               '<strong>Buffs deal no damage</strong> (Harden, Agility, Swords Dance, Nasty Plot): they work while they are the active move, so take them after your attacks are set. Effects that raise both Attack and Special Attack at once (such as Charge) show as <strong>“ATK+SP.ATK”</strong> in-run.',
+               '<strong>Critical hit chance caps at 60%:</strong> once you reach the cap, Pause → Run stats marks it as capped and the <strong>Critical Eye</strong> card stops showing up.',
                '<strong>Sitrus Berry</strong> restores 45% of your HP at once; <strong>Move Deleter</strong> swaps out a move you regret; <strong>Reroll</strong> (R) redraws the four cards.'])
          + '<p>The full move-by-move advice is in ' + a('builds/', 'the PokéSurvivor builds guide') + '.</p>'),
         ('run', 'What happens during a run',
@@ -146,12 +147,12 @@ PAGES['beginners-guide/'] = dict(
 # ---------------------------------------------------------------- builds (mechanics + concrete setups)
 PAGES['builds/'] = dict(
     format='other', h1='PokéSurvivor builds: physical, special and bonds',
-    updated_iso='2026-12-13',
+    updated_iso='2026-12-17',
     desc='Build PokéSurvivor moves around your partner’s Attack or Special Attack, pick the matching buff, link moves with rift bonds and choose the upgrades and items that fit.',
     answer=('Build around your partner’s stronger attack stat. A physical attacker wants physical moves plus Swords Dance or Dragon Dance; '
             'a special attacker wants special moves plus Nasty Plot. The level-up card tells you which side fits: “With Scorbunny it deals 84%: it hits harder with physical moves.”'),
     parts=[
-        ('december-update', 'Check damage before changing your build', '<p>Before building around an ability, open Settings → Guides and select the abilities guide. Check which Pokémon have it, how it works during a run and how to change it.</p><p>Use F3 or pause and open Run stats to compare real damage (excluding overkill), damage per second, regeneration and the new <strong>“To Arceus”</strong> column per move (including broken moves). Second item (1,500 coins) and Third item (3,000 coins) are also much cheaper since December 13, bringing full per-Pokémon upgrades to 57,970 coins. For a move that spends HP, watch your health over several attacks before adding more speed. On a combo move, let the third hit land before switching. The December rework kept levels and mastery on existing moves.</p>'),
+        ('december-update', 'Check damage before changing your build', '<p>Before building around an ability, open Settings → Guides and select the abilities guide. Check which Pokémon have it, how it works during a run and how to change it.</p><p>Use F3 or pause and open Run stats to compare real damage (excluding overkill), damage per second, regeneration and the <strong>“To Arceus”</strong> column per move (including broken moves). Since December 16, <strong>critical hit chance caps at 60%</strong> (Pause stats say so when reached, and the <strong>Critical Eye</strong> card stops appearing), effects that boost both Attack and Special Attack together (such as Charge) display as <strong>“ATK+SP.ATK”</strong> rather than just ATK, and HP-regenerating abilities (<strong>Regenerator</strong>, <strong>Natural Cure</strong>, <strong>Healer</strong>) plus <strong>Leftovers</strong> scale with your current max HP including in-run gains. Second item (1,500 coins) and Third item (3,000 coins) are also much cheaper since December 13, bringing full per-Pokémon upgrades to 57,970 coins. For a move that spends HP, watch your health over several attacks before adding more speed. On a combo move, let the third hit land before switching. The December rework kept levels and mastery on existing moves.</p>'),
         ('stat', 'Physical or special: the one rule that decides a build',
          '<p>Physical moves hit with your Pokémon’s Attack and special moves with its Special Attack. Moves on the strong side hit at 100%; moves on the other side hit in proportion, so a Pokémon with 120 Attack and 60 Special Attack deals half damage with special moves. A move’s type (Fire, Psychic…) is separate from its physical or special category. Partners that start already evolved (Gallade, Lucario, Volcarona) fight with their first stage’s stats until level 40.</p>'
          + fig('levelup-physical')
@@ -198,7 +199,7 @@ PAGES['builds/'] = dict(
          ul(['<strong>Repertoire</strong> ([[up:Repertoire]] PokéCoins): start with 2 moves; then <strong>Starting move</strong> and <strong>Second starting move</strong> ([[up:Starting move]] each) pick them.',
              '<strong>Ban / Veto</strong> (from [[up:Ban]]): block up to five moves you never want, such as every off-side move.',
              '<strong>Card reroll</strong> (from [[up:Card reroll]]): one more reroll per run, per level bought.',
-             '<strong>Held items &amp; powers:</strong> Choice Band gives +40% damage (locks active move), Quick Claw cuts cooldowns by 20% and Leftovers heals 1.5% HP/s. See ' + a('items/', 'all 24 held items') + ' and ' + a('powers/', 'Mega, Dynamax, Z-Ring and Terastal powers') + '. Second item ([[up:Second item]]) and Third item ([[up:Third item]]) let you hold more at once.',
+             '<strong>Held items &amp; powers:</strong> Choice Band gives +40% damage (locks active move), Quick Claw cuts cooldowns by 20% and Leftovers heals 1.5% of your current max HP/s (including max HP gained during the run, fixed 16 December). See ' + a('items/', 'all 24 held items') + ' and ' + a('powers/', 'Mega, Dynamax, Z-Ring and Terastal powers') + '. Second item ([[up:Second item]]) and Third item ([[up:Third item]]) let you hold more at once.',
              '<strong>Taught the wrong TM?</strong> A Blank TM from the Kecleon Shop erases it.'])
          + fig('levelup-buffs', 'Buff cards say “deals no damage”; Move Deleter swaps a move out mid-run.')),
     ])
@@ -250,12 +251,13 @@ PAGES['gacha/'] = dict(
 # ---------------------------------------------------------------- rifts
 PAGES['rifts/'] = dict(
     format='other', h1='PokéSurvivor rifts: times, arenas and bonds',
+    updated_iso='2026-12-17',
     desc='When PokéSurvivor rifts open ([[rift_all]] minutes), the 18 legendary arenas, and what a win gives: a ×10 ticket, a bond and a held item.',
     answer=('Rifts open at [[rift_all]] minutes of a run. Step in to fight a legendary in an arena of its type: a win gives a ×10 ticket, a bond that links two moves into one slot, and a held item; '
             'a loss sends you back to the map with nothing. The minute-[[rift_last]] rift only gives a bond if you missed an earlier one.'),
     parts=[
         ('times', 'When rifts open',
-         rift_table() + '<p>In co-op everyone enters together. Legendaries you are missing in your collection show up more often.</p>'),
+         rift_table() + '<p>In co-op everyone enters together. Legendaries you are missing in your collection show up more often, and since 16 December 2026 rifts also lean toward arenas of types you have not beaten yet, making the <strong>“Rift traveler”</strong> achievement easier to finish.</p>'),
         ('arenas', 'The 18 arenas',
          tbl(['Type', 'Arena', 'Type', 'Arena'], [
              ['Normal', 'Eternal Meadow', 'Flying', 'Sky Peak'], ['Fire', 'Igneous Volcano', 'Psychic', 'Mind Temple'],
@@ -279,12 +281,12 @@ PAGES['rifts/'] = dict(
 # ---------------------------------------------------------------- Arceus
 PAGES['arceus-judgment/'] = dict(
     format='other', h1='PokéSurvivor Judgment of Arceus: how to last longer',
-    updated_iso='2026-12-16',
+    updated_iso='2026-12-17',
     desc='How the PokéSurvivor Judgment of Arceus works at minute [[ar]]: its attacks by time, the items it breaks, how fast it chases you and how to score more time and damage.',
     answer=('At minute [[ar]] Arceus takes you to the Hall of Origin. It cannot be beaten: your score is how long you last and how much damage you deal. '
             'It breaks one held item at [[brk]] minutes, ignores Protect, Sturdy and Focus Sash, and is faster than you after 3 minutes; lasting 10 minutes (about [[ar10]]:00 of run time) is a top result.'),
     parts=[
-        ('december-update', 'December 13–15 changes &amp; Christmas rewards', '<p>Reach Arceus by January 6 for 60 candy canes and a chance at a Christmas box. Arrival grants the canes even if your damage score is low. Since December 13, the pause menu and end-of-run summary include a <strong>“To Arceus”</strong> column showing real damage dealt by each move (including broken moves), Arceus rankings (times and damage on every board) and Santa Snorlax Chase rankings were reset after the move and chase updates, and co-op Judgment timers now stay synced under lag. Since December 14 the server runs Judgment even in solo: Arceus behaves the same for everyone, lag or low FPS no longer changes it, and your time is measured by the server clock. As of December 15, if your connection hangs or drops briefly (such as a Wi-Fi hiccup), the game pauses and tries to reconnect automatically for up to 30 seconds; only if it still cannot reconnect does it warn you that the rest of the fight will not count for the leaderboard.</p>'),
+        ('december-update', 'December 13–16 changes &amp; Christmas rewards', '<p>Reach Arceus by January 6 for 60 candy canes and a chance at a Christmas box. Arrival grants the canes even if your damage score is low. Since December 13, the pause menu and end-of-run summary include a <strong>“To Arceus”</strong> column showing real damage dealt by each move (including broken moves), Arceus rankings (times and damage on every board) and Santa Snorlax Chase rankings were reset after the move and chase updates, and co-op Judgment timers now stay synced under lag. Since December 14 the server runs Judgment even in solo: Arceus behaves the same for everyone, lag or low FPS no longer changes it, and your time is measured by the server clock. As of December 15–16, if your connection hangs or drops briefly, the game pauses and tries to reconnect automatically for up to 30 seconds, waits longer on slow phones or weak connections, tolerates FPS drops, and switches straight to the alternate connection if the primary one cannot get through (fixing 40-minute runs recording short or missing times). The December 16 patch also fixed solo broken moves still firing after Arceus broke them, and in co-op ensured Arceus continues fighting off-server teammates if the host falls while excluding off-server damage from the leaderboard.</p>'),
         ('before', 'Before minute [[ar]]',
          ul(['Beat Eternamax Eternatus at [[et]]:00 for a power: Mega Evolution (40 s uptime) or Stellar Terastal (×1.3 all moves) give the highest sustained damage, while Dynamax/Gigantamax gives an emergency double-HP window. See ' + a('powers/', 'all four powers compared') + '.',
              'Collect every bit of experience, coins and heals on the ground before [[ar]]:00: it disappears when you travel.',
@@ -316,13 +318,13 @@ PAGES['arceus-judgment/'] = dict(
         ('score', 'Score more time or more damage',
          tbl(['Goal', 'Bring', 'Why'], [
              ['Last longer', 'Stride, Vitality and Armor upgrades, Agility, healing such as Leftovers', 'Arceus outruns you after 3 minutes and its touch takes [[touch]]%'],
-             ['Deal more damage', 'Your strongest evolved moves on your strong side, Critical Hit and Power Crits', 'Damage to Arceus counts in full on the ranking; level-up cards such as Power and Brutal Blow have no limit, but hitting Arceus does not heal you'],
+             ['Deal more damage', 'Your strongest evolved moves on your strong side, Critical Hit and Power Crits', 'Damage to Arceus counts in full on the ranking; critical hit chance caps at 60% (Critical Eye stops showing up once capped), while damage cards such as Power and Brutal Blow have no limit, and hitting Arceus does not heal you'],
          ]) + '<p>Arceus holds a random Plate that sets its type for the Judgment, announced when you enter. The ranking counts both time survived and damage dealt. At Halloween the witch Gengar takes Arceus’s place. Builds for each side: ' + a('builds/', 'physical and special builds') + '.</p>'),
     ])
 
 # ---------------------------------------------------------------- mobile (08 F7)
 PAGES['mobile/'] = dict(
-    updated_iso='2026-12-13',
+    updated_iso='2026-12-17',
     format='platform', h1='PokéSurvivor on mobile: Android, iPhone and app',
     desc='Play PokéSurvivor on Android or iPhone in the browser, held in landscape, with no APK: add it to your home screen, keep saves with an account and fix touch and battery settings.',
     answer=('Play in your phone’s browser at pokesurvivor.com, held in landscape; you do not need an APK. For an app icon use “Add to Home Screen”. '
@@ -334,7 +336,7 @@ PAGES['mobile/'] = dict(
         ['Native ports (e.g. Poke Survivors by JayElDragon, v7.0+)', 'Third-party builds (separate rules)', 'Separate from pokesurvivor.com', 'Separate'],
     ]),
     parts=[
-        ('december-update', 'Keep touch controls clear', '<p>In Settings → In-game interface, move or resize the health display, minimap, moves and orbs. Leave your thumb path clear, then pause to read Run stats without a keyboard.</p><p>Mobile music now uses stereo recordings to avoid crackling in crowded fights. For the regular soundtrack during Christmas, choose No under Settings → Sound → Event music.</p>'),
+        ('december-update', 'Keep touch controls clear', '<p>In Settings → In-game interface, move or resize the health display, minimap, moves and orbs. Leave your thumb path clear, then pause to read Run stats without a keyboard.</p><p>Mobile music now uses stereo recordings to avoid crackling in crowded fights. For the regular soundtrack during Christmas, choose No under Settings → Sound → Event music. The December 16 patch also fixed the gradual phone FPS drop introduced on December 14, kept the landscape Prestige “Awesome!” button on screen, prevented notch overlap on the Santa Snorlax chase banner, and made the map redraw immediately if a phone resets its graphics mid-stage.</p>'),
         ('landscape', 'Hold the phone sideways',
          '<p>On an upright phone the game only shows a “Rotate your phone” message; turn it to landscape and the menu appears.</p>'
          + fig('phone-rotate') + fig('phone-landscape')),
@@ -357,7 +359,7 @@ PAGES['mobile/'] = dict(
 # ---------------------------------------------------------------- save and sync (08 F6)
 PAGES['save-and-sync/'] = dict(
     format='fix', h1='PokéSurvivor save and sync: keep your progress',
-    updated_iso='2026-12-06',
+    updated_iso='2026-12-17',
     desc='Fix missing PokéSurvivor progress: why guest progress is lost, how account saves and runs sync between devices, and what to do when coins, tickets or eggs seem missing.',
     answer='Progress is only kept with an account. If the menu says “Guest mode: not saved”, sign up before you close the game; then log in with the same account on any other device.',
     lead=ol([
@@ -384,7 +386,7 @@ PAGES['save-and-sync/'] = dict(
              'The login panel has a “Forgot your password?” link.',
              'Do not play the same account in two tabs while buying; the 14 November update fixed items lost that way.',
              'An online account is also required to claim Advent calendar daily gifts (1–24 Dec) and redeem ' + a('codes/', 'gift codes in Settings → Codes') + ' (once per account, delivered straight to your save).',
-             '<strong>Nickname changes (added 4 December 2026):</strong> you can rename your account in Settings → Account — the first change is free, the second costs 1,000,000 PokéCoins, the third 5,000,000, and 10,000,000 each time after that.',
+             '<strong>Nickname changes (added 4 December 2026):</strong> you can rename your account in Settings → Account — the first change is free, the second costs 1,000,000 PokéCoins, the third 5,000,000, and 10,000,000 each time after that. Since 16 December, if a rename cannot be completed, “Couldn’t change the nickname” also shows the specific reason.',
              'Never share your password; the creator will not ask you to pay.'])
          + fig('menu')),
     ])
@@ -392,7 +394,7 @@ PAGES['save-and-sync/'] = dict(
 # ---------------------------------------------------------------- multiplayer (08 F7)
 PAGES['multiplayer/'] = dict(
     format='platform', h1='PokéSurvivor multiplayer: co-op with friends',
-    updated_iso='2026-12-14',
+    updated_iso='2026-12-17',
     desc='Play PokéSurvivor co-op with up to [[coop]] friends: account requirement, adding friends and rooms, co-op rules for rifts, bosses and Arceus, and fixing lag with the ping display.',
     answer=('Yes: PokéSurvivor has online co-op for up to [[coop]] players. Everyone needs an account on pokesurvivor.com; add friends in the Friends menu, '
             'invite them to a room and the host starts the run. A downed teammate can be revived.'),
@@ -425,13 +427,14 @@ PAGES['multiplayer/'] = dict(
                'If the host switches tabs or stops responding, the others wait 30 seconds; after that the host passes to another player and the run goes on. Keep the game tab in front. If you yourself are away longer than the group waits (about one minute), your run ends with what you had; rewards earned while the game is hidden, locked or offline go to the group, not to you.',
                'A host leaving after everyone picked a card no longer freezes the run, and “X is choosing…” stuck screens were fixed on 14 November: reload once if you still see one. Since 18 November, co-op no longer shows “reconnecting…” forever after a host change. <strong>Group play host-transfer fix (9 December 2026):</strong> if the host leaves in the middle of a horde, the run no longer breaks for the player who takes over — it now carries on normally.',
                '<strong>Real damage &amp; laggy co-op fixes (3 &amp; 13 December 2026):</strong> non-host final summary “Damage” no longer spikes under lag, and since December 13 both F3 and pause totals count real damage (excluding overkill) while laggy co-op no longer lets the run clock go backwards or desync Arceus’s Judgment timer between players.',
+               '<strong>Room fallback &amp; group stability fixes (16 December 2026):</strong> if the main room server cannot be reached from your region (“Couldn’t create the room” / “Couldn’t join the room”), the game now tries the alternate address right away and states the reason if it still fails. Teammates who miss the Eternatus signal during a brief drop are still moved into the fight, downed players no longer gain phantom HP from Vigor, Health Mochi or evolving, and if the host falls in Arceus’s Judgment, off-server teammates are still attacked while off-server damage no longer counts for the leaderboard.',
                'More fixes: ' + a('troubleshooting/', 'loading, freezes and lag') + '.'])),
     ])
 
 # ---------------------------------------------------------------- troubleshooting (08 F6)
 PAGES['troubleshooting/'] = dict(
     format='fix', h1='PokéSurvivor not working: freezes, lag and loading',
-    updated_iso='2026-12-13',
+    updated_iso='2026-12-17',
     desc='Fix PokéSurvivor not loading, freezing or lagging: graphics settings that cut stutter, phone orientation, co-op ping, and what to try when a run or room gets stuck.',
     answer='Most stutter and freezes go away with lower graphics settings. Reload pokesurvivor.com in its own tab, then set Quality to Low and Pokémon effects to “Only my partner”.',
     lead=ol([
@@ -451,6 +454,8 @@ PAGES['troubleshooting/'] = dict(
              ['Stutter or visual clutter in big fights, bosses or Arceus', 'Too many overlapping attacks and particles', 'Quality Low, effects “Only my partner”, trails “None”, and lower attack opacity sliders under Settings → Accessibility (yours, teammates’ and enemies’)'],
              ['Phone gets hot, battery drains', 'Uncapped frame rate', 'FPS limit 60 or 30'],
              ['Only co-op is slow', 'Host connection', 'Show ping; let the player with green ping host'],
+             ['“Couldn’t create the room” or “Couldn’t join the room”', 'Primary room server unreachable from your region (fixed 16 December 2026)', 'Reload pokesurvivor.com so the game tries the alternate room server automatically; if it still fails, the error message now explains why'],
+             ['Phone FPS gradually sinks until near-freeze, or map goes blank mid-stage', 'Mobile performance / graphics-context reset bug (fixed 16 December 2026)', 'Reload pokesurvivor.com; gradual FPS decay since 14 Dec is fixed and floors, Dynamax rubble and Team Rocket’s balloon now redraw immediately after a graphics reset'],
              ['Co-op paused for everyone', 'The host switched tabs or lost connection', 'Keep the game tab in front; after 30 seconds the host passes to another player'],
              ['Finished enemies stay standing and soak hits in laggy co-op', 'Non-host lag desync (fixed 3 December 2026)', 'Reload pokesurvivor.com so defeated enemies drop immediately on your screen and attacks move to the next target; check Show ping if lag continues'],
              ['Damage numbers look lower than before (or spiked to millions in co-op)', '3 December 2026 real-damage counting', 'Pause and end-of-run Damage now counts only HP actually taken off enemies (no overkill), and the host counts hit-by-hit damage for every co-op player; reload if an older tab still shows inflated co-op totals'],
@@ -469,7 +474,7 @@ PAGES['troubleshooting/'] = dict(
 
 # ---------------------------------------------------------------- Spanish mobile
 PAGES['es/mobile/'] = dict(
-    updated_iso='2026-12-13',
+    updated_iso='2026-12-17',
     format='platform', h1='PokéSurvivor en móvil: jugar y descargar',
     answer=('Juega en el navegador del móvil en pokesurvivor.com, en horizontal; no necesitas APK. Para tener un icono usa «Añadir a pantalla de inicio». '
             'Crea una cuenta para guardar: el progreso de invitado no se guarda al salir.'),
@@ -480,7 +485,7 @@ PAGES['es/mobile/'] = dict(
         ['Ports nativos (p. ej. Poke Survivors de JayElDragon, v7.0+)', 'Versiones de terceros (reglas propias)', 'Aparte de pokesurvivor.com', 'Aparte'],
     ]),
     parts=[
-        ('december-update', 'Deja espacio para los pulgares', '<p>En Ajustes, abre la interfaz de partida y cambia el tamaño o la posición del minimapa, la barra de vida y los movimientos. Para consultar el daño por segundo sin teclado, abre las estadísticas desde la pausa.</p><p>En el móvil, la música ahora se reproduce en estéreo a partir de grabaciones para evitar cortes. Si prefieres la banda sonora habitual en Navidad, desactiva la música de eventos en los ajustes de sonido.</p>'),
+        ('december-update', 'Deja espacio para los pulgares', '<p>En Ajustes, abre la interfaz de partida y cambia el tamaño o la posición del minimapa, la barra de vida y los movimientos. Para consultar el daño por segundo sin teclado, abre las estadísticas desde la pausa.</p><p>En el móvil, la música ahora se reproduce en estéreo a partir de grabaciones para evitar cortes. Si prefieres la banda sonora habitual en Navidad, desactiva la música de eventos en los ajustes de sonido. El parche del 16 de diciembre también corrigió la caída progresiva de FPS en móviles, ajustó en horizontal la pantalla de Prestigio y el aviso de Persecución en teléfonos con notch, y redibuja el mapa al instante si el móvil reinicia los gráficos a mitad de fase.</p>'),
         ('horizontal', 'Gira el móvil',
          '<p>Con el móvil en vertical solo aparece «Rotate your phone»; gíralo a horizontal y verás el menú.</p>' + fig('phone-rotate') + fig('phone-landscape')),
         ('controles', 'Controles táctiles',
@@ -499,7 +504,7 @@ PAGES['es/mobile/'] = dict(
 
 # ---------------------------------------------------------------- Chinese beginner guide
 PAGES['zh/beginners-guide/'] = dict(
-    updated_iso='2026-12-13',
+    updated_iso='2026-12-17',
     format='beginner', h1='PokéSurvivor 中文入门攻略',
     answer='打开 pokesurvivor.com，在设置里把语言改成简体或繁体中文，选好伙伴后只管移动躲避：当前招式会自动攻击。每次升级选一张卡，[[evo1]] 级和 [[evo2]] 级可选择是否进化；想保留进度先注册账号，访客进度离开就会丢失。',
     lead=ol([
@@ -527,7 +532,8 @@ PAGES['zh/beginners-guide/'] = dict(
          + fig('levelup-physical')
          + ul(['前几级先拿第二个同侧伤害招式，再升级主力招式。',
                '招式升到 5 级并拿到它要求的属性卡（Power、Vigor、Reflexes、Sprint 等）后，会出现金色进化卡，例如 Tackle 配 Vigor，Surf 配 Sprint。',
-               'Harden、Agility、Swords Dance、Nasty Plot 不造成伤害，只在作为当前招式时生效，等攻击招式成型后再拿。',
+               'Harden、Agility、Swords Dance、Nasty Plot 不造成伤害，只在作为当前招式时生效，等攻击招式成型后再拿。同时提升攻击与特攻的效果（如 Charge）在局内会显示为 <strong>“ATK+SP.ATK”</strong>。',
+               '<strong>暴击率上限为 60%：</strong>达到上限后暂停统计会明确标出，且 <strong>Critical Eye</strong> 卡牌不再出现。',
                '物理伙伴配 Swords Dance，特殊伙伴（如超梦 Mewtwo）配 Nasty Plot。详细构筑见 ' + a('builds/', '英文构筑指南') + '。'])),
         ('run', '一局里会发生什么',
          tbl(['时间', '事件', '做什么'], [
