@@ -1,7 +1,7 @@
 """Build the KORRIDOR game hub, 4 core guide pages, trust pages, and 404 on Megabonk.org.
 
 Single source of truth:
-- Gameplay data: data/korridor-data.json (calibrated to Week +3 Patch, 11 Dec 2026)
+- Gameplay data: data/korridor-data.json (balance baseline Week +3 Patch 11 Dec 2026; bugfix sync Pre-Winter Patch 16 Dec 2026)
 - Page manifest: data/korridor-pages.json (synced via scripts/register_page.py)
 - Public contact: config/site-contact.json
 """
@@ -70,6 +70,18 @@ SHOP_GEM_ICON = {
 
 def load_data():
     return json.loads((ROOT / "data/korridor-data.json").read_text(encoding="utf-8"))
+
+
+def load_page_dates():
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    manifest = json.loads((ROOT / "data/korridor-pages.json").read_text(encoding="utf-8"))
+    out = {}
+    for p in manifest.get("pages", []):
+        iso = p.get("updated", "")
+        if len(iso) == 10 and iso[4] == "-" and iso[7] == "-":
+            y, m, d = iso.split("-")
+            out[p["slug"]] = f"{int(d)} {months[int(m) - 1]} {y}"
+    return out
 
 
 def load_contact_email():
@@ -232,6 +244,7 @@ def build_home(data):
   <section class="hub-section" id="updates">
     <h2>Latest Updates &amp; Guide Highlights</h2>
     <ul class="updates-list">
+      <li><span class="u-date">17 Dec 2026</span><br><strong>Pre-Winter Patch (16 Dec 2026):</strong> Fixed Destroyer Gem reducing bullets to nothing on fire, Marseille drawing, Bestiary/Explorer/Boss Kills achievements, 300g Boss drops loading tip, Russian/CJK 100g sell translation, Epiphanies pulsating lights, and Leaderboard score reporting (OST album coming shortly; 11 Dec rune balance unchanged). See <a href="/korridor/runes-tier-list/#dec11-changes">Patch notes</a> and <a href="/korridor/bosses-scrolls-ending/#endless-mode">Endless &amp; Leaderboard</a>.</li>
       <li><span class="u-date">16 Dec 2026</span><br><a href="/korridor/runes-tier-list/">All {n_runes} Runes &amp; {n_runes} Unique Gems</a> calibrated to the 11 Dec patch (Silver Bullet +3 pierce, Bloodbile 20 dmg, Shadow/Aura 2,500g).</li>
       <li><span class="u-date">16 Dec 2026</span><br><a href="/korridor/builds/">Builds &amp; Weight Calculator</a> updated post-Laser+Portals nerf with Weight &amp; Bullet Noise mechanics.</li>
       <li><span class="u-date">16 Dec 2026</span><br><a href="/korridor/catacombs-map/">Catacombs Map &amp; Unlocks</a> includes all 6 key steps, Descent/Sleep starts, 30 Grunt Teeth, and the 4th Antioch reroll bowl.</li>
@@ -242,7 +255,7 @@ def build_home(data):
     <h2>Platforms, Steam Deck &amp; 2027 Official Roadmap</h2>
     <div class="table-wrap" tabindex="0" role="region" aria-label="KORRIDOR platform availability">
       <table>
-        <thead><tr><th>Platform</th><th>Status (16 Dec 2026)</th><th>Price / Access</th><th>Key Notes</th></tr></thead>
+        <thead><tr><th>Platform</th><th>Status ({escape(g["updated_display"])})</th><th>Price / Access</th><th>Key Notes</th></tr></thead>
         <tbody>
           <tr><td><strong>Windows PC (Steam)</strong></td><td>Released (18 Nov 2026)</td><td>{escape(g["price_usd"])} + Free Demo</td><td>Windows 10 21H1, 500 MB RAM, 700 MB disk. Full controller support &amp; Steam Cloud.</td></tr>
           <tr><td><strong>Steam Deck</strong></td><td>Playable</td><td>Via Steam</td><td>Steam Deck Playable: small UI text and manual gamepad toggle on first boot; the 11 Dec patch fixed Sorbonne crashes.</td></tr>
@@ -276,8 +289,9 @@ def build_home(data):
     return html, [q for q, _ in faqs]
 
 
-def build_builds(data):
+def build_builds(data, page_dates):
     g = data["game"]
+    updated_str = page_dates.get("builds", g["updated_display"])
     runes_by_name = {r["name"]: r for r in data["runes"]}
     weighted_runes = [r for r in data["runes"] if r["weight"] is not None]
 
@@ -351,7 +365,7 @@ def build_builds(data):
   <header class="article-head" id="guide">
     <p class="eyebrow">KORRIDOR BUILDS &amp; MECHANICS</p>
     <h1>Best KORRIDOR Builds, Weight &amp; Bullet Noise Guide</h1>
-    <p class="byline">Megabonk.org · Updated {escape(g["updated_display"])} · {escape(g["current_patch"])}</p>
+    <p class="byline">Megabonk.org · Updated {escape(updated_str)} · {escape(g.get("balance_patch", g["current_patch"]))}</p>
     <div class="answer">
       <p><strong>Best all-round setup (11 Dec patch): Focus + Spread + Scar + Echo</strong> with Echo Gem, Spread Gem, and Scar Gem. Its published rune weight subtotal is <strong>{first_total}</strong> ({escape(first_breakdown)}; {len(first_unlisted)} runes have no published weight card), keeping known movement and fire-rate drag low. Pick one of the {len(data["builds"])} ready loadouts below, then sum your known weighted runes in the calculator.</p>
     </div>
@@ -489,6 +503,7 @@ def build_runes_tier(data):
         )
 
     patch_bullets = "".join(f"<li>{escape(p)}</li>" for p in data["patch_dec11"])
+    patch_dec16_bullets = "".join(f"<li>{escape(p)}</li>" for p in data.get("patch_dec16", []))
 
     from collections import Counter
     area_counts = Counter(r["area"] for r in runes)
@@ -532,7 +547,7 @@ def build_runes_tier(data):
     <strong>On this page</strong>
     <a href="#ab-tiers">A &amp; B Tiers</a>
     <a href="#all-runes">All {n_runes} Runes Table</a>
-    <a href="#dec11-changes">11 Dec Patch Shifts</a>
+    <a href="#dec11-changes">11–16 Dec Patch Shifts</a>
     <a href="#unique-gems">All {n_runes} Unique Gems &amp; 7 Shops</a>
     <a href="#common-gems">5 Common Drop Gems</a>
     <a href="#faq">FAQ</a>
@@ -580,9 +595,12 @@ def build_runes_tier(data):
     </section>
 
     <section id="dec11-changes">
-      <h2>Week +3 Patch (11 Dec 2026) — Who Rose &amp; Who Dropped</h2>
+      <h2>Week +3 Patch (11 Dec 2026) &amp; Pre-Winter Patch (16 Dec 2026)</h2>
+      <h3>Pre-Winter Patch (16 Dec 2026) — Bugfix Notes</h3>
+      <ul>{patch_dec16_bullets}</ul>
+      <h3>Week +3 Patch (11 Dec 2026) — Who Rose &amp; Who Dropped</h3>
       <ul>{patch_bullets}</ul>
-      <p><strong>Key meta takeaway:</strong> Silver Bullet jumps to A-Tier thanks to +3 pierce, and Bloodbile becomes a real close-range shredder at 20 damage over 2s. Avoid chasing the old Holy Laser + Portals double-fire-rate combo—check our <a href="/korridor/builds/">updated KORRIDOR Builds</a> for post-patch setups.</p>
+      <p><strong>Key meta takeaway:</strong> No rune numbers or gem prices changed on 16 Dec (Destroyer Gem's bullet-vanishing bug is fixed). Silver Bullet stays A-Tier thanks to +3 pierce, and Bloodbile remains a close-range shredder at 20 damage over 2s. Avoid chasing the old Holy Laser + Portals double-fire-rate combo—check our <a href="/korridor/builds/">updated KORRIDOR Builds</a> for post-patch setups.</p>
     </section>
 
     <section id="unique-gems">
@@ -642,8 +660,9 @@ def build_runes_tier(data):
     return html, [q for q, _ in faqs]
 
 
-def build_catacombs(data):
+def build_catacombs(data, page_dates):
     g = data["game"]
+    updated_str = page_dates.get("catacombs-map", g["updated_display"])
     keys = data["catacomb_keys"]
     rooms = data["catacomb_rooms"]
     unlocks = data["permanent_unlocks"]
@@ -671,7 +690,7 @@ def build_catacombs(data):
   <header class="article-head" id="guide">
     <p class="eyebrow">KORRIDOR PROGRESSION &amp; SECRETS</p>
     <h1>KORRIDOR Catacombs Map, Ladder &amp; Key Chain</h1>
-    <p class="byline">Megabonk.org · Updated {escape(g["updated_display"])} · {escape(g["current_patch"])}</p>
+    <p class="byline">Megabonk.org · Updated {escape(updated_str)} · {escape(g.get("balance_patch", g["current_patch"]))}</p>
     <div class="answer">
       <p><strong>Exact 6-step unlock order:</strong> Beat Marseille → take <strong>Paris Key</strong> in Naples → open Paris from Clermont → grab <strong>Fireball</strong> on Paris's left hanging ring → open Lyon's left floor hatch to Avignon → pick up the <strong>Ladder</strong> (lower right) → open Antioch's high hatch after Inab → take <strong>Pipe</strong> in Constantinople → open Lisbon's right waterfall to Malta. Every key item and lever is <strong>permanent even after death</strong>.</p>
     </div>
@@ -803,12 +822,13 @@ def build_bosses(data):
     </section>
 
     <section id="endless-mode">
-      <h2>Beating Sloth &amp; Endless Mode Rules (11 Dec Patch)</h2>
+      <h2>Beating Sloth &amp; Endless Mode Rules (11–16 Dec Patches)</h2>
       <ul>
         <li><strong>Pendulum phase &amp; Damocles:</strong> If you carry <strong>Damocles</strong>, its sword strikes Sloth once right before the pendulum phase begins (and clears automatically on boss death).</li>
         <li><strong>Memory Trolls &amp; Sorcerers:</strong> Memory Trolls detonate twice—clear out after the first blast unless you hold the <em>Bust of Saint Francis</em> shop item. Dodge Sorcerer casts first to avoid stun-locks.</li>
         <li><strong>Sleep Mode ending fix:</strong> Since the 2 Dec hotfix, you can still defeat Sloth and enter Endless Mode after completing the Sleep historical route even if you skipped the parchments.</li>
         <li><strong>11 Dec Endless stability limits:</strong> Fire rate is hard-capped at <strong>10,000 bullets/sec</strong> with automatic bullet packing, bosses can be looted at most 20 times per second, and leaderboards were reset on 11 Dec for the post-patch meta. See our <a href="/korridor/builds/">Best KORRIDOR Builds</a> for Endless-ready loadouts.</li>
+        <li><strong>16 Dec Pre-Winter Patch fixes:</strong> Improved score checking and reporting to the Leaderboard, fixes for the Bestiary, Explorer, and Boss Kills achievements, complete Marseille drawing fix, restored pulsating lights between Epiphanies, and corrected the loading screen tip about Boss drops to mention 300 gold.</li>
       </ul>
     </section>
 
@@ -827,17 +847,19 @@ def build_bosses(data):
     return html, [q for q, _ in faqs]
 
 
-def build_trust_and_404(data, email):
+def build_trust_and_404(data, email, page_dates):
     g = data["game"]
     n_runes = len(data["runes"])
     n_bosses = len(data["bosses"])
     n_rooms = len(data["catacomb_rooms"])
+    about_updated = page_dates.get("about", g["updated_display"])
+    contact_updated = page_dates.get("contact", g["updated_display"])
 
     about_main = f'''<main class="wrap" id="main">
   <header class="article-head" id="guide">
     <p class="eyebrow">ABOUT THIS SECTION · MEGABONK.ORG</p>
     <h1>About This KORRIDOR Guide</h1>
-    <p class="byline">Updated {escape(g["updated_display"])} · Calibrated to {escape(g["current_patch"])}</p>
+    <p class="byline">Updated {escape(about_updated)} · Calibrated to {escape(g["current_patch"])}</p>
   </header>
   <article class="prose">
     <section id="affiliation">
@@ -855,7 +877,7 @@ def build_trust_and_404(data, email):
     </section>
     <section id="methodology">
       <h2>How Facts &amp; Patch Numbers Are Verified</h2>
-      <p>Game facts, pricing, platform details, and balance changes are verified against official Steam store listings, TinyToad's Steam patch notes (including the 11 December 2026 Week +3 Patch and 9 December 2026 roadmap), and cross-checked Steam Community gameplay guides. Published values are updated when official patches alter rune stats, gem prices, or mechanics.</p>
+      <p>Game facts, pricing, platform details, and balance changes are verified against official Steam store listings, TinyToad's Steam patch notes (including the 16 December 2026 Pre-Winter Patch, 11 December 2026 Week +3 Patch, and 9 December 2026 roadmap), and cross-checked Steam Community gameplay guides. Published values are updated when official patches alter rune stats, gem prices, or mechanics.</p>
       <p><strong>Visual assets:</strong> The hub hero image comes from the official Steam Store page for KORRIDOR (AppID 3739580). Inner-page gameplay screenshots and 64×64 HUD icons are cropped from public Steam Community gameplay captures of KORRIDOR and are used strictly for visual reference; common category icons are shared across related rune/gem rows where individual unique art is not separately isolated.</p>
     </section>
     <section id="disambiguation">
@@ -869,7 +891,7 @@ def build_trust_and_404(data, email):
   <header class="article-head" id="guide">
     <p class="eyebrow">CONTACT &amp; CORRECTIONS · MEGABONK.ORG</p>
     <h1>Contact &amp; Corrections for KORRIDOR Guides</h1>
-    <p class="byline">Updated {escape(g["updated_display"])}</p>
+    <p class="byline">Updated {escape(contact_updated)}</p>
   </header>
   <article class="prose">
     <section id="email">
@@ -979,15 +1001,16 @@ def register_seo_and_pages_list(faq_map):
 
 def build():
     data = load_data()
+    page_dates = load_page_dates()
     email = load_contact_email()
     faq_map = {}
 
     home_html, home_qs = build_home(data)
-    builds_html, builds_qs = build_builds(data)
+    builds_html, builds_qs = build_builds(data, page_dates)
     runes_html, runes_qs = build_runes_tier(data)
-    map_html, map_qs = build_catacombs(data)
+    map_html, map_qs = build_catacombs(data, page_dates)
     boss_html, boss_qs = build_bosses(data)
-    about_html, contact_html, e404_html = build_trust_and_404(data, email)
+    about_html, contact_html, e404_html = build_trust_and_404(data, email, page_dates)
 
     outputs = [
         ("korridor/index.html", home_html, home_qs),
