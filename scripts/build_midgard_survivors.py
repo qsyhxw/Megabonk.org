@@ -464,7 +464,7 @@ def finish():
         t = fp.read_text(encoding='utf8')
         n = seo_edit(fp, t)
         if n != t:
-            fp.write_text(n, encoding='utf8')
+            fp.write_text(n, encoding='utf8', newline='\n')
 
 
 if __name__ == '__main__':

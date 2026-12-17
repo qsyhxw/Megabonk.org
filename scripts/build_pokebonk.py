@@ -210,14 +210,14 @@ def build():
     # v3.25: the section 404 is not a manifest row; give it the manifest nav and footer, and add the #pokebonk privacy anchor
     from pokebonk_footer import footer_404,privacy_section
     e404=ROOT/'pokebonk/404.html';s404=e404.read_text(encoding='utf8');n404=footer_404(s404)
-    if n404!=s404:e404.write_text(n404,encoding='utf8')
+    if n404!=s404:e404.write_text(n404,encoding='utf8',newline='\n')
     pv=privacy_section(notice)
     if pv:write_html(pv[0],pv[1],encoding='utf-8')
     # register_page appends BreadcrumbList after game_seo's FAQ script; re-run the SEO editor so the FAQ block stays last (idempotent, check_game_seo).
     from game_seo import edit as edit_seo
     for f in (ROOT/'pokebonk').rglob('*.html'):
         s=f.read_text(encoding='utf8');n=edit_seo(f,s)
-        if n!=s:f.write_text(n,encoding='utf8')
+        if n!=s:f.write_text(n,encoding='utf8',newline='\n')
     print(json.dumps([{'url':p,'title_length':len(v['title']),'description_length':len(v['desc'])} for p,v in PAGES.items()],indent=2))
 
 if __name__=='__main__':build()

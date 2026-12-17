@@ -72,11 +72,11 @@ def build():
     et=error.read_text(encoding='utf8');et=re.sub(r'<footer[^>]*>.*?</footer>',lambda x:foot,et,count=1,flags=re.S)
     nav=rp.nav_html(rp.load(ROOT,'spires-of-azeroth'),None)
     et=re.sub(r'(<nav class="(?:desktop-nav|mobile-links)"[^>]*>).*?(</nav>)',lambda x:x[1]+nav+x[2],et,flags=re.S)
-    error.write_text(et,encoding='utf8')
+    error.write_text(et,encoding='utf8',newline='\n')
     from game_seo import edit as seo_edit  # register_page 追加头部标记后，保持 SEO 编辑器幂等
     for fp in list((ROOT/'spires-of-azeroth').rglob('index.html'))+[error]:
         t0=fp.read_text(encoding='utf8');n0=seo_edit(fp,t0)
-        if n0!=t0:fp.write_text(n0,encoding='utf8')
+        if n0!=t0:fp.write_text(n0,encoding='utf8',newline='\n')
     f=ROOT/'index.html';text=f.read_text(encoding='utf8')
     if 'id="spires-game-entry"' not in text:
         text=text.replace('<div class="route-grid">','<div class="route-grid"><a class="route-card" id="spires-game-entry" href="/spires-of-azeroth/"><h3>Spires of Azeroth</h3><p>Turn-based Warcraft-inspired card combat: play the original, learn the controls and choose a platform.</p><span class="route-link">Play &amp; guide →</span></a>',1)

@@ -78,12 +78,12 @@ def build():
     import subprocess,sys
     subprocess.run([sys.executable,str(Path(__file__).resolve().parent/'register_page.py'),str(ROOT),'poke-survivor'],check=True,stdout=subprocess.DEVNULL)
     err=ROOT/'poke-survivor/404.html'
-    err.write_text(footer_404(err.read_text(encoding='utf-8')),encoding='utf-8')
+    err.write_text(footer_404(err.read_text(encoding='utf-8')),encoding='utf-8',newline='\n')
     # register_page appends BreadcrumbList after the FAQ script; re-run the SEO editor so its output stays last (idempotent).
     from game_seo import edit as edit_seo
     for f in (ROOT/'poke-survivor').rglob('*.html'):
         t=f.read_text(encoding='utf8');n=edit_seo(f,t)
-        if n!=t:f.write_text(n,encoding='utf8')
+        if n!=t:f.write_text(n,encoding='utf8',newline='\n')
     print(json.dumps([dict(slug=p['slug'],title_length=len(p['title']),description_length=len(p['desc']),kind=p.get('kind','content')) for p in pages],ensure_ascii=False,indent=2))
 
 if __name__=='__main__':build()

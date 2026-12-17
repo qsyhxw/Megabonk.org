@@ -134,6 +134,6 @@ def build():
  from game_seo import edit as edit_seo
  for f in (ROOT/'azeroth-survivors').rglob('*.html'):
   s=f.read_text(encoding='utf8');n=edit_seo(f,s)
-  if n!=s:f.write_text(n,encoding='utf8')
+  if n!=s:f.write_text(n,encoding='utf8',newline='\n')
  print(f'Built {len(pages)} Azeroth guide files; existing main-site trust pages reused, 1 noindex404. Original-host external Play entry; no copied client.')
 if __name__=='__main__':build()

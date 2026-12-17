@@ -1,0 +1,30 @@
+# Normalize all new and LF-tracked text files to LF across Windows and Linux CI.
+# Using text=auto (instead of bare text per extension) preserves Git's safe handling
+# for legacy CRLF files already tracked in the index so fresh CI checkouts stay clean.
+* text=auto eol=lf
+
+# Enforce LF explicitly on clean LF sections with strict CI drift checks.
+korridor/** text eol=lf
+data/korridor-*.json text eol=lf
+
+# Keep Windows batch/PowerShell scripts as CRLF if ever added.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.avif binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.zip binary
+*.mp4 binary
+*.webm binary

@@ -37,7 +37,7 @@ def build():
             image.resize((width, round(image.height * width / image.width)), Image.Resampling.LANCZOS).save(OUT / f'{name}-{width}.webp', quality=88)
     # Original shield/waypoint mark. No game or publisher logo is used.
     svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#30271f"/><path d="M14 12h36v24L32 54 14 36z" fill="none" stroke="#edc277" stroke-width="4"/><path d="M24 24h16v8H24zm4 8h8v12h-8z" fill="#edc277"/></svg>'
-    (OUT / 'logo.svg').write_text(svg, encoding='utf8')
+    (OUT / 'logo.svg').write_text(svg, encoding='utf8', newline='\n')
     image = Image.new('RGBA', (512, 512), '#30271f')
     draw = ImageDraw.Draw(image)
     draw.line([(112, 96), (400, 96), (400, 288), (256, 432), (112, 288), (112, 96)], fill='#edc277', width=32, joint='curve')

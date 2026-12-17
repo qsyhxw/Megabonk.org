@@ -209,7 +209,7 @@ def build():
         t0 = fp.read_text(encoding='utf8')
         n0 = seo_edit(fp, t0)
         if n0 != t0:
-            fp.write_text(n0, encoding='utf8')
+            fp.write_text(n0, encoding='utf8', newline='\n')
     print('Built Revenant Survivors home, 5 task pages and About/Contact')
 
 

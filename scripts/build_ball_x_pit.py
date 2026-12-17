@@ -134,7 +134,7 @@ def build():
  for route,_ in result:
   f=ROOT/route.lstrip('/') if route.endswith('.html') else ROOT/route.lstrip('/')/'index.html'
   t0=f.read_text(encoding='utf-8');t1=edit_seo(f,t0)
-  if t1!=t0:f.write_text(t1,encoding='utf-8')
+  if t1!=t0:f.write_text(t1,encoding='utf-8',newline='\n')
  # 404 不在页面清单里：同一套导航与页脚由清单直接生成
  sys.path.insert(0,str(Path(__file__).resolve().parent))
  import register_page as rp

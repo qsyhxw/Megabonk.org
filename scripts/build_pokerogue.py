@@ -574,7 +574,7 @@ def build():
         t0 = fp.read_text(encoding='utf8')
         n0 = seo_edit(fp, t0)
         if n0 != t0:
-            fp.write_text(n0, encoding='utf8')
+            fp.write_text(n0, encoding='utf8', newline='\n')
     print(f'Built PokeRogue home, {len(GUIDE_BUILDERS)} guides and About/Contact')
 
 

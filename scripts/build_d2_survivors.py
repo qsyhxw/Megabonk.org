@@ -71,11 +71,11 @@ def build():
  import register_page as rp
  foot=rp.footer_html(rp.load(ROOT,'d2-survivors'))
  text=error.read_text(encoding='utf8');text=re.sub(r'<footer[^>]*>.*?</footer>',lambda x:foot,text,count=1,flags=re.S)
- error.write_text(text,encoding='utf8')
+ error.write_text(text,encoding='utf8',newline='\n')
  from game_seo import edit as seo_edit  # keep the SEO editor idempotent after register_page adds its head markup
  for fp in (ROOT/'d2-survivors').rglob('index.html'):
   t=fp.read_text(encoding='utf8');n=seo_edit(fp,t)
-  if n!=t:fp.write_text(n,encoding='utf8')
+  if n!=t:fp.write_text(n,encoding='utf8',newline='\n')
  f=ROOT/'index.html';text=f.read_text(encoding='utf8')
  if 'id="d2-survivors-tasks"' not in text:
   marker='<div class="route-grid">'

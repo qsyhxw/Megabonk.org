@@ -147,7 +147,7 @@ def build():
     build_trust(shell)
     for slug in ('about', 'contact'):
         fp = ROOT / 'pokemon-battlegrounds' / slug / 'index.html'
-        fp.write_text(accessible_links(fp.read_text(encoding='utf-8')), encoding='utf-8')
+        fp.write_text(accessible_links(fp.read_text(encoding='utf-8')), encoding='utf-8', newline='\n')
     root_entry()
     privacy()
     # 导航、页脚与登记来自 data/pokemon-battlegrounds-pages.json（02 §2.6、§5.2）
@@ -158,7 +158,7 @@ def build():
         t0 = fp.read_text(encoding='utf-8')
         n0 = seo_edit(fp, t0)
         if n0 != t0:
-            fp.write_text(n0, encoding='utf-8')
+            fp.write_text(n0, encoding='utf-8', newline='\n')
     print('Built PB Ranked home and About/Contact; root and privacy links checked.')
 
 

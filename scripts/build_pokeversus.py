@@ -99,7 +99,7 @@ def build():
     for fp in (ROOT / 'pokeversus').rglob('index.html'):
         t0 = fp.read_text(encoding='utf-8'); n0 = seo_edit(fp, t0)
         if n0 != t0:
-            fp.write_text(n0, encoding='utf-8')
+            fp.write_text(n0, encoding='utf-8', newline='\n')
     f = ROOT / 'index.html'
     text = f.read_text(encoding='utf-8')
     if 'id="pokeversus-game-entry"' not in text:

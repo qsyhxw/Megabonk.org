@@ -284,15 +284,15 @@ def build():
     # 6. Keep home FAQPage JSON-LD synced with FAQ_QUESTIONS
     gseo_path = ROOT / 'data' / 'game-seo.json'
     if gseo_path.exists():
-        raw_gseo = gseo_path.read_text(encoding='utf-8')
-        eol = '\r\n' if '\r\n' in raw_gseo else '\n'
-        gseo = json.loads(raw_gseo)
+        raw_gseo_bytes = gseo_path.read_bytes()
+        eol = '\r\n' if b'\r\n' in raw_gseo_bytes else '\n'
+        gseo = json.loads(raw_gseo_bytes.decode('utf-8'))
         home_entry = gseo.setdefault('pages', {}).setdefault('soulstone-survivors/index.html', {})
         if home_entry.get('questions') != FAQ_QUESTIONS:
             home_entry['questions'] = list(FAQ_QUESTIONS)
             home_entry['reviewed_candidates'] = list(FAQ_QUESTIONS)
             home_entry['faq_review'] = 'Updated 2026-12-04: 8 visible hub FAQs synced with Soulstone Survivors 1.0+ guides.'
-            gseo_path.write_text((json.dumps(gseo, ensure_ascii=False, indent=2) + '\n').replace('\n', eol), encoding='utf-8')
+            gseo_path.write_text((json.dumps(gseo, ensure_ascii=False, indent=2) + '\n').replace('\n', eol), encoding='utf-8', newline='')
 
     # 7. Run game_seo edit so FAQ/Breadcrumb order is deterministic
     from game_seo import edit as edit_seo
@@ -306,7 +306,7 @@ def build():
         t0 = f.read_text(encoding='utf8')
         t1 = edit_seo(f, t0)
         if t1 != t0:
-            f.write_text(t1, encoding='utf8')
+            f.write_text(t1, encoding='utf8', newline='\n')
 
     # 8. Sync 404 nav & footer
     sys.path.insert(0, str(Path(__file__).resolve().parent))

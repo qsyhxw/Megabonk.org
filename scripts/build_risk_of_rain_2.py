@@ -125,7 +125,7 @@ def build():
  from game_seo import edit as seo_edit  # register_page 追加头部标记后，保持 SEO 编辑器幂等
  for fp in (ROOT/'risk-of-rain-2').rglob('index.html'):
   t0=fp.read_text(encoding='utf8');n0=seo_edit(fp,t0)
-  if n0!=t0:fp.write_text(n0,encoding='utf8')
+  if n0!=t0:fp.write_text(n0,encoding='utf8',newline='\n')
  print('Built hub, 3 task pages, About/Contact and idempotent root/privacy patches.')
 
 def register_seo(questions):

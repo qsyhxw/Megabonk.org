@@ -113,6 +113,6 @@ def build():
  from game_seo import edit as seo_edit
  for fp in (ROOT/'vampire-survivors').rglob('index.html'):
   t=fp.read_text(encoding='utf-8');n=seo_edit(fp,t)
-  if n!=t:fp.write_text(n,encoding='utf-8')
+  if n!=t:fp.write_text(n,encoding='utf-8',newline='\n')
  print(f'Built {len(tasks)} Vampire Survivors and comparison tasks, plus reproducible site patches.')
 if __name__=='__main__':build()
