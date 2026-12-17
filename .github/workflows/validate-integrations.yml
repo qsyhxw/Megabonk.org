@@ -172,7 +172,7 @@ jobs:
         if: always()
         run: |
           python scripts/build_korridor.py
-          git diff --ignore-cr-at-eol --exit-code -- korridor/ data/korridor-data.json data/korridor-pages.json data/game-seo.json data/content-dates.json pages_list.txt
+          git diff --ignore-cr-at-eol --exit-code -- korridor/ data/korridor-data.json data/korridor-pages.json data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html
           python scripts/register_page.py . korridor --check
           python scripts/content_gate.py --theme . korridor
           python scripts/content_gate.py . korridor/index.html korridor/builds/index.html korridor/runes-tier-list/index.html korridor/catacombs-map/index.html korridor/bosses-scrolls-ending/index.html
