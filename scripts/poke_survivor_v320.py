@@ -281,12 +281,12 @@ PAGES['rifts/'] = dict(
 # ---------------------------------------------------------------- Arceus
 PAGES['arceus-judgment/'] = dict(
     format='other', h1='PokéSurvivor Judgment of Arceus: how to last longer',
-    updated_iso='2026-12-17',
+    updated_iso='2026-12-18',
     desc='How the PokéSurvivor Judgment of Arceus works at minute [[ar]]: its attacks by time, the items it breaks, how fast it chases you and how to score more time and damage.',
     answer=('At minute [[ar]] Arceus takes you to the Hall of Origin. It cannot be beaten: your score is how long you last and how much damage you deal. '
             'It breaks one held item at [[brk]] minutes, ignores Protect, Sturdy and Focus Sash, and is faster than you after 3 minutes; lasting 10 minutes (about [[ar10]]:00 of run time) is a top result.'),
     parts=[
-        ('december-update', 'December 13–16 changes &amp; Christmas rewards', '<p>Reach Arceus by January 6 for 60 candy canes and a chance at a Christmas box. Arrival grants the canes even if your damage score is low. Since December 13, the pause menu and end-of-run summary include a <strong>“To Arceus”</strong> column showing real damage dealt by each move (including broken moves), Arceus rankings (times and damage on every board) and Santa Snorlax Chase rankings were reset after the move and chase updates, and co-op Judgment timers now stay synced under lag. Since December 14 the server runs Judgment even in solo: Arceus behaves the same for everyone, lag or low FPS no longer changes it, and your time is measured by the server clock. As of December 15–16, if your connection hangs or drops briefly, the game pauses and tries to reconnect automatically for up to 30 seconds, waits longer on slow phones or weak connections, tolerates FPS drops, and switches straight to the alternate connection if the primary one cannot get through (fixing 40-minute runs recording short or missing times). The December 16 patch also fixed solo broken moves still firing after Arceus broke them, and in co-op ensured Arceus continues fighting off-server teammates if the host falls while excluding off-server damage from the leaderboard.</p>'),
+        ('december-update', 'December 13–17 changes &amp; Christmas rewards', '<p>Reach Arceus by January 6 for 60 candy canes and a chance at a Christmas box. Arrival grants the canes even if your damage score is low. Since December 13, the pause menu and end-of-run summary include a <strong>“To Arceus”</strong> column showing real damage dealt by each move (including broken moves), Arceus rankings (times and damage on every board) and Santa Snorlax Chase rankings were reset after the move and chase updates, and co-op Judgment timers now stay synced under lag. Since <strong>17 December 2026</strong>, <strong>solo</strong> Arceus’s Judgment runs on your device again—eliminating connection stutters and “Connecting to Arceus…” prompts—while the server checks only the elapsed time so bad Wi-Fi or low FPS gives no advantage (slow-motion runs do not count for the leaderboard). In <strong>co-op groups</strong>, the server still runs Judgment so one player’s connection does not slow Arceus down for everyone else (with up to 30 seconds of automatic reconnection on brief drops, alternate-connection fallback, and off-server damage excluded from the leaderboard). The December 16 patch also fixed solo broken moves continuing to fire after Arceus broke them.</p>'),
         ('before', 'Before minute [[ar]]',
          ul(['Beat Eternamax Eternatus at [[et]]:00 for a power: Mega Evolution (40 s uptime) or Stellar Terastal (×1.3 all moves) give the highest sustained damage, while Dynamax/Gigantamax gives an emergency double-HP window. See ' + a('powers/', 'all four powers compared') + '.',
              'Collect every bit of experience, coins and heals on the ground before [[ar]]:00: it disappears when you travel.',
@@ -359,7 +359,7 @@ PAGES['mobile/'] = dict(
 # ---------------------------------------------------------------- save and sync (08 F6)
 PAGES['save-and-sync/'] = dict(
     format='fix', h1='PokéSurvivor save and sync: keep your progress',
-    updated_iso='2026-12-17',
+    updated_iso='2026-12-18',
     desc='Fix missing PokéSurvivor progress: why guest progress is lost, how account saves and runs sync between devices, and what to do when coins, tickets or eggs seem missing.',
     answer='Progress is only kept with an account. If the menu says “Guest mode: not saved”, sign up before you close the game; then log in with the same account on any other device.',
     lead=ol([
@@ -387,6 +387,7 @@ PAGES['save-and-sync/'] = dict(
              'Do not play the same account in two tabs while buying; the 14 November update fixed items lost that way.',
              'An online account is also required to claim Advent calendar daily gifts (1–24 Dec) and redeem ' + a('codes/', 'gift codes in Settings → Codes') + ' (once per account, delivered straight to your save).',
              '<strong>Nickname changes (added 4 December 2026):</strong> you can rename your account in Settings → Account — the first change is free, the second costs 1,000,000 PokéCoins, the third 5,000,000, and 10,000,000 each time after that. Since 16 December, if a rename cannot be completed, “Couldn’t change the nickname” also shows the specific reason.',
+             '<strong>Official Terms of Service (added 17 December 2026):</strong> linked at the bottom of pokesurvivor.com next to the privacy policy (<a href="https://pokesurvivor.com/terminos/" rel="noopener">Terms of Service</a>). It outlines account and fair-play rules (no cheating, save modification, bots, bug exploits or multi-accounting for coins or leaderboards; in-game coins, tickets, skins and gift codes have no real-world value and cannot be sold) as well as creator-program rules (weekly auto-adjusted tiers and no fake views or sold community codes).',
              'Never share your password; the creator will not ask you to pay.'])
          + fig('menu')),
     ])
@@ -394,7 +395,7 @@ PAGES['save-and-sync/'] = dict(
 # ---------------------------------------------------------------- multiplayer (08 F7)
 PAGES['multiplayer/'] = dict(
     format='platform', h1='PokéSurvivor multiplayer: co-op with friends',
-    updated_iso='2026-12-17',
+    updated_iso='2026-12-18',
     desc='Play PokéSurvivor co-op with up to [[coop]] friends: account requirement, adding friends and rooms, co-op rules for rifts, bosses and Arceus, and fixing lag with the ping display.',
     answer=('Yes: PokéSurvivor has online co-op for up to [[coop]] players. Everyone needs an account on pokesurvivor.com; add friends in the Friends menu, '
             'invite them to a room and the host starts the run. A downed teammate can be revived.'),
@@ -416,7 +417,7 @@ PAGES['multiplayer/'] = dict(
          tbl(['Moment', 'In co-op'], [
              ['Rifts', 'Everyone enters together'],
              ['Eternatus (20:00)', 'You can revive each other; solo, a fall ends the run'],
-             ['Judgment of Arceus', 'The first fall can be revived; a second fall means you are judged and out'],
+             ['Judgment of Arceus', 'The first fall can be revived; a second fall means you are judged and out. In groups the server still runs Judgment (unlike solo, which returned to local device execution on 17 December 2026) so one player’s connection does not slow Arceus down for everyone else'],
              ['Munchlax event', 'Its gift appears at each player’s feet, one each'],
              ['Upgrades', 'Everyone brings their own Pokémon’s upgrades'],
          ])),
@@ -434,7 +435,7 @@ PAGES['multiplayer/'] = dict(
 # ---------------------------------------------------------------- troubleshooting (08 F6)
 PAGES['troubleshooting/'] = dict(
     format='fix', h1='PokéSurvivor not working: freezes, lag and loading',
-    updated_iso='2026-12-17',
+    updated_iso='2026-12-18',
     desc='Fix PokéSurvivor not loading, freezing or lagging: graphics settings that cut stutter, phone orientation, co-op ping, and what to try when a run or room gets stuck.',
     answer='Most stutter and freezes go away with lower graphics settings. Reload pokesurvivor.com in its own tab, then set Quality to Low and Pokémon effects to “Only my partner”.',
     lead=ol([
@@ -452,6 +453,7 @@ PAGES['troubleshooting/'] = dict(
              ['Only “Rotate your phone” shows', 'Phone held upright', 'Turn the phone to landscape'],
              ['Menu works but you cannot move', 'Changed key bindings or touch outside the game', 'Settings → Controls; drag inside the game area'],
              ['Stutter or visual clutter in big fights, bosses or Arceus', 'Too many overlapping attacks and particles', 'Quality Low, effects “Only my partner”, trails “None”, and lower attack opacity sliders under Settings → Accessibility (yours, teammates’ and enemies’)'],
+             ['Solo Arceus run stutters, showed “Connecting to Arceus…” or did not count for the leaderboard', '17 December 2026 solo local Judgment &amp; server time check', 'Reload pokesurvivor.com: solo Arceus’s Judgment now runs locally on your device without network stutters while the server checks elapsed time; if low FPS makes the fight run in slow motion, lower Quality and effects so the run counts for the leaderboard (co-op Judgment remains server-run)'],
              ['Phone gets hot, battery drains', 'Uncapped frame rate', 'FPS limit 60 or 30'],
              ['Only co-op is slow', 'Host connection', 'Show ping; let the player with green ping host'],
              ['“Couldn’t create the room” or “Couldn’t join the room”', 'Primary room server unreachable from your region (fixed 16 December 2026)', 'Reload pokesurvivor.com so the game tries the alternate room server automatically; if it still fails, the error message now explains why'],
