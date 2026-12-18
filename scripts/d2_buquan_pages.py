@@ -44,9 +44,9 @@ NEW_PAGES = [
     dict(
         slug='builds',
         fmt='entry',
-        updated='2026-12-16',
-        patch='20261214.1',
-        tag='Builds & classes · Patch 20261214.1',
+        updated='2026-12-18',
+        patch='20261217.2',
+        tag='Builds & classes · Patch 20261217.2',
         title='D2 Survivors Builds & Best Classes: All 7 Hero Guides',
         h1='D2 Survivors Builds & Best Classes',
         desc='Best D2 Survivors builds and class picks for Patch 20261214.1: all 7 classes compared with starting stats, life growth, evolutions, and Terror tier setups.',
@@ -65,11 +65,12 @@ NEW_PAGES = [
 <tr><td><strong>Amazon</strong></td><td>Lightning Fury Javazon or Strafe / Freezing Arrow</td><td>Lightning Fury, Charged Strike, Strafe, Widowmaker</td><td>Dexterity</td><td>Pierce + Lightning Fury shreds packs; Spears &amp; Javelins scale 80% Strength / 50% Dexterity.</td></tr>
 <tr><td><strong>Druid</strong></td><td>Elemental Tornado/Hurricane or Summon Zoo</td><td>Summon Grizzly, Heart of Wolverine, Fury</td><td>Energy / Strength</td><td>Physical spells (Twister/Tornado) and summons scale with Strength; pair with Metamorphosis marks late game.</td></tr>
 <tr><td><strong>Necromancer</strong></td><td>Poison Nova / Bone Spirit + Summons</td><td>Poison Nova, Bone Spirit, Decrepify, Iron Golem</td><td>Energy (+1.5% spell dmg/pt)</td><td>Highest Energy damage scaling (+1.5% elemental/poison/magic per point) plus Decrepify boss control.</td></tr>
+<tr><td><strong>Warlock</strong> (D2R files)</td><td>Chaos (Abyss / Apocalypse) or Demon Summons</td><td>Abyss, Apocalypse, Bind Demon, Mirrored Blades</td><td>Energy / Strength</td><td>8th class added in Patch 20261216.2 (requires D2R install incl. Steam); equips off-hand Grimoires (15 bases) and 5 Warlock runewords.</td></tr>
 </tbody>
 </table></div>
 <p>If you are still unlocking Nightmare and Hell, prioritize one clear primary tree first so you can also complete Deckard Cain’s <em>One Tree</em> quests for permanent <a href="/d2-survivors/quests/">Book of Skill and Potion of Life rewards</a>.</p>
 '''),
-            ('stats-table', 'All 7 classes: base stats and life growth', '''
+            ('stats-table', 'All 8 classes: base stats and life growth', '''
 <p>Life in D2 Survivors is double classic Diablo II across every class, and Sorceress/Necromancer gain the same life per level and Vitality as Amazon, Assassin, and Paladin:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Class</th><th>STR / DEX / VIT / ENE</th><th>Life Lv1</th><th>Life / Lv</th><th>Life / VIT</th><th>Mana Lv1</th><th>AUTO STATS default</th></tr></thead>
@@ -81,11 +82,12 @@ NEW_PAGES = [
 <tr><td>Necromancer</td><td>15 / 25 / 15 / 25</td><td>90</td><td>+4</td><td>+6</td><td>25</td><td>Energy</td></tr>
 <tr><td>Paladin</td><td>25 / 20 / 25 / 15</td><td>110</td><td>+4</td><td>+6</td><td>15</td><td>Strength</td></tr>
 <tr><td>Sorceress</td><td>10 / 25 / 10 / 35</td><td>80</td><td>+4</td><td>+6</td><td>35</td><td>Energy</td></tr>
+<tr><td>Warlock (D2R)</td><td>15 / 20 / 25 / 20</td><td>110</td><td>+4</td><td>+6</td><td>20</td><td>Energy</td></tr>
 </tbody>
 </table></div>
 <p><strong>Attribute rules to plan around:</strong> Energy adds +1% fire, cold, lightning, poison, and magic damage (+1.5% for Necromancer). Strength raises melee damage, summon physical hits, and physical spells (like Druid’s Twister and Tornado). Remember that item Increased Attack Speed also feeds Faster Cast Rate at 0.5×—see <a href="/d2-survivors/attack-speed/">Attack Speed vs FCR</a> before choosing weapons.</p>
 '''),
-            ('class-setups', 'Recommended build setups for all 7 classes', '''
+            ('class-setups', 'Recommended build setups for all 8 classes', '''
 <h3>Paladin — Multi-Aura Zeal / Fist of the Heavens</h3>
 <ul>
 <li><strong>Core skills:</strong> Draft Offensive Auras (Might, Holy Shock, Fanaticism, Conviction) alongside Defensive Auras (Prayer, Defiance, Salvation). Unlike classic D2, every aura you draft runs together.</li>
@@ -120,6 +122,12 @@ NEW_PAGES = [
 <h3>Necromancer — Poison Nova / Bone Spirit</h3>
 <ul>
 <li><strong>Core skills:</strong> Bone Spear (Lv 18) → Bone Spirit (Lv 30) or Poison Nova (Lv 30), paired with Decrepify (Lv 24) to slow act bosses and Iron/Fire Golem. Stack Energy and caster jewels (+% Skill Damage and -% Enemy Resistance). Since Patch 20261209.1, Bone Wall and Lower Resist multiply bone and poison spells by +20% per level (just as Skeleton Mastery multiplies summons).</li>
+</ul>
+<h3>Warlock (8th Class, Patch 20261216.2–20261217.2) — Chaos / Demon / Eldritch</h3>
+<ul>
+<li><strong>How to unlock:</strong> Requires files extracted from a Diablo II: Resurrected install that includes the Warlock (including the Steam version, fixed in Patch 20261217.1). Classic 1.14 files keep the original 7 classes. Note that starting your first online run with Warlock-enabled D2R files moves that online account to remaster files permanently (offline play remains open either way).</li>
+<li><strong>Three skill trees &amp; core evolutions:</strong> <strong>Chaos Skills</strong> (Miasma Bolt → Miasma Chain → Abyss Lv 30; Ring of Fire → Flame Wave → Apocalypse Lv 30; Sigil: Lethargy → Rancor → Death), <strong>Demon Skills</strong> (Summon Goatman → Tainted → Defiler; Death Mark → Blood Boil → Engorge → Bind Demon Lv 30), and <strong>Eldritch Skills</strong> (Cleave → Eldritch Blast; Echoing Strike → Blade Warp → Mirrored Blades Lv 30).</li>
+<li><strong>Exclusive items &amp; Patch 20261217.2 rules:</strong> Equips off-hand <strong>Grimoires</strong> (15 bases, craftable with Warlock lines at Charsi’s Forge), 4 Grimoire uniques, the <strong>Horazon’s Splendor</strong> set, and 5 Warlock runewords (<em>Authority, Void, Coven, Vigilance, Ritual</em>). Bind Demon cannot bind Uber Tristram’s Prime Evils, Diablo Clone, or Tools of the Trade smiths (Patch 20261217.2), and gear that casts Lower Resist on strike now curses both the target and nearby monsters.</li>
 </ul>
 <p><strong>Using a second set on 20261211.1:</strong> Turn on <strong>AUTO SWAP</strong> in GAME OPTIONS (off by default) to automatically swap to weapon set II to cast lasting buffs and summons such as Battle Orders and golems. Allow at least one second after returning to your first set before another automatic swap. Check the camp tree for a class skill granted by gear. It counts as learned for modifiers, including the five-second wait skip on Static Field. Compare golem damage by type in the meter.</p>
 <p><strong>Patch 20261214.1 (14 December):</strong> Fire Blast, Wake of Fire and Wake of Inferno deal 20% more damage, and Blade Sentinel, Blade Fury and Blade Shield now grow with each other’s levels. The Necromancer’s Lure also draws uniques, as the Barbarian’s Grim Ward Lure does, and a class skill from an item’s +skill line no longer recharges faster than the same skill learned, so Grim Ward totems stop piling up. Claws of Thunder with Thunderclap no longer doubles its damage each time a finisher releases kept charges. The Act I Rogue can wear an Arrows quiver in her left hand, and she and the Iron Wolf now shoot while your hero moves. The damage meter also shows your hero’s peak damage per second for the run, and a click on weapon set I / II above the left skill button swaps weapons like W.</p>
@@ -164,9 +172,9 @@ NEW_PAGES = [
     dict(
         slug='quests',
         fmt='entry',
-        updated='2026-12-16',
-        patch='20261214.1',
-        tag='Quests & secrets · Patch 20261214.1',
+        updated='2026-12-18',
+        patch='20261217.2',
+        tag='Quests & secrets · Patch 20261217.2',
         title='D2 Survivors Quests, Cow Level & The Shattered Light (10 Shards)',
         h1='D2 Survivors Quests & The Shattered Light',
         desc='Complete guide to all 24 Deckard Cain quests, permanent rewards, Search for Cain, Secret Cow Level, and all 10 Worldstone Shards for The Shattered Light.',
@@ -255,7 +263,7 @@ NEW_PAGES = [
 <ul>
 <li><strong>Hunting Krampus (12 Stolen Presents):</strong> Krampus spawns at most once per run in one of the acts your run plays (he does <strong>not</strong> appear in Secret Cow Level, Tristram, The Siege, or Tools of the Trade). Defeating him drops unique-monster loot plus 1 Stolen Present that increments your save-wide Quest Log Tab V counter immediately.</li>
 <li><strong>Krampus’s Horns (12/12 reward, once per save):</strong> Click the Christmas Tree with all 12 presents to claim <strong>Krampus’s Horns</strong>, a unique Grim Helm with <strong>+4 to All Skills</strong> (buffed from +3 in Patch 20261205.2), <strong>+20% Maximum Life</strong>, <strong>50% Magic Find</strong>, <strong>100% Extra Gold</strong>, <strong>Cold Resist +30%</strong>, <strong>Cannot Be Frozen</strong>, and <strong>a Level 12 Holy Freeze aura and +3 to Blizzard</strong> (Patch 20261207.1 replaced the old Level 20 Blizzard on kill, and Horns you already own change too). Unclaimed presents keep the tree active after 1 January; from 2 January 2027, Krampus’s Horns enters the global drop pool at Stone of Jordan rarity.</li>
-<li><strong>Mercenary set after the Horns (Patch 20261207.1):</strong> Bring 12 more presents from Krampus to the Christmas tree for <strong>Krampus’s Mask</strong>, a helm for your mercenary with life steal and two sockets. After the Mask, another 12 presents give <strong>Krampus’s Lash</strong>, a Frost Grump flail with a level 12 Conviction aura. After the Lash, another 12 give <strong>Krampus’s Hide</strong>, a Frost Grump armor that curses with Lower Resist. Lower Resist from a mercenary’s gear now curses every monster near the one he hits.</li>
+<li><strong>Mercenary set after the Horns (Patch 20261207.1 &amp; 20261216.2):</strong> Bring 12 more presents from Krampus to the Christmas tree for <strong>Krampus’s Mask</strong>, a helm for your mercenary with life steal and two sockets. After the Mask, another 12 presents give <strong>Krampus’s Lash</strong>, a Frost Grump flail with a level 12 Conviction aura. After the Lash, another 12 give <strong>Krampus’s Hide</strong>, a Frost Grump armor that curses with Lower Resist. Lower Resist from gear on strike now curses every monster near the target hit with the curse mark shown (Patch 20261217.2). Once the Christmas Tree has given all four Krampus items, Patch 20261216.2 lets all four drop in any run (including event runs) at Stone of Jordan rarity.</li>
 <li><strong>The final letter (all 48 presents):</strong> Once all 48 presents are back, the Christmas Tree offers <em>Write to Diablo</em> (once per save)—pick 1 of 6 rewards: <strong>99 Burning Essences of Terror</strong>; <strong>The Stone of Jordan</strong>; a <strong>+1 skill-tree Grand Charm</strong> for your chosen tree; all <strong>3 Pandemonium keys</strong>; <strong>15 Festering + 15 Charged Essences</strong> (Tools of the Trade); or <strong>1 guaranteed Temper</strong> on a chosen eligible line of an item you wear.</li>
 <li><strong>Event Hireling:</strong> Hire the permanent <strong>Frost Grump</strong> mercenary from Kashya before 1 January—see <a href="/d2-survivors/builds/#mercenaries">Frost Grump skills and builds</a>.</li>
 </ul>
@@ -285,9 +293,9 @@ NEW_PAGES = [
     dict(
         slug='ubers',
         fmt='entry',
-        updated='2026-12-16',
-        patch='20261214.1',
-        tag='Endgame & Ubers · Patch 20261214.1',
+        updated='2026-12-18',
+        patch='20261217.2',
+        tag='Endgame & Ubers · Patch 20261217.2',
         title='D2 Survivors Ubers & Keys Guide: Torch, Organs & Annihilus',
         h1='D2 Survivors Ubers, Keys & Annihilus Guide',
         desc='How to farm and use Key of Terror, Hate, and Destruction in D2 Survivors, open Pandemonium levels for organs, clear Uber Tristram for Hellfire Torch, and spawn Diablo Clone for Annihilus.',
@@ -329,6 +337,7 @@ NEW_PAGES = [
 <li><strong>Acts III and IV bonus:</strong> Because Acts III and IV do not have key droppers, their Terror tier bosses drop an extra <strong>Burning Essence of Terror</strong> for <a href="/d2-survivors/forge/">Charsi’s Forge</a> instead.</li>
 <li><strong>Amazon in Terror:</strong> Check Dodge, Avoid and Evade in the character panel. The 11 December display fix shows the higher Terror values (82.5% or 87.5%). The old 65% and 75% readings understated them.</li>
 <li><strong>Terror tier notes (Patch 20261207.1–20261214.1):</strong> Crushing Blow removes less life past Terror tier 266 the deeper you push; clearing a Terror tier opens a named red portal for each waypoint offer (Acts IV and V included). From <strong>Patch 20261214.1</strong>, fear, blindness, and confusion in a Terror tier’s final wave no longer stop champions and uniques from walking up to your hero, online leaderboard clears no longer remain stuck pending while an earlier gear run waits for verification, and all active auras, shrines, warcries, and debuffs now display above your life globe with timers.</li>
+<li><strong>Warlock Hellfire Torch &amp; Bind Demon rules (Patch 20261217.1–20261217.2):</strong> When running with Diablo II: Resurrected game files, Hellfire Torch can now roll <strong>+3 to Warlock Skill Levels</strong> as well. Warlock’s <em>Bind Demon</em> skill cannot bind Uber Tristram’s Prime Evils or the Diablo Clone.</li>
 <li><strong>What does Standard of Heroes do?</strong> Dropped alongside Hellfire Torch in Uber Tristram, Standard of Heroes is a trophy item with no combat stat; it can be stored in shared stash or sold to Charsi at a unique’s gold value.</li>
 </ul>
 <p>Before taking on Uber Tristram, make sure your build caps resistances and Damage Reduced (up to 75% in Terror tiers)—see <a href="/d2-survivors/builds/">Best Builds &amp; Classes</a> and <a href="/d2-survivors/runewords/">Runewords &amp; Loot Filter</a>.</p>
@@ -338,9 +347,9 @@ NEW_PAGES = [
     dict(
         slug='forge',
         fmt='entry',
-        updated='2026-12-15',
-        patch='20261214.1',
-        tag='Crafting & upgrades · Patch 20261214.1',
+        updated='2026-12-18',
+        patch='20261217.2',
+        tag='Crafting & upgrades · Patch 20261217.2',
         title="D2 Survivors Charsi's Forge: Temper, Hellforge, Upgrade & Imbue",
         h1="Charsi's Forge: Temper, Hellforge & Imbue Guide",
         desc="Complete Charsi's Forge guide for D2 Survivors (Patch 20261214.1): Burning Essence of Terror drops, Temper chances & caps, Undo, Clean, Hellforge doubling, Upgrade, and Tools of the Trade Imbue.",
@@ -399,20 +408,20 @@ NEW_PAGES = [
 '''),
             ('imbue', 'Imbue, Horadric Malus & Tools of the Trade', '''
 <p>Charsi’s classic <strong>Imbue</strong> costs gold—or consumes a <strong>Horadric Malus</strong> from your inventory for free without raising her future gold price. You can earn up to 3 Horadric Malus rewards per class from Deckard Cain’s <a href="/d2-survivors/quests/">Act I by Name (Normal), Pindleskin (Hell), and The Cow Tier (Terror)</a> quests.</p>
-<p>Charsi also offers <strong>Tools of the Trade</strong>, a special 7-wave crafting run against The Smith where you build a custom crafted item (including Rings, Amulets, and Amazon Arrow/Bolt quivers as of Patch 20261204.1). Manually using Save and Exit or closing the window forfeits the run, though Patch 20261205.3 ensures that an online-play update mid-run now preserves both your item in progress and the Essences spent on it. Crafted helms cap at <strong>+3 to All Skills</strong> (Patch 20261205.2 also fixed pre-Christmas crafted All-Skills helms falsely showing “Not legit”).</p>
+<p>Charsi also offers <strong>Tools of the Trade</strong>, a special 7-wave crafting run against The Smith where you build a custom crafted item (including Rings, Amulets, Amazon Arrow/Bolt quivers, and—with D2R files—<strong>Warlock Grimoires</strong> with Warlock skill/tree lines; no other class rolls Warlock grimoire lines, and Bind Demon cannot bind the Tools of the Trade smiths as of Patch 20261217.2). Manually using Save and Exit or closing the window forfeits the run, though an online-play update mid-run preserves both your item in progress and the Essences spent on it. Crafted helms cap at <strong>+3 to All Skills</strong>, and Patch 20261216.3 restored legitimacy for pre-Warlock crafted items under D2R files.</p>
 '''),
         ],
     ),
     dict(
-        slug='runewords', updated='2026-12-16', patch='20261214.1',
+        slug='runewords', updated='2026-12-18', patch='20261217.2',
         fmt='entry',
-        tag='Items & Runewords · Patch 20261214.1',
+        tag='Items & Runewords · Patch 20261217.2',
         title='D2 Survivors Runewords & Items: Drops, Sockets, Jewels & Loot Filter',
         h1='D2 Survivors Runewords, Sockets & Loot Filter',
         desc='How all 94 Runewords drop in D2 Survivors (no rune cubing required), ilvl 86 top-rune threshold, Larzuk Essence sockets, caster jewels, charms, and how to drop or filter items.',
         image='skill-tree',
         alt='D2 Survivors interface showing character progression and skill options',
-        answer='In D2 Survivors, all 94 Runewords (78 classic + 16 D2R) drop already assembled—individual runes and white bases never drop. Runewords drop roughly once per 4.5 Uniques (about 1 per Hell run), and the six highest-rune Runewords (Lo, Sur, Ber, Jah, Cham, Zod—including Enigma, Grief, and Infinity) unlock starting at item level 86 (Terror Tier 1+ and The Siege).',
+        answer='In D2 Survivors, all 94 base Runewords (78 classic + 16 D2R)—plus 5 Warlock Runewords (Authority, Void, Coven, Vigilance, Ritual) when running with D2R files—drop already assembled; individual runes and white bases never drop. Runewords drop roughly once per 4.5 Uniques (about 1 per Hell run), and the six highest-rune Runewords (Lo, Sur, Ber, Jah, Cham, Zod—including Enigma, Grief, and Infinity) unlock starting at item level 86 (Terror Tier 1+ and The Siege).',
         sections=[
             ('how-runewords-drop', 'How Runewords drop and scale in D2 Survivors', '''
 <ul>
@@ -428,7 +437,8 @@ NEW_PAGES = [
 <tr><td>Early / Leveling</td><td>Stealth, Leaf, Lore, Nadir, Steel, Spirit, Insight</td><td>ilvl 13–27 (Tal–Sol)</td><td>Fast cast rate, mana sustain (Insight on Merc), +Skills</td></tr>
 <tr><td>Mid / Hell Climb</td><td>Smoke, Treachery, Lionheart, Smoke, Obedience, Crescent Moon</td><td>ilvl 35–45 (Io–Pul)</td><td>All Resistances, IAS/Fade procs, -Enemy Lightning Res</td></tr>
 <tr><td>Endgame (Terror 1+)</td><td>Enigma, Grief, Infinity, Fortitude, Call to Arms, Chains of Honor, Heart of the Oak</td><td>ilvl 86 (Lo / Sur / Ber / Jah / Cham / Zod)</td><td>Teleport, Conviction aura, massive flat/ED damage, +All Skills</td></tr>
-<tr><td>D2R Class Specials</td><td>Mosaic (Assassin), Metamorphosis (Druid), Flickering Flame, Cure, Hustle</td><td>Included among the 94 Runewords</td><td>Charge retention for Martial Arts, Mark of the Bear/Wolf (temperable at Forge)</td></tr>
+<tr><td>D2R Class Specials</td><td>Mosaic (Assassin), Metamorphosis (Druid), Flickering Flame, Cure, Hustle</td><td>Included among the 94 base Runewords</td><td>Charge retention for Martial Arts, Mark of the Bear/Wolf (temperable at Forge)</td></tr>
+<tr><td>Warlock Specials (D2R files)</td><td>Authority, Void, Coven, Vigilance, Ritual</td><td>5 extra Runewords (Patch 20261216.2)</td><td>Drop only when running with Warlock-enabled D2R game files</td></tr>
 </tbody>
 </table></div>
 '''),
@@ -438,25 +448,26 @@ NEW_PAGES = [
 <li><strong>Caster Jewels:</strong> About 1 in 104 drops is a Magic or Rare Jewel (blue gem on automap). Unlike classic D2, jewels here can roll <strong>+% Elemental/Magic Skill Damage</strong> (20–25%, or 40–50% on ilvl 66+ Magic jewels) and <strong>-% Enemy Resistance</strong> (2–4%, or 5–8% on Magic). Drop a jewel directly onto an empty or occupied socket to insert or swap it (the old jewel returns to your hand).</li>
 </ul>
 '''),
-            ('charms', 'Charms & the 5×4 Charm Window (Key: H)', '''
-<p>Charms only grant bonuses while placed inside your dedicated <strong>5×4 Charm Window</strong>—press <strong>H</strong> (or click the Charm button on the inventory frame) to open it in place of the paper doll. Charms left in your regular 10×4 inventory or stash give zero stats (their tooltip warns in red), and mercenaries never benefit from charms. Hover the Charm Window title to view every active charm stat summed together.</p>
+            ('charms', 'Charms, Sunder Charms & the 8×4 Charm Window (Key: H)', '''
+<p>Charms only grant bonuses while placed inside your dedicated <strong>8×4 Charm Window</strong> (expanded from 5×4 in Patch 20261216.2, adding room for three more Grand Charms)—press <strong>H</strong> (or click the Charm button on the inventory frame) to open it in place of the paper doll. Charms left in your regular 10×4 inventory or stash give zero stats (their tooltip warns in red), and mercenaries never benefit from charms. Hover the Charm Window title to view every active charm stat summed together.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Charm type</th><th>Grid size</th><th>Affix level vs ilvl</th><th>Key farming rule</th></tr></thead>
 <tbody>
 <tr><td><strong>Small Charm</strong></td><td>1×1</td><td>ilvl − 14 (closes from ilvl 86)</td><td>Best for filling single-cell gaps with Life, Resistances, and Magic Find.</td></tr>
 <tr><td><strong>Large Charm</strong></td><td>1×2</td><td>ilvl − 7 (closes from ilvl 93)</td><td>Bridge slot; also the size of the unique <strong>Hellfire Torch</strong> (1×2).</td></tr>
-<tr><td><strong>Grand Charm</strong></td><td>1×3</td><td>ilvl − 0 (full ilvl)</td><td>Rolls <strong>+1 Skill Tree (“Skiller”)</strong> from ilvl 50+ at <strong>26× classic frequency</strong> (~36% of ilvl 50+ Grand Charms roll a skiller, ~1 in 20 for your own class).</td></tr>
+<tr><td><strong>Grand Charm</strong></td><td>1×3</td><td>ilvl − 0 (full ilvl)</td><td>Rolls <strong>+1 Skill Tree (“Skiller”)</strong> from ilvl 50+ at <strong>26× classic frequency</strong> (~37% of ilvl 50+ Grand Charms roll a skiller, ~1 in 22 for your own class).</td></tr>
 </tbody>
 </table></div>
 <ul>
 <li><strong>Drop rate &amp; floor visibility:</strong> Roughly 1 in 139 drops is a charm (equal chance of Small, Large, or Grand; never sold or gambled). Magic charms show an <strong>orange name</strong> on the floor and an orange tablet icon on the automap so they never blend into blue gear.</li>
-<li><strong>Unique Charms (limit 1 each):</strong> Only <strong>Gheed’s Fortune</strong> (Grand Charm, ilvl 70) drops from regular monsters; its <em>Reduces all Vendor Prices</em> stacks with worn gear (such as Edge) on gambles, Imbue, and Buy Back, though not on Charsi’s Ranks. <strong>Annihilus</strong> (1×1, Diablo Clone) and <strong>Hellfire Torch</strong> (1×2, Uber Tristram) drop exclusively from <a href="/d2-survivors/ubers/">endgame Ubers</a>.</li>
+<li><strong>Sunder Charms (Patch 20261216.2–20261217.2):</strong> All six D2R Sunder Charms—<strong>Cold Rupture, Flame Rift, Crack of the Heavens, Rotting Fissure, Bone Break,</strong> and <strong>Black Cleft</strong>—are ilvl 75 Grand Charms that drop in <strong>Hell and Terror tiers</strong> (in every game, no Warlock files required). While placed in your Charm Window, a Sunder Charm breaks its element’s immunity to <strong>95%</strong> (your mercenary and summons benefit too, at the cost of your own resistance to that element; duplicates do not stack). Patch 20261217.2 also ensured a Sunder Charm never reduces your damage against immunities already broken by a curse such as Amplify Damage.</li>
+<li><strong>Unique Charms (limit 1 each):</strong> <strong>Gheed’s Fortune</strong> (Grand Charm, ilvl 70) drops from regular monsters; its <em>Reduces all Vendor Prices</em> stacks with worn gear (such as Edge) on gambles, Imbue, and Buy Back, though not on Charsi’s Ranks. <strong>Annihilus</strong> (1×1, Diablo Clone) and <strong>Hellfire Torch</strong> (1×2, Uber Tristram; rolls +3 Warlock with D2R files) drop exclusively from <a href="/d2-survivors/ubers/">endgame Ubers</a>.</li>
 </ul>
 '''),
             ('uniques-stash', 'Uniques, Sets, Stash Collection & 3 Gear Sets', '''
 <ul>
-<li><strong>Full drop pool &amp; smart class weighting:</strong> D2 Survivors includes <strong>375 Uniques</strong> (all 1.14 uniques except Rainbow Facet) and <strong>127 Set items</strong> across 32 sets. Unlike classic D2, a Unique roll can land on any unique within your drop’s item level and treasure class, weighted <strong>75% toward your active class’s weapons/class gear plus universal armor &amp; jewelry</strong>. Hell multiplies Unique/Runeword/Set odds by 1.5×, and Terror tiers / The Siege by 1.9×.</li>
-<li><strong>Uniques Tab (597 shared slots) &amp; Collect button:</strong> Alongside your 10×12 personal tab and 6 shared tabs, the <strong>Uniques tab</strong> holds one copy of every Unique, Set item, Runeword (tracked per base type: 1H, 2H, shield, helm, armor), and Standard of Heroes. Use <strong>Collect</strong> to stash missing items from your inventory in one click without pulling tempered items out of stash tabs.</li>
+<li><strong>Full drop pool &amp; smart class weighting (Patch 20261216.2):</strong> D2 Survivors includes <strong>393 Uniques</strong> (all 1.14 uniques except Rainbow Facet, plus D2R’s Wraithstep, Hellwarden’s Will, Gheed’s Wager, Sling, and the 6 Sunder Charms) and <strong>127 classic Set items</strong> across 32 sets plus D2R’s <strong>Bane’s Garments</strong>. With Warlock-enabled D2R files, off-hand Grimoires (15 bases + 4 uniques), the <strong>Horazon’s Splendor</strong> set, and 4 cross-class Warlock-skill uniques (Dreadfang, Bloodpact Shard, Opalvein, Entropy Locket) also join the pool. Unlike classic D2, a Unique roll can land on any unique within your drop’s item level and treasure class, weighted <strong>75% toward your active class’s weapons/class gear plus universal armor &amp; jewelry</strong>. Hell multiplies Unique/Runeword/Set odds by 1.5×, and Terror tiers / The Siege by 1.9×.</li>
+<li><strong>Uniques Tab (628 shared slots) &amp; Collect button:</strong> Alongside your 10×12 personal tab and 6 shared tabs, the <strong>Uniques tab</strong> holds one copy of every Unique, Set item, Runeword (tracked per base type: 1H, 2H, shield, helm, armor), and Standard of Heroes. Use <strong>Collect</strong> to stash missing items from your inventory in one click without pulling tempered items out of stash tabs.</li>
 <li><strong>3 Gear Sets (stones 1, 2, 3):</strong> Left of <em>Collect</em> in the camp stash, click an empty stone to save your hero’s full worn gear, swap weapon set, and Charm Window; click it again to equip the set from anywhere in your stash or other heroes (right-click to overwrite).</li>
 <li><strong>Per-item Keep / Sell flags (Patch 20261214.1):</strong> On any kept card in the Uniques tab, click the corner <em>Filter</em> badge to toggle <strong>Keep</strong> (always pick up extra copies to temper) or <strong>right-click for red Sell</strong> (automatically sells every future duplicate on pickup—including Ethereal copies—overriding broader filter lines; disabled on Annihilus, Torch, and Gheed’s Fortune).</li>
 </ul>
