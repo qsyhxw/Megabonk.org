@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict'),{inspect,fingerprint,adapt,valuesPresent,selectChunks}=require('./pokebonk_sync_source.cjs');
+const assert=require('node:assert/strict'),{inspect,fingerprint,adapt,valuesPresent,selectChunks,extractLocaleRefs,extractChunkNames}=require('./pokebonk_sync_source.cjs');
 const f=s=>fingerprint(inspect(s).funcs[0]);assert.equal(f('function aa(a){return a.armor+4}'),f('function zz(b){return b.armor+4}'));assert.notEqual(f('function aa(a){return a.armor+4}'),f('function zz(b){return b.armor+5}'));assert.notEqual(f('function aa(a){return a.armor+4}'),f('function zz(b){return b.damage+4}'));assert.throws(()=>adapt('function a(x){return x+1}',{base:'unmatched'}),/requires review/);const v=s=>fingerprint(inspect(s).funcs[0]);
 const src1='var A=0.6;function mech(e){return e*0.6}';
 assert.ok(valuesPresent([src1],{mech:[0.6]}));
@@ -30,4 +30,8 @@ const rtFp=f('function rt(id){return id}');
 assert.throws(()=>adapt(engSrc,{runtime:rtFp},null,[]),/Database adapter changed/);
 const patchedExt=adapt(engSrc,{runtime:rtFp},null,[],{externalDb:true});
 assert.ok(patchedExt.includes('rt as sync_runtime')&&patchedExt.includes('AR as sync_arches')&&patchedExt.includes('AL as sync_alpha')&&!patchedExt.includes('sync_db'));
-console.log('PASS identifier renaming, constant/property changes, split-chunk selection and missing-mechanic fail-closed adapter');
+// Verify asset filename boundary matching does not truncate .json URLs into missing .js imports or match partial suffixes.
+const sampleWrapper='var u=new URL(`en-BBv9XmaJ-mxuv0sro.json`,import.meta.url).href,j=new URL(`i18n-BAD00000-mxuv0sro.json`,import.meta.url).href,x="./screen-AAA11111-mxuv0sro.js",y="./foo-en-BBB22222-mxuv0sro.js",z="./data-CCC33333-mxuv0sro.json";import("./en-Dkgt9cws-mxuv0sro.js");import("./i18n-DyAZ5kor-mxuv0sro.js");import("./moves-BEhhwqWF-mxuv0sro.js");';
+assert.deepEqual(extractLocaleRefs(sampleWrapper),{langFiles:['en-Dkgt9cws-mxuv0sro.js'],langJsonFiles:['en-BBv9XmaJ-mxuv0sro.json'],i18nFile:'i18n-DyAZ5kor-mxuv0sro.js'});
+assert.deepEqual(extractChunkNames(sampleWrapper,'').sort(),['foo-en-BBB22222-mxuv0sro.js','moves-BEhhwqWF-mxuv0sro.js','screen-AAA11111-mxuv0sro.js']);
+console.log('PASS identifier renaming, constant/property changes, split-chunk selection, asset-boundary matching and missing-mechanic fail-closed adapter');

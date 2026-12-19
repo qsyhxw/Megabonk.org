@@ -36,19 +36,29 @@ function selectChunks(pool){
  const [newsName]=newsStrict.length===1?newsStrict[0]:only(t=>/version:[`'"]\d+\.\d+\.\d+[`'"]/.test(t)&&/notes:/.test(t)&&t.length<2e5,'news');
  return{labName,configMap,engineName,engineSource,dbName,statsName,statsSource,abilitiesName,newsName};
 }
+function extractLocaleRefs(wrapper){
+ const langFiles=[...new Set([...wrapper.matchAll(/(?<![\w.-])en-[\w-]+\.js(?![\w.-])/g)].map(m=>m[0]))];
+ const langJsonFiles=[...new Set([...wrapper.matchAll(/(?<![\w.-])en-[\w-]+\.json(?![\w.-])/g)].map(m=>m[0]))];
+ const i18nMatch=wrapper.match(/(?<![\w.-])i18n-[\w-]+\.js(?![\w.-])/);
+ return{langFiles,langJsonFiles,i18nFile:i18nMatch?i18nMatch[0]:null};
+}
+function extractChunkNames(wrapper,source){
+ return[...new Set([...(wrapper+source).matchAll(/(?<![\w.-])[\w.-]+-[\w-]+-[a-z0-9]{6,12}\.js(?![\w.-])/g)].map(m=>m[0].replace(/^\.\//,'')))].filter(n=>!/^(?:main|modulepreload-polyfill|i18n|three|[a-z]{2}|zht)-/.test(n));
+}
 async function fetchCandidate(output){const {chromium}=require('playwright'),policy=JSON.parse(fs.readFileSync('config/pokebonk-sync.json','utf8')),launch={headless:true};if(process.env.PB_PROXY)launch.proxy={server:process.env.PB_PROXY};if(process.env.PB_CHROME_CHANNEL)launch.channel=process.env.PB_CHROME_CHANNEL;const browser=await chromium.launch(launch);try{const ctx=await browser.newContext({locale:'en-US',serviceWorkers:'block'}),page=await ctx.newPage();await ctx.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin!=='https://pokebonk.com')return r.abort();if(u.pathname==='/'&&r.request().isNavigationRequest())return r.fulfill({contentType:'text/html',body:'<!doctype html><html lang="en"><head><base href="https://pokebonk.com/"></head><body></body></html>'});if(u.pathname.startsWith('/assets/')||u.pathname==='/version.json'||/^\/(?:data|locales)\//.test(u.pathname)||/\/(?:pokemon|moves|learnsets|abilities|types|items|sprites)(?:\.[\w-]+)?\.json$/.test(u.pathname))return r.continue();return r.abort()});
  const get=async u=>{const r=await ctx.request.get(u,{timeout:30000});if(!r.ok())throw Error('Source HTTP '+r.status()+' '+u);const t=await r.text();if(t.length>5e6)throw Error('Oversized source');return t};
- const before=JSON.parse(await get('https://pokebonk.com/version.json')),html=await get('https://pokebonk.com/?lang=en'),entry=html.match(/<script[^>]+src="([^"]*assets\/main-[^"]+)"/);if(!entry)throw Error('Missing source entry');const wrapperURL=new URL(entry[1],'https://pokebonk.com/').href,wrapper=await get(wrapperURL),chunk=wrapper.match(/main-[\w-]+\.js/),client=chunk?new URL(chunk[0],wrapperURL).href:wrapperURL,source=await get(client),names=[...new Set([...(wrapper+source).matchAll(/[\w.-]+-[\w-]+-[a-z0-9]{6,12}\.js/g)].map(m=>m[0].replace(/^\.\//,'')))].filter(n=>!/^(?:main|modulepreload-polyfill|i18n|three|[a-z]{2}|zht)-/.test(n)),pool=new Map();for(const n of names)pool.set(n,await get(new URL(n,client).href));
+ const before=JSON.parse(await get('https://pokebonk.com/version.json')),html=await get('https://pokebonk.com/?lang=en'),entry=html.match(/<script[^>]+src="([^"]*assets\/main-[^"]+)"/);if(!entry)throw Error('Missing source entry');const wrapperURL=new URL(entry[1],'https://pokebonk.com/').href,wrapper=await get(wrapperURL),chunk=wrapper.match(/(?<![\w.-])main-[\w-]+\.js(?![\w.-])/),client=chunk?new URL(chunk[0],wrapperURL).href:wrapperURL,source=await get(client),names=extractChunkNames(wrapper,source),pool=new Map();for(const n of names)pool.set(n,await get(new URL(n,client).href));
  const sel=selectChunks(pool),configURLs=[...sel.configMap.keys()].map(n=>new URL(n,client).href),config=new URL(sel.labName,client).href,engine=new URL(sel.engineName,client).href,dbURL=new URL(sel.dbName,client).href,statsURL=new URL(sel.statsName,client).href,newsURL=new URL(sel.newsName,client).href,abilitiesURL=new URL(sel.abilitiesName,client).href;
  const configSource=[...sel.configMap.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([,t])=>t).join('\n');
  if(!/^[a-z0-9]{6,12}$/.test(before.build)||![client,...configURLs,engine,dbURL,statsURL,abilitiesURL,newsURL].every(u=>u.endsWith('-'+before.build+'.js')))throw Error('Mixed source deployment');
  const externalDb=sel.dbName!==sel.engineName;let patched=null,adapterError=null;try{patched=adapt(sel.engineSource,policy.mechanic_fingerprints,policy.primitive_dependencies,[sel.statsSource],{externalDb})}catch(e){adapterError=e.message}
  await page.goto('https://pokebonk.com/?lang=en');if(patched)await page.route('**/assets/sync-inspection.js',r=>r.fulfill({contentType:'application/javascript',body:patched}));
- const langFiles=[...new Set([...wrapper.matchAll(/en-[\w-]+\.js/g)].map(m=>m[0]))],i18nFile=wrapper.match(/i18n-[\w-]+\.js/);if(!langFiles.length||!i18nFile)throw Error('English locale adapter changed');
- const extracted=await page.evaluate(async({configURLs,newsURL,abilitiesURL,dbURL,externalDb,engine,langs,i18n})=>{
+ const {langFiles,langJsonFiles,i18nFile}=extractLocaleRefs(wrapper);if((!langFiles.length&&!langJsonFiles.length)||!i18nFile)throw Error('English locale adapter changed');
+ const extracted=await page.evaluate(async({configURLs,newsURL,abilitiesURL,dbURL,externalDb,engine,langs,langJsons,i18n})=>{
   const loc=await import(i18n);if(typeof loc.l!=='function')throw Error('Locale setter changed');
   let dict=null;for(const u of langs){const tr=await import(u);if(tr.default&&typeof tr.default==='object'){dict=tr.default;break}}
   if(!dict){for(const u of langs){const tr=await import(u);if(typeof tr.default==='string'){const r=await fetch(tr.default);if(r.ok){const j=await r.json();if(j&&typeof j==='object'){dict=j;break}}}}}
+  if(!dict){for(const u of langJsons){const r=await fetch(u);if(r.ok){const j=await r.json();if(j&&typeof j==='object'){dict=j;break}}}}
   if(!dict)throw Error('English locale adapter changed');
   loc.l('en',dict);
   const mods=await Promise.all([...configURLs,newsURL].map(u=>import(u))),values=mods.flatMap(m=>Object.values(m));
@@ -62,6 +72,6 @@ async function fetchCandidate(output){const {chromium}=require('playwright'),pol
    await db.load();result.moves=[...new Set(league.flatMap(x=>x.kit))].map(k=>a.sync_runtime(db.movesByKey.get(k).id));const am=await import(abilitiesURL),passives=Object.values(am).find(v=>v&&typeof v==='object'&&!Array.isArray(v)&&v.photosynthesis);if(!passives)throw Error('Passive table changed');result.passives=passives;result.alpha=a.sync_alpha;result.arches=Object.fromEntries(Object.entries(a.sync_arches).map(([k,v])=>[k,{stats:v.stats}]));result.species=db.all.map(x=>({id:x.id,name:x.name,types:x.types,stats:x.stats}));
   }
   return JSON.parse(JSON.stringify(result))
- },{configURLs,newsURL,abilitiesURL,dbURL,externalDb,engine:!!patched,langs:langFiles.map(f=>new URL(f,client).href),i18n:new URL(i18nFile[0],client).href});
+ },{configURLs,newsURL,abilitiesURL,dbURL,externalDb,engine:!!patched,langs:langFiles.map(f=>new URL(f,client).href),langJsons:langJsonFiles.map(f=>new URL(f,client).href),i18n:new URL(i18nFile,client).href});
  const after=JSON.parse(await get('https://pokebonk.com/version.json'));if(JSON.stringify(before)!==JSON.stringify(after))throw Error('Source deployed during collection; retry next check');const result={schema:1,observed:before,client,config,client_sha256:hash(source),config_sha256:hash(configSource),adapter_ok:!!patched,adapter_error:adapterError,...extracted};fs.writeFileSync(output,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({observed:before,adapter_ok:result.adapter_ok,lab:result.lab.length,items:result.items.length,moves:result.moves?.length||0}));}finally{await browser.close()}}
-module.exports={fingerprint,inspect,baseline,adapt,primitives,valuesPresent,selectChunks};if(require.main===module)fetchCandidate(process.argv[2]||'candidate.json').catch(e=>{console.error(e.message);process.exit(1)});
+module.exports={fingerprint,inspect,baseline,adapt,primitives,valuesPresent,selectChunks,extractLocaleRefs,extractChunkNames};if(require.main===module)fetchCandidate(process.argv[2]||'candidate.json').catch(e=>{console.error(e.message);process.exit(1)});
