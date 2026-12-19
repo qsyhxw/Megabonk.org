@@ -90,7 +90,7 @@ PAGES = {}
 # ---------------------------------------------------------------- beginner guide (08 F8)
 PAGES['beginners-guide/'] = dict(
     format='beginner', h1='PokéSurvivor beginner guide: your first run',
-    updated_iso='2026-12-17',
+    updated_iso='2026-12-19',
     answer=('Open pokesurvivor.com, pick a partner and keep moving: your active move fires on its own while you dodge. '
             'Take one card per level, decide on evolution at levels [[evo]], and spend PokéCoins on your main partner’s upgrades between runs. '
             'Sign up first if you want to keep your progress.'),
@@ -104,7 +104,7 @@ PAGES['beginners-guide/'] = dict(
         'After the run, buy Magnet, Vitality and Strength levels for the partner you will keep using.',
     ]),
     parts=[
-        ('december-update', 'How to find a missing move', '<p>Level-up and egg moves can appear on cards. If your partner learns a move by TM or tutor, check Kecleon instead of rerolling cards. Swapping the shop selection costs 50,000 coins for eight other TMs, up to three times daily. Save your coins if you still need permanent upgrades—note that Second item (1,500) and Third item (3,000) dropped sharply on December 13, bringing a full upgrade set down to 57,970 PokéCoins. Open Pause → Run stats (F3 by default) to compare real damage (excluding overkill, plus a “To Arceus” column) before investing more levels. Enemy numbers increase by another 10% every five minutes.</p>'),
+        ('december-update', 'How to find a missing move', '<p>Level-up and egg moves can appear on cards. If your partner learns a move by TM or tutor, check Kecleon instead of rerolling cards. Swapping the shop selection costs 50,000 coins for eight other TMs, up to three times daily. Save your coins if you still need permanent upgrades—note that Second item (1,500) and Third item (3,000) dropped sharply on December 13, bringing a full upgrade set down to 57,970 PokéCoins. Open Pause → Run stats (F3 by default) to compare real damage (excluding overkill, plus a “To Arceus” column) before investing more levels. Enemy numbers increase by another 10% every five minutes.</p><p><strong>Communities &amp; top bar (18 December 2026):</strong> the main menu now has a <strong>Communities</strong> button where you can join up to 3 creator communities for weekly one-tap ' + a('codes/', 'gift codes') + ', Monday mailbox rewards and ' + a('events/', 'Creator tournaments') + ' (Normal solo runs with a 5-second level-up card timer). The December Advent calendar moved to the gift icon in the top bar next to What’s new.</p>'),
         ('controls', 'Controls on PC, phone and controller',
          tbl(['Action', 'Keyboard', 'Phone (landscape)', 'Controller'], [
              ['Move', 'WASD or arrow keys', 'Drag anywhere; the joystick appears where you touch', 'Left stick or D-pad'],
@@ -324,7 +324,7 @@ PAGES['arceus-judgment/'] = dict(
 
 # ---------------------------------------------------------------- mobile (08 F7)
 PAGES['mobile/'] = dict(
-    updated_iso='2026-12-17',
+    updated_iso='2026-12-19',
     format='platform', h1='PokéSurvivor on mobile: Android, iPhone and app',
     desc='Play PokéSurvivor on Android or iPhone in the browser, held in landscape, with no APK: add it to your home screen, keep saves with an account and fix touch and battery settings.',
     answer=('Play in your phone’s browser at pokesurvivor.com, held in landscape; you do not need an APK. For an app icon use “Add to Home Screen”. '
@@ -336,7 +336,7 @@ PAGES['mobile/'] = dict(
         ['Native ports (e.g. Poke Survivors by JayElDragon, v7.0+)', 'Third-party builds (separate rules)', 'Separate from pokesurvivor.com', 'Separate'],
     ]),
     parts=[
-        ('december-update', 'Keep touch controls clear', '<p>In Settings → In-game interface, move or resize the health display, minimap, moves and orbs. Leave your thumb path clear, then pause to read Run stats without a keyboard.</p><p>Mobile music now uses stereo recordings to avoid crackling in crowded fights. For the regular soundtrack during Christmas, choose No under Settings → Sound → Event music. The December 16 patch also fixed the gradual phone FPS drop introduced on December 14, kept the landscape Prestige “Awesome!” button on screen, prevented notch overlap on the Santa Snorlax chase banner, and made the map redraw immediately if a phone resets its graphics mid-stage.</p>'),
+        ('december-update', 'Keep touch controls clear', '<p>In Settings → In-game interface, move or resize the health display, minimap, moves and orbs. Leave your thumb path clear, then pause to read Run stats without a keyboard.</p><p>Mobile music now uses stereo recordings to avoid crackling in crowded fights. For the regular soundtrack during Christmas, choose No under Settings → Sound → Event music. The December 16 patch also fixed the gradual phone FPS drop introduced on December 14, kept the landscape Prestige “Awesome!” button on screen, prevented notch overlap on the Santa Snorlax chase banner, and made the map redraw immediately if a phone resets its graphics mid-stage.</p><p><strong>New phone-landscape &amp; tablet menu (18 December 2026):</strong> on phones in landscape and on tablets, menu buttons sit closer together, your partner appears taller and larger alongside the latest video thumbnail plus big buttons for <strong>Communities</strong> and the <strong>Forum</strong>, and the game title always displays in full on phones (moving below the top bar at a smaller size if it does not fit beside it).</p>'),
         ('landscape', 'Hold the phone sideways',
          '<p>On an upright phone the game only shows a “Rotate your phone” message; turn it to landscape and the menu appears.</p>'
          + fig('phone-rotate') + fig('phone-landscape')),
@@ -476,7 +476,7 @@ PAGES['troubleshooting/'] = dict(
 
 # ---------------------------------------------------------------- Spanish mobile
 PAGES['es/mobile/'] = dict(
-    updated_iso='2026-12-17',
+    updated_iso='2026-12-19',
     format='platform', h1='PokéSurvivor en móvil: jugar y descargar',
     answer=('Juega en el navegador del móvil en pokesurvivor.com, en horizontal; no necesitas APK. Para tener un icono usa «Añadir a pantalla de inicio». '
             'Crea una cuenta para guardar: el progreso de invitado no se guarda al salir.'),
@@ -487,7 +487,7 @@ PAGES['es/mobile/'] = dict(
         ['Ports nativos (p. ej. Poke Survivors de JayElDragon, v7.0+)', 'Versiones de terceros (reglas propias)', 'Aparte de pokesurvivor.com', 'Aparte'],
     ]),
     parts=[
-        ('december-update', 'Deja espacio para los pulgares', '<p>En Ajustes, abre la interfaz de partida y cambia el tamaño o la posición del minimapa, la barra de vida y los movimientos. Para consultar el daño por segundo sin teclado, abre las estadísticas desde la pausa.</p><p>En el móvil, la música ahora se reproduce en estéreo a partir de grabaciones para evitar cortes. Si prefieres la banda sonora habitual en Navidad, desactiva la música de eventos en los ajustes de sonido. El parche del 16 de diciembre también corrigió la caída progresiva de FPS en móviles, ajustó en horizontal la pantalla de Prestigio y el aviso de Persecución en teléfonos con notch, y redibuja el mapa al instante si el móvil reinicia los gráficos a mitad de fase.</p>'),
+        ('december-update', 'Deja espacio para los pulgares', '<p>En Ajustes, abre la interfaz de partida y cambia el tamaño o la posición del minimapa, la barra de vida y los movimientos. Para consultar el daño por segundo sin teclado, abre las estadísticas desde la pausa.</p><p>En el móvil, la música ahora se reproduce en estéreo a partir de grabaciones para evitar cortes. Si prefieres la banda sonora habitual en Navidad, desactiva la música de eventos en los ajustes de sonido. El parche del 16 de diciembre también corrigió la caída progresiva de FPS en móviles, ajustó en horizontal la pantalla de Prestigio y el aviso de Persecución en teléfonos con notch, y redibuja el mapa al instante si el móvil reinicia los gráficos a mitad de fase.</p><p><strong>Nuevo menú en móvil horizontal y tablet (18 de diciembre de 2026):</strong> los botones del menú van más juntos, tu compañero se muestra más alto y grande junto a la imagen del último vídeo y botones grandes para <strong>Communities</strong> y el <strong>Foro</strong>. En móviles, el título siempre aparece completo (si no cabe junto a la barra superior, pasa debajo en un tamaño más pequeño).</p>'),
         ('horizontal', 'Gira el móvil',
          '<p>Con el móvil en vertical solo aparece «Rotate your phone»; gíralo a horizontal y verás el menú.</p>' + fig('phone-rotate') + fig('phone-landscape')),
         ('controles', 'Controles táctiles',
@@ -506,7 +506,7 @@ PAGES['es/mobile/'] = dict(
 
 # ---------------------------------------------------------------- Chinese beginner guide
 PAGES['zh/beginners-guide/'] = dict(
-    updated_iso='2026-12-17',
+    updated_iso='2026-12-19',
     format='beginner', h1='PokéSurvivor 中文入门攻略',
     answer='打开 pokesurvivor.com，在设置里把语言改成简体或繁体中文，选好伙伴后只管移动躲避：当前招式会自动攻击。每次升级选一张卡，[[evo1]] 级和 [[evo2]] 级可选择是否进化；想保留进度先注册账号，访客进度离开就会丢失。',
     lead=ol([
@@ -519,7 +519,7 @@ PAGES['zh/beginners-guide/'] = dict(
         '结束后用 PokéCoins 在 Upgrades 里给主力伙伴买 Magnet、Vitality、Strength。',
     ]),
     parts=[
-        ('december-update', '想要的招式一直不出怎么办', '<p>升级招式和蛋招式可以从卡牌中获得。若伙伴靠招式学习器或教学才能学会该招式，先去变隐龙商店查找对应的学习器，商店的学习器图鉴共收录 247 种。当天没上架想要的学习器时，可以花 50,000 金币换一批，换出另外 8 种。每天最多换 3 次，只影响自己的商店。每过五分钟，敌人数量再增加 10%。暂停后查看本局统计（默认 F3），对比每秒伤害再决定强化哪一招。</p>'),
+        ('december-update', '想要的招式一直不出怎么办', '<p>升级招式和蛋招式可以从卡牌中获得。若伙伴靠招式学习器或教学才能学会该招式，先去变隐龙商店查找对应的学习器，商店的学习器图鉴共收录 247 种。当天没上架想要的学习器时，可以花 50,000 金币换一批，换出另外 8 种。每天最多换 3 次，只影响自己的商店。每过五分钟，敌人数量再增加 10%。暂停后查看本局统计（默认 F3），对比每秒伤害再决定强化哪一招。</p><p><strong>12 月 18 日创作者社区与菜单变动：</strong>主菜单新增 <strong>Communities</strong> 按钮，可加入最多 3 个创作者社区一键领取每周礼包码（详见' + a('codes/', '礼包码与日历攻略') + '）并报名创作者锦标赛（Normal 单人同图开局，升级卡 5 秒未选将自动随机选取）；12 月倒数日历移至顶部栏 What’s new 旁的礼物图标。</p>'),
         ('language', '把游戏切换成中文',
          '<p>游戏自带 简体中文 和 繁體中文：设置 → Graphics 最上面的 Language 一栏，选好后游戏会重新载入，不需要第三方汉化。</p>' + fig('graphics-language')),
         ('controls', '操作',
