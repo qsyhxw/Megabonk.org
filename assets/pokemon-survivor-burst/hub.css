@@ -1,0 +1,307 @@
+/* Pokémon Survivor Burst Hub homepage styles (loaded only on /pokemon-survivor-burst/) */
+body.psb-hub .hero-band {
+  background-color: #0d132b;
+  background-image: linear-gradient(145deg, #0b1024 0%, #162350 56%, #0d1633 100%);
+  color: #f1f5ff;
+  border-bottom: 3px solid #22d3ee;
+  padding: 20px 0 24px;
+}
+
+body.psb-hub .hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: 22px;
+  align-items: center;
+}
+
+body.psb-hub .hero-kicker {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffd83b;
+}
+
+body.psb-hub .hero-band h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.62rem, 3.4vw, 2.4rem);
+  color: #ffffff;
+}
+
+body.psb-hub .hero-sub {
+  margin: 0 0 12px;
+  color: #dbe7ff;
+  font-size: 0.98rem;
+  max-width: 58ch;
+}
+
+body.psb-hub .status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+body.psb-hub .status-pill {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(56, 224, 248, 0.55);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #eef8ff;
+  white-space: nowrap;
+}
+
+body.psb-hub .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+body.psb-hub .hero-actions a.btn {
+  background: #0e7490;
+  border-color: #22d3ee;
+  color: #ffffff;
+}
+body.psb-hub .hero-actions a.btn:hover {
+  background: #155e75;
+}
+body.psb-hub .hero-actions a.btn-outline {
+  background-color: #172554;
+  color: #ffffff;
+  border: 1.5px solid #ffd83b;
+}
+body.psb-hub .hero-actions a.btn-outline:hover {
+  background-color: #1e3a8a;
+}
+
+body.psb-hub .hero-media {
+  margin: 0;
+  border: 2px solid #22d3ee;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #090e20;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+body.psb-hub .hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(42vh, 340px);
+  object-fit: cover;
+}
+
+/* Task Cards Grid (6 core entries, 2-col compact on 390px) */
+body.psb-hub .hub-section {
+  padding: 22px 0 6px;
+}
+body.psb-hub .hub-section h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.22rem, 2.2vw, 1.52rem);
+  color: var(--navy);
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 6px;
+}
+
+body.psb-hub .task-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+body.psb-hub .task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--cyan-ink);
+  border-radius: 10px;
+  padding: 14px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.psb-hub .task-card:hover {
+  border-color: var(--cyan-ink);
+  transform: translateY(-1px);
+}
+body.psb-hub .task-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+body.psb-hub .task-card-top img {
+  width: 40px;
+  height: 40px;
+  image-rendering: pixelated;
+  object-fit: contain;
+  background: #edf2fb;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+body.psb-hub .task-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--navy);
+}
+body.psb-hub .task-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+body.psb-hub .task-go {
+  margin-top: auto;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--cyan-ink);
+}
+
+/* Meta Preview & Updates */
+body.psb-hub .preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+body.psb-hub .preview-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.psb-hub .preview-card > strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--navy);
+  font-family: "Goldman", system-ui, sans-serif;
+  font-size: 0.98rem;
+}
+body.psb-hub .preview-card p {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+}
+body.psb-hub .slot-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+body.psb-hub .updates-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+body.psb-hub .updates-list li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--cyan-ink);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+body.psb-hub .u-date {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cyan-ink);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+body.psb-hub .group-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+body.psb-hub .group-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+body.psb-hub .group-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.02rem;
+  color: var(--navy);
+}
+body.psb-hub .group-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+body.psb-hub .group-card li {
+  margin: 4px 0;
+}
+
+@media (max-width: 900px) {
+  body.psb-hub .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  body.psb-hub .hero-media img {
+    max-height: 220px;
+  }
+  body.psb-hub .preview-grid,
+  body.psb-hub .group-grid {
+    grid-template-columns: 1fr;
+  }
+  body.psb-hub .task-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  body.psb-hub .hero-band {
+    padding: 14px 0 16px;
+  }
+  body.psb-hub .hero-band h1 {
+    font-size: 1.48rem;
+  }
+  body.psb-hub .hero-sub {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+  body.psb-hub .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  body.psb-hub .hero-actions a.btn {
+    padding: 8px 10px;
+    font-size: 0.86rem;
+  }
+  body.psb-hub .hero-actions a:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  body.psb-hub .hero-media {
+    display: none;
+  }
+  body.psb-hub .task-card {
+    padding: 10px;
+    gap: 6px;
+  }
+  body.psb-hub .task-card p {
+    display: none;
+  }
+  body.psb-hub .task-card-top img {
+    width: 32px;
+    height: 32px;
+  }
+  body.psb-hub .task-card h3 {
+    font-size: 0.9rem;
+  }
+  body.psb-hub .hub-section {
+    padding: 14px 0 4px;
+  }
+}
