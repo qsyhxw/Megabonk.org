@@ -375,14 +375,6 @@ def build_home(data):
     ]
 
     lookup_json = safe_json_ld(data["quick_lookup"])
-    ml_mega_weeks = [w for w in data["schedule"] if "Master League: Mega Edition" in w["leagues"]]
-    ml_mega_dust = sum(1 for w in ml_mega_weeks if w["stardust_4x"])
-    dust_phrase = (
-        f"all {ml_mega_dust} of those weeks"
-        if ml_mega_dust == len(ml_mega_weeks)
-        else f"{ml_mega_dust} of those {len(ml_mega_weeks)} weeks"
-    )
-
     frame_html = fig(
         "/assets/pokemon-go/frames/mega-master-garchomp-lugia.webp",
         "Pokémon GO Master League: Mega Edition battle featuring Mega Garchomp facing Lugia during Daydream Destinations",
