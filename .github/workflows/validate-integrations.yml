@@ -3,9 +3,9 @@ name: Validate published integrations
 on:
   push:
     branches: [main]
-    paths: ['**.html', '**.htm', 'scripts/**', 'assets/**', 'config/**', 'data/live-versions.json', 'data/ball-x-pit-pages.json', 'data/poke-isaac-pages.json', 'data/vampire-survivors-pages.json', 'data/brotato-*.json', 'data/pokebonk-*.json', 'data/azeroth-*.json', 'data/pokelit-*.json', 'data/pokerogue-*.json', 'data/soulstone-*.json', 'data/pokearena-2d-*.json', 'data/korridor-*.json', 'data/pokemon-go-*.json', 'data/game-sections.json', 'data/content-dates.json', 'data/guide-images.json', 'data/game-seo.json', 'data/game-image-captions.json', 'pages_list.txt', 'sitemap.xml', 'ads.txt', '.github/workflows/validate-integrations.yml']
+    paths: ['**.html', '**.htm', 'scripts/**', 'assets/**', 'config/**', 'data/live-versions.json', 'data/ball-x-pit-pages.json', 'data/poke-isaac-pages.json', 'data/vampire-survivors-pages.json', 'data/brotato-*.json', 'data/pokebonk-*.json', 'data/azeroth-*.json', 'data/pokelit-*.json', 'data/pokerogue-*.json', 'data/soulstone-*.json', 'data/pokearena-2d-*.json', 'data/korridor-*.json', 'data/pokemon-go-*.json', 'data/pokemon-survivor-burst-*.json', 'data/game-sections.json', 'data/content-dates.json', 'data/guide-images.json', 'data/game-seo.json', 'data/game-image-captions.json', 'pages_list.txt', 'sitemap.xml', 'ads.txt', '.github/workflows/validate-integrations.yml']
   pull_request:
-    paths: ['**.html', '**.htm', 'scripts/**', 'assets/**', 'config/**', 'data/live-versions.json', 'data/ball-x-pit-pages.json', 'data/poke-isaac-pages.json', 'data/vampire-survivors-pages.json', 'data/brotato-*.json', 'data/pokebonk-*.json', 'data/azeroth-*.json', 'data/pokelit-*.json', 'data/pokerogue-*.json', 'data/soulstone-*.json', 'data/pokearena-2d-*.json', 'data/korridor-*.json', 'data/pokemon-go-*.json', 'data/game-sections.json', 'data/content-dates.json', 'data/guide-images.json', 'data/game-seo.json', 'data/game-image-captions.json', 'pages_list.txt', 'sitemap.xml', 'ads.txt', '.github/workflows/validate-integrations.yml']
+    paths: ['**.html', '**.htm', 'scripts/**', 'assets/**', 'config/**', 'data/live-versions.json', 'data/ball-x-pit-pages.json', 'data/poke-isaac-pages.json', 'data/vampire-survivors-pages.json', 'data/brotato-*.json', 'data/pokebonk-*.json', 'data/azeroth-*.json', 'data/pokelit-*.json', 'data/pokerogue-*.json', 'data/soulstone-*.json', 'data/pokearena-2d-*.json', 'data/korridor-*.json', 'data/pokemon-go-*.json', 'data/pokemon-survivor-burst-*.json', 'data/game-sections.json', 'data/content-dates.json', 'data/guide-images.json', 'data/game-seo.json', 'data/game-image-captions.json', 'pages_list.txt', 'sitemap.xml', 'ads.txt', '.github/workflows/validate-integrations.yml']
 permissions:
   contents: read
 jobs:
@@ -185,6 +185,15 @@ jobs:
           python scripts/register_page.py . pokemon-go --check
           python scripts/content_gate.py --theme . pokemon-go
           python scripts/content_gate.py . pokemon-go/index.html pokemon-go/master-league-tier-list/index.html pokemon-go/tier-list/index.html pokemon-go/great-league-tier-list/index.html pokemon-go/ultra-league-tier-list/index.html
+      - name: Rebuild Pokémon Survivor Burst guides
+        id: s29d
+        if: always()
+        run: |
+          python scripts/build_pokemon_survivor_burst.py --as-of-updated
+          git diff --ignore-cr-at-eol --exit-code -- pokemon-survivor-burst/ data/pokemon-survivor-burst-data.json data/pokemon-survivor-burst-pages.json data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . pokemon-survivor-burst --check
+          python scripts/content_gate.py --theme . pokemon-survivor-burst
+          python scripts/content_gate.py . pokemon-survivor-burst/index.html pokemon-survivor-burst/codes/index.html pokemon-survivor-burst/updates/index.html pokemon-survivor-burst/download/index.html pokemon-survivor-burst/tier-list/index.html pokemon-survivor-burst/pokemon/index.html pokemon-survivor-burst/beginners-guide/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()

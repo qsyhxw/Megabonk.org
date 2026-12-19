@@ -261,15 +261,15 @@ def poke_icon(row, size=34):
 
 
 def fig(stem, alt, eager=False, caption=""):
+    """Render responsive gameplay screenshot without redundant figcaption (00 §4 / check_game_image_captions)."""
     src800 = f"/assets/pokemon-survivor-burst/{stem}-800.webp"
     src1280 = f"/assets/pokemon-survivor-burst/{stem}-1280.webp"
     w, h = img_dims(src1280)
     ld = "eager" if eager else "lazy"
-    cap = f"<figcaption>{escape(caption)}</figcaption>" if caption else ""
     return (
         f'<figure class="shot"><img src="{src1280}" srcset="{src800} 800w, {src1280} 1280w" '
         f'sizes="(max-width:900px) calc(100vw - 32px), 920px" width="{w}" height="{h}" '
-        f'loading="{ld}" alt="{escape(alt, quote=True)}">{cap}</figure>'
+        f'loading="{ld}" alt="{escape(alt, quote=True)}"></figure>'
     )
 
 
