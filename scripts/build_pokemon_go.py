@@ -552,7 +552,6 @@ def build_master_league(data):
     frame_html = fig(
         "/assets/pokemon-go/frames/mega-master-primal-kyogre.webp",
         "Pokémon GO Master League: Mega Edition match showing Primal Kyogre paired with Crowned Sword Zacian and Origin Dialga",
-        caption="Master League: Mega Edition core in action — Primal Kyogre lead backed by Crowned Sword Zacian and Origin Dialga.",
     )
 
     main_html = f'''<main class="wrap" id="main">
