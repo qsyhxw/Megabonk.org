@@ -749,6 +749,58 @@
         "data/korridor-pages.json",
         "scripts/build_korridor.py"
       ]
+    },
+    {
+      "id": "pokemon-go-pvpoke-rankings",
+      "name": "Pokémon GO PvPoke rankings data commits (src/data/rankings)",
+      "type": "rss",
+      "url": "https://github.com/pvpoke/pvpoke/commits/master/src/data/rankings.atom",
+      "count": 10,
+      "note": "Notify only (PGO-S1). Scoped to src/data/rankings so UI/CSS commits do not create noise. Re-verify affected Master, Great, Ultra, Mega Edition, Premier, or Holiday Cup rankings before updating data/pokemon-go-data.json and rebuilding /pokemon-go/.",
+      "affected": [
+        "/pokemon-go/ (meta snapshot & cross-mode lookup)",
+        "/pokemon-go/master-league-tier-list/ (Open, Mega Edition & Premier)",
+        "/pokemon-go/great-league-tier-list/ (Open, Mega Edition & Holiday Cup)",
+        "/pokemon-go/ultra-league-tier-list/ (Open & Mega Edition)",
+        "/pokemon-go/tier-list/ (PvP top-3 summary table)",
+        "data/pokemon-go-data.json",
+        "scripts/build_pokemon_go.py"
+      ]
+    },
+    {
+      "id": "pokemon-go-pvpoke-gamemaster",
+      "name": "Pokémon GO PvPoke gamemaster commits (species, forms & move balance)",
+      "type": "rss",
+      "url": "https://github.com/pvpoke/pvpoke/commits/master/src/data/gamemaster.atom",
+      "count": 10,
+      "note": "Notify only (PGO-S2). Tracks new Pokémon releases, Mega/Super Mega forms, and Trainer Battle move balance/availability updates in src/data/gamemaster. Cross-check against official pokemongo.com announcements before updating /pokemon-go/.",
+      "affected": [
+        "/pokemon-go/ (#move-changes & cross-mode lookup)",
+        "/pokemon-go/master-league-tier-list/",
+        "/pokemon-go/tier-list/",
+        "/pokemon-go/great-league-tier-list/",
+        "/pokemon-go/ultra-league-tier-list/",
+        "data/pokemon-go-data.json",
+        "scripts/build_pokemon_go.py"
+      ]
+    },
+    {
+      "id": "pokemon-go-gbl-official",
+      "name": "Pokémon GO official GBL: Daydream Destinations announcement",
+      "type": "page_hash",
+      "url": "https://pokemongo.com/news/go-battle-league-daydream-destinations",
+      "extract": "<article[^>]*>(.*?)</article>",
+      "min_chars": 10000,
+      "note": "Notify only (PGO-S3). Extracts <article> body (0 dynamic CSP nonces) to catch in-place schedule revisions, 4x Stardust date edits, cup ban changes, or mid-season attack balance corrections. Update URL when the next GBL season launches in March 2027.",
+      "affected": [
+        "/pokemon-go/ (#schedule, #move-changes & #faq)",
+        "/pokemon-go/master-league-tier-list/ (Mega Edition schedule & move notes)",
+        "/pokemon-go/great-league-tier-list/ (Holiday Cup & move notes)",
+        "/pokemon-go/ultra-league-tier-list/ (Ultra Mega schedule & move notes)",
+        "/pokemon-go/about/",
+        "data/pokemon-go-data.json",
+        "scripts/build_pokemon_go.py"
+      ]
     }
   ]
 }
