@@ -626,7 +626,12 @@
         "korridor/builds/index.html",
         "korridor/runes-tier-list/index.html",
         "korridor/catacombs-map/index.html",
-        "korridor/bosses-scrolls-ending/index.html"
+        "korridor/bosses-scrolls-ending/index.html",
+        "pokemon-go/index.html",
+        "pokemon-go/master-league-tier-list/index.html",
+        "pokemon-go/tier-list/index.html",
+        "pokemon-go/great-league-tier-list/index.html",
+        "pokemon-go/ultra-league-tier-list/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -8086,9 +8091,36 @@
           "count": 1
         }
       ]
+    },
+    {
+      "id": "pokemon-go-tools",
+      "kind": "functional",
+      "enabled": true,
+      "authorization": "2026-12-19 Pokémon GO /yanjiu local cross-mode lookup, GBL league filters, and 18-type Raid attacker filters; no network or storage.",
+      "include": [
+        "pokemon-go/index.html",
+        "pokemon-go/master-league-tier-list/index.html",
+        "pokemon-go/tier-list/index.html",
+        "pokemon-go/great-league-tier-list/index.html",
+        "pokemon-go/ultra-league-tier-list/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "tag": "script",
+          "attrs": {
+            "src": "/assets/pokemon-go/tools.js?v=1bc1ec4e"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "location": "head",
+          "count": 1
+        }
+      ]
     }
   ],
-  "change_reference": "2026-12-12 Pokelit #132 local move lookup only. No advertising or analytics changes.",
+  "change_reference": "2026-12-19 Pokémon GO GAME_HUB (/yanjiu): 5 ordinary AdSense pages + local tools.js.",
   "protected_containers": {
     "database/tomes/chaos-tome.html": [
       {

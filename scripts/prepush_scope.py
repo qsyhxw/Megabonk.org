@@ -43,6 +43,7 @@ GAMES = {
                        'scripts': ['build_risk_of_rain_2.py']},
     'mythic-survivors': {'dirs': ['mythic-survivors/'], 'files': [], 'scripts': ['build_mythic_survivors.py']},
     'korridor': {'dirs': ['korridor/', 'assets/korridor/'], 'files': ['data/korridor-'], 'scripts': ['build_korridor.py']},
+    'pokemon-go': {'dirs': ['pokemon-go/', 'assets/pokemon-go/'], 'files': ['data/pokemon-go-'], 'scripts': ['build_pokemon_go.py']},
 }
 
 _SCRIPT_RE = re.compile(r'scripts/([A-Za-z0-9_]+\.py)')
