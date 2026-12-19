@@ -207,7 +207,7 @@ PAGES['builds/'] = dict(
 # ---------------------------------------------------------------- gacha
 PAGES['gacha/'] = dict(
     format='other', h1='PokéSurvivor gacha: tickets, pull costs and pity',
-    updated_iso='2026-12-13',
+    updated_iso='2026-12-19',
     desc='How to get PokéSurvivor gacha tickets, what each pull button costs, the drop odds, the ×10 Epic guarantee and the 70-pull legendary pity per region.',
     answer=('A ten-pull costs 10 tickets or one ×10 ticket; a hundred-pull costs 100 tickets or ten ×10 tickets. Every ×10 pull guarantees at least one Epic, and after 70 pulls without a Legendary on a region’s banner the next one is Legendary. '
             'You earn tickets by playing: defeated Pokémon drop them now and then, and bosses, rift legendaries and the weekly challenge give ×10 tickets.'),
@@ -231,8 +231,8 @@ PAGES['gacha/'] = dict(
              ['Coin thief event', 'A Gholdengo carries a ×10 ticket 1 time in 4'],
              ['Lost Pokémon event', 'One ticket'],
              ['Hard / Nightmare difficulty', '×1.5 / ×2 coins and tickets'],
-             ['Advent calendar (1–24 Dec)', 'Daily menu box (online account required): tickets, coins, Ice-type Pokémon, Glacial Frame (epic) and 6 Christmas skins; legendary boxes on 15, 21 and 24 December (shiny Ice-type + guaranteed Christmas skin)'],
-             ['Gift codes (Settings → Codes)', 'Tickets, coins, random TMs (since 5 Dec), Pokémon (including random unowned shinies since 4 Dec) and skins; every Saturday (Spain time) Code Saturdays drops one Discord code and one forum code per 100 new YouTube subscribers (10,000 coins + 20 ×10 tickets each). See ' + a('codes/', 'active PokéSurvivor codes')],
+             ['Advent calendar (1–24 Dec)', 'Gift icon in the top bar next to What’s new (online account required; wiggles with a red dot when a box is ready): tickets, coins, Ice-type Pokémon, Glacial Frame (epic) and 6 Christmas skins; legendary boxes on 15, 21 and 24 December (shiny Ice-type + guaranteed Christmas skin)'],
+             ['Gift codes &amp; Creator communities', 'Redeem codes in Settings → Codes or claim weekly creator Codes of the week with one tap inside Communities (up to 3 communities) for tickets, coins, random TMs, Pokémon (including random unowned shinies) and skins; Code Saturdays also drops one Discord code and one forum code per 100 new YouTube subscribers (10,000 coins + 20 ×10 tickets each), and community play pays Monday Mailbox coins and reward boxes. See ' + a('codes/', 'active PokéSurvivor codes')],
              ['Community Forum ranks', 'Participation in the in-game Forum button earns Exploration Points; every rank and medal awards gacha tickets'],
          ]) + fig('run-end', 'Even a short run pays out: this 1:20 run earned 2 tickets.') + '<p>Tickets cannot be bought with real money. Tickets you pick up in a run are saved when the run ends; if the game closes halfway, you get them when you come back. For the December Advent calendar, open each day’s box on its own date or it freezes (boxes for 1 and 2 December stay openable anytime), and duplicate protection awards something you do not already own.</p>'),
         ('odds', 'Odds and guarantees',
@@ -359,7 +359,7 @@ PAGES['mobile/'] = dict(
 # ---------------------------------------------------------------- save and sync (08 F6)
 PAGES['save-and-sync/'] = dict(
     format='fix', h1='PokéSurvivor save and sync: keep your progress',
-    updated_iso='2026-12-18',
+    updated_iso='2026-12-19',
     desc='Fix missing PokéSurvivor progress: why guest progress is lost, how account saves and runs sync between devices, and what to do when coins, tickets or eggs seem missing.',
     answer='Progress is only kept with an account. If the menu says “Guest mode: not saved”, sign up before you close the game; then log in with the same account on any other device.',
     lead=ol([
@@ -379,13 +379,14 @@ PAGES['save-and-sync/'] = dict(
              ['Egg from a rift not in the Bag', 'Rift eggs arrive when the run ends', 'Finish the run, then open the Bag'],
              ['Offline download progress not online', 'The itch.io copy saves only in that browser', 'Play online at pokesurvivor.com to use an account'],
              ['Play-page progress not on pokesurvivor.com', 'Our ' + a('play/', 'Play page') + ' loads a third-party edition (pokesurvivor.pro)', 'Use one site for your main progress'],
-             ['Cannot open Advent calendar or redeem a gift code', 'Playing as guest, missed that day’s date, or code already used', 'Log in to an online account first; December Advent calendar boxes (1–24 Dec) open on their own date (except 1–2 Dec) and each code in Settings → Codes works once per account'],
+             ['Cannot open Advent calendar or redeem a gift code', 'Playing as guest, missed that day’s date, or code already used', 'Log in to an online account first; open the Advent calendar from the gift icon in the top bar next to What’s new (boxes 1–24 Dec open on their own date except 1–2 Dec), redeem public codes in Settings → Codes (once per account), or claim weekly creator codes in Communities'],
+             ['Active run ended when a Creator tournament started or was cancelled', '18 December 2026 Creator tournament handoff', 'When a Creator tournament starts, any run you were already playing ends and is saved automatically; if a creator cancels a tournament even after it starts, your tournament run ends, is saved and pays out as usual'],
          ]) + fig('account')),
         ('account', 'Protect your account',
          ul(['Link a Gmail account when the game asks “Afraid of losing your account?”, so you can log in with Google if you forget your password.',
              'The login panel has a “Forgot your password?” link.',
              'Do not play the same account in two tabs while buying; the 14 November update fixed items lost that way.',
-             'An online account is also required to claim Advent calendar daily gifts (1–24 Dec) and redeem ' + a('codes/', 'gift codes in Settings → Codes') + ' (once per account, delivered straight to your save).',
+             'An online account is also required to claim Advent calendar daily gifts (from the top-bar gift icon next to What’s new, 1–24 Dec), redeem ' + a('codes/', 'gift codes in Settings → Codes or Communities') + ', join Creator communities (up to 3; Monday Mailbox rewards) and enter ' + a('events/#december-update', 'Creator tournaments') + '. Creators can tap <strong>“Go to your creator page”</strong> inside Communities to open their dashboard at pokesurvivor.com/creators with the same account.',
              '<strong>Nickname changes (added 4 December 2026):</strong> you can rename your account in Settings → Account — the first change is free, the second costs 1,000,000 PokéCoins, the third 5,000,000, and 10,000,000 each time after that. Since 16 December, if a rename cannot be completed, “Couldn’t change the nickname” also shows the specific reason.',
              '<strong>Official Terms of Service (added 17 December 2026):</strong> linked at the bottom of pokesurvivor.com next to the privacy policy (<a href="https://pokesurvivor.com/terminos/" rel="noopener">Terms of Service</a>). It outlines account and fair-play rules (no cheating, save modification, bots, bug exploits or multi-accounting for coins or leaderboards; in-game coins, tickets, skins and gift codes have no real-world value and cannot be sold) as well as creator-program rules (weekly auto-adjusted tiers and no fake views or sold community codes).',
              'Never share your password; the creator will not ask you to pay.'])
@@ -395,12 +396,13 @@ PAGES['save-and-sync/'] = dict(
 # ---------------------------------------------------------------- multiplayer (08 F7)
 PAGES['multiplayer/'] = dict(
     format='platform', h1='PokéSurvivor multiplayer: co-op with friends',
-    updated_iso='2026-12-18',
+    updated_iso='2026-12-19',
     desc='Play PokéSurvivor co-op with up to [[coop]] friends: account requirement, adding friends and rooms, co-op rules for rifts, bosses and Arceus, and fixing lag with the ping display.',
     answer=('Yes: PokéSurvivor has online co-op for up to [[coop]] players. Everyone needs an account on pokesurvivor.com; add friends in the Friends menu, '
             'invite them to a room and the host starts the run. A downed teammate can be revived.'),
     lead=tbl(['Mode', 'Players', 'Account', 'Notes'], [
         ['Co-op room', 'Up to 4', 'Required for everyone', 'Shared run; revive fallen teammates'],
+        ['Creator tournament', 'Community members', 'Required (join community first)', 'Same-map Normal solo run launched together via Communities; cosmetic ghosts visible, survive-longest or most-damage (' + a('events/#december-update', 'full rules') + ')'],
         ['Solo run', '1', 'Optional (guest not saved)', 'Team Rocket casino appears only solo'],
         ['Weekly challenge', '1', '—', 'Same map and Pokémon for everyone, one attempt a week'],
         ['Offline download', '1', '—', 'No co-op'],
@@ -435,7 +437,7 @@ PAGES['multiplayer/'] = dict(
 # ---------------------------------------------------------------- troubleshooting (08 F6)
 PAGES['troubleshooting/'] = dict(
     format='fix', h1='PokéSurvivor not working: freezes, lag and loading',
-    updated_iso='2026-12-18',
+    updated_iso='2026-12-19',
     desc='Fix PokéSurvivor not loading, freezing or lagging: graphics settings that cut stutter, phone orientation, co-op ping, and what to try when a run or room gets stuck.',
     answer='Most stutter and freezes go away with lower graphics settings. Reload pokesurvivor.com in its own tab, then set Quality to Low and Pokémon effects to “Only my partner”.',
     lead=ol([
@@ -461,7 +463,8 @@ PAGES['troubleshooting/'] = dict(
              ['Co-op paused for everyone', 'The host switched tabs or lost connection', 'Keep the game tab in front; after 30 seconds the host passes to another player'],
              ['Finished enemies stay standing and soak hits in laggy co-op', 'Non-host lag desync (fixed 3 December 2026)', 'Reload pokesurvivor.com so defeated enemies drop immediately on your screen and attacks move to the next target; check Show ping if lag continues'],
              ['Damage numbers look lower than before (or spiked to millions in co-op)', '3 December 2026 real-damage counting', 'Pause and end-of-run Damage now counts only HP actually taken off enemies (no overkill), and the host counts hit-by-hit damage for every co-op player; reload if an older tab still shows inflated co-op totals'],
-             ['Advent calendar shows only day numbers (missing gift boxes)', 'Ad blocker hiding calendar boxes (fixed 2 December 2026)', 'Reload pokesurvivor.com to load the 2 December fix; if boxes still fail to appear, pause ad-blocking extensions on pokesurvivor.com'],
+             ['Advent calendar shows only day numbers (missing gift boxes)', 'Ad blocker hiding calendar boxes (fixed 2 December 2026)', 'Reload pokesurvivor.com to load the 2 December fix (since 18 December the Advent calendar is the gift icon in the top bar next to What’s new); if boxes still fail to appear, pause ad-blocking extensions on pokesurvivor.com'],
+             ['Run ended on its own, level-up card picked itself, or removed from a Creator tournament', '18 December 2026 Creator tournament rules', 'Starting a tournament ends and saves any other active run; tournament level-up cards auto-pick randomly after 5 seconds; being the last survivor ends the run as a win; and if the creator cancels the tournament mid-run, players are taken out with the run saved and paid out normally'],
              ['Enemies freeze at the screen edge', 'Very unusual window shape', 'Return the window to a normal size'],
          ]) + fig('graphics')),
         ('stuck', 'Stuck runs and rooms',
