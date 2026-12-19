@@ -12,10 +12,10 @@ import argparse
 import hashlib
 import json
 import re
+import struct
 import subprocess
 import sys
 
-from PIL import Image
 from site_analytics import write_html
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,12 +44,27 @@ def asset_hash(rel_path):
 
 
 def img_dims(rel_path):
-    """Read real pixel dimensions directly from disk (no hardcoded estimates)."""
+    """Read real PNG/WebP pixel dimensions using Python stdlib only (zero third-party CI deps)."""
     fp = ROOT / rel_path.lstrip("/")
     if not fp.is_file():
         raise FileNotFoundError(f"Missing referenced image asset: {fp}")
-    with Image.open(fp) as im:
-        return im.width, im.height
+    head = fp.read_bytes()[:32]
+    if len(head) >= 24 and head[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", head[16:24])
+    if len(head) >= 30 and head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        chunk = head[12:16]
+        if chunk == b"VP8X":
+            w = 1 + int.from_bytes(head[24:27], "little")
+            h = 1 + int.from_bytes(head[27:30], "little")
+            return w, h
+        if chunk == b"VP8L":
+            bits = int.from_bytes(head[21:25], "little")
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+        if chunk == b"VP8 ":
+            w = struct.unpack("<H", head[26:28])[0] & 0x3FFF
+            h = struct.unpack("<H", head[28:30])[0] & 0x3FFF
+            return w, h
+    raise ValueError(f"Unsupported image header for stdlib dimension parser: {fp}")
 
 
 def sanitize_faq_html(text):
