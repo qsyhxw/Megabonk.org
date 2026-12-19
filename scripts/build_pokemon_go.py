@@ -212,6 +212,11 @@ def render_pvp_tool(modes, include_roles=True):
             types_csv = ",".join(r["types"])
             types_disp = " / ".join(r["types"])
             moves_disp = " · ".join(r["moves"])
+            bonus = r.get("bonus_moves") or []
+            bonus_html = (
+                f' <span class="tag tag-mega">Super Mega +move: {escape(", ".join(bonus))}</span>'
+                if bonus else ""
+            )
             lead_v = "" if r.get("lead") is None else f'{r["lead"]:.1f}'
             sw_v = "" if r.get("switch") is None else f'{r["switch"]:.1f}'
             cl_v = "" if r.get("closer") is None else f'{r["closer"]:.1f}'
@@ -220,7 +225,7 @@ def render_pvp_tool(modes, include_roles=True):
                 if include_roles else ""
             )
             counters_disp = ", ".join(r.get("counters") or []) or "—"
-            note_flag = " *" if not r.get("released_model", True) else ""
+            note_flag = " *" if r.get("simulated_form") else ""
             rows_html.append(
                 f'<tr id="{escape(rid)}" data-mode="{escape(mk)}" data-rank="{r["rank"]}" '
                 f'data-score="{r["score"]}" data-lead="{lead_v}" data-switch="{sw_v}" data-closer="{cl_v}" '
@@ -233,7 +238,7 @@ def render_pvp_tool(modes, include_roles=True):
                 f'<td>{escape(types_disp)}</td>'
                 f'<td><strong>{r["score"]:.1f}</strong></td>'
                 f'{role_cells}'
-                f'<td>{escape(moves_disp)}</td>'
+                f'<td>{escape(moves_disp)}{bonus_html}</td>'
                 f'<td>{escape(counters_disp)}</td>'
                 f'</tr>'
             )
@@ -370,6 +375,14 @@ def build_home(data):
     ]
 
     lookup_json = safe_json_ld(data["quick_lookup"])
+    ml_mega_weeks = [w for w in data["schedule"] if "Master League: Mega Edition" in w["leagues"]]
+    ml_mega_dust = sum(1 for w in ml_mega_weeks if w["stardust_4x"])
+    dust_phrase = (
+        f"all {ml_mega_dust} of those weeks"
+        if ml_mega_dust == len(ml_mega_weeks)
+        else f"{ml_mega_dust} of those {len(ml_mega_weeks)} weeks"
+    )
+
     frame_html = fig(
         "/assets/pokemon-go/frames/mega-master-garchomp-lugia.webp",
         "Pokémon GO Master League: Mega Edition battle featuring Mega Garchomp facing Lugia during Daydream Destinations",
@@ -536,6 +549,14 @@ def build_master_league(data):
         {"key": "premier", "label": "Master Premier (No Legendaries)", "rows": prem_rows},
     ]
 
+    ml_mega_weeks = [w for w in data["schedule"] if "Master League: Mega Edition" in w["leagues"]]
+    ml_mega_dust = sum(1 for w in ml_mega_weeks if w["stardust_4x"])
+    dust_phrase = (
+        f"all {ml_mega_dust} of those weeks"
+        if ml_mega_dust == len(ml_mega_weeks)
+        else f"{ml_mega_dust} of those {len(ml_mega_weeks)} weeks"
+    )
+
     frame_html = fig(
         "/assets/pokemon-go/frames/mega-master-primal-kyogre.webp",
         "Pokémon GO Master League: Mega Edition match showing Primal Kyogre paired with Crowned Sword Zacian and Origin Dialga",
@@ -586,7 +607,7 @@ def build_master_league(data):
 
   <section id="mega-shift" class="section-block prose">
     <h2>Master League: Mega Edition &amp; December 2026 Meta Shifts</h2>
-    <p>Unlike traditional seasons where Mega Master appeared only briefly, {ext(data["meta"]["official_announcement"], "Daydream Destinations")} schedules <strong>Master League: Mega Edition</strong> six separate weeks from December 2026 through March 2, 2027 (with 4× win Stardust on five of those weeks). Prioritizing one Level 50 Mega or Primal anchor pays off all season.</p>
+    <p>Unlike traditional seasons where Mega Master appeared only briefly, {ext(data["meta"]["official_announcement"], "Daydream Destinations")} schedules <strong>Master League: Mega Edition</strong> {len(ml_mega_weeks)} separate weeks from December 2026 through March 2, 2027 (with 4× win Stardust on {dust_phrase}). Prioritizing one Level 50 Mega or Primal anchor pays off all season.</p>
     <ul>
       <li><strong>Primal Kyogre (#1 Mega, 99.5):</strong> Beats Steels, Grounds, and Fires while threatening Dragons with Avalanche and mirror Waters with Thunder.</li>
       <li><strong>Super Mega Entries (#6 Mega Dragonite, #10 Mega Mewtwo Y, #15 Mega Mewtwo X):</strong> Enhanced "+" moves such as Outrage+, Future Sight+, and Dynamic Punch+ push Super Mega evolutions straight into top-15 contention, though the December 1 <strong>Psystrike</strong> energy increase slightly slows Mewtwo's first charged attack.</li>
@@ -653,7 +674,7 @@ def build_overall_tier_list(data):
             f'<td><span class="pkm-cell">{icon_img(top["icon"], 28, "pkm-icon-sm")}<span>{escape(top["name"])}</span></span></td>'
             f'<td>{escape(top["fast"])} / {escape(top["charged"])}</td>'
             f'<td><strong>{top["edps"]:.2f}</strong></td>'
-            f'<td>{top["tdo"]:.0f}</td>'
+            f'<td>{top["tdo"]:.2f}</td>'
             f'<td><span class="pkm-cell">{icon_img(alt_non_mega["icon"], 28, "pkm-icon-sm")}<span>{escape(alt_non_mega["name"])}</span></span></td></tr>'
         )
 
@@ -675,7 +696,7 @@ def build_overall_tier_list(data):
                 f'<td>{escape(r["charged"])}</td>'
                 f'<td><strong>{r["edps"]:.2f}</strong></td>'
                 f'<td>{r["dps"]:.2f}</td>'
-                f'<td>{r["tdo"]:.0f}</td></tr>'
+                f'<td>{r["tdo"]:.2f}</td></tr>'
             )
 
     # Overall Top 30 Raid table
@@ -830,7 +851,7 @@ def build_great_league(data):
         ),
         (
             "What are the best Pokémon for Holiday Cup: Great League Edition (Dec 15–29)?",
-            f"Holiday Cup restricts entries to Normal, Grass, Electric, Flying, Ice, and Ghost types under 1,500 CP. Top picks are {hol_rows[0]['name']} ({hol_rows[0]['score']:.1f}), {hol_rows[1]['name']} ({hol_rows[1]['score']:.1f}), {hol_rows[2]['name']} ({hol_rows[2]['score']:.1f}), and Chilling Water Abomasnow.",
+            f"Holiday Cup restricts entries to Normal, Grass, Electric, Flying, Ice, and Ghost types at 1,500 CP or lower. Top picks are {hol_rows[0]['name']} ({hol_rows[0]['score']:.1f}), {hol_rows[1]['name']} ({hol_rows[1]['score']:.1f}), {hol_rows[2]['name']} ({hol_rows[2]['score']:.1f}), and Chilling Water Abomasnow.",
         ),
         (
             "Why does Mimikyu (Busted) have an asterisk in the table?",
@@ -1047,7 +1068,7 @@ def build_trust_and_404(data, email):
       <ul>
         <li><strong>GO Battle League PvP Rankings:</strong> Compiled from {escape(meta["pvp_data_source"])}, covering Open Master, Master Mega Edition, Master Premier, Open Great, Great Mega Edition, Holiday Cup, Open Ultra, and Ultra Mega Edition.</li>
         <li><strong>PvE Raid Attackers:</strong> Compiled from {escape(meta["pve_data_source"])} across all 18 elemental types (180 attacker rows) plus overall top 30 raid score rankings.</li>
-        <li><strong>Season Rules &amp; Move Changes:</strong> Verified directly against the official {ext(meta["official_announcement"], "GO Battle League: Daydream Destinations announcement")} (season window {escape(meta["season_dates"])}).</li>
+        <li><strong>Season Rules &amp; Move Changes:</strong> Verified directly against the official {ext(meta["official_announcement"], "GO Battle League: Daydream Destinations announcement")} (GBL season window {escape(meta["gbl_season_dates"])}; overall Daydream Destinations Season runs {escape(meta["game_season_dates"])}).</li>
         <li><strong>Scope Boundary:</strong> Rankings represent simulated and database-modeled performance rather than live personal leaderboard win-rate testing. Team recommendations focus on type synergy, shield pressure, and accessible alternatives.</li>
       </ul>
     </section>
