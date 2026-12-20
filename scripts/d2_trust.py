@@ -12,8 +12,8 @@ from site_analytics import write_html
 
 ROOT = Path(__file__).resolve().parents[1]
 P = '/d2-survivors/'
-CHECKED = '18 December 2026'
-BUILD = '20261217.2'
+CHECKED = '20 December 2026'
+BUILD = '20261219.1'
 
 
 def email():
