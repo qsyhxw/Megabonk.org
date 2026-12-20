@@ -80,6 +80,36 @@ class Rules(unittest.TestCase):
         beginner = (ROOT / 'poke-survivor/beginners-guide/index.html').read_text(encoding='utf8')
         self.assertIn(f"<td>Magnet</td><td>{r['upgrades']['Magnet']['first']:,}</td>", beginner)
 
+    def test_sync_dates_and_sitemap_updates_only_changed_and_preserves_eol(self):
+        import json
+        d = Path(tempfile.mkdtemp(prefix='ps-dates-'))
+        self.addCleanup(shutil.rmtree, d)
+        (d / 'data').mkdir()
+        dates_file = d / 'data' / 'content-dates.json'
+        dates_file.write_bytes(
+            b'{\r\n  "https://megabonk.org/poke-survivor/": "2026-12-01",\r\n'
+            b'  "https://megabonk.org/poke-survivor/rifts/": "2026-12-01"\r\n}\r\n'
+        )
+        sitemap_file = d / 'sitemap.xml'
+        sitemap_file.write_bytes(
+            b'<?xml version="1.0" encoding="UTF-8"?>\r\n<urlset>\r\n'
+            b'  <url><loc>https://megabonk.org/poke-survivor/</loc><lastmod>2026-12-01</lastmod></url>\r\n'
+            b'  <url><loc>https://megabonk.org/poke-survivor/rifts/</loc><lastmod>2026-12-01</lastmod></url>\r\n'
+            b'</urlset>\r\n'
+        )
+        n = S.sync_dates_and_sitemap(['poke-survivor/rifts/index.html', 'poke-survivor/404.html'], '2026-12-20', root=d)
+        self.assertEqual(n, 1)
+        raw_dates = dates_file.read_bytes()
+        self.assertIn(b'\r\n', raw_dates)
+        parsed = json.loads(raw_dates.decode('utf8'))
+        self.assertEqual(parsed['https://megabonk.org/poke-survivor/'], '2026-12-01')
+        self.assertEqual(parsed['https://megabonk.org/poke-survivor/rifts/'], '2026-12-20')
+        raw_xml = sitemap_file.read_bytes()
+        self.assertIn(b'\r\n', raw_xml)
+        xml_txt = raw_xml.decode('utf8')
+        self.assertIn('<loc>https://megabonk.org/poke-survivor/</loc><lastmod>2026-12-01</lastmod>', xml_txt)
+        self.assertIn('<loc>https://megabonk.org/poke-survivor/rifts/</loc><lastmod>2026-12-20</lastmod>', xml_txt)
+
 
 if __name__ == '__main__':
     unittest.main()

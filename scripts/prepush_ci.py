@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = '.github/workflows/validate-integrations.yml'
 ZERO = '0' * 40
 # --fast 默认只跑这些共享检查（按步骤名子串匹配）；专区自己的 Rebuild 步骤用 --game 追加
-FAST_SHARED = ('guard rejects', 'game-scoped discovery', 'page-specific game images',
+FAST_SHARED = ('stdlib or declared deps', 'guard rejects', 'game-scoped discovery', 'page-specific game images',
                'shared game-section layout', 'clean URLs', 'integration expectations')
 # Windows 上 bash.exe 可能指向 WSL，这里优先使用 Git for Windows 自带的 bash
 BASH = r'C:\Program Files\Git\bin\bash.exe' if os.name == 'nt' and Path(r'C:\Program Files\Git\bin\bash.exe').exists() else 'bash'

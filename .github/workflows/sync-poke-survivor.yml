@@ -67,7 +67,7 @@ jobs:
 
       - name: Only whitelisted paths changed
         run: |
-          allowed='^(data/poke-survivor-rules\.json|poke-survivor/.*\.html)$'
+          allowed='^(data/poke-survivor-rules\.json|data/content-dates\.json|sitemap\.xml|poke-survivor/.*\.html)$'
           if git status --porcelain | cut -c4- | grep -Ev "$allowed"; then
             echo "Unexpected paths changed" >&2; git status --porcelain >&2; exit 1
           fi
@@ -80,7 +80,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/poke-survivor-rules.json poke-survivor
+          git add data/poke-survivor-rules.json data/content-dates.json sitemap.xml poke-survivor
           git commit -m "Auto-sync PokéSurvivor rules from pokesurvivor.com"
           for attempt in 1 2 3; do
             if git pull --rebase origin main && git push origin HEAD:main; then

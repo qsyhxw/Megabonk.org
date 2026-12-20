@@ -197,9 +197,62 @@ def main():
         f.write(json.dumps(out, ensure_ascii=False, indent=2) + '\n')
     print(f'wrote {DATA.relative_to(ROOT)} ({len(changes)} changes)')
     if not a.no_build:
+        before_html = snapshot_html(ROOT / 'poke-survivor')
         subprocess.run([sys.executable, str(ROOT / 'scripts/build_poke_survivor.py')], check=True, stdout=subprocess.DEVNULL)
         crlf()
-        print('rebuilt /poke-survivor/')
+        after_html = snapshot_html(ROOT / 'poke-survivor')
+        changed_rel = sorted(rel for rel, raw in after_html.items() if before_html.get(rel) != raw)
+        synced = sync_dates_and_sitemap(changed_rel, today, root=ROOT)
+        print(f'rebuilt /poke-survivor/ ({len(changed_rel)} pages changed, {synced} sitemap/date entries synced)')
+
+
+def snapshot_html(section_dir):
+    return {
+        f.relative_to(section_dir.parent).as_posix(): f.read_bytes()
+        for f in sorted(section_dir.rglob('*.html'))
+        if f.name != '404.html'
+    }
+
+
+def rel_html_to_url(rel_path, site='https://megabonk.org'):
+    rel = rel_path.lstrip('/')
+    if rel.endswith('/index.html'):
+        return f"{site}/{rel[:-len('index.html')]}"
+    if rel == 'index.html':
+        return f'{site}/'
+    return f'{site}/{rel}'
+
+
+def sync_dates_and_sitemap(changed_rel_paths, today, root=ROOT, site='https://megabonk.org'):
+    """Update data/content-dates.json and sitemap.xml lastmod for changed indexable pages, preserving EOL."""
+    urls = sorted({rel_html_to_url(p, site=site) for p in changed_rel_paths if not p.endswith('/404.html')})
+    if not urls:
+        return 0
+    dates_path = root / 'data' / 'content-dates.json'
+    if dates_path.is_file():
+        raw_dates = dates_path.read_bytes()
+        eol = b'\r\n' if b'\r\n' in raw_dates else b'\n'
+        dates = json.loads(raw_dates.decode('utf8'))
+        for url in urls:
+            dates[url] = today
+        rendered = (json.dumps(dates, indent=2, ensure_ascii=False) + '\n').encode('utf8')
+        if eol == b'\r\n':
+            rendered = rendered.replace(b'\n', b'\r\n')
+        dates_path.write_bytes(rendered)
+    sitemap_path = root / 'sitemap.xml'
+    updated = 0
+    if sitemap_path.is_file():
+        raw_xml = sitemap_path.read_bytes()
+        eol = '\r\n' if b'\r\n' in raw_xml else '\n'
+        xml = raw_xml.decode('utf8').replace('\r\n', '\n')
+        for url in urls:
+            xml, n = re.subn(rf'(<loc>{re.escape(url)}</loc>\s*<lastmod>)[^<]+', rf'\g<1>{today}', xml)
+            if n == 1:
+                updated += 1
+            else:
+                print(f'warning: {url} found {n} times in sitemap.xml', file=sys.stderr)
+        sitemap_path.write_bytes(xml.replace('\n', eol).encode('utf8'))
+    return updated
 
 
 def crlf():

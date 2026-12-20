@@ -140,3 +140,22 @@ jobs:
       - name: Record dry-run outcome
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
         run: echo "Dry run validated; no commit or deployment requested." >> "$GITHUB_STEP_SUMMARY"
+
+  notify-failure:
+    needs: [collect, publish]
+    if: ${{ always() && (needs.collect.result == 'failure' || needs.publish.result == 'failure') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Send failure email
+        env:
+          GMAIL_USERNAME: ${{ secrets.GMAIL_USERNAME }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PATCH_ALERT_EMAIL: ${{ secrets.PATCH_ALERT_EMAIL }}
+          AUTOMATION_DETAILS: PokeBonk public-source collection, validation, rebuild, browser verification, or live check failed. Existing pages were left unchanged; inspect the Actions run log.
+        run: python scripts/send_automation_alert.py failure --name "Sync PokeBonk public sources"
