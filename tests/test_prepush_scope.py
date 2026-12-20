@@ -263,5 +263,64 @@ class BrotatoHelperOwnershipTest(unittest.TestCase):
         self.assertIsNone(S.touched_games(['scripts/brotato_content.py', 'scripts/unknown_shared.py']))
 
 
+class AllGamesManifestAndHelperOwnershipTests(unittest.TestCase):
+    """全部已登记专区的 pages.json 清单、专属数据文件与辅助生成模块必须归属对应专区，且无歧义冲突（2026-12-20 补齐）。"""
+
+    def test_manifest_and_helper_ownership_examples(self):
+        self.assertEqual(
+            S.touched_games([
+                'data/d2-survivors-pages.json', 'data/d2-media.json',
+                'scripts/d2_hub_home.py', 'scripts/d2_buquan_pages.py', 'd2-survivors/index.html',
+            ]),
+            {'d2-survivors'},
+        )
+        self.assertEqual(
+            S.touched_games([
+                'data/poke-survivor-pages.json', 'data/poke-survivor-rules.json',
+                'scripts/poke_survivor_v320.py', 'scripts/poke_survivor_buquan.py', 'poke-survivor/events/index.html',
+            ]),
+            {'poke-survivor'},
+        )
+        self.assertEqual(
+            S.touched_games([
+                'data/d2-survivors-pages.json', 'scripts/d2_hub_content.py',
+                'data/poke-survivor-pages.json', 'scripts/poke_survivor_v320.py',
+            ]),
+            {'d2-survivors', 'poke-survivor'},
+        )
+        self.assertEqual(S.touched_games(['data/pokemon-battlegrounds-pages.json', 'scripts/pbg_trust.py']),
+                         {'pokemon-battlegrounds'})
+        self.assertEqual(S.touched_games(['data/azeroth-survivors-pages.json', 'scripts/azeroth_theme.py']),
+                         {'azeroth-survivors'})
+        self.assertEqual(S.touched_games(['data/warhammer-survivors-pages.json', 'scripts/warhammer_home.py']),
+                         {'warhammer-survivors'})
+        self.assertEqual(S.touched_games(['data/soulstone-survivors-pages.json', 'scripts/soulstone_pages_data.py']),
+                         {'soulstone-survivors'})
+
+    def test_every_registered_game_manifest_is_owned(self):
+        for game in S.GAMES:
+            manifest = ROOT / 'data' / f'{game}-pages.json'
+            if manifest.exists():
+                self.assertEqual(S.owner_of(f'data/{game}-pages.json'), game)
+
+    def test_no_ambiguous_ownership_and_shared_files_stay_unowned(self):
+        for rel in [
+            'data/content-dates.json', 'data/game-seo.json', 'data/guide-images.json',
+            'data/game-sections.json', 'data/play-games.json', 'data/live-versions.json',
+            'scripts/register_page.py', 'scripts/build_game_discovery.py', 'scripts/verify_integrations.py',
+            'scripts/check_guide_layout.py', 'scripts/check_guide_images.py',
+        ]:
+            self.assertIsNone(S.owner_of(rel), rel)
+        for p in sorted((ROOT / 'data').glob('*.json')) + sorted((ROOT / 'scripts').glob('*.py')):
+            rel = p.relative_to(ROOT).as_posix()
+            matches = [
+                g for g, spec in S.GAMES.items()
+                if any(rel.startswith(d) for d in spec['dirs'])
+                or any(rel.startswith(f) for f in spec['files'])
+                or (rel.startswith('scripts/') and rel[len('scripts/'):] in spec['scripts'])
+            ]
+            self.assertLessEqual(len(matches), 1, f'{rel} matched multiple games: {matches}')
+
+
 if __name__ == '__main__':
     unittest.main()
