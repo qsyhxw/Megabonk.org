@@ -19,7 +19,7 @@ OLD_HOST = 'ranked.pokemonbattlegrounds.com'
 CHANNEL = 'https://pokemonbattlegrounds.com/'
 CHECKED = '5 November 2026'
 ADDRESS_CHECKED = '22 November 2026'
-MODES_CHECKED = '19 December 2026'
+MODES_CHECKED = '20 December 2026'
 ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
 
 
@@ -84,13 +84,14 @@ def sections():
                    '<p>PB Ranked splits its modes into <strong>Solo play</strong> and <strong>Online play</strong> right on the start screen:</p>'
                    + table('PB Ranked Solo and Online modes', ['Category', 'Modes', 'What to expect'], [
                        ['Solo play', 'Hollen Adventure (Playtest)', 'Check Discord for playtest access. Explore a full region, catch Pokémon, challenge Gyms and optionally run Nuzlocke rules.'],
+                       ['Solo play', 'Hollen Speedruns', 'Open the leaderboard from Solo play or Community, and start an Any% run from the Speedrun card on Hollen’s title screen. Server-kept in-game time pauses during loads, title screens and time away, records splits at all 8 gym badges and the Champion, rolls a new seed each run, bans trading/PvP/other-save transfers (dialogue skips allowed) and replay-verifies top-20 boss battles (WR holders earn a profile WR badge).'],
                        ['Solo play', 'Battle Tower', 'Draft a team and climb floor by floor under one-run, one-life survival rules.'],
                        ['Solo play', 'Tutorial', 'A guided battle (~5 minutes) that walks through every mechanic one step at a time; nothing counts.'],
                        ['Solo play', 'Dojo', 'Choose a stationary dummy to check range, loop one move to practice a dodge, then let the dummy fight back. Results do not count or get sent.'],
                        ['Solo play', 'Practice vs bot · PB Grid', 'Test your Online play team (or a random team) against Easy–Hardest bots with no rating at stake, or solve the daily PB Grid Pokémon puzzle.'],
                        ['Online play', 'Ranked · Friendly · Tournaments', 'Climb the ranked ladder (ratings may reset at season start; points follow the rating gap with no streak bonus; toggle <em>Hide my name and rank in this battle</em> before queuing), or join private Friendly rooms and Tournaments (Single/Double elimination or Round robin across 3v3, 6v6, Doubles, Tag Team or Free-for-all for up to 64 players, including Anything goes, Catch &amp; Evolve and custom rules such as Monotype, No Paradox, No Megas, No legendaries/mythicals, BST caps, type limits or banned fighters) with no rating change.'],
                    ])
-                   + '<p>The time limit is 4 minutes for 3v3 and 7 minutes for 6v6, turning into sudden death in the last quarter (up to 4× damage), and ends with the team that has more HP left. The main menu also houses Community (Friends, Leaderboard, daily 24-hour Vote next fighter, Move visuals tier list) and Stats (Recent battles with 24-hour replays and 9:16/16:9 Share video export, My fighters, Trophy room and Usage stats), while Battle Royale is currently listed as unavailable. Ranks, mastery and stars are explained in the in-game Guide; the season name and rank thresholds are not published on the front client page.</p>'))
+                   + '<p>The time limit is 4 minutes for 3v3 and 7 minutes for 6v6, turning into sudden death in the last quarter (up to 4× damage), and ends with the team that has more HP left. The main menu also houses Community (Friends, Leaderboard, Hollen speedruns, daily 24-hour Vote next fighter, Move visuals tier list) and Stats (Recent battles with 24-hour replays and 9:16/16:9 Share video export, My fighters, Trophy room and Usage stats), while Battle Royale is currently listed as unavailable. Ranks, mastery and stars are explained in the in-game Guide; the season name and rank thresholds are not published on the front client page.</p>'))
     out.append(sec('controls', '<h2>Choose Auto, called moves or full Manual control</h2><p>PB Ranked’s in-game help describes three control options. Try Auto first, then take over attacks or movement when you are ready.</p>' + table('PB Ranked control choices', ['Your choice', 'What the client says it does', 'What to do next'], [
         ['Auto', 'Your Pokémon moves, dodges and chooses attacks itself. You can still call one of its four moves.', 'Watch cooldown and range. A glowing move button means ready and in range; a called move waits for the current attack to finish.'],
         ['Auto movement, your attacks', 'Turning off <strong>Auto attacks for me</strong> keeps automatic movement and dodging, but attacks only when you call a move.', 'Look under your trainer settings after sign-in. This is a different choice from full Manual.'],
