@@ -17,6 +17,7 @@ def asset_hash(rel_path):
 CONTACT_EMAIL = json.loads((ROOT / 'config/site-contact.json').read_text(encoding='utf8'))['email']
 DATA = json.loads((ROOT / 'data/pokelit-data.json').read_text(encoding='utf8'))
 THEME_V = '20261205'
+THEME_CSS_V = asset_hash('assets/pokelit/theme.css')
 UPDATED = 'December 12, 2026'
 DEX_COUNT = DATA["dex_count"]
 
@@ -131,7 +132,7 @@ def render_page(*, rel_url, title, desc, h1, eyebrow, format_name, answer_html, 
         f'<link rel="icon" href="/favicon.ico">'
         f'<link rel="stylesheet" href="/assets/pokelit/base.css?v=20261119">'
         f'<link rel="stylesheet" href="/assets/guide-article-layout.css">'
-        f'<link rel="stylesheet" href="/assets/pokelit/theme.css?v={THEME_V}">'
+        f'<link rel="stylesheet" href="/assets/pokelit/theme.css?v={THEME_CSS_V}">'
         f'{hub_css}'
         f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
         f'{scripts_html}'
@@ -161,7 +162,6 @@ def build_home():
     answer_html = (
         '<p>Play PokéLit free in your browser at <strong>pokelit.0d4y.cc</strong> on PC or mobile—no APK download needed. '
         f'Pick from {DEX_COUNT} playable Pokémon across 9 regions (including Shadow Mewtwo), compare 3,507 move entries, and join up to 4-player co-op rifts.</p>'
-        f'{external("https://pokelit.0d4y.cc/", "Open original PokéLit game")}'
     )
     task_cards = (
         '<div class="task-grid">'
