@@ -187,8 +187,8 @@ def shell(
         "  </div>\n"
         "</header>\n"
         '<main id="main">\n'
-        f'  <div class="wrap">\n{main_html}\n  </div>\n'
-        "</main>\n"
+        + (main_html if home else f'  <div class="wrap">\n{main_html}\n  </div>\n')
+        + "</main>\n"
         '<footer class="site-footer"></footer>\n'
         "</body>\n"
         "</html>\n"
@@ -242,54 +242,77 @@ def build_home(data):
     named_rev_drops = sum(1 for r in revenants if r["drop_type"] == "4-Perk Unique")
     s_slayers = [s for s in slayers if s["tier"] == "S"]
 
-    hero_img = img_tag(
+    horizon_bg = img_tag(
+        "/assets/dead-island-2/promo/steam-la-800.webp",
+        alt="",
+        eager=True,
+        cls="la-horizon-bg",
+    )
+    postcard_img = img_tag(
         "/assets/dead-island-2/promo/hero-di2-800.webp",
         alt="First-person melee swing against a Crusher zombie on sunny Venice Beach in Dead Island 2",
         eager=True,
     )
 
-    task_cards = [
-        (
-            f"{BASE}character-tier-list/",
-            slayers[0]["icon"],
-            f"Character Tier List (All {len(slayers)} Slayers)",
-            "Community-compiled internal stats, innate skills, and solo vs NG+ rankings.",
-        ),
-        (
-            f"{BASE}best-builds/",
-            slayers[1]["icon"],
-            f"Best Builds for All {len(slayers)} Slayers",
-            "Legal Base campaign skill decks plus Patch 6 NG+ Lv31/33/35 slots.",
-        ),
-        (
-            f"{BASE}legendary-weapons/#weapon-table",
-            weapons[0]["icon"],
-            f"All {len(weapons)} Legendary &amp; DLC Weapons",
-            f"Filterable tracker for {len(base_legs)} base, {len(sola_legs)} SoLA, and {len(haus_uniques)} Haus weapons.",
-        ),
-        (
-            f"{BASE}push-on-to-the-other-survivors/",
-            "/assets/dead-island-2/frames/curtis-safe-800.webp",
-            "Push On to the Other Survivors Fix",
-            "Kick past the crashed plane trolley (F / R3 / RS) plus Bel-Air keys.",
-        ),
-        (
-            f"{BASE}new-game-plus-revenants/",
-            revenants[0]["icon"],
-            f"NG+ &amp; All {len(revenants)} Revenant Locations",
-            f"Every NG+ boss district, {named_rev_drops} named 4-perk drops, and Neighborhood Watch.",
-        ),
-        (
-            f"{BASE}legendary-weapons/?source=Base+Game#weapon-table",
-            weapons[5]["icon"],
-            f"Filter {len(base_legs)} Base Game Legendaries",
-            "Jump straight to base-campaign quests, including Krakatoa (Missing: Steve).",
-        ),
-    ]
-    cards_html = "".join(
-        f'<a class="task-card" href="{href}">{img_tag(icon, alt="")}'
-        f"<div><strong>{lbl}</strong><span>{sub}</span></div></a>"
-        for href, icon, lbl, sub in task_cards
+    slayer_deck_html = "".join(
+        f'<a class="slayer-card" href="{BASE}best-builds/?slayer={s["id"]}#build-{s["id"]}">'
+        f'<span class="slayer-tier tier-{s["tier"].lower()}">{escape(s["tier"])}</span>'
+        f'{img_tag(s["icon"], alt="", eager=True)}'
+        f'<strong>{escape(s["name"])}</strong>'
+        f'<small>{escape(s["archetype"])}</small></a>'
+        for s in slayers
+    )
+
+    feature_card = (
+        f'<a class="feature-story" href="{BASE}character-tier-list/">'
+        f'<div class="feature-story-media">{img_tag("/assets/dead-island-2/promo/steam-combat-800.webp", alt="", eager=True)}'
+        f'<span class="feature-badge">Must Read Before Starting</span></div>'
+        f'<div class="feature-story-body">'
+        f'<strong>Character Tier List: All {len(slayers)} Slayers &amp; Internal Stats</strong>'
+        f'<span>You cannot swap Slayers mid-save. Compare exact Lv30 HP, Stamina, Toughness, innate cards, and Campaign vs Patch 6 NG+ rankings.</span>'
+        f'</div></a>'
+    )
+    side_cards = "".join(
+        f'<a class="side-card" href="{href}">{img_tag(thumb, alt="", eager=True)}'
+        f'<div class="side-card-body"><strong>{lbl}</strong><span>{sub}</span></div></a>'
+        for href, thumb, lbl, sub in [
+            (
+                f"{BASE}push-on-to-the-other-survivors/",
+                "/assets/dead-island-2/frames/flight-cabin-1-800.webp",
+                "Stuck at Push On to the Other Survivors?",
+                "Kick past the crashed plane trolley (F / R3 / RS) plus Bel-Air keys.",
+            ),
+            (
+                f"{BASE}best-builds/",
+                "/assets/dead-island-2/frames/bel-air-goat-pen-800.webp",
+                f"Best Builds for All {len(slayers)} Slayers",
+                "Legal Base campaign decks plus Patch 6 NG+ Lv31/33/35 bonus slots.",
+            ),
+        ]
+    )
+    strip_cards = "".join(
+        f'<a class="strip-card" href="{href}">{img_tag(icon, alt="")}'
+        f'<div><strong>{lbl}</strong><span>{sub}</span></div></a>'
+        for href, icon, lbl, sub in [
+            (
+                f"{BASE}legendary-weapons/#weapon-table",
+                weapons[0]["icon"],
+                f"All {len(weapons)} Legendary &amp; DLC Weapons",
+                f"{len(base_legs)} base, {len(sola_legs)} SoLA &amp; {len(haus_uniques)} Haus drops.",
+            ),
+            (
+                f"{BASE}new-game-plus-revenants/",
+                revenants[0]["icon"],
+                f"NG+ &amp; All {len(revenants)} Revenants",
+                f"All districts, {named_rev_drops} 4-perk drops &amp; Neighborhood Watch.",
+            ),
+            (
+                f"{BASE}legendary-weapons/?source=Base+Game#weapon-table",
+                weapons[5]["icon"],
+                f"Filter {len(base_legs)} Base Legendaries",
+                "Jump straight to base-campaign quests including Krakatoa.",
+            ),
+        ]
     )
 
     s_preview = "".join(
@@ -349,20 +372,37 @@ def build_home(data):
     ]
 
     main_html = (
-        '<section class="hub-hero">\n'
-        '  <div class="hub-hero-copy">\n'
-        f'    <p class="hub-eyebrow"><span class="pill">{escape(data["patch"])}</span><span>Updated {data["updated_display"]}</span></p>\n'
-        "    <h1>Dead Island 2 Guide &amp; Wiki</h1>\n"
-        f'    <p class="hub-status"><span>{escape(data["platforms"])}</span><span>{len(slayers)} Slayers &middot; {len(weapons)} Legendary/DLC Weapons &middot; {len(revenants)} NG+ Revenants</span></p>\n'
-        '    <p class="hub-lead">Pick the right Slayer before locking your save, clear the prologue plane trolley block, build legal Patch 6 NG+ skill decks, and track every base, Haus, SoLA, and Revenant weapon drop.</p>\n'
-        '    <div class="hub-cta-row">\n'
-        f'      <a class="btn-primary" href="{BASE}character-tier-list/">Best Slayer Tier List</a>\n'
-        f'      <a class="btn-secondary" href="{BASE}push-on-to-the-other-survivors/">Prologue Stuck Fix</a>\n'
-        "    </div>\n"
-        "  </div>\n"
-        f'  <div class="hub-hero-media">{hero_img}</div>\n'
-        "</section>\n"
-        f'<div class="task-grid" aria-label="Core Dead Island 2 guides">{cards_html}</div>\n'
+        '<section class="la-horizon">\n'
+        f'  {horizon_bg}\n'
+        '  <div class="wrap la-horizon-in">\n'
+        '    <div class="la-horizon-copy">\n'
+        f'      <p class="la-stamp-row"><span class="la-stamp">{escape(data["patch"])}</span><span class="la-stamp-meta">UNOFFICIAL FAN GUIDE &middot; UPDATED {data["updated_display"]}</span></p>\n'
+        '      <h1>Dead Island 2 <span>Guide &amp; Wiki</span></h1>\n'
+        '      <p class="la-lead">Pick your Slayer before locking your save, kick past the prologue plane trolley block, build legal Patch 6 NG+ skill decks, and track every Legendary &amp; Revenant drop across HELL-A.</p>\n'
+        f'      <p class="la-platforms">{escape(data["platforms"])} &middot; {len(slayers)} Slayers &middot; {len(weapons)} Legendary/DLC Weapons &middot; {len(revenants)} NG+ Revenants</p>\n'
+        '      <div class="la-cta-row">\n'
+        f'        <a class="btn-primary" href="{BASE}character-tier-list/">Best Slayer Tier List</a>\n'
+        f'        <a class="btn-secondary" href="{BASE}push-on-to-the-other-survivors/">Prologue Stuck Fix</a>\n'
+        '      </div>\n'
+        '    </div>\n'
+        '    <div class="la-postcard">\n'
+        '      <span class="la-postcard-tag">Postcard from HELL-A</span>\n'
+        f'      {postcard_img}\n'
+        '      <div class="la-postcard-foot"><span>Venice Beach &middot; Patch 6 NG+</span><span>No Mid-Save Swap</span></div>\n'
+        '    </div>\n'
+        '  </div>\n'
+        '  <div class="la-horizon-stripe" aria-hidden="true"></div>\n'
+        '</section>\n'
+        '<section class="wrap slayer-deck-wrap" data-hub-entries aria-label="Pick your Slayer build">\n'
+        '  <p class="slayer-deck-label">Pick Your Slayer &rarr; Jump Straight to Legal NG+ Skill Deck</p>\n'
+        f'  <div class="slayer-deck">{slayer_deck_html}</div>\n'
+        '</section>\n'
+        '<div class="wrap">\n'
+        '<section class="editorial-section" aria-label="Core Dead Island 2 guides">\n'
+        '  <h2>Essential HELL-A Survival Guides</h2>\n'
+        f'  <div class="editorial-board">{feature_card}<div class="side-stack">{side_cards}</div></div>\n'
+        f'  <div class="bottom-strip">{strip_cards}</div>\n'
+        '</section>\n'
         '<div class="preview-band">\n'
         '  <section class="preview-card">\n'
         "    <h2>Top S-Tier Slayers (Campaign &amp; NG+)</h2>\n"
@@ -391,6 +431,7 @@ def build_home(data):
         + "</tbody></table></div>\n"
         "</section>\n"
         + faq_section(faqs)
+        + "\n</div>\n"
     )
 
     title = "Dead Island 2 Guide & Wiki: Tier List, Builds & Weapons"

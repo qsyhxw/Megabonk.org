@@ -1,63 +1,119 @@
-/* Dead Island 2 Hub Homepage layout (08 F9, mobile-first 390px) */
-.dead-island-2-hub .hub-hero {
+/* Dead Island 2 Hub Layout (SOP v3.48 — Full-Bleed LA Sunset Horizon + Straddling 6-Slayer Deck + Editorial Pulp Grid) */
+.dead-island-2-hub .la-horizon {
+  position: relative;
+  overflow: hidden;
+  background: #231116;
+  color: #fff8ee;
+  border-bottom: 5px solid var(--ink);
+}
+
+.dead-island-2-hub .la-horizon-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.dead-island-2-hub .la-horizon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(96deg, rgba(25, 11, 15, 0.94) 0%, rgba(48, 16, 22, 0.78) 48%, rgba(35, 16, 20, 0.28) 100%),
+    linear-gradient(180deg, rgba(25, 11, 15, 0.25) 0%, rgba(25, 11, 15, 0.72) 100%);
+  pointer-events: none;
+}
+
+.dead-island-2-hub .la-horizon-stripe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #c81d2a 0%, #f6b324 52%, #0e7c7b 100%);
+  z-index: 2;
+}
+
+.dead-island-2-hub .la-horizon-in {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 440px);
+  gap: 28px;
   align-items: center;
-  background: linear-gradient(135deg, #1c1614 0%, #2a1916 65%, #171412 100%);
-  color: #faf6ef;
-  border: 1.5px solid #3c2c26;
-  border-top: 4px solid var(--amber-bright);
-  border-radius: 14px;
-  padding: 20px;
-  margin-bottom: 18px;
+  padding: 28px 20px 68px;
 }
 
-.dead-island-2-hub .hub-hero h1 {
-  color: #ffffff;
-  margin: 0 0 8px;
-  font-size: clamp(1.55rem, 3vw, 2.2rem);
-}
-
-.dead-island-2-hub .hub-eyebrow {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 8px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--amber-bright);
-}
-
-.dead-island-2-hub .hub-eyebrow .pill {
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: rgba(245, 179, 36, 0.16);
-  border: 1px solid var(--amber-bright);
-  color: #fde68a;
-  white-space: nowrap;
-}
-
-.dead-island-2-hub .hub-status {
-  margin: 0 0 10px;
-  font-size: 0.86rem;
-  color: #e4d8c8;
+.dead-island-2-hub .la-stamp-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 12px;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
 }
 
-.dead-island-2-hub .hub-lead {
+.dead-island-2-hub .la-stamp {
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--amber-bright);
+  color: #191210;
+  font-family: var(--font-head);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.92rem;
+  border: 2px solid #191210;
+  box-shadow: 2px 2px 0 #191210;
+}
+
+.dead-island-2-hub .la-stamp-meta {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ffe5a3;
+  letter-spacing: 0.03em;
+}
+
+.dead-island-2-hub .la-horizon h1 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: clamp(2.4rem, 5vw, 3.85rem);
+  line-height: 0.98;
+  text-shadow: 4px 4px 0 #8a0f1a;
+}
+
+.dead-island-2-hub .la-horizon h1 span {
+  display: block;
+  color: var(--amber-bright);
+  font-size: 0.44em;
+  letter-spacing: 0.08em;
+  margin-top: 6px;
+  text-shadow: 2px 2px 0 #191210;
+}
+
+.dead-island-2-hub .la-lead {
   margin: 0 0 14px;
-  color: #f3ece0;
-  font-size: 0.96rem;
+  max-width: 52ch;
+  color: #fff3e4;
+  font-size: 1rem;
+  line-height: 1.52;
 }
 
-.dead-island-2-hub .hub-cta-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  max-width: 440px;
+.dead-island-2-hub .la-platforms {
+  margin: 0 0 16px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ffd8c4;
+}
+
+.dead-island-2-hub .la-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .dead-island-2-hub .btn-primary,
@@ -65,19 +121,23 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 9px 14px;
-  border-radius: 8px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: 3px;
   text-decoration: none;
+  font-family: var(--font-head);
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   font-weight: 800;
-  font-size: 0.9rem;
-  text-align: center;
+  font-size: 1.12rem;
+  border: 2px solid #191210;
+  box-shadow: 4px 4px 0 #191210;
 }
 
 .dead-island-2-hub .btn-primary {
   background: var(--crimson);
   color: #ffffff;
-  border: 1.5px solid #ef4444;
 }
 
 .dead-island-2-hub .btn-primary:hover {
@@ -86,198 +146,493 @@
 }
 
 .dead-island-2-hub .btn-secondary {
-  background: #2c231f;
-  color: #faf6ef;
-  border: 1.5px solid var(--amber-bright);
+  background: #fffdf8;
+  color: #191210;
 }
 
 .dead-island-2-hub .btn-secondary:hover {
-  background: #3a2d27;
-  color: #fde68a;
+  background: var(--amber-bright);
+  color: #191210;
 }
 
-.dead-island-2-hub .hub-hero-media img {
+/* Tilted HELL-A Venice Beach Postcard */
+.dead-island-2-hub .la-postcard {
+  position: relative;
+  background: #fffdf8;
+  color: #191210;
+  padding: 8px 8px 10px;
+  border: 2px solid #191210;
+  box-shadow: 7px 7px 0 rgba(15, 7, 9, 0.72);
+  transform: rotate(-1.6deg);
+}
+
+.dead-island-2-hub .la-postcard-tag {
+  position: absolute;
+  top: -12px;
+  right: 12px;
+  background: var(--crimson);
+  color: #ffffff;
+  border: 2px solid #191210;
+  padding: 2px 10px;
+  font-family: var(--font-head);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 0.86rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transform: rotate(2deg);
+}
+
+.dead-island-2-hub .la-postcard img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: min(44vh, 340px);
-  border-radius: 10px;
-  border: 1.5px solid #4d3a33;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  border: 1.5px solid #191210;
 }
 
-/* Task Entry Cards (6 entries above first H2) */
-.dead-island-2-hub .task-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0 0 20px;
-}
-
-.dead-island-2-hub .task-card {
+.dead-island-2-hub .la-postcard-foot {
   display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  padding: 13px;
-  border-radius: 10px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 7px;
+  font-family: var(--font-head);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.92rem;
+  color: #191210;
+}
+
+.dead-island-2-hub .la-postcard-foot span:last-child {
+  color: var(--crimson);
+}
+
+/* Straddling 6-Slayer Selection Deck (Signature Dead Island 2 First-Screen Element) */
+.dead-island-2-hub .slayer-deck-wrap {
+  position: relative;
+  z-index: 3;
+  margin: -46px auto 24px;
+}
+
+.dead-island-2-hub .slayer-deck-label {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 3px 10px;
+  background: #191210;
+  color: var(--amber-bright);
+  font-family: var(--font-head);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.9rem;
+}
+
+.dead-island-2-hub .slayer-deck {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dead-island-2-hub .slayer-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 10px 8px 11px;
   background: var(--surface);
-  border: 1.5px solid var(--line);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
   text-decoration: none;
   color: var(--ink);
-  min-height: 76px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.12s ease, background-color 0.12s ease;
 }
 
-.dead-island-2-hub .task-card:hover {
-  border-color: var(--crimson);
+.dead-island-2-hub .slayer-card:hover {
+  transform: translateY(-3px);
+  background: var(--amber-soft);
+}
+
+.dead-island-2-hub .slayer-tier {
+  position: absolute;
+  top: -10px;
+  right: 8px;
+  padding: 1px 7px;
+  border: 2px solid var(--ink);
+  font-family: var(--font-head);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 0.86rem;
+  line-height: 1.15;
+}
+
+.dead-island-2-hub .slayer-tier.tier-s {
+  background: var(--tier-s-bg);
+  color: var(--tier-s-fg);
+}
+
+.dead-island-2-hub .slayer-tier.tier-a {
+  background: var(--tier-a-bg);
+  color: var(--tier-a-fg);
+}
+
+.dead-island-2-hub .slayer-tier.tier-b {
+  background: var(--tier-b-bg);
+  color: var(--tier-b-fg);
+}
+
+.dead-island-2-hub .slayer-card img {
+  width: 56px;
+  height: 56px;
+  border-radius: 2px;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+  display: block;
+}
+
+.dead-island-2-hub .slayer-card strong {
+  display: block;
+  font-family: var(--font-head);
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 1.18rem;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.dead-island-2-hub .slayer-card small {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  line-height: 1.25;
+}
+
+/* Asymmetric Magazine Editorial Guide Board (Replaces Uniform 3x2 Boxes) */
+.dead-island-2-hub .editorial-section {
+  margin: 0 0 28px;
+}
+
+.dead-island-2-hub .editorial-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.dead-island-2-hub .feature-story {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.dead-island-2-hub .feature-story:hover {
+  background: var(--amber-soft);
+}
+
+.dead-island-2-hub .feature-story-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 2px solid var(--ink);
+  background: #191210;
+}
+
+.dead-island-2-hub .feature-story-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dead-island-2-hub .feature-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--crimson);
+  color: #ffffff;
+  border: 2px solid #191210;
+  padding: 2px 10px;
+  font-family: var(--font-head);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.dead-island-2-hub .feature-story-body {
+  padding: 14px 16px 16px;
+}
+
+.dead-island-2-hub .feature-story-body strong {
+  display: block;
+  font-family: var(--font-head);
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 1.48rem;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.dead-island-2-hub .feature-story-body span {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.dead-island-2-hub .side-stack {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dead-island-2-hub .side-card {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.dead-island-2-hub .side-card:hover {
   background: var(--crimson-soft);
 }
 
-.dead-island-2-hub .task-card img {
-  width: 48px;
-  height: 48px;
-  border-radius: 8px;
+.dead-island-2-hub .side-card img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  flex: 0 0 auto;
-  border: 1px solid var(--line);
+  display: block;
+  border-right: 2px solid var(--ink);
 }
 
-.dead-island-2-hub .task-card strong {
+.dead-island-2-hub .side-card-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.dead-island-2-hub .side-card-body strong {
   display: block;
-  font-size: 0.96rem;
+  font-family: var(--font-head);
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 1.18rem;
+  line-height: 1.12;
   color: var(--ink);
-  margin-bottom: 2px;
 }
 
-.dead-island-2-hub .task-card span {
+.dead-island-2-hub .side-card-body span {
   display: block;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   color: var(--ink-soft);
   line-height: 1.4;
 }
 
-/* Live Data Preview Block */
+.dead-island-2-hub .bottom-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dead-island-2-hub .strip-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-left: 6px solid var(--teal);
+  border-radius: 3px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.dead-island-2-hub .strip-card:hover {
+  background: var(--teal-soft);
+}
+
+.dead-island-2-hub .strip-card img {
+  width: 52px;
+  height: 52px;
+  border-radius: 2px;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+  flex: 0 0 auto;
+}
+
+.dead-island-2-hub .strip-card strong {
+  display: block;
+  font-family: var(--font-head);
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 1.08rem;
+  line-height: 1.15;
+}
+
+.dead-island-2-hub .strip-card span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.35;
+}
+
+/* Live Data Preview Band */
 .dead-island-2-hub .preview-band {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin: 0 0 22px;
+  gap: 16px;
+  margin: 0 0 24px;
 }
 
 .dead-island-2-hub .preview-card {
   background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: 11px;
-  padding: 16px;
+  border: 2px solid var(--ink);
+  border-top: 5px solid var(--amber-bright);
+  border-radius: 3px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-pulp);
 }
 
-.dead-island-2-hub .preview-card h2,
-.dead-island-2-hub .preview-card h3 {
-  margin: 0 0 8px;
-  padding: 0;
-  border: 0;
-  font-size: 1.08rem;
+body.dead-island-2-hub .preview-card h2 {
+  display: block;
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  border-left: 0;
+  border-bottom: 2px solid var(--ink);
+  margin: 0 0 12px;
+  padding: 0 0 6px;
+  font-size: 1.32rem;
 }
 
 .dead-island-2-hub .preview-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 0 0 10px;
+  margin: 0 0 12px;
 }
 
 .dead-island-2-hub .preview-row {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px;
-  border-radius: 8px;
+  padding: 8px 10px;
+  border-radius: 2px;
   background: var(--surface-alt);
+  border: 1.5px solid var(--ink);
 }
 
 .dead-island-2-hub .preview-row img {
-  width: 42px;
-  height: 42px;
-  border-radius: 6px;
+  width: 44px;
+  height: 44px;
+  border-radius: 2px;
   object-fit: cover;
   flex: 0 0 auto;
+  border: 1.5px solid var(--ink);
 }
 
 .dead-island-2-hub .preview-row strong {
   display: block;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
 }
 
 .dead-island-2-hub .preview-row small {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--ink-soft);
 }
 
-@media (max-width: 900px) {
-  .dead-island-2-hub .hub-hero {
+@media (max-width: 960px) {
+  .dead-island-2-hub .la-horizon-in {
     grid-template-columns: minmax(0, 1fr);
-    padding: 11px 12px;
-    gap: 8px;
-    margin-bottom: 10px;
+    padding: 18px 16px 52px;
+    gap: 14px;
   }
-  .dead-island-2-hub .hub-eyebrow {
-    margin-bottom: 4px;
-    font-size: 0.76rem;
-  }
-  .dead-island-2-hub .hub-hero h1 {
-    font-size: 1.42rem;
-    margin-bottom: 4px;
-  }
-  .dead-island-2-hub .hub-status {
-    font-size: 0.78rem;
-    margin-bottom: 5px;
-    gap: 3px 8px;
-  }
-  .dead-island-2-hub .hub-lead {
+  .dead-island-2-hub .la-postcard {
     display: none;
   }
-  .dead-island-2-hub .hub-hero-media {
-    order: 2;
+  .dead-island-2-hub .slayer-deck {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
   }
-  .dead-island-2-hub .hub-hero-media img {
-    max-height: 115px;
-  }
-  .dead-island-2-hub .task-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-    margin-bottom: 10px;
-  }
+  .dead-island-2-hub .editorial-board,
+  .dead-island-2-hub .bottom-strip,
   .dead-island-2-hub .preview-band {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 560px) {
-  .dead-island-2-hub .hub-cta-row {
+@media (max-width: 600px) {
+  .dead-island-2-hub .la-horizon-in {
+    padding: 14px 14px 40px;
+  }
+  .dead-island-2-hub .la-stamp {
+    font-size: 0.78rem;
+    padding: 2px 7px;
+  }
+  .dead-island-2-hub .la-stamp-meta {
+    font-size: 0.76rem;
+  }
+  .dead-island-2-hub .la-horizon h1 {
+    font-size: 2rem;
+    margin-bottom: 6px;
+  }
+  .dead-island-2-hub .la-lead {
+    display: none;
+  }
+  .dead-island-2-hub .la-platforms {
+    font-size: 0.76rem;
+    margin-bottom: 10px;
+  }
+  .dead-island-2-hub .la-cta-row {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
   .dead-island-2-hub .btn-primary,
   .dead-island-2-hub .btn-secondary {
-    font-size: 0.82rem;
+    font-size: 0.94rem;
     padding: 8px 8px;
   }
-  .dead-island-2-hub .task-card {
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-    padding: 8px;
-    min-height: 58px;
+  .dead-island-2-hub .slayer-deck-wrap {
+    margin: -26px auto 16px;
   }
-  .dead-island-2-hub .task-card img {
-    width: 34px;
-    height: 34px;
+  .dead-island-2-hub .slayer-card {
+    padding: 7px 6px 8px;
+    gap: 4px;
   }
-  .dead-island-2-hub .task-card strong {
-    font-size: 0.82rem;
-    margin-bottom: 0;
+  .dead-island-2-hub .slayer-card img {
+    width: 40px;
+    height: 40px;
   }
-  .dead-island-2-hub .task-card span {
+  .dead-island-2-hub .slayer-card strong {
+    font-size: 0.96rem;
+  }
+  .dead-island-2-hub .slayer-card small {
     display: none;
+  }
+  .dead-island-2-hub .side-card {
+    grid-template-columns: 96px minmax(0, 1fr);
   }
 }
