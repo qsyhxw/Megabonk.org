@@ -1,5 +1,6 @@
 """PokéLit section generator: hub + Moves/Evolutions + Legendaries/Rifts + Items/Shinies."""
 from collections import defaultdict
+import hashlib
 import html as H
 import json
 from pathlib import Path
@@ -9,6 +10,10 @@ import sys
 from site_analytics import write_html
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def asset_hash(rel_path):
+    return hashlib.sha256((ROOT / rel_path).read_bytes()).hexdigest()[:8]
 CONTACT_EMAIL = json.loads((ROOT / 'config/site-contact.json').read_text(encoding='utf8'))['email']
 DATA = json.loads((ROOT / 'data/pokelit-data.json').read_text(encoding='utf8'))
 THEME_V = '20261205'
@@ -62,6 +67,56 @@ def render_page(*, rel_url, title, desc, h1, eyebrow, format_name, answer_html, 
         ) + '</nav>'
     scripts_html = ''.join(f'<script defer src="{s}"></script>' for s in extra_scripts)
     body_sections = ''.join(f'<section id="{k}"><h2>{esc(hd)}</h2>{b}</section>' for k, hd, b in sections)
+    hub_css = f'<link rel="stylesheet" href="/assets/pokelit/hub.css?v={asset_hash("assets/pokelit/hub.css")}">' if rel_url == '/pokelit/' else ''
+    body_cls = 'guide-layout vs-guide pokelit-theme pokelit-hub' if rel_url == '/pokelit/' else 'guide-layout vs-guide pokelit-theme pokelit-guide'
+    if rel_url == '/pokelit/':
+        hero_main = (
+            f'<main id="main" class="wrap">'
+            f'<section class="pl-rift-hero">'
+            f'<div class="pl-wrap pl-rift-in">'
+            f'<div>'
+            f'<p class="pl-kicker"><span class="pl-kicker-tag">FREE BROWSER SURVIVOR</span><span>{esc(eyebrow)} · UPDATED {esc(updated).upper()}</span></p>'
+            f'<h1>{esc(h1)}</h1>'
+            f'<div class="pl-hero-lead">{answer_html}</div>'
+            f'<div class="pl-status-row"><span>{DEX_COUNT} Pokémon · 9 Regions</span><span>3,507 Moves · 18 Type Rifts</span><span>4-Player Co-Op · Cloud Save</span></div>'
+            f'<div class="pl-hero-actions">'
+            f'<a class="pl-btn-play" href="https://pokelit.0d4y.cc/" target="_blank" rel="noopener noreferrer">Play PokéLit (pokelit.0d4y.cc) ↗</a>'
+            f'<a class="pl-btn-sec" href="/pokelit/moves-evolutions/">3,507 Moves &amp; Evolutions</a>'
+            f'</div></div>'
+            f'<div class="pl-cover-card">'
+            f'<div class="pl-cover-bar"><span>POKELIT.0D4Y.CC // BROWSER &amp; PWA</span><span>29 STARTERS</span></div>'
+            f'<img src="/assets/pokelit/title-800.webp" srcset="/assets/pokelit/title-800.webp 800w, /assets/pokelit/title-1280.webp 1280w" sizes="(max-width:960px) 100vw, 430px" width="1360" height="900" loading="eager" alt="PokéLit browser survivor title screen featuring Meowth and Press to start">'
+            f'</div></div></section>'
+            f'<div class="pl-dock-wrap"><div class="pl-wrap"><section class="pl-dock-panel pl-cards" data-hub-entries aria-label="Core PokéLit guides">'
+            f'<div class="pl-dock-grid">'
+            f'<a class="pl-dock-card" href="/pokelit/moves-evolutions/">{sprite_img(6, "Charizard", eager=True)}<div><strong>Moves &amp; Evolutions</strong><span>Max moves, cooldowns &amp; 18-type chart.</span></div></a>'
+            f'<a class="pl-dock-card" href="/pokelit/legendaries-rifts/">{sprite_img(150, "Mewtwo", eager=True)}<div><strong>Legendaries &amp; Rifts</strong><span>89 rift legendaries, Titan Rifts &amp; Bonds.</span></div></a>'
+            f'<a class="pl-dock-card" href="/pokelit/items-shinies/">{sprite_img(25, "Pikachu", eager=True)}<div><strong>Items, Starters &amp; Shinies</strong><span>13 held items, 29 starters &amp; shiny odds.</span></div></a>'
+            f'</div>'
+            f'<div class="pl-quick-links">'
+            f'<a href="#play">Official Site &amp; Login</a>'
+            f'<a href="#start">First-Session Route</a>'
+            f'<a href="#devices">PC, Mobile &amp; PWA Controls</a>'
+            f'<a href="#identity">PokéLit vs PokéSurvivor</a>'
+            f'<a href="/pokelit/items-shinies/#arsenal">Arsenal Tickets Guide</a>'
+            f'<a href="/pokelit/legendaries-rifts/#titan-rifts">Titan Rifts &amp; Minute-30 Arceus</a>'
+            f'</div>'
+            f'</section></div></div>'
+            f'<div class="pl-wrap">'
+            f'{toc_html}'
+            f'<div class="article-layout"><article class="prose">{body_sections}</article></div>'
+            f'</div></main>'
+        )
+    else:
+        hero_main = (
+            f'<main id="main" class="wrap">'
+            f'<header class="article-head"><p>{esc(eyebrow)}</p><h1>{esc(h1)}</h1>'
+            f'<div class="answer">{answer_html}</div>'
+            f'<p class="byline">PokéLit Guide · Updated {esc(updated)}</p></header>'
+            f'{toc_html}'
+            f'<div class="article-layout"><article class="prose">{body_sections}</article></div>'
+            f'</main>'
+        )
     return (
         f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -77,22 +132,17 @@ def render_page(*, rel_url, title, desc, h1, eyebrow, format_name, answer_html, 
         f'<link rel="stylesheet" href="/assets/pokelit/base.css?v=20261119">'
         f'<link rel="stylesheet" href="/assets/guide-article-layout.css">'
         f'<link rel="stylesheet" href="/assets/pokelit/theme.css?v={THEME_V}">'
+        f'{hub_css}'
         f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
         f'{scripts_html}'
-        f'</head><body class="guide-layout vs-guide pokelit-theme pokelit-guide" data-format="{format_name}">'
+        f'</head><body class="{body_cls}" data-format="{format_name}">'
         f'<a class="skip" href="#main">Skip to content</a>'
         f'<header class="top"><div class="wrap">'
-        f'<a class="brand" href="/"><span>Megabonk.org<small>Independent games &amp; guides</small></span></a>'
+        f'<a class="brand" href="/pokelit/"><span>PokéLit<small>Browser Guide &amp; Wiki</small></span></a>'
         f'<nav class="desktop-nav" aria-label="PokéLit navigation">{nav}</nav>'
         f'<details class="mobile-nav"><summary>Menu</summary><nav class="mobile-links" aria-label="PokéLit mobile navigation">{nav}</nav></details>'
         f'</div></header>'
-        f'<main id="main" class="wrap">'
-        f'<header class="article-head"><p>{esc(eyebrow)}</p><h1>{esc(h1)}</h1>'
-        f'<div class="answer">{answer_html}</div>'
-        f'<p class="byline">Megabonk.org · Updated {esc(updated)}</p></header>'
-        f'{toc_html}'
-        f'<div class="article-layout"><article class="prose">{body_sections}</article></div>'
-        f'</main>'
+        f'{hero_main}'
         f'<footer class="footer"><div class="wrap footer-grid">'
         f'<div><strong>Independent player guides</strong>'
         f'<p>Not affiliated with PokéLit, Nintendo, Creatures, GAME FREAK or The Pokémon Company. Sprites from PMD SpriteCollab (CC BY-NC 4.0).</p>'
@@ -129,7 +179,6 @@ def build_home():
             f'<p>Use <strong>pokelit.0d4y.cc</strong>, the only official PokéLit website. Select <strong>Press to start</strong> to reach the account screen, then choose Log in, Sign up, or Sign in with Google. A free account is required to play and keeps your cloud saves synced across devices.</p>'
             f'<figure><a href="/assets/pokelit/title-original.png"><img src="/assets/pokelit/title-800.webp" srcset="/assets/pokelit/title-800.webp 800w, /assets/pokelit/title-1280.webp 1280w" sizes="(max-width:800px) calc(100vw - 40px),800px" width="1360" height="900" alt="PokéLit title screen with Meowth and the Press to start button"></a>'
             f'<figcaption>SpriteCollab · CC BY-NC 4.0. Pokémon © Nintendo/Creatures/GAME FREAK.</figcaption></figure>'
-            f'{task_cards}'
         )),
         ('start', 'First-session route and core systems', (
             '<ol>'
