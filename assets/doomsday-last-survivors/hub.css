@@ -1,0 +1,420 @@
+/* Doomsday: Last Survivors Bespoke Tactical Command Hub (Edge-to-Edge Horizon + Asymmetric 2+4 Deck) */
+.doomsday-last-survivors-hub main.hub-main {
+  max-width: none;
+  padding: 0 0 42px;
+  margin: 0;
+}
+
+/* Edge-to-Edge Tactical Horizon Hero */
+.dls-horizon {
+  position: relative;
+  background: #11161a;
+  color: #f4f6f7;
+  border-bottom: 4px solid var(--dls-amber);
+  overflow: hidden;
+}
+.dls-horizon-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.dls-horizon-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  opacity: 0.34;
+  display: block;
+}
+.dls-horizon-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(13, 18, 22, 0.94) 0%, rgba(17, 22, 26, 0.84) 56%, rgba(17, 22, 26, 0.72) 100%);
+}
+.dls-horizon-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 18px 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.95fr);
+  gap: 22px;
+  align-items: start;
+}
+.dls-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin: 0 0 10px;
+  font-size: 0.84rem;
+  color: #d5e0e8;
+}
+.dls-status-strip .dls-pill {
+  background: var(--dls-amber);
+  color: #11161a;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.dls-status-strip .dls-date {
+  white-space: nowrap;
+}
+.dls-horizon h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  line-height: 1.12;
+  margin: 0 0 10px;
+  color: #ffffff;
+}
+.dls-horizon .dls-sub {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  color: #dde6ec;
+  max-width: 60ch;
+}
+
+/* Primary & Secondary CTAs + Troop Jump Bar */
+.dls-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+.dls-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 5px;
+  background: var(--dls-amber);
+  color: #11161a;
+  font-weight: 800;
+  text-decoration: none;
+  border: 2px solid var(--dls-amber);
+}
+.dls-btn-primary:hover {
+  background: #ffbf3f;
+  color: #11161a;
+}
+.dls-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1.5px solid #8a9ba8;
+}
+.dls-btn-secondary:hover {
+  border-color: var(--dls-amber);
+  color: var(--dls-amber);
+}
+
+/* 3-Troop Direct Filter Ribbon (Hero Protagonist) */
+.dls-troop-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.dls-troop-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  background: rgba(27, 34, 40, 0.92);
+  border: 1.5px solid #8da3b3;
+  border-radius: 5px;
+  color: #f4f6f7;
+  text-decoration: none;
+  min-width: 0;
+}
+.dls-troop-btn:hover {
+  border-color: var(--dls-amber);
+  background: #222d36;
+  color: var(--dls-amber);
+}
+.dls-troop-btn img {
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  object-fit: cover;
+  display: block;
+}
+.dls-troop-btn strong {
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.15;
+}
+.dls-troop-btn small {
+  display: block;
+  font-size: 0.75rem;
+  color: #bcc9d2;
+}
+
+/* Right Terminal: Live Gift Codes + Redeem Quick Panel */
+.dls-code-terminal {
+  background: rgba(19, 25, 30, 0.94);
+  border: 1.5px solid #7d93a3;
+  border-top: 3px solid var(--dls-bio);
+  border-radius: 6px;
+  padding: 15px 16px;
+}
+.dls-term-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.dls-term-head h2 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: #ffffff;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.dls-term-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(47, 168, 96, 0.2);
+  color: #82e3a8;
+  border: 1px solid rgba(47, 168, 96, 0.55);
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.dls-term-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dls-term-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: #1a2229;
+  border: 1px solid #36444f;
+  border-radius: 5px;
+  font-size: 0.84rem;
+}
+.dls-term-list code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-weight: 700;
+  color: var(--dls-amber);
+  font-size: 0.9rem;
+}
+.dls-term-list span {
+  color: #c8d4dc;
+  text-align: right;
+  font-size: 0.79rem;
+}
+.dls-term-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+}
+.dls-term-foot a {
+  color: #82e3a8;
+  font-weight: 700;
+  text-decoration: none;
+}
+.dls-term-foot a:hover {
+  text-decoration: underline;
+}
+
+/* Inner Hub Container */
+.dls-hub-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 26px 18px 0;
+}
+
+/* Asymmetric Command Deck (2 Featured + 4 Tactical Modules) */
+.dls-deck-featured {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 16px;
+}
+.dls-deck-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 30px;
+}
+.dls-entry-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  border: 1.5px solid #b5c2cc;
+  border-radius: 6px;
+  padding: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+  min-width: 0;
+}
+.dls-entry-card:hover {
+  border-color: var(--dls-dark);
+  transform: translateY(-2px);
+}
+.dls-entry-card.is-featured {
+  border-top: 4px solid var(--dls-amber);
+  background: #ffffff;
+}
+.dls-entry-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.dls-entry-top img {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1.5px solid #35414b;
+  background: var(--dls-panel);
+  flex-shrink: 0;
+}
+.dls-entry-top strong {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: var(--dls-dark);
+  line-height: 1.2;
+}
+.dls-entry-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #34424d;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+}
+.dls-entry-cta {
+  margin-top: auto;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--dls-bio-dark);
+}
+
+/* S-Tier Meta Snapshot Strip */
+.dls-meta-band {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 12px 0 28px;
+}
+.dls-meta-col {
+  background: var(--surface);
+  border: 1px solid #b5c2cc;
+  border-top: 3px solid var(--dls-dark);
+  border-radius: 6px;
+  padding: 14px 15px;
+  min-width: 0;
+}
+.dls-meta-col h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dls-meta-col h3 img {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+}
+.dls-meta-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dls-meta-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+.dls-meta-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  min-width: 0;
+}
+.dls-meta-list a:hover {
+  color: var(--dls-bio-dark);
+}
+
+/* Latest Updates & Quick Jump 2x3 */
+.dls-updates-list {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.dls-updates-list li {
+  background: var(--surface);
+  border: 1px solid #b8c4cd;
+  border-radius: 5px;
+  padding: 11px 14px;
+  font-size: 0.91rem;
+}
+.dls-updates-list .u-date {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #6e4100;
+  background: #fef1d3;
+  padding: 1px 6px;
+  border-radius: 3px;
+  margin-right: 8px;
+}
+
+@media (max-width: 1020px) {
+  .dls-horizon-inner { grid-template-columns: 1fr; }
+  .dls-deck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dls-meta-band { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .dls-horizon-bg { height: 240px; bottom: auto; }
+  .dls-horizon-inner { padding: 18px 14px 18px; gap: 14px; }
+  .dls-troop-bar { grid-template-columns: 1fr; }
+  .dls-deck-featured { grid-template-columns: 1fr; }
+  .dls-deck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .dls-entry-card { padding: 12px; }
+  .dls-entry-top img { width: 36px; height: 36px; }
+  .dls-updates-list { grid-template-columns: 1fr; }
+  .dls-cta-row a { flex: 1 1 auto; }
+}
