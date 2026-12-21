@@ -973,6 +973,45 @@
         "data/dead-by-daylight-pages.json",
         "scripts/build_dead_by_daylight.py"
       ]
+    },
+    {
+      "id": "dead-island-2-steam",
+      "name": "Dead Island 2 Steam official announcements",
+      "type": "steam_news",
+      "appid": 934700,
+      "count": 15,
+      "title_match": "^(?!.*(% off|\\bsale\\b|\\bblack friday\\b|\\bbundle\\b|infographic|million\\s+slayers|celebrating\\s+\\d+\\s+years|midweek\\s+slay|five\\s+tips|sweepstakes|giveaway|soundtrack|\\bost\\b|\\bvinyl\\b|\\bmerch\\b|wishlist|steam\\s+awards|nominat))(?=.*(\\b(patch|hotfix|update|balance|optimi[sz]\\w*|bugfix|fix(?:es)?|changes|dlc|expansion|weapon\\s+pack|new\\s+game\\s+plus|revenants?|pros|deep\\s+silver\\s+account|reward|free\\s+on|crossplay|cross[- ]?save|roadmap|ultimate\\s+edition|denuvo)\\b|\\bng\\+)).*",
+      "note": "Notify only (DI2-S1). Tracks Deep Silver / Dambuster Studios official Steam announcements for Dead Island 2 (major patches such as Patch 8, hotfixes, balance changes, DLC/weapon packs, NG+/Revenant updates, and PROS/Deep Silver Account rewards), while filtering out sales, bundles, milestone infographics, and tips posts. Read full official notes before updating data/dead-island-2-data.json and rebuilding /dead-island-2/. Never auto-edits pages.",
+      "affected": [
+        "/dead-island-2/ (hub patch badge, status highlights, crossplay/rewards & FAQ)",
+        "/dead-island-2/character-tier-list/ (Slayer rankings & internal stat notes)",
+        "/dead-island-2/best-builds/ (skill card slots, synergies & NG+ Lv31/33/35 decks)",
+        "/dead-island-2/legendary-weapons/ (all 13+ Base/SoLA/Haus weapons & perks)",
+        "/dead-island-2/push-on-to-the-other-survivors/ (prologue & Bel-Air stuck fixes)",
+        "/dead-island-2/new-game-plus-revenants/ (NG+ carry-over rules, Revenants & Neighborhood Watch)",
+        "/dead-island-2/about/",
+        "data/dead-island-2-data.json",
+        "data/dead-island-2-pages.json",
+        "scripts/build_dead_island_2.py"
+      ]
+    },
+    {
+      "id": "dead-island-2-steam-dlc",
+      "name": "Dead Island 2 Steam Store DLC roster",
+      "type": "json",
+      "url": "https://store.steampowered.com/api/appdetails?appids=934700&cc=us&l=en",
+      "fields": [
+        "934700.data.dlc"
+      ],
+      "note": "Notify only (DI2-S2). Tracks the official Steam Store DLC AppID list for Dead Island 2 (934700.data.dlc) without watching volatile sale prices. Alerts if Deep Silver lists a new story expansion or weapon pack so /dead-island-2/legendary-weapons/ and hub DLC order can be reviewed.",
+      "affected": [
+        "/dead-island-2/ (hub DLC order & weapon counts)",
+        "/dead-island-2/legendary-weapons/ (DLC weapons roster & unlock gates)",
+        "/dead-island-2/about/",
+        "data/dead-island-2-data.json",
+        "data/dead-island-2-pages.json",
+        "scripts/build_dead_island_2.py"
+      ]
     }
   ]
 }
