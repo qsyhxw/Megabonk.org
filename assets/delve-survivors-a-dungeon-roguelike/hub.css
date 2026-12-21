@@ -1,0 +1,276 @@
+/* Delve Survivors: A Dungeon Roguelike — Hub Layout (SOP 08 F9 & v3.43 mobile guard) */
+body.delve-hub .hub-hero {
+  background: linear-gradient(135deg, #140b1c 0%, #241236 62%, #13352f 100%);
+  color: #f6f0e4;
+  border: 2px solid #c9861b;
+  border-radius: 12px;
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 430px);
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+body.delve-hub .hub-hero h1 {
+  color: #f4c95d;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  margin: 6px 0 8px;
+}
+
+body.delve-hub .hub-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin: 0;
+  font-size: 0.85rem;
+  color: #d9cde6;
+}
+
+body.delve-hub .hub-eyebrow .pill {
+  background: #166552;
+  color: #ffffff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body.delve-hub .hub-eyebrow span {
+  white-space: nowrap;
+}
+
+body.delve-hub .hub-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #98f0cb;
+}
+
+body.delve-hub .hub-status span {
+  white-space: nowrap;
+}
+
+body.delve-hub .hub-lead {
+  color: #f3ece0;
+  margin: 0 0 14px;
+  font-size: 0.98rem;
+  max-width: 60ch;
+}
+
+body.delve-hub .hub-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+body.delve-hub .hub-hero-media {
+  margin: 0;
+  text-align: center;
+}
+
+body.delve-hub .hub-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #59446e;
+}
+
+/* 6 Task Cards above first H2 */
+body.delve-hub .task-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+body.delve-hub .task-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px 14px;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body.delve-hub .task-card:hover {
+  border-color: var(--violet);
+  box-shadow: 0 4px 12px rgba(20, 11, 28, 0.08);
+}
+
+body.delve-hub .task-card img {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid #59446e;
+  background: #180e22;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+body.delve-hub .task-card-body {
+  min-width: 0;
+}
+
+body.delve-hub .task-card-body strong {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 1.02rem;
+  color: var(--accent-strong);
+  margin-bottom: 3px;
+}
+
+body.delve-hub .task-card-body p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Quick Jump bar (6 symmetric links -> 2x3 on 390px) */
+body.delve-hub .quick-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+body.delve-hub .quick-jump a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  background: var(--pale);
+  border: 1px solid #bfb199;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+body.delve-hub .quick-jump a:hover {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+
+/* Updates list */
+body.delve-hub ul.update-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+body.delve-hub ul.update-list li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 15px;
+  display: grid;
+  gap: 4px;
+}
+
+body.delve-hub .update-date {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--violet);
+}
+
+@media (max-width: 900px) {
+  body.delve-hub .hub-hero {
+    grid-template-columns: 1fr;
+    padding: 15px;
+    gap: 12px;
+  }
+  body.delve-hub .hub-hero-media {
+    order: -1;
+  }
+  body.delve-hub .hub-hero-media img {
+    max-height: 170px;
+  }
+  body.delve-hub .task-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  body.delve-hub .hub-hero {
+    padding: 10px 12px;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  body.delve-hub .hub-eyebrow {
+    font-size: 0.78rem;
+    gap: 6px;
+  }
+  body.delve-hub .hub-hero h1 {
+    font-size: 1.32rem;
+    margin: 4px 0;
+  }
+  body.delve-hub .hub-status {
+    font-size: 0.78rem;
+    gap: 4px 10px;
+    margin: 0 0 6px;
+  }
+  body.delve-hub .hub-hero-media img {
+    max-height: 114px;
+    object-fit: contain;
+    background: #140b1c;
+  }
+  body.delve-hub .hub-lead {
+    display: none;
+  }
+  body.delve-hub .hub-cta-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  body.delve-hub .hub-cta-row a {
+    padding: 7px 8px;
+    min-height: 44px;
+    font-size: 0.85rem;
+  }
+  body.delve-hub .task-grid {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  body.delve-hub .task-card {
+    padding: 7px 8px;
+    gap: 7px;
+    align-items: center;
+  }
+  body.delve-hub .task-card img {
+    width: 28px;
+    height: 28px;
+  }
+  body.delve-hub .task-card-body strong {
+    font-size: 0.84rem;
+    line-height: 1.25;
+    margin-bottom: 0;
+  }
+  body.delve-hub .task-card-body p {
+    display: none;
+  }
+  body.delve-hub .quick-jump {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}

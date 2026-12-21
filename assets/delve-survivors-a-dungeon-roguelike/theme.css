@@ -1,0 +1,968 @@
+/* Delve Survivors: A Dungeon Roguelike — Game Theme (SOP v3.46)
+   Palette sourced from official 16-bit key visual & in-game dungeon UI:
+   Dungeon obsidian-purple #140b1c / #1f112c, torch gold #f4c95d / #9a5b08,
+   cavern jade #166552 / #7be0b4, arcane violet #5b2d90, parchment #faf6ee.
+*/
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("/assets/fonts/pixelify-sans-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body.delve-theme {
+  --paper: #faf6ee;
+  --surface: #ffffff;
+  --pale: #f2eadc;
+  --ink: #1a1224;
+  --muted: #524663;
+  --line: #d6cbb8;
+  --accent: #166552;
+  --accent-strong: #0f4c3d;
+  --gold: #f4c95d;
+  --gold-ink: #7c4804;
+  --violet: #5b2d90;
+  --violet-soft: #efe7fa;
+  --dark-bg: #140b1c;
+  --dark-panel: #1f112c;
+  --dark-line: #3c2652;
+  --dark-ink: #f6f0e4;
+  --dark-muted: #d2c5df;
+  --danger: #a8202c;
+  --font-head: "Pixelify Sans", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+body.delve-theme *,
+body.delve-theme *::before,
+body.delve-theme *::after {
+  box-sizing: border-box;
+}
+
+body.delve-theme .skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--gold);
+  color: var(--dark-bg);
+  padding: 10px 14px;
+  font-weight: 700;
+  z-index: 100;
+}
+body.delve-theme .skip:focus {
+  left: 12px;
+  top: 12px;
+}
+
+/* Header & Navigation */
+body.delve-theme header.top {
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+  border-bottom: 3px solid #c9861b;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+body.delve-theme header.top .wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+body.delve-theme a.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--dark-ink);
+  text-decoration: none;
+  min-width: 0;
+}
+
+body.delve-theme a.brand img {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+body.delve-theme a.brand .brand-title {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  line-height: 1.1;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+
+body.delve-theme a.brand small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--dark-muted);
+}
+
+body.delve-theme nav.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+body.delve-theme nav.desktop-nav a {
+  color: var(--dark-ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.94rem;
+  padding: 8px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+body.delve-theme nav.desktop-nav a:hover,
+body.delve-theme nav.desktop-nav a:focus-visible {
+  background: var(--dark-panel);
+  border-color: var(--gold);
+  color: var(--gold);
+  outline: none;
+}
+
+body.delve-theme nav.desktop-nav a[aria-current="page"] {
+  background: #2b183d;
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+body.delve-theme details.mobile-nav {
+  display: none;
+  position: relative;
+}
+
+body.delve-theme details.mobile-nav > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 14px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid var(--gold);
+  background: var(--dark-panel);
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.94rem;
+  white-space: nowrap;
+}
+
+body.delve-theme details.mobile-nav > summary::-webkit-details-marker {
+  display: none;
+}
+
+body.delve-theme nav.mobile-links {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(280px, calc(100vw - 24px));
+  background: var(--dark-bg);
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  z-index: 60;
+}
+
+body.delve-theme nav.mobile-links a {
+  color: var(--dark-ink);
+  text-decoration: none;
+  padding: 10px 12px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+body.delve-theme nav.mobile-links a[aria-current="page"],
+body.delve-theme nav.mobile-links a:hover {
+  background: #2b183d;
+  color: var(--gold);
+}
+
+/* Main Container & Typography */
+body.delve-theme main#main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 18px 44px;
+}
+
+body.delve-theme h1,
+body.delve-theme h2,
+body.delve-theme h3 {
+  font-family: var(--font-head);
+  color: var(--ink);
+  line-height: 1.25;
+  margin-top: 0;
+}
+
+body.delve-theme h1 {
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  margin-bottom: 10px;
+}
+
+body.delve-theme h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--line);
+}
+
+body.delve-theme h3 {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+body.delve-theme main a {
+  color: var(--accent-strong);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
+body.delve-theme main a:hover {
+  color: var(--violet);
+}
+
+body.delve-theme :focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
+}
+
+/* Breadcrumbs & Page Head */
+body.delve-theme nav.crumbs {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+body.delve-theme nav.crumbs a {
+  color: var(--accent-strong);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+body.delve-theme .page-head {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--violet);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+}
+
+body.delve-theme .meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+body.delve-theme .meta-line .badge {
+  display: inline-block;
+  background: var(--dark-bg);
+  color: var(--gold);
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+body.delve-theme .lead {
+  font-size: 1.03rem;
+  color: var(--ink);
+  margin: 0;
+  max-width: 72ch;
+}
+
+/* Short horizontal TOC */
+body.delve-theme nav.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 22px;
+  padding: 12px 14px;
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+body.delve-theme nav.toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 5px 12px;
+  background: var(--surface);
+  border: 1px solid #bfb199;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+body.delve-theme nav.toc a:hover {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+
+/* Sections & Boxes */
+body.delve-theme .section-block {
+  margin: 26px 0;
+}
+
+body.delve-theme .prose-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px 22px;
+}
+
+body.delve-theme .prose-box p,
+body.delve-theme .prose-box li {
+  max-width: 72ch;
+}
+
+body.delve-theme .answer-box {
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+  border: 2px solid #c9861b;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 0 0 18px;
+}
+
+body.delve-theme .answer-box h2,
+body.delve-theme .answer-box h3 {
+  color: var(--gold);
+  border-bottom-color: var(--dark-line);
+}
+
+body.delve-theme .answer-box p,
+body.delve-theme .answer-box li {
+  color: var(--dark-ink);
+}
+
+body.delve-theme .answer-box a {
+  color: #8bf0c8;
+  font-weight: 600;
+}
+
+body.delve-theme .step-list {
+  margin: 10px 0 0;
+  padding-left: 22px;
+}
+
+body.delve-theme .step-list li {
+  margin-bottom: 8px;
+}
+
+body.delve-theme .bullet-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+body.delve-theme .bullet-list li {
+  margin-bottom: 6px;
+}
+
+/* Cards & Grids */
+body.delve-theme .card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+body.delve-theme .card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+body.delve-theme .info-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body.delve-theme .info-card.highlight-card {
+  border: 2px solid var(--violet);
+  background: #fdfaff;
+  box-shadow: 0 4px 14px rgba(91, 45, 144, 0.14);
+}
+
+body.delve-theme .class-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+body.delve-theme .stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+body.delve-theme .stat-pill {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--pale);
+  color: var(--ink);
+  border: 1px solid #cbbda6;
+}
+
+body.delve-theme .stat-pill.primary {
+  background: var(--violet-soft);
+  color: #3f1b6b;
+  border-color: #b79bd9;
+}
+
+body.delve-theme .tag-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e6f4ef;
+  color: var(--accent-strong);
+  border: 1px solid #a9d5c6;
+}
+
+/* Icons & Screenshots (00 §3 & 02 §2.1) */
+body.delve-theme .pixel-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid #59446e;
+  background: #180e22;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+body.delve-theme .row-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid #59446e;
+  background: #180e22;
+  image-rendering: pixelated;
+  vertical-align: middle;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+body.delve-theme figure.shot {
+  margin: 16px 0;
+  background: #110a18;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+
+body.delve-theme figure.shot img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(62vh, 520px);
+  margin: 0 auto;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+body.delve-theme .package-split {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+body.delve-theme .package-split > *,
+body.delve-theme .section-block,
+body.delve-theme .prose-box,
+body.delve-theme .tool-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body.delve-theme .package-cover {
+  margin: 0;
+  text-align: center;
+}
+
+body.delve-theme .package-cover img {
+  display: block;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  max-height: 340px;
+  margin: 0 auto;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+/* Tables */
+body.delve-theme .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 14px 0;
+}
+
+body.delve-theme table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  min-width: 560px;
+}
+
+body.delve-theme table.data-table th {
+  background: var(--dark-bg);
+  color: var(--gold);
+  text-align: left;
+  padding: 11px 13px;
+  font-family: var(--font-head);
+  font-size: 0.98rem;
+  letter-spacing: 0.02em;
+  border-bottom: 2px solid #c9861b;
+}
+
+body.delve-theme table.data-table td {
+  padding: 10px 13px;
+  border-bottom: 1px solid #e6decb;
+  vertical-align: top;
+}
+
+body.delve-theme table.data-table tbody tr:nth-child(even) {
+  background: #fcfaf4;
+}
+
+body.delve-theme table.data-table tbody tr.is-hidden {
+  display: none;
+}
+
+body.delve-theme table.data-table tbody tr.is-targeted {
+  background: #f5ecff;
+  outline: 2px solid var(--violet);
+}
+
+body.delve-theme .entity-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+/* Interactive Tool Panels & Forms (WCAG 1.4.11 borders >= 3:1) */
+body.delve-theme .tool-panel {
+  background: var(--surface);
+  border: 2px solid #6b5b7b;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 16px 0;
+}
+
+body.delve-theme .tool-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0 14px;
+}
+
+body.delve-theme .tool-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+body.delve-theme .tool-field label {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+body.delve-theme .tool-field input,
+body.delve-theme .tool-field select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 11px;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #ffffff;
+  border: 2px solid #6a5d7a;
+  border-radius: 6px;
+}
+
+body.delve-theme .tool-field input:focus,
+body.delve-theme .tool-field select:focus {
+  border-color: var(--violet);
+  outline: 2px solid var(--violet);
+  outline-offset: 1px;
+}
+
+body.delve-theme .tool-result {
+  background: var(--pale);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-top: 10px;
+}
+
+body.delve-theme .tool-result strong {
+  color: var(--accent-strong);
+}
+
+body.delve-theme .filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+body.delve-theme .filter-btn {
+  min-height: 44px;
+  padding: 7px 13px;
+  border-radius: 6px;
+  border: 2px solid #6a5d7a;
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+body.delve-theme .filter-btn[aria-pressed="true"] {
+  background: var(--dark-bg);
+  color: var(--gold);
+  border-color: var(--dark-bg);
+}
+
+body.delve-theme .status-count {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  margin: 6px 0 8px;
+}
+
+body.delve-theme .empty-row td {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Buttons */
+body.delve-theme .btn-primary,
+body.delve-theme .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+body.delve-theme .btn-primary {
+  background: var(--gold);
+  color: var(--dark-bg);
+  border-color: #b87412;
+}
+
+body.delve-theme .btn-primary:hover {
+  background: #ffd976;
+  color: var(--dark-bg);
+}
+
+body.delve-theme .btn-secondary {
+  background: var(--dark-panel);
+  color: var(--dark-ink);
+  border-color: var(--gold);
+}
+
+body.delve-theme .btn-secondary:hover {
+  background: #2f1a43;
+  color: var(--gold);
+}
+
+/* FAQ & Related */
+body.delve-theme .faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+body.delve-theme .faq-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px 17px;
+  min-width: 0;
+}
+
+body.delve-theme .faq-item h3 {
+  font-size: 1.04rem;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+body.delve-theme .faq-item p {
+  margin: 0;
+  color: #2f263b;
+  font-size: 0.95rem;
+}
+
+body.delve-theme section.related {
+  margin-top: 28px;
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+body.delve-theme section.related h2 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+body.delve-theme section.related ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+body.delve-theme section.related li a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid #bfb199;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+body.delve-theme section.related li a:hover {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+
+/* Footer (SOP 02 §5.2 — dark theme, WCAG AA links, 1fr on mobile <=720px) */
+body.delve-theme footer.site-footer {
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+  border-top: 3px solid #c9861b;
+  margin-top: 40px;
+  padding: 32px 18px 24px;
+}
+
+body.delve-theme footer.site-footer .footer-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(220px, 1.45fr) repeat(4, minmax(140px, 1fr));
+  gap: 22px;
+}
+
+body.delve-theme footer.site-footer .footer-brand > a {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+body.delve-theme footer.site-footer .footer-brand strong {
+  color: var(--gold);
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+}
+
+body.delve-theme footer.site-footer h2,
+body.delve-theme footer.site-footer h3 {
+  color: var(--gold);
+  font-family: var(--font-head);
+  font-size: 1.02rem;
+  margin: 0 0 10px;
+  border: 0;
+  padding: 0;
+}
+
+body.delve-theme footer.site-footer p,
+body.delve-theme footer.site-footer .footer-version {
+  color: var(--dark-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+
+body.delve-theme footer.site-footer .footer-version {
+  margin-top: 8px;
+  color: #cbbbe0;
+  font-size: 0.82rem;
+}
+
+body.delve-theme footer.site-footer .footer-col a {
+  display: block;
+  color: #f6e7c1;
+  text-decoration: none;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  padding: 3px 0;
+}
+
+body.delve-theme footer.site-footer a:hover,
+body.delve-theme footer.site-footer a:focus-visible {
+  color: #8bf0c8;
+  text-decoration: underline;
+}
+
+body.delve-theme footer.site-footer nav.footer-info {
+  max-width: 1180px;
+  margin: 22px auto 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--dark-line);
+}
+
+body.delve-theme footer.site-footer nav.footer-info .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  align-items: center;
+}
+
+body.delve-theme footer.site-footer nav.footer-info a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 4px 0;
+}
+
+/* Responsive Breakpoints (00 §3 Mobile-First) */
+@media (max-width: 960px) {
+  body.delve-theme footer.site-footer .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  body.delve-theme nav.desktop-nav {
+    display: none;
+  }
+  body.delve-theme details.mobile-nav {
+    display: block;
+  }
+  body.delve-theme .card-grid,
+  body.delve-theme .card-grid-2,
+  body.delve-theme .faq-list,
+  body.delve-theme .tool-controls,
+  body.delve-theme section.related ul {
+    grid-template-columns: 1fr;
+  }
+  body.delve-theme .package-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  body.delve-theme footer.site-footer .footer-grid,
+  body.delve-theme footer.site-footer .sf-inner {
+    grid-template-columns: 1fr;
+  }
+  body.delve-theme main#main {
+    padding: 12px 12px 30px;
+  }
+  body.delve-theme .page-head,
+  body.delve-theme .prose-box,
+  body.delve-theme .tool-panel {
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  body.delve-theme .answer-box {
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  body.delve-theme .answer-box .step-list {
+    margin-top: 6px;
+    padding-left: 18px;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  body.delve-theme .answer-box .step-list li {
+    margin-bottom: 4px;
+  }
+  body.delve-theme .page-head .lead {
+    font-size: 0.94rem;
+    line-height: 1.45;
+  }
+  body.delve-theme header.top .wrap {
+    padding: 8px 12px;
+  }
+  body.delve-theme a.brand small {
+    display: none;
+  }
+}
