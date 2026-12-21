@@ -1012,6 +1012,43 @@
         "data/dead-island-2-pages.json",
         "scripts/build_dead_island_2.py"
       ]
+    },
+    {
+      "id": "delve-survivors-steam",
+      "name": "Delve Survivors Steam official announcements",
+      "type": "steam_news",
+      "appid": 3319680,
+      "count": 15,
+      "title_match": "^(?=.*\\b(patch|hotfix|update|fix(?:es|ed)?|bug(?:fix)?|balance|cloud|save|demo|switch|console|port|platform|steam\\s*deck|launch|release|out\\s+now|live|roadmap|event|fest|dlc|abyss|class|dungeon|unique|v\\d+\\.\\d+|improvements?)\\b).*|^(?!.*(% off|\\bsale\\b|\\bblack friday\\b|sweepstakes|giveaway|soundtrack|\\bost\\b|\\bvinyl\\b|\\bmerch\\b|wishlist|nominat|steam awards|labor of love)).*",
+      "note": "Notify only (DS-S1). Tracks iDiOSLAB's official Steam announcements for Delve Survivors (v1.0.6+ patches, hotfixes, Steam Cloud saves rollout, Steam Deck updates, new demo windows, and console launch notices). Read full patch notes before updating data/delve-survivors-a-dungeon-roguelike-data.json and rebuilding /delve-survivors-a-dungeon-roguelike/. Never auto-edits pages.",
+      "affected": [
+        "/delve-survivors-a-dungeon-roguelike/ (hub version badge, patch milestones & FAQ)",
+        "/delve-survivors-a-dungeon-roguelike/platforms-and-demo/ (Steam demo status, Steam Deck, Steam Cloud & console dates)",
+        "/delve-survivors-a-dungeon-roguelike/classes-and-modes/ (class stats, skills & mode rules)",
+        "/delve-survivors-a-dungeon-roguelike/dungeons-loot-and-patches/ (Unique items, The Abyss & patch ledger)",
+        "/delve-survivors-a-dungeon-roguelike/about/",
+        "data/delve-survivors-a-dungeon-roguelike-data.json",
+        "data/delve-survivors-a-dungeon-roguelike-pages.json",
+        "scripts/build_delve_survivors.py"
+      ]
+    },
+    {
+      "id": "delve-survivors-ngj",
+      "name": "Delve Survivors official NGJ English website (Switch / Switch 2 & bonuses)",
+      "type": "page_hash",
+      "url": "https://ngj.co.jp/delvesurvivors/en.html",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 10000,
+      "note": "Notify only (DS-S2). Extracts static <main> content (0 dynamic tokens) from NGJ Corporation's official English website to catch Nintendo Switch / Switch 2 Jan 21, 2027 release updates, eShop store links, Game-Key Card specs, pricing, early-purchase OST book / serial-code giveaway changes, or retailer bonus updates. Verify official copy before updating /delve-survivors-a-dungeon-roguelike/.",
+      "affected": [
+        "/delve-survivors-a-dungeon-roguelike/ (hub Switch / Switch 2 launch status & FAQ)",
+        "/delve-survivors-a-dungeon-roguelike/platforms-and-demo/ (Switch / Switch 2 dates, pricing, Game-Key Card & store bonuses)",
+        "/delve-survivors-a-dungeon-roguelike/classes-and-modes/ (official class & system specs)",
+        "/delve-survivors-a-dungeon-roguelike/about/",
+        "data/delve-survivors-a-dungeon-roguelike-data.json",
+        "data/delve-survivors-a-dungeon-roguelike-pages.json",
+        "scripts/build_delve_survivors.py"
+      ]
     }
   ]
 }
