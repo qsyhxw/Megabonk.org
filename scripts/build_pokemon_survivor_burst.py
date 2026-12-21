@@ -395,22 +395,24 @@ def build_home(data, active_passwords, shell):
         (BASE + "pokemon/", by_id["BULBASAUR"]["icon"], f"All {n_roster} Ranked Pokémon", f"Filterable roster of all {n_roster} leaderboard-ranked playable Pokémon with icons and records."),
         (BASE + "beginners-guide/", by_id["RIOLU"]["icon"], "Beginner's Guide & Controls", "Dash, Burst, ×3 speed keybinds, Castform Weather values, Tomes, and Magikarp tips."),
     ]
-    cards_html = "".join(
-        f'<a class="task-card" href="{href}">'
-        f'<div class="task-card-top"><img src="{ic}" width="40" height="40" alt="" loading="eager"><h3>{escape(t)}</h3></div>'
-        f'<p>{escape(p)}</p><span class="task-go">Open guide →</span></a>'
-        for href, ic, t, p in cards
+    cart_cards_html = "".join(
+        f'<a class="psb-cart-card{" psb-cart-wide" if idx == 4 else ""}" href="{href}">'
+        f'<span class="psb-sprite-box"><img src="{ic}" width="42" height="42" alt="" loading="eager"></span>'
+        f'<div class="psb-cart-body"><h3>{escape(t)}</h3><p>{escape(p)}</p></div>'
+        f'<span class="psb-cart-go" aria-hidden="true">→</span></a>'
+        for idx, (href, ic, t, p) in enumerate(cards)
     )
 
-    top_chips = []
+    podium_chips = []
     for mode_key, label in [("classic", "Classic #1"), ("rush", "Rush #1"), ("tower", "Tower #1"), ("endless", "Endless #1"), ("season", "Breach #1")]:
         run = data["leaderboard_tiers"][mode_key]["top_runs"][0]
         pk = by_id[run["pokemon_id"]]
-        top_chips.append(
-            f'<a class="tier-chip" href="{BASE}tier-list/?mode={mode_key}#tier-board">'
-            f'{poke_icon(pk, 28)}<span>{escape(pk["name"])} <small>{label}</small></span></a>'
+        podium_chips.append(
+            f'<a class="psb-podium-slot" href="{BASE}tier-list/?mode={mode_key}#tier-board">'
+            f'<span class="psb-podium-mode">{label}</span>'
+            f'<div class="psb-podium-unit">{poke_icon(pk, 36)}<strong>{escape(pk["name"])}</strong></div></a>'
         )
-    chips_html = "".join(top_chips)
+    podium_html = "".join(podium_chips)
 
     recent_items = "".join(
         f'<li><span class="u-date">{escape(p["date"])} · Ver {escape(p["version"])}</span><br>'
@@ -438,14 +440,13 @@ def build_home(data, active_passwords, shell):
     main = f'''<section class="hero-band">
   <div class="wrap hero-grid">
     <div>
-      <p class="hero-kicker">UNOFFICIAL FAN GUIDE · GODOT 4.7 SURVIVOR ROGUELIKE</p>
+      <p class="hero-kicker"><span class="psb-arcade-tag">{escape(g["current_version"])} LIVE</span><span>GODOT 4.7 SURVIVOR ROGUELIKE · UPDATED {escape(data["updated_display"]).upper()}</span></p>
       <h1>Pokémon Survivor Burst Guide &amp; Wiki</h1>
       <p class="hero-sub">Check community-reported unlock passwords, track {g["current_version"]} Arceus &amp; Retro Forms changes, install the right platform launcher, and filter all {n_roster} leaderboard-ranked playable Pokémon.</p>
       <div class="status-strip">
         <span class="status-pill">Win · macOS · Linux · Android</span>
         <span class="status-pill">Free Fan Game</span>
-        <span class="status-pill">{escape(g["current_version"])}</span>
-        <span class="status-pill">Updated {escape(data["updated_display"])}</span>
+        <span class="status-pill">{n_roster} Ranked Pokémon</span>
       </div>
       <div class="hero-actions">
         <a class="btn" href="{BASE}codes/">Codes &amp; Passwords</a>
@@ -453,31 +454,51 @@ def build_home(data, active_passwords, shell):
         <a class="btn btn-outline" href="{escape(g["itch_url"], quote=True)}" target="_blank" rel="noopener noreferrer">Official itch.io</a>
       </div>
     </div>
-    <figure class="hero-media">
+    <div class="hero-media">
+      <div class="psb-screen-bar"><span>BURST TERMINAL // ARCEUS &amp; RETRO FORMS</span><span class="psb-led">● LIVE</span></div>
       <img src="/assets/pokemon-survivor-burst/promo/hero-burst-1280.webp" srcset="/assets/pokemon-survivor-burst/promo/hero-burst-800.webp 800w, /assets/pokemon-survivor-burst/promo/hero-burst-1280.webp 1280w" sizes="(max-width:900px) calc(100vw - 24px), 460px" width="{hw}" height="{hh}" loading="eager" alt="Lucario firing an expanding blue Burst ring against a swarm on Floor 28 of Tower Mode in Pokémon Survivor Burst">
-    </figure>
+    </div>
   </div>
 </section>
+<div class="psb-podium-wrap">
+  <div class="wrap">
+    <div class="psb-podium-bar" aria-label="Official Leaderboard #1 Picks across 5 modes">
+      <div class="psb-podium-head">
+        <strong>Official 5-Mode Leaderboard #1 Leaders</strong>
+        <a href="{BASE}tier-list/">Compare all 5 modes →</a>
+      </div>
+      <div class="psb-podium-grid">{podium_html}</div>
+    </div>
+  </div>
+</div>
 <main class="wrap" id="main">
-  <section class="hub-section" id="start" aria-label="Core Pokémon Survivor Burst guides">
-    <div class="task-grid">{cards_html}</div>
+  <section class="hub-section" id="start" data-hub-entries aria-label="Core Pokémon Survivor Burst guides">
+    <div class="psb-console-layout">
+      <aside class="psb-pw-terminal" aria-label="Secret passwords and version terminal">
+        <span class="psb-term-tag">PASSWORD &amp; LAUNCHER STATUS</span>
+        <h2>{escape(g["current_version"])} Snapshot</h2>
+        <p>{pw_preview_p}</p>
+        <div class="psb-term-meta">
+          <div><span>Latest Patch</span><strong>{escape(latest["version"])} ({escape(latest["date"])})</strong></div>
+          <div><span>Platforms</span><strong>Win · Mac · Linux · Android</strong></div>
+        </div>
+        <a class="psb-term-btn" href="{BASE}codes/">Open Passwords &amp; Unlock Guide →</a>
+      </aside>
+      <div class="psb-cart-grid">{cart_cards_html}</div>
+    </div>
   </section>
 
   <section class="hub-section" id="meta-preview">
     <h2>Live Snapshot ({escape(g["current_version"])} · {escape(data["updated_display"])})</h2>
     <div class="preview-grid">
       <div class="preview-card">
-        <strong>Official Leaderboard #1 Picks</strong>
-        <div class="slot-row">{chips_html}</div>
-      </div>
-      <div class="preview-card">
         <strong>Latest Update: {escape(latest["title"])}</strong>
         <p>{escape(latest["highlights"][0])} {escape(latest["highlights"][1])}</p>
         <p><a href="{BASE}updates/">Full {n_patches}-patch changelog →</a></p>
       </div>
       <div class="preview-card">
-        <strong>Quick Roster &amp; Password Filters</strong>
-        <p>{pw_preview_p}</p>
+        <strong>Quick Roster Filters</strong>
+        <p>Filter all {n_roster} ranked Pokémon by unlock method, regional forms, or mode standings.</p>
         <p><a href="{BASE}pokemon/?unlock=Starter#roster-table">Filter Starters</a> · <a href="{BASE}pokemon/?unlock=Secret+Password#roster-table">Filter Password Unlocks</a></p>
       </div>
     </div>
