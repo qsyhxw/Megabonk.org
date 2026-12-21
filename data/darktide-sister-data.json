@@ -1,0 +1,748 @@
+{
+  "meta": {
+    "game": "Warhammer 40,000: Darktide — Sisters Novitiate",
+    "short_name": "Darktide Sister",
+    "updated": "2026-12-21",
+    "updated_display": "Dec 21, 2026",
+    "patch": "Hotfix 1.14.3",
+    "release_date": "Dec 7, 2026",
+    "platforms": "PC (Steam) · PS5 · Xbox Series X|S",
+    "price_summary": "$11.99 Base · $18.99 Deluxe · Meltagun Free",
+    "steam_dlc_url": "https://store.steampowered.com/app/5026140/",
+    "steam_deluxe_url": "https://store.steampowered.com/app/5026150/",
+    "official_site_url": "https://www.playdarktide.com/"
+  },
+  "dlc_editions": [
+    {
+      "edition": "Sisters Novitiate Class (Standard)",
+      "app_id": "5026140",
+      "price_usd": "$11.99",
+      "includes": "Sisters Novitiate playable class, 6 exclusive weapons, 6 Acts of Faith, 3 Keystones, 4 personalities, and class Penances",
+      "best_for": "Players who only want the new class, weapons, and talent tree"
+    },
+    {
+      "edition": "Sisters Novitiate Class Deluxe Edition",
+      "app_id": "5026150",
+      "price_usd": "$18.99",
+      "includes": "Base class + Deluxe Class Outfit + Unique Cherub Backpack + 6 Unique Weapon Skins + Deluxe Portrait Frame",
+      "best_for": "Players who want the Cherub backpack and matching skins ($1 cheaper than buying separately)"
+    },
+    {
+      "edition": "Cosmetic Upgrade",
+      "app_id": "5026160",
+      "price_usd": "$7.99",
+      "includes": "Deluxe Class Outfit, Unique Cherub Backpack, 6 Weapon Skins, Portrait Frame (requires base class DLC)",
+      "best_for": "Standard DLC owners upgrading later"
+    },
+    {
+      "edition": "Patch 1.14.0 Free Update",
+      "app_id": "1361210",
+      "price_usd": "Free",
+      "includes": "Meltagun (shared with Veteran at Level 25; Novitiate at Level 18), Blight Marks, Poxwalker Spewers, Expeditions maps",
+      "best_for": "All Darktide owners — no DLC purchase required for the Meltagun"
+    }
+  ],
+  "acts_of_faith": [
+    {
+      "id": "neural-whip",
+      "name": "Neural Whip",
+      "cost": 20,
+      "role": "Crowd Control / Ally Buff",
+      "duration": "Instant chainable strike",
+      "icon": "/assets/darktide-sister/icons/acts/neural-whip.webp",
+      "summary": "Cracks an electrified whip in a wide arc that staggers and electrocutes enemies. Can be chained back-to-back as long as you have Faith.",
+      "upgrades": "Subnodes restore Toughness per hit or allow whipping allies into a frenzy for Attack Speed and Stamina Regen Speed.",
+      "best_with": "Sainted Reliquae (cheap Primary trigger) or melee hybrid builds"
+    },
+    {
+      "id": "sanctification-grenade",
+      "name": "Sanctification Grenade",
+      "cost": 35,
+      "role": "DoT Cloud / Anti-Fire Utility",
+      "duration": "15s vapor cloud",
+      "icon": "/assets/darktide-sister/icons/acts/sanctification-grenade.webp",
+      "summary": "Pressurized holy water grenade that staggers on impact, extinguishes Bomber fire patches, and leaves a 15-second vapor cloud stacking up to 10 stacks of Sanctification.",
+      "upgrades": "Upgrades add Corruption cleansing inside the cloud or thicken the vapor to block enemy gunner sightlines.",
+      "best_with": "Icon of Purity or Sanctification/Burn synergy builds"
+    },
+    {
+      "id": "auto-broadcaster",
+      "name": "Auto-Broadcaster",
+      "cost": 50,
+      "role": "Chokepoint Area Denial",
+      "duration": "8 pulses (every 2s) or 10s idle",
+      "icon": "/assets/darktide-sister/icons/acts/auto-broadcaster.webp",
+      "summary": "Deploys a directional vox-speaker that blasts forward-facing sermons every 2 seconds, pushing and staggering oncoming hordes. Multiple broadcasters can be placed at once.",
+      "upgrades": "Subnodes add Sanctification, Brittleness on Elites, or Suppression against ranged shooters.",
+      "best_with": "Corridor holds, Havoc chokepoints, and Reliquarius support setups"
+    },
+    {
+      "id": "shield-of-aversion",
+      "name": "Shield of Aversion",
+      "cost": 65,
+      "role": "Emergency Team Damage Reduction",
+      "duration": "5s buff (12.5m frontal cone)",
+      "icon": "/assets/darktide-sister/icons/acts/shield-of-aversion.webp",
+      "summary": "Clasps a Rosarius to grant you and allies within 12.5m in front of you 75% Damage Reduction and Unkillable status for 5 seconds. Face teammates before casting.",
+      "upgrades": "Unshakable Faith reimburses up to 30% Faith when shielded allies take damage; other subnodes stagger Mutants/Hounds or grant 20% move speed + stun immunity.",
+      "best_with": "Burning Mace Bruiser, Holy Knight Tank, and Havoc 40 clutch saves"
+    },
+    {
+      "id": "chirurgeons-tools",
+      "name": "Chirurgeon's Tools",
+      "cost": 75,
+      "role": "Instant Revive / Overheal",
+      "duration": "10s hold, then -1 HP / 0.5s",
+      "icon": "/assets/darktide-sister/icons/acts/chirurgeons-tools.webp",
+      "summary": "Grants an adjacent ally 100 temporary Gilded Health (and yourself 25) without breaking Zealot Martyrdom thresholds. Casting on a downed ally instantly revives them.",
+      "upgrades": "Subnodes add a crowd-piercing dash to reach distant allies, cleanse Corruption, or splash partial Gilded Health nearby.",
+      "best_with": "Medic Support and Hospitalier safety loadouts"
+    },
+    {
+      "id": "icon-of-purity",
+      "name": "Icon of Purity",
+      "cost": 100,
+      "role": "Global Line-of-Sight Banner",
+      "duration": "30s banner (1 active max)",
+      "icon": "/assets/darktide-sister/icons/acts/icon-of-purity.webp",
+      "summary": "Plants a sacred banner with unlimited range inside direct line of sight, restoring 10 Toughness every 1.2s and converting excess into up to +100 Golden Toughness.",
+      "upgrades": "Subnodes add a stagger + Sanctification blast on placement and a distance-scaling damage debuff on Bosses/Monstrosities.",
+      "best_with": "Havoc 40 arenas, Boss rooms, and Sainted Reliquae teams"
+    }
+  ],
+  "doctrines": [
+    {
+      "id": "exactor",
+      "name": "Exactor Novitiate",
+      "starting_acts": "Neural Whip (20 Faith) + Sanctification Grenade (35 Faith)",
+      "focus": "Aggressive melee tempo, cheap chainable crowd control, and fast Sanctification DoT stacking.",
+      "verdict": "Best starter pick for Level 1–15 solo leveling because low-cost Acts keep Faith flowing before regen talents unlock."
+    },
+    {
+      "id": "reliquarius",
+      "name": "Reliquarius Novitiate",
+      "starting_acts": "Icon of Purity (100 Faith) + Auto-Broadcaster (50 Faith)",
+      "focus": "Team-wide Golden Toughness uptime, corridor denial, and objective anchoring.",
+      "verdict": "Best immediate template if you queue straight into Malice/Heresy with a coordinated squad."
+    },
+    {
+      "id": "hospitalier",
+      "name": "Hospitalier Novitiate",
+      "starting_acts": "Chirurgeon's Tools (75 Faith) + Shield of Aversion (65 Faith)",
+      "focus": "Instant revives, 75% Damage Reduction clutches, and Gilded Health triage.",
+      "verdict": "Best safety net for carrying pubs or learning high-intensity modifiers, though both Acts are expensive early on."
+    }
+  ],
+  "keystones": [
+    {
+      "id": "sainted-reliquae",
+      "name": "Sainted Reliquae",
+      "branch": "Left (Tactical Shot Caller)",
+      "icon": "/assets/darktide-sister/icons/keystones/sainted-reliquae.webp",
+      "trigger": "Primary Act -> Attack Mode; Secondary Act -> Defence Mode (mutually exclusive)",
+      "effect": "Attack Mode grants you and allies in Coherency +10% Strength. Defence Mode grants +20% Stamina Regeneration Speed and +15% Toughness Damage Reduction.",
+      "tradeoff": "Slot order matters: put your offensive or cheap spammable Act in Primary and your defensive prayer in Secondary so you control stance switches."
+    },
+    {
+      "id": "god-emperors-beacon",
+      "name": "God Emperor's Beacon",
+      "branch": "Center (Holy Knight)",
+      "icon": "/assets/darktide-sister/icons/keystones/god-emperors-beacon.webp",
+      "trigger": "Staggering attacks or blocking hits build Radiance (max 25 stacks, 8s duration)",
+      "effect": "Each stack grants +1% Damage Resistance and +1.5% Faith Regen Speed (up to +25% DR / +37.5% Faith Regen). At 25 stacks, spending >=15 Faith radiates an explosion pushing enemies and granting +50% Impact and +50% Cleave for 8s.",
+      "tradeoff": "Requires active melee staggering or blocking to keep stacks rolling; top pick for Sword & Shield and Mace frontline builds."
+    },
+    {
+      "id": "auto-chastise",
+      "name": "Auto-Chastise",
+      "branch": "Right (Repentia)",
+      "icon": "/assets/darktide-sister/icons/keystones/auto-chastise.webp",
+      "trigger": "Passive Faith shield + Melee Kill stacks (max 12 stacks, 5s decay one by one)",
+      "effect": "25% of Damage Taken is absorbed by your Faith pool. Melee kills grant +1% Melee Strength and +0.5% Movement Speed per stack (up to +12% Melee Strength / +6% Move Speed). Catechism of Repulsion modifier restores 5% Toughness per kill at >=8 stacks.",
+      "tradeoff": "Hard restriction: you can no longer generate Faith while wielding a ranged weapon. Keep your melee weapon drawn between shots."
+    }
+  ],
+  "aura": {
+    "name": "Stirring Rhetoric",
+    "icon": "/assets/darktide-sister/icons/keystones/stirring-rhetoric.webp",
+    "effect": "+1 Wound for you and all allies in your Strike Team. When you or allies in Coherency take health damage, 20% of the damage taken is healed back over 16 seconds (does not cleanse Corruption; stacks with Zealot's Restoring Faith)."
+  },
+  "weapons": [
+    {
+      "id": "meltagun",
+      "name": "Meltagun (Kantrael Mk Ib)",
+      "slot": "Ranged",
+      "tier": "S",
+      "exclusive": false,
+      "unlock_level": "Lv 18 (Novitiate) · Lv 25 (Veteran)",
+      "uses_faith": false,
+      "icon": "/assets/darktide-sister/icons/weapons/meltagun.webp",
+      "dump_stat": "Stability (community-reported lowest impact; prioritize Damage & Reload Speed)",
+      "role": "Boss & Carapace Vaporizer",
+      "best_blessings": [
+        "Overwhelming Fire (+4% Strength per 25 single-target hits, 5 stacks = +20%)",
+        "Quickflame (+30% Reload Speed if empty)"
+      ],
+      "best_perks": "+25% Damage vs Carapace · +25% Damage vs Unyielding",
+      "horde_combo": "Avoid wasting ammo on poxwalkers; use braced beam only on dense elite patrols.",
+      "single_combo": "Braced Secondary Fire at close range (longer beam duration + tighter control); Special bash to create space before swapping to melee.",
+      "official_notes": "Free Patch 1.14.0 weapon shared with Veteran. Superheated beam ignites nearby enemies around the ray and loses damage rapidly at long range.",
+      "all_blessings": [
+        "Overwhelming Fire (+1.5–4% Strength / 25 single-target hits, 5 stacks)",
+        "Quickflame (+15–30% Reload Speed if empty)",
+        "Showstopper (14–20% Elite/Specialist explode on kill)",
+        "Gloryhunter (+10–16% Toughness on Elite Kill)",
+        "Ghost (Ranged immunity 0.7–1.5s on Weakspot Hit)",
+        "Speedload (+7–10% Reload Speed after Close Kill, 5 stacks)",
+        "Born in Blood (+4.5–6% Toughness on Close Range Kill)",
+        "Stripped Down (Gain Ranged Attack Immunity while sprinting with over 70–45% Stamina, scaling by tier)"
+      ]
+    },
+    {
+      "id": "penitent-eviscerator",
+      "name": "Penitent Eviscerator (Gloriana Mk III)",
+      "slot": "Melee",
+      "tier": "S",
+      "exclusive": true,
+      "unlock_level": "Novitiate Exclusive",
+      "uses_faith": false,
+      "icon": "/assets/darktide-sister/icons/weapons/penitent-eviscerator.webp",
+      "dump_stat": "Mobility (60% dump; keep Damage, Cleave Targets, Shredder, Penetration at 80%)",
+      "role": "All-Rounder Cleave & Elite Saw",
+      "best_blessings": [
+        "Rampage (+20% Strength for 3.5s on hitting >=3 enemies)",
+        "Shred (+4% Critical Chance on Chained Hit, 5 stacks) or Momentum (+15% Toughness on >=3 hits)"
+      ],
+      "best_perks": "+25% Flak Armoured · +25% Carapace Armoured",
+      "horde_combo": "H1 > H2 > H1 wide horizontal sweeps (Push-attack > H1 to reset pressure)",
+      "single_combo": "L1 > L2 vertical sticky strikedowns, or hold Special 1 > Special 2 charged horizontal sawing",
+      "official_notes": "At Power 500: Light Attack 183, Heavy Attack 282, Dodge Limit 3, Stamina +3. Light strikes briefly stick for single-target shred while Heavy sweeps cleave hordes without getting trapped early.",
+      "all_blessings": [
+        "Rampage (+12–20% Damage/Strength for 3.5s on hitting >=3 enemies; launch notes list Damage, in-game Tier IV tooltip shows +20% Strength)",
+        "Shred (+2.5–4% Crit Chance on Chained Hit, 5 stacks)",
+        "Momentum (Restore 12–15% Toughness on hitting >=3 enemies)",
+        "Perfect Strike (Crits ignore Armour Hit Mass + 2.5–10% Crit Damage)",
+        "Opportunist (+10–20% Melee Rending vs Staggered)",
+        "Bloodthirsty (+40–100% Crit Chance after Special Kill)",
+        "Savage Sweep (+40–100% Cleave 3s on Crit)",
+        "Bloodletter (+1–4 Bleed Stacks on Special Attacks)"
+      ]
+    },
+    {
+      "id": "novitiate-blade-shield",
+      "name": "Novitiate Blade and Shield (Hallowed Mk Ia & Mk IIb)",
+      "slot": "Melee",
+      "tier": "S",
+      "exclusive": true,
+      "unlock_level": "Novitiate Exclusive",
+      "uses_faith": true,
+      "icon": "/assets/darktide-sister/icons/weapons/novitiate-blade-shield.webp",
+      "dump_stat": "Defences (60% dump; keep Damage, First Target, Crowd Control, Penetration at 80%)",
+      "role": "Havoc Frontline Anchor & Gunner Wall",
+      "best_blessings": [
+        "Execution (+20% Damage Bonus vs Staggered enemies)",
+        "Shield Warfare (+10% Shield Melee Strength, doubled to +20% while Blessed Shield is active) or Faith's Rebuke (+25% Strength on Block + Stun on Perfect Block)"
+      ],
+      "best_perks": "+25% Flak Armoured · +25% Unarmoured (or Maniac)",
+      "horde_combo": "Mk Ia: H1 (shield bash) > L1 > L2 > H1 · Mk IIb: H1 > H2 > H3 > H2 heavy vanguard loop",
+      "single_combo": "Mk Ia: H1/Push > H2 > L3 > H2 · Mk IIb: Push-attack > Heavy follow-up > L3",
+      "official_notes": "Darktide's first Sword & Shield. Blocks frontal gunfire and normally unblockable Crusher overheads, and holds block automatically while charging Heavy attacks. Hotfix 1.14.3 doubled Light Vanguard first-target Flak modifier from 0.3 to 0.6. Special spends Faith to bless shield block/push radius.",
+      "all_blessings": [
+        "Execution (+5–20% Damage vs Staggered)",
+        "Shield Warfare (+4–10% Shield Strength, +100% bonus while Blessed Shield active)",
+        "Faith's Rebuke (+10–25% Strength 3s on Block; Perfect Block stuns attacker)",
+        "Hammerblow (+19–25% Impact 3.5s on Hit, 5 stacks)",
+        "Offensive Defence (+4–10% Strength per Stamina spent blocking, 5 stacks)",
+        "Confident Strike (+5–8% Toughness on Chained Hit)",
+        "Last Guard (-15–30% Block Cost; Block Break pushes enemies)",
+        "Counterattack (+6–12% Attack Speed 6s on Block)",
+        "Hampering Stance (Blocking slows attacker swing speed 10–25% and lowers melee damage 8–20% for 6s)"
+      ]
+    },
+    {
+      "id": "mace-of-the-righteous",
+      "name": "Mace of the Righteous (Sanctified Mk II)",
+      "slot": "Melee",
+      "tier": "A",
+      "exclusive": true,
+      "unlock_level": "Novitiate Exclusive",
+      "uses_faith": false,
+      "icon": "/assets/darktide-sister/icons/weapons/mace-of-the-righteous.webp",
+      "dump_stat": "Defences (60% dump; keep Damage, Capacity, Crowd Control, Penetration at 80%)",
+      "role": "Heavy Stagger, Burn & Incense Smoke",
+      "best_blessings": [
+        "Execution (+20% Damage Bonus vs Staggered enemies — also scales its Burn ticks)",
+        "Unstoppable Force (+10% Damage on Fully Charged Heavies and ignores Enemy Hit Mass)"
+      ],
+      "best_perks": "+25% Flak Armoured · +25% Carapace Armoured",
+      "horde_combo": "L1/H1 > H2 > H1 wide Relentless sweeps to fill 3-bar Ardour gauge and ignite hordes",
+      "single_combo": "Push-attack > Heavy Push-attack Follow-up > H3 > L2 vertical Strikedowns",
+      "official_notes": "At Power 500: Light Attack 132, Heavy Attack 289. Hits build a 3-segment Ardour gauge that ignites the mace to apply Burn stacks on hit. Special consumes 1/3 Ardour to drop a Purifying Incense smoke cloud that burns foes and blocks enemy gunner sightlines (chainable 3 times).",
+      "all_blessings": [
+        "Execution (+5–20% Damage vs Staggered)",
+        "Unstoppable Force (+2.5–10% Fully Charged Heavy Damage + ignores Hit Mass)",
+        "Burning Persecution (2–5 stacks of 1% Brittleness vs Burning, max 20)",
+        "Hammerblow (+19–25% Impact 3.5s on Hit, 5 stacks)",
+        "Slow and Steady (15–24% Toughness on Heavy Hit by charge time)",
+        "Momentum (12–15% Toughness on hitting >=3 enemies)",
+        "All or Nothing (Up to +15–30% total Strength as Stamina depletes, scaling per 12.5% depleted Stamina)",
+        "Fires of Hatred (Ignore 35–50% Stagger Resistance on Burning)",
+        "Purifying Incense (Smoke applies 1–4 stacks of -10% Hit Mass for 10s)"
+      ]
+    },
+    {
+      "id": "stakethrower",
+      "name": "Condemnor Stakethrower (Banisher Mk VII)",
+      "slot": "Ranged",
+      "tier": "A",
+      "exclusive": true,
+      "unlock_level": "Novitiate Exclusive",
+      "uses_faith": true,
+      "icon": "/assets/darktide-sister/icons/weapons/stakethrower.webp",
+      "dump_stat": "Mobility (60% dump; keep Damage, Collateral, Reload Speed, Stability at 80%)",
+      "role": "Long-Range Specialist Sniper & Sanctify Bolt",
+      "best_blessings": [
+        "Puncture (4 Bleed stacks on ranged hit, up to 16 stacks)",
+        "Surgical (+10% Crit Chance every 0.3s while aiming, up to 10 stacks)"
+      ],
+      "best_perks": "+25% Carapace Armoured · +25% Unyielding",
+      "horde_combo": "Do not spam into trash mobs; snipe Snipers, Trappers, Bombers, and Gunners from cover.",
+      "single_combo": "Tap Special (spends small Faith to bless top bolt with extra Strength + Sanctification), then brace Secondary Fire to charge Surgical stacks into weakspots.",
+      "official_notes": "At Power 500: 743 base damage (Hip/Braced), Ammo 16/64. Hotfix 1.14.1 fixed the zoom rapid-fire exploit. Killing enemies near walls has a 10–20% chance to pin them to terrain.",
+      "all_blessings": [
+        "Puncture (1–4 Bleed stacks on ranged hit)",
+        "Surgical (+10% Crit Chance every 0.45–0.3s aiming, 10 stacks)",
+        "Gloryhunter (+18–30% Toughness on Elite Kill)",
+        "Ghost (Ranged immunity 0.6–1.2s on Weakspot Hit)",
+        "Execution (+5–20% Damage vs Staggered)",
+        "Concentrated Fire (+2–10% Crit on Chained Ranged Weakspot Hit)",
+        "Blaze Away (+1–3% Strength per 10% mag spent, 5 stacks)",
+        "Born in Blood (+4.5–6% Toughness on Close Kill)",
+        "Terrifying Barrage (Suppress 5–8m on Close Kill)",
+        "Falter (+30–60% Weakspot Stagger + 30% ranged stagger)"
+      ]
+    },
+    {
+      "id": "novitiate-blade",
+      "name": "Novitiate Blade",
+      "slot": "Melee",
+      "tier": "A",
+      "exclusive": true,
+      "unlock_level": "Novitiate Exclusive",
+      "uses_faith": true,
+      "icon": "/assets/darktide-sister/icons/weapons/novitiate-blade.webp",
+      "dump_stat": "Cleave Damage or First Target (keep Mobility high for full dodge count)",
+      "role": "High-Finesse Riposte Duelist",
+      "best_blessings": [
+        "Precognition (+40% Finesse Damage for 3.5s on Dodge)",
+        "Hallowed Blade (Blessed Blade weakspot hits add 3 Sanctification + 2 stacks of 2.5% Brittleness) or Superiority (+10% Strength on Elite/Spec kill, 3 stacks)"
+      ],
+      "best_perks": "+25% Flak Armoured · +25% Maniac (or Carapace)",
+      "horde_combo": "Vanguard Stance: H1 > H2 > H1 wide sweeps (blocks melee strikes while charging Heavy!)",
+      "single_combo": "Press Special mid-Heavy charge to swap into Strikedown Stance: HSp1 > HSp2 > HSp1 armor-piercing thrusts; Special (idle) blesses blade with Faith.",
+      "official_notes": "Inspired by Vermintide 2's Bretonnian Longsword. Charging a Heavy attack automatically blocks incoming melee hits and grants a brief Riposte Melee Strength buff. Hotfix 1.14.3 doubled Light Vanguard first-target Flak modifier (0.3 -> 0.6).",
+      "all_blessings": [
+        "Precognition (+25–40% Finesse Damage 3.5s on Dodge)",
+        "Hallowed Blade (Blessed weakspot hits add 1–3 Sanctification + 1–2 stacks of 2.5% Brittleness)",
+        "Bladed Momentum (+4–7% Melee Rending on multi-hit sweep, 4 stacks)",
+        "Superiority (+4–10% Strength 5s on Elite/Spec Kill, 3 stacks)",
+        "Chained Deathblow (+5–20% Crit Chance 3s on Weakspot Kill)",
+        "Wrath (+10–25% Cleave on Hit, 5 stacks)",
+        "Decapitator (+10–16% Finesse 5s on One-Shot, 5 stacks)",
+        "Counterattack (+6–12% Attack Speed 6s on Block)",
+        "Last Guard (-15–30% Block Cost; Block Break pushes enemies)"
+      ]
+    },
+    {
+      "id": "hand-flamer",
+      "name": "Ministorum Hand Flamer",
+      "slot": "Ranged",
+      "tier": "A",
+      "exclusive": true,
+      "unlock_level": "Novitiate Exclusive",
+      "uses_faith": false,
+      "icon": "/assets/darktide-sister/icons/weapons/hand-flamer.webp",
+      "dump_stat": "Mobility (already ultra-snappy; prioritize Burn, Damage, Cloud Radius)",
+      "role": "Fast-Draw Horde & Burn Sidearm",
+      "best_blessings": [
+        "Blaze Away (+8% Strength per 10% mag spent, 5 stacks)",
+        "Overpressure (+5% Strength scaling with remaining ammo, 5 stacks) or Penetrating Flame (4 stacks of 1% Brittleness on direct hit, max 20)"
+      ],
+      "best_perks": "+25% Flak Armoured · +25% Unyielding (or Maniac)",
+      "horde_combo": "Primary Fire quick stagger puff to halt Ragers/Hounds, then braced Secondary stream into dense packs.",
+      "single_combo": "Toggle Weapon Special (aperture overcharge) to double ammo burn for maximum Burn stack rate and armor brittleness against Bosses.",
+      "official_notes": "Lightning-fast draw speed and reload compared to the Zealot's Purgation Flamer, trading magazine size for unmatched mobility.",
+      "all_blessings": [
+        "Blaze Away (+5–8% Strength per 10% mag spent, 5 stacks)",
+        "Overpressure (+2–5% Strength by remaining ammo, 5 stacks)",
+        "Penetrating Flame (1–4 stacks of 1% Brittleness on direct hit, max 20)",
+        "Everlasting Flame (Crits spend 2–5 ammo from reserve instead of tank)",
+        "Fan the Flames (Primary ignores 40–70% Stagger Res on Burning + 30–45% Impact)",
+        "Inspiring Barrage (+1–4% Toughness per 10% mag spent, 5 stacks)",
+        "Quickflame (+24–36% Reload Speed if empty)",
+        "Showstopper (14–20% Elite/Specialist explode on kill)",
+        "Run 'n' Gun (Hipfire while sprinting; +6–15% Close Damage while sprinting and -5% weapon spread at all times)"
+      ]
+    }
+  ],
+  "shared_weapons_summary": {
+    "melee": [
+      "Assault Chainsword",
+      "Assault Chainaxe",
+      "Heavy Eviscerator",
+      "Heavy Sword",
+      "Combat Axe",
+      "Tactical Axe",
+      "Shock Maul",
+      "Crusher"
+    ],
+    "ranged": [
+      "Infantry Autogun",
+      "Braced Autogun",
+      "Vigilant Autogun",
+      "Shredder Autopistol",
+      "Purgation Flamer",
+      "Combat Shotgun",
+      "Double-Barreled Shotgun",
+      "Huntsman's Shotgun",
+      "Stub Revolver"
+    ],
+    "restricted_note": "Sisters Novitiate cannot equip Boltgun or Bolt Pistol because they have not yet earned full Battle Sister status."
+  },
+  "builds": [
+    {
+      "id": "holy-knight-shield",
+      "name": "Holy Knight Aegis Tank",
+      "role": "Tank / Havoc Anchor",
+      "difficulty": "Havoc 40 · Auric Maelstrom",
+      "tier": "S",
+      "author_credit": "Core loadout verified via Mister E. (Dec 2026) & Patch 1.14.3",
+      "summary": "Blocks Crusher overheads and frontal gunfire while charging Heavy attacks, holding chokepoints and keeping the Strike Team unkillable.",
+      "melee": "Novitiate Blade and Shield (Hallowed Mk Ia)",
+      "melee_icon": "/assets/darktide-sister/icons/weapons/novitiate-blade-shield.webp",
+      "melee_dump": "Defences 60%",
+      "melee_blessings": "Execution + Shield Warfare (alt: Faith's Rebuke)",
+      "melee_perks": "+25% Flak Armoured · +25% Unarmoured",
+      "ranged": "Condemnor Stakethrower (Banisher Mk VII) or Meltagun",
+      "ranged_icon": "/assets/darktide-sister/icons/weapons/stakethrower.webp",
+      "ranged_blessings": "Puncture + Surgical (Stakethrower) / Overwhelming Fire + Quickflame (Meltagun)",
+      "ranged_perks": "+25% Carapace · +25% Unyielding",
+      "acts": [
+        { "name": "Shield of Aversion", "cost": 65, "icon": "/assets/darktide-sister/icons/acts/shield-of-aversion.webp" },
+        { "name": "Icon of Purity", "cost": 100, "icon": "/assets/darktide-sister/icons/acts/icon-of-purity.webp" }
+      ],
+      "keystone": "God Emperor's Beacon",
+      "keystone_icon": "/assets/darktide-sister/icons/keystones/god-emperors-beacon.webp",
+      "key_talents": [
+        "My Faith is Unbreakable (10 Faith blocks unblockable attacks; cap health hit at 75)",
+        "Accusing Oratory (double-tag to Stagger + Taunt 15s, -25% damage taken from taunted)",
+        "Hardened Warrior (Toughness DR scaling with Faith + regen on spending >=10 Faith)",
+        "Miraculous Resilience (-15% Faith Cost; lethal hit triggers 100% Faith last-stand)",
+        "Strength in Congregation (Coherency Toughness regen shared at 50% to team)"
+      ],
+      "curios": "1x +3 Stamina (420) + 2x +20% Health (400) — Perks: +4% Combat Ability Regen, +12% Revive Speed, +20% Gunner DR / +12% Stamina Regen",
+      "loop": [
+        "Activate Blessed Shield special before pushing into gunlines to double Shield Warfare strength and slash block cost.",
+        "Chain Heavy shield bashes (H1 > L1 > L2 on Mk Ia, or H1 > H2 > H3 on Mk IIb) to hit 25 Radiance stacks while automatically blocking frontal swings.",
+        "Double-tag Chaos Spawns or Crushers with Accusing Oratory (25 Faith) to pull aggro off your Psyker and Veteran.",
+        "Snap-turn toward teammates before pressing Shield of Aversion (65 Faith) so the 12.5m frontal prayer covers your whole squad."
+      ],
+      "alternatives": [
+        { "missing": "Stakethrower Mk VII", "swap": "Meltagun (Kantrael Mk Ib)", "tradeoff": "Faster Crusher/Boss deletion, loses long-range Sniper reach" },
+        { "missing": "Shield Warfare IV", "swap": "Faith's Rebuke IV", "tradeoff": "More stun safety on Perfect Block, slightly less bash damage" }
+      ],
+      "mistakes": [
+        "Casting Shield of Aversion facing away from teammates — the buff only projects in a 12.5m frontal cone.",
+        "Forgetting to refresh Blessed Shield before heavy pushes, losing the +100% Shield Warfare bonus."
+      ],
+      "frame": "/assets/darktide-sister/frames/shield-loadout-800.webp",
+      "frame_alt": "In-game loadout screen showing Novitiate Blade and Shield Mk Ia with Execution, Shield Warfare, Stakethrower Mk VII, and 400-420 Rating Curios"
+    },
+    {
+      "id": "burning-mace-bruiser",
+      "name": "Burning Mace Bruiser",
+      "role": "Frontline Bruiser / CC",
+      "difficulty": "Auric Damnation · Havoc",
+      "tier": "S",
+      "author_credit": "Core loadout verified via Mister E. (Dec 2026) & Patch 1.14.3",
+      "summary": "Sweeps through dense Rager and Mauler packs with infinite-cleave Unstoppable Force heavies, stacking up to 12 Burn while rebounding 30% Faith on every Shield prayer.",
+      "melee": "Mace of the Righteous (Sanctified Mk II)",
+      "melee_icon": "/assets/darktide-sister/icons/weapons/mace-of-the-righteous.webp",
+      "melee_dump": "Defences 60%",
+      "melee_blessings": "Execution + Unstoppable Force",
+      "melee_perks": "+25% Flak Armoured · +25% Carapace Armoured",
+      "ranged": "Condemnor Stakethrower (or Ministorum Hand Flamer for full Burn)",
+      "ranged_icon": "/assets/darktide-sister/icons/weapons/hand-flamer.webp",
+      "ranged_blessings": "Puncture + Surgical (Stakethrower) / Blaze Away + Overpressure (Hand Flamer)",
+      "ranged_perks": "+25% Carapace · +25% Unyielding",
+      "acts": [
+        { "name": "Shield of Aversion", "cost": 65, "icon": "/assets/darktide-sister/icons/acts/shield-of-aversion.webp" },
+        { "name": "Sanctification Grenade", "cost": 35, "icon": "/assets/darktide-sister/icons/acts/sanctification-grenade.webp" }
+      ],
+      "keystone": "God Emperor's Beacon",
+      "keystone_icon": "/assets/darktide-sister/icons/keystones/god-emperors-beacon.webp",
+      "key_talents": [
+        "Shield of Aversion + Unshakable Faith (reimburses up to 30% Faith when protected allies take damage)",
+        "Lethal Proximity (+15% Ranged Damage and +10% Melee Damage within 12.5m)",
+        "Sanctified Protection & Sanctified Restoration (Toughness DR and regen around Burning/Sanctified foes)",
+        "Hardened Warrior + Conduit of His Will (Attack Speed & Move Speed when spending >=10 Faith)",
+        "Miraculous Resilience (-15% Faith Cost + Faith last-stand)"
+      ],
+      "curios": "3x +20% Health (400) — Perks: +4% Combat Ability Regen, +12% Ally Revive Speed, +20% Gunner DR",
+      "loop": [
+        "Open with H1 > H2 heavy sweeps to fill the 3-segment Ardour meter quickly; once glowing, every sweep applies Burn stacks that inherit Execution's +20% staggered damage.",
+        "When closing on gunner nests, tap Weapon Special (1/3 Ardour) to drop a Purifying Incense smoke cloud that breaks enemy gunfire.",
+        "Cast Shield of Aversion when wading into fire, gas, or gunfire so Unshakable Faith refunds Faith and triggers a 20% speed/stun-immune push.",
+        "At 25 Radiance stacks, spend Faith on Shield or Sanctification Grenade to detonate God Emperor's Beacon (+50% Impact and +50% Cleave for 8s)."
+      ],
+      "alternatives": [
+        { "missing": "Unstoppable Force IV", "swap": "Burning Persecution IV", "tradeoff": "Adds up to 20% Brittleness vs Crushers, less unlimited horde cleave" },
+        { "missing": "Triple Health Curios", "swap": "2x +17% Toughness + 1x +20% Health", "tradeoff": "Higher Toughness cushion, smaller raw HP pool for Unshakable Faith tanking" }
+      ],
+      "mistakes": [
+        "Dumping Capacity on the Mace — Capacity governs your Ardour smoke charges; dump Defences to 60% instead.",
+        "Holding onto 25 Radiance stacks without spending Faith; spend >=15 Faith immediately to trigger the stagger shockwave."
+      ],
+      "frame": "/assets/darktide-sister/frames/mace-loadout-800.webp",
+      "frame_alt": "In-game loadout screen showing Mace of the Righteous Mk II with Execution and Unstoppable Force, Stakethrower Mk VII, and triple 400 Rating Health Curios"
+    },
+    {
+      "id": "eviscerator-auto-chastise",
+      "name": "Penitent Eviscerator Auto-Chastise",
+      "role": "Melee DPS / Boss Shredder",
+      "difficulty": "Havoc 40 · Auric Maelstrom",
+      "tier": "S",
+      "author_credit": "Core loadout verified via Vitiate & Zino145 (Dec 2026) & Patch 1.14.3",
+      "summary": "Turns your Faith bar into a 25% damage-absorption shield while chaining high-cleave Eviscerator sweeps and Meltagun boss deletes.",
+      "melee": "Penitent Eviscerator (Gloriana Mk III)",
+      "melee_icon": "/assets/darktide-sister/icons/weapons/penitent-eviscerator.webp",
+      "melee_dump": "Mobility 60%",
+      "melee_blessings": "Rampage + Shred (alt: Momentum for extra Toughness sustain)",
+      "melee_perks": "+25% Flak Armoured · +25% Carapace Armoured",
+      "ranged": "Meltagun (Kantrael Mk Ib)",
+      "ranged_icon": "/assets/darktide-sister/icons/weapons/meltagun.webp",
+      "ranged_blessings": "Overwhelming Fire + Quickflame",
+      "ranged_perks": "+25% Carapace · +25% Unyielding",
+      "acts": [
+        { "name": "Neural Whip", "cost": 20, "icon": "/assets/darktide-sister/icons/acts/neural-whip.webp" },
+        { "name": "Sanctification Grenade", "cost": 35, "icon": "/assets/darktide-sister/icons/acts/sanctification-grenade.webp" }
+      ],
+      "keystone": "Auto-Chastise",
+      "keystone_icon": "/assets/darktide-sister/icons/keystones/auto-chastise.webp",
+      "key_talents": [
+        "Auto-Chastise + Catechism of Repulsion (5% Toughness per kill at >=8 stacks)",
+        "Resolute (up to +15% Damage by Current Faith, up to +15% Damage Resistance by Missing Faith)",
+        "Conduit of His Will (Attack Speed + Move Speed on spending >=10 Faith)",
+        "Press the Advantage (Melee Rending on Melee Weakspot Hit)",
+        "Miraculous Resilience (-15% Faith Cost + 100% Faith lethal-hit save)"
+      ],
+      "curios": "2x +17% Toughness + 1x +20% Health (or +3 Stamina) — Perks: +4% Combat Ability Regen, +20% Gunner DR, +5% Toughness",
+      "loop": [
+        "Stay in melee with Penitent Eviscerator (H1 > H2 for hordes, L1 > L2 or charged Special for Ragers/Maulers) so Auto-Chastise stays at 12 stacks (+12% Melee Strength) and Faith continues generating.",
+        "Only swap to Meltagun for short, decisive braced bursts into Crushers, Bulwarks, and Monstrosities — then immediately swap back to melee because wielding a ranged weapon stops Faith generation under Auto-Chastise.",
+        "Tap Neural Whip (20 Faith) to trigger Conduit of His Will attack speed or stun pack elites without draining your Faith buffer.",
+        "Use Sanctification Grenade on fresh Chaos Spawns or Plague Ogryns to peel 2.5% current HP/sec while you saw them down."
+      ],
+      "alternatives": [
+        { "missing": "Meltagun (below Lv 18)", "swap": "Ministorum Hand Flamer or Combat Shotgun", "tradeoff": "Less instant Carapace burst, smoother early ammo economy" },
+        { "missing": "Penitent Eviscerator", "swap": "Novitiate Blade (Precognition + Hallowed Blade)", "tradeoff": "Higher mobility and heavy-charge blocks, narrower horde cleave" }
+      ],
+      "mistakes": [
+        "Walking around with your Meltagun out — Auto-Chastise completely stops Faith generation while wielding a ranged weapon.",
+        "Dumping Faith to 0 on expensive Acts; Auto-Chastise needs spare Faith in the tank to absorb 25% of incoming hits."
+      ],
+      "frame": "/assets/darktide-sister/frames/eviscerator-havoc40-800.webp",
+      "frame_alt": "Havoc 40 gameplay frame showing Penitent Eviscerator Mk III engaging a Blight-Marked Chaos Spawn with Auto-Chastise buffs and Faith HUD active"
+    },
+    {
+      "id": "iconic-relic-support",
+      "name": "Iconic Relic Support (Shot Caller)",
+      "role": "Team Support / Golden Toughness",
+      "difficulty": "Havoc 40 · Coordinated Squads",
+      "tier": "A",
+      "author_credit": "Core loadout verified via Mister E. & Cheese (Dec 2026) & Patch 1.14.3",
+      "summary": "Maintains +100 Golden Toughness via Icon of Purity, toggles +10% team Strength or +15% Toughness DR with Sainted Reliquae, and snipes specials with blessed Stakethrower bolts.",
+      "melee": "Penitent Eviscerator Mk III or Novitiate Blade",
+      "melee_icon": "/assets/darktide-sister/icons/weapons/novitiate-blade.webp",
+      "melee_dump": "Mobility 60% (Eviscerator) / Cleave Damage (Blade)",
+      "melee_blessings": "Rampage + Shred (Eviscerator) / Precognition + Hallowed Blade (Blade)",
+      "melee_perks": "+25% Flak Armoured · +25% Carapace Armoured",
+      "ranged": "Condemnor Stakethrower (Banisher Mk VII)",
+      "ranged_icon": "/assets/darktide-sister/icons/weapons/stakethrower.webp",
+      "ranged_blessings": "Puncture + Surgical",
+      "ranged_perks": "+25% Carapace · +25% Unyielding",
+      "acts": [
+        { "name": "Icon of Purity", "cost": 100, "icon": "/assets/darktide-sister/icons/acts/icon-of-purity.webp" },
+        { "name": "Neural Whip", "cost": 20, "icon": "/assets/darktide-sister/icons/acts/neural-whip.webp" }
+      ],
+      "keystone": "Sainted Reliquae",
+      "keystone_icon": "/assets/darktide-sister/icons/keystones/sainted-reliquae.webp",
+      "key_talents": [
+        "Path of the Reliquarius (+50 Maximum Faith -> 150 pool for double-casting)",
+        "Inspiring Piety (using an Act grants Damage + Move Speed to Coherency allies for 10s)",
+        "Apostate Execution (Elite/Specialist ranged kills boost Faith Regeneration)",
+        "Icon of Purity Boss-debuff + Stagger subnodes",
+        "Strength in Congregation + Unkillable (25 Faith + 6s Unkillable on revives)"
+      ],
+      "curios": "2x +17% Toughness + 1x +20% Health — Perks: +4% Combat Ability Regen, +12% Revive Speed, +20% Gunner DR",
+      "loop": [
+        "Plant Icon of Purity (100 Faith) in open sightlines before a boss or horde wave so every ally receives +10 Toughness/1.2s up to +100 Golden Toughness for 30 seconds.",
+        "Slot Icon of Purity in Primary (Attack Mode: +10% team Strength) and Neural Whip in Secondary (Defence Mode: +20% Stamina Regen & +15% Toughness DR) so you can toggle stances on demand.",
+        "Pick off Snipers, Trappers, and Gunners with blessed Stakethrower shots to trigger Apostate Execution Faith regen.",
+        "If running a pub squad that takes frequent downs, swap Neural Whip for Chirurgeon's Tools (75 Faith) for instant dash revives."
+      ],
+      "alternatives": [
+        { "missing": "Neural Whip (want pure medic)", "swap": "Chirurgeon's Tools (75 Faith)", "tradeoff": "Instant ranged dash revives + 100 Gilded Health, heavier Faith cost" },
+        { "missing": "Stakethrower Mk VII", "swap": "Meltagun (Kantrael Mk Ib)", "tradeoff": "Higher boss burst, weaker long-range Apostate Execution triggers" }
+      ],
+      "mistakes": [
+        "Planting Icon of Purity behind pillars or doorways — any wall breaks line of sight and immediately decays the Golden Toughness buff.",
+        "Putting your defensive Act in the Primary slot with Sainted Reliquae, which triggers Attack Mode instead of Defence Mode."
+      ],
+      "frame": "/assets/darktide-sister/frames/acts-rose-window-icon-800.webp",
+      "frame_alt": "In-game Sisters Novitiate Acts of Faith rose window showing Icon of Purity tooltip (10 Toughness every 1.2s, +100 Golden Toughness, 30s duration, 100 Faith)"
+    }
+  ],
+  "personalities": [
+    {
+      "name": "The Saint",
+      "actor": "Libby Alexandra-Cooper",
+      "tone": "Confident, strict, and commanding",
+      "lore": "Marked for great things by her Sister Superior; brings unflagging Imperial Creed leadership into squad banter."
+    },
+    {
+      "name": "The Soldier",
+      "actor": "Jasmine Sumner",
+      "tone": "Tactical, blunt, and firepower-first",
+      "lore": "Treats Atoma as a set of tactical problems solved with disciplined flame and steel."
+    },
+    {
+      "name": "The Martyr",
+      "actor": "Millicent Wong",
+      "tone": "Intense, fearless, and prophetic",
+      "lore": "Driven by visions of Saint Messelina and her own death while carefully hiding her private doubts."
+    },
+    {
+      "name": "The Survivor",
+      "actor": "Polly Frame",
+      "tone": "Hardened, blunt, and battle-weary",
+      "lore": "Recruited from a bleak upbringing and disliked by her Sister Superior, leaving her a veteran Novitiate."
+    }
+  ],
+  "leveling_stages": [
+    {
+      "stage": "Levels 1–10 (Starter Faith Loop)",
+      "weapons": "Starter Novitiate Blade or Mace of the Righteous + Infantry Autogun / Stakethrower",
+      "acts": "Exactor starter: Neural Whip (20) + Sanctification Grenade (35)",
+      "priorities": "Skip the base campaign if prompted and queue Battle for Tertium campaign-filtered missions (community-reported ~75–80% bonus XP). Equip +10% XP Curio at Level 8."
+    },
+    {
+      "stage": "Levels 11–18 (Keystone & Meltagun Unlock)",
+      "weapons": "Novitiate Blade and Shield (for safety) or Penitent Eviscerator + unlock Meltagun at Level 18",
+      "acts": "Swap into Shield of Aversion (65) + Sanctification Grenade (35) or Icon of Purity (100)",
+      "priorities": "Novitiate Keystones sit higher in the tree than other classes — rush God Emperor's Beacon (safest) or Auto-Chastise early. Slot second +10% XP Curio at Level 16."
+    },
+    {
+      "stage": "Levels 19–30 (Heresy/Damnation & Mastery)",
+      "weapons": "Target 80/80/80/80/60 dump-stat rolls (Defences 60 on Mace/Shield, Mobility 60 on Eviscerator/Stakethrower)",
+      "acts": "Finalize your endgame duo + Miraculous Resilience (-15% Faith Cost)",
+      "priorities": "Slot third +10% XP Curio at Level 24. Spend spare Ordo Dockets + Plasteel buying white bases at Brunt, consecrating to Green, and sacrificing at Hadron to fast-track Weapon Mastery."
+    }
+  ],
+  "crash_symptoms": [
+    {
+      "symptom": "DXGI_ERROR_DEVICE_REMOVED / 0x887a0005 crash on Nvidia RTX 50-series GPU when loading a Sister Novitiate",
+      "cause": "Shader conflict on the Sisters Novitiate model introduced at Patch 1.14.0 with newer Nvidia drivers",
+      "status": "Fixed in Hotfix 1.14.1 (Dec 8, 2026)",
+      "fix": "Update Darktide to Hotfix 1.14.3+ and verify files. Community-reported workaround if an outdated build or shader cache still crashes: open Settings -> Interface, enable 'Show Faith Bar at Crosshair', and clear your GPU shader cache."
+    },
+    {
+      "symptom": "Instant crash when throwing Sanctification Grenade or triggering Blight Mark Life Steal",
+      "cause": "Sanctification Grenade & Life Steal VFX crash bug",
+      "status": "Fixed in Hotfix 1.14.3 (Dec 15, 2026)",
+      "fix": "Confirm your game client is patched to 1.14.3 or later; Steam/Console auto-updates resolve this directly."
+    },
+    {
+      "symptom": "Client crash when equipping 'Expert Duellist' talent or placing Icon of Purity",
+      "cause": "Talent hook & Icon of Purity client effect crash",
+      "status": "Expert Duellist fixed / Icon of Purity tentative fix in Hotfix 1.14.2 (Dec 10, 2026)",
+      "fix": "Update to 1.14.3+. Because Icon of Purity only received a tentative fix in 1.14.2, if it still crashes on an older loadout preset, reset the talent tree and re-select your Acts cleanly."
+    },
+    {
+      "symptom": "Instant crash to desktop on launch or when opening Sisters Novitiate Talents / Loadout with mods",
+      "cause": "Outdated Darktide Mod Framework (dmf) or UI HUD mods broken by Patch 1.14.0's new Faith bar and 8th class schema",
+      "status": "User-side mod conflict",
+      "fix": "Run toggle_darktide_mods.bat to disable all mods, update Darktide Mod Loader + dmf to 1.14-compatible releases, and re-enable mods one by one."
+    },
+    {
+      "symptom": "AMD Radeon RX 7000-series GPU driver timeout / freeze mid-mission",
+      "cause": "Known AMD driver regression initially confirmed in Adrenalin 26.10.1 and still affecting subsequent releases (26.11.2 was the latest release noted in Hotfix 1.14.3)",
+      "status": "Active Known Issue (as of Dec 15, 2026)",
+      "fix": "Only if experiencing RX 7000 driver timeouts/hangs: per Fatshark & AMD PA-370 guidance, roll back AMD Adrenalin drivers to version 26.8.1 until AMD releases a fixed driver."
+    },
+    {
+      "symptom": "Crash when firing the Meltagun or loading inside the Valkyrie",
+      "cause": "Launch-week Meltagun projectile & Valkyrie mission-load crash bugs",
+      "status": "Fixed in Hotfix 1.14.1 & 1.14.2",
+      "fix": "Verify integrity of game files in Steam (Properties -> Installed Files -> Verify) after updating to 1.14.3."
+    }
+  ],
+  "latest_updates": [
+    {
+      "date": "2026-12-15",
+      "title": "Hotfix 1.14.3: Novitiate Blade & Shield Flak Buff + Sanctification Crash Fix",
+      "summary": "Light Vanguard 1st-target Flak modifier doubled from 0.3 to 0.6 on Novitiate Blade and Novitiate Blade & Shield; Sanctification Grenade crash fixed.",
+      "href": "/darktide-sister/crash-fix/"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Hotfix 1.14.2 & Personalities Highlight",
+      "summary": "Fixed Expert Duellist crash, Valkyrie load crash, and tentative Icon of Purity client crash; confirmed all 4 Novitiate voice actors.",
+      "href": "/darktide-sister/leveling-guide/#personalities"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Hotfix 1.14.1: RTX 5000 Shader Crash & Meltagun Fixes",
+      "summary": "Patched Nvidia RTX 5000 shader crash, Meltagun shooting crash, Stakethrower zoom rapid-fire exploit, and Uncorruptable over-heal.",
+      "href": "/darktide-sister/crash-fix/"
+    }
+  ],
+  "home_faqs": [
+    {
+      "q": "How much does the Darktide Sisters Novitiate DLC cost, and is Deluxe worth it?",
+      "a": "On Steam (US), the Sisters Novitiate Class costs $11.99, the Deluxe Edition costs $18.99, and the separate Cosmetic Upgrade costs $7.99. Deluxe adds only cosmetics (Deluxe Outfit, Cherub Backpack, 6 weapon skins, and portrait frame) with zero gameplay stats, while saving $1 if you want the Cherub backpack.",
+      "link_href": "/darktide-sister/#editions",
+      "link_label": "Compare all DLC editions"
+    },
+    {
+      "q": "Is the Meltagun free or locked behind the Sisters Novitiate DLC?",
+      "a": "The Meltagun is completely free for all Darktide owners as part of Patch 1.14.0. Sisters Novitiate players unlock it at Trust Level 18, and Veteran players unlock it at Trust Level 25 without buying the DLC.",
+      "link_href": "/darktide-sister/weapons-tier-list/#weapon-meltagun",
+      "link_label": "See Meltagun Blessings & Perks"
+    },
+    {
+      "q": "Which Doctrine should I pick at Sisters Novitiate character creation?",
+      "a": "Pick Exactor for the smoothest Level 1–15 leveling (starts with low-cost 20-Faith Neural Whip and 35-Faith Sanctification Grenade). Your Doctrine choice is never locked — you can freely swap to any of the six Acts of Faith in the talent tree right from Level 1.",
+      "link_href": "/darktide-sister/acts-of-faith-talents/#doctrines",
+      "link_label": "Compare all 3 Doctrines"
+    },
+    {
+      "q": "Can the Sisters Novitiate use a Boltgun or Bolt Pistol?",
+      "a": "No. In Warhammer 40,000 lore and Fatshark's official weapon pool, Novitiates have not yet earned full Battle Sister status and are restricted from Boltgun and Bolt Pistol weapons. They instead gain six exclusive Adepta Sororitas weapons plus the shared Meltagun.",
+      "link_href": "/darktide-sister/weapons-tier-list/",
+      "link_label": "Browse full weapon roster"
+    },
+    {
+      "q": "What is the best Darktide Sister build for Havoc 40 right now?",
+      "a": "For tanking and team safety, run Holy Knight Aegis (Novitiate Blade and Shield Mk Ia with Execution + Shield Warfare, God Emperor's Beacon, and Shield of Aversion + Icon of Purity). For pure melee DPS and boss deletion, run Penitent Eviscerator Mk III + Meltagun with Auto-Chastise.",
+      "link_href": "/darktide-sister/best-builds/",
+      "link_label": "Open all 4 complete builds"
+    },
+    {
+      "q": "How does Sanctification work with Zealot teammates?",
+      "a": "Sanctification deals 2.5% of the target's current health per second (capped at 200 damage per tick, stacking up to 20 times for duration) and officially counts as Burning. That triggers Zealot burn synergies like Purifying Hatred, while the Novitiate's Stirring Rhetoric aura stacks with Zealot's Restoring Faith.",
+      "link_href": "/darktide-sister/acts-of-faith-talents/#sanctification",
+      "link_label": "Read Sanctification & Faith rules"
+    }
+  ]
+}

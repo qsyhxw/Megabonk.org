@@ -64,6 +64,7 @@ GAMES = {
     'dead-by-daylight': {'dirs': ['dead-by-daylight/', 'assets/dead-by-daylight/'], 'files': ['data/dead-by-daylight-', 'tests/test_dead_by_daylight_codes.py'], 'scripts': ['build_dead_by_daylight.py']},
     'delve-survivors-a-dungeon-roguelike': {'dirs': ['delve-survivors-a-dungeon-roguelike/', 'assets/delve-survivors-a-dungeon-roguelike/'], 'files': ['data/delve-survivors-a-dungeon-roguelike-'], 'scripts': ['build_delve_survivors.py']},
     'dead-island-2': {'dirs': ['dead-island-2/', 'assets/dead-island-2/'], 'files': ['data/dead-island-2-'], 'scripts': ['build_dead_island_2.py']},
+    'darktide-sister': {'dirs': ['darktide-sister/', 'assets/darktide-sister/'], 'files': ['data/darktide-sister-'], 'scripts': ['build_darktide_sister.py']},
 }
 
 _SCRIPT_RE = re.compile(r'scripts/([A-Za-z0-9_]+\.py)')

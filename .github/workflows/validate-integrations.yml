@@ -228,6 +228,15 @@ jobs:
           python scripts/register_page.py . dead-island-2 --check
           python scripts/content_gate.py --theme . dead-island-2
           python scripts/content_gate.py . dead-island-2/index.html dead-island-2/character-tier-list/index.html dead-island-2/best-builds/index.html dead-island-2/legendary-weapons/index.html dead-island-2/push-on-to-the-other-survivors/index.html dead-island-2/new-game-plus-revenants/index.html
+      - name: Rebuild Darktide Sister guides
+        id: s29h
+        if: always()
+        run: |
+          python scripts/build_darktide_sister.py --as-of-updated
+          git diff --ignore-cr-at-eol --exit-code -- darktide-sister/ data/darktide-sister-data.json data/darktide-sister-pages.json data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . darktide-sister --check
+          python scripts/content_gate.py --theme . darktide-sister
+          python scripts/content_gate.py . darktide-sister/index.html darktide-sister/best-builds/index.html darktide-sister/weapons-tier-list/index.html darktide-sister/acts-of-faith-talents/index.html darktide-sister/leveling-guide/index.html darktide-sister/crash-fix/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()
