@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 P = '/survivor-ace/'
 BASE = 'https://megabonk.org'
 ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
-UPDATED = '2026-12-04'
+UPDATED = '2026-12-21'
 PATHS = {
     'en': P + 'codes/',
     'zh-Hant': P + 'zh-hant/codes/',
@@ -89,9 +89,9 @@ def codes(lang):
         h1 = 'Survivor: Ace Gift Codes & How to Redeem'
         title = 'Survivor: Ace Codes (Dec 2026) — Gift Codes & How to Redeem'
         desc = 'Active and expired Survivor: Ace gift codes checked Dec 4, 2026, plus the official Discord Takeoff Pack and step-by-step redemption instructions.'
-        answer = 'Twelve general and region-tagged Survivor: Ace codes (including ACETW66, ACEJP000, KRGIFT00, ACEWIN26, GOODACE and ACE666) have no listed expiry date as of Dec 4, 2026. Open the top-left menu, tap Settings → Gift Code, paste the uppercase code, and claim rewards from your in-game mailbox. November limited codes (FLY185, BLESSU, ACEWIN, TRICKY) have passed their deadlines.'
+        answer = 'Twelve general and region-tagged Survivor: Ace codes (including ACETW66, ACEJP000, KRGIFT00, ACEWIN26, GOODACE and ACE666) have no listed expiry date as of Dec 21, 2026 (checked alongside the v1.7.0 Snow Expedition release). Open the top-left menu, tap Settings → Gift Code, paste the uppercase code, and claim rewards from your in-game mailbox. November limited codes (FLY185, BLESSU, ACEWIN, TRICKY) have passed their deadlines.'
         rows = [[f'<code>{c}</code>', tag, en_r, 'No listed expiry'] for c, tag, en_r, _, _ in ACTIVE_CODES]
-        active_html = '<p>Enter codes in uppercase with no trailing spaces. TW, JP and KR prefixes mark the regional campaign tag; depending on your server, cross-region codes may still work or return an invalid message. If a code includes Stamina, you can redeem it now and leave the mail unclaimed until you need energy.</p>'
+        active_html = '<p>Enter codes in uppercase with no trailing spaces. TW, JP and KR prefixes mark the regional campaign tag; depending on your server, cross-region codes may still work or return an invalid message. If a code includes Stamina, you can redeem it now and leave the mail unclaimed until you need energy. No separate universal gift code was published in the v1.7.0 store release notes (Android Dec 13 / iOS Dec 21, 2026); check in-game Snow Expedition notices and official Discord for limited event drops.</p>'
         active_html += table(['Code', 'Tag', 'Listed rewards', 'Status'], rows)
         discord_html = '<p>Beyond universal text codes, Gorilla Studio distributes single-use personal codes through the official Discord server (linked from the official website below). The <strong>Takeoff Pack</strong> gives <strong>Classic Keys ×5</strong> and <strong>Random Equipment Blueprints ×100</strong> via the server’s <code>#giftcode</code> channel.</p>'
         steps = [
@@ -103,7 +103,7 @@ def codes(lang):
         ]
         redeem_html = '<ol>' + ''.join(f'<li>{s}</li>' for s in steps) + '</ol><p>Elite Keys unlock use at the Elite Gear Box after clearing Stage 2.</p>'
         exp_rows = [[f'<code>{c}</code>', d] for c, d in EXPIRED_CODES]
-        exp_html = '<p>These limited-time codes have passed their posted UTC+8 or announcement deadlines as of Dec 4, 2026 and are kept here so you do not waste time retyping them:</p>' + table(['Expired code', 'Posted deadline'], exp_rows)
+        exp_html = '<p>These limited-time codes have passed their posted UTC+8 or announcement deadlines as of Dec 21, 2026 and are kept here so you do not waste time retyping them:</p>' + table(['Expired code', 'Posted deadline'], exp_rows)
         diff_html = '<p>Some published lists disagree on whether <code>ACETW66</code> drops Elite Keys ×2 or Chip Keys ×2, and whether <code>ACE666</code> grants 3,000 or 5,000 Gold. Check your mailbox item icon after redeeming—Chip Keys and Elite Keys open different chests.</p><ul><li><strong>Already claimed:</strong> Each code works once per account; check your mailbox history.</li><li><strong>Invalid code:</strong> Verify uppercase spelling, remove trailing spaces, and check whether the code is in the expired table above.</li><li><strong>Missing menu or reward:</strong> Confirm your app version and contact support via the Google Play listing.</li></ul>'
         which_html = f'<p>Survivor: Ace (<code>com.survivor.ace</code>, Gorilla Studio) is a separate aerial shooter from Survivor.io (<code>com.dxx.firenow</code>). Survivor.io web redemption pages and player-ID codes do not work here.</p><p>{ext("https://www.survivor-ace.com/", "Survivor: Ace official website")} · {ext("https://play.google.com/store/apps/details?hl=en&id=com.survivor.ace", "Google Play · App support")}</p>'
         parts = [
@@ -132,13 +132,13 @@ def codes(lang):
     title = '噠噠戰機禮包碼與輸入方法｜來源核對' if zh else 'ダダエースのギフトコード・入力方法と期限'
     desc = '整理噠噠戰機已報道禮包碼、輸入位置及來源期限，標出獎勵衝突與未實兌限制，避免混用噠噠特攻代碼。' if zh else 'ダダエースの掲載コード、入力手順、期限を整理。報酬の食い違いと未検証の範囲を示し、ダダサバイバーとの取り違えを防ぎます。'
     if zh:
-        answer = '截至 2026-12-04，未標註截止日的《噠噠戰機》（又常搜尋為達達戰機）禮包碼／兌換碼共有 12 組，包含 ACETW66、ACETW88、ACETW99、ACEJP000、ACEWIN26、GOODACE、ACE666 等。於主畫面左上選單 → 設定 → 禮包碼輸入大寫代碼，獎勵會寄到信箱。11 月限時碼 FLY185、BLESSU、ACEWIN、TRICKY 均已超過截止日。'
+        answer = '截至 2026-12-21（配合 v1.7.0「雪境探險」更新複核），未標註截止日的《噠噠戰機》（又常搜尋為達達戰機）禮包碼／兌換碼共有 12 組，包含 ACETW66、ACETW88、ACETW99、ACEJP000、ACEWIN26、GOODACE、ACE666 等。於主畫面左上選單 → 設定 → 禮包碼輸入大寫代碼，獎勵會寄到信箱。11 月限時碼 FLY185、BLESSU、ACEWIN、TRICKY 均已超過截止日。'
         rows = [[f'<code>{c}</code>', tag, zh_r, '未標期限'] for c, tag, _, zh_r, _ in ACTIVE_CODES]
-        body_codes = '<p>建議直接複製大寫序號並確認前後沒有空白。TW／JP／KR 為活動標記，實際是否跨服通用以帳號所屬伺服器為準。含體力的獎勵兌換後可先留在信箱，需要推圖時再領取。</p>'
+        body_codes = '<p>建議直接複製大寫序號並確認前後沒有空白。TW／JP／KR 為活動標記，實際是否跨服通用以帳號所屬伺服器為準。含體力的獎勵兌換後可先留在信箱，需要推圖時再領取。v1.7.0 雙商店更新日誌（Android 12/13、iOS 12/21）未另行附帶新的全服通用序號，活動限時碼仍以遊戲內公告與官方 Discord 為準。</p>'
         body_codes += table(['禮包碼／序號', '區域標記', '對應獎勵參考', '狀態'], rows)
         discord_body = '<p>除了通用序號，官方 Discord 伺服器的 <code>#giftcode</code> 頻道會發放一次性個人專屬序號（如啟航禮包 Takeoff Pack：經典密鑰×5、隨機裝備藍圖×100），可透過下方官網連結進入官方社群查詢最新公告。</p>'
         exp_rows = [[f'<code>{c}</code>', d, '已過期'] for c, d in EXPIRED_CODES]
-        expired = '<p>以下限時序號皆已超過公告截止時間（2026-12-04 核對），整理在此避免重複嘗試：</p>' + table(['已過期代碼', '公告截止時間', '狀態'], exp_rows)
+        expired = '<p>以下限時序號皆已超過公告截止時間（2026-12-21 複核），整理在此避免重複嘗試：</p>' + table(['已過期代碼', '公告截止時間', '狀態'], exp_rows)
         steps = [
             '完成新手教學進入遊戲大廳，點選左上方三橫線選單（或頭像）。',
             '開啟「設定」，點選「禮包碼」（Gift Code）。',
@@ -169,13 +169,13 @@ def codes(lang):
         related = f'<section class="related"><h2>站內相關攻略</h2><a href="{P}zh-hant/weapons-equipment/">噠噠戰機武器、裝備與僚機推薦 →</a><a href="{P}zh-hant/beginners-guide/">繁中新手攻略 →</a><a href="{P}codes/" lang="en">English Gift Codes →</a><a href="{P}ja/codes/" lang="ja">日本語ギフトコード →</a></section>'
         crumb = '禮包碼'
     else:
-        answer = '2026年12月4日時点で期限記載のないダダエース（サバイバーエース）のギフトコードは ACETW66・ACEJP000・KRGIFT00・ACEWIN26・GOODACE・ACE666 など全12種です。ホーム左上三本線 → 設定 → ギフトコード（コード引き換え）から大文字で入力し、メールで受け取ります。11月の期間限定コード（FLY185・BLESSU・ACEWIN・TRICKY）は期限切れです。'
+        answer = '2026年12月21日時点（Ver 1.7.0「雪原探検」配信にあわせ再確認）で期限記載のないダダエース（サバイバーエース）のギフトコードは ACETW66・ACEJP000・KRGIFT00・ACEWIN26・GOODACE・ACE666 など全12種です。ホーム左上三本線 → 設定 → ギフトコード（コード引き換え）から大文字で入力し、メールで受け取ります。11月の期間限定コード（FLY185・BLESSU・ACEWIN・TRICKY）は期限切れです。'
         rows = [[f'<code>{c}</code>', tag, ja_r, '期限記載なし'] for c, tag, _, _, ja_r in ACTIVE_CODES]
-        body_codes = '<p>大文字・小文字を区別するため、そのままコピーして前後の空白を除いて入力してください。TW・JP・KR は配布地域の目印で、サーバー条件により使えない場合があります。スタミナ付きコードは交換後にメールへ残しておくと消費タイミングを調整できます。</p>'
+        body_codes = '<p>大文字・小文字を区別するため、そのままコピーして前後の空白を除いて入力してください。TW・JP・KR は配布地域の目印で、サーバー条件により使えない場合があります。スタミナ付きコードは交換後にメールへ残しておくと消費タイミングを調整できます。Ver 1.7.0 のストア更新履歴（Google Play 12/13・App Store 12/21）には新しい共通コードの記載はなく、期間限定配布はゲーム内お知らせと公式 Discord を確認してください。</p>'
         body_codes += table(['ギフトコード', '地域目印', '報酬内容', '状態'], rows)
         discord_body = '<p>共通コード以外に、公式 Discord の <code>#giftcode</code> チャンネルで個人用1回限定コード（Takeoff Pack：クラシックキー×5、ランダム装備設計図×100 など）が配布されることがあります。最新告知は公式サイト記載の公式SNS・Discordで確認してください。</p>'
         exp_rows = [[f'<code>{c}</code>', d, '期限切れ'] for c, d in EXPIRED_CODES]
-        expired = '<p>以下の期間限定コードは2026年12月4日時点で期限を過ぎています（再入力の手間を省くため記録しています）：</p>' + table(['期限切れコード', '掲載期限', '状態'], exp_rows)
+        expired = '<p>以下の期間限定コードは2026年12月21日時点で期限を過ぎています（再入力の手間を省くため記録しています）：</p>' + table(['期限切れコード', '掲載期限', '状態'], exp_rows)
         steps = [
             'チュートリアルを進めてメイン画面（キャンペーン）を開く。',
             '左上の三本線メニュー（プロフィール下）をタップする。',
@@ -233,7 +233,7 @@ def build():
     about = (
         '<section><h2>Who these guides are for</h2><p>These are independent, unofficial guides to Survivor: Ace, the mobile aerial roguelike listed under Gorilla Studio on Google Play and the App Store. We are not Gorilla Studio, its publisher or its game support, and we cannot access or restore accounts.</p></section>'
         '<section><h2>Where the information comes from</h2><p>The game’s identity, platforms and price model come from its official website and store listing. Weapon evolutions, equipment tiers, unlock milestones and gift code deadlines are cross-checked across Japanese, Traditional Chinese and English guides and community wikis. When lists disagree on a reward or edition detail, the page notes the difference directly.</p></section>'
-        f'<section><h2>What was checked, and when</h2><p>Store listing, gift code deadlines, weapon/equipment tables and unlock milestones were last reviewed on December 4, 2026.</p></section>'
+        f'<section><h2>What was checked, and when</h2><p>Store listings (v1.7.0 on Google Play Dec 13, 2026 and App Store Dec 21, 2026), gift code deadlines, weapon/equipment tables and unlock milestones were last reviewed on December 21, 2026.</p></section>'
         f'<section><h2>What this section covers</h2><ul><li><a href="{P}">Survivor: Ace hub</a>: overview, first-run loop and quick links.</li><li><a href="{P}codes/">English gift codes</a>, <a href="{P}zh-hant/codes/" lang="zh-Hant">繁中禮包碼</a> and <a href="{P}ja/codes/" lang="ja">日本語・コード</a>: active and expired codes with redemption steps.</li><li><a href="{P}zh-hant/weapons-equipment/" lang="zh-Hant">繁中武器、裝備與僚機推薦</a> and <a href="{P}ja/weapons-equipment/" lang="ja">日本語・最強武器・装備</a>: weapon evolutions, S-tier gear and unlock milestones.</li><li><a href="{P}zh-hant/beginners-guide/" lang="zh-Hant">繁中新手攻略</a> and <a href="{P}ja/beginners-guide/" lang="ja">日本語・序盤攻略</a>: beginner routing and progression basics.</li></ul></section>'
         f'<section><h2>Corrections</h2><p>Found an expired code, a weapon detail that changed in a new patch or a translation mistake? Tell us on the <a href="{P}contact/">contact page</a> and include the page URL and your region.</p></section>'
     )

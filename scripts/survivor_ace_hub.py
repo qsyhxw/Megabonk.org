@@ -6,11 +6,11 @@ A = '/assets/survivor-ace/'
 JP = P + 'ja/beginners-guide/'
 JP_W = P + 'ja/weapons-equipment/'
 ZH_W = P + 'zh-hant/weapons-equipment/'
-UPDATED = '2026-12-04'
+UPDATED = '2026-12-21'
 
 
 def hub(shell):
-    intro = f'''<header class="hub-hero" id="guide"><div class="wrap hero-grid"><div class="hero-copy"><span class="tag">Unofficial fan guide</span><h1>Survivor: Ace<br>Guides</h1><p class="lead">Fly, dodge and build your next attempt. Survivor: Ace is Gorilla Studio’s mobile aerial roguelike, also called 噠噠戰機, ダダエース and 탕탕 에이스. It is a separate game from Survivor.io.</p><ul class="status-row" aria-label="Game status"><li>iOS &amp; Android</li><li>Free · ads &amp; purchases</li><li>Gorilla Studio</li><li class="flag">Updated Dec 4, 2026</li></ul><div class="actions"><a class="button" href="{P}codes/">Gift codes (Dec 2026) →</a><a class="button secondary" href="#start">First-run checklist ↓</a></div></div><figure class="hero-art"><img src="{A}images/ace-en-800.webp" srcset="{A}images/ace-en-800.webp 800w, {A}images/ace-en-1080.webp 1080w" sizes="(max-width:900px) 100vw, 460px" width="800" height="1731" fetchpriority="high" alt="Survivor: Ace combat screen: a purple fighter with a cowboy-hat cat pilot fires yellow shots at green bird enemies and red gunships"></figure></div></header>'''
+    intro = f'''<header class="hub-hero" id="guide"><div class="wrap hero-grid"><div class="hero-copy"><span class="tag">Unofficial fan guide</span><h1>Survivor: Ace<br>Guides</h1><p class="lead">Fly, dodge and build your next attempt. Survivor: Ace is Gorilla Studio’s mobile aerial roguelike, also called 噠噠戰機, ダダエース and 탕탕 에이스. It is a separate game from Survivor.io.</p><ul class="status-row" aria-label="Game status"><li>iOS &amp; Android</li><li>Free · ads &amp; purchases</li><li>Gorilla Studio</li><li class="flag">v1.7.0 · Updated Dec 21, 2026</li></ul><div class="actions"><a class="button" href="{P}codes/">Gift codes (Dec 2026) →</a><a class="button secondary" href="#start">First-run checklist ↓</a></div></div><figure class="hero-art"><img src="{A}images/ace-en-800.webp" srcset="{A}images/ace-en-800.webp 800w, {A}images/ace-en-1080.webp 1080w" sizes="(max-width:900px) 100vw, 460px" width="800" height="1731" fetchpriority="high" alt="Survivor: Ace combat screen: a purple fighter with a cowboy-hat cat pilot fires yellow shots at green bird enemies and red gunships"></figure></div></header>'''
 
     start = f'''<p>Download the mobile client from {ext('https://www.survivor-ace.com/', 'Survivor: Ace official website')}. Confirm the title before following guides written for Survivor.io.</p><ol><li><strong>Move first.</strong> Drag anywhere on screen to dodge enemy fire while your aircraft shoots automatically.</li><li><strong>Focus 1–2 main weapons.</strong> Unlike Survivor.io, weapons trigger a branching breakthrough by picking the same weapon repeatedly rather than pairing a separate passive.</li><li><strong>Check enemy element icons.</strong> Hitting an enemy weakness grants +30% damage, while hitting resistance cuts damage by 60%.</li></ol><figure class="diagram"><img src="{A}flight-loop.svg" width="1200" height="630" alt="Three decisions: dodge, choose an offered upgrade, then prepare the next attempt" loading="lazy"><figcaption>Original editorial diagram of the decision loop. Not game footage.</figcaption></figure><p><a href="{JP}" lang="ja">日本語：序盤の進め方と武器選び →</a> · <a href="{P}zh-hant/beginners-guide/" lang="zh-Hant">繁中新手攻略 →</a></p>'''
 
@@ -84,15 +84,24 @@ def hub(shell):
         ('Is Survivor: Ace the same game as Survivor.io?', 'No. Survivor: Ace is a separate mobile aerial roguelike from Gorilla Studio. Codes, player IDs and redemption steps written for Survivor.io do not carry over, so check the Android package name com.survivor.ace before following an older guide.'),
         ('Is Survivor: Ace free, and which platforms is it on?', 'Yes. Survivor: Ace is free to download on iOS (App Store) and Android (Google Play) with optional ads and in-app purchases.'),
         ('Where do I enter gift codes in Survivor: Ace?', 'Open the main lobby’s top-left menu, tap Settings, select Gift Code, paste the uppercase code, and claim rewards in your in-game mailbox. Full steps are on our <a href="/survivor-ace/codes/">English codes page</a>, <a href="/survivor-ace/zh-hant/codes/" lang="zh-Hant">繁中禮包碼</a> and <a href="/survivor-ace/ja/codes/" lang="ja">日本語・コード</a>.'),
-        ('Do the listed Survivor: Ace codes still work?', 'Twelve general and regional-tag codes (such as ACETW66, ACEJP000, ACEWIN26, GOODACE and ACE666) have no posted expiry date as of Dec 4, 2026. Limited-time codes from October and November—including FLY185, BLESSU, ACEWIN, TRICKY, DAY777 and ACE777—have passed their deadlines.'),
+        ('Do the listed Survivor: Ace codes still work?', 'Twelve general and regional-tag codes (such as ACETW66, ACEJP000, ACEWIN26, GOODACE and ACE666) have no posted expiry date as of Dec 21, 2026 (checked alongside the v1.7.0 update). Limited-time codes from October and November—including FLY185, BLESSU, ACEWIN, TRICKY, DAY777 and ACE777—have passed their deadlines.'),
         ('Which weapon should I pick first in Survivor: Ace?', 'Start with long-range or reliable crowd-clear weapons such as Rapid-Fire Cannon, Explosive Missile, Magnet Storm or Energy Blade, and focus upgrades on 1–2 main weapons to trigger their branching breakthroughs early.'),
         ('Should I upgrade my current weapon or take a new attack?', 'Upgrade your main weapon first. Because Survivor: Ace triggers weapon breakthroughs by picking the same weapon repeatedly rather than pairing a separate passive, focusing 1–2 weapons scales much faster than filling every slot with low-level picks.'),
         ('Are in-run upgrades and equipment the same decision?', 'No. In-run drafts only affect the current sortie, while equipment (unlocked after Chapter 1), Parts (Chapter 20) and Drones (Chapter 24) provide permanent stats and passives between runs.'),
         ('Is there a Traditional Chinese or Japanese guide?', 'Yes. We maintain beginner guides, weapon &amp; equipment guides, and code lists in both <a href="/survivor-ace/zh-hant/beginners-guide/" lang="zh-Hant">繁體中文</a> and <a href="/survivor-ace/ja/beginners-guide/" lang="ja">日本語</a>.'),
         ('Does Survivor: Ace have co-op or multiplayer?', 'Survivor: Ace is primarily a single-player stage-clearing mobile game with social features such as Guilds and events rather than real-time co-op campaign stages.'),
     ]
+    patch_170 = (
+        '<p>Both mobile storefronts list <strong>Survivor: Ace v1.7.0</strong> (Google Play updated Dec 13, 2026; App Store tw/jp/sg/us released Dec 21, 2026). Official App Store release notes summarize the patch as:</p>'
+        '<ul>'
+        '<li><strong>Snow Expedition limited-time event:</strong> New frozen-realm exploration event (雪境探險 / 雪原探検).</li>'
+        '<li><strong>New roster additions:</strong> 3 new weapons and 3 new Pilots added to the game.</li>'
+        '<li><strong>Performance &amp; device fixes:</strong> Battle performance optimization to reduce in-run lag, improved UI adaptation for iPhone Duo and other foldable phones, plus general bug fixes.</li>'
+        '</ul>'
+        '<p>The store changelog does not publish individual stat tables or breakthrough branches for the 3 new weapons and 3 new Pilots yet; our existing weapon evolution tables below stay anchored to the previously verified 11-weapon baseline until full in-game data is confirmed.</p>'
+    )
     faq = '<section id="faq"><h2>Survivor: Ace FAQ</h2>' + ''.join(f'<details><summary>{q}</summary><p>{x}</p></details>' for q, x in faqs) + '</section>'
-    body = intro + cards + '<div class="wrap"><div class="hub-sections prose">' + section('start', 'Start here: one useful first loop', start) + zh + section('weapons', 'Weapon & gear priorities', choices) + section('progression', 'Permanent unlock milestones', prep) + section('codes', 'Code guides & redemption', codes_sec) + section('help', 'Official help & community', helptext) + faq + '</div></div>'
+    body = intro + cards + '<div class="wrap"><div class="hub-sections prose">' + section('start', 'Start here: one useful first loop', start) + section('patch-170', 'v1.7.0 update highlights (Dec 2026)', patch_170) + zh + section('weapons', 'Weapon & gear priorities', choices) + section('progression', 'Permanent unlock milestones', prep) + section('codes', 'Code guides & redemption', codes_sec) + section('help', 'Official help & community', helptext) + faq + '</div></div>'
     return P, shell(P, 'Survivor: Ace Guides — Getting Started & Codes', 'Start Survivor: Ace with a clear first-run checklist, upgrade decision help, Japanese beginner guidance and source-qualified Chinese and Japanese codes.', body, content=True, image=A + 'flight-loop.png', fmt='hub')
 
 
@@ -136,7 +145,7 @@ def beginner(shell):
     retry = '<ol><li>負けたチャプターと「弾に当たって落ちた／敵が処理しきれなかった」のどちらかを記録する。</li><li>処理不足なら主力武器の集中強化と弱点属性を確認、被弾死ならHP回復・ダメージ軽減装備を見直す。</li><li>7日間カーニバルの活躍度報酬（200でエースキー×5、500でエクセレント装備箱、700でSランク装備箱）を優先回収する。</li></ol>'
     parts.append(('retry', '詰まったときの見直し手順', retry))
 
-    rewards = f'<p>ギフトコードの最新一覧と期限切れリストは <a href="{P}ja/codes/">ダダエースのコード・入力方法</a> で確認できます。</p><h3>リクエストコード 10101 / エラーコード -3 が出たとき</h3><ol><li>公式Xやゲーム内お知らせでメンテナンス・通信障害が出ていないか確認する。</li><li>Wi-Fi とモバイルデータ通信を切り替え、VPN・広告ブロックを一時オフにする。</li><li>アプリを完全終了して再起動し、ストアで最新バージョンに更新する。</li><li><strong>注意：</strong>アカウント連携・引き継ぎ設定前にアプリを削除・再インストールするとデータが消える恐れがあるため、最後の手段にしてください。</li></ol><p>課金・アカウント復旧は {ext("https://play.google.com/store/apps/details?hl=ja&id=com.survivor.ace", "Google Play · アプリのサポート")} へ問い合わせてください。</p>'
+    rewards = f'<p>ギフトコードの最新一覧と期限切れリストは <a href="{P}ja/codes/">ダダエースのコード・入力方法</a> で確認できます。</p><h3>Ver 1.7.0 アップデート概要（2026年12月）</h3><p>Google Play（12月13日更新）・App Store（12月21日配信）ともに最新バージョンは <strong>Ver 1.7.0</strong> です。公式ストア更新履歴では、期間限定イベント<strong>「雪原探検」</strong>の開催、<strong>新武器3種・新パイロット3名</strong>の追加に加え、戦闘中のカクつきを軽減するパフォーマンス最適化および iPhone Duo などの折りたたみスマートフォン向け画面表示最適化が案内されています。</p><h3>リクエストコード 10101 / エラーコード -3 が出たとき</h3><ol><li>公式Xやゲーム内お知らせでメンテナンス・通信障害が出ていないか確認する。</li><li>Wi-Fi とモバイルデータ通信を切り替え、VPN・広告ブロックを一時オフにする。</li><li>アプリを完全終了して再起動し、ストアで最新バージョン（Ver 1.7.0 以降）に更新する。</li><li><strong>注意：</strong>アカウント連携・引き継ぎ設定前にアプリを削除・再インストールするとデータが消える恐れがあるため、最後の手段にしてください。</li></ol><p>課金・アカウント復旧は {ext("https://play.google.com/store/apps/details?hl=ja&id=com.survivor.ace", "Google Play · アプリのサポート")} へ問い合わせてください。</p>'
     parts.append(('rewards', 'ギフトコードとエラー対処（10101 / -3）', rewards))
 
     toc = '<aside class="toc" aria-label="目次"><strong>目次</strong>' + ''.join(f'<a href="#{i}">{t}</a>' for i, t, _ in parts) + '</aside>'
@@ -168,7 +177,7 @@ def weapons_ja(shell):
         ['B', 'フロストソー', '氷', '氷棘ボール', '—', '常駐回転系で接近する雑魚・弾幕対策向け'],
         ['B', '灼熱ビーム', '炎', '花火ビーム', 'パンプキン熱波', '近距離の敵を素早く焼き切る炎属性ビーム'],
     ]
-    w_html = '<p>ダダエースの武器評価は<strong>遠距離から安全に火力を出せる武器</strong>が汎用性で優位です。全武器とも基礎スキン効果として対応属性ダメージ+10%・会心ダメージ+10%を持ちます。進化2が空欄の系統は未確認・未実装枠を含みます。</p>'
+    w_html = '<p>ダダエースの武器評価は<strong>遠距離から安全に火力を出せる武器</strong>が汎用性で優位です。全武器とも基礎スキン効果として対応属性ダメージ+10%・会心ダメージ+10%を持ちます。進化2が空欄の系統は未確認・未実装枠を含みます。</p><p><strong>Ver 1.7.0 追記（2026年12月21日確認）：</strong>Google Play（12/13）・App Store（12/21）配信の Ver 1.7.0 では<strong>新武器3種・新パイロット3名</strong>と期間限定イベント「雪原探検」が追加されました。公式ストア更新履歴に新武器の個別名称・進化分岐は未記載のため、下表は Ver 1.6.0 までに確認済みの既存11系統基準を維持し、ゲーム内データ確認後に順次反映します。</p>'
     w_html += table(['Tier', '初期武器', '属性', '進化1', '進化2', '特徴・使いどころ'], w_rows)
     w_html += '<p><strong>武器の変更方法：</strong>ホーム画面下部の「装備」タブを開き、中央の「武器」アイコンから切り替えられます。</p>'
     parts.append(('weapons', '最強武器ランキング＆全11系統の進化一覧', w_html))

@@ -6,7 +6,7 @@ ZP = P + 'zh-hant/beginners-guide/'
 ZW = P + 'zh-hant/weapons-equipment/'
 JP = P + 'ja/beginners-guide/'
 JW = P + 'ja/weapons-equipment/'
-UPDATED = '2026-12-04'
+UPDATED = '2026-12-21'
 
 
 def beginner_zh(shell):
@@ -51,7 +51,7 @@ def beginner_zh(shell):
     retry = '<ol><li>記下卡關章節、主武器，以及失敗主因是「清不掉小怪」還是「被彈幕集火」。</li><li>先核對該關敵人弱點與抗性，換掉被減傷 60% 的屬性武器。</li><li>完成新服七日嘉年華活躍度任務（活躍度 200 領王牌鑰匙×5、500 領傑出裝備箱、700 領隨機 S 級裝備箱）拉高戰力後再挑戰。</li></ol>'
     parts.append(('retry', '卡關後的 3 步排查順序', retry))
 
-    rewards = f'<p>最新未過期序號、11 月過期清單與 Discord 啟航禮包領取方式，已整理在 <a href="{P}zh-hant/codes/">噠噠戰機禮包碼與輸入位置</a>。</p><p>帳號、儲值或獎勵未到帳問題，請透過 {ext("https://play.google.com/store/apps/details?hl=zh_TW&id=com.survivor.ace", "Google Play · 噠噠戰機應用程式支援")} 聯繫開發者客服。</p>'
+    rewards = f'<p>最新未過期序號、11 月過期清單與 Discord 啟航禮包領取方式，已整理在 <a href="{P}zh-hant/codes/">噠噠戰機禮包碼與輸入位置</a>。</p><h3>v1.7.0 版本更新重點（2026 年 12 月）</h3><p>Google Play（12/13 更新）與 App Store（12/21 上線）雙平台均已推送 <strong>v1.7.0</strong>。依官方 App Store 更新日誌，本次新增限時活動<strong>「雪境探險」</strong>、<strong>3 種全新武器</strong>與<strong>3 名駕駛員</strong>，並進行戰鬥效能最佳化以緩解局內卡頓、強化 iPhone Duo 等摺疊螢幕手機介面適配，以及修復已知問題。若遊玩時遇見卡頓或版面偏移，建議先更新至 v1.7.0。</p><p>帳號、儲值或獎勵未到帳問題，請透過 {ext("https://play.google.com/store/apps/details?hl=zh_TW&id=com.survivor.ace", "Google Play · 噠噠戰機應用程式支援")} 聯繫開發者客服。</p>'
     parts.append(('rewards', '禮包碼與帳號問題，分別到哪裡處理？', rewards))
 
     toc = '<aside class="toc" aria-label="本頁內容"><strong>本頁內容</strong>' + ''.join(f'<a href="#{i}">{t}</a>' for i, t, _ in parts) + '</aside>'
@@ -78,7 +78,7 @@ def weapons_zh(shell):
         ['S 遠程爆發', '爆燃飛彈', '炎', '拉開距離也能靠範圍爆炸清怪，適合走位空間大的關卡'],
         ['A 貫穿／範圍', '高能激光／酸性黑洞', '能量／酸', '高能激光適合縱列敵機；酸性黑洞提供持續控場傷害'],
     ]
-    w_html = '<p>本作武器進化<strong>不需要綁定特定被動模塊</strong>：局內重複選取同一把武器 2 次，第 3 次即可觸發「極限突破」（二選一分歧進化）。建議每局集中練 <strong>1～2 把主力武器</strong>，並於升級介面右上角查看關卡敵人屬性——命中弱點 <strong>+30% 增傷</strong>，命中抗性會被削減 <strong>-60%</strong>。</p>'
+    w_html = '<p>本作武器進化<strong>不需要綁定特定被動模塊</strong>：局內重複選取同一把武器 2 次，第 3 次即可觸發「極限突破」（二選一分歧進化）。建議每局集中練 <strong>1～2 把主力武器</strong>，並於升級介面右上角查看關卡敵人屬性——命中弱點 <strong>+30% 增傷</strong>，命中抗性會被削減 <strong>-60%</strong>。</p><p><strong>v1.7.0 版本說明（2026-12-21 核對）：</strong>雙商店上線的 v1.7.0（Google Play 12/13、App Store 12/21）已公告新增 <strong>3 種全新武器</strong>與 <strong>3 名駕駛員</strong>，並開啟限時活動「雪境探險」。因商店更新日誌尚未逐一公布 3 把新武器的名稱與突破分支，下表先維持已核對的既有主力清單，待完整實測數據確認後再補入新武器評級。</p>'
     w_html += table(['定位', '武器名稱', '屬性', '突破亮點與推薦原因'], w_rows)
     parts.append(('weapons', 'T0 武器推薦與單技能突破機制', w_html))
 
