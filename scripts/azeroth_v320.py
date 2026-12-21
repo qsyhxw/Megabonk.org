@@ -52,7 +52,7 @@ FORMATS = {
     '': 'hub', 'play': 'play', 'beginners-guide': 'beginner', 'builds': 'build', 'best-class': 'tier',
     'tier-list': 'tier', 'best-race': 'database', 'abilities': 'database', 'armory': 'database',
     'talents': 'database', 'download-platforms': 'platform', 'co-op': 'platform', 'mobile': 'platform',
-    'troubleshooting': 'fix', 'save-backup': 'fix', 'addons': 'fix', 'zones-bosses': 'location',
+    'troubleshooting': 'fix', 'save-backup': 'fix', 'addons': 'fix', 'zones-bosses': 'location', 'onyxia': 'location',
 }
 
 
