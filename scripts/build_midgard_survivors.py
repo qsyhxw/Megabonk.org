@@ -129,8 +129,9 @@ def build():
         ['Linux / Steam Deck', 'Linux ZIP (alpha)', 'Official distribution ended on 15 Dec 2026; the game was never released on Steam.'],
     ])
     identity_table = table(['Project name', 'Developer / platform', 'Covered here?'], [
-        ['Midgard Survivors (formerly Ragnarok Survivors)', 'nearQ / Pawgres Studios (itch.io & midgardsurvivors.com)', 'Yes — renamed from Ragnarok Survivors in October 2026.'],
-        ['RO Survivors', 'Common shorthand for nearQ’s old title', 'Same game — use our builds, sets and Endless Tower guides here.'],
+        ['Midgard Survivors (formerly Ragnarok Survivors)', 'nearQ / Pawgres Studios (itch.io & midgardsurvivors.com)', 'Yes — renamed from Ragnarok Survivors in October 2026; closed 15 December 2026 (archived at Patch 0.3.7.3).'],
+        ['RO Survivors (original browser project)', 'Reven4nt (ro-survivors.com)', 'No — separate fan game launched in November 2026; closed permanently on 2 December 2026 at the copyright holder’s request (accounts and server data deleted).'],
+        ['Third-party RO Survivors clones / private servers', 'Unofficial third-party hosts (regional browser forks)', 'No — both nearQ and the RO Survivors creator state that copies hosted on other websites are unofficial and unrelated to them.'],
         ['Midgard Survivors (Norse)', 'Tastygraph (separate Norse-themed title)', 'No — different developer and mechanics.'],
         ['Midgard Survival', 'RO Classic+ mode/project', 'No — separate project.'],
     ])
@@ -164,7 +165,7 @@ def build():
              '<li>Reach <strong>Base Lv 20</strong> to choose your 2nd job path, survive until the MVP alert and portal, then open the <a href="/midgard-survivors/builds/">Builds &amp; classes guide</a> or <a href="/midgard-survivors/equipment/">Equipment &amp; sets guide</a> before your next run.</li>'
              '</ol>'),
             ('identity', 'Midgard Survivors vs RO Survivors & similar names',
-             '<p>Players searching for <em>RO Survivors</em> or <em>Ragnarok Survivors</em> are usually looking for this exact game — nearQ renamed the project to Midgard Survivors in October 2026.</p>'
+             '<p><em>RO Survivors</em> (Reven4nt’s browser project at <code>ro-survivors.com</code>) and <em>Midgard Survivors</em> (nearQ’s project, renamed from <em>Ragnarok Survivors</em> in October 2026) were two separate Ragnarok Online-inspired survivors fan games, and both closed in December 2026 at the copyright holder’s request. Use the table below to tell them apart.</p>'
              + identity_table),
         ],
         fmt='other',
