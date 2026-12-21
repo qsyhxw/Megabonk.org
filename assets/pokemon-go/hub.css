@@ -1,37 +1,49 @@
-/* Pokémon GO Hub homepage layout (loaded on /pokemon-go/ only) */
+/* Pokémon GO Hub Layout (SOP v3.48 — Sunlit Outdoor Arena Horizon + Straddling 4-League Champions Deck + Color-Coded Gym Badges) */
 .pokemon-go-hub .hub-hero {
-  background: linear-gradient(135deg, #0f2942 0%, #133b5c 60%, #0b556e 100%);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(112deg, #0b3c68 0%, #0d628c 50%, #168b86 100%);
   color: #f8fafc;
-  padding: 20px 0 22px;
-  border-bottom: 1px solid #1e496e;
+  padding: 26px 0 64px;
+  border-bottom: 4px solid #f59e0b;
 }
 
 .pokemon-go-hub .hub-hero-grid {
   display: grid;
-  grid-template-columns: 1.2fr 0.95fr;
-  gap: 22px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 440px);
+  gap: 26px;
   align-items: center;
 }
 
 .pokemon-go-hub .hub-kicker {
-  margin: 0 0 6px;
-  font-size: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 0 8px;
+  font-size: 0.78rem;
   font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #fde68a;
+  letter-spacing: 0.06em;
+  color: #e0f2fe;
+}
+
+.pokemon-go-hub .pgo-season-pill {
+  background: #fbbf24;
+  color: #0b243b;
+  padding: 3px 10px;
+  border-radius: 999px;
 }
 
 .pokemon-go-hub .hub-hero h1 {
   margin: 0 0 8px;
-  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
   color: #ffffff;
 }
 
 .pokemon-go-hub .hub-sub {
   margin: 0 0 12px;
-  color: #e2e8f0;
-  font-size: 0.97rem;
+  color: #e6f4fe;
+  font-size: 0.98rem;
   max-width: 56ch;
 }
 
@@ -40,23 +52,21 @@
   flex-wrap: wrap;
   gap: 8px 14px;
   margin: 0 0 14px;
-  padding: 8px 12px;
-  background: rgba(10, 30, 50, 0.55);
-  border: 1px solid rgba(125, 211, 252, 0.35);
-  border-radius: 8px;
-  font-size: 0.85rem;
-  color: #e0f2fe;
-}
-
-.pokemon-go-hub .status-strip span {
-  white-space: nowrap;
+  padding: 7px 12px;
+  background: rgba(7, 36, 61, 0.52);
+  border: 1px solid rgba(186, 230, 253, 0.42);
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #f0f9ff;
+  width: fit-content;
+  max-width: 100%;
 }
 
 .pokemon-go-hub .hero-ctas {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
-  max-width: 440px;
 }
 
 .pokemon-go-hub .cta-primary,
@@ -64,104 +74,201 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
   min-height: 44px;
-  padding: 10px 14px;
-  border-radius: 9px;
+  padding: 10px 18px;
+  border-radius: 999px;
   font-weight: 800;
   font-size: 0.92rem;
   text-decoration: none;
 }
 
 .pokemon-go-hub .cta-primary {
-  background: #f59e0b;
-  color: #0f172a;
-}
-
-.pokemon-go-hub .cta-primary:hover {
   background: #fbbf24;
-  color: #0f172a;
+  color: #0b243b;
+  box-shadow: 0 6px 16px rgba(7, 30, 52, 0.28);
+}
+.pokemon-go-hub .cta-primary:hover {
+  background: #fcd34d;
+  color: #0b243b;
 }
 
 .pokemon-go-hub .cta-secondary {
-  background: #173d61;
+  background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
-  border: 1.5px solid #7dd3fc;
+  border: 1.5px solid #bae6fd;
 }
-
 .pokemon-go-hub .cta-secondary:hover {
-  background: #1e4e79;
+  background: rgba(255, 255, 255, 0.26);
   color: #ffffff;
 }
 
 .pokemon-go-hub .hero-art {
+  position: relative;
   margin: 0;
-  border-radius: 12px;
+  border-radius: 18px;
   overflow: hidden;
-  border: 2px solid rgba(125, 211, 252, 0.35);
-  background: #0a1e32;
+  border: 2.5px solid rgba(254, 240, 138, 0.78);
+  background: #082c4b;
+  box-shadow: 0 16px 36px rgba(5, 27, 46, 0.38);
+}
+
+.pokemon-go-hub .pgo-arena-badge {
+  display: block;
+  padding: 6px 12px;
+  background: #082540;
+  color: #fde68a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid rgba(186, 230, 253, 0.25);
 }
 
 .pokemon-go-hub .hero-art img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 280px;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
-/* First-screen compact task cards (above first H2) */
-.pokemon-go-hub .task-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 18px 0 22px;
+/* Straddling 4-League Champions Deck */
+.pokemon-go-hub .pgo-league-wrap {
+  position: relative;
+  z-index: 3;
+  margin: -42px 0 20px;
 }
 
-.pokemon-go-hub .task-card {
+.pokemon-go-hub .pgo-league-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pokemon-go-hub .pgo-league-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px 14px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-top: 5px solid var(--teal);
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--navy);
+  box-shadow: 0 12px 26px rgba(15, 41, 66, 0.12);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.pokemon-go-hub .pgo-league-card:hover {
+  transform: translateY(-2px);
+}
+.pokemon-go-hub .pgo-league-card.is-master { border-top-color: #7e22ce; }
+.pokemon-go-hub .pgo-league-card.is-great { border-top-color: #1d4ed8; }
+.pokemon-go-hub .pgo-league-card.is-ultra { border-top-color: #334155; }
+.pokemon-go-hub .pgo-league-card.is-raid { border-top-color: #d97706; }
+
+.pokemon-go-hub .pgo-league-top {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pokemon-go-hub .pgo-league-pill {
+  font-family: "PGO Display", system-ui, sans-serif;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+.pokemon-go-hub .pgo-league-sub {
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.pokemon-go-hub .pgo-league-champ {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: #f1f7fc;
+  border: 1px solid #d5e4f0;
+}
+.pokemon-go-hub .pgo-champ-ic {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex: 0 0 40px;
+}
+.pokemon-go-hub .pgo-league-champ small {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--teal-dark);
+}
+.pokemon-go-hub .pgo-league-champ strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--navy);
+  line-height: 1.2;
+}
+.pokemon-go-hub .pgo-league-arrow {
+  margin-left: auto;
+  font-weight: 800;
+  color: var(--teal-dark);
+}
+
+/* Color-Coded Gym Tool Strip */
+.pokemon-go-hub .pgo-hub-nav {
+  margin: 0 0 22px;
+}
+
+.pokemon-go-hub .pgo-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pokemon-go-hub .pgo-tool-card {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  background: var(--surface);
+  background: #ffffff;
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-left: 5px solid var(--teal);
+  border-radius: 12px;
   text-decoration: none;
   color: var(--navy);
-  min-height: 68px;
-  min-width: 0;
+  box-shadow: 0 4px 12px rgba(15, 41, 66, 0.06);
 }
+.pokemon-go-hub .pgo-tool-card.is-master { border-left-color: #7e22ce; }
+.pokemon-go-hub .pgo-tool-card.is-great { border-left-color: #1d4ed8; }
+.pokemon-go-hub .pgo-tool-card.is-ultra { border-left-color: #334155; }
+.pokemon-go-hub .pgo-tool-card.is-raid { border-left-color: #d97706; }
+.pokemon-go-hub .pgo-tool-card.is-schedule { border-left-color: #0d9488; }
+.pokemon-go-hub .pgo-tool-card.is-moves { border-left-color: #e11d48; }
 
-.pokemon-go-hub .task-card:hover {
-  border-color: var(--teal);
+.pokemon-go-hub .pgo-tool-card:hover {
   background: #eef7fc;
+  border-color: var(--teal);
 }
-
-.pokemon-go-hub .task-card img {
-  width: 44px;
-  height: 44px;
+.pokemon-go-hub .pgo-tool-card img {
+  width: 42px;
+  height: 42px;
   object-fit: contain;
-  flex: 0 0 44px;
-  background: var(--surface-alt);
+  flex: 0 0 42px;
+  background: #f0f6fb;
   border-radius: 10px;
-  border: 1px solid var(--line);
   padding: 3px;
 }
-
-.pokemon-go-hub .task-card div {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.pokemon-go-hub .task-card strong {
+.pokemon-go-hub .pgo-tool-card strong {
   display: block;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   color: var(--navy);
 }
-
-.pokemon-go-hub .task-card p {
+.pokemon-go-hub .pgo-tool-card p {
   margin: 2px 0 0;
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   color: var(--muted);
   line-height: 1.35;
 }
@@ -172,211 +279,101 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
-
 .pokemon-go-hub .snap-card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 11px;
   padding: 14px;
-  min-width: 0;
-  overflow-wrap: anywhere;
 }
-
 .pokemon-go-hub .snap-card h3 {
-  margin: 0 0 8px;
-  font-size: 1rem;
-  color: var(--navy);
-}
-
-.pokemon-go-hub .snap-list {
-  list-style: none;
   margin: 0 0 10px;
-  padding: 0;
+  font-size: 0.98rem;
+  color: var(--navy);
   display: flex;
-  flex-direction: column;
-  gap: 7px;
+  justify-content: space-between;
+  align-items: center;
 }
-
-.pokemon-go-hub .snap-list li {
+.pokemon-go-hub .snap-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px;
+  display: grid;
+  gap: 6px;
+}
+.pokemon-go-hub .snap-card li {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--ink);
 }
-
+.pokemon-go-hub .pkm-icon-sm {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex: 0 0 26px;
+}
 .pokemon-go-hub .snap-more {
-  display: inline-block;
-  font-size: 0.86rem;
-  font-weight: 700;
-}
-
-/* Quick Cross-Mode Lookup */
-.pokemon-go-hub .lookup-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 8px 0 12px;
-}
-
-.pokemon-go-hub .lookup-chip {
-  appearance: none;
-  border: 1px solid var(--line-strong);
-  background: var(--surface-alt);
-  color: var(--navy);
   font-size: 0.84rem;
   font-weight: 700;
-  padding: 5px 10px;
-  border-radius: 999px;
-  cursor: pointer;
-  min-height: 34px;
+  color: var(--teal-dark);
 }
-
-.pokemon-go-hub .lookup-chip:hover {
-  background: var(--navy);
-  color: #ffffff;
+.pokemon-go-hub .lookup-box {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 14px 0 20px;
 }
-
+.pokemon-go-hub .lookup-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 8px;
+  font-size: 0.96rem;
+}
 .pokemon-go-hub .lookup-results {
+  margin-top: 12px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 10px;
 }
-
-.pokemon-go-hub .lookup-card {
-  background: var(--surface-alt);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 12px;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.pokemon-go-hub .lookup-head {
+.pokemon-go-hub .lookup-item {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 8px;
-}
-
-.pokemon-go-hub .lookup-head strong {
-  font-size: 0.98rem;
-  color: var(--navy);
-}
-
-.pokemon-go-hub .lookup-modes {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-size: 0.84rem;
-}
-
-.pokemon-go-hub .lookup-mode-line {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 4px 7px;
-  background: #ffffff;
-  border-radius: 6px;
-}
-
-/* Latest updates */
-.pokemon-go-hub .updates-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 10px;
-}
-
-.pokemon-go-hub .updates-list li {
-  background: var(--surface);
+  padding: 10px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 12px 14px;
-  min-width: 0;
+  background: var(--paper);
 }
 
-.pokemon-go-hub .updates-list time {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 800;
-  color: var(--teal-dark);
-  margin-bottom: 4px;
-}
-
-@media (max-width: 960px) {
+@media (max-width: 1020px) {
   .pokemon-go-hub .hub-hero-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
   }
+  .pokemon-go-hub .pgo-league-strip,
   .pokemon-go-hub .snapshot-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .pokemon-go-hub .task-grid {
+  .pokemon-go-hub .pgo-tools-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .pokemon-go-hub .hub-hero {
-    padding: 10px 0 12px;
+    padding: 16px 0 42px;
   }
-  .pokemon-go-hub .hub-hero-grid {
-    gap: 10px;
-  }
-  .pokemon-go-hub .hub-kicker {
-    font-size: 0.72rem;
-    margin-bottom: 3px;
-  }
-  .pokemon-go-hub .hub-hero h1 {
-    font-size: 1.38rem;
-    margin-bottom: 4px;
-  }
-  .pokemon-go-hub .hub-sub {
-    font-size: 0.86rem;
-    line-height: 1.38;
-    margin-bottom: 8px;
-  }
-  .pokemon-go-hub .status-strip {
-    padding: 6px 9px;
-    gap: 4px 10px;
-    font-size: 0.78rem;
-    margin-bottom: 8px;
-  }
-  .pokemon-go-hub .cta-primary,
-  .pokemon-go-hub .cta-secondary {
-    min-height: 44px;
-    padding: 7px 10px;
-    font-size: 0.85rem;
-  }
-  .pokemon-go-hub .hero-art img {
-    max-height: 108px;
-  }
-  .pokemon-go-hub .task-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-    margin: 10px 0 12px;
-  }
-  .pokemon-go-hub .task-card {
-    padding: 7px 8px;
-    gap: 7px;
-    min-height: 48px;
-  }
-  .pokemon-go-hub .task-card img {
-    width: 30px;
-    height: 30px;
-    flex: 0 0 30px;
-  }
-  .pokemon-go-hub .task-card strong {
-    font-size: 0.84rem;
-    line-height: 1.2;
-  }
-  .pokemon-go-hub .task-card p {
+  .pokemon-go-hub .hub-sub,
+  .pokemon-go-hub .hero-art {
     display: none;
   }
+  .pokemon-go-hub .pgo-league-wrap {
+    margin: -26px 0 14px;
+  }
+  .pokemon-go-hub .pgo-league-strip,
+  .pokemon-go-hub .pgo-tools-grid,
   .pokemon-go-hub .snapshot-grid {
     grid-template-columns: 1fr;
   }

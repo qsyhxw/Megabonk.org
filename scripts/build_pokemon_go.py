@@ -300,19 +300,34 @@ def build_home(data):
 
     hero_w, hero_h = image_dims("assets/pokemon-go/promo/hero-daydream-800.webp")
 
+    league_cards = [
+        ("master", "Master League", "Uncapped CP · Open & Mega", "/pokemon-go/master-league-tier-list/", ml_open[0], f'{ml_open[0]["score"]:.1f}'),
+        ("great", "Great League", "1,500 CP · Open & Holiday", "/pokemon-go/great-league-tier-list/", gl_open[0], f'{gl_open[0]["score"]:.1f}'),
+        ("ultra", "Ultra League", "2,500 CP · XL & Mega", "/pokemon-go/ultra-league-tier-list/", ul_open[0], f'{ul_open[0]["score"]:.1f}'),
+        ("raid", "PvE Raid Attackers", f"All {n_types} Types · eDPS/TDO", "/pokemon-go/tier-list/", pve_top[0], f'{pve_top[0].get("score", pve_top[0].get("edps", ""))}'),
+    ]
+    league_bar_html = "".join(
+        f'<a class="pgo-league-card is-{cls}" href="{href}">'
+        f'<div class="pgo-league-top"><span class="pgo-league-pill">{name}</span><span class="pgo-league-sub">{sub}</span></div>'
+        f'<div class="pgo-league-champ">{icon_img(champ["icon"], 42, "pgo-champ-ic")}'
+        f'<div><small>#1 Ranked</small><strong>{escape(champ["name"])}</strong></div>'
+        f'<span class="pgo-league-arrow" aria-hidden="true">→</span></div></a>'
+        for cls, name, sub, href, champ, _sc in league_cards
+    )
+
     task_cards = [
-        ("/pokemon-go/master-league-tier-list/", "/assets/pokemon-go/icons/p-382.webp", "Master League Tier List", "Open, Mega Edition & Premier rankings + 3 teams"),
-        ("/pokemon-go/tier-list/", "/assets/pokemon-go/icons/p-384.webp", "Overall & Raid Tier List", f"All {n_types} PvE Raid types (eDPS/TDO) + PvP split"),
-        ("/pokemon-go/great-league-tier-list/", "/assets/pokemon-go/icons/p-809.webp", "Great League Tier List", "1,500 CP Open, Mega Edition & Holiday Cup"),
-        ("/pokemon-go/ultra-league-tier-list/", "/assets/pokemon-go/icons/p-959.webp", "Ultra League Tier List", "2,500 CP Open & Mega Edition + XL filter"),
-        ("/pokemon-go/#schedule", "/assets/pokemon-go/icons/p-484.webp", "Daydream GBL Schedule", f"{n_weeks}-week rotation & 4x Stardust dates"),
-        ("/pokemon-go/#move-changes", "/assets/pokemon-go/icons/p-36.webp", "Dec 2026 Move Changes", "Buffs, nerfs & new move pool winners"),
+        ("/pokemon-go/master-league-tier-list/", "/assets/pokemon-go/icons/p-382.webp", "Master League Tier List", "Open, Mega Edition & Premier rankings + 3 teams", "master"),
+        ("/pokemon-go/tier-list/", "/assets/pokemon-go/icons/p-384.webp", "Overall & Raid Tier List", f"All {n_types} PvE Raid types (eDPS/TDO) + PvP split", "raid"),
+        ("/pokemon-go/great-league-tier-list/", "/assets/pokemon-go/icons/p-809.webp", "Great League Tier List", "1,500 CP Open, Mega Edition & Holiday Cup", "great"),
+        ("/pokemon-go/ultra-league-tier-list/", "/assets/pokemon-go/icons/p-959.webp", "Ultra League Tier List", "2,500 CP Open & Mega Edition + XL filter", "ultra"),
+        ("/pokemon-go/#schedule", "/assets/pokemon-go/icons/p-484.webp", "Daydream GBL Schedule", f"{n_weeks}-week rotation & 4x Stardust dates", "schedule"),
+        ("/pokemon-go/#move-changes", "/assets/pokemon-go/icons/p-36.webp", "Dec 2026 Move Changes", "Buffs, nerfs & new move pool winners", "moves"),
     ]
     tasks_html = "".join(
-        f'<a class="task-card" href="{href}">'
+        f'<a class="pgo-tool-card is-{tag}" href="{href}">'
         f'<img src="{img}" width="44" height="44" alt="" loading="eager">'
         f'<div><strong>{escape(title)}</strong><p>{escape(sub)}</p></div></a>'
-        for href, img, title, sub in task_cards
+        for href, img, title, sub, tag in task_cards
     )
 
     def snap_items(rows, n=5, score_fmt=lambda r: f'{r["score"]:.1f}'):
@@ -384,27 +399,36 @@ def build_home(data):
   <section class="hub-hero">
     <div class="wrap hub-hero-grid">
       <div>
-        <p class="hub-kicker">Unofficial Guide · Daydream Destinations Season</p>
+        <p class="hub-kicker"><span class="pgo-season-pill">{escape(meta["season"])}</span><span>UNOFFICIAL FAN GUIDE · UPDATED 19 DEC 2026</span></p>
         <h1>Pokémon GO Guide &amp; Tier Lists</h1>
         <p class="hub-sub">Filterable GO Battle League tier lists (Master, Great, Ultra &amp; Mega Editions), all {n_types}-type PvE Raid attacker rankings, and verified Daydream Destinations rotations.</p>
         <div class="status-strip">
           <span>iOS &amp; Android · Free</span>
-          <span>Season: {escape(meta["season"])}</span>
-          <span>Updated 19 Dec 2026</span>
+          <span>4 Leagues · {n_types} Raid Types</span>
+          <span>{n_weeks}-Week GBL Schedule</span>
         </div>
         <div class="hero-ctas">
           <a class="cta-primary" href="/pokemon-go/master-league-tier-list/">Master League Tier List</a>
           <a class="cta-secondary" href="/pokemon-go/tier-list/">PvE Raid Tier List</a>
         </div>
       </div>
-      <figure class="hero-art">
+      <div class="hero-art">
+        <span class="pgo-arena-badge">DAYDREAM DESTINATIONS · GBL &amp; RAIDS</span>
         <img src="/assets/pokemon-go/promo/hero-daydream-800.webp" srcset="/assets/pokemon-go/promo/hero-daydream-800.webp 800w, /assets/pokemon-go/promo/hero-daydream-1280.webp 1280w" sizes="(max-width: 960px) 100vw, 480px" width="{hero_w}" height="{hero_h}" loading="eager" alt="Pokémon GO Daydream Destinations seasonal key art showing Mega Drampa and Mega Froslass">
-      </figure>
+      </div>
     </div>
   </section>
 
+  <div class="pgo-league-wrap">
+    <div class="wrap">
+      <div class="pgo-league-strip" aria-label="4 League #1 Champions">{league_bar_html}</div>
+    </div>
+  </div>
+
   <div class="wrap">
-    <div class="task-grid" aria-label="Primary Pokémon GO tools">{tasks_html}</div>
+    <section class="pgo-hub-nav" data-hub-entries aria-label="Primary Pokémon GO tools">
+      <div class="pgo-tools-grid">{tasks_html}</div>
+    </section>
 
     <section id="meta-snapshot" class="section-block">
       <h2>Current Meta Snapshot (Daydream Destinations)</h2>
