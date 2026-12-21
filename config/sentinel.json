@@ -841,6 +841,50 @@
         "data/pokemon-survivor-burst-pages.json",
         "scripts/build_pokemon_survivor_burst.py"
       ]
+    },
+    {
+      "id": "dead-by-daylight-steam",
+      "name": "Dead by Daylight Steam official announcements",
+      "type": "steam_news",
+      "appid": 381210,
+      "count": 15,
+      "title_match": "^(?=.*\\b(patch|hotfix|balance|optimi[sz]\\w*|bugfix|roadmap|ports?|platform|update|content|nerf|buff|fix(?:es)?|ptb|chapter|developer|rift|tome|event|modifier|2v8|chaos\\s+shuffle|bone\\s+chill|blood\\s*moon|stream|recap|anniversary|masquerade|haunted|mid[- ]?chapter)\\b).*|^(?!.*(% off|\\bsale\\b|\\bblack friday\\b|sweepstakes|giveaway|soundtrack|\\bost\\b|\\bvinyl\\b|\\bmerch\\b|\\bcollection\\b|wishlist|steam next fest|nominat|steam awards|labor of love)).*",
+      "note": "Notify only (DBD-S1). Tracks Behaviour Interactive's official Steam announcements for Dead by Daylight (major chapters, PTB notes, bugfix patches, weekly Live Balance Updates, seasonal events and developer streams). Read full patch notes before updating data/dead-by-daylight-*.json and rebuilding /dead-by-daylight/. Never auto-edits pages; keep community-reported codes clearly attributed.",
+      "affected": [
+        "/dead-by-daylight/ (hub patch badge, timeline, live meta preview & FAQ)",
+        "/dead-by-daylight/best-survivors/ (55+ survivor unlock priority & Prestige routes)",
+        "/dead-by-daylight/survivor-builds/ (8 patch-calibrated survivor loadouts)",
+        "/dead-by-daylight/killer-tier-list/ (45+ killer tiers, Live Balance & terror radius)",
+        "/dead-by-daylight/survivor-perks/ (182+ survivor perks database)",
+        "/dead-by-daylight/codes/ (event Bloodpoints codes & dual-clock expiry)",
+        "/dead-by-daylight/about/",
+        "data/dead-by-daylight-data.json",
+        "data/dead-by-daylight-codes.json",
+        "data/dead-by-daylight-pages.json",
+        "scripts/build_dead_by_daylight.py"
+      ]
+    },
+    {
+      "id": "dead-by-daylight-wiki-loadout",
+      "name": "Dead by Daylight Wiki Module:Datatable/Loadout revisions",
+      "type": "json",
+      "url": "https://deadbydaylight.wiki.gg/api.php?action=query&titles=Module:Datatable/Loadout&prop=revisions&rvprop=ids|timestamp&format=json&formatversion=2",
+      "fields": [
+        "query.pages.0.revisions.0.revid",
+        "query.pages.0.revisions.0.timestamp"
+      ],
+      "note": "Notify only (DBD-S2). Tracks structured loadout/perk/add-on revisions on deadbydaylight.wiki.gg (Module:Datatable/Loadout) to catch silent perk number tweaks, add-on balance adjustments, or licensed-to-general perk conversions. Verify the MediaWiki diff against official patch notes before updating /dead-by-daylight/.",
+      "affected": [
+        "/dead-by-daylight/ (hub counts & live meta preview)",
+        "/dead-by-daylight/best-survivors/ (teachable perk ownership & unlock priority)",
+        "/dead-by-daylight/survivor-builds/ (perk synergies & replacements)",
+        "/dead-by-daylight/killer-tier-list/ (killer add-on & power-adjacent tweaks)",
+        "/dead-by-daylight/survivor-perks/ (182+ survivor perks numbers & general pool)",
+        "/dead-by-daylight/about/",
+        "data/dead-by-daylight-data.json",
+        "data/dead-by-daylight-pages.json",
+        "scripts/build_dead_by_daylight.py"
+      ]
     }
   ]
 }
