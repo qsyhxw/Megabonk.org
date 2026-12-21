@@ -30,6 +30,8 @@ def hub(shell):
             ['Clear Chapter 2', 'Elite & Ace Gear Boxes', 'Spend Elite Keys and Ace Keys earned from gift codes and 7-Day Carnival milestones.'],
             ['Clear Chapter 20', 'Parts', 'Socket stat and weapon-boosting parts once the slot opens.'],
             ['Clear Chapter 24', 'Drones / Wingmen', 'Unlock and equip support drones (defensive orbit vs. piercing beam).'],
+            ['Server Day 31 + Ch. 20', 'Snow Expedition (v1.7.0 event)', 'Monthly winter sign-in and treasure hunt featuring new fighter Nightmare and 3 new Pilots.'],
+            ['Server Day 32', 'Cross-Region Servers', 'Unlocks cross-server Guild applications and shared region chat while keeping local server events separate.'],
         ],
     )
 
@@ -84,21 +86,21 @@ def hub(shell):
         ('Is Survivor: Ace the same game as Survivor.io?', 'No. Survivor: Ace is a separate mobile aerial roguelike from Gorilla Studio. Codes, player IDs and redemption steps written for Survivor.io do not carry over, so check the Android package name com.survivor.ace before following an older guide.'),
         ('Is Survivor: Ace free, and which platforms is it on?', 'Yes. Survivor: Ace is free to download on iOS (App Store) and Android (Google Play) with optional ads and in-app purchases.'),
         ('Where do I enter gift codes in Survivor: Ace?', 'Open the main lobby’s top-left menu, tap Settings, select Gift Code, paste the uppercase code, and claim rewards in your in-game mailbox. Full steps are on our <a href="/survivor-ace/codes/">English codes page</a>, <a href="/survivor-ace/zh-hant/codes/" lang="zh-Hant">繁中禮包碼</a> and <a href="/survivor-ace/ja/codes/" lang="ja">日本語・コード</a>.'),
-        ('Do the listed Survivor: Ace codes still work?', 'Twelve general and regional-tag codes (such as ACETW66, ACEJP000, ACEWIN26, GOODACE and ACE666) have no posted expiry date as of Dec 21, 2026 (checked alongside the v1.7.0 update). Limited-time codes from October and November—including FLY185, BLESSU, ACEWIN, TRICKY, DAY777 and ACE777—have passed their deadlines.'),
+        ('Do the listed Survivor: Ace codes still work?', 'Twelve general and regional-tag codes (such as ACETW66, ACEJP000, ACEWIN26, GOODACE and ACE666) have no posted expiry date as of Dec 21, 2026 (checked alongside the v1.7.0 update). Limited-time codes from October and November—including FLY185, BLESSU, ACEWIN, TRICKY, DAY777 and ACE777—have passed their deadlines. Do not confuse Survivor.io winter codes such as majorsnow26 or minorsnow26 with Survivor: Ace.'),
         ('Which weapon should I pick first in Survivor: Ace?', 'Start with long-range or reliable crowd-clear weapons such as Rapid-Fire Cannon, Explosive Missile, Magnet Storm or Energy Blade, and focus upgrades on 1–2 main weapons to trigger their branching breakthroughs early.'),
         ('Should I upgrade my current weapon or take a new attack?', 'Upgrade your main weapon first. Because Survivor: Ace triggers weapon breakthroughs by picking the same weapon repeatedly rather than pairing a separate passive, focusing 1–2 weapons scales much faster than filling every slot with low-level picks.'),
         ('Are in-run upgrades and equipment the same decision?', 'No. In-run drafts only affect the current sortie, while equipment (unlocked after Chapter 1), Parts (Chapter 20) and Drones (Chapter 24) provide permanent stats and passives between runs.'),
         ('Is there a Traditional Chinese or Japanese guide?', 'Yes. We maintain beginner guides, weapon &amp; equipment guides, and code lists in both <a href="/survivor-ace/zh-hant/beginners-guide/" lang="zh-Hant">繁體中文</a> and <a href="/survivor-ace/ja/beginners-guide/" lang="ja">日本語</a>.'),
-        ('Does Survivor: Ace have co-op or multiplayer?', 'Survivor: Ace is primarily a single-player stage-clearing mobile game with social features such as Guilds and events rather than real-time co-op campaign stages.'),
+        ('Does Survivor: Ace have co-op or multiplayer?', 'Survivor: Ace is primarily a single-player stage-clearing mobile game. Servers open for 32+ days unlock Cross-Region features (cross-server Guilds and shared region chat), alongside regular events, rather than real-time co-op campaign stages.'),
     ]
     patch_170 = (
-        '<p>Both mobile storefronts list <strong>Survivor: Ace v1.7.0</strong> (Google Play updated Dec 13, 2026; App Store tw/jp/sg/us released Dec 21, 2026). Official App Store release notes summarize the patch as:</p>'
+        '<p>Both mobile storefronts list <strong>Survivor: Ace v1.7.0</strong> (Google Play updated Dec 13, 2026; App Store tw/jp/sg/us released Dec 21, 2026). Official store notes and December announcements highlight:</p>'
         '<ul>'
-        '<li><strong>Snow Expedition limited-time event:</strong> New frozen-realm exploration event (雪境探險 / 雪原探検).</li>'
-        '<li><strong>New roster additions:</strong> 3 new weapons and 3 new Pilots added to the game.</li>'
-        '<li><strong>Performance &amp; device fixes:</strong> Battle performance optimization to reduce in-run lag, improved UI adaptation for iPhone Duo and other foldable phones, plus general bug fixes.</li>'
+        '<li><strong>Snow Expedition limited-time event:</strong> Monthly winter exploration event (雪境探險 / 雪原探検) unlocked once a server reaches Day 31 and you clear Chapter 20, featuring daily sign-ins, ice-field treasure draws, new fighter <strong>Nightmare</strong> and new Pilots.</li>'
+        '<li><strong>New roster additions:</strong> 3 new weapons and 3 new Pilots added (see our <a href="/survivor-ace/zh-hant/weapons-equipment/#pilots-v170" lang="zh-Hant">繁中武器與駕駛員表</a> for the official Traditional Chinese pilot stat &amp; skill breakdown).</li>'
+        '<li><strong>Cross-region servers &amp; optimization:</strong> Cross-region Guilds and chat unlock on servers open 32+ days (launched Dec 10, 2026), alongside v1.7.0 battle lag reduction, foldable-phone UI fixes (including iPhone Duo) and general bug fixes.</li>'
         '</ul>'
-        '<p>The store changelog does not publish individual stat tables or breakthrough branches for the 3 new weapons and 3 new Pilots yet; our existing weapon evolution tables below stay anchored to the previously verified 11-weapon baseline until full in-game data is confirmed.</p>'
+        '<p>Store changelogs do not list individual names or breakthrough branches for the 3 new weapons yet; our existing weapon evolution tables stay anchored to the previously verified 11-weapon baseline until full weapon data is confirmed.</p>'
     )
     faq = '<section id="faq"><h2>Survivor: Ace FAQ</h2>' + ''.join(f'<details><summary>{q}</summary><p>{x}</p></details>' for q, x in faqs) + '</section>'
     body = intro + cards + '<div class="wrap"><div class="hub-sections prose">' + section('start', 'Start here: one useful first loop', start) + section('patch-170', 'v1.7.0 update highlights (Dec 2026)', patch_170) + zh + section('weapons', 'Weapon & gear priorities', choices) + section('progression', 'Permanent unlock milestones', prep) + section('codes', 'Code guides & redemption', codes_sec) + section('help', 'Official help & community', helptext) + faq + '</div></div>'
@@ -138,6 +140,8 @@ def beginner(shell):
             ['チャプター2プレイ', 'エース／エリート装備ボックス', 'ギフトコードや7日間カーニバルのキーで装備を補強'],
             ['チャプター20クリア', 'パーツ', '火力や耐久を底上げするパーツ枠が解放'],
             ['チャプター24クリア', 'ドローン', '支援ドローンを装備可能になる'],
+            ['サーバー31日＋20章クリア', '雪原探検（Ver 1.7.0 期間限定）', '毎日ログイン・探宝イベントで新機体や新パイロット報酬を獲得'],
+            ['サーバー32日経過', 'クロスサーバー区画（ギルド／チャット）', '同一エリア内の別サーバーギルド参加や共通チャットが解放（自サーバーイベントは継続）'],
         ],
     ) + f'<p>Sランク「エースフライト」5部位の性能や、揃うまでのエクセレント4シリーズ（ターボチャージ／過負荷パワー／ヴァンガード／ロングレンジタクティカル）比較は <a href="{JP_W}#equipment">最強装備・パーツ・ドローン解放ガイド</a> を参照してください。</p>'
     parts.append(('equipment', '章クリアで解放される育成機能', equip))
@@ -210,6 +214,7 @@ def weapons_ja(shell):
         ['7日間カーニバル', '新サーバー開始〜7日間', '活躍度200：エースキー×5／500：エクセレント装備箱／700：ランダムSランク装備箱'],
         ['パーツ', 'チャプター20クリア', '中盤以降の火力・耐久底上げ枠'],
         ['ドローン', 'チャプター24クリア', '支援ドローンを装備可能（近接防御型／貫通ビーム型）'],
+        ['雪原探検（Ver 1.7.0 イベント）', 'サーバー開設31日＋20章クリア', '毎日ログイン・探宝報酬で新機体や新パイロット3名関連アイテムを入手'],
     ]
     parts.append(('unlocks', '装備の入手方法とパーツ・ドローン解放条件', table(['機能・入手先', '解放条件／目安', 'ポイント'], ul_rows)))
 

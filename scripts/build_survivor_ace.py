@@ -105,7 +105,7 @@ def codes(lang):
         exp_rows = [[f'<code>{c}</code>', d] for c, d in EXPIRED_CODES]
         exp_html = '<p>These limited-time codes have passed their posted UTC+8 or announcement deadlines as of Dec 21, 2026 and are kept here so you do not waste time retyping them:</p>' + table(['Expired code', 'Posted deadline'], exp_rows)
         diff_html = '<p>Some published lists disagree on whether <code>ACETW66</code> drops Elite Keys ×2 or Chip Keys ×2, and whether <code>ACE666</code> grants 3,000 or 5,000 Gold. Check your mailbox item icon after redeeming—Chip Keys and Elite Keys open different chests.</p><ul><li><strong>Already claimed:</strong> Each code works once per account; check your mailbox history.</li><li><strong>Invalid code:</strong> Verify uppercase spelling, remove trailing spaces, and check whether the code is in the expired table above.</li><li><strong>Missing menu or reward:</strong> Confirm your app version and contact support via the Google Play listing.</li></ul>'
-        which_html = f'<p>Survivor: Ace (<code>com.survivor.ace</code>, Gorilla Studio) is a separate aerial shooter from Survivor.io (<code>com.dxx.firenow</code>). Survivor.io web redemption pages and player-ID codes do not work here.</p><p>{ext("https://www.survivor-ace.com/", "Survivor: Ace official website")} · {ext("https://play.google.com/store/apps/details?hl=en&id=com.survivor.ace", "Google Play · App support")}</p>'
+        which_html = f'<p>Survivor: Ace (<code>com.survivor.ace</code>, Gorilla Studio) is a separate aerial shooter from Survivor.io (<code>com.dxx.firenow</code>). Survivor.io seasonal winter codes (such as <code>majorsnow26</code> or <code>minorsnow26</code>), web redemption pages and player-ID codes do not work here.</p><p>{ext("https://www.survivor-ace.com/", "Survivor: Ace official website")} · {ext("https://play.google.com/store/apps/details?hl=en&id=com.survivor.ace", "Google Play · App support")}</p>'
         parts = [
             ('codes', 'Active Survivor: Ace gift codes', active_html),
             ('discord', 'Official Discord Takeoff Pack', discord_html),
@@ -154,7 +154,7 @@ def codes(lang):
             ],
         )
         helptext = '<ul><li><strong>提示已領取：</strong>同一組序號每帳號限用一次，請先查信箱紀錄。</li><li><strong>提示無效：</strong>先確認大寫拼寫與空白，並比對上方已過期清單或伺服器限制。</li><li><strong>找不到入口或未收到獎勵：</strong>截圖留存版本號，透過 Google Play 開發者支援聯繫客服。</li></ul>'
-        identity = f'<p>本頁對象為 Gorilla Studio 推出的空戰射擊手遊 <strong>《噠噠戰機》（Survivor: Ace，套件 <code>com.survivor.ace</code>）</strong>，與《噠噠特攻》（Survivor.io）不同，請勿混用噠噠特攻序號或網頁兌換入口。</p><p>{ext("https://www.survivor-ace.com/", "噠噠戰機官方網站")} · {ext("https://forum.gamer.com.tw/B.php?bsn=86353", "巴哈姆特噠噠戰機板")}</p>'
+        identity = f'<p>本頁對象為 Gorilla Studio 推出的空戰射擊手遊 <strong>《噠噠戰機》（Survivor: Ace，套件 <code>com.survivor.ace</code>）</strong>，與《噠噠特攻》（Survivor.io）不同，請勿混用《噠噠特攻》冬季序號（例如 <code>majorsnow26</code>、<code>minorsnow26</code>）或網頁兌換入口。</p><p>{ext("https://www.survivor-ace.com/", "噠噠戰機官方網站")} · {ext("https://forum.gamer.com.tw/B.php?bsn=86353", "巴哈姆特噠噠戰機板")}</p>'
         parts = [
             ('codes', '最新未過期禮包碼一覽', body_codes),
             ('discord', '官方 Discord 專屬禮包', discord_body),
@@ -192,7 +192,7 @@ def codes(lang):
             ],
         )
         helptext = '<ul><li><strong>受取済みと出る：</strong>原則1アカウント1回限りです。メール履歴を確認してください。</li><li><strong>無効と出る：</strong>大文字・空白の誤り、または上記期限切れ・地域制限の可能性があります。</li><li><strong>メールが届かない：</strong>アプリを再起動し、解消しない場合はストア記載の公式サポートへ問い合わせてください。</li></ul>'
-        identity = f'<p>対象は Gorilla Studio の空戦シューティング <strong>『ダダエース（Survivor: Ace / <code>com.survivor.ace</code>）』</strong> です。別作品『ダダサバイバー（Survivor.io）』のコードやWeb交換ページは使えません。</p><p>{ext("https://www.survivor-ace.com/", "ダダエース公式サイト")} · {ext("https://play.google.com/store/apps/details?hl=ja&id=com.survivor.ace", "Google Play · サポート")}</p>'
+        identity = f'<p>対象は Gorilla Studio の空戦シューティング <strong>『ダダエース（Survivor: Ace / <code>com.survivor.ace</code>）』</strong> です。別作品『ダダサバイバー（Survivor.io）』の冬季コード（<code>majorsnow26</code>・<code>minorsnow26</code> など）やWeb交換ページは使えません。</p><p>{ext("https://www.survivor-ace.com/", "ダダエース公式サイト")} · {ext("https://play.google.com/store/apps/details?hl=ja&id=com.survivor.ace", "Google Play · サポート")}</p>'
         parts = [
             ('codes', '現在使える可能性のあるギフトコード一覧', body_codes),
             ('discord', '公式 Discord 限定パック', discord_body),
