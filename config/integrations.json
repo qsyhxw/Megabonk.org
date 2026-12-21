@@ -3,7 +3,7 @@
   "site": "megabonk.org",
   "reviewed": true,
   "baseline_revision": "59ea81c1bdb55d7abefd63276f74e1d1f2fa6fe8",
-  "review_date": "2026-12-15",
+  "review_date": "2026-12-21",
   "integrations": [
     {
       "id": "existing-inline-0",
@@ -638,7 +638,9 @@
         "pokemon-survivor-burst/download/index.html",
         "pokemon-survivor-burst/tier-list/index.html",
         "pokemon-survivor-burst/pokemon/index.html",
-        "pokemon-survivor-burst/beginners-guide/index.html"
+        "pokemon-survivor-burst/beginners-guide/index.html",
+        "faq/megabonk-creator/index.html",
+        "faq/megabonk-revenue/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -954,7 +956,9 @@
         "tr/guides/builds/noelle-best-build.html",
         "tr/guides/characters/fox-kitsune-guide.html",
         "tr/index.html",
-        "tr/leaderboard/index.html"
+        "tr/leaderboard/index.html",
+        "faq/megabonk-creator/index.html",
+        "faq/megabonk-revenue/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -1134,7 +1138,9 @@
         "mods/index.html",
         "mods/usefulinfoui/index.html",
         "tier-lists/tomes/index.html",
-        "tier-lists/weapons/index.html"
+        "tier-lists/weapons/index.html",
+        "faq/megabonk-creator/index.html",
+        "faq/megabonk-revenue/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -1809,7 +1815,9 @@
         "guides/unlocks/weapon-slots/index.html",
         "mods/megabonk-together-vs-bonk-with-friends/index.html",
         "mods/multiplayer/index.html",
-        "player-count/index.html"
+        "player-count/index.html",
+        "faq/megabonk-creator/index.html",
+        "faq/megabonk-revenue/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -8148,6 +8156,29 @@
             "defer"
           ],
           "location": "head",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "local-script-megabonk-revenue",
+      "kind": "local-script",
+      "enabled": true,
+      "authorization": "2026-12-21 MB-C02 pure client-side Steam tiered revenue estimator (no network/storage) for faq/megabonk-revenue/index.html only.",
+      "include": [
+        "faq/megabonk-revenue/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "tag": "script",
+          "attrs": {
+            "src": "/assets/megabonk/revenue-estimator.js?v=0de51b5f"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "location": "body",
           "count": 1
         }
       ]
