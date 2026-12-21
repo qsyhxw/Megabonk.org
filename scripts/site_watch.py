@@ -40,7 +40,13 @@ def http_get(url, headers=None, tries=3):
             last = e
             if isinstance(e, urllib.error.HTTPError) and e.code in (401, 403, 404):
                 break
-            time.sleep(5 * (i + 1))
+            if i + 1 < tries:
+                wait = 5 * (i + 1)
+                if isinstance(e, urllib.error.HTTPError) and e.code in (429, 503):
+                    ra = (e.headers or {}).get("Retry-After", "").strip()
+                    if ra.isdigit():
+                        wait = min(max(int(ra), 5), 30)
+                time.sleep(wait)
     raise WatchError(f"fetch failed {url}: {last}")
 
 
@@ -203,6 +209,17 @@ def keep_matching(src, rows):
     return rows[0]["id"], {"ids": [r["id"] for r in rows]}, rows
 
 
+def _page_diag(raw_text):
+    """Compact page diagnostic snippet (length + <title> or text preview) for failed extractions."""
+    tm = re.search(r"<title[^>]*>(.*?)</title>", raw_text, re.I | re.S)
+    if tm:
+        title = re.sub(r"\s+", " ", html.unescape(tm.group(1))).strip()[:80]
+        if title:
+            return f"[len={len(raw_text)} title={title!r}]"
+    preview = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw_text[:4000]))).strip()[:80]
+    return f"[len={len(raw_text)} preview={preview!r}]"
+
+
 def snapshot(src):
     """Return (fingerprint, summary dict, items list) for one source."""
     t = src["type"]
@@ -241,17 +258,31 @@ def snapshot(src):
             raise WatchError("rss returned no items")
         return keep_matching(src, rows)
     if t == "page_hash":
-        text = http_get(src["url"]).decode("utf-8", "replace")
-        if src.get("extract"):
-            m = re.search(src["extract"], text, re.S)
-            if not m:
-                raise WatchError("extract pattern not found (page layout changed?)")
-            text = m.group(1) if m.groups() else m.group(0)
-        text = re.sub(r"\s+", " ", text).strip()
-        if len(text) < int(src.get("min_chars", 200)):
-            raise WatchError(f"extracted text too short ({len(text)} chars)")
-        readable = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text))).strip()
-        return hashlib.sha256(text.encode()).hexdigest()[:16], {"chars": len(text), "head": readable[:600]}, []
+        tries = max(1, int(src.get("extract_tries", 3)))
+        min_chars = int(src.get("min_chars", 200))
+        last_err = None
+        for attempt in range(tries):
+            raw_text = http_get(src["url"]).decode("utf-8", "replace")
+            text = raw_text
+            if src.get("extract"):
+                m = re.search(src["extract"], text, re.S)
+                if not m:
+                    last_err = f"extract pattern not found (page layout changed?) {_page_diag(raw_text)}"
+                    if attempt + 1 < tries:
+                        time.sleep(5 * (attempt + 1))
+                        continue
+                    raise WatchError(last_err)
+                text = m.group(1) if m.groups() else m.group(0)
+            text = re.sub(r"\s+", " ", text).strip()
+            if len(text) < min_chars:
+                last_err = f"extracted text too short ({len(text)} chars) {_page_diag(raw_text)}"
+                if attempt + 1 < tries:
+                    time.sleep(5 * (attempt + 1))
+                    continue
+                raise WatchError(last_err)
+            readable = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text))).strip()
+            return hashlib.sha256(text.encode()).hexdigest()[:16], {"chars": len(text), "head": readable[:600]}, []
+        raise WatchError(last_err or "page_hash failed")
     if t == "host_status":
         status, final_url, hdrs, raw = http_probe(src["url"])
         h = {k.lower(): v.strip() for k, v in hdrs.items()}
