@@ -900,8 +900,16 @@
       "name": "Pokémon Survivor Burst official itch.io devlog RSS",
       "type": "rss",
       "url": "https://clessio.itch.io/poksurvivor-burst/devlog.rss",
+      "fallback_html": {
+        "url": "https://clessio.itch.io/poksurvivor-burst",
+        "section": "<section[^>]*class=\"[^\"]*game_devlog[^\"]*\"[^>]*>(.*?)</section>",
+        "link_pattern": "<a[^>]+href=\"([^\"]*/devlog/\\d+/[^\"]+)\"[^>]*>(.*?)</a>"
+      },
+      "soft_fail_statuses": [
+        429
+      ],
       "count": 15,
-      "note": "Notify only (PSB-S1). Tracks Clessio's official PokéSurvivor Burst / Pokémon Survivor Burst itch.io devlog releases (e.g. Ver 11.5.0+). Read the full devlog and check the official leaderboard snapshot before updating data/pokemon-survivor-burst-data.json and rebuilding /pokemon-survivor-burst/. Never auto-edits pages; keep secret passwords strictly verified. Eevee Expo thread watch (PSB-S2) was retired on 2026-12-21 because GitHub Actions IPs intermittently hit an anti-bot challenge page ('One moment, please...').",
+      "note": "Notify only (PSB-S1). Tracks Clessio's official PokéSurvivor Burst / Pokémon Survivor Burst itch.io devlog releases (e.g. Ver 11.5.0+). Falls back to the project page's game_devlog section (shared cache with pokemon-survivor-burst-itch-page) and soft-fails only on HTTP 429 rate limits when itch.io throttles GitHub Actions shared IPs. Read the full devlog and check the official leaderboard snapshot before updating data/pokemon-survivor-burst-data.json and rebuilding /pokemon-survivor-burst/. Never auto-edits pages; keep secret passwords strictly verified. Eevee Expo thread watch (PSB-S2) was retired on 2026-12-21 because GitHub Actions IPs intermittently hit an anti-bot challenge page ('One moment, please...').",
       "affected": [
         "/pokemon-survivor-burst/ (hub version badge, highlights & FAQ)",
         "/pokemon-survivor-burst/updates/ (changelog & patch filter cards)",
@@ -922,9 +930,10 @@
       "type": "page_hash",
       "url": "https://clessio.itch.io/poksurvivor-burst",
       "extract": "<div class=\"formatted_description[^\"]*\"[^>]*>(.*?)</div>\\s*<div class=\"more_information",
+      "hash_mode": "text",
       "min_chars": 1500,
       "soft_fail": true,
-      "note": "Notify only (PSB-S2, secondary soft_fail source). Replaces retired pokemon-survivor-burst-eevee-thread, watching Clessio's static itch.io project description (languages, playable roster count, features & links) alongside the primary itch.io devlog RSS without capturing dynamic upload widget IDs or relative timestamps.",
+      "note": "Notify only (PSB-S2, secondary soft_fail source). Replaces retired pokemon-survivor-burst-eevee-thread, watching Clessio's static itch.io project description (languages, playable roster count, features & links) alongside the primary itch.io devlog RSS. Uses hash_mode=text so itch.io's non-deterministic HTML attribute ordering (e.g. rel vs referrerpolicy) does not flap the fingerprint.",
       "affected": [
         "/pokemon-survivor-burst/ (hub version badge, highlights & FAQ)",
         "/pokemon-survivor-burst/updates/ (changelog & patch filter cards)",

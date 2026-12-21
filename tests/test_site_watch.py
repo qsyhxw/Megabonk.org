@@ -31,6 +31,7 @@ class DummyIssues:
 class SiteWatchTests(unittest.TestCase):
     def setUp(self):
         site_watch.NOTICES.clear()
+        site_watch._FETCH_CACHE.clear()
 
     def test_monotonic_rollback_versions_and_timestamps(self):
         src = {"monotonic_fields": ["results.0.currentVersionReleaseDate", "results.0.version"]}
@@ -134,6 +135,137 @@ class SiteWatchTests(unittest.TestCase):
                     site_watch.main()
             self.assertEqual(cm.exception.code, 0)
             self.assertIn("Soft-fail warnings:", summary_path.read_text(encoding="utf-8"))
+
+    def test_rss_fallback_html_matches_rss_and_shares_cache_with_page_hash(self):
+        html_doc = (
+            b'<html><body>'
+            b'<div class="formatted_description user_formatted">' + b'A' * 250 + b'</div>'
+            b'<div class="more_information"></div>'
+            b'<section class="game_devlog">'
+            b'<a href="https://clessio.itch.io/poksurvivor-burst/devlog/1878492/1150">11.5.0</a>'
+            b'<a href="https://clessio.itch.io/poksurvivor-burst/devlog/1855735/1141">11.4.1</a>'
+            b'</section></body></html>'
+        )
+        cfg = {
+            "site": "megabonk.org",
+            "sources": [
+                {
+                    "id": "psb-devlog",
+                    "type": "rss",
+                    "url": "https://clessio.itch.io/poksurvivor-burst/devlog.rss",
+                    "fallback_html": {
+                        "url": "https://clessio.itch.io/poksurvivor-burst",
+                        "section": r'<section[^>]*class="[^"]*game_devlog[^"]*"[^>]*>(.*?)</section>',
+                        "link_pattern": r'<a[^>]+href="([^"]*/devlog/\d+/[^"]+)"[^>]*>(.*?)</a>',
+                    },
+                    "soft_fail_statuses": [429],
+                },
+                {
+                    "id": "psb-page",
+                    "type": "page_hash",
+                    "url": "https://clessio.itch.io/poksurvivor-burst",
+                    "extract": r'<div class="formatted_description[^"]*"[^>]*>(.*?)</div>\s*<div class="more_information',
+                    "min_chars": 200,
+                    "soft_fail": True,
+                },
+            ],
+        }
+        calls = []
+
+        def fake_http_get(url, headers=None, tries=3):
+            calls.append(url)
+            if url.endswith("/devlog.rss"):
+                raise site_watch.WatchError("fetch failed: HTTP Error 429: Too Many Requests", status=429)
+            return html_doc
+
+        issues = DummyIssues({
+            "sentinel:psb-devlog": (
+                {
+                    "fp": "https://clessio.itch.io/poksurvivor-burst/devlog/1878492/1150",
+                    "summary": {"ids": ["https://clessio.itch.io/poksurvivor-burst/devlog/1878492/1150"]},
+                    "at": "2026-12-19T23:28Z",
+                },
+                "https://example.test/issues/196",
+            )
+        })
+
+        err = io.StringIO()
+        out = io.StringIO()
+        with mock.patch.object(site_watch, "http_get", side_effect=fake_http_get):
+            with redirect_stderr(err), redirect_stdout(out):
+                failures, warnings = site_watch.run_sentinel(cfg, issues)
+
+        self.assertEqual(failures, [])
+        self.assertEqual(warnings, [])
+        self.assertIn("psb-devlog: unchanged", out.getvalue())
+        self.assertIn("falling back to https://clessio.itch.io/poksurvivor-burst", err.getvalue())
+        # The shared HTML page must only be fetched once across devlog fallback + page_hash
+        self.assertEqual(calls.count("https://clessio.itch.io/poksurvivor-burst"), 1)
+
+    def test_soft_fail_statuses_only_degrades_matching_http_status(self):
+        cfg = {
+            "site": "megabonk.org",
+            "sources": [
+                {
+                    "id": "rate-limited-src",
+                    "type": "rss",
+                    "url": "https://example.test/devlog.rss",
+                    "soft_fail_statuses": [429],
+                },
+                {
+                    "id": "broken-404-src",
+                    "type": "rss",
+                    "url": "https://example.test/missing.rss",
+                    "soft_fail_statuses": [429],
+                },
+            ],
+        }
+
+        def fake_http_get(url, headers=None, tries=3):
+            if "missing" in url:
+                raise site_watch.WatchError("fetch failed: HTTP Error 404: Not Found", status=404)
+            raise site_watch.WatchError("fetch failed: HTTP Error 429: Too Many Requests", status=429)
+
+        issues = DummyIssues()
+        err = io.StringIO()
+        out = io.StringIO()
+        with mock.patch.object(site_watch, "http_get", side_effect=fake_http_get):
+            with redirect_stderr(err), redirect_stdout(out):
+                failures, warnings = site_watch.run_sentinel(cfg, issues)
+
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("rate-limited-src", warnings[0])
+        self.assertEqual(len(failures), 1)
+        self.assertIn("broken-404-src", failures[0])
+
+    def test_http_get_preserves_http_status_on_watch_error(self):
+        http_429 = site_watch.urllib.error.HTTPError(
+            "https://example.test/devlog.rss", 429, "Too Many Requests", {}, None
+        )
+        with mock.patch.object(site_watch.urllib.request, "urlopen", side_effect=http_429), \
+             mock.patch.object(site_watch.time, "sleep"):
+            with self.assertRaises(site_watch.WatchError) as cm:
+                site_watch.http_get("https://example.test/devlog.rss", tries=2)
+        self.assertEqual(cm.exception.status, 429)
+
+    def test_page_hash_text_mode_ignores_html_attribute_order(self):
+        src = {
+            "id": "itch-page",
+            "type": "page_hash",
+            "url": "https://example.test/game",
+            "extract": r'<div class="desc">(.*?)</div>',
+            "hash_mode": "text",
+            "min_chars": 10,
+        }
+        body_a = b'<div class="desc"><p>Hello <a href="https://d.gg/1" rel="nofollow" referrerpolicy="origin">Discord</a> world</p></div>'
+        body_b = b'<div class="desc"><p>Hello <a href="https://d.gg/1" referrerpolicy="origin" rel="nofollow">Discord</a> world</p></div>'
+        with mock.patch.object(site_watch, "http_get", return_value=body_a):
+            fp_a, sum_a, _ = site_watch.snapshot(src)
+        site_watch._FETCH_CACHE.clear()
+        with mock.patch.object(site_watch, "http_get", return_value=body_b):
+            fp_b, sum_b, _ = site_watch.snapshot(src)
+        self.assertEqual(fp_a, fp_b)
+        self.assertEqual(sum_a["chars"], sum_b["chars"])
 
 
 if __name__ == "__main__":

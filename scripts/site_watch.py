@@ -21,7 +21,28 @@ STATE_RE = re.compile(r"<!-- site-watch-state (\S+) -->")
 
 
 class WatchError(Exception):
-    pass
+    def __init__(self, message, status=None):
+        super().__init__(message)
+        self.status = status
+
+
+_FETCH_CACHE = {}
+
+
+def _cached_get(url, headers=None):
+    if not headers and url in _FETCH_CACHE:
+        return _FETCH_CACHE[url]
+    data = http_get(url, headers=headers)
+    if not headers:
+        _FETCH_CACHE[url] = data
+    return data
+
+
+def _should_soft_fail(src, err):
+    if src.get("soft_fail"):
+        return True
+    statuses = src.get("soft_fail_statuses") or []
+    return bool(statuses and getattr(err, "status", None) in statuses)
 
 
 def http_get(url, headers=None, tries=3):
@@ -47,7 +68,8 @@ def http_get(url, headers=None, tries=3):
                     if ra.isdigit():
                         wait = min(max(int(ra), 5), 30)
                 time.sleep(wait)
-    raise WatchError(f"fetch failed {url}: {last}")
+    status = last.code if isinstance(last, urllib.error.HTTPError) else getattr(last, "status", None)
+    raise WatchError(f"fetch failed {url}: {last}", status=status)
 
 
 def http_probe(url, headers=None, tries=3):
@@ -264,6 +286,48 @@ def _is_monotonic_rollback(src, prev, summary):
     return None
 
 
+def _parse_rss_rows(raw, limit):
+    root = ET.fromstring(raw)
+    rows = []
+    for it in root.iter():
+        if it.tag.split("}")[-1] not in ("item", "entry"):
+            continue
+        get = lambda n: next((c for c in it if c.tag.split("}")[-1] == n), None)
+        link = get("link")
+        href = (link.get("href") or link.text) if link is not None else ""
+        gid = get("guid") if get("guid") is not None else get("id")
+        title = get("title")
+        rows.append({"id": (gid.text if gid is not None else href) or "",
+                     "title": (title.text if title is not None else "").strip(), "url": href or ""})
+    rows = [r for r in rows if r["id"]][:limit]
+    if not rows:
+        raise WatchError("rss returned no items")
+    return rows
+
+
+def _parse_html_feed_rows(fb, limit):
+    raw_text = _cached_get(fb["url"]).decode("utf-8", "replace")
+    scope = raw_text
+    if fb.get("section"):
+        m = re.search(fb["section"], scope, re.S)
+        if not m:
+            raise WatchError(f"fallback_html section not found {_page_diag(raw_text)}")
+        scope = m.group(1) if m.groups() else m.group(0)
+    rows, seen = [], set()
+    for href, raw_title in re.findall(fb["link_pattern"], scope, re.S):
+        url = urllib.parse.urljoin(fb["url"], html.unescape(href).strip())
+        if not url or url in seen:
+            continue
+        seen.add(url)
+        title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw_title))).strip()
+        rows.append({"id": url, "title": title, "url": url})
+        if len(rows) >= limit:
+            break
+    if not rows:
+        raise WatchError(f"fallback_html returned no items {_page_diag(raw_text)}")
+    return rows
+
+
 def snapshot(src):
     """Return (fingerprint, summary dict, items list) for one source."""
     t = src["type"]
@@ -287,28 +351,29 @@ def snapshot(src):
             raise WatchError(f"json field empty: {vals}")
         return json.dumps(vals, sort_keys=True), {"values": vals}, []
     if t == "rss":
-        root = ET.fromstring(http_get(src["url"]))
-        rows = []
-        for it in root.iter():
-            if it.tag.split("}")[-1] not in ("item", "entry"):
-                continue
-            get = lambda n: next((c for c in it if c.tag.split("}")[-1] == n), None)
-            link = get("link")
-            href = (link.get("href") or link.text) if link is not None else ""
-            gid = get("guid") if get("guid") is not None else get("id")
-            title = get("title")
-            rows.append({"id": (gid.text if gid is not None else href) or "",
-                         "title": (title.text if title is not None else "").strip(), "url": href or ""})
-        rows = [r for r in rows if r["id"]][: int(src.get("count", 15))]
-        if not rows:
-            raise WatchError("rss returned no items")
+        limit = int(src.get("count", 15))
+        try:
+            rows = _parse_rss_rows(http_get(src["url"]), limit)
+        except (WatchError, ET.ParseError) as rss_err:
+            fb = src.get("fallback_html")
+            if not fb:
+                raise
+            print(f"::warning::{src.get('id', src['url'])}: RSS failed ({rss_err}); falling back to {fb['url']}",
+                  file=sys.stderr)
+            rows = _parse_html_feed_rows(fb, limit)
         return keep_matching(src, rows)
     if t == "page_hash":
         tries = max(1, int(src.get("extract_tries", 3)))
         min_chars = int(src.get("min_chars", 200))
         last_err = None
         for attempt in range(tries):
-            raw_text = http_get(src["url"]).decode("utf-8", "replace")
+            if attempt == 0 and not src.get("cache_bust"):
+                raw_bytes = _cached_get(src["url"])
+            else:
+                raw_bytes = http_get(src["url"])
+                if not src.get("cache_bust"):
+                    _FETCH_CACHE[src["url"]] = raw_bytes
+            raw_text = raw_bytes.decode("utf-8", "replace")
             text = raw_text
             if src.get("extract"):
                 m = re.search(src["extract"], text, re.S)
@@ -320,14 +385,15 @@ def snapshot(src):
                     raise WatchError(last_err)
                 text = m.group(1) if m.groups() else m.group(0)
             text = re.sub(r"\s+", " ", text).strip()
-            if len(text) < min_chars:
-                last_err = f"extracted text too short ({len(text)} chars) {_page_diag(raw_text)}"
+            readable = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text))).strip()
+            hash_target = readable if src.get("hash_mode") == "text" else text
+            if len(hash_target) < min_chars:
+                last_err = f"extracted text too short ({len(hash_target)} chars) {_page_diag(raw_text)}"
                 if attempt + 1 < tries:
                     time.sleep(5 * (attempt + 1))
                     continue
                 raise WatchError(last_err)
-            readable = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text))).strip()
-            return hashlib.sha256(text.encode()).hexdigest()[:16], {"chars": len(text), "head": readable[:600]}, []
+            return hashlib.sha256(hash_target.encode()).hexdigest()[:16], {"chars": len(hash_target), "head": readable[:600]}, []
         raise WatchError(last_err or "page_hash failed")
     if t == "host_status":
         status, final_url, hdrs, raw = http_probe(src["url"])
@@ -361,6 +427,7 @@ def snapshot(src):
 
 
 def run_sentinel(cfg, issues):
+    _FETCH_CACHE.clear()
     label = cfg.get("label", "auto-sentinel")
     issues.ensure_label(label, "d93f0b")
     failures, warnings = [], []
@@ -407,7 +474,7 @@ def run_sentinel(cfg, issues):
                  "\n".join(f"   {x}" for x in changes if x.strip() and not x.startswith(">")) + "\n   可能受影响：" + ("；".join(src.get("affected", [])) or "见 Issue"))
             print(f"{src['id']}: CHANGED -> {url}")
         except Exception as e:  # one bad source must not hide others
-            if src.get("soft_fail"):
+            if _should_soft_fail(src, e):
                 warnings.append(f"{src['id']}: {e}")
                 print(f"::warning::{src['id']}: SOFT-FAILED {e}", file=sys.stderr)
             else:
@@ -518,7 +585,7 @@ def run_competitors(cfg, issues):
                  "\n".join(f"   - {u}" for u in sorted(added)[:10]) + ("\n   …" if len(added) > 10 else ""))
             print(f"{comp['name']}: CHANGED -> {url}")
         except Exception as e:
-            if comp.get("soft_fail"):
+            if _should_soft_fail(comp, e):
                 warnings.append(f"{comp['name']}: {e}")
                 print(f"::warning::{comp['name']}: SOFT-FAILED {e}", file=sys.stderr)
             else:
