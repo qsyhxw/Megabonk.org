@@ -1,0 +1,1095 @@
+/* Dead Island 2 HELL-A Theme (Megabonk.org game hub, mobile-first 390px) */
+body.dead-island-2-theme {
+  --paper: #faf6ef;
+  --surface: #ffffff;
+  --surface-alt: #f3ece0;
+  --surface-dark: #191513;
+  --surface-dark-2: #241e1b;
+  --ink: #1e1916;
+  --ink-soft: #4d433c;
+  --line: #ddd2c2;
+  --line-strong: #8d7f6e;
+  --crimson: #b91c1c;
+  --crimson-hover: #991b1b;
+  --crimson-soft: #fdecec;
+  --amber: #d97706;
+  --amber-bright: #f5b324;
+  --amber-soft: #fef3c7;
+  --teal: #0f5f66;
+  --teal-soft: #e6f4f5;
+  --tier-s-bg: #fef3c7;
+  --tier-s-fg: #78350f;
+  --tier-s-bd: #d97706;
+  --tier-a-bg: #fdecec;
+  --tier-a-fg: #881313;
+  --tier-a-bd: #dc2626;
+  --tier-b-bg: #e6f4f5;
+  --tier-b-fg: #0f4c52;
+  --tier-b-bd: #0f766e;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
+}
+
+body.dead-island-2-theme *,
+body.dead-island-2-theme *::before,
+body.dead-island-2-theme *::after {
+  box-sizing: border-box;
+}
+
+body.dead-island-2-theme h1,
+body.dead-island-2-theme h2,
+body.dead-island-2-theme h3 {
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+body.dead-island-2-theme header.top .brand-title {
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  line-height: 1.18;
+  color: #ffffff;
+}
+
+body.dead-island-2-theme main a {
+  color: #9f1218;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
+body.dead-island-2-theme main a:hover {
+  color: #700a0e;
+}
+
+body.dead-island-2-theme :focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.dead-island-2-theme .skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--crimson);
+  color: #ffffff;
+  padding: 10px 14px;
+  z-index: 100;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.dead-island-2-theme .skip:focus {
+  left: 8px;
+  top: 8px;
+}
+
+.dead-island-2-theme .wrap {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header & Navigation */
+.dead-island-2-theme header.top {
+  background: var(--surface-dark);
+  color: #faf6ef;
+  border-bottom: 3px solid var(--amber-bright);
+}
+
+.dead-island-2-theme header.top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 66px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.dead-island-2-theme .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.dead-island-2-theme .brand img {
+  flex: 0 0 auto;
+  display: block;
+  width: 38px;
+  height: 38px;
+}
+
+.dead-island-2-theme .brand-title {
+  display: block;
+  font-size: 1.08rem;
+  color: #ffffff;
+}
+
+.dead-island-2-theme .brand small {
+  display: block;
+  font-size: 0.78rem;
+  color: #e4d8c8;
+  font-weight: 500;
+}
+
+.dead-island-2-theme .desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.dead-island-2-theme .desktop-nav a {
+  color: #f3ece0;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 9px 11px;
+  border-radius: 7px;
+  white-space: nowrap;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dead-island-2-theme .desktop-nav a:hover,
+.dead-island-2-theme .desktop-nav a[aria-current="page"] {
+  background: var(--crimson);
+  color: #ffffff;
+}
+
+.dead-island-2-theme .mobile-menu {
+  display: none;
+  position: relative;
+}
+
+.dead-island-2-theme .mobile-menu summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--surface-dark-2);
+  border: 1.5px solid var(--amber-bright);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dead-island-2-theme .mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.dead-island-2-theme .mobile-links {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(290px, calc(100vw - 32px));
+  background: var(--surface-dark);
+  border: 1.5px solid var(--amber-bright);
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 60;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.dead-island-2-theme .mobile-links a {
+  color: #faf6ef;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 11px 12px;
+  border-radius: 7px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.dead-island-2-theme .mobile-links a[aria-current="page"],
+.dead-island-2-theme .mobile-links a:hover {
+  background: var(--crimson);
+  color: #ffffff;
+}
+
+/* Main Content */
+.dead-island-2-theme main {
+  padding: 24px 0 44px;
+}
+
+.dead-island-2-theme .breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  margin: 0 0 12px;
+}
+
+.dead-island-2-theme .breadcrumbs a {
+  color: var(--ink-soft);
+  text-decoration: underline;
+}
+
+.dead-island-2-theme .page-head h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+}
+
+.dead-island-2-theme .byline {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.dead-island-2-theme .answer-box {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-left: 5px solid var(--crimson);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin: 0 0 18px;
+  box-shadow: 0 2px 6px rgba(30, 25, 22, 0.05);
+}
+
+.dead-island-2-theme .answer-box p {
+  margin: 0 0 8px;
+}
+
+.dead-island-2-theme .answer-box p:last-child {
+  margin-bottom: 0;
+}
+
+.dead-island-2-theme .key-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.dead-island-2-theme .key-pill {
+  background: var(--surface-dark);
+  color: #faf6ef;
+  border-radius: 8px;
+  padding: 10px 12px;
+  border: 1px solid #3a312c;
+}
+
+.dead-island-2-theme .key-pill strong {
+  display: block;
+  color: var(--amber-bright);
+  font-size: 1.05rem;
+}
+
+.dead-island-2-theme .key-pill span {
+  font-size: 0.84rem;
+  color: #e4d8c8;
+}
+
+.dead-island-2-theme .toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 10px 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.dead-island-2-theme .toc-bar a {
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 6px 11px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dead-island-2-theme .toc-bar a:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+.dead-island-2-theme h2 {
+  margin: 28px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--line);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+}
+
+.dead-island-2-theme h3 {
+  margin: 20px 0 8px;
+  font-size: 1.12rem;
+}
+
+.dead-island-2-theme .prose {
+  max-width: 72ch;
+}
+
+/* Tier Grid (F3) */
+.dead-island-2-theme .tier-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 20px;
+}
+
+.dead-island-2-theme .tier-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.dead-island-2-theme .tier-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  font-weight: 900;
+  padding: 12px;
+  border-right: 1.5px solid var(--line);
+}
+
+.dead-island-2-theme .tier-s .tier-label {
+  background: var(--tier-s-bg);
+  color: var(--tier-s-fg);
+}
+
+.dead-island-2-theme .tier-a .tier-label {
+  background: var(--tier-a-bg);
+  color: var(--tier-a-fg);
+}
+
+.dead-island-2-theme .tier-b .tier-label {
+  background: var(--tier-b-bg);
+  color: var(--tier-b-fg);
+}
+
+.dead-island-2-theme .tier-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+  align-items: center;
+}
+
+.dead-island-2-theme .tier-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+  min-height: 44px;
+}
+
+.dead-island-2-theme .tier-chip:hover {
+  border-color: var(--crimson);
+  background: var(--crimson-soft);
+}
+
+.dead-island-2-theme .tier-chip img {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  object-fit: cover;
+  display: block;
+}
+
+.dead-island-2-theme .tier-chip small {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* Filter Toolbar & Tables (F3/F4) */
+.dead-island-2-theme .tool-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 0 0 14px;
+}
+
+.dead-island-2-theme .tool-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 150px;
+  flex: 1 1 160px;
+}
+
+.dead-island-2-theme .tool-field label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.dead-island-2-theme .tool-field input,
+.dead-island-2-theme .tool-field select {
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1.5px solid var(--line-strong);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 0.94rem;
+}
+
+.dead-island-2-theme .tool-reset {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 7px;
+  border: 1.5px solid var(--ink);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dead-island-2-theme .tool-reset:hover {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.dead-island-2-theme .tool-count {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.dead-island-2-theme .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  margin: 0 0 22px;
+}
+
+.dead-island-2-theme table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+  font-size: 0.92rem;
+}
+
+.dead-island-2-theme table.data-table th,
+.dead-island-2-theme table.data-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.dead-island-2-theme table.data-table th {
+  background: var(--surface-dark);
+  color: #faf6ef;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dead-island-2-theme table.data-table tr:nth-child(even) td {
+  background: #fcfaf6;
+}
+
+.dead-island-2-theme table.data-table tr.is-flash td {
+  background: var(--amber-soft);
+  transition: background 0.4s ease;
+}
+
+.dead-island-2-theme .entity-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 165px;
+}
+
+.dead-island-2-theme .entity-cell img {
+  width: 48px;
+  height: 48px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  display: block;
+}
+
+.dead-island-2-theme .badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.dead-island-2-theme .badge-s {
+  background: var(--tier-s-bg);
+  color: var(--tier-s-fg);
+  border-color: var(--tier-s-bd);
+}
+
+.dead-island-2-theme .badge-a {
+  background: var(--tier-a-bg);
+  color: var(--tier-a-fg);
+  border-color: var(--tier-a-bd);
+}
+
+.dead-island-2-theme .badge-b {
+  background: var(--tier-b-bg);
+  color: var(--tier-b-fg);
+  border-color: var(--tier-b-bd);
+}
+
+.dead-island-2-theme .badge-ok {
+  background: #dcfce7;
+  color: #14532d;
+  border-color: #16a34a;
+}
+
+.dead-island-2-theme .badge-no {
+  background: #fee2e2;
+  color: #7f1d1d;
+  border-color: #dc2626;
+}
+
+/* Loadout Cards (F2 Builds) */
+.dead-island-2-theme .slayer-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.dead-island-2-theme .slayer-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.dead-island-2-theme .slayer-tab img {
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+  object-fit: cover;
+  display: block;
+}
+
+.dead-island-2-theme .slayer-tab[aria-pressed="true"],
+.dead-island-2-theme .slayer-tab:hover {
+  background: var(--surface-dark);
+  color: #ffffff;
+  border-color: var(--crimson);
+}
+
+.dead-island-2-theme .loadout {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-top: 4px solid var(--crimson);
+  border-radius: 12px;
+  padding: 18px;
+  margin: 0 0 20px;
+}
+
+.dead-island-2-theme .loadout-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.dead-island-2-theme .loadout-head img {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid var(--amber);
+  flex: 0 0 auto;
+}
+
+.dead-island-2-theme .loadout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dead-island-2-theme .card-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.dead-island-2-theme .card-box h3,
+.dead-island-2-theme .card-box h4 {
+  margin: 0 0 6px;
+  font-size: 0.96rem;
+}
+
+.dead-island-2-theme .card-box ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.dead-island-2-theme .weapon-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.dead-island-2-theme .weapon-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.dead-island-2-theme .weapon-chip img {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Screenshots & Figures (F5 Location / Guides) */
+.dead-island-2-theme figure.shot {
+  margin: 14px 0 20px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  max-width: 820px;
+}
+
+.dead-island-2-theme figure.shot img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: min(65vh, 520px);
+  object-fit: contain;
+  border-radius: 6px;
+  background: #14110f;
+}
+
+.dead-island-2-theme figure.shot figcaption {
+  margin-top: 8px;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+/* Profile Cards Grid */
+.dead-island-2-theme .card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 22px;
+}
+
+.dead-island-2-theme .info-card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.dead-island-2-theme .info-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.dead-island-2-theme .info-card-head img {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+}
+
+.dead-island-2-theme .info-card h3 {
+  margin: 0 0 2px;
+}
+
+/* FAQ & Related */
+.dead-island-2-theme #faq .faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dead-island-2-theme .faq-item {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  padding: 14px 16px;
+}
+
+.dead-island-2-theme .faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+}
+
+.dead-island-2-theme .faq-item p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.dead-island-2-theme .faq-link {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.dead-island-2-theme .related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.dead-island-2-theme .related-card {
+  display: block;
+  padding: 13px 15px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.dead-island-2-theme .related-card:hover {
+  border-color: var(--crimson);
+  background: var(--crimson-soft);
+}
+
+/* Footer (synced by register_page.py: .footer-grid, .footer-brand, .footer-col, .footer-info) */
+.dead-island-2-theme footer.site-footer {
+  background: var(--surface-dark);
+  color: #e4d8c8;
+  border-top: 3px solid var(--amber-bright);
+  padding: 32px 0 0;
+  margin-top: 36px;
+  font-size: 0.88rem;
+}
+
+.dead-island-2-theme footer.site-footer a {
+  color: #fde68a;
+  text-decoration: none;
+}
+
+.dead-island-2-theme footer.site-footer a:hover {
+  text-decoration: underline;
+  color: #ffffff;
+}
+
+.dead-island-2-theme footer.site-footer .footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  padding-bottom: 24px;
+}
+
+.dead-island-2-theme footer.site-footer .footer-brand strong {
+  display: inline-block;
+  font-size: 1.06rem;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.dead-island-2-theme footer.site-footer .footer-brand p {
+  margin: 0 0 8px;
+  color: #d6c8b6;
+  line-height: 1.5;
+}
+
+.dead-island-2-theme footer.site-footer .footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+body.dead-island-2-theme footer.site-footer .footer-col h2 {
+  color: var(--amber-bright);
+  font-size: 0.86rem;
+  margin: 0 0 6px;
+  padding: 0 0 6px;
+  border-bottom: 1px solid #3a312c;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dead-island-2-theme footer.site-footer .footer-col a {
+  display: block;
+  line-height: 1.4;
+}
+
+.dead-island-2-theme footer.site-footer .footer-version {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: #cfc0ae;
+}
+
+.dead-island-2-theme footer.site-footer .footer-info {
+  border-top: 1px solid #3a312c;
+  background: #120f0d;
+  padding: 14px 0;
+}
+
+.dead-island-2-theme footer.site-footer .footer-info .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: center;
+}
+
+.dead-island-2-theme footer.site-footer .footer-info a {
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+/* Mobile Responsive <= 900px */
+@media (max-width: 900px) {
+  .dead-island-2-theme .desktop-nav {
+    display: none;
+  }
+  .dead-island-2-theme .mobile-menu {
+    display: block;
+  }
+  .dead-island-2-theme .loadout-grid,
+  .dead-island-2-theme .card-grid,
+  .dead-island-2-theme .related-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dead-island-2-theme footer.site-footer .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dead-island-2-theme .key-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .dead-island-2-theme .key-pill {
+    padding: 7px 6px;
+    text-align: center;
+  }
+  .dead-island-2-theme .key-pill strong {
+    font-size: 0.86rem;
+  }
+  .dead-island-2-theme .key-pill span {
+    font-size: 0.72rem;
+  }
+  .dead-island-2-theme .tier-row {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+  .dead-island-2-theme .tier-label {
+    font-size: 1.15rem;
+    padding: 8px 4px;
+  }
+  .dead-island-2-theme .tier-chips {
+    gap: 6px;
+    padding: 8px;
+  }
+  .dead-island-2-theme .tier-chip {
+    padding: 4px 8px 4px 4px;
+    gap: 6px;
+    font-size: 0.86rem;
+  }
+  .dead-island-2-theme .tier-chip img {
+    width: 32px;
+    height: 32px;
+  }
+  .dead-island-2-theme .tier-chip small {
+    display: none;
+  }
+  .dead-island-2-theme figure.shot {
+    margin: 8px 0 10px;
+    padding: 5px;
+  }
+  .dead-island-2-theme figure.shot img {
+    max-height: 135px;
+  }
+  .dead-island-2-theme figure.shot figcaption {
+    margin-top: 4px;
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+  .dead-island-2-theme .page-head h1 {
+    font-size: 1.35rem;
+  }
+  .dead-island-2-theme .byline {
+    font-size: 0.78rem;
+    margin-bottom: 8px;
+  }
+  .dead-island-2-theme .answer-box {
+    padding: 9px 11px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+  }
+  .dead-island-2-theme .toc-bar {
+    margin-bottom: 10px;
+    padding: 6px;
+    gap: 5px;
+  }
+  .dead-island-2-theme .toc-bar a {
+    font-size: 0.78rem;
+    padding: 4px 8px;
+    min-height: 32px;
+  }
+}
+
+@media (max-width: 720px) {
+  /* Stack wide data tables into vertical record cards so mobile 390px has 0px horizontal scroll inside .table-wrap */
+  .dead-island-2-theme .table-wrap {
+    overflow-x: visible;
+    background: transparent;
+    border: 0;
+  }
+  .dead-island-2-theme table.data-table {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+  .dead-island-2-theme table.data-table thead {
+    display: none;
+  }
+  .dead-island-2-theme table.data-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dead-island-2-theme table.data-table tr {
+    display: block;
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 11px;
+  }
+  .dead-island-2-theme table.data-table tr[hidden] {
+    display: none;
+  }
+  .dead-island-2-theme table.data-table tr:nth-child(even) td {
+    background: transparent;
+  }
+  .dead-island-2-theme table.data-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px solid #ede5d8;
+    text-align: right;
+    word-break: break-word;
+  }
+  .dead-island-2-theme table.data-table td:last-child {
+    border-bottom: 0;
+  }
+  .dead-island-2-theme table.data-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    text-align: left;
+    flex: 0 0 auto;
+    max-width: 44%;
+  }
+  .dead-island-2-theme table.data-table td:first-child {
+    display: block;
+    text-align: left;
+    padding-bottom: 8px;
+  }
+  .dead-island-2-theme table.data-table td:first-child::before {
+    display: none;
+  }
+  .dead-island-2-theme table.data-table tr.empty-row td {
+    display: block;
+    text-align: left;
+  }
+  .dead-island-2-theme table.data-table tr.empty-row td::before {
+    display: none;
+  }
+  .dead-island-2-theme .entity-cell {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .dead-island-2-theme footer.site-footer .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dead-island-2-theme .wrap {
+    padding: 0 14px;
+  }
+  .dead-island-2-theme main {
+    padding-top: 16px;
+  }
+  .dead-island-2-theme .breadcrumbs .bc-mid {
+    display: none;
+  }
+  .dead-island-2-theme .loadout-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

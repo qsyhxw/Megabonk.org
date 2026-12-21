@@ -219,6 +219,15 @@ jobs:
           python scripts/register_page.py . delve-survivors-a-dungeon-roguelike --check
           python scripts/content_gate.py --theme . delve-survivors-a-dungeon-roguelike
           python scripts/content_gate.py . delve-survivors-a-dungeon-roguelike/index.html delve-survivors-a-dungeon-roguelike/platforms-and-demo/index.html delve-survivors-a-dungeon-roguelike/classes-and-modes/index.html delve-survivors-a-dungeon-roguelike/dungeons-loot-and-patches/index.html
+      - name: Rebuild Dead Island 2 guides
+        id: s29g
+        if: always()
+        run: |
+          python scripts/build_dead_island_2.py --as-of-updated
+          git diff --ignore-cr-at-eol --exit-code -- dead-island-2/ data/dead-island-2-data.json data/dead-island-2-pages.json data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . dead-island-2 --check
+          python scripts/content_gate.py --theme . dead-island-2
+          python scripts/content_gate.py . dead-island-2/index.html dead-island-2/character-tier-list/index.html dead-island-2/best-builds/index.html dead-island-2/legendary-weapons/index.html dead-island-2/push-on-to-the-other-survivors/index.html dead-island-2/new-game-plus-revenants/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()
