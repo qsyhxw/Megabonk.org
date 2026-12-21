@@ -98,8 +98,12 @@ class DeadByDaylightCodesTests(unittest.TestCase):
         self.assertEqual(len(after["active"]), 0)
         self.assertEqual(len(after["expired"]), 1)
         html, _ = dbd.build_codes(self.data, synth, after)
-        self.assertIn("0 Active Codes", html)
+        self.assertIn("0 Community-Reported Active Codes", html)
         self.assertIn("No active codes in this group", html)
+        codes_page = (ROOT / "dead-by-daylight/codes/index.html").read_text(encoding="utf-8")
+        self.assertIn("Community-Reported Active Codes", codes_page)
+        self.assertNotIn("before the late-December promotional window closes", codes_page)
+        self.assertNotIn("Every active code works identically", codes_page)
 
 
 if __name__ == "__main__":

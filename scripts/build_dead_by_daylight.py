@@ -825,7 +825,7 @@ def build_codes(data, codes_payload, codes_state):
         ),
         (
             "Can console players on PlayStation, Xbox, and Switch redeem these codes?",
-            "Yes. Every active code works identically through the in-game Store Redeem button across PC, PlayStation, Xbox, and Nintendo Switch."
+            "Store code redemption is available through the in-game Store Redeem button on PC, PlayStation, Xbox, and Nintendo Switch. Individual promotional codes listed here are community-reported and may deactivate or vary by rollout without advance notice."
         ),
     ]
 
@@ -834,13 +834,13 @@ def build_codes(data, codes_payload, codes_state):
         f'<nav class="crumbs" aria-label="Breadcrumb"></nav>'
         f'<div class="page-head">'
         f'<h1>Dead by Daylight Codes (December 2026)</h1>'
-        f'<p class="meta-line"><span class="badge">{n_active} Active Codes</span><span>{total_bp:,} Total Bloodpoints · Listed as of {escape(codes_state["as_of_date"])}</span><span>Megabonk.org · Patch {escape(data["patch"])}</span></p>'
-        f'<p class="lead">Redeem all active Dead by Daylight Bloodpoint, seasonal charm, and permanent Pride codes below before the late-December promotional window closes. Put those Bloodpoints straight into <a href="{BASE}best-survivors/">S-Tier Survivor Prestiges</a>.</p>'
+        f'<p class="meta-line"><span class="badge">{n_active} Community-Reported Active Codes</span><span>{total_bp:,} Total Bloodpoints · Listed as of {escape(codes_state["as_of_date"])}</span><span>Megabonk.org · Patch {escape(data["patch"])}</span></p>'
+        f'<p class="lead">Copy the community-reported active Dead by Daylight Bloodpoint, seasonal charm, and permanent Pride codes below (each limited-time entry shows its next scheduled review date). Spend Bloodpoint rewards on <a href="{BASE}best-survivors/">S-Tier Survivor Prestiges</a>.</p>'
         f'</div>'
         f'<div class="codes-summary">'
         f'<div style="display:flex;align-items:center;gap:10px;">'
         f'<img src="/assets/dead-by-daylight/icons/ui/bloodpoints.webp" width="{bp_icon_w}" height="{bp_icon_h}" alt="Dead by Daylight Bloodpoints icon" style="width:36px;height:36px;object-fit:contain;">'
-        f'<strong>{n_limited} limited-time + {n_perm} permanent active codes ({total_bp:,} Bloodpoints)</strong></div>'
+        f'<strong>{n_limited} limited-time + {n_perm} permanent community-reported active codes ({total_bp:,} Bloodpoints)</strong></div>'
         f'<span>Checked {escape(codes_state["as_of_date"])}</span>'
         f'</div>'
         f'{review_banner}'
@@ -875,7 +875,7 @@ def build_codes(data, codes_payload, codes_state):
         f'</main>'
     )
     title = f"Dead by Daylight Codes (December 2026): {n_active} Active Codes"
-    desc = f"{n_active} active Dead by Daylight codes worth {total_bp:,} Bloodpoints plus Scooby-Doo, Bone Chill, and permanent Pride charms, updated {codes_state['as_of_date']}."
+    desc = f"{n_active} community-reported active Dead by Daylight codes worth {total_bp:,} Bloodpoints plus Scooby-Doo, Bone Chill, and permanent Pride charms ({codes_state['as_of_date']})."
     return shell(f"{BASE}codes/", title, desc, main_html, "/assets/dead-by-daylight/promo/hero-dbd-1280.webp", fmt="codes", tools=True), [q for q, _ in faqs]
 
 
