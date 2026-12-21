@@ -175,3 +175,45 @@ body.d2-theme {
   .d2-theme.guide-layout .toc strong { display: none; }
   .d2-theme.guide-layout .toc a { flex: 0 0 auto; white-space: nowrap; }
 }
+
+/* Tier list grid, class cards & article FAQ (08 F3) */
+.d2-theme .tier-note { margin: .4rem 0 1rem; font-size: 13.5px; color: var(--d2-parch-dim); }
+.d2-theme .tier-grid { display: flex; flex-direction: column; gap: 10px; margin: 14px 0 8px; }
+.d2-theme .tier-row { display: grid; grid-template-columns: 58px 1fr; border: 1px solid var(--d2-edge); background: var(--d2-stone); }
+.d2-theme .tier-badge { display: flex; align-items: center; justify-content: center; font: 400 1.45rem/1 var(--display); border-right: 1px solid var(--d2-edge); }
+.d2-theme .tier-badge-s { background: linear-gradient(180deg, #6d2612, #3f1308); color: #ffe6a8; }
+.d2-theme .tier-badge-a { background: linear-gradient(180deg, #564219, #31240c); color: #f4df9f; }
+.d2-theme .tier-badge-b { background: linear-gradient(180deg, #273742, #152028); color: #d5e5f0; }
+.d2-theme .tier-chips { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px 12px; }
+.d2-theme .tier-chip { display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; min-height: 54px; border: 1px solid var(--d2-bevel); background: #14120f; text-decoration: none; color: var(--d2-parch); }
+.d2-theme .tier-chip:hover { border-color: var(--d2-flame); background: #1e1914; color: #fff3cf; }
+.d2-theme .tier-chip img { width: 44px; height: 44px; flex-shrink: 0; object-fit: cover; border: 1px solid var(--d2-bronze); }
+.d2-theme .tier-chip-text { display: flex; flex-direction: column; line-height: 1.25; }
+.d2-theme .tier-chip-text strong { font-size: 14.5px; color: #f5ebd0; }
+.d2-theme .tier-chip-text small { font-size: 11.5px; color: var(--d2-parch-dim); }
+.d2-theme .tier-pill { display: inline-block; min-width: 26px; padding: 2px 8px; text-align: center; font: 700 12px/1.4 var(--body); border: 1px solid var(--d2-bronze); }
+.d2-theme .tier-pill-s { background: #5a1e0e; color: #ffe6a8; border-color: var(--d2-flame); }
+.d2-theme .tier-pill-a { background: #453414; color: #f4df9f; border-color: var(--d2-bronze); }
+.d2-theme .tier-pill-b { background: #1d2b35; color: #d5e5f0; border-color: #5b788c; }
+.d2-theme .tier-group-title { margin: 1.6rem 0 .8rem; font-size: 1.15rem; color: var(--d2-gold-hi); }
+.d2-theme .class-card { margin: 0 0 14px; padding: 16px 18px; border: 1px solid var(--d2-edge); background: var(--d2-stone); }
+.d2-theme .class-card-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: .45rem; }
+.d2-theme .class-card-head h3 { margin: 0; font-size: 1.15rem; }
+.d2-theme .class-card-head small { font: 400 13.5px/1.4 var(--body); color: var(--d2-parch-dim); }
+.d2-theme .d2-faq { display: grid; gap: 10px; margin-top: 12px; }
+.d2-theme .d2-faq-item { border: 1px solid var(--d2-edge); background: var(--d2-stone); padding: 12px 16px; }
+.d2-theme .d2-faq-item summary { cursor: pointer; font-weight: 600; color: #f5ebd0; min-height: 28px; }
+.d2-theme .d2-faq-item p { margin: .65rem 0 .25rem; }
+@media (max-width: 600px) {
+  .d2-theme .tier-note { font-size: 12px; margin: .2rem 0 .35rem; line-height: 1.4; }
+  .d2-theme .tier-grid { gap: 4px; margin: 4px 0; }
+  .d2-theme .tier-row { grid-template-columns: 32px 1fr; }
+  .d2-theme .tier-badge { font-size: 1rem; }
+  .d2-theme .tier-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; }
+  .d2-theme .tier-chip { width: 100%; min-height: 44px; gap: 6px; padding: 2px 6px 2px 4px; }
+  .d2-theme .tier-chip img { width: 32px; height: 32px; }
+  .d2-theme .tier-chip-text strong { font-size: 12.5px; }
+  .d2-theme .tier-chip-text small { font-size: 10px; }
+  .d2-theme .class-card { padding: 13px 14px; }
+  .d2-theme .prose h2 { margin-top: .4rem; font-size: 1.35rem; }
+}
