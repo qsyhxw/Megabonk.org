@@ -220,6 +220,34 @@ def _page_diag(raw_text):
     return f"[len={len(raw_text)} preview={preview!r}]"
 
 
+def _cache_bust_url(url):
+    p = urllib.parse.urlsplit(url)
+    q = urllib.parse.parse_qsl(p.query, keep_blank_values=True)
+    q.append(("_cb", str(int(time.time() * 1000))))
+    return urllib.parse.urlunsplit((p.scheme, p.netloc, p.path, urllib.parse.urlencode(q), p.fragment))
+
+
+def _is_monotonic_rollback(src, prev, summary):
+    """Return reason if any configured monotonic_fields regressed below the last recorded value."""
+    fields = src.get("monotonic_fields") or []
+    if not fields or "values" not in summary:
+        return None
+    ov = prev.get("summary", {}).get("values", {})
+    nv = summary["values"]
+    for f in fields:
+        old_val, new_val = ov.get(f), nv.get(f)
+        if old_val is None or new_val is None:
+            continue
+        if (isinstance(old_val, (int, float)) and isinstance(new_val, (int, float))
+                and not isinstance(old_val, bool) and not isinstance(new_val, bool)):
+            if new_val < old_val:
+                return f"{f} regressed ({old_val} -> {new_val})"
+        elif isinstance(old_val, str) and isinstance(new_val, str):
+            if new_val < old_val:
+                return f"{f} regressed ({old_val} -> {new_val})"
+    return None
+
+
 def snapshot(src):
     """Return (fingerprint, summary dict, items list) for one source."""
     t = src["type"]
@@ -235,7 +263,9 @@ def snapshot(src):
                  "date": time.strftime("%Y-%m-%d", time.gmtime(i["date"]))} for i in items]
         return keep_matching(src, rows)
     if t == "json":
-        data = json.loads(http_get(src["url"]))
+        url = _cache_bust_url(src["url"]) if src.get("cache_bust") else src["url"]
+        hdrs = {"Cache-Control": "no-cache", "Pragma": "no-cache"} if src.get("cache_bust") else None
+        data = json.loads(http_get(url, headers=hdrs))
         vals = {f: get_path(data, f) for f in src["fields"]}
         if any(v in (None, "") for v in vals.values()):
             raise WatchError(f"json field empty: {vals}")
@@ -331,6 +361,10 @@ def run_sentinel(cfg, issues):
                 continue
             if prev.get("fp") == fp:
                 print(f"{src['id']}: unchanged")
+                continue
+            rollback = _is_monotonic_rollback(src, prev, summary)
+            if rollback:
+                print(f"{src['id']}: stale rollback ignored ({rollback})")
                 continue
             body = [f"**来源**：{src.get('name', src['id'])}（{src['type']}）  ", f"**检测时间**：{state['at']}  ",
                     f"**上次记录**：{prev.get('at')} {prev_url or ''}", "", "### 变化"]
