@@ -57,8 +57,9 @@ def play():
 def build():
  from d2_hub_content import PAGES,render
  from d2_buquan_pages import NEW_PAGES,render_new
+ from d2_tier_list import render as render_tier_list
  from d2_hub_home import home
- pages=[(ZH,localization()),(P+'play/',play()),(P,home(shell,ext,figure))]+[(P+p['slug']+'/',render(p,shell,figure,ext))for p in PAGES]+[(P+p['slug']+'/',render_new(p,shell,figure))for p in NEW_PAGES]
+ pages=[(ZH,localization()),(P+'play/',play()),(P,home(shell,ext,figure)),(P+'tier-list/',render_tier_list(shell,figure))]+[(P+p['slug']+'/',render(p,shell,figure,ext))for p in PAGES]+[(P+p['slug']+'/',render_new(p,shell,figure))for p in NEW_PAGES]
  for route,html in pages:
   f=ROOT/route.lstrip('/')/'index.html';f.parent.mkdir(parents=True,exist_ok=True);write_html(f,html,encoding='utf8')
  error=ROOT/'d2-survivors/404.html'
@@ -90,5 +91,5 @@ def build():
  if 'id="d2-survivors"' not in text:
   notice='<h2 id="d2-survivors">D2 Survivors task pages and game window</h2><p>Reviewed 3 November 2026. The Play page connects to play.d2survivors.org only after you click Play. This third-party game host and services it uses receive technical request data and control their own storage and progress. Its edition and saves are separate from d2survivors.lol; framed and direct-tab storage can differ. Hiding keeps the frame connected and does not pause the game; close or leave the page to end its session. We cannot read or recover game storage. The localization article links to a community tool externally; we do not install it or upload saves. Ordinary task pages inherit this site’s existing AdSense loader and site-wide Umami analytics described here. Cloudflare hosting and possible performance measurement, including on error responses, are described above.</p>'
   write_html(f,text.replace('</body>',notice+'</body>',1),encoding='utf8')
- print('Built D2 Survivors hub, 13 task pages, About/Contact and scoped404; no game code copied.')
+ print('Built D2 Survivors hub, 14 task pages (incl. Tier List), About/Contact and scoped404; no game code copied.')
 if __name__=='__main__':build()

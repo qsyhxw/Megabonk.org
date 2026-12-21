@@ -44,7 +44,7 @@ NEW_PAGES = [
     dict(
         slug='builds',
         fmt='entry',
-        updated='2026-12-20',
+        updated='2026-12-21',
         patch='20261219.1',
         tag='Builds & classes · Patch 20261219.1',
         title='D2 Survivors Builds & Best Classes: All 7 Hero Guides',
@@ -52,9 +52,10 @@ NEW_PAGES = [
         desc='Best D2 Survivors builds and class picks for Patch 20261214.1: all 7 classes compared with starting stats, life growth, evolutions, and Terror tier setups.',
         image='druid-select',
         alt='D2 Survivors class selection screen showing the seven Diablo II hero classes',
-        answer='For the smoothest climb from Normal into Terror tiers, start with Paladin (every drafted aura runs simultaneously), Assassin (Traps scale with weapon stats and clear off-screen), or Sorceress (Faster Cast Rate and Warmth shorten Blizzard, Meteor, Frozen Orb, and Hydra cooldowns). For deep Terror pushing, Barbarian (Throw/Lacerator or Berserk) and Paladin aura-stacking remain top endgame performers.',
+        answer='For the smoothest Normal-to-Hell climb in D2 Survivors (also searched as Diablo Survivors), start with Paladin (every drafted aura runs simultaneously), Assassin (Traps scale with weapon stats and clear off-screen), or Sorceress (Faster Cast Rate and Warmth shorten Blizzard, Meteor, Frozen Orb, and Hydra cooldowns). For server-verified Softcore (Druid Tier 2107, Necromancer Tier 2020) and Hardcore (Sorceress Tier 1240, Amazon Tier 922) rankings across all 8 classes and 5 mercenaries, open our D2 Survivors Tier List.',
         sections=[
             ('best-picks', 'Best classes and builds at a glance', '''
+<p>Looking for S/A/B class rankings backed by server-verified Softcore and Hardcore Terror tier clears? Open the <a href="/d2-survivors/tier-list/">D2 Survivors / Diablo Survivors Tier List (all 8 classes &amp; 5 mercenaries) →</a>.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Class</th><th>Top build path</th><th>Core evolutions</th><th>Primary stat</th><th>Why it works in D2 Survivors</th></tr></thead>
 <tbody>
