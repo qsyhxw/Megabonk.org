@@ -155,9 +155,10 @@ def note(title, url, lines):
     NOTICES.append((title, url, lines if isinstance(lines, str) else "\n".join(lines)))
 
 
-def send_digest(cfg, mode, failures, dry):
+def send_digest(cfg, mode, failures, dry, warnings=None):
     """Email one digest per run (SOP 05 §2.9.1: notify by Issue + email). Uses the Gmail secrets
     GMAIL_USERNAME / GMAIL_APP_PASSWORD / PATCH_ALERT_EMAIL; without them it only prints a warning."""
+    warnings = warnings or []
     if not NOTICES and not failures:
         return
     site = cfg.get("site", os.environ.get("GITHUB_REPOSITORY", "site"))
@@ -168,6 +169,8 @@ def send_digest(cfg, mode, failures, dry):
         parts += [f"{i}. {title}", f"   Issue：{url}", text, ""]
     if failures:
         parts += ["抓取失败的来源（页面未改动，请看运行日志）："] + [f"- {f}" for f in failures] + [""]
+    if warnings:
+        parts += ["可选辅助源抓取告警（已软降级，未中断任务）："] + [f"- {w}" for w in warnings] + [""]
     run = os.environ.get("GITHUB_RUN_ID")
     if run:
         parts.append(f"运行记录：{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{run}")
@@ -227,6 +230,15 @@ def _cache_bust_url(url):
     return urllib.parse.urlunsplit((p.scheme, p.netloc, p.path, urllib.parse.urlencode(q), p.fragment))
 
 
+_VERSION_RE = re.compile(r"^\d+(?:\.\d+)+$")
+
+
+def _parse_version_tuple(val):
+    if isinstance(val, str) and _VERSION_RE.match(val.strip()):
+        return tuple(int(p) for p in val.strip().split("."))
+    return None
+
+
 def _is_monotonic_rollback(src, prev, summary):
     """Return reason if any configured monotonic_fields regressed below the last recorded value."""
     fields = src.get("monotonic_fields") or []
@@ -243,7 +255,11 @@ def _is_monotonic_rollback(src, prev, summary):
             if new_val < old_val:
                 return f"{f} regressed ({old_val} -> {new_val})"
         elif isinstance(old_val, str) and isinstance(new_val, str):
-            if new_val < old_val:
+            old_ver, new_ver = _parse_version_tuple(old_val), _parse_version_tuple(new_val)
+            if old_ver is not None and new_ver is not None:
+                if new_ver < old_ver:
+                    return f"{f} regressed ({old_val} -> {new_val})"
+            elif new_val < old_val:
                 return f"{f} regressed ({old_val} -> {new_val})"
     return None
 
@@ -347,7 +363,7 @@ def snapshot(src):
 def run_sentinel(cfg, issues):
     label = cfg.get("label", "auto-sentinel")
     issues.ensure_label(label, "d93f0b")
-    failures = []
+    failures, warnings = [], []
     for src in cfg["sources"]:
         key = f"sentinel:{src['id']}"
         try:
@@ -391,9 +407,13 @@ def run_sentinel(cfg, issues):
                  "\n".join(f"   {x}" for x in changes if x.strip() and not x.startswith(">")) + "\n   可能受影响：" + ("；".join(src.get("affected", [])) or "见 Issue"))
             print(f"{src['id']}: CHANGED -> {url}")
         except Exception as e:  # one bad source must not hide others
-            failures.append(f"{src['id']}: {e}")
-            print(f"{src['id']}: FAILED {e}", file=sys.stderr)
-    return failures
+            if src.get("soft_fail"):
+                warnings.append(f"{src['id']}: {e}")
+                print(f"::warning::{src['id']}: SOFT-FAILED {e}", file=sys.stderr)
+            else:
+                failures.append(f"{src['id']}: {e}")
+                print(f"{src['id']}: FAILED {e}", file=sys.stderr)
+    return failures, warnings
 
 
 # ---------- competitor watch ----------
@@ -452,7 +472,7 @@ def run_competitors(cfg, issues):
     own = {}
     if cfg.get("own_sitemap"):
         own = sitemap_urls(cfg["own_sitemap"], 20000)
-    failures = []
+    failures, warnings = [], []
     for comp in cfg["competitors"]:
         key = f"competitor:{comp['name']}"
         try:
@@ -498,9 +518,13 @@ def run_competitors(cfg, issues):
                  "\n".join(f"   - {u}" for u in sorted(added)[:10]) + ("\n   …" if len(added) > 10 else ""))
             print(f"{comp['name']}: CHANGED -> {url}")
         except Exception as e:
-            failures.append(f"{comp['name']}: {e}")
-            print(f"{comp['name']}: FAILED {e}", file=sys.stderr)
-    return failures
+            if comp.get("soft_fail"):
+                warnings.append(f"{comp['name']}: {e}")
+                print(f"::warning::{comp['name']}: SOFT-FAILED {e}", file=sys.stderr)
+            else:
+                failures.append(f"{comp['name']}: {e}")
+                print(f"{comp['name']}: FAILED {e}", file=sys.stderr)
+    return failures, warnings
 
 
 def main():
@@ -512,15 +536,20 @@ def main():
     with open(a.config, encoding="utf-8") as f:
         cfg = json.load(f)
     issues = Issues(a.dry_run)
-    failures = (run_sentinel if a.mode == "sentinel" else run_competitors)(cfg, issues)
+    failures, warnings = (run_sentinel if a.mode == "sentinel" else run_competitors)(cfg, issues)
     try:
-        send_digest(cfg, a.mode, failures, a.dry_run)
+        send_digest(cfg, a.mode, failures, a.dry_run, warnings=warnings)
     except Exception as e:  # email trouble must not hide the Issues already opened
         print(f"::warning::digest email failed: {e}", file=sys.stderr)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
-            f.write(("Failures:\n- " + "\n- ".join(failures)) if failures else "All sources checked.\n")
+            if failures:
+                f.write("Failures:\n- " + "\n- ".join(failures) + "\n")
+            if warnings:
+                f.write("Soft-fail warnings:\n- " + "\n- ".join(warnings) + "\n")
+            if not failures and not warnings:
+                f.write("All sources checked.\n")
     sys.exit(1 if failures else 0)
 
 

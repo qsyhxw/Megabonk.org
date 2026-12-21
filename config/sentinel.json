@@ -511,7 +511,8 @@
         "results.0.currentVersionReleaseDate"
       ],
       "monotonic_fields": [
-        "results.0.currentVersionReleaseDate"
+        "results.0.currentVersionReleaseDate",
+        "results.0.version"
       ],
       "note": "Check App Store release notes (tw/jp/sg) for new weapons, pilots, chapters, events or code drops before updating guides.",
       "affected": [
@@ -909,6 +910,26 @@
         "/pokemon-survivor-burst/tier-list/ (5-mode leaderboard & Arceus Mode status)",
         "/pokemon-survivor-burst/pokemon/ (119+ playable Pokémon & unlock rules)",
         "/pokemon-survivor-burst/beginners-guide/ (modes, controls & Castform weather)",
+        "/pokemon-survivor-burst/about/",
+        "data/pokemon-survivor-burst-data.json",
+        "data/pokemon-survivor-burst-pages.json",
+        "scripts/build_pokemon_survivor_burst.py"
+      ]
+    },
+    {
+      "id": "pokemon-survivor-burst-itch-page",
+      "name": "Pokémon Survivor Burst official itch.io project description",
+      "type": "page_hash",
+      "url": "https://clessio.itch.io/poksurvivor-burst",
+      "extract": "<div class=\"formatted_description[^\"]*\"[^>]*>(.*?)</div>\\s*<div class=\"more_information",
+      "min_chars": 1500,
+      "soft_fail": true,
+      "note": "Notify only (PSB-S2, secondary soft_fail source). Replaces retired pokemon-survivor-burst-eevee-thread, watching Clessio's static itch.io project description (languages, playable roster count, features & links) alongside the primary itch.io devlog RSS without capturing dynamic upload widget IDs or relative timestamps.",
+      "affected": [
+        "/pokemon-survivor-burst/ (hub version badge, highlights & FAQ)",
+        "/pokemon-survivor-burst/updates/ (changelog & patch filter cards)",
+        "/pokemon-survivor-burst/download/ (launcher links & platform notes)",
+        "/pokemon-survivor-burst/pokemon/ (new Pokémon, forms & unlocks)",
         "/pokemon-survivor-burst/about/",
         "data/pokemon-survivor-burst-data.json",
         "data/pokemon-survivor-burst-pages.json",
