@@ -58,25 +58,28 @@
 
     function applyRowMode(tr, metaKey) {
       var m = parseMetric(tr, metaKey);
+      var moves = tr.getAttribute("data-" + metaKey + "-moves") || "";
       var rankCell = tr.querySelector("[data-col='rank']");
       var tierCell = tr.querySelector("[data-col='tier']");
       var usageCell = tr.querySelector("[data-col='usage']");
       var wrCell = tr.querySelector("[data-col='wr']");
       var usesCell = tr.querySelector("[data-col='uses']");
+      var movesCell = tr.querySelector("[data-col='moves']");
 
       if (!m) {
         tr.setAttribute("data-cur-rank", "9999");
-        tr.setAttribute("data-cur-tier", "NU");
+        tr.setAttribute("data-cur-tier", "");
         tr.setAttribute("data-cur-usage", "-1");
         tr.setAttribute("data-cur-wr", "-1");
         if (rankCell) rankCell.textContent = "—";
         if (tierCell) {
-          tierCell.textContent = "NU";
+          tierCell.textContent = "—";
           tierCell.className = "pbg-utag u-NU";
         }
-        if (usageCell) usageCell.textContent = "0.00%";
+        if (usageCell) usageCell.textContent = "No sample";
         if (wrCell) wrCell.textContent = "—";
         if (usesCell) usesCell.textContent = "0";
+        if (movesCell) movesCell.textContent = "No sample in this mode";
         return;
       }
 
@@ -93,6 +96,7 @@
       if (usageCell) usageCell.textContent = m.usage.toFixed(2) + "%";
       if (wrCell) wrCell.textContent = m.winRate === null ? "—" : m.winRate.toFixed(1) + "%";
       if (usesCell) usesCell.textContent = m.uses.toLocaleString("en-US");
+      if (movesCell) movesCell.textContent = moves || "—";
     }
 
     function applyParams() {

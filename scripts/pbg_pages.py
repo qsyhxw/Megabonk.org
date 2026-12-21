@@ -76,7 +76,7 @@ def table(label, headers, rows):
     return f'<div class="table-wrap" tabindex="0" role="region" aria-label="{escape(label, quote=True)}"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
 
-def shot(src_800, alt, src_1280="", caption="", eager=False):
+def shot(src_800, alt, src_1280="", eager=False):
     w, h = image_dims(src_800)
     if src_1280:
         w12, h12 = image_dims(src_1280)
@@ -86,10 +86,9 @@ def shot(src_800, alt, src_1280="", caption="", eager=False):
         srcset = ""
         dw, dh = w, h
     ld = "eager" if eager else "lazy"
-    cap = f"<figcaption>{escape(caption)}</figcaption>" if caption else ""
     return (
         f'<figure class="pbg-shot"><img src="{escape(src_800, quote=True)}"{srcset}'
-        f' width="{dw}" height="{dh}" loading="{ld}" alt="{escape(alt, quote=True)}">{cap}</figure>'
+        f' width="{dw}" height="{dh}" loading="{ld}" alt="{escape(alt, quote=True)}"></figure>'
     )
 
 
@@ -306,16 +305,22 @@ def build_tier_list():
         wr = "" if row["win_rate"] is None else f"{row['win_rate']:.1f}"
         return f"{row['rank']}|{row['tier']}|{row['usage']:.2f}|{wr}|{row['uses']}"
 
+    def pack_moves(row):
+        if not row:
+            return ""
+        return ", ".join(x["name"] for x in (row.get("moves") or [])[:3])
+
     table_rows = []
     for k in all_keys:
         base = m3_by.get(k) or a3_by.get(k) or m6_by.get(k) or a6_by.get(k)
         cur = m3_by.get(k)
         rank_s = str(cur["rank"]) if cur else "—"
-        tier_s = cur["tier"] if cur else "NU"
-        usage_s = f"{cur['usage']:.2f}%" if cur else "0.00%"
+        tier_s = cur["tier"] if cur else "—"
+        tier_cls = f"u-{tier_s}" if cur else "u-NU"
+        usage_s = f"{cur['usage']:.2f}%" if cur else "No sample"
         wr_s = f"{cur['win_rate']:.1f}%" if (cur and cur["win_rate"] is not None) else "—"
         uses_s = f"{cur['uses']:,}" if cur else "0"
-        moves_s = ", ".join(x["name"] for x in (cur or base)["moves"][:3]) or "—"
+        moves_s = pack_moves(cur) if cur else "No sample in this mode"
         types_s = " / ".join(base["types"])
         badges = []
         if base["mega"]:
@@ -333,18 +338,20 @@ def build_tier_list():
             f' data-mega="{"1" if base["mega"] else "0"}" data-gmax="{"1" if base["gmax"] else "0"}"'
             f' data-legend="{"1" if base["legendary"] else "0"}" data-gimmick="{"1" if base["fills_gimmick"] else "0"}"'
             f' data-m3="{pack_metric(m3_by.get(k))}" data-a3="{pack_metric(a3_by.get(k))}"'
-            f' data-m6="{pack_metric(m6_by.get(k))}" data-a6="{pack_metric(a6_by.get(k))}">'
+            f' data-m6="{pack_metric(m6_by.get(k))}" data-a6="{pack_metric(a6_by.get(k))}"'
+            f' data-m3-moves="{escape(pack_moves(m3_by.get(k)), quote=True)}" data-a3-moves="{escape(pack_moves(a3_by.get(k)), quote=True)}"'
+            f' data-m6-moves="{escape(pack_moves(m6_by.get(k)), quote=True)}" data-a6-moves="{escape(pack_moves(a6_by.get(k)), quote=True)}">'
             f'<td data-col="rank">{rank_s}</td>'
             f'<td><div class="pbg-fighter-cell">'
             f'<img class="pbg-icon" src="{escape(base["icon"], quote=True)}" width="30" height="30" alt="" loading="lazy">'
             f'<div><strong>{escape(base["name"])}</strong>{"".join(badges)}</div></div></td>'
-            f'<td><span data-col="tier" class="pbg-utag u-{tier_s}">{tier_s}</span></td>'
+            f'<td><span data-col="tier" class="pbg-utag {tier_cls}">{tier_s}</span></td>'
             f'<td data-col="usage">{usage_s}</td>'
             f'<td data-col="wr">{wr_s}</td>'
             f'<td data-col="uses">{uses_s}</td>'
             f'<td>{escape(types_s)}</td>'
             f'<td>{base["bst"]}</td>'
-            f'<td>{escape(moves_s)}</td>'
+            f'<td data-col="moves">{escape(moves_s)}</td>'
             f'</tr>'
         )
     table_rows.append('<tr class="empty-row" hidden><td colspan="9">No fighters matched your current filters. Click Reset to show all fighters.</td></tr>')
@@ -372,7 +379,7 @@ def build_tier_list():
     main_html = f'''<header class="article-head" id="guide">
 <p class="eyebrow">Pokémon Battlegrounds · Meta &amp; Usage</p>
 <h1>Pokémon Battlegrounds Tier List (PB Ranked Meta)</h1>
-<p class="byline">Megabonk.org · Updated {UPDATED_LABEL} · 14-day Official Ladder Data (Master Ball+ {m3["teams"]:,} teams &amp; All Players {a3["teams"]:,} teams · 3v3 &amp; 6v6)</p>
+<p class="byline">Megabonk.org · Updated {UPDATED_LABEL} · 14-day Official Ladder Data (3v3: Master Ball+ {m3["teams"]:,} / All {a3["teams"]:,} teams · 6v6: Master Ball+ {m6["teams"]:,} / All {a6["teams"]:,} teams)</p>
 <p class="article-deck"><strong>S-tier 3v3 leaders in Master Ball+ are Zapdos, Armarouge, Golisopod, Garchomp, Gardevoir, Alolan Ninetales, Magearna and Rhyperior.</strong> Rankings below combine official 14-day PB Ranked usage tiers (OU ≥4.5%, UU ≥1.5%, RU ≥0.5%) with win rates across all {len(all_keys)} fighters. Click any fighter chip to jump straight to its full stats row.</p>
 </header>
 <nav class="pbg-toc filter-bar" aria-label="On this page"><a href="#by-goal">Best Picks by Goal</a><a href="#s-tier">S-Tier</a><a href="#a-tier">A-Tier</a><a href="#all-fighters">All {len(all_keys)} Fighters</a><a href="#held-items">Held Items (15)</a><a href="#faq">FAQ</a></nav>
@@ -446,7 +453,7 @@ def build_tier_list():
   <tbody data-pbg-body>{"".join(table_rows)}</tbody>
 </table>
 </div>
-{shot("/assets/pokemon-battlegrounds/images/usage-ladder-800.webp", "PB Ranked official Usage page showing 3v3 All Players Last 14 Days OU leaderboard with Charizard, Zapdos, Greninja, Garchomp, Gengar and Armarouge usage bars and win rates", "/assets/pokemon-battlegrounds/images/usage-ladder-1280.webp", "Official PB Ranked Usage stats page (14-day window, 21 December 2026).")}
+{shot("/assets/pokemon-battlegrounds/images/usage-ladder-800.webp", "PB Ranked official Usage page showing 3v3 All Players Last 14 Days OU leaderboard with Charizard, Zapdos, Greninja, Garchomp, Gengar and Armarouge usage bars and win rates", "/assets/pokemon-battlegrounds/images/usage-ladder-1280.webp")}
 </section>
 
 <section class="pbg-section" id="held-items">
@@ -478,17 +485,17 @@ def build_tier_list():
 def build_mobile():
     route = f"{BASE}mobile/"
     platform_rows = [
-        ["<strong>Android</strong> (Chrome / Edge)", "Yes (Browser + PWA)", "Free", "No APK or Play Store app — use Chrome menu → Add to Home screen / Install app", "Tap Full screen button or enable <em>Full screen battles</em> (locks landscape)"],
-        ["<strong>iPhone / iPad</strong> (Safari)", "Yes (Browser + PWA)", "Free", "No App Store download — tap Share → Add to Home Screen", "Open from the Home Screen icon (Safari has no in-tab full-screen API)"],
+        ["<strong>Android</strong> (Chrome / Edge)", "Yes (Browser + PWA)", "Free", "No APK or Play Store listing on official pages — open pbranked.com or use Chrome menu → Add to Home screen / Install app", "Tap Full screen button or enable <em>Full screen battles</em> (requests full screen &amp; landscape lock where supported)"],
+        ["<strong>iPhone / iPad</strong> (Safari)", "Yes (Browser + PWA)", "Free", "No App Store listing on official pages — open pbranked.com or tap Share → Add to Home Screen", "Open from the Home Screen icon (Safari has no in-tab full-screen API)"],
         ["<strong>Windows / Mac / Chromebook</strong>", "Yes (Browser)", "Free", "No desktop installer — open pbranked.com directly", "Click ⛶ Full screen in battle or enable <em>Full screen battles</em>"],
-        ["<strong>Nintendo Switch / PS5 / Xbox</strong>", "No native app", "—", "Not released on consoles", "Plug Xbox, PlayStation or Switch Pro controller into PC/phone to play"],
-        ["<strong>Offline Play</strong>", "No", "—", "Internet required for both Online and Solo modes", "Server-hosted client (including Hollen Adventure, Battle Tower &amp; Tutorial)"],
+        ["<strong>Nintendo Switch / PS5 / Xbox</strong>", "No native app", "—", "Not listed on console stores", "Plug Xbox, PlayStation or Switch Pro controller into PC/phone to play"],
+        ["<strong>Offline Play</strong>", "No", "—", "All current client modes connect to the game's server", "Online and Solo modes (Hollen Adventure, Battle Tower, Tutorial, Dojo, Practice) require internet"],
     ]
 
     settings_rows = [
         ["<strong>Graphics</strong>", "Light (smoother on weak phones)", "Cuts visual load on older Android/iPhone devices; reload applies it from your next battle."],
         ["<strong>Battle view</strong>", "2D", "Keep 2D on mid-range or older phones instead of 3D (beta) for steadier frame timing."],
-        ["<strong>Full screen battles</strong>", "On (Android / Desktop)", "Requests full screen and locks landscape automatically when a match begins."],
+        ["<strong>Full screen battles</strong>", "On (Android / Desktop)", "Requests full screen and attempts landscape orientation lock when a match begins (behavior depends on browser support)."],
         ["<strong>Calm camera</strong>", "On", "Removes screen shake and battle zoom-ins; helps keep touch targets steady on smaller screens."],
         ["<strong>Auto attacks for me</strong>", "Off (hybrid touch)", "Lets Auto handle movement and dodging while you tap moves 1–4 yourself—easiest mobile control mode."],
         ["<strong>Start every battle in Manual</strong>", "Off at first", "Enable only after you are comfortable using the landscape left-side stick or arena drag."],
@@ -500,12 +507,12 @@ def build_mobile():
 <p class="eyebrow">Pokémon Battlegrounds · Platforms &amp; Setup</p>
 <h1>Pokémon Battlegrounds Mobile, PC &amp; Download Guide</h1>
 <p class="byline">Megabonk.org · Updated {UPDATED_LABEL} · PB Ranked Browser Client (pbranked.com)</p>
-<p class="article-deck"><strong>Yes, you can play Pokémon Battlegrounds (PB Ranked) free on Android, iPhone, iPad and PC directly in your browser with no download.</strong> There is no official APK or app store installer—installing the web app to your Home Screen is the only official full-screen setup.</p>
+<p class="article-deck"><strong>Yes, you can play Pokémon Battlegrounds (PB Ranked) free on Android, iPhone, iPad and PC directly in your browser with no download.</strong> Official pages distribute only the web client at pbranked.com (no APK or store app). Android and desktop browsers support in-tab full screen, while iPhone players add it to the Home Screen to hide Safari bars.</p>
 </header>
 
 {table("PB Ranked platform support and install methods", ["Platform", "Available", "Price", "Download / Install", "Full-Screen Method"], platform_rows)}
 
-<div class="pbg-callout warn"><strong>No official APK or store app:</strong> PB Ranked is distributed exclusively at {ext(GAME, "pbranked.com")}. It is not on Google Play, the Apple App Store, Steam, Roblox or itch.io. Do not install unofficial APK files claiming to be PB Ranked.</div>
+<div class="pbg-callout warn"><strong>No official APK or store app listed:</strong> PB Ranked’s official channels link only to the browser client at {ext(GAME, "pbranked.com")}—not Google Play, the Apple App Store, Steam, Roblox or itch.io. Avoid third-party APK files claiming to be PB Ranked.</div>
 
 <nav class="pbg-toc" aria-label="On this page"><a href="#iphone">iPhone &amp; iPad Full Screen</a><a href="#android">Android Setup</a><a href="#settings">Best Mobile Settings</a><a href="#controls">Touch &amp; Controller Controls</a><a href="#faq">FAQ</a></nav>
 
@@ -519,7 +526,7 @@ def build_mobile():
   <li>Return to your Home Screen and launch <strong>PB Ranked</strong> from the new icon. Sign in with the same Discord or Google account you use on desktop.</li>
   <li>Turn your phone sideways (landscape) once a battle begins for the widest arena view.</li>
 </ol>
-{shot("/assets/pokemon-battlegrounds/images/mobile-entry-800.webp", "PB Ranked sign-in screen in a mobile browser showing the PB Ranked header, Discord and Google sign-in buttons, and trainer name prompt", "", "PB Ranked mobile browser entry screen before sign-in (21 December 2026).", eager=True)}
+{shot("/assets/pokemon-battlegrounds/images/mobile-entry-800.webp", "PB Ranked sign-in screen in a mobile browser showing the PB Ranked header, Discord and Google sign-in buttons, and trainer name prompt", "", eager=True)}
 </section>
 
 <section class="pbg-section" id="android">
@@ -528,7 +535,7 @@ def build_mobile():
 <ol class="pbg-prose">
   <li>Open <strong>pbranked.com</strong> in Chrome or Edge and sign in with Discord or Google.</li>
   <li>Optional app shortcut: tap the browser menu (⋮) and choose <strong>Add to Home screen</strong> or <strong>Install app</strong> so PB Ranked opens without browser chrome.</li>
-  <li>Inside the client, tap your <strong>Trainer portrait</strong> (top right) → <strong>Settings</strong> and toggle <strong>Full screen battles</strong> on. When a match starts, the client hides the navigation bar and requests landscape orientation lock automatically.</li>
+  <li>Inside the client, tap your <strong>Trainer portrait</strong> (top right) → <strong>Settings</strong> and toggle <strong>Full screen battles</strong> on. Where the browser allows it, the client requests full screen with hidden navigation UI and attempts landscape orientation lock when a match starts.</li>
 </ol>
 <p class="pbg-prose"><strong>PC, Mac &amp; Chromebook:</strong> No download is needed—open pbranked.com in Chrome, Firefox, Edge or Safari. If you see a "You are playing in another tab or on another device" notice after switching between phone and PC, tap <strong>Play here</strong> so your active session moves cleanly to your current device.</p>
 </section>
@@ -537,7 +544,7 @@ def build_mobile():
 <h2>Best Phone Settings for Smooth Battles (Fix Mobile Lag)</h2>
 <p class="pbg-prose">PB Ranked includes dedicated mobile performance switches under your <strong>Trainer icon (top right) → Settings</strong>. If your phone drops frames or overheats during particle-heavy moves, apply these exact settings:</p>
 {table("Recommended mobile settings in PB Ranked", ["Setting", "Recommended Value", "What It Changes"], settings_rows)}
-{shot("/assets/pokemon-battlegrounds/images/mobile-usage-800.webp", "PB Ranked Usage leaderboard in mobile landscape view showing 3v3, 6v6, Doubles, Tag Team, Pick 4, Monotype, rank and period tabs", "", "PB Ranked responsive landscape layout on Android Chrome (21 December 2026).")}
+{shot("/assets/pokemon-battlegrounds/images/mobile-usage-800.webp", "PB Ranked Usage leaderboard in mobile landscape view showing 3v3, 6v6, Doubles, Tag Team, Pick 4, Monotype, rank and period tabs")}
 </section>
 
 <section class="pbg-section" id="controls">
@@ -577,7 +584,7 @@ def build_ranks():
         ["<strong>Great Ball</strong>", "220 pts", "4: 220 · 3: 260 · 2: 300 · 1: 345", "−5 pts"],
         ["<strong>Ultra Ball</strong>", "390 pts", "4: 390 · 3: 440 · 2: 490 · 1: 545", "−7 pts"],
         ["<strong>Master Ball</strong>", "600 pts", "Converts to Elo 1000+ (floor stays at 1000)", "Elo (−2 to −20)"],
-        ["<strong>Champion</strong>", "Top Master Ball", "Top share of the format's Master Ball players by Elo", "Elo"],
+        ["<strong>Champion</strong>", "Top Master Ball", "Top 5% of the format's Master Ball players by Elo (minimum 3 players while at least 3 are in Master Ball)", "Elo"],
     ]
 
     mastery_rows = [
@@ -660,7 +667,7 @@ def build_ranks():
 <section class="pbg-section" id="gimmicks">
 <h2>Mega Evolution, Gigantamax &amp; 600-BST Gimmick Rules</h2>
 <div class="pbg-callout"><strong>One Gimmick per team:</strong> Pick your Mega Evolution, Gigantamax or Greninja Battle Bond in the team builder (activate once per battle with <kbd>M</kbd> while that fighter is active). Any legendary or mythical Pokémon with <strong>600+ BST</strong> automatically occupies your team's gimmick slot—meaning you cannot bring two 600+ BST legendaries or pair one with a Mega. <strong>Regigigas</strong> is the sole 600+ BST legendary exempt from the gimmick slot, while sub-600 legendaries like <strong>Zapdos (580 BST)</strong> also leave the Mega slot free.</div>
-<p class="pbg-prose">Ten fighters currently have <strong>Gigantamax</strong> forms (3 G-Max attacks per trigger). A Pokémon set to Mega Evolve cannot hold an item, and you can share or copy builds across formats using the <strong>Team code</strong> copy/paste tools directly under Your team.</p>
+<p class="pbg-prose"><strong>{len(data["gmax_fighters"])} playable fighters</strong> currently have <strong>Gigantamax</strong> forms in the active roster (3 G-Max attacks per trigger; a tenth, Centiskorch with G-Max Centiferno, is defined in client files but not yet in the active roster). A Pokémon set to Mega Evolve cannot hold an item, and you can share or copy builds across formats using the <strong>Team code</strong> copy/paste tools directly under Your team.</p>
 {table("PB Ranked Gigantamax fighters and signature moves", ["Fighter", "G-Max Move"], gmax_rows)}
 </section>
 
@@ -674,14 +681,14 @@ def build_ranks():
   <li><strong>Limited moves:</strong> Healing moves restore <strong>30% max HP</strong> (max 2 uses per fighter per match); stat boosts (+1 = 1.5×, +2 = 2×) work twice per switch-in; Protect starts at 7 s and adds +3 s per consecutive use until switching out.</li>
 </ul>
 {table("PB Ranked status effects and exact durations", ["Status / Stun", "Battle Effect", "Duration / Cap"], status_rows)}
-{shot("/assets/pokemon-battlegrounds/images/help-modal-800.webp", "PB Ranked in-game How battles work modal detailing real-time move calling, bench switching, Manual controls, limited moves, Guard 65% damage reduction, Mega Evolve and 4-minute/7-minute time limits", "/assets/pokemon-battlegrounds/images/help-modal-1280.webp", "In-game How battles work help dialog on pbranked.com (21 December 2026).")}
+{shot("/assets/pokemon-battlegrounds/images/help-modal-800.webp", "PB Ranked in-game How battles work modal detailing real-time move calling, bench switching, Manual controls, limited moves, Guard 65% damage reduction, Mega Evolve and 4-minute/7-minute time limits", "/assets/pokemon-battlegrounds/images/help-modal-1280.webp")}
 </section>
 
 <section class="pbg-section" id="controls-table">
 <h2>Full Keyboard &amp; Controller Bindings</h2>
 <p class="pbg-prose">Click the controller icon in the top bar of {ext(GAME, "pbranked.com")} to rebind any key or button (<kbd>Backspace</kbd> clears, <kbd>Esc</kbd> cancels). Plugging in an Xbox, PlayStation or Switch Pro controller switches prompts automatically once you press a button. Playing on a phone? Check our <a href="/pokemon-battlegrounds/mobile/#controls">Mobile Touch &amp; Bluetooth Controller setup</a>.</p>
 {table("PB Ranked default keyboard and controller bindings", ["Action", "Keyboard Default", "Controller Default"], control_rows)}
-{shot("/assets/pokemon-battlegrounds/images/controls-modal-800.webp", "PB Ranked Controls rebinding dialog showing default Keyboard and Controller mappings for Moves 1 to 4, Guard on Shift/G/L3, Doubles moves 5 to 8 and bench switching", "/assets/pokemon-battlegrounds/images/controls-modal-1280.webp", "PB Ranked Controls configuration modal (21 December 2026).", eager=True)}
+{shot("/assets/pokemon-battlegrounds/images/controls-modal-800.webp", "PB Ranked Controls rebinding dialog showing default Keyboard and Controller mappings for Moves 1 to 4, Guard on Shift/G/L3, Doubles moves 5 to 8 and bench switching", "/assets/pokemon-battlegrounds/images/controls-modal-1280.webp", eager=True)}
 </section>
 
 {faq_html}
