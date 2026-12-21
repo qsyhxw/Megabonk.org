@@ -1,20 +1,31 @@
-/* KORRIDOR Hub homepage styles (loaded only on /korridor/) */
+/* KORRIDOR Hub Layout (SOP v3.48 — Full-Bleed Catacomb Gate Horizon + Straddling S-Tier Rune Altar + Glowing Gem Slots + Dossier Ledger) */
 body.korridor-hub .hero-band {
-  background: linear-gradient(145deg, #1a0f0e 0%, #341413 58%, #1e1110 100%);
+  position: relative;
+  overflow: hidden;
+  background-color: #160b0a;
+  background-image:
+    linear-gradient(96deg, rgba(20, 9, 9, 0.95) 0%, rgba(48, 15, 14, 0.84) 55%, rgba(22, 10, 10, 0.72) 100%),
+    url("/assets/korridor/promo/hero-gate-1280.webp");
+  background-size: cover;
+  background-position: 70% 35%;
   color: #fff6e6;
   border-bottom: 3px solid #c9861b;
-  padding: 24px 0 28px;
+  padding: 26px 0 64px;
 }
 
 body.korridor-hub .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 24px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 440px);
+  gap: 26px;
   align-items: center;
 }
 
 body.korridor-hub .hero-kicker {
-  margin: 0 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 10px;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -22,17 +33,25 @@ body.korridor-hub .hero-kicker {
   color: #f0b323;
 }
 
+body.korridor-hub .kr-kicker-tag {
+  background: #9e2220;
+  color: #fff6e6;
+  padding: 3px 10px;
+  border-radius: 4px;
+  border: 1px solid #e0524f;
+}
+
 body.korridor-hub .hero-band h1 {
   margin: 0 0 10px;
-  font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+  font-size: clamp(1.9rem, 3.8vw, 2.85rem);
   color: #fffaf0;
 }
 
 body.korridor-hub .hero-sub {
   margin: 0 0 14px;
-  color: #e9d9c2;
-  font-size: 1rem;
-  max-width: 58ch;
+  color: #ecdcc4;
+  font-size: 0.98rem;
+  max-width: 56ch;
 }
 
 body.korridor-hub .status-strip {
@@ -41,14 +60,16 @@ body.korridor-hub .status-strip {
   gap: 8px;
   margin: 0 0 16px;
 }
+
 body.korridor-hub .status-pill {
   display: inline-flex;
   align-items: center;
-  background: rgba(255, 246, 230, 0.1);
-  border: 1px solid rgba(240, 179, 35, 0.45);
-  border-radius: 6px;
+  background: rgba(18, 9, 8, 0.7);
+  border: 1px solid rgba(240, 179, 35, 0.5);
+  border-radius: 5px;
   padding: 4px 10px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: #f8e8cf;
 }
 
@@ -57,35 +78,167 @@ body.korridor-hub .hero-actions {
   flex-wrap: wrap;
   gap: 10px;
 }
+
+body.korridor-hub .hero-actions .btn {
+  background: #f0b323;
+  color: #1a0d0c;
+  border-color: #f0b323;
+  font-weight: 800;
+}
+body.korridor-hub .hero-actions .btn:hover {
+  background: #ffd15c;
+  color: #1a0d0c;
+}
 body.korridor-hub .hero-actions .btn-outline {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.1);
   color: #fff6e6;
-  border: 1px solid rgba(240, 179, 35, 0.65);
+  border: 1.5px solid rgba(240, 179, 35, 0.65);
 }
 body.korridor-hub .hero-actions .btn-outline:hover {
-  background: rgba(240, 179, 35, 0.2);
+  background: rgba(240, 179, 35, 0.22);
 }
 
 body.korridor-hub .hero-media {
   margin: 0;
-  border: 2px solid #75422d;
+  border: 2px solid #c9861b;
   border-radius: 10px;
   overflow: hidden;
   background: #120908;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
 }
+
+body.korridor-hub .kr-gate-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #23100f;
+  border-bottom: 1px solid #6b3528;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #f0b323;
+}
+
 body.korridor-hub .hero-media img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: min(46vh, 360px);
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
-/* Hub Task Cards Grid (6 entries, 2-col on mobile) */
-body.korridor-hub .hub-section {
-  padding: 26px 0 8px;
+/* Straddling S-Tier Rune Altar */
+body.korridor-hub .kr-altar-wrap {
+  position: relative;
+  z-index: 3;
+  margin: -42px 0 18px;
 }
+
+body.korridor-hub .kr-altar-bar {
+  background: #201211;
+  color: #fff6e6;
+  border: 2px solid #9e2220;
+  border-top: 4px solid #f0b323;
+  border-radius: 10px;
+  padding: 12px 16px;
+  box-shadow: 0 14px 32px rgba(24, 15, 14, 0.24);
+}
+
+body.korridor-hub .kr-altar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+body.korridor-hub .kr-altar-head strong {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.96rem;
+  color: #f0b323;
+  letter-spacing: 0.04em;
+}
+
+body.korridor-hub .kr-altar-head a {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f9d89c;
+  text-decoration: none;
+}
+body.korridor-hub .kr-altar-head a:hover {
+  text-decoration: underline;
+  color: #ffffff;
+}
+
+body.korridor-hub .kr-altar-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body.korridor-hub .kr-altar-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 6px;
+  background: #2c1917;
+  border: 1px solid #6b3f32;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #fff6e6;
+}
+body.korridor-hub .kr-altar-chip:hover {
+  border-color: #f0b323;
+  background: #3a1f1c;
+}
+body.korridor-hub .kr-altar-chip strong {
+  display: block;
+  font-size: 0.84rem;
+  line-height: 1.15;
+  color: #fff6e6;
+}
+body.korridor-hub .kr-altar-chip small {
+  display: block;
+  font-size: 0.68rem;
+  color: #f0b323;
+  text-transform: uppercase;
+}
+
+/* Illuminated Catacomb Gem & Rune Socket (Fixes dark gem-orange icon legibility) */
+body.korridor-hub .kr-gem-slot {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  border-radius: 8px;
+  background: radial-gradient(circle at 50% 42%, #4a2a23 0%, #241312 68%, #160b0a 100%);
+  border: 1.5px solid #d4942a;
+  box-shadow: inset 0 0 10px rgba(240, 179, 35, 0.28);
+  padding: 4px;
+}
+
+body.korridor-hub .kr-gem-slot-sm {
+  width: 32px;
+  height: 32px;
+  flex-basis: 32px;
+  padding: 2px;
+}
+
+body.korridor-hub .kr-gem-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: brightness(1.22) contrast(1.08) drop-shadow(0 0 4px rgba(255, 200, 100, 0.4));
+}
+
+/* Dossier Two-Column Spread (Replaces 3x2 Boxes) */
+body.korridor-hub .hub-section {
+  padding: 16px 0 10px;
+}
+
 body.korridor-hub .hub-section h2 {
   margin: 0 0 14px;
   font-size: clamp(1.25rem, 2.2vw, 1.55rem);
@@ -94,74 +247,146 @@ body.korridor-hub .hub-section h2 {
   padding-bottom: 6px;
 }
 
-body.korridor-hub .task-grid {
+body.korridor-hub .kr-dossier-spread {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.24fr);
+  gap: 18px;
+  align-items: stretch;
 }
-body.korridor-hub .task-card {
+
+body.korridor-hub .kr-lead-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--crimson);
+  border: 2px solid var(--dark);
+  border-top: 4px solid var(--crimson);
   border-radius: 10px;
-  padding: 14px;
+  overflow: hidden;
   text-decoration: none;
   color: var(--ink);
-  box-shadow: var(--shadow);
+  box-shadow: 0 8px 22px rgba(24, 15, 14, 0.1);
 }
-body.korridor-hub .task-card:hover {
+body.korridor-hub .kr-lead-card:hover {
   border-color: var(--crimson);
-  transform: translateY(-1px);
 }
-body.korridor-hub .task-card-top {
+
+body.korridor-hub .kr-lead-shot {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #140a09;
+  border-bottom: 2px solid var(--gold);
+  overflow: hidden;
+}
+body.korridor-hub .kr-lead-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+body.korridor-hub .kr-lead-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  background: rgba(24, 15, 14, 0.9);
+  color: #f0b323;
+  border: 1px solid #c9861b;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+body.korridor-hub .kr-lead-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+}
+body.korridor-hub .kr-lead-title {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
-body.korridor-hub .task-card-top img {
-  width: 44px;
-  height: 44px;
-  max-width: 44px;
-  max-height: 44px;
-  object-fit: cover;
-  border-radius: 7px;
-  border: 1px solid #5c3b2e;
-  background: #1b1110;
-  flex-shrink: 0;
-}
-body.korridor-hub .task-card h3 {
+body.korridor-hub .kr-lead-title h3 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.22rem;
   color: var(--dark);
 }
-body.korridor-hub .task-card p {
+body.korridor-hub .kr-lead-body p {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   color: var(--muted);
-  line-height: 1.48;
 }
-body.korridor-hub .task-card .task-go {
+body.korridor-hub .task-go {
   margin-top: auto;
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--crimson);
+}
+
+body.korridor-hub .kr-ledger-list {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-top: 4px solid var(--dark);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+body.korridor-hub .kr-ledger-row {
+  display: grid;
+  grid-template-columns: 28px 46px minmax(0, 1fr) 20px;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 15px;
+  text-decoration: none;
+  color: var(--ink);
+  border-bottom: 1px solid var(--pale);
+  transition: background 0.14s ease;
+}
+body.korridor-hub .kr-ledger-row:last-child {
+  border-bottom: 0;
+}
+body.korridor-hub .kr-ledger-row:hover {
+  background: #f5ead5;
+}
+body.korridor-hub .kr-ledger-num {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--crimson);
+}
+body.korridor-hub .kr-ledger-body h3 {
+  margin: 0 0 2px;
+  font-size: 0.98rem;
+  color: var(--dark);
+}
+body.korridor-hub .kr-ledger-body p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+body.korridor-hub .kr-ledger-go {
+  font-weight: 800;
   color: var(--gate-blue);
 }
 
-/* Data Preview Strip */
+/* Preview & Updates */
 body.korridor-hub .preview-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
 body.korridor-hub .preview-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--gold);
+  border-left: 4px solid var(--crimson);
   border-radius: 9px;
-  padding: 13px 15px;
+  padding: 14px 16px;
 }
 body.korridor-hub .preview-card strong {
   display: block;
@@ -171,13 +396,13 @@ body.korridor-hub .preview-card strong {
 }
 body.korridor-hub .preview-card p {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--muted);
 }
 
 body.korridor-hub .updates-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 12px;
   list-style: none;
   padding: 0;
@@ -186,101 +411,46 @@ body.korridor-hub .updates-list {
 body.korridor-hub .updates-list li {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-left: 4px solid var(--gold);
+  border-radius: 9px;
   padding: 12px 14px;
   font-size: 0.9rem;
 }
-body.korridor-hub .updates-list .u-date {
-  display: inline-block;
+body.korridor-hub .u-date {
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--crimson);
-  margin-bottom: 4px;
+  text-transform: uppercase;
 }
 
-@media (max-width: 900px) {
-  body.korridor-hub .hero-grid {
+@media (max-width: 960px) {
+  body.korridor-hub .hero-grid,
+  body.korridor-hub .kr-dossier-spread,
+  body.korridor-hub .preview-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  body.korridor-hub .task-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   body.korridor-hub .hero-band {
-    padding: 10px 0 12px;
+    padding: 16px 0 42px;
   }
-  body.korridor-hub .hero-grid {
-    gap: 8px;
-  }
-  body.korridor-hub .hero-kicker {
-    font-size: 0.68rem;
-    margin-bottom: 3px;
-  }
-  body.korridor-hub .hero-band h1 {
-    font-size: 1.42rem;
-    margin-bottom: 4px;
-  }
-  body.korridor-hub .hero-sub {
-    font-size: 0.84rem;
-    line-height: 1.4;
-    margin-bottom: 7px;
-  }
-  body.korridor-hub .status-strip {
-    gap: 4px;
-    margin-bottom: 8px;
-  }
-  body.korridor-hub .status-pill {
-    font-size: 0.7rem;
-    padding: 2px 6px;
-  }
-  body.korridor-hub .hero-actions {
-    gap: 6px;
-  }
-  body.korridor-hub .hero-actions .btn {
-    padding: 6px 10px;
-    min-height: 36px;
-    font-size: 0.78rem;
-  }
-  body.korridor-hub .hero-media img {
-    max-height: 120px;
-  }
-  body.korridor-hub .hub-section {
-    padding: 12px 0 4px;
-  }
-  body.korridor-hub .hub-section h2 {
-    margin: 0 0 10px;
-    font-size: 1.12rem;
-  }
-  body.korridor-hub .task-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  body.korridor-hub .task-card {
-    padding: 8px 9px;
-    gap: 4px;
-  }
-  body.korridor-hub .task-card-top {
-    flex-direction: row;
-    align-items: center;
-    gap: 7px;
-  }
-  body.korridor-hub .task-card-top img {
-    width: 30px;
-    height: 30px;
-    max-width: 30px;
-    max-height: 30px;
-  }
-  body.korridor-hub .task-card h3 {
-    font-size: 0.82rem;
-    line-height: 1.2;
-  }
-  body.korridor-hub .task-card p {
+  body.korridor-hub .hero-sub,
+  body.korridor-hub .hero-media {
     display: none;
   }
-  body.korridor-hub .task-card .task-go {
-    font-size: 0.76rem;
+  body.korridor-hub .kr-altar-wrap {
+    margin: -26px 0 14px;
+  }
+  body.korridor-hub .kr-altar-bar {
+    padding: 10px 12px;
+  }
+  body.korridor-hub .kr-ledger-row {
+    grid-template-columns: 24px 42px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  body.korridor-hub .kr-ledger-go {
+    display: none;
   }
 }

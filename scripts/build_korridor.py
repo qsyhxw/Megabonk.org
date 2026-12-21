@@ -169,16 +169,20 @@ def build_home(data, page_dates):
         ("/korridor/runes-tier-list/#unique-gems", "/assets/korridor/icons/gem-orange.webp", f"All {n_runes} Unique Gems", "Every rune gem across all 7 catacomb shops with updated 2,500g Shadow and Aura prices."),
         ("/korridor/#platforms-roadmap", "/assets/korridor/icons/icon-teeth.webp", "Platforms & 2027 Roadmap", "Steam PC, Steam Deck Playable status, Jan 2027 platform ports announcement, and free updates."),
     ]
-    cards_html = "".join(
-        f'<a class="task-card" href="{href}">'
-        f'<div class="task-card-top"><img src="{ic}" width="44" height="44" alt="" loading="eager"><h3>{escape(t)}</h3></div>'
-        f'<p>{escape(p)}</p><span class="task-go">Open guide →</span></a>'
-        for href, ic, t, p in cards
+    lead_href, lead_ic, lead_t, lead_p = cards[0]
+    rest_cards_html = "".join(
+        f'<a class="kr-ledger-row" href="{href}">'
+        f'<span class="kr-ledger-num">{idx:02d}</span>'
+        f'<span class="kr-gem-slot"><img src="{ic}" width="40" height="40" alt="" loading="eager"></span>'
+        f'<div class="kr-ledger-body"><h3>{escape(t)}</h3><p>{escape(p)}</p></div>'
+        f'<span class="kr-ledger-go" aria-hidden="true">→</span></a>'
+        for idx, (href, ic, t, p) in enumerate(cards[1:], start=2)
     )
 
     s_chips = "".join(
-        f'<a class="tier-chip" href="/korridor/runes-tier-list/#rune-{r["id"]}">'
-        f'{icon_img(RUNE_ICONS[r["id"]], "", 26)}<span>{escape(r["name"])}</span></a>'
+        f'<a class="kr-altar-chip" href="/korridor/runes-tier-list/#rune-{r["id"]}">'
+        f'<span class="kr-gem-slot kr-gem-slot-sm">{icon_img(RUNE_ICONS[r["id"]], "", 26)}</span>'
+        f'<span><strong>{escape(r["name"])}</strong><small>S-Tier</small></span></a>'
         for r in s_runes
     )
 
@@ -200,14 +204,13 @@ def build_home(data, page_dates):
     main = f'''<section class="hero-band">
   <div class="wrap hero-grid">
     <div>
-      <p class="hero-kicker">UNOFFICIAL FAN GUIDE · STEAM ROGUELIKE SHOOTER</p>
+      <p class="hero-kicker"><span class="kr-kicker-tag">STEAM ROGUELIKE FPS</span><span>{escape(g["current_patch"])} · Updated {escape(home_updated)}</span></p>
       <h1>KORRIDOR Guide &amp; Wiki</h1>
       <p class="hero-sub">Jump straight to 11 Dec patch builds, all {n_runes} runes and unique gems, the 6-step catacombs key chain, and the 5-scroll secret ending route.</p>
       <div class="status-strip">
-        <span class="status-pill">Windows PC (Steam) · {escape(g["price_usd"])}</span>
+        <span class="status-pill">Windows PC · {escape(g["price_usd"])}</span>
         <span class="status-pill">Steam Deck: {escape(g["steam_deck"])}</span>
-        <span class="status-pill">{escape(g["current_patch"])}</span>
-        <span class="status-pill">Updated {escape(home_updated)}</span>
+        <span class="status-pill">{n_runes} Runes &amp; Gems · {n_bosses} Bosses</span>
       </div>
       <div class="hero-actions">
         <a class="btn" href="/korridor/builds/">Best Builds &amp; Calculator</a>
@@ -215,23 +218,47 @@ def build_home(data, page_dates):
         <a class="btn btn-outline" href="{escape(g["steam_url"], quote=True)}" target="_blank" rel="noopener noreferrer">Steam Store &amp; Demo</a>
       </div>
     </div>
-    <figure class="hero-media">
+    <div class="hero-media">
+      <div class="kr-gate-bar"><span>CATACOMB GATE // WEIGHT &amp; NOISE META</span><span>CAP: {escape(g["fire_rate_cap"])}</span></div>
       <img src="/assets/korridor/promo/hero-gate-800.webp" srcset="/assets/korridor/promo/hero-gate-800.webp 800w, /assets/korridor/promo/hero-gate-1280.webp 1280w" sizes="(max-width:900px) calc(100vw - 24px), 480px" width="1280" height="720" loading="eager" alt="KORRIDOR corridor gate choice between blue Spread and gold Radius runes while fighting red imps">
-    </figure>
+    </div>
   </div>
 </section>
+<div class="kr-altar-wrap">
+  <div class="wrap">
+    <div class="kr-altar-bar" aria-label="S-Tier Core Runes">
+      <div class="kr-altar-head">
+        <strong>S-Tier Rune Altar ({len(s_runes)})</strong>
+        <a href="/korridor/runes-tier-list/">All {n_runes} runes →</a>
+      </div>
+      <div class="kr-altar-rail">{s_chips}</div>
+    </div>
+  </div>
+</div>
 <main class="wrap" id="main">
-  <section class="hub-section hub-cards" id="start" aria-label="Core KORRIDOR guides">
-    <div class="task-grid">{cards_html}</div>
+  <section class="hub-section hub-cards" id="start" data-hub-entries aria-label="Core KORRIDOR guides">
+    <div class="kr-dossier-spread">
+      <a class="kr-lead-card" href="{lead_href}">
+        <div class="kr-lead-shot">
+          <img src="/assets/korridor/frames/sorbonne-fire-burst.webp" width="960" height="540" loading="eager" alt="KORRIDOR Sorbonne corridor fire burst build clearing enemy waves">
+          <span class="kr-lead-badge">01 · INTERACTIVE CALCULATOR</span>
+        </div>
+        <div class="kr-lead-body">
+          <div class="kr-lead-title">
+            <span class="kr-gem-slot"><img src="{lead_ic}" width="36" height="36" alt="" loading="eager"></span>
+            <h3>{escape(lead_t)}</h3>
+          </div>
+          <p>{escape(lead_p)}</p>
+          <span class="task-go">Launch Weight Calculator &amp; Builds →</span>
+        </div>
+      </a>
+      <div class="kr-ledger-list">{rest_cards_html}</div>
+    </div>
   </section>
 
   <section class="hub-section" id="meta-preview">
     <h2>Current Meta Snapshot (Week +3 Patch · 11 Dec 2026)</h2>
     <div class="preview-grid">
-      <div class="preview-card">
-        <strong>S-Tier Core Runes ({len(s_runes)})</strong>
-        <div class="slot-row">{s_chips}</div>
-      </div>
       <div class="preview-card">
         <strong>Biggest 11 Dec Shifts</strong>
         <p><strong>Silver Bullet</strong> buffed to +3 pierce and <strong>Bloodbile</strong> doubled to 20 damage over 2s. <strong>Laser + Portals</strong> lost its 2× fire-rate bonus; Shadow (30%), Aura (33 weight), Onde (110%), and Holy Collapse (150 HP) were trimmed.</p>
