@@ -192,6 +192,8 @@ def build():
     apply_buquan_dec(globals())
     from pokebonk_season5 import apply_season5
     apply_season5(globals())
+    from pokebonk_cheats import apply_cheats_and_updates
+    apply_cheats_and_updates(globals())
     from pokebonk_v320 import apply_v320
     apply_v320(globals())
     from pokebonk_theme import apply_theme
