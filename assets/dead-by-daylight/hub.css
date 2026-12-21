@@ -1,19 +1,28 @@
-/* Dead by Daylight Hub Homepage layout (08 F9, mobile-first 390px) */
-.dead-by-daylight-hub .hub-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 20px;
-  align-items: center;
-  background: linear-gradient(135deg, #171219 0%, #10131b 60%, #141c24 100%);
-  border: 1.5px solid var(--line);
-  border-top: 3px solid var(--crimson);
-  border-radius: 14px;
-  padding: 22px;
-  margin-bottom: 18px;
+/* Dead by Daylight Hub Layout (SOP v3.48 — Full-Bleed Black Fog Crimson Rift + Straddling 4v1 Asymmetric Survivor/Killer Split Deck) */
+body.dead-by-daylight-hub main#main {
+  max-width: none;
+  padding: 0 0 40px;
 }
 
-.dead-by-daylight-hub .hub-hero-copy {
-  min-width: 0;
+.dead-by-daylight-hub .dbd-fog-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: #090a0f;
+  background-image:
+    radial-gradient(circle at 78% 24%, rgba(224, 58, 66, 0.28), transparent 46%),
+    linear-gradient(96deg, rgba(9, 10, 15, 0.96) 0%, rgba(22, 13, 18, 0.86) 56%, rgba(12, 16, 24, 0.72) 100%),
+    url("/assets/dead-by-daylight/promo/hero-dbd-1280.webp");
+  background-size: cover;
+  background-position: 70% 30%;
+  border-bottom: 3px solid var(--crimson);
+  padding: 26px 0 64px;
+}
+
+.dead-by-daylight-hub .dbd-fog-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 440px);
+  gap: 26px;
+  align-items: center;
 }
 
 .dead-by-daylight-hub .hub-eyebrow {
@@ -21,49 +30,47 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #ffd166;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #f4d38b;
   margin: 0 0 8px;
 }
 
 .dead-by-daylight-hub .hub-eyebrow .pill {
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: var(--amber-soft);
-  border: 1px solid #8a6420;
-  white-space: nowrap;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: var(--crimson-btn);
+  color: #ffffff;
+  border: 1px solid #f06269;
 }
 
-.dead-by-daylight-hub .hub-hero h1 {
+.dead-by-daylight-hub .dbd-fog-hero h1 {
   margin: 0 0 8px;
-  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+  color: #ffffff;
 }
 
 .dead-by-daylight-hub .hub-status {
   margin: 0 0 10px;
-  font-size: 0.88rem;
-  color: #c9c3b8;
+  font-size: 0.84rem;
+  color: #d6cfc4;
   display: flex;
   flex-wrap: wrap;
   gap: 6px 12px;
 }
 
-.dead-by-daylight-hub .hub-status span {
-  white-space: nowrap;
-}
-
 .dead-by-daylight-hub .hub-lead {
-  margin: 0 0 14px;
-  color: #e4ded4;
-  font-size: 0.98rem;
+  margin: 0 0 16px;
+  color: #e6e0d6;
+  font-size: 0.96rem;
+  max-width: 56ch;
 }
 
 .dead-by-daylight-hub .hub-cta-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
-  max-width: 440px;
 }
 
 .dead-by-daylight-hub .btn-primary,
@@ -72,162 +79,263 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 9px 14px;
-  border-radius: 8px;
+  padding: 9px 18px;
+  border-radius: 6px;
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 0.92rem;
-  text-align: center;
 }
 
 .dead-by-daylight-hub .btn-primary {
   background: var(--crimson-btn);
   color: #ffffff;
-  border: 1px solid #e05259;
+  border: 1px solid #f05a61;
 }
-
 .dead-by-daylight-hub .btn-primary:hover {
   background: var(--crimson-hover);
   color: #ffffff;
 }
 
 .dead-by-daylight-hub .btn-secondary {
-  background: var(--surface-alt);
-  color: #f4efe8;
-  border: 1.5px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8f4ee;
+  border: 1.5px solid #d4a64a;
 }
-
 .dead-by-daylight-hub .btn-secondary:hover {
-  border-color: var(--amber);
+  background: rgba(212, 166, 74, 0.2);
   color: #ffd166;
 }
 
 .dead-by-daylight-hub .hub-hero-media {
-  min-width: 0;
+  border: 2px solid #7d262b;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0b0c12;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+}
+
+.dead-by-daylight-hub .dbd-trial-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: #1a0d11;
+  border-bottom: 1px solid #5c1e23;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ff8e93;
 }
 
 .dead-by-daylight-hub .hub-hero-media img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 10px;
-  border: 1px solid var(--line-strong);
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
-/* Task Entry Cards (6+ entries above first H2) */
-.dead-by-daylight-hub .task-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0 0 22px;
+/* Straddling 4v1 Asymmetric Split Deck */
+.dead-by-daylight-hub .dbd-split-wrap {
+  position: relative;
+  z-index: 3;
+  margin: -42px 0 26px;
 }
 
-.dead-by-daylight-hub .task-card {
+.dead-by-daylight-hub .dbd-asymmetric-deck {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dead-by-daylight-hub .dbd-side-panel {
+  background: #141720;
+  border: 1.5px solid #353c4d;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
   display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  padding: 13px;
-  border-radius: 10px;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dead-by-daylight-hub .dbd-side-panel.is-survivor {
+  border-top: 4px solid #6ec4df;
+  background: linear-gradient(180deg, #13202a 0%, #141720 42%);
+}
+
+.dead-by-daylight-hub .dbd-side-panel.is-killer {
+  border-top: 4px solid #e03a42;
+  background: linear-gradient(180deg, #271216 0%, #141720 42%);
+}
+
+.dead-by-daylight-hub .dbd-side-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dead-by-daylight-hub .dbd-role-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.dead-by-daylight-hub .is-survivor .dbd-role-tag {
+  background: rgba(110, 196, 223, 0.16);
+  color: #9ce0f5;
+  border: 1px solid rgba(110, 196, 223, 0.45);
+}
+
+.dead-by-daylight-hub .is-killer .dbd-role-tag {
+  background: rgba(224, 58, 66, 0.18);
+  color: #ff999e;
+  border: 1px solid rgba(224, 58, 66, 0.5);
+}
+
+.dead-by-daylight-hub .dbd-side-head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #ffffff;
+}
+
+.dead-by-daylight-hub .dbd-mini-roster {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.dead-by-daylight-hub .dbd-mini-unit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border-radius: 7px;
+  background: rgba(10, 12, 18, 0.65);
+  border: 1px solid #2e3545;
   text-decoration: none;
   color: #f1ece4;
-  min-height: 72px;
+  font-size: 0.76rem;
+  font-weight: 700;
   min-width: 0;
 }
-
-.dead-by-daylight-hub .task-card:hover {
+.dead-by-daylight-hub .dbd-mini-unit:hover {
   border-color: var(--amber);
-  background: var(--surface-alt);
-  color: #ffffff;
+  color: #ffd166;
+}
+.dead-by-daylight-hub .dbd-mini-unit img {
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  object-fit: cover;
+  flex: 0 0 26px;
+}
+.dead-by-daylight-hub .dbd-mini-unit span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.dead-by-daylight-hub .task-card img {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
+.dead-by-daylight-hub .dbd-role-links {
+  display: grid;
+  gap: 8px;
+}
+
+.dead-by-daylight-hub .dbd-role-link {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 16px;
+  gap: 11px;
+  align-items: center;
+  padding: 10px 12px;
   border-radius: 8px;
-  background: #10121a;
-  border: 1px solid var(--line-strong);
-  padding: 4px;
-  flex: 0 0 auto;
+  background: #1b1f2b;
+  border: 1px solid #32394a;
+  text-decoration: none;
+  color: #f1ece4;
+  transition: background 0.14s ease, border-color 0.14s ease;
 }
-
-.dead-by-daylight-hub .task-card-body {
-  min-width: 0;
-  overflow-wrap: anywhere;
+.dead-by-daylight-hub .dbd-role-link:hover {
+  background: #242a3a;
+  border-color: var(--amber);
 }
-
-.dead-by-daylight-hub .task-card-body strong {
+.dead-by-daylight-hub .dbd-role-link img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  background: #0e1017;
+  border: 1px solid #485065;
+  border-radius: 7px;
+  padding: 3px;
+}
+.dead-by-daylight-hub .dbd-role-link strong {
   display: block;
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   color: #ffffff;
-  margin-bottom: 3px;
 }
-
-.dead-by-daylight-hub .task-card-body p {
-  margin: 0;
-  font-size: 0.84rem;
+.dead-by-daylight-hub .dbd-role-link p {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
   color: var(--muted);
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
-/* Data Preview Strip */
+/* Data Preview Strip & Lower Blocks */
 .dead-by-daylight-hub .preview-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  margin: 12px 0 24px;
 }
-
 .dead-by-daylight-hub .preview-panel {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 16px;
-  min-width: 0;
-  overflow-wrap: anywhere;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
 }
-
 .dead-by-daylight-hub .preview-panel h3 {
   margin: 0 0 10px;
-  font-size: 1.02rem;
+  font-size: 1rem;
   color: #ffd166;
 }
-
 .dead-by-daylight-hub .preview-list {
   list-style: none;
   padding: 0;
   margin: 0 0 12px;
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 8px;
 }
-
 .dead-by-daylight-hub .preview-list li {
   display: flex;
   align-items: center;
-  gap: 9px;
-  font-size: 0.9rem;
-}
-
-.dead-by-daylight-hub .preview-list img {
-  width: 30px;
-  height: 30px;
-  border-radius: 5px;
-  object-fit: cover;
-  border: 1px solid var(--line-strong);
-  flex: 0 0 auto;
-}
-
-.dead-by-daylight-hub .preview-more {
-  display: inline-block;
-  font-weight: 700;
+  gap: 8px;
   font-size: 0.88rem;
+  color: var(--ink);
 }
-
-/* Updates timeline */
+.dead-by-daylight-hub .preview-more {
+  margin-top: auto;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.dead-by-daylight-hub .quick-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.dead-by-daylight-hub .quick-jump a {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
 .dead-by-daylight-hub .update-list {
   list-style: none;
   padding: 0;
@@ -235,121 +343,62 @@
   display: grid;
   gap: 10px;
 }
-
 .dead-by-daylight-hub .update-list li {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 9px;
-  padding: 12px 14px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  align-items: baseline;
-}
-
-.dead-by-daylight-hub .update-date {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.82rem;
-  color: #ffd166;
-  white-space: nowrap;
-}
-
-/* Quick Jump Grid (even 2x3 on mobile) */
-.dead-by-daylight-hub .quick-jump {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-  margin: 0 0 18px;
-}
-
-.dead-by-daylight-hub .quick-jump a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 7px 10px;
+  border-left: 4px solid var(--crimson);
   border-radius: 8px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 4px;
+}
+.dead-by-daylight-hub .update-date {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffd166;
+}
+.dead-by-daylight-hub .card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.dead-by-daylight-hub .info-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  color: #f1ece4;
-  text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-align: center;
+  border-radius: 10px;
+  padding: 14px;
+}
+.dead-by-daylight-hub .info-card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+.dead-by-daylight-hub .info-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
 }
 
-.dead-by-daylight-hub .quick-jump a:hover {
-  border-color: var(--amber);
-  color: #ffd166;
-}
-
-@media (max-width: 900px) {
-  .dead-by-daylight-hub .hub-hero {
-    grid-template-columns: 1fr;
-    padding: 16px;
-  }
-  .dead-by-daylight-hub .task-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .dead-by-daylight-hub .preview-grid {
+@media (max-width: 980px) {
+  .dead-by-daylight-hub .dbd-fog-in,
+  .dead-by-daylight-hub .dbd-asymmetric-deck,
+  .dead-by-daylight-hub .preview-grid,
+  .dead-by-daylight-hub .card-grid {
     grid-template-columns: 1fr;
   }
-  .dead-by-daylight-hub .quick-jump {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
-@media (max-width: 600px) {
-  .dead-by-daylight-hub .hub-hero {
-    gap: 10px;
-    padding: 12px;
-    margin-bottom: 12px;
+@media (max-width: 640px) {
+  .dead-by-daylight-hub .dbd-fog-hero {
+    padding: 16px 0 42px;
   }
-  .dead-by-daylight-hub .hub-eyebrow {
-    margin-bottom: 5px;
-    font-size: 0.78rem;
-  }
-  .dead-by-daylight-hub .hub-hero h1 {
-    font-size: 1.42rem;
-    margin-bottom: 5px;
-  }
-  .dead-by-daylight-hub .hub-status {
-    font-size: 0.78rem;
-    gap: 4px 10px;
-    margin-bottom: 6px;
-  }
-  .dead-by-daylight-hub .hub-lead {
-    font-size: 0.88rem;
-    line-height: 1.44;
-    margin-bottom: 10px;
-  }
-  .dead-by-daylight-hub .hub-hero-media img {
-    max-height: 120px;
-  }
-  .dead-by-daylight-hub .task-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-    margin-bottom: 14px;
-  }
-  .dead-by-daylight-hub .task-card {
-    padding: 8px 9px;
-    gap: 8px;
-    align-items: center;
-    min-height: 46px;
-  }
-  .dead-by-daylight-hub .task-card img {
-    width: 26px;
-    height: 26px;
-    padding: 2px;
-  }
-  .dead-by-daylight-hub .task-card-body strong {
-    font-size: 0.83rem;
-    margin: 0;
-  }
-  .dead-by-daylight-hub .task-card-body p {
+  .dead-by-daylight-hub .hub-lead,
+  .dead-by-daylight-hub .hub-hero-media {
     display: none;
   }
-  .dead-by-daylight-hub .quick-jump {
+  .dead-by-daylight-hub .dbd-split-wrap {
+    margin: -26px 0 18px;
+  }
+  .dead-by-daylight-hub .dbd-mini-roster {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

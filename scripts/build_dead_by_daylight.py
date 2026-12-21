@@ -295,11 +295,27 @@ def build_home(data, codes_state):
         (f"{BASE}codes/", "/assets/dead-by-daylight/icons/ui/bloodpoints.webp", "Active Store Codes", f"{n_active_codes} active codes ({total_bp:,} Bloodpoints) with one-click copy."),
         (f"{BASE}best-survivors/?unlock=free#roster-table", "/assets/dead-by-daylight/icons/survivors/meg-thomas.webp", "Free Roster Filter", f"Jump straight to all {n_free_survs} Base Game & Free Chapter survivors you can Prestige without DLC."),
     ]
-    task_grid_html = "".join(
-        f'<a class="task-card" href="{escape(href, quote=True)}">'
-        f'<img src="{escape(ic, quote=True)}" width="40" height="40" alt="" loading="eager">'
-        f'<div class="task-card-body"><strong>{escape(lbl)}</strong><p>{escape(txt)}</p></div></a>'
-        for href, ic, lbl, txt in task_cards
+    surv_tasks = task_cards[0], task_cards[1], task_cards[3]
+    kill_tasks = task_cards[2], task_cards[4], task_cards[5]
+    surv_links_html = "".join(
+        f'<a class="dbd-role-link" href="{escape(href, quote=True)}">'
+        f'<img src="{escape(ic, quote=True)}" width="36" height="36" alt="" loading="eager">'
+        f'<div><strong>{escape(lbl)}</strong><p>{escape(txt)}</p></div><span aria-hidden="true">→</span></a>'
+        for href, ic, lbl, txt in surv_tasks
+    )
+    kill_links_html = "".join(
+        f'<a class="dbd-role-link" href="{escape(href, quote=True)}">'
+        f'<img src="{escape(ic, quote=True)}" width="36" height="36" alt="" loading="eager">'
+        f'<div><strong>{escape(lbl)}</strong><p>{escape(txt)}</p></div><span aria-hidden="true">→</span></a>'
+        for href, ic, lbl, txt in kill_tasks
+    )
+    surv_avatars = "".join(
+        f'<a class="dbd-mini-unit" href="{BASE}best-survivors/#row-{escape(s["slug"])}">{icon_img(s["icon"], 30, "row-icon")}<span>{escape(s["name"])}</span></a>'
+        for s in top_survs[:4]
+    )
+    kill_avatars = "".join(
+        f'<a class="dbd-mini-unit" href="{BASE}killer-tier-list/#row-{escape(k["slug"])}">{icon_img(k["icon"], 30, "row-icon")}<span>{escape(k["name"])}</span></a>'
+        for k in top_kills[:4]
     )
 
     updates_html = "".join(
@@ -334,20 +350,35 @@ def build_home(data, codes_state):
 
     main_html = (
         f'<main id="main">'
-        f'<section class="hub-hero">'
+        f'<section class="dbd-fog-hero">'
+        f'<div class="wrap dbd-fog-in">'
         f'<div class="hub-hero-copy">'
-        f'<p class="hub-eyebrow"><span class="pill">Unofficial Fan Guide</span><span>Patch {escape(data["patch"])} · Updated 21 Dec 2026</span></p>'
+        f'<p class="hub-eyebrow"><span class="pill">PATCH {escape(data["patch"])}</span><span>UNOFFICIAL FAN GUIDE · UPDATED 21 DEC 2026</span></p>'
         f'<h1>Dead by Daylight Guide &amp; Wiki</h1>'
         f'<p class="hub-status"><span>PC · PS5 · Xbox · Switch</span><span>$19.99 Base ($7.99 Winter Sale)</span><span>{n_surv} Survivors · {n_kill} Killers · {n_perks} Perks</span></p>'
-        f'<p class="hub-lead">Up-to-date Patch {escape(data["patch"])} Survivor unlock priorities, meta perk loadouts, Killer rankings after the December 17 Live Balance Update, and {n_active_codes} active Store codes.</p>'
+        f'<p class="hub-lead">Asymmetric Patch {escape(data["patch"])} Survivor unlock priorities, meta perk loadouts, Killer rankings after the Dec 17 Live Balance Update, and {n_active_codes} active Store codes.</p>'
         f'<div class="hub-cta-row">'
         f'<a class="btn-primary" href="{BASE}best-survivors/">Best Survivors</a>'
         f'<a class="btn-secondary" href="{BASE}codes/">Codes ({n_active_codes})</a>'
         f'</div></div>'
         f'<div class="hub-hero-media">'
+        f'<div class="dbd-trial-bar"><span>THE ENTITY // 4V1 TRIAL DECK</span><span>{total_bp:,} BP LIVE</span></div>'
         f'<img src="/assets/dead-by-daylight/promo/hero-dbd-800.webp" srcset="/assets/dead-by-daylight/promo/hero-dbd-800.webp 800w, /assets/dead-by-daylight/promo/hero-dbd-1280.webp 1280w" sizes="(max-width:900px) 100vw, 440px" width="{hero_w}" height="{hero_h}" loading="eager" alt="Dwight Fairfield pulling the lit red Exit Gate switch in Dead by Daylight">'
-        f'</div></section>'
-        f'<div class="task-grid" aria-label="Core Dead by Daylight guides">{task_grid_html}</div>'
+        f'</div></div></section>'
+        f'<div class="dbd-split-wrap"><div class="wrap">'
+        f'<section class="dbd-asymmetric-deck dbd-cards" data-hub-entries aria-label="Choose Survivor or Killer guides">'
+        f'<div class="dbd-side-panel is-survivor">'
+        f'<div class="dbd-side-head"><span class="dbd-role-tag">4 SURVIVORS · BLOODWEB</span><h2>Survivor Guides ({n_surv})</h2></div>'
+        f'<div class="dbd-mini-roster">{surv_avatars}</div>'
+        f'<div class="dbd-role-links">{surv_links_html}</div>'
+        f'</div>'
+        f'<div class="dbd-side-panel is-killer">'
+        f'<div class="dbd-side-head"><span class="dbd-role-tag">1 KILLER · TRIALS &amp; CODES</span><h2>Killer Tier List &amp; Store ({n_kill})</h2></div>'
+        f'<div class="dbd-mini-roster">{kill_avatars}</div>'
+        f'<div class="dbd-role-links">{kill_links_html}</div>'
+        f'</div>'
+        f'</section></div></div>'
+        f'<div class="wrap">'
         f'<section id="meta-snapshot" class="section-block">'
         f'<h2>Live Meta Snapshot (Patch {escape(data["patch"])})</h2>'
         f'<nav class="quick-jump" aria-label="Quick section jump">'
@@ -384,7 +415,7 @@ def build_home(data, codes_state):
         f'<p>Developed and published by Behaviour Interactive Inc., Dead by Daylight is a 4v1 asymmetrical survival horror game where four Survivors repair five generators to power Exit Gates while evading one Killer across procedurally tiled realms. Official patch notes and store listings are maintained on {ext("https://deadbydaylight.com/", "deadbydaylight.com")} and {ext("https://store.steampowered.com/app/381210/Dead_by_Daylight/", "Steam")}.</p>'
         f'</section>'
         f'{faq_section(faqs)}'
-        f'</main>'
+        f'</div></main>'
     )
     title = "Dead by Daylight Guide & Wiki: Tier Lists, Builds & Codes"
     desc = f"Dead by Daylight Patch {data['patch']} hub: all {n_surv} Survivors ranked, {n_builds} Survivor builds, {n_kill} Killers tier list, {n_perks} Survivor perks, and {n_active_codes} active codes."
