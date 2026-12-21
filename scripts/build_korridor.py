@@ -152,8 +152,9 @@ def shell(route, title, desc, main_html, og_image, fmt="other", home=False, trus
     )
 
 
-def build_home(data):
+def build_home(data, page_dates):
     g = data["game"]
+    home_updated = page_dates.get("", g["updated_display"])
     n_runes = len(data["runes"])
     n_bosses = len(data["bosses"])
     n_rooms = len(data["catacomb_rooms"])
@@ -193,6 +194,7 @@ def build_home(data):
         ("Should you Forgive or Slay bosses for the secret ending?", "Choose Forgive on all 5 historical bosses (Anagni, Cluny, Toulouse, Marseille, and Inab), click each dropped Scroll to pick it up manually, and place all 5 on the bookshelf behind the Naples merchant before entering The Sorbonne."),
         ("Is KORRIDOR on Mobile, Switch, PS5, or Xbox?", "No. As of 16 December 2026, KORRIDOR is Windows PC only on Steam ($7.99, with a free Demo) and rated Playable on Steam Deck. TinyToad plans to announce platform ports in January 2027."),
         ("How many permanent rerolls and Grunt Teeth can you keep?", "You can unlock 4 permanent starting reroll dice bowls across Rome, Clermont, Avignon, and Antioch (the 4th bowl was added 29 Nov) and carry up to 30 Grunt Teeth (+300 bonus starting max HP) between runs."),
+        ("Does KORRIDOR have mods, Steam Workshop, or cheat codes?", "No. As of 21 December 2026, KORRIDOR has no official mod tools, Steam Workshop support, or built-in cheat menu on Steam. Third-party trainers and Cheat Engine tables exist unofficially, but modifying runs risks corrupting Steam Cloud saves or failing the stricter Leaderboard score checks introduced in the 16 Dec Pre-Winter Patch."),
     ]
 
     main = f'''<section class="hero-band">
@@ -205,7 +207,7 @@ def build_home(data):
         <span class="status-pill">Windows PC (Steam) · {escape(g["price_usd"])}</span>
         <span class="status-pill">Steam Deck: {escape(g["steam_deck"])}</span>
         <span class="status-pill">{escape(g["current_patch"])}</span>
-        <span class="status-pill">Updated {escape(g["updated_display"])}</span>
+        <span class="status-pill">Updated {escape(home_updated)}</span>
       </div>
       <div class="hero-actions">
         <a class="btn" href="/korridor/builds/">Best Builds &amp; Calculator</a>
@@ -255,7 +257,7 @@ def build_home(data):
     <h2>Platforms, Steam Deck &amp; 2027 Official Roadmap</h2>
     <div class="table-wrap" tabindex="0" role="region" aria-label="KORRIDOR platform availability">
       <table>
-        <thead><tr><th>Platform</th><th>Status ({escape(g["updated_display"])})</th><th>Price / Access</th><th>Key Notes</th></tr></thead>
+        <thead><tr><th>Platform</th><th>Status ({escape(home_updated)})</th><th>Price / Access</th><th>Key Notes</th></tr></thead>
         <tbody>
           <tr><td><strong>Windows PC (Steam)</strong></td><td>Released (18 Nov 2026)</td><td>{escape(g["price_usd"])} + Free Demo</td><td>Windows 10 21H1, 500 MB RAM, 700 MB disk. Full controller support &amp; Steam Cloud.</td></tr>
           <tr><td><strong>Steam Deck</strong></td><td>Playable</td><td>Via Steam</td><td>Steam Deck Playable: small UI text and manual gamepad toggle on first boot; the 11 Dec patch fixed Sorbonne crashes.</td></tr>
@@ -1005,7 +1007,7 @@ def build():
     email = load_contact_email()
     faq_map = {}
 
-    home_html, home_qs = build_home(data)
+    home_html, home_qs = build_home(data, page_dates)
     builds_html, builds_qs = build_builds(data, page_dates)
     runes_html, runes_qs = build_runes_tier(data)
     map_html, map_qs = build_catacombs(data, page_dates)
