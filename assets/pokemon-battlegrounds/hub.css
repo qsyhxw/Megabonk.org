@@ -34,6 +34,20 @@
 .pbg-hub .pbg-cheat dd { margin: 2px 0 0; font-size: 15px; line-height: 1.45; }
 .pbg-hub .pbg-cheat kbd { padding: 1px 7px; border: 1px solid var(--pbg-line); border-bottom-width: 3px; border-radius: 4px; background: var(--pbg-deep); color: #fff; font: 700 12.5px var(--body); white-space: nowrap; }
 
+/* 首页实时 Meta 数据预览块 (08 F9) */
+.pbg-hub .pbg-meta-preview { margin: 22px 0 8px; padding: 18px 20px; background: var(--pbg-panel); border: 1px solid var(--pbg-line); border-top: 3px solid var(--pbg-red); border-radius: 8px; }
+.pbg-hub .pbg-meta-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+.pbg-hub .pbg-meta-head h2 { margin: 0; font-size: 1.6rem; }
+.pbg-hub .pbg-meta-head p { margin: 0; font-size: 13.5px; color: var(--pbg-soft); }
+.pbg-hub .pbg-meta-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; padding: 0; list-style: none; }
+.pbg-hub .pbg-meta-strip li a { display: flex; align-items: center; gap: 9px; padding: 9px 10px; background: var(--pbg-deep); border: 1px solid #443f72; border-radius: 6px; color: #fff; text-decoration: none; height: 100%; }
+.pbg-hub .pbg-meta-strip li a:hover { border-color: var(--pbg-lime); color: var(--pbg-lime); }
+.pbg-hub .pbg-meta-strip strong { display: block; font-size: 14px; line-height: 1.25; }
+.pbg-hub .pbg-meta-strip span { display: block; font-size: 12px; color: var(--pbg-soft); }
+.pbg-hub .pbg-meta-foot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+@media (max-width: 1050px) { .pbg-hub .pbg-meta-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .pbg-hub .pbg-meta-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* 指南各节与下方各区 */
 .pbg-hub .pbg-sec, .pbg-hub .pbg-band { max-width: 860px; margin: 0 auto; padding: 26px 0 6px; scroll-margin-top: 16px; }
 .pbg-hub .pbg-sec h2, .pbg-hub .pbg-band > h2 { position: relative; padding-left: 16px; margin-top: .2rem; }
