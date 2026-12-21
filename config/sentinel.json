@@ -900,7 +900,7 @@
       "type": "rss",
       "url": "https://clessio.itch.io/poksurvivor-burst/devlog.rss",
       "count": 15,
-      "note": "Notify only (PSB-S1). Tracks Clessio's official PokéSurvivor Burst / Pokémon Survivor Burst itch.io devlog releases (e.g. Ver 11.5.0+). Read the full devlog and check the official leaderboard snapshot before updating data/pokemon-survivor-burst-data.json and rebuilding /pokemon-survivor-burst/. Never auto-edits pages; keep secret passwords strictly verified.",
+      "note": "Notify only (PSB-S1). Tracks Clessio's official PokéSurvivor Burst / Pokémon Survivor Burst itch.io devlog releases (e.g. Ver 11.5.0+). Read the full devlog and check the official leaderboard snapshot before updating data/pokemon-survivor-burst-data.json and rebuilding /pokemon-survivor-burst/. Never auto-edits pages; keep secret passwords strictly verified. Eevee Expo thread watch (PSB-S2) was retired on 2026-12-21 because GitHub Actions IPs intermittently hit an anti-bot challenge page ('One moment, please...').",
       "affected": [
         "/pokemon-survivor-burst/ (hub version badge, highlights & FAQ)",
         "/pokemon-survivor-burst/updates/ (changelog & patch filter cards)",
@@ -909,25 +909,6 @@
         "/pokemon-survivor-burst/tier-list/ (5-mode leaderboard & Arceus Mode status)",
         "/pokemon-survivor-burst/pokemon/ (119+ playable Pokémon & unlock rules)",
         "/pokemon-survivor-burst/beginners-guide/ (modes, controls & Castform weather)",
-        "/pokemon-survivor-burst/about/",
-        "data/pokemon-survivor-burst-data.json",
-        "data/pokemon-survivor-burst-pages.json",
-        "scripts/build_pokemon_survivor_burst.py"
-      ]
-    },
-    {
-      "id": "pokemon-survivor-burst-eevee-thread",
-      "name": "Pokémon Survivor Burst Eevee Expo official release thread title",
-      "type": "page_hash",
-      "url": "https://eeveeexpo.com/threads/9705/",
-      "extract": "<h1 class=\"p-title-value\"[^>]*>(.*?)</h1>",
-      "min_chars": 40,
-      "note": "Notify only (PSB-S2). Monitors the official Eevee Expo release thread title (currently [11.5.0]) so hotfixes or major updates posted to Eevee Expo before/without an itch.io devlog still trigger an alert while ignoring forum replies and CSRF tokens. Verify changelog posts before updating /pokemon-survivor-burst/.",
-      "affected": [
-        "/pokemon-survivor-burst/ (hub version badge, highlights & FAQ)",
-        "/pokemon-survivor-burst/updates/ (changelog & patch filter cards)",
-        "/pokemon-survivor-burst/download/ (Eevee Expo download & platform notes)",
-        "/pokemon-survivor-burst/pokemon/ (new Pokémon, forms & unlocks)",
         "/pokemon-survivor-burst/about/",
         "data/pokemon-survivor-burst-data.json",
         "data/pokemon-survivor-burst-pages.json",
