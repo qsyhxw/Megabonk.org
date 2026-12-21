@@ -699,6 +699,8 @@
       "note": "Notify only (PB-S1). Covers login providers, new modes/controls/help text, replay/share dialogs and address notices on pbranked.com. Verify changes manually before updating /pokemon-battlegrounds/.",
       "affected": [
         "/pokemon-battlegrounds/ (#play, #address, #start, #controls, #cheat, #ranked, #faq, #sources)",
+        "/pokemon-battlegrounds/mobile/ (client UI, full-screen & mobile settings)",
+        "/pokemon-battlegrounds/ranks/ (modes, controls & help wording)",
         "data/pokemon-battlegrounds-pages.json",
         "scripts/build_pokemon_battlegrounds.py"
       ]
@@ -713,6 +715,7 @@
       "note": "Notify only (PB-S2). Tracks season rating reset wording, tournament/friendly rules and free/non-commercial/no-ads terms.",
       "affected": [
         "/pokemon-battlegrounds/ (#ranked, #account, #faq, #sources)",
+        "/pokemon-battlegrounds/ranks/ (monthly reset & ranked rules)",
         "data/pokemon-battlegrounds-pages.json",
         "scripts/build_pokemon_battlegrounds.py"
       ]
@@ -728,6 +731,91 @@
       "affected": [
         "/pokemon-battlegrounds/ (#account, #faq, #sources)",
         "data/pokemon-battlegrounds-pages.json",
+        "scripts/build_pokemon_battlegrounds.py"
+      ]
+    },
+    {
+      "id": "pokemon-battlegrounds-roster",
+      "name": "PB Ranked official playable roster JSON (species, stats, moves & portraits)",
+      "type": "page_hash",
+      "url": "https://pbranked.com/roster.json",
+      "min_chars": 100000,
+      "note": "Notify only (PB-S4). Tracks additions or stat/movepool updates across the standard playable roster (currently 305 species). Re-fetch /api/usage?period=14 and verify new portraits/entries before updating data/pokemon-battlegrounds-tier-data.json and rebuilding /pokemon-battlegrounds/.",
+      "affected": [
+        "/pokemon-battlegrounds/tier-list/ (312-species roster table, S/A/B/C tiers & move hints)",
+        "/pokemon-battlegrounds/ (roster count & Top 5 Meta preview)",
+        "/pokemon-battlegrounds/about/",
+        "data/pokemon-battlegrounds-tier-data.json",
+        "scripts/build_pokemon_battlegrounds.py"
+      ]
+    },
+    {
+      "id": "pokemon-battlegrounds-legends",
+      "name": "PB Ranked official unlockable legends JSON (Mewtwo, Regis & future legends)",
+      "type": "page_hash",
+      "url": "https://pbranked.com/legends.json",
+      "min_chars": 5000,
+      "note": "Notify only (PB-S5). Tracks earned: true unlockable legendary Pokémon (currently 7: Mewtwo and 6 Regis) and any newly added unlockable legends. Also signals re-checking deferred Mewtwo/Regi unlock coverage (PBG-T04).",
+      "affected": [
+        "/pokemon-battlegrounds/tier-list/ (full roster & Gimmick-free legend filter)",
+        "/pokemon-battlegrounds/ranks/ (#gimmicks 600-BST legend rules)",
+        "/pokemon-battlegrounds/ (playable roster count)",
+        "data/pokemon-battlegrounds-tier-data.json",
+        "scripts/build_pokemon_battlegrounds.py"
+      ]
+    },
+    {
+      "id": "pokemon-battlegrounds-helditems",
+      "name": "PB Ranked official held items JS (15 items & battle effects)",
+      "type": "page_hash",
+      "url": "https://pbranked.com/helditems.js",
+      "min_chars": 1000,
+      "note": "Notify only (PB-S6). Tracks held item additions, removals or effect changes (currently 15 items; 1 per 3v3 team, 2 per 6v6 team, no Mega held items). Verify item text before updating /pokemon-battlegrounds/tier-list/#held-items.",
+      "affected": [
+        "/pokemon-battlegrounds/tier-list/ (#held-items & FAQ)",
+        "/pokemon-battlegrounds/ranks/ (team rules)",
+        "data/pokemon-battlegrounds-tier-data.json",
+        "scripts/build_pokemon_battlegrounds.py"
+      ]
+    },
+    {
+      "id": "pokemon-battlegrounds-ranks",
+      "name": "PB Ranked official ranks & Elo JS (tiers, thresholds & decay)",
+      "type": "page_hash",
+      "url": "https://pbranked.com/ranks.js",
+      "min_chars": 1000,
+      "note": "Notify only (PB-S7). Tracks Beginner-to-Champion point thresholds, streak bonuses, Master Ball Elo floor and 1400+ decay rules. Verify thresholds before updating /pokemon-battlegrounds/ranks/.",
+      "affected": [
+        "/pokemon-battlegrounds/ranks/ (#rank-ladder, #elo-decay & FAQ)",
+        "/pokemon-battlegrounds/ (#ranked summary)",
+        "scripts/build_pokemon_battlegrounds.py"
+      ]
+    },
+    {
+      "id": "pokemon-battlegrounds-balance",
+      "name": "PB Ranked official balance & gimmick rules JS (600-BST cap & GIMMICK_FREE)",
+      "type": "page_hash",
+      "url": "https://pbranked.com/balance.js",
+      "min_chars": 500,
+      "note": "Notify only (PB-S8). Tracks 600+ BST legendary Gimmick-slot consumption rules, GIMMICK_FREE exceptions (currently regigigasRG only) and core battle balance constants.",
+      "affected": [
+        "/pokemon-battlegrounds/ranks/ (#gimmicks)",
+        "/pokemon-battlegrounds/tier-list/ (#full-roster Gimmick-free legend filter)",
+        "data/pokemon-battlegrounds-tier-data.json",
+        "scripts/build_pokemon_battlegrounds.py"
+      ]
+    },
+    {
+      "id": "pokemon-battlegrounds-gmax",
+      "name": "PB Ranked official Gigantamax definitions JS (G-Max roster & moves)",
+      "type": "page_hash",
+      "url": "https://pbranked.com/gmax.js",
+      "min_chars": 300,
+      "note": "Notify only (PB-S9). Tracks Gigantamax species and G-Max moves (currently 9 playable + Centiskorch defined in code but not yet in roster). Verify playable roster membership before updating counts.",
+      "affected": [
+        "/pokemon-battlegrounds/ranks/ (#gimmicks)",
+        "/pokemon-battlegrounds/tier-list/ (G-Max roster badges & filter)",
+        "data/pokemon-battlegrounds-tier-data.json",
         "scripts/build_pokemon_battlegrounds.py"
       ]
     },
