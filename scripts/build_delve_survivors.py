@@ -163,11 +163,33 @@ def build_home(data):
         (f"{BASE}dungeons-loot-and-patches/?cat=Unique+Items#patch-ledger", f"/assets/{SLUG}/icons/item-armor.webp", "Unique Items & Patch v1.0.5", f"{n_uniques} fixed Unique items and {n_patches} selected balance changes from v1.0.1 through v1.0.5."),
     ]
     task_grid_html = "".join(
-        f'<a class="task-card" href="{escape(href, quote=True)}">'
-        f'<img src="{escape(ic, quote=True)}" width="44" height="44" alt="" loading="eager">'
-        f'<div class="task-card-body"><strong>{escape(lbl)}</strong><p>{escape(txt)}</p></div></a>'
+        f'<a class="rpg-cmd" href="{escape(href, quote=True)}">'
+        f'<span class="rpg-cursor" aria-hidden="true">&#9654;</span>'
+        f'<img src="{escape(ic, quote=True)}" width="42" height="42" alt="" loading="eager">'
+        f'<div class="rpg-cmd-text"><strong>{escape(lbl)}</strong><p>{escape(txt)}</p></div></a>'
         for href, ic, lbl, txt in task_cards
     )
+
+    def _party_stat(c):
+        stats = [("STR", c["str"]), ("DEF", c["def"]), ("DEX", c["dex"]), ("MGC", c["mgc"])]
+        nz = [f"{k} {v}" for k, v in stats if v > 0]
+        if len(nz) >= 2:
+            return " · ".join(nz[:2])
+        if nz:
+            weapon = c["starting_gear"].split("+")[0].strip().split()[0]
+            return f"{nz[0]} · {weapon}"
+        return "Balanced"
+
+    party_chips_html = "".join(
+        f'<a class="party-chip" href="{BASE}classes-and-modes/#class-{escape(c["id"])}">'
+        f'<img src="{escape(c["icon"], quote=True)}" width="34" height="34" alt="" loading="eager">'
+        f'<span><strong>{escape(c["name"])}</strong><small>{escape(_party_stat(c))}</small></span></a>'
+        for c in data["classes"]
+    )
+
+    bg_w, bg_h = image_dims(f"/assets/{SLUG}/frames/tower-ruins-combat-800.webp")
+    sf_w, sf_h = image_dims(f"/assets/{SLUG}/frames/gameplay-slime-forest-800.webp")
+    ks_w, ks_h = image_dims(f"/assets/{SLUG}/frames/boss-king-spider-800.webp")
 
     class_rows = "".join(
         f'<tr>'
@@ -216,20 +238,49 @@ def build_home(data):
 
     main_html = (
         f'<main id="main">'
-        f'<section class="hub-hero">'
-        f'<div class="hub-hero-copy">'
+        f'<section class="delve-stage">'
+        f'<img class="delve-stage-bg" src="/assets/{SLUG}/frames/tower-ruins-combat-800.webp" width="{bg_w}" height="{bg_h}" loading="eager" alt="">'
+        f'<div class="delve-wrap delve-stage-in">'
+        f'<div class="stage-copy">'
         f'<p class="hub-eyebrow"><span class="pill">Unofficial Fan Guide</span><span>Patch {escape(data["patch"])} · Updated {escape(data["updated_display"])}</span></p>'
         f'<h1>Delve Survivors: A Dungeon Roguelike Guide &amp; Wiki</h1>'
-        f'<p class="hub-status"><span>PC &amp; Mac Live ($10.39 Sale)</span><span>Switch / Switch 2: Jan 21, 2027</span><span>{n_classes} Classes · 9 Dungeons + 100F Abyss</span></p>'
-        f'<p class="hub-lead">Verified Patch {escape(data["patch"])} platform and Switch 2 edition breakdowns, official Warrior/Archer/Mage base stats, game mode drop-rate rules, and 100-floor Abyss patch tracking.</p>'
+        f'<ul class="hub-status" aria-label="Game status"><li>PC &amp; Mac Live ($10.39 Sale)</li><li>Switch / Switch 2: Jan 21, 2027</li><li>{n_classes} Classes · 9 Dungeons + 100F Abyss</li></ul>'
+        f'<p class="hub-lead">Grid-based turn roguelike meets survivors skill builds. Check verified Switch 2 Game-Key Card rules, official Warrior/Archer/Mage base stats, mode drop-rate scaling, and 100-floor Abyss patches.</p>'
         f'<div class="hub-cta-row">'
         f'<a class="btn-primary" href="{BASE}platforms-and-demo/">Switch 2 &amp; Platforms</a>'
         f'<a class="btn-secondary" href="{BASE}classes-and-modes/">Classes &amp; Modes</a>'
         f'</div></div>'
-        f'<div class="hub-hero-media">'
-        f'<img src="/assets/{SLUG}/promo/hero-delve-800.webp" srcset="/assets/{SLUG}/promo/hero-delve-800.webp 800w, /assets/{SLUG}/promo/hero-delve-1280.webp 1280w" sizes="(max-width:900px) 100vw, 430px" width="{hero_w}" height="{hero_h}" loading="eager" alt="Pixel-art dungeon gate key visual for Delve Survivors showing a torch-bearing explorer facing a shadowy boss beside a treasure chest">'
+        f'<div class="stage-showcase">'
+        f'<div class="stage-art-frame">'
+        f'<img src="/assets/{SLUG}/promo/hero-delve-800.webp" srcset="/assets/{SLUG}/promo/hero-delve-800.webp 800w, /assets/{SLUG}/promo/hero-delve-1280.webp 1280w" sizes="(max-width:960px) 100vw, 460px" width="{hero_w}" height="{hero_h}" loading="eager" alt="Pixel-art dungeon gate key visual for Delve Survivors showing a torch-bearing explorer facing a shadowy boss beside a treasure chest">'
+        f'</div>'
+        f'<div class="party-strip" aria-label="Jump directly to playable class">{party_chips_html}</div>'
+        f'</div></div>'
+        f'<div class="delve-battlement" aria-hidden="true"></div>'
+        f'</section>'
+        f'<div class="delve-wrap">'
+        f'<section class="codex-split-section" data-hub-entries aria-label="Core Delve Survivors guides">'
+        f'<div class="codex-split">'
+        f'<div class="rpg-menu-box">'
+        f'<div class="rpg-menu-head"><h2>Guild Command Menu</h2><span class="rpg-menu-sub">6 Patch {escape(data["patch"])} Guides</span></div>'
+        f'<div class="rpg-menu-list">{task_grid_html}</div>'
+        f'</div>'
+        f'<aside class="codex-side" aria-label="Dungeon mode rules and live screenshots">'
+        f'<div class="codex-card">'
+        f'<h3>3 Game Modes at a Glance</h3>'
+        f'<div class="mode-rows">'
+        f'<div class="mode-row"><strong>Casual</strong><span>Keep gear &amp; gold · normal item drops</span></div>'
+        f'<div class="mode-row"><strong>Casual Rogue</strong><span>Reset dungeon run · keep gear + bonus drops</span></div>'
+        f'<div class="mode-row"><strong>HardCore</strong><span>Permadeath · highest drop-rate bonus</span></div>'
+        f'</div></div>'
+        f'<div class="codex-frames">'
+        f'<div class="codex-frames-head"><span>16-Bit Dungeon Field Captures</span><a href="{BASE}dungeons-loot-and-patches/">All 9 Stages &rarr;</a></div>'
+        f'<div class="codex-frames-grid">'
+        f'<figure class="codex-frame-item"><img src="/assets/{SLUG}/frames/gameplay-slime-forest-800.webp" width="{sf_w}" height="{sf_h}" loading="eager" alt="Turn-based Slime Forest combat grid with auto-cast skills in Delve Survivors"><figcaption>Slime Forest Swarm</figcaption></figure>'
+        f'<figure class="codex-frame-item"><img src="/assets/{SLUG}/frames/boss-king-spider-800.webp" width="{ks_w}" height="{ks_h}" loading="eager" alt="King Spider dungeon boss encounter in Delve Survivors"><figcaption>King Spider Boss</figcaption></figure>'
+        f'</div></div>'
+        f'</aside>'
         f'</div></section>'
-        f'<div class="task-grid" aria-label="Core Delve Survivors guides">{task_grid_html}</div>'
         f'<section id="class-snapshot" class="section-block">'
         f'<h2>Live Class Stats &amp; Release Snapshot (Patch {escape(data["patch"])})</h2>'
         f'<nav class="quick-jump" aria-label="Quick section jump">'
@@ -261,7 +312,7 @@ def build_home(data):
         f'<p>Between runs you return to the Town Hub to upgrade weapons and armor, reroll Legendary enchantments, and share gear across characters inside the same game mode. The game supports {n_langs} interface languages and is strictly single-player. Official updates are published on the {ext(data["official_links"]["steam"], "Delve Survivors Steam page")} and the {ext(data["official_links"]["website"], "NGJ official website")}.</p>'
         f'</section>'
         f'{faq_section(faqs)}'
-        f'</main>'
+        f'</div></main>'
     )
     title = "Delve Survivors: A Dungeon Roguelike Guide & Wiki"
     desc = f"Patch {data['patch']} Delve Survivors guide: Steam & Jan 21, 2027 Switch 2 editions, Warrior/Archer/Mage stats, mode rules, 100-floor Abyss, and Unique item fixes."
