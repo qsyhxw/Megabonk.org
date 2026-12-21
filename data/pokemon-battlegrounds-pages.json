@@ -1,10 +1,23 @@
 {
-  "_note": "Pokémon Battlegrounds 小型专区清单（SOP v3.26，02 §2.6.1）：只有一个真实首页，任务是同页锚点；cards/updates/groups/faq 由 scripts/pbg_hub.py 读取；导航、页脚、登记由 register_page.py 同步。",
+  "_note": "Pokémon Battlegrounds 专区清单（SOP v3.46，02 §2.6.1）：首页 + 3 个独立攻略页（tier-list / mobile / ranks）+ About/Contact；cards/updates/groups/faq 由 scripts/build_pokemon_battlegrounds.py 读取；导航、面包屑、相关任务、页脚与登记由 register_page.py 同步。",
   "game": "pokemon-battlegrounds",
   "name": "Pokémon Battlegrounds",
   "base": "/pokemon-battlegrounds/",
   "site": "https://megabonk.org",
-  "sections": [],
+  "sections": [
+    {
+      "id": "meta",
+      "label": "Tier List"
+    },
+    {
+      "id": "platform",
+      "label": "Mobile"
+    },
+    {
+      "id": "rules",
+      "label": "Ranks & Rules"
+    }
+  ],
   "nav": [],
   "nav_extra": [
     {
@@ -12,20 +25,23 @@
       "href": "/pokemon-battlegrounds/#play"
     },
     {
+      "label": "Tier List",
+      "href": "/pokemon-battlegrounds/tier-list/",
+      "slug": "tier-list"
+    },
+    {
+      "label": "Mobile",
+      "href": "/pokemon-battlegrounds/mobile/",
+      "slug": "mobile"
+    },
+    {
+      "label": "Ranks & Rules",
+      "href": "/pokemon-battlegrounds/ranks/",
+      "slug": "ranks"
+    },
+    {
       "label": "First battle",
       "href": "/pokemon-battlegrounds/#start"
-    },
-    {
-      "label": "Controls",
-      "href": "/pokemon-battlegrounds/#controls"
-    },
-    {
-      "label": "Account",
-      "href": "/pokemon-battlegrounds/#account"
-    },
-    {
-      "label": "Which game?",
-      "href": "/pokemon-battlegrounds/#which-game"
     },
     {
       "label": "More games",
@@ -39,51 +55,82 @@
   },
   "cards": [
     {
+      "label": "Tier List & Meta",
+      "href": "/pokemon-battlegrounds/tier-list/",
+      "thumb": "tier-list",
+      "blurb": "3v3 & 6v6 S-to-C rankings, Master Ball+ win rates, all 312 fighters and 15 held items."
+    },
+    {
+      "label": "Mobile & Download",
+      "href": "/pokemon-battlegrounds/mobile/",
+      "thumb": "mobile",
+      "blurb": "iPhone full-screen PWA, Android install, no official APK, and weak-phone graphics settings."
+    },
+    {
+      "label": "Ranks, Elo & Rules",
+      "href": "/pokemon-battlegrounds/ranks/",
+      "thumb": "ranks",
+      "blurb": "Beginner to Champion points, Master Ball Elo decay, Stars, Mastery, G-Max and full keybinds."
+    },
+    {
       "label": "Open PB Ranked",
       "href": "#play",
       "thumb": "play",
-      "blurb": "The playable game and its current address."
+      "blurb": "The playable game at pbranked.com and its current address."
     },
     {
       "label": "First battle",
       "href": "#start",
       "thumb": "start",
-      "blurb": "Sign in, pick a trainer, start an Easy practice match."
-    },
-    {
-      "label": "Auto or Manual",
-      "href": "#controls",
-      "thumb": "controls",
-      "blurb": "Three control choices and the default keys."
-    },
-    {
-      "label": "Account & progress",
-      "href": "#account",
-      "thumb": "account",
-      "blurb": "What the game keeps, and what it does not share."
+      "blurb": "Sign in, pick a trainer, start the 5-minute Tutorial or an Easy practice match."
     },
     {
       "label": "Which game?",
       "href": "#which-game",
       "thumb": "which-game",
-      "blurb": "Ranked client, channel site and separate fan games."
-    },
-    {
-      "label": "Client checks",
-      "href": "#sources",
-      "thumb": "sources",
-      "blurb": "Verify the menu and active session before playing."
+      "blurb": "PB Ranked client, animation channel site and separate fan games."
     }
   ],
   "updates": [
-    {"date": "2026-12-20", "slug": "", "label": "Hollen Speedruns", "href": "#ranked", "text": "Added Hollen Speedruns to Solo play and the Community menu: Any% fresh-file runs to the Champion with server-kept in-game time, 8-gym + Champion splits, a new seed each run and top-20 replay verification."},
-    {"date": "2026-12-19", "slug": "", "label": "Tutorial, limited moves & formats", "href": "#ranked", "text": "Added the 5-minute Solo Tutorial, limited-move caps (healing, stat boosts and Protect cooldown), arena drag & 1.5 s dodge timing, Calm camera / Light graphics / 3D camera settings, 24-hour video replays and expanded Round robin / Anything goes / 64-player Tournament options."},
-    {"date": "2026-12-16", "slug": "", "label": "Guard, 3D & ranked", "href": "#controls", "text": "Added the client’s Guard mechanic (65% damage reduction window), 3D (beta) battle view, rating-gap ranked scoring (no streak bonus) and Catch & Evolve tournaments."},
-    {"date": "2026-12-12", "slug": "", "label": "Dojo", "href": "#ranked", "text": "Use a stationary or repeating dummy to practice timing before playing a full bot match."},
+    {
+      "date": "2026-12-21",
+      "slug": "tier-list",
+      "label": "Tier List, Mobile & Ranks guides",
+      "href": "/pokemon-battlegrounds/tier-list/",
+      "text": "Added the 3v3 & 6v6 Tier List built from 14-day official ladder usage (312 fighters and 15 held items), the Mobile & Download setup guide (iPhone Home Screen full screen, Android PWA and Light graphics), and the complete Ranks, Elo, Stars & Battle Rules reference. Updated Hollen Adventure availability."
+    },
+    {
+      "date": "2026-12-20",
+      "slug": "",
+      "label": "Hollen Speedruns",
+      "href": "#ranked",
+      "text": "Added Hollen Speedruns to Solo play and the Community menu: Any% fresh-file runs to the Champion with server-kept in-game time, 8-gym + Champion splits, a new seed each run and top-20 replay verification."
+    },
+    {
+      "date": "2026-12-19",
+      "slug": "",
+      "label": "Tutorial, limited moves & formats",
+      "href": "#ranked",
+      "text": "Added the 5-minute Solo Tutorial, limited-move caps (healing, stat boosts and Protect cooldown), arena drag & 1.5 s dodge timing, Calm camera / Light graphics / 3D camera settings, 24-hour video replays and expanded Round robin / Anything goes / 64-player Tournament options."
+    },
+    {
+      "date": "2026-12-16",
+      "slug": "",
+      "label": "Guard, 3D & ranked",
+      "href": "#controls",
+      "text": "Added the client’s Guard mechanic (65% damage reduction window), 3D (beta) battle view, rating-gap ranked scoring (no streak bonus) and Catch & Evolve tournaments."
+    },
+    {
+      "date": "2026-12-12",
+      "slug": "",
+      "label": "Dojo",
+      "href": "#ranked",
+      "text": "Use a stationary or repeating dummy to practice timing before playing a full bot match."
+    },
     {
       "slug": "",
       "date": "2026-12-09",
-      "text": "Added the client’s expanded Solo play lineup (Hollen Adventure playtest, Battle Tower, Practice and PB Grid) alongside Online play (Ranked, Friendly, Tournaments) and the active-session tab notice.",
+      "text": "Added the client’s expanded Solo play lineup (Hollen Adventure, Battle Tower, Practice and PB Grid) alongside Online play (Ranked, Friendly, Tournaments) and the active-session tab notice.",
       "label": "Solo & online modes",
       "href": "#ranked"
     },
@@ -100,82 +147,90 @@
       "text": "Home reorganised around the first battle. The game now lives at pbranked.com, and the old address shows a notice that it will forward there.",
       "label": "New address",
       "href": "#address"
-    },
-    {
-      "slug": "",
-      "date": "2026-11-05",
-      "text": "Sign-in, in-game help, team screen and an Easy practice battle checked on the original client.",
-      "label": "First battle",
-      "href": "#start"
     }
   ],
   "groups": [
     {
-      "label": "Start playing",
-      "text": "From the game's address to your first match.",
+      "label": "Meta, Teams & Tiers",
+      "text": "Best fighters, win rates, held items and competitive rules.",
+      "items": [
+        [
+          "/pokemon-battlegrounds/tier-list/",
+          "Tier List & 312-Fighter Data",
+          "Master Ball+ 3v3 & 6v6 rankings"
+        ],
+        [
+          "/pokemon-battlegrounds/tier-list/#held-items",
+          "Held Items Guide",
+          "All 15 items, limits & top holders"
+        ],
+        [
+          "/pokemon-battlegrounds/ranks/",
+          "Ranks, Elo & Battle Rules",
+          "Beginner to Champion, Stars & G-Max"
+        ]
+      ]
+    },
+    {
+      "label": "Start Playing & Devices",
+      "text": "From the official address to mobile full-screen setup.",
       "items": [
         [
           "#play",
-          "Open the game",
-          "Original site, new tab"
+          "Open PB Ranked",
+          "pbranked.com in a new tab"
         ],
         [
-          "#address",
-          "New address",
-          "pbranked.com"
+          "/pokemon-battlegrounds/mobile/",
+          "Mobile, PC & Download Guide",
+          "iPhone PWA, Android & no APK"
         ],
         [
           "#start",
-          "First battle",
-          "Sign in, trainer, practice"
+          "First battle & Tutorial",
+          "Sign in, trainer, 5-min Tutorial"
         ]
       ]
     },
     {
-      "label": "Learn the controls",
-      "text": "Choose how much the game does for you.",
+      "label": "Controls & Account",
+      "text": "Auto vs Manual, default keys and account safety.",
       "items": [
         [
           "#controls",
-          "Auto, called moves, Manual",
-          "What each one does"
+          "Auto, called moves & Manual",
+          "Guard, Dodge & Trainer settings"
         ],
         [
-          "#cheat",
-          "Default keys",
-          "Move, attack, dodge, bench"
-        ]
-      ]
-    },
-    {
-      "label": "Keep your account",
-      "text": "Sign-in and progress belong to the original game.",
-      "items": [
+          "/pokemon-battlegrounds/ranks/#controls-table",
+          "Full Keyboard & Controller Map",
+          "WASD, Xbox, PlayStation & Switch Pro"
+        ],
         [
           "#account",
-          "Account & progress",
-          "Trainer, rating, local settings"
-        ],
-        [
-          "#faq",
-          "Common questions",
-          "Free, sign-in, phone"
+          "Account safety & progress",
+          "Discord/Google ID, local settings"
         ]
       ]
     },
     {
-      "label": "Check the name",
-      "text": "Several projects share these words.",
+      "label": "Check the Name",
+      "text": "Several Pokémon battle projects share similar names.",
       "items": [
         [
           "#which-game",
           "Right game name",
-          "Ranked client vs channel site"
+          "PB Ranked vs channel site & fan games"
         ],
         [
           "/pokearena-2d/",
           "Poké Arena 2D",
-          "A separate arena game"
+          "A separate real-time arena game"
+        ],
+        [
+          "#faq",
+          "Common questions",
+          "Safety, offline, phone, rating resets"
         ]
       ]
     }
@@ -183,23 +238,43 @@
   "faq": [
     {
       "q": "What is PB Ranked?",
-      "a": "PB Ranked is the real-time browser battle game made by the Pokémon Battlegrounds animation channel. You build a team, fight other trainers live and climb a ranked ladder.",
+      "a": "PB Ranked is the real-time browser battle game made by the Pokémon Battlegrounds animation channel. You build a team, fight other trainers live and climb a ranked ladder at pbranked.com.",
       "href": "#play"
     },
     {
-      "q": "Do I need an account to play PB Ranked?",
-      "a": "Yes. The client asks you to sign in with Discord or Google before you pick a team or start a practice match. A guest route was not seen when the page was checked on 5 November 2026.",
-      "href": "#start"
+      "q": "What are the best Pokémon in Pokémon Battlegrounds right now?",
+      "a": "In 14-day Master Ball+ 3v3 ladder data (163,612 teams), the top S-tier staples combining high usage and 60%+ win rates are Zapdos, Armarouge, Golisopod, Garchomp, Gardevoir, Alolan Ninetales, Magearna and Rhyperior.",
+      "href": "/pokemon-battlegrounds/tier-list/"
+    },
+    {
+      "q": "Can I play PB Ranked on mobile, or download an APK?",
+      "a": "Yes, PB Ranked runs directly in Chrome and Safari on Android and iPhone with no download or APK required. There is no official Google Play, App Store or APK file; on iPhone, use Share then Add to Home Screen to launch full screen without browser bars.",
+      "href": "/pokemon-battlegrounds/mobile/"
+    },
+    {
+      "q": "Do I need an account, and is PB Ranked safe to log in?",
+      "a": "Yes, you must sign in with Discord or Google before selecting a team or entering practice. PB Ranked's privacy policy states sign-in only shares an account ID rather than your password, while your teams and settings stay in browser local storage.",
+      "href": "#account"
+    },
+    {
+      "q": "How do ranks, Master Ball Elo and season resets work?",
+      "a": "Each format has its own monthly ladder starting at Beginner 4 (0 pts) through Poké Ball (90), Great Ball (220), Ultra Ball (390) and Master Ball (600 pts, converting to Elo 1000+ with no drop below Master Ball). Seasons reset monthly on a calendar month.",
+      "href": "/pokemon-battlegrounds/ranks/"
     },
     {
       "q": "Did PB Ranked change its address?",
-      "a": "The game is now at pbranked.com. The old ranked.pokemonbattlegrounds.com address shows a notice that your account, rank, teams and settings come with you and that it will forward to the new address.",
+      "a": "The game now lives at pbranked.com. The old ranked.pokemonbattlegrounds.com address forwards to pbranked.com and keeps your existing account, rank, teams and settings.",
       "href": "#address"
     },
     {
       "q": "Should I play Auto or Manual first?",
-      "a": "Start with the 5-minute Solo Tutorial or an Easy practice battle in Auto. The in-game help says Auto moves, dodges and chooses attacks for you, and you can still call one of the four moves. Switch to Manual when you want to steer (with keys or arena drag) and dodge yourself.",
+      "a": "Start with the 5-minute Solo Tutorial or an Easy practice battle in Auto. Auto moves, dodges and chooses attacks for you while still letting you call moves 1–4. Switch to Manual when you want to steer with WASD, arrow keys or arena drag and trigger Dodge yourself.",
       "href": "#controls"
+    },
+    {
+      "q": "Can I play PB Ranked offline?",
+      "a": "No. Even Solo modes (Hollen Adventure, Battle Tower, Tutorial, Dojo, Practice vs bot and PB Grid) run on the game's server and require an active internet connection.",
+      "href": "/pokemon-battlegrounds/mobile/"
     },
     {
       "q": "Is PB Ranked the same as Poké Arena 2D or Apex Arena?",
@@ -207,29 +282,9 @@
       "href": "#which-game"
     },
     {
-      "q": "Can I play PB Ranked on a phone?",
-      "a": "Yes, in a phone browser. The client’s own help says to turn your phone sideways for a bigger battle. The official pages describe no download or install step, so this guide does not give one.",
-      "href": "#address"
-    },
-    {
-      "q": "Does my rating reset?",
-      "a": "The terms say ratings may be reset at the start of a season. Friendly matches and tournaments do not change rating. The season name and rank thresholds are not on the official pages this guide read, so none are listed.",
-      "href": "#ranked"
-    },
-    {
-      "q": "When was PB Ranked released?",
-      "a": "The official pages do not give a release date, so this guide does not state one. The dates here are the 5 November 2026 play check, the 22 November 2026 address change and the 23 November 2026 wording check.",
-      "href": "#sources"
-    },
-    {
       "q": "What Solo and Online modes does PB Ranked have?",
-      "a": "PB Ranked groups its modes into Solo play (Hollen Adventure playtest with Gyms and optional Nuzlocke rules, Hollen Speedruns Any% leaderboard, Battle Tower one-life climbs, a 5-minute Tutorial, Practice vs bot, Dojo and daily PB Grid puzzles) and Online play (Ranked, Friendly and Tournaments).",
+      "a": "Solo play includes Hollen Adventure (opened to all players after the channel's 250-member milestone), Hollen Speedruns Any% leaderboard, Battle Tower one-life climbs, a 5-minute Tutorial, Practice vs bot, Dojo and daily PB Grid puzzles. Online play includes Ranked, Friendly rooms and Tournaments.",
       "href": "#ranked"
-    },
-    {
-      "q": "Is PB Ranked free, and does it have ads?",
-      "a": "Its terms describe a free, non-commercial fan game with no ads, purchases or donations. This guide page itself carries the site’s own advertising, which is separate from the game.",
-      "href": "#account"
     }
   ],
   "pages": [
@@ -237,13 +292,46 @@
       "slug": "",
       "title": "Pokémon Battlegrounds Guide & Wiki",
       "section": "",
-      "updated": "2026-12-20"
+      "updated": "2026-12-21"
+    },
+    {
+      "slug": "tier-list",
+      "title": "Tier List & Meta (3v3 / 6v6)",
+      "section": "meta",
+      "footer": true,
+      "related": [
+        "ranks",
+        "mobile"
+      ],
+      "updated": "2026-12-21"
+    },
+    {
+      "slug": "mobile",
+      "title": "Mobile, PC & Download Guide",
+      "section": "platform",
+      "footer": true,
+      "related": [
+        "tier-list",
+        "ranks"
+      ],
+      "updated": "2026-12-21"
+    },
+    {
+      "slug": "ranks",
+      "title": "Ranks, Elo, Stars & Battle Rules",
+      "section": "rules",
+      "footer": true,
+      "related": [
+        "tier-list",
+        "mobile"
+      ],
+      "updated": "2026-12-21"
     },
     {
       "slug": "about",
       "title": "About this guide",
       "plain": true,
-      "updated": "2026-11-22"
+      "updated": "2026-12-21"
     },
     {
       "slug": "contact",
@@ -254,56 +342,49 @@
   ],
   "footer": {
     "name": "Pokémon Battlegrounds guide",
-    "tagline": "Find PB Ranked at its current address, sign in, start an Easy practice battle and pick Auto or Manual.",
+    "tagline": "PB Ranked start guide, official-usage 3v3 & 6v6 Tier List, mobile full-screen setup and full rank/battle rules.",
     "disclaimer": "Unofficial fan guide. Not affiliated with the Pokémon Battlegrounds creators, PB Ranked, Nintendo, Game Freak or The Pokémon Company.",
     "columns": [
       {
-        "label": "Play",
+        "label": "Guides & Data",
+        "sections": [
+          "meta",
+          "platform",
+          "rules"
+        ],
         "links": [
           {
-            "label": "Open the game",
-            "href": "/pokemon-battlegrounds/#play"
-          },
-          {
-            "label": "New address",
-            "href": "/pokemon-battlegrounds/#address"
-          },
-          {
-            "label": "First battle",
+            "label": "First battle & Tutorial",
             "href": "/pokemon-battlegrounds/#start"
           },
           {
-            "label": "Auto, called, Manual",
+            "label": "Auto, called & Manual",
             "href": "/pokemon-battlegrounds/#controls"
-          },
-          {
-            "label": "Account & progress",
-            "href": "/pokemon-battlegrounds/#account"
           }
         ]
       },
       {
-        "label": "Know the game",
+        "label": "Quick Reference",
         "links": [
           {
-            "label": "Default keys",
-            "href": "/pokemon-battlegrounds/#cheat"
+            "label": "Open PB Ranked",
+            "href": "/pokemon-battlegrounds/#play"
+          },
+          {
+            "label": "Held items list",
+            "href": "/pokemon-battlegrounds/tier-list/#held-items"
+          },
+          {
+            "label": "Keyboard & controller keys",
+            "href": "/pokemon-battlegrounds/ranks/#controls-table"
           },
           {
             "label": "Right game name",
             "href": "/pokemon-battlegrounds/#which-game"
           },
           {
-            "label": "Latest updates",
-            "href": "/pokemon-battlegrounds/#updates"
-          },
-          {
             "label": "Common questions",
             "href": "/pokemon-battlegrounds/#faq"
-          },
-          {
-            "label": "Client checks",
-            "href": "/pokemon-battlegrounds/#sources"
           }
         ]
       }
@@ -312,6 +393,10 @@
       {
         "label": "PB Ranked · pbranked.com",
         "href": "https://pbranked.com/"
+      },
+      {
+        "label": "Official Usage · pbranked.com/usage",
+        "href": "https://pbranked.com/usage"
       },
       {
         "label": "Channel · pokemonbattlegrounds.com",

@@ -1,7 +1,7 @@
-"""Pokémon Battlegrounds 专区 About / Contact（SOP v3.26，02 §5.1）。
+"""Pokémon Battlegrounds 专区 About / Contact（SOP v3.46，02 §5.1）。
 
 由 build_pokemon_battlegrounds.py 调用，导航与页脚由随后运行的 register_page.py 填充。信任页不放广告。
-事实只来自本专区首页已写明的内容与 PB Ranked 公开的隐私/条款页，不新增游戏信息。Privacy 使用站级页的 #pokemon-battlegrounds 一节。"""
+事实来自本专区已核实的官方客户端、pbranked.com/usage、ranks.js、wiki.js 与公开隐私/条款页。Privacy 使用站级页的 #pokemon-battlegrounds 一节。"""
 import json
 from html import escape
 from pathlib import Path
@@ -10,8 +10,10 @@ from site_analytics import write_html
 
 ROOT = Path(__file__).resolve().parents[1]
 P = '/pokemon-battlegrounds/'
-REVIEWED = '22 November 2026'
+REVIEWED = '21 December 2026'
+CONTACT_REVIEWED = '22 November 2026'
 GAME = 'https://pbranked.com/'
+USAGE = 'https://pbranked.com/usage'
 CHANNEL = 'https://pokemonbattlegrounds.com/'
 
 
@@ -25,15 +27,15 @@ def ext(url, label):
 
 def about():
     return f'''<main class="wrap" id="main"><article class="legal"><header class="article-head" id="guide"><p class="eyebrow">Pokémon Battlegrounds · About</p><h1>About the Pokémon Battlegrounds guide</h1>
-<p class="byline">Megabonk.org editors · Facts reviewed {REVIEWED} · Sign-in and practice flow checked 5 November 2026</p></header>
-<section id="who"><h2>Who runs this section</h2><p>This is an unofficial fan guide published by the editors of Megabonk.org. We do not make PB Ranked, we do not run the Pokémon Battlegrounds channel, and nothing here is endorsed by either. Pokémon names and artwork belong to their owners.</p><p>PB Ranked is a free fan game; its own privacy page names its maker. The guide points you to the game and explains what you meet before your first match. It does not host the game, your sign-in or any progress.</p></section>
-<section id="covers"><h2>What it covers</h2><p>The <a href="{P}">guide home</a> gives the game’s <a href="{P}#address">current address</a>, then the <a href="{P}#start">first-battle path</a> from sign-in to an Easy practice match, the <a href="{P}#controls">Auto, called-move and Manual choices</a>, what the game <a href="{P}#account">keeps for your account</a> and a table for <a href="{P}#which-game">telling PB Ranked apart</a> from the channel website and from separate fan games.</p><p>It does not rank trainers or Pokémon, and it publishes no team lists.</p></section>
+<p class="byline">Megabonk.org editors · Facts reviewed {REVIEWED} · Original client flow checked 5 November 2026</p></header>
+<section id="who"><h2>Who runs this section</h2><p>This is an unofficial fan guide published by the editors of Megabonk.org. We do not make PB Ranked, we do not run the Pokémon Battlegrounds channel, and nothing here is endorsed by either. Pokémon names and artwork belong to their owners.</p><p>PB Ranked is a free fan game; its own privacy page names its maker. The guide points you to the game, summarizes its public ladder usage and rules, and explains what you meet before your first match. It does not host the game, your sign-in or any progress.</p></section>
+<section id="covers"><h2>What it covers</h2><p>The <a href="{P}">guide home</a> gives the game’s <a href="{P}#address">current address</a>, the <a href="{P}#start">first-battle path</a> from sign-in to Tutorial or Easy practice, <a href="{P}#controls">Auto, called-move and Manual choices</a>, <a href="{P}#account">account storage boundaries</a> and a table for <a href="{P}#which-game">telling PB Ranked apart</a> from separate fan games. Dedicated guides cover the <a href="{P}tier-list/">3v3 &amp; 6v6 Tier List</a> (built from 14-day official ladder usage across 312 fighters and 15 held items), <a href="{P}mobile/">Mobile &amp; Download setup</a> (iOS Home Screen full screen, Android PWA and Light graphics) and <a href="{P}ranks/">Ranks, Elo, Stars &amp; Battle Rules</a>.</p></section>
 <section id="sources"><h2>Where the answers come from</h2><ul>
-<li><strong>The original client:</strong> sign-in, the in-game help, the team screen and an Easy practice battle through its result screen, opened on 5 November 2026. The address change was read from the old address’s own notice on {REVIEWED}.</li>
+<li><strong>The original client &amp; public data:</strong> pbranked.com client menus, in-game help, Controls modal, Guide rules, roster/held-item tables and the 14-day public {ext(USAGE, 'Usage stats')} snapshot, reviewed {REVIEWED}. Sign-in and an Easy practice battle were walked through on 5 November 2026.</li>
 <li><strong>The game’s published pages:</strong> {ext(GAME + 'privacy', 'privacy')} and {ext(GAME + 'terms', 'terms')}, both updated 1 November 2026, supply what the game stores and how seasons work.</li>
 <li><strong>The creator’s announcement:</strong> the {ext('https://www.youtube.com/watch?v=23gz_hdNsrc', 'channel video')} of 30 October 2026 identifies the ranked game.</li>
-<li><strong>Images:</strong> the sign-in screenshot and the task-card crops are captures of the game’s own screens, and the “which game” crop is the channel website’s home page. Competitive play and account transfer were not tried.</li></ul></section>
-<section id="updates"><h2>How the page stays current</h2><p>The home page shows the dates it was checked. When the game changes its address, sign-in options or help text, the affected section is checked again and its date changes only after the answer was confirmed.</p></section>
+<li><strong>Images:</strong> screenshots and pixel portraits come from the game’s own public screens and portrait assets, and the “which game” thumbnail is from the channel website.</li></ul></section>
+<section id="updates"><h2>How the page stays current</h2><p>Each guide shows its last updated date. When PB Ranked changes its address, modes, balance rules or ladder meta, the affected pages are refreshed from the current public client and usage snapshot.</p></section>
 <section id="identity"><h2>Which game this guide is about</h2><p>It covers PB Ranked at {ext(GAME, 'pbranked.com')}, the real-time browser game from the Pokémon Battlegrounds animation channel. The channel website, Pokémon Apex Arena and Poké Arena 2D are different projects and are marked as such on the home page.</p></section>
 <section id="corrections"><h2>Send a correction</h2><p>Send the page URL and what you saw through the <a href="{P}contact/">contact page</a>. A screenshot of the game screen helps us confirm the fix quickly.</p></section>
 </article></main>'''
@@ -42,7 +44,7 @@ def about():
 def contact():
     mail = email()
     return f'''<main class="wrap" id="main"><article class="legal"><header class="article-head" id="guide"><p class="eyebrow">Pokémon Battlegrounds · Contact</p><h1>Contact the Pokémon Battlegrounds guide editors</h1>
-<p class="byline">Reviewed {REVIEWED}</p></header>
+<p class="byline">Reviewed {CONTACT_REVIEWED}</p></header>
 <section id="write"><h2>Email</h2><p>Write to <a href="mailto:{mail}?subject=%5BPokemon%20Battlegrounds%5D%20Guide%20feedback">{mail}</a>. Useful reports for this section:</p><ul>
 <li>A game address, sign-in option or practice mode that no longer matches the home page;</li>
 <li>A control key or in-game help line that reads differently in the current client;</li>
@@ -55,7 +57,7 @@ def contact():
 def build(shell):
     pages = {
         'about': ({'title': 'About the Pokémon Battlegrounds Guide | Megabonk.org',
-                   'description': 'Who writes the unofficial Pokémon Battlegrounds guide on Megabonk.org, where the PB Ranked address, sign-in and controls answers come from, and how they are rechecked.'}, about()),
+                   'description': 'Who writes the unofficial Pokémon Battlegrounds guide on Megabonk.org, where the PB Ranked address, tier list, mobile setup and battle rule answers come from, and how they are rechecked.'}, about()),
         'contact': ({'title': 'Contact the Pokémon Battlegrounds Guide Editors | Megabonk.org',
                      'description': 'Report an outdated PB Ranked address, sign-in step or control key, with what to include and what we cannot help with.'}, contact()),
     }
