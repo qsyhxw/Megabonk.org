@@ -1,0 +1,1142 @@
+@font-face {
+  font-family: "DBD Display";
+  src: url("/assets/fonts/cinzel-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body.dead-by-daylight-theme {
+  --paper: #0e1015;
+  --surface: #161922;
+  --surface-alt: #1d212d;
+  --surface-raised: #232836;
+  --ink: #f1ece4;
+  --muted: #b8b2a6;
+  --line: #323846;
+  --line-strong: #6b7385;
+  --pale: #1b202b;
+  --crimson: #e03a42;
+  --crimson-btn: #b91c24;
+  --crimson-hover: #99161d;
+  --amber: #eab349;
+  --amber-soft: #2e2414;
+  --mist: #6ec4df;
+  --mist-soft: #132832;
+  --tier-s: #ffd166;
+  --tier-s-bg: #3b2a0c;
+  --tier-a: #ff7b82;
+  --tier-a-bg: #3b161b;
+  --tier-b: #7dd3fc;
+  --tier-b-bg: #122a3a;
+  --tier-c: #cbd5e1;
+  --tier-c-bg: #232936;
+  --tier-d: #a3a9b8;
+  --tier-d-bg: #1a1e28;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
+}
+
+body.dead-by-daylight-theme *,
+body.dead-by-daylight-theme *::before,
+body.dead-by-daylight-theme *::after {
+  box-sizing: border-box;
+}
+
+body.dead-by-daylight-theme h1,
+body.dead-by-daylight-theme h2,
+body.dead-by-daylight-theme h3,
+body.dead-by-daylight-theme .brand-title {
+  font-family: "DBD Display", Georgia, serif;
+  line-height: 1.24;
+  letter-spacing: 0.01em;
+  color: #f8f4ee;
+}
+
+body.dead-by-daylight-theme main a {
+  color: #7dd3fc;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
+body.dead-by-daylight-theme main a:hover {
+  color: #fde68a;
+}
+
+body.dead-by-daylight-theme :focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.dead-by-daylight-theme .skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--crimson-btn);
+  color: #ffffff;
+  padding: 10px 14px;
+  z-index: 100;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.dead-by-daylight-theme .skip:focus {
+  left: 8px;
+  top: 8px;
+}
+
+.dead-by-daylight-theme .wrap {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header & Navigation */
+.dead-by-daylight-theme header.top {
+  background: #0a0b0f;
+  color: #f8f4ee;
+  border-bottom: 2px solid var(--crimson);
+}
+
+.dead-by-daylight-theme header.top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 66px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.dead-by-daylight-theme .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.dead-by-daylight-theme .brand img {
+  flex: 0 0 auto;
+  display: block;
+  width: 38px;
+  height: 38px;
+}
+
+.dead-by-daylight-theme .brand-title {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.dead-by-daylight-theme .brand small {
+  display: block;
+  font-size: 0.78rem;
+  color: #c7c0b4;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.dead-by-daylight-theme .desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.dead-by-daylight-theme .desktop-nav a {
+  color: #e6e0d6;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 9px 11px;
+  border-radius: 7px;
+  white-space: nowrap;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dead-by-daylight-theme .desktop-nav a:hover,
+.dead-by-daylight-theme .desktop-nav a[aria-current="page"] {
+  background: rgba(224, 58, 66, 0.22);
+  color: #ffffff;
+}
+
+.dead-by-daylight-theme .desktop-nav a[aria-current="page"] {
+  box-shadow: inset 0 -2px 0 var(--amber);
+}
+
+.dead-by-daylight-theme .mobile-nav {
+  display: none;
+  position: relative;
+}
+
+.dead-by-daylight-theme .mobile-nav summary {
+  list-style: none;
+  cursor: pointer;
+  background: var(--surface-alt);
+  color: #ffffff;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  padding: 9px 14px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.dead-by-daylight-theme .mobile-nav summary::-webkit-details-marker {
+  display: none;
+}
+
+.dead-by-daylight-theme .mobile-links {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 230px;
+  background: #13161f;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 8px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dead-by-daylight-theme .mobile-links a {
+  color: #f1ece4;
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.dead-by-daylight-theme .mobile-links a:hover,
+.dead-by-daylight-theme .mobile-links a[aria-current="page"] {
+  background: rgba(224, 58, 66, 0.25);
+  color: #ffffff;
+}
+
+/* Main container & breadcrumbs */
+.dead-by-daylight-theme main#main {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 24px 20px 44px;
+}
+
+.dead-by-daylight-theme .crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+.dead-by-daylight-theme .crumbs a {
+  color: #93c5fd;
+  text-decoration: none;
+}
+
+.dead-by-daylight-theme .crumbs a:hover {
+  text-decoration: underline;
+}
+
+.dead-by-daylight-theme .page-head {
+  margin-bottom: 18px;
+}
+
+.dead-by-daylight-theme .page-head h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.55rem, 2.7vw, 2.2rem);
+}
+
+.dead-by-daylight-theme .meta-line {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+
+.dead-by-daylight-theme .meta-line .badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: #ffd166;
+  border: 1px solid #8a6420;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dead-by-daylight-theme .lead {
+  margin: 0;
+  max-width: 74ch;
+  color: #e4ded4;
+  font-size: 1.02rem;
+}
+
+/* Inline TOC */
+.dead-by-daylight-theme .toc-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 22px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.dead-by-daylight-theme .toc-strip a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: #f1ece4;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.dead-by-daylight-theme .toc-strip a:hover {
+  border-color: var(--amber);
+  color: #ffd166;
+}
+
+/* Sections & headings */
+.dead-by-daylight-theme .section-block {
+  margin: 28px 0;
+}
+
+.dead-by-daylight-theme .section-block h2 {
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.dead-by-daylight-theme .section-block h3 {
+  font-size: 1.06rem;
+  margin: 16px 0 8px;
+}
+
+.dead-by-daylight-theme .prose-box {
+  max-width: 74ch;
+}
+
+/* Tier Grid (F3) */
+.dead-by-daylight-theme .tier-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 22px;
+}
+
+.dead-by-daylight-theme .tier-row {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.dead-by-daylight-theme .tier-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "DBD Display", Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  border-right: 1px solid var(--line);
+}
+
+.dead-by-daylight-theme .tier-s { background: var(--tier-s-bg); color: var(--tier-s); }
+.dead-by-daylight-theme .tier-a { background: var(--tier-a-bg); color: var(--tier-a); }
+.dead-by-daylight-theme .tier-b { background: var(--tier-b-bg); color: var(--tier-b); }
+.dead-by-daylight-theme .tier-c { background: var(--tier-c-bg); color: var(--tier-c); }
+.dead-by-daylight-theme .tier-d { background: var(--tier-d-bg); color: var(--tier-d); }
+
+.dead-by-daylight-theme .tier-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.dead-by-daylight-theme .entity-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px 5px 6px;
+  min-height: 44px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: #f4efe8;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.dead-by-daylight-theme .entity-chip:hover {
+  border-color: var(--amber);
+  background: var(--surface-raised);
+  color: #ffffff;
+}
+
+.dead-by-daylight-theme .entity-chip img,
+.dead-by-daylight-theme .row-icon {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: #0b0c10;
+  flex: 0 0 auto;
+}
+
+.dead-by-daylight-theme .perk-icon {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #14121b;
+  border: 1px solid #49415c;
+  padding: 2px;
+  flex: 0 0 auto;
+}
+
+/* Filter Bar (F3 / F4) */
+.dead-by-daylight-theme .dbd-filter-bar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.5fr) repeat(3, minmax(130px, 1fr)) auto;
+  gap: 10px;
+  align-items: end;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 14px 0 12px;
+}
+
+.dead-by-daylight-theme .dbd-filter-bar .field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.dead-by-daylight-theme .dbd-filter-bar label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dead-by-daylight-theme .dbd-filter-bar input,
+.dead-by-daylight-theme .dbd-filter-bar select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1.5px solid var(--line-strong);
+  background: #0d0f14;
+  color: #f5f0e8;
+  font-size: 0.94rem;
+}
+
+.dead-by-daylight-theme .dbd-filter-bar .btn-reset {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 7px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface-alt);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dead-by-daylight-theme .dbd-filter-bar .btn-reset:hover {
+  border-color: var(--amber);
+  background: var(--surface-raised);
+}
+
+.dead-by-daylight-theme .filter-status {
+  grid-column: 1 / -1;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 2px 0 0;
+}
+
+/* Data Tables */
+.dead-by-daylight-theme .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.dead-by-daylight-theme table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+  font-size: 0.93rem;
+}
+
+.dead-by-daylight-theme table.data-table th {
+  text-align: left;
+  background: #11141c;
+  color: #e6dfd4;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 11px 12px;
+  border-bottom: 1.5px solid var(--line);
+}
+
+.dead-by-daylight-theme table.data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #262b38;
+  vertical-align: middle;
+  color: #ece6dc;
+}
+
+.dead-by-daylight-theme table.data-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.dead-by-daylight-theme table.data-table tr.is-flash {
+  animation: dbdFlash 1.8s ease;
+}
+
+@keyframes dbdFlash {
+  0% { background: rgba(234, 179, 73, 0.34); }
+  100% { background: transparent; }
+}
+
+.dead-by-daylight-theme .entity-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 165px;
+}
+
+.dead-by-daylight-theme .entity-cell strong {
+  display: block;
+  color: #ffffff;
+}
+
+.dead-by-daylight-theme .entity-cell small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.dead-by-daylight-theme .tier-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.84rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.dead-by-daylight-theme .pill-s { background: var(--tier-s-bg); color: var(--tier-s); border-color: #8a6420; }
+.dead-by-daylight-theme .pill-a { background: var(--tier-a-bg); color: var(--tier-a); border-color: #8f2d34; }
+.dead-by-daylight-theme .pill-b { background: var(--tier-b-bg); color: var(--tier-b); border-color: #2c627e; }
+.dead-by-daylight-theme .pill-c { background: var(--tier-c-bg); color: var(--tier-c); border-color: #4b5568; }
+.dead-by-daylight-theme .pill-d { background: var(--tier-d-bg); color: var(--tier-d); border-color: #3d4352; }
+
+.dead-by-daylight-theme .perk-list-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.dead-by-daylight-theme .tag-chip {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: #e4ded4;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.dead-by-daylight-theme .empty-row td {
+  text-align: center;
+  padding: 26px 14px;
+  color: var(--muted);
+}
+
+/* Build Loadout Cards (F2) */
+.dead-by-daylight-theme .loadout {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-top: 3px solid var(--crimson);
+  border-radius: 12px;
+  padding: 18px;
+  margin: 16px 0 22px;
+}
+
+.dead-by-daylight-theme .loadout-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dead-by-daylight-theme .loadout-head h3 {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.dead-by-daylight-theme .loadout-role {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--mist-soft);
+  color: #9ce0f5;
+  border: 1px solid #2b687e;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.dead-by-daylight-theme .loadout-why {
+  margin: 0 0 14px;
+  color: #e4ded4;
+}
+
+.dead-by-daylight-theme .perk-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.dead-by-daylight-theme .perk-slot {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dead-by-daylight-theme .perk-slot-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.dead-by-daylight-theme .perk-slot-top img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #14121b;
+  border: 1px solid #594f70;
+  padding: 2px;
+  flex: 0 0 auto;
+}
+
+.dead-by-daylight-theme .perk-slot strong {
+  display: block;
+  font-size: 0.94rem;
+  color: #ffffff;
+}
+
+.dead-by-daylight-theme .perk-slot small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.dead-by-daylight-theme .perk-slot p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #d9d3c8;
+  line-height: 1.48;
+}
+
+.dead-by-daylight-theme .loadout-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.dead-by-daylight-theme .loadout-meta strong {
+  color: #f5f0e8;
+}
+
+/* Codes page (F1) */
+.dead-by-daylight-theme .codes-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--amber);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 12px 0 16px;
+}
+
+.dead-by-daylight-theme .code-str {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #0a0c10;
+  border: 1px solid var(--line-strong);
+  color: #ffd166;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.dead-by-daylight-theme .btn-copy {
+  min-height: 40px;
+  min-width: 92px;
+  padding: 7px 13px;
+  border-radius: 7px;
+  border: 1px solid #e05259;
+  background: var(--crimson-btn);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.dead-by-daylight-theme .btn-copy:hover {
+  background: var(--crimson-hover);
+}
+
+.dead-by-daylight-theme .review-warn {
+  background: #362210;
+  border: 1px solid #b47420;
+  color: #fde68a;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin: 10px 0 14px;
+  font-size: 0.92rem;
+}
+
+/* Callout / Info cards */
+.dead-by-daylight-theme .card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.dead-by-daylight-theme .info-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dead-by-daylight-theme .info-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+}
+
+.dead-by-daylight-theme .info-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #dcd6cb;
+}
+
+/* Figures & Screenshots */
+.dead-by-daylight-theme figure.shot {
+  margin: 18px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+
+.dead-by-daylight-theme figure.shot img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(70vh, 560px);
+  margin: 0 auto;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.dead-by-daylight-theme figure.shot figcaption {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* Steps & lists */
+.dead-by-daylight-theme ol.step-list,
+.dead-by-daylight-theme ul.bullet-list {
+  padding-left: 22px;
+  max-width: 74ch;
+}
+
+.dead-by-daylight-theme ol.step-list li,
+.dead-by-daylight-theme ul.bullet-list li {
+  margin: 8px 0;
+}
+
+/* FAQ */
+.dead-by-daylight-theme .faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.dead-by-daylight-theme .faq-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px 16px;
+}
+
+.dead-by-daylight-theme .faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  color: #f8f4ee;
+}
+
+.dead-by-daylight-theme .faq-item p {
+  margin: 0;
+  color: #ddd7cc;
+  font-size: 0.94rem;
+}
+
+/* Related guides (injected by register_page.py) */
+.dead-by-daylight-theme .related {
+  margin: 34px 0 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.dead-by-daylight-theme .related h2 {
+  font-size: 1.2rem;
+  margin: 0 0 12px;
+}
+
+.dead-by-daylight-theme .related ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.dead-by-daylight-theme .related a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: #f1ece4;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.dead-by-daylight-theme .related a:hover {
+  border-color: var(--amber);
+  color: #ffd166;
+}
+
+/* Footer (synced by register_page.py: .footer-grid, .footer-brand, .footer-col, .footer-info) */
+.dead-by-daylight-theme footer.site-footer {
+  background: #08090d;
+  color: #d5cfc4;
+  border-top: 2px solid var(--line);
+  margin-top: 36px;
+  padding: 32px 0 22px;
+  font-size: 0.9rem;
+}
+
+.dead-by-daylight-theme footer.site-footer .footer-grid {
+  display: grid;
+  grid-template-columns: minmax(210px, 1.4fr) repeat(4, minmax(140px, 1fr));
+  gap: 22px;
+  padding-bottom: 24px;
+}
+
+.dead-by-daylight-theme footer.site-footer .footer-brand a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.dead-by-daylight-theme footer.site-footer .footer-brand strong {
+  display: block;
+  font-family: "DBD Display", Georgia, serif;
+  font-size: 1.12rem;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.dead-by-daylight-theme footer.site-footer .footer-brand p {
+  margin: 0 0 8px;
+  color: #c2bbb0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.dead-by-daylight-theme footer.site-footer .footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.dead-by-daylight-theme footer.site-footer .footer-col h2 {
+  margin: 0 0 4px;
+  font-size: 0.84rem;
+  color: #ffd166;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 0;
+  padding: 0;
+}
+
+.dead-by-daylight-theme footer.site-footer .footer-col a {
+  display: block;
+  color: #d8e9f8;
+  text-decoration: none;
+  font-size: 0.87rem;
+  line-height: 1.4;
+}
+
+.dead-by-daylight-theme footer.site-footer .footer-col a:hover {
+  color: #ffd166;
+  text-decoration: underline;
+}
+
+.dead-by-daylight-theme footer.site-footer .footer-version {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: #a9a296;
+}
+
+.dead-by-daylight-theme footer.site-footer .footer-info {
+  border-top: 1px solid #242936;
+  padding-top: 16px;
+}
+
+.dead-by-daylight-theme footer.site-footer .footer-info .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.dead-by-daylight-theme footer.site-footer .footer-info a {
+  color: #d8e9f8;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 4px 0;
+}
+
+.dead-by-daylight-theme footer.site-footer .footer-info a:hover {
+  color: #ffd166;
+  text-decoration: underline;
+}
+
+.dead-by-daylight-theme details.expired-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 14px 0;
+}
+
+.dead-by-daylight-theme details.expired-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #f1ece4;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .dead-by-daylight-theme .desktop-nav {
+    display: none;
+  }
+  .dead-by-daylight-theme .mobile-nav {
+    display: block;
+  }
+  .dead-by-daylight-theme .dbd-filter-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dead-by-daylight-theme .perk-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dead-by-daylight-theme footer.site-footer .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .dead-by-daylight-theme footer.site-footer .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .dead-by-daylight-theme .wrap {
+    padding: 0 14px;
+  }
+  .dead-by-daylight-theme main#main {
+    padding: 14px 14px 32px;
+  }
+  .dead-by-daylight-theme .page-head {
+    margin-bottom: 10px;
+  }
+  .dead-by-daylight-theme .page-head h1 {
+    font-size: 1.38rem;
+    margin-bottom: 6px;
+  }
+  .dead-by-daylight-theme .lead {
+    font-size: 0.92rem;
+    line-height: 1.48;
+  }
+  .dead-by-daylight-theme .toc-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 10px 0 14px;
+    padding: 8px 10px;
+  }
+  .dead-by-daylight-theme .toc-strip a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .dead-by-daylight-theme .dbd-filter-bar {
+    grid-template-columns: 1fr;
+  }
+  .dead-by-daylight-theme .loadout {
+    padding: 12px;
+    margin: 10px 0 14px;
+  }
+  .dead-by-daylight-theme .perk-slots {
+    grid-template-columns: 1fr;
+  }
+  .dead-by-daylight-theme .loadout-hero .perk-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .dead-by-daylight-theme .loadout-hero .perk-slot {
+    padding: 6px 7px;
+  }
+  .dead-by-daylight-theme .loadout-hero .perk-slot-top {
+    gap: 6px;
+  }
+  .dead-by-daylight-theme .loadout-hero .perk-slot-top img {
+    width: 28px;
+    height: 28px;
+  }
+  .dead-by-daylight-theme .loadout-hero .perk-slot strong {
+    font-size: 0.82rem;
+  }
+  .dead-by-daylight-theme .loadout-hero .perk-slot small {
+    font-size: 0.72rem;
+  }
+  .dead-by-daylight-theme .loadout-hero .perk-slot p {
+    display: none;
+  }
+  .dead-by-daylight-theme .loadout-hero .loadout-why {
+    font-size: 0.84rem;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .dead-by-daylight-theme .loadout-hero .loadout-meta {
+    padding-top: 7px;
+    gap: 4px 12px;
+    font-size: 0.8rem;
+  }
+  .dead-by-daylight-theme .tier-grid {
+    gap: 6px;
+    margin: 10px 0 12px;
+  }
+  .dead-by-daylight-theme .tier-row {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .dead-by-daylight-theme .tier-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .dead-by-daylight-theme .entity-chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 4px 8px 4px 5px;
+    font-size: 0.82rem;
+  }
+}

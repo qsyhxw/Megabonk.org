@@ -61,6 +61,7 @@ GAMES = {
     'korridor': {'dirs': ['korridor/', 'assets/korridor/'], 'files': ['data/korridor-'], 'scripts': ['build_korridor.py']},
     'pokemon-go': {'dirs': ['pokemon-go/', 'assets/pokemon-go/'], 'files': ['data/pokemon-go-'], 'scripts': ['build_pokemon_go.py']},
     'pokemon-survivor-burst': {'dirs': ['pokemon-survivor-burst/', 'assets/pokemon-survivor-burst/'], 'files': ['data/pokemon-survivor-burst-'], 'scripts': ['build_pokemon_survivor_burst.py']},
+    'dead-by-daylight': {'dirs': ['dead-by-daylight/', 'assets/dead-by-daylight/'], 'files': ['data/dead-by-daylight-', 'tests/test_dead_by_daylight_codes.py'], 'scripts': ['build_dead_by_daylight.py']},
 }
 
 _SCRIPT_RE = re.compile(r'scripts/([A-Za-z0-9_]+\.py)')
