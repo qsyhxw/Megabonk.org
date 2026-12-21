@@ -67,10 +67,11 @@ def apply_buquan_1221(pages):
             cleaned = [first_30, ctrl_faq]
             for pid, title, body in d['parts']:
                 if pid in ('camera', 'controller'):
-                    # Preserve any ref markers from removed sections so editorial source order stays exact
+                    # Preserve any ref markers and reviewed <figure> images from removed sections
                     kept = _keep_refs(body)
-                    if kept:
-                        cleaned[1] = (cleaned[1][0], cleaned[1][1], cleaned[1][2] + kept)
+                    figs = ''.join(re.findall(r'<figure\b[^>]*>.*?</figure>', body, re.S))
+                    if figs or kept:
+                        cleaned[1] = (cleaned[1][0], cleaned[1][1], cleaned[1][2] + figs + kept)
                     continue
                 body = body.replace(
                     'Need a route into the game? Check the <a href="/azeroth-survivors/play/">third-party edition →</a> or find the <a href="/azeroth-survivors/download-platforms/">original Windows download →</a>.',
