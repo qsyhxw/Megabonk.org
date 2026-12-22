@@ -1,0 +1,422 @@
+/* Pokémon UNITE Hub — Edge-to-Edge Aeos Stadium Arena Layout (v3.53)
+ * Distinct from boxy white cards: full-bleed dark neon stage, overlapping roster lookup bar,
+ * asymmetric feature grid, and 5-role quick-pick dock.
+ */
+.arena-stage {
+  position: relative;
+  background:
+    radial-gradient(880px 440px at 78% 15%, rgba(168, 85, 247, 0.34), transparent 65%),
+    radial-gradient(640px 360px at 14% 85%, rgba(34, 211, 238, 0.16), transparent 65%),
+    linear-gradient(180deg, #161033 0%, #0d0b1e 72%, #0b0a16 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 24px 0 28px;
+}
+
+.arena-grid {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.arena-copy {
+  min-width: 0;
+}
+
+.arena-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.arena-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: rgba(168, 85, 247, 0.24);
+  color: #f3e8ff;
+  border: 1px solid rgba(192, 132, 252, 0.55);
+  white-space: nowrap;
+}
+
+.arena-tag-eos {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.55);
+}
+
+.arena-copy h1 {
+  font-size: clamp(1.7rem, 3.6vw, 2.55rem);
+  margin: 0 0 10px;
+}
+
+.arena-lead {
+  font-size: 1rem;
+  color: #dce2f4;
+  margin: 0 0 14px;
+  max-width: 60ch;
+}
+
+.arena-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.arena-status span {
+  white-space: nowrap;
+}
+
+.arena-visual {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--line-strong);
+  background: #0d0b1a;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+}
+
+.arena-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.arena-visual-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: rgba(11, 10, 22, 0.92);
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: #e2e8f0;
+}
+
+.arena-visual-bar strong {
+  color: var(--gold);
+}
+
+/* Asymmetric Hub Entries Dock (6 real game-icon entries, above fold / immediate transition) */
+.hub-dock {
+  max-width: var(--max-w);
+  margin: 22px auto 0;
+  padding: 0 18px;
+}
+
+.hub-entries-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hub-entry {
+  grid-column: span 3;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px;
+  background: rgba(24, 21, 48, 0.94);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+.hub-entry:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+.hub-entry-lead {
+  grid-column: span 6;
+  background: linear-gradient(135deg, rgba(88, 28, 135, 0.55), rgba(24, 21, 48, 0.96));
+  border-color: rgba(192, 132, 252, 0.6);
+}
+
+.hub-entry-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: #0d0b1a;
+  border: 1px solid var(--line-strong);
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.hub-entry-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hub-entry-title {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 0.98rem;
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+
+.hub-entry-desc {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.42;
+}
+
+/* Roster Quick Lookup Band */
+.lookup-band {
+  max-width: var(--max-w);
+  margin: 26px auto 0;
+  padding: 0 18px;
+}
+
+.lookup-box {
+  background: linear-gradient(180deg, #191536, #131126);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.lookup-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.lookup-head h2 {
+  margin: 0;
+  font-size: 1.24rem;
+}
+
+.role-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.role-pill-btn {
+  min-height: 38px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: #0f0d1f;
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.role-pill-btn.is-active {
+  background: var(--gold);
+  color: var(--gold-ink);
+  border-color: var(--gold);
+}
+
+.lookup-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.lookup-card {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: #0f0d1f;
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+
+.lookup-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lookup-card-top img {
+  width: 44px;
+  height: 44px;
+  border-radius: 7px;
+  background: #16132b;
+  flex-shrink: 0;
+}
+
+.lookup-card-name {
+  font-family: var(--font-head);
+  font-size: 0.96rem;
+  color: #ffffff;
+  display: block;
+}
+
+.lookup-card-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.lookup-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.lookup-card-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: var(--surface-alt);
+  color: #7dd3fc;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.lookup-card-links a:hover {
+  color: var(--gold);
+}
+
+/* S-Tier Dual Snapshot */
+.meta-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 14px 0 24px;
+}
+
+.meta-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  min-width: 0;
+}
+
+.meta-box h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 1.04rem;
+}
+
+/* Timeline List */
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 12px;
+  margin: 14px 0 24px;
+}
+
+.timeline-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 14px;
+  min-width: 0;
+}
+
+.timeline-date {
+  font-family: var(--font-head);
+  font-size: 0.84rem;
+  color: #fde68a;
+  margin-bottom: 5px;
+}
+
+.timeline-card h3 {
+  font-size: 0.98rem;
+  margin: 0 0 6px;
+}
+
+.timeline-card p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+
+/* Hub Mobile Overrides (390px first) */
+@media (max-width: 900px) {
+  .arena-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .arena-visual {
+    max-height: 230px;
+  }
+  .hub-entry,
+  .hub-entry-lead {
+    grid-column: span 6;
+  }
+  .meta-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .arena-stage {
+    padding: 14px 0 18px;
+  }
+  .arena-kicker {
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .arena-copy .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .arena-copy .btn {
+    padding: 8px 10px;
+    font-size: 0.86rem;
+  }
+  .arena-grid,
+  .hub-dock,
+  .lookup-band {
+    padding: 0 14px;
+  }
+  .arena-visual {
+    max-height: 185px;
+  }
+  .hub-entries-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .hub-entry,
+  .hub-entry-lead {
+    grid-column: span 1;
+    flex-direction: column;
+    padding: 12px;
+    gap: 8px;
+  }
+  .hub-entry-icon {
+    width: 40px;
+    height: 40px;
+  }
+}
