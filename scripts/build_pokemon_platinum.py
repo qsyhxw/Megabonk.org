@@ -1125,7 +1125,7 @@ def sync_integrations_tools_script():
     if not replaced:
         svcs.append(entry)
     cur_ref = str(cfg.get("change_reference", ""))
-    if not cur_ref or cur_ref[:10] <= UPDATED:
+    if not cur_ref or cur_ref[:10] < UPDATED:
         cfg["change_reference"] = f"{UPDATED} Pokémon Platinum GAME_HUB (/yanjiu): 6 ordinary AdSense pages + local tools.js."
     new_text = json.dumps(cfg, ensure_ascii=False, indent=2) + "\n"
     new_bytes = new_text.replace("\n", eol).encode("utf-8")
