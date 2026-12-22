@@ -83,7 +83,10 @@ jobs:
       - name: Rebuild Warhammer Survivors reviewed task
         id: s11
         if: always()
-        run: python scripts/build_warhammer_survivors.py
+        run: |
+          python scripts/build_warhammer_survivors.py
+          python -m unittest tests.test_warhammer_secrets_codes
+          python scripts/content_gate.py . warhammer-survivors/secrets/index.html
       - name: Rebuild D2 Survivors task pages
         id: s12
         if: always()

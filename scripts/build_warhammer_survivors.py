@@ -36,10 +36,13 @@ def build():
  build_buquan()
  from warhammer_buquan_20261208_r2 import build as build_buquan_r2
  build_buquan_r2()
+ from warhammer_secrets_codes import build as build_secrets_codes
+ build_secrets_codes(as_of_updated=True)
  from warhammer_trust import build as build_trust
  build_trust()
  # v3.24/v3.25: nav, breadcrumbs, related guides, footer and registries from data/warhammer-survivors-pages.json
  import subprocess,sys
  subprocess.run([sys.executable,str(Path(__file__).resolve().parent/'register_page.py'),str(ROOT),'warhammer-survivors'],check=True)
+ p_sec=ROOT/'warhammer-survivors/secrets/index.html';write_html(p_sec,p_sec.read_text(encoding='utf8'),encoding='utf8')
  f=ROOT/'index.html';write_html(f,f.read_text(encoding='utf8'),encoding='utf8')
 if __name__=='__main__':build()

@@ -552,8 +552,7 @@ NEW_PAGES = [
 
 
 def build():
-    # Update existing 4 pages first
-    update_secrets()
+    # Update existing 3 pages first (/secrets/ is now built from data/warhammer-codes.json by warhammer_secrets_codes.py)
     update_followers()
     update_maps()
     update_tips()

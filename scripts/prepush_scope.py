@@ -29,7 +29,7 @@ GAMES = {
                    'scripts': ['build_ball_x_pit.py']},
     'soulstone-survivors': {'dirs': ['soulstone-survivors/', 'assets/soulstone-survivors/'], 'files': ['data/soulstone-', 'scripts/soulstone_'],
                             'scripts': ['build_soulstone_survivors.py']},
-    'warhammer-survivors': {'dirs': ['warhammer-survivors/', 'assets/warhammer-survivors/'], 'files': ['data/warhammer-', 'scripts/warhammer_'],
+    'warhammer-survivors': {'dirs': ['warhammer-survivors/', 'assets/warhammer-survivors/'], 'files': ['data/warhammer-', 'scripts/warhammer_', 'tests/test_warhammer_secrets_codes.py'],
                             'scripts': ['build_warhammer_survivors.py']},
     'd2-survivors': {'dirs': ['d2-survivors/', 'assets/d2-survivors/'], 'files': ['data/d2-', 'scripts/d2_'],
                      'scripts': ['build_d2_survivors.py']},

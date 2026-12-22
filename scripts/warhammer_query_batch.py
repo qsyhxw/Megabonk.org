@@ -39,6 +39,9 @@ def build(template):
          ]),
     ]
     for slug, title, description, heading, answer, sections in pages:
+        if slug == 'secrets':
+            # Managed directly by scripts/warhammer_secrets_codes.py from data/warhammer-codes.json
+            continue
         path = ROOT/'warhammer-survivors'/slug/'index.html'
         path.parent.mkdir(parents=True, exist_ok=True)
         text = render(template, BASE+slug+'/', title, description, heading, '<p>'+answer+'</p>', sections, 'squad')
