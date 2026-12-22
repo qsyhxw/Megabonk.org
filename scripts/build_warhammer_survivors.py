@@ -36,6 +36,8 @@ def build():
  build_buquan()
  from warhammer_buquan_20261208_r2 import build as build_buquan_r2
  build_buquan_r2()
+ from warhammer_buquan_20261222 import build as build_buquan_1222
+ build_buquan_1222()
  from warhammer_secrets_codes import build as build_secrets_codes
  build_secrets_codes(as_of_updated=True)
  from warhammer_trust import build as build_trust
@@ -43,6 +45,7 @@ def build():
  # v3.24/v3.25: nav, breadcrumbs, related guides, footer and registries from data/warhammer-survivors-pages.json
  import subprocess,sys
  subprocess.run([sys.executable,str(Path(__file__).resolve().parent/'register_page.py'),str(ROOT),'warhammer-survivors'],check=True)
- p_sec=ROOT/'warhammer-survivors/secrets/index.html';write_html(p_sec,p_sec.read_text(encoding='utf8'),encoding='utf8')
+ for _rel in ('warhammer-survivors/secrets/index.html','warhammer-survivors/updates/index.html','warhammer-survivors/majoris-boss/index.html'):
+  _p=ROOT/_rel;write_html(_p,_p.read_text(encoding='utf8'),encoding='utf8')
  f=ROOT/'index.html';write_html(f,f.read_text(encoding='utf8'),encoding='utf8')
 if __name__=='__main__':build()
