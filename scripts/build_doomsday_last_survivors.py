@@ -1258,8 +1258,13 @@ def sync_integrations():
     tools_v = asset_hash("assets/doomsday-last-survivors/tools.js")
     for item in obj.get("integrations", []):
         if item.get("id") == "adsense-1":
-            inc = [x for x in item.get("include", []) if not x.startswith("doomsday-last-survivors/")]
-            inc.extend(ordinary_pages)
+            orig = item.get("include", [])
+            first_idx = next((i for i, x in enumerate(orig) if x.startswith("doomsday-last-survivors/")), None)
+            inc = [x for x in orig if not x.startswith("doomsday-last-survivors/")]
+            if first_idx is None:
+                inc.extend(ordinary_pages)
+            else:
+                inc[first_idx:first_idx] = ordinary_pages
             item["include"] = inc
     # Add or update exact local tools script integration
     tool_id = "doomsday-last-survivors-tools"
@@ -1289,13 +1294,17 @@ def sync_integrations():
             break
     if not replaced:
         ints.append(tool_entry)
-    obj["review_date"] = "2026-12-21"
+    cur_rev = str(obj.get("review_date", ""))
+    if not cur_rev or cur_rev < "2026-12-21":
+        obj["review_date"] = "2026-12-21"
     write_preserving_eol(p, json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
 def sync_pages_list():
     p = ROOT / "pages_list.txt"
-    lines = [ln for ln in p.read_text(encoding="utf-8").replace("\r\n", "\n").splitlines() if not ln.startswith("https://megabonk.org/doomsday-last-survivors/")]
+    orig_lines = p.read_text(encoding="utf-8").replace("\r\n", "\n").splitlines()
+    first_idx = next((i for i, ln in enumerate(orig_lines) if ln.startswith("https://megabonk.org/doomsday-last-survivors/")), None)
+    lines = [ln for ln in orig_lines if not ln.startswith("https://megabonk.org/doomsday-last-survivors/")]
     new_urls = [
         "https://megabonk.org/doomsday-last-survivors/",
         "https://megabonk.org/doomsday-last-survivors/codes/",
@@ -1307,7 +1316,10 @@ def sync_pages_list():
         "https://megabonk.org/doomsday-last-survivors/about/",
         "https://megabonk.org/doomsday-last-survivors/contact/",
     ]
-    lines.extend(new_urls)
+    if first_idx is None:
+        lines.extend(new_urls)
+    else:
+        lines[first_idx:first_idx] = new_urls
     write_preserving_eol(p, "\n".join(lines) + "\n")
 
 
@@ -1330,8 +1342,12 @@ def sync_discovery(data, codes_state):
         "host": "Steam · Doomsday: Last Survivors",
         "original_image": "/assets/doomsday-last-survivors/promo/hero-dls-800.webp",
     }
+    first_idx = next((i for i, x in enumerate(arr) if x.get("id") == "doomsday-last-survivors"), None)
     arr = [x for x in arr if x.get("id") != "doomsday-last-survivors"]
-    arr.append(entry)
+    if first_idx is None:
+        arr.append(entry)
+    else:
+        arr.insert(first_idx, entry)
     write_preserving_eol(p, json.dumps(arr, indent=2, ensure_ascii=False) + "\n")
 
 

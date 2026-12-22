@@ -856,6 +856,7 @@ def build_dusklight(data):
     dl = data["dusklight_mod"]
     arenas = data["dusklight_arenas"]
     weapons = data["dusklight_weapons"]
+    leg_powers = data["dusklight_legendary_powers"]
     talents = data["dusklight_talents"]
 
     arena_rows = []
@@ -871,8 +872,13 @@ def build_dusklight(data):
     arena_rows.append('<tr data-empty-row hidden><td colspan="5">No Dusklight arena matches your search. Click Reset to show all 5 maps.</td></tr>')
 
     weapon_rows = "".join(
-        f'<tr><td><strong>{escape(w["name"])}</strong></td><td>{escape(w["cap"])}</td><td>{escape(w["legendary"])}</td><td>{escape(w["effect"])}</td></tr>'
+        f'<tr><td><strong>{escape(w["name"])}</strong></td><td>{escape(w["cap"])}</td><td>{escape(w["synergy"])}</td><td>{escape(w["effect"])}</td></tr>'
         for w in weapons
+    )
+
+    leg_rows = "".join(
+        f'<tr><td><strong>{escape(lp["name"])}</strong></td><td>{escape(lp["requirement"])}</td><td>{escape(lp["effect"])}</td></tr>'
+        for lp in leg_powers
     )
 
     talent_rows = "".join(
@@ -889,10 +895,10 @@ def build_dusklight(data):
         '<div class="answer-box">\n'
         f'  <p><strong>Twilight Princess Bullet Heaven:</strong> BeZide\'s <strong>Hyrule Survivors</strong> mode ships inside <code>dawnlight_mod.dusk</code> v{escape(dl["version"])} (<a href="{escape(dl["twilit_url"])}" target="_blank" rel="noopener noreferrer">Twilit Realm</a> / <a href="{escape(dl["github_url"])}" target="_blank" rel="noopener noreferrer">GitHub</a>). Speak to Zelda in Darknut Arena for the <strong>Ordon Sword</strong> before starting a 20-minute run.</p>\n'
         "</div>\n"
-        f'{toc_bar([("arenas", f"{len(arenas)} Arenas & Elites"), ("score-calc", "Score Calculator"), ("weapons", f"{len(weapons)} Chest Weapons"), ("talents", f"{len(talents)} Permanent Talents"), ("faq", "FAQ")])}\n'
+        f'{toc_bar([("arenas", f"{len(arenas)} Arenas & Elites"), ("score-calc", "Score Calculator"), ("weapons", f"{len(weapons)} Chest Weapons"), ("legendary-powers", f"{len(leg_powers)} Legendary Powers"), ("talents", f"{len(talents)} Permanent Talents"), ("faq", "FAQ")])}\n'
         '<section id="arenas" aria-labelledby="arenas-h2">\n'
         f'  <h2 id="arenas-h2">All {len(arenas)} Arenas, Timed Elites &amp; Final Boss HP (1x Difficulty)</h2>\n'
-        '  <p>Every run lasts 20 minutes; at 20:00 normal horde spawns stop and you win once all four timed elites (5:00, 10:00, 15:00, and 20:00) are defeated. Each map scales enemy and elite HP cumulatively from Hyrule Field (x1.00 &rarr; x1.10 &rarr; x1.21 &rarr; x1.331).</p>\n'
+        '  <p>At 20:00, new horde spawns and guard respawns stop, and the run continues until all four timed elites (5:00, 10:00, 15:00, and 20:00) are defeated (with an optional Endless continuation after victory). <strong>Darknut Arena</strong> uses its own standalone HP curve (1.00x at 1 min to 28.30x at 20 min), while <strong>Hyrule Field</strong> and the three later maps share the Field curve (1.08x to 67.44x) with cumulative map multipliers (Field x1.00 &rarr; Gerudo Desert x1.10 &rarr; Palace of Twilight x1.21 &rarr; Hyrule Castle Throne Room x1.331).</p>\n'
         '  <div class="tool-panel">\n'
         '    <div class="tool-controls">\n'
         '      <div class="tool-field"><label for="dl-search">Filter arena or boss name</label><input id="dl-search" type="search" placeholder="e.g. Ganondorf, Darknut, Desert, Zant..."></div>\n'
@@ -904,7 +910,7 @@ def build_dusklight(data):
         f'    {"".join(arena_rows)}\n'
         "  </tbody></table></div>\n"
         '  <div class="shot-grid">\n'
-        f'    {shot_figure("/assets/hyrule-survivors/frames/dawnlight-darknut-1280.webp", "Link clashing swords with an armored Darknut inside Darknut Arena in Dawnlight for Dusklight", "Darknut Arena serves as both the central hub and the opening 20-minute map ending with Darknut.", eager=True)}\n'
+        f'    {shot_figure("/assets/hyrule-survivors/frames/dawnlight-darknut-1280.webp", "Link facing an armored Darknut holding a raised sword inside a stone hall in Dawnlight for Dusklight", "", eager=True)}\n'
         f'    {shot_figure("/assets/hyrule-survivors/frames/dawnlight-dualwield-1280.webp", "Link wielding two glowing swords in Dawnlight Dual Wield combat mode", "Ordon Sword chest upgrades enable Dual Wield (up to 5 targets and Multi Strike synergies).")}\n'
         "  </div>\n"
         "</section>\n"
@@ -934,10 +940,17 @@ def build_dusklight(data):
         "  </div>\n"
         "</section>\n"
         '<section id="weapons" aria-labelledby="weap-h2">\n'
-        f'  <h2 id="weap-h2">All {len(weapons)} Chest Weapons &amp; 7 One-Rank Legendary Powers</h2>\n'
+        f'  <h2 id="weap-h2">All {len(weapons)} Chest Items &amp; Weapon Synergies</h2>\n'
         "  <p>You can equip up to <strong>four chest items</strong> per run (Red Potion shares a single slot for up to four bottles; Dual Wield and Shield coexist in separate slots). Replenishing chests scale in cost (20, 25, 32, 41, 52... rupees), while small keys dropped by pots open the next paid chest free.</p>\n"
-        '  <div class="table-wrap"><table><thead><tr><th>Chest Reward</th><th>Max Rank</th><th>Legendary Power / Synergy</th><th>Core Scaling Effect</th></tr></thead><tbody>\n'
+        '  <div class="table-wrap"><table><thead><tr><th>Chest Reward</th><th>Max Rank</th><th>Unlocks &amp; Synergies</th><th>Core Scaling Effect</th></tr></thead><tbody>\n'
         f'    {weapon_rows}\n'
+        "  </tbody></table></div>\n"
+        "</section>\n"
+        '<section id="legendary-powers" aria-labelledby="leg-h2">\n'
+        f'  <h2 id="leg-h2">All {len(leg_powers)} One-Rank Legendary Weapon Powers</h2>\n'
+        "  <p>Each Legendary power below has a single rank, resets every run, and appears only on Legendary level-up cards once its exact prerequisite is active (Fire Edge works directly with the starting melee sword; Shockwave requires both Shield and Shield Attack).</p>\n"
+        '  <div class="table-wrap"><table><thead><tr><th>Legendary Power</th><th>Exact Requirement</th><th>Effect</th></tr></thead><tbody>\n'
+        f'    {leg_rows}\n'
         "  </tbody></table></div>\n"
         "</section>\n"
         '<section id="talents" aria-labelledby="tal-h2">\n'

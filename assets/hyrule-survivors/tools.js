@@ -204,17 +204,28 @@
       var dmg = valNum('calc-dmg', 1);
       var spd = valNum('calc-spd', 1);
       var horde = Math.max(1, valNum('calc-horde', 1));
-      var secs = Math.max(0, Math.min(1200, valNum('calc-secs', 1200)));
-      var kills = Math.max(0, valNum('calc-kills', 400));
-      var elites = Math.max(0, Math.min(4, valNum('calc-elites', 4)));
-      var extra = Math.max(0, valNum('calc-extra', 0));
-      var lvl = Math.max(1, valNum('calc-level', 20));
+      var secs = Math.max(0, Math.min(1200, Math.floor(valNum('calc-secs', 1200))));
+      var kills = Math.max(0, Math.floor(valNum('calc-kills', 400)));
+      var elites = Math.max(0, Math.min(4, Math.floor(valNum('calc-elites', 4))));
+      var extra = Math.max(0, Math.floor(valNum('calc-extra', 0)));
+      var lvl = Math.max(1, Math.floor(valNum('calc-level', 20)));
       var winEl = document.getElementById('calc-win');
       var won = winEl && winEl.value === 'yes';
 
-      var mult = (eHp + bHp + dmg + spd + horde) / 5;
-      var basePts = (secs * 2) + ((kills * 10) / horde) + (elites * 500) + (extra * 250) + (Math.max(0, lvl - 1) * 50) + (won ? 3000 : 0);
-      var total = Math.floor(basePts * mult);
+      /* Exact integer/rational math (0.5-step multipliers doubled to integers) to avoid IEEE-754 floor-off-by-1 */
+      var e2 = Math.round(eHp * 2);
+      var b2 = Math.round(bHp * 2);
+      var d2 = Math.round(dmg * 2);
+      var s2 = Math.round(spd * 2);
+      var h2 = Math.max(2, Math.round(horde * 2));
+      var multSum2 = e2 + b2 + d2 + s2 + h2; /* exact multiplier = multSum2 / 10 */
+      var mult = multSum2 / 10;
+
+      var fixedPts = (secs * 2) + (elites * 500) + (extra * 250) + (Math.max(0, lvl - 1) * 50) + (won ? 3000 : 0);
+      var baseNum = (BigInt(fixedPts) * BigInt(h2)) + (BigInt(kills) * 20n);
+      var baseDen = BigInt(h2);
+      var baseFloor = Number(baseNum / baseDen);
+      var total = Number((baseNum * BigInt(multSum2)) / (baseDen * 10n));
 
       /* Meta levels from 0 XP: Lv2=2000, Lv3=2500, Lv4=3000... */
       var rem = total;
@@ -231,7 +242,7 @@
       var outTotal = document.getElementById('out-total');
       var outMeta = document.getElementById('out-meta');
       if (outMult) outMult.textContent = mult.toFixed(2) + 'x';
-      if (outBase) outBase.textContent = Math.floor(basePts).toLocaleString('en-US');
+      if (outBase) outBase.textContent = baseFloor.toLocaleString('en-US');
       if (outTotal) outTotal.textContent = total.toLocaleString('en-US') + ' pts';
       if (outMeta) outMeta.textContent = '+' + metaUps + ' Unlock Pts (fresh save)';
     }
