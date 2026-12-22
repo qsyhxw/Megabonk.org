@@ -304,17 +304,18 @@ def update_maps():
     if 'id="imperial-shipyard"' in html:
         return
 
-    # Update Free Update 1 rescues on Desert Wasteland & Gnarlwood
-    html = html.replace(
-        '<td><strong>Desert Wasteland</strong></td><td>Unlock \'Eavy Metal mode on any stage</td><td>Norn Emissary</td><td>—</td><td>Auspex</td>',
-        '<td><strong>Desert Wasteland</strong></td><td>Unlock \'Eavy Metal mode on any stage</td><td>Norn Emissary</td><td>Brother Vesparin (Free Update 1)</td><td>Auspex</td>',
-        1,
-    )
-    html = html.replace(
-        '<td><strong>Gnarlwood</strong></td><td>Unlock \'Eavy Metal mode on any stage</td><td>Trugg the Troggoth King</td><td>—</td><td>Arcanoscope, Eye of Tzeentch, Amberbone, Glimmering</td>',
-        '<td><strong>Gnarlwood</strong></td><td>Unlock \'Eavy Metal mode on any stage</td><td>Trugg the Troggoth King</td><td>Lugash (Free Update 1)</td><td>Arcanoscope, Eye of Tzeentch, Amberbone, Glimmering</td>',
-        1,
-    )
+    # Update Free Update 1 rescues on Desert Wasteland & Gnarlwood (escape() renders ' as &#x27;)
+    old_dw = '<td><strong>Desert Wasteland</strong></td><td>Unlock &#x27;Eavy Metal mode on any stage</td><td>Norn Emissary</td><td>—</td><td>Auspex</td>'
+    new_dw = '<td><strong>Desert Wasteland</strong></td><td>Unlock &#x27;Eavy Metal mode on any stage</td><td>Norn Emissary</td><td>Brother Vesparin (Free Update 1)</td><td>Auspex</td>'
+    if old_dw not in html:
+        raise RuntimeError('maps: Desert Wasteland row not matched')
+    html = html.replace(old_dw, new_dw, 1)
+
+    old_gn = '<td><strong>Gnarlwood</strong></td><td>Unlock &#x27;Eavy Metal mode on any stage</td><td>Trugg the Troggoth King</td><td>—</td><td>Arcanoscope, Eye of Tzeentch, Amberbone, Glimmering</td>'
+    new_gn = '<td><strong>Gnarlwood</strong></td><td>Unlock &#x27;Eavy Metal mode on any stage</td><td>Trugg the Troggoth King</td><td>Lugash (Free Update 1)</td><td>Arcanoscope, Eye of Tzeentch, Amberbone, Glimmering</td>'
+    if old_gn not in html:
+        raise RuntimeError('maps: Gnarlwood row not matched')
+    html = html.replace(old_gn, new_gn, 1)
 
     shipyard_sec = (
         '<section id="imperial-shipyard"><h2>Imperial Shipyard map guide: how to survive &amp; hit Level 60</h2>'
