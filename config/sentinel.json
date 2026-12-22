@@ -1157,6 +1157,49 @@
         "data/darktide-sister-pages.json",
         "scripts/build_darktide_sister.py"
       ]
+    },
+    {
+      "id": "hyrule-survivors-gamebanana",
+      "name": "Hyrule Survivors (The Light Between Ages V4) GameBanana official updates",
+      "type": "json",
+      "url": "https://gamebanana.com/apiv11/Mod/743269/Updates?_nPage=1&_nPerpage=3",
+      "fields": [
+        "_aRecords.0._idRow",
+        "_aRecords.0._sVersion",
+        "_aRecords.0._sName"
+      ],
+      "monotonic_fields": [
+        "_aRecords.0._idRow",
+        "_aRecords.0._sVersion"
+      ],
+      "note": "Notify only (HS-S1). Tracks Hyraald's official GameBanana update releases for The Light Between Ages [DLC] Hyrule Survivors V4 (mods/743269; GitHub repo raald/hyrule-survivors does not publish Releases/Tags) with monotonic_fields guarding against transient edge rollbacks and zero volatile view/download counters. Read full update notes and repo changes before updating data/hyrule-survivors-data.json and rebuilding /hyrule-survivors/. Never auto-edits pages.",
+      "affected": [
+        "/hyrule-survivors/ (hub version badge, patch highlights & FAQ)",
+        "/hyrule-survivors/install-and-fixes/ (installer packages, platform support & bugfix notes)",
+        "/hyrule-survivors/blueprints-and-carpenter-quests/ (new blueprints, rooms & carpenter quests)",
+        "/hyrule-survivors/temple-of-light-and-main-quest/ (new main quest stages & event flags)",
+        "/hyrule-survivors/maps-and-regions/ (new islands, regions & overworld areas)",
+        "/hyrule-survivors/playable-characters-and-waystone/ (new characters, Waystone & gear changes)",
+        "/hyrule-survivors/about/",
+        "data/hyrule-survivors-data.json",
+        "data/hyrule-survivors-pages.json",
+        "scripts/build_hyrule_survivors.py"
+      ]
+    },
+    {
+      "id": "dawnlight-github-releases",
+      "name": "Dawnlight - Survivors (Dusklight) official GitHub releases",
+      "type": "rss",
+      "url": "https://github.com/BeZide93/dawnlight/releases.atom",
+      "note": "Notify only (HS-S2). Tracks BeZide's official GitHub Releases Atom feed for Dawnlight - Survivors (Twilight Princess / Dusklight), which ships the 20-minute bullet-heaven Hyrule Survivors mode. Read SURVIVORS.md and release notes before updating /hyrule-survivors/dusklight-survivors-mode/ and calculator multipliers. Never auto-edits pages.",
+      "affected": [
+        "/hyrule-survivors/ (hub dual-mod switcher version pill)",
+        "/hyrule-survivors/dusklight-survivors-mode/ (weapons, upgrades, timed elites, HP curves & score calculator)",
+        "/hyrule-survivors/about/",
+        "data/hyrule-survivors-data.json",
+        "assets/hyrule-survivors/tools.js",
+        "scripts/build_hyrule_survivors.py"
+      ]
     }
   ]
 }

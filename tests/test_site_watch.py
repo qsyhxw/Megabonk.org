@@ -267,6 +267,48 @@ class SiteWatchTests(unittest.TestCase):
         self.assertEqual(fp_a, fp_b)
         self.assertEqual(sum_a["chars"], sum_b["chars"])
 
+    def test_hyrule_survivors_gamebanana_monotonic_and_empty_guard(self):
+        cfg = json.loads((Path(__file__).resolve().parents[1] / "config" / "sentinel.json").read_text(encoding="utf-8"))
+        src = next(s for s in cfg["sources"] if s["id"] == "hyrule-survivors-gamebanana")
+        payload_new = json.dumps({
+            "_aRecords": [{"_idRow": 491113, "_sVersion": "4.3.0", "_sName": "Your own Island"}]
+        }).encode("utf-8")
+        payload_old = json.dumps({
+            "_aRecords": [{"_idRow": 490586, "_sVersion": "4.2.0", "_sName": "Sea & desert map updates"}]
+        }).encode("utf-8")
+        with mock.patch.object(site_watch, "http_get", return_value=payload_new):
+            fp_new, sum_new, _ = site_watch.snapshot(src)
+        with mock.patch.object(site_watch, "http_get", return_value=payload_old):
+            _, sum_old, _ = site_watch.snapshot(src)
+        self.assertIn("4.3.0", fp_new)
+        reason = site_watch._is_monotonic_rollback(src, {"summary": sum_new}, sum_old)
+        self.assertIsNotNone(reason)
+        self.assertIn("regressed", reason)
+        with mock.patch.object(site_watch, "http_get", return_value=b'{"_aRecords": []}'):
+            with self.assertRaises((IndexError, site_watch.WatchError)):
+                site_watch.snapshot(src)
+
+    def test_dawnlight_github_releases_rss_and_empty_guard(self):
+        cfg = json.loads((Path(__file__).resolve().parents[1] / "config" / "sentinel.json").read_text(encoding="utf-8"))
+        src = next(s for s in cfg["sources"] if s["id"] == "dawnlight-github-releases")
+        atom = (
+            b'<?xml version="1.0" encoding="UTF-8"?>'
+            b'<feed xmlns="http://www.w3.org/2005/Atom">'
+            b'<entry><id>tag:github.com,2008:Repository/1/v5.4.3</id>'
+            b'<title>v5.4.3</title>'
+            b'<link rel="alternate" href="https://github.com/BeZide93/dawnlight/releases/tag/v5.4.3"/></entry>'
+            b'</feed>'
+        )
+        with mock.patch.object(site_watch, "http_get", return_value=atom):
+            fp, summary, rows = site_watch.snapshot(src)
+        self.assertEqual(fp, "tag:github.com,2008:Repository/1/v5.4.3")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(summary["ids"], ["tag:github.com,2008:Repository/1/v5.4.3"])
+        empty_atom = b'<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom"></feed>'
+        with mock.patch.object(site_watch, "http_get", return_value=empty_atom):
+            with self.assertRaises(site_watch.WatchError):
+                site_watch.snapshot(src)
+
 
 if __name__ == "__main__":
     unittest.main()
