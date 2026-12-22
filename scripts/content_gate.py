@@ -5,6 +5,7 @@ Usage:
   python content_gate.py SITE_ROOT [paths...] [--allow ALLOW.json] [--report-only]
   python content_gate.py --sites PARENT_DIR [--min-sites 2]   (v3.21 cross-site fingerprint report)
   python content_gate.py --theme SITE_ROOT GAME_DIR [GAME_DIR ...] [--report-only]   (v3.22 game theme check)
+  python content_gate.py SITE_ROOT --manifest MANIFEST.json --assets-dir ASSETS_DIR [--report-only]   (v3.43 manifest check)
 
 - SITE_ROOT: project root (public files live here).
 - paths: optional list of HTML files (relative to SITE_ROOT) to check; default = all
@@ -15,6 +16,7 @@ Usage:
 
 Exit code 1 when any checked page has a BLOCK finding.
 """
+import hashlib
 import json
 import re
 import sys
@@ -241,8 +243,76 @@ def theme_check(root, games, report_only=False):
     return 0 if report_only or not blocks else 1
 
 
+def manifest_check(root, manifest_path, assets_dir, report_only=False):
+    """Verify active media-manifest.json entries match disk image files (0 symmetric diff + SHA-256 + origin_url, v3.43)."""
+    root = Path(root).resolve()
+    mpath = Path(manifest_path).resolve()
+    adir = (root / assets_dir).resolve() if not Path(assets_dir).is_absolute() else Path(assets_dir).resolve()
+    raw = json.loads(mpath.read_text(encoding="utf-8"))
+    entries = raw if isinstance(raw, list) else raw.get("files", raw.get("items", []))
+    blocks = 0
+    warns = 0
+
+    active = {}
+    for e in entries:
+        if e.get("status", "active") != "active":
+            continue
+        f_rel = str(e.get("file", "")).lstrip("/")
+        if f_rel:
+            active[f_rel] = e
+
+    exts = {".webp", ".png", ".jpg", ".jpeg"}
+    disk = {}
+    if adir.exists():
+        for p in sorted(adir.rglob("*")):
+            if p.is_file() and p.suffix.lower() in exts:
+                disk[p.relative_to(root).as_posix()] = p
+
+    for f_rel in sorted(set(disk) - set(active)):
+        blocks += 1
+        print(f"  BLOCK: disk image missing from active manifest: /{f_rel}")
+    for f_rel in sorted(set(active) - set(disk)):
+        blocks += 1
+        print(f"  BLOCK: active manifest entry missing on disk: /{f_rel}")
+
+    for f_rel in sorted(set(disk) & set(active)):
+        e = active[f_rel]
+        p = disk[f_rel]
+        want_sha = e.get("sha256")
+        if want_sha:
+            got_sha = hashlib.sha256(p.read_bytes()).hexdigest()
+            if got_sha != want_sha:
+                blocks += 1
+                print(f"  BLOCK: sha256 mismatch for /{f_rel} (manifest={want_sha[:12]} disk={got_sha[:12]})")
+        else:
+            warns += 1
+            print(f"  WARN: missing sha256 in manifest for /{f_rel}")
+        if not e.get("origin_url") and not e.get("derived_from"):
+            warns += 1
+            print(f"  WARN: missing origin_url/derived_from in manifest for /{f_rel}")
+
+    print(f"\nmanifest check: {len(disk)} disk images, {len(active)} active entries; {blocks} BLOCK, {warns} WARN")
+    return 0 if report_only or blocks == 0 else 1
+
+
 def main():
     args = [a for a in sys.argv[1:]]
+    if "--manifest" in args:
+        i = args.index("--manifest")
+        mpath = args[i + 1]
+        del args[i:i + 2]
+        if "--assets-dir" not in args:
+            print("usage: content_gate.py <root> --manifest <manifest.json> --assets-dir <rel-or-abs-dir>")
+            sys.exit(2)
+        j = args.index("--assets-dir")
+        adir = args[j + 1]
+        del args[j:j + 2]
+        report_only = "--report-only" in args
+        rest = [a for a in args if not a.startswith("--")]
+        if not rest:
+            print("usage: content_gate.py <root> --manifest <manifest.json> --assets-dir <rel-or-abs-dir>")
+            sys.exit(2)
+        sys.exit(manifest_check(rest[0], mpath, adir, report_only))
     if "--theme" in args:
         rest = [a for a in args if not a.startswith("--")]
         sys.exit(theme_check(rest[0], rest[1:], "--report-only" in args))
