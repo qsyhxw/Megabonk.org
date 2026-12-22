@@ -1,0 +1,759 @@
+{
+  "updated": "2026-12-22",
+  "updated_display": "December 22, 2026",
+  "oot_mod": {
+    "title": "The Light Between Ages [DLC] (Hyrule Survivors V4)",
+    "short_title": "Hyrule Survivors / The Light Between Ages",
+    "version": "4.2.0",
+    "release_date": "2026-12-20",
+    "first_release": "2026-11-20",
+    "author": "Hyraald",
+    "base_game": "The Legend of Zelda: Ocarina of Time (Switch 2 / OOTNS2)",
+    "license": "GPL-3.0-only",
+    "gamebanana_url": "https://gamebanana.com/mods/743269",
+    "github_url": "https://github.com/raald/hyrule-survivors",
+    "stats": {
+      "views": 22351,
+      "downloads": 10405,
+      "posts": 247,
+      "likes": 59
+    }
+  },
+  "dusklight_mod": {
+    "title": "Dawnlight - Survivors (Hyrule Survivors Mode)",
+    "version": "5.4.3",
+    "release_date": "2026-12-20",
+    "author": "BeZide",
+    "base_game": "The Legend of Zelda: Twilight Princess (Dusklight)",
+    "twilit_url": "https://twilitrealm.dev/mods/dev.bezide.dawnlight/",
+    "github_url": "https://github.com/BeZide93/dawnlight",
+    "downloads": 85115
+  },
+  "disambiguation": [
+    {
+      "id": "oot-dlc",
+      "name": "The Light Between Ages [DLC] (formerly Hyrule Survivors)",
+      "author": "Hyraald",
+      "base_game": "Ocarina of Time (Switch 2 / Longshot / Fritchii)",
+      "genre": "Story expansion DLC, 5 new regions, Temple of Light dungeon, playable Sheik & Zelda",
+      "version": "v4.2.0 (Dec 20, 2026)",
+      "start_href": "/hyrule-survivors/install-and-fixes/",
+      "start_label": "Install & Play V4.2.0"
+    },
+    {
+      "id": "tp-dusklight",
+      "name": "Hyrule Survivors Mode (inside Dawnlight)",
+      "author": "BeZide",
+      "base_game": "Twilight Princess (Dusklight PC & Mobile port)",
+      "genre": "20-minute Vampire Survivors-style bullet-heaven roguelite arena mode",
+      "version": "v5.4.3 (Dec 20, 2026)",
+      "start_href": "/hyrule-survivors/dusklight-survivors-mode/",
+      "start_label": "Dusklight Survivors Guide"
+    }
+  ],
+  "latest_updates": [
+    {
+      "version": "v4.2.0",
+      "date": "2026-12-20",
+      "title": "Sea & Desert Map Overhaul, Official Region Maps & Strong Tunic Recolors",
+      "summary": "Added Gerudo and Hyrule mountain horizons to Mirage Sea, unlocked a Desert Province to Gerudo Fortress shortcut, added three region maps, gave Cucci a golden comb, and restored vivid Goron/Zora tunics for Sheik and Zelda.",
+      "href": "/hyrule-survivors/maps-and-regions/"
+    },
+    {
+      "version": "v4.1.0",
+      "date": "2026-12-20",
+      "title": "Salt-Water Zora Village & Expanded Mirage Sea Swim Borders",
+      "summary": "Built houses for salt-water Zoras on the sea map, removed invisible climbable barriers, added a new rupee chest, and improved secret character running and jumping.",
+      "href": "/hyrule-survivors/maps-and-regions/"
+    },
+    {
+      "version": "v4.0.1",
+      "date": "2026-12-19",
+      "title": "V4 Rename to The Light Between Ages, 2 New Regions & Split Main/Side Quests",
+      "summary": "Separated the main story from carpenter building quests, added Mirage Sea and Desert Province, reworked the Temple of Light and Castle endings, added Song of Time fast travel, Little Diego in Hyrule Castle, and a new playable character.",
+      "href": "/hyrule-survivors/temple-of-light-and-main-quest/"
+    },
+    {
+      "version": "v5.4.3",
+      "date": "2026-12-20",
+      "title": "Dawnlight - Survivors (Dusklight TP) Latest Build",
+      "summary": "BeZide updated Dawnlight (containing the 20-minute Twilight Princess Hyrule Survivors bullet-heaven mode) to v5.4.3 across all 5 arenas, 23 permanent talents, and 7 Legendary weapon powers.",
+      "href": "/hyrule-survivors/dusklight-survivors-mode/"
+    }
+  ],
+  "install_packages": [
+    {
+      "id": "win-python",
+      "platform": "Windows (Recommended)",
+      "loader": "Longshot 4+ / Fritchii / Emulators",
+      "file": "hyrulesurvivors-420-python-win-install.zip",
+      "version": "4.2.0",
+      "status": "Recommended (avoids Defender EXE flags)",
+      "time_space": "5-10 min build, ~25 GB temp space if extracting .nup",
+      "command": "Double-click Install for Longshot.cmd or Install for Emulators.cmd (or powershell.exe -NoProfile -ExecutionPolicy Bypass -File \".\\install-scripts\\install-win.ps1\")",
+      "notes": "Uses 64-bit Python 3.12 or 3.13 in a temporary virtual environment. Automatic mode installs directly into your Longshot profile; Manual mode outputs HyruleSurvivors-mod."
+    },
+    {
+      "id": "win-exe",
+      "platform": "Windows x64",
+      "loader": "Longshot 3.1.1 / 4.0 / 4.1 / LongshotVR / Fritchii",
+      "file": "hyrulesurvivors-420-windows-setupexe.zip",
+      "version": "4.2.0",
+      "status": "Verified (unsigned EXE; Defender may flag)",
+      "time_space": "5-10 min build, ~25 GB temp space for .nup extraction",
+      "command": "Place EXE beside your *.nup and LongshotLauncher-data folder, run EXE, click Build & install (or use Manual tab for extracted RomFS).",
+      "notes": "Unsigned binary bundled with Python. If Windows Security blocks it, switch to the Python ZIP variant or compile locally from GitHub with py -3.11 installers/build_windows.py."
+    },
+    {
+      "id": "linux-appimage",
+      "platform": "Linux x86-64 / Steam Deck",
+      "loader": "Extracted RomFS + Emulator / CLI",
+      "file": "hyrulesurvivors-420-installappimage.zip",
+      "version": "4.2.0",
+      "status": "Experimental (author-marked unverified on Linux)",
+      "time_space": "5-10 min build from extracted RomFS",
+      "command": "python -m pip install -r requirements.txt && python install.py --romfs \"/path/to/romfs\" --mods \"/path/to/mods\" --create-mods",
+      "notes": "If the AppImage fails on Steam Deck or Linux, extract your game RomFS first and run the cross-platform Python CLI in a Python 3.12/3.13 venv."
+    },
+    {
+      "id": "mac-app",
+      "platform": "macOS (Apple Silicon / Intel)",
+      "loader": "Extracted RomFS + CLI",
+      "file": "hyrulesurvivors-232-setup-mac.zip (older package) / CLI for v4.2.0",
+      "version": "2.3.2 (.app) / 4.2.0 (CLI)",
+      "status": "Older prebuilt app; use Python CLI for v4.2.0",
+      "time_space": "5-10 min build from extracted RomFS",
+      "command": "python3.13 installers/build_macos.py (or run install.py inside Python 3.12/3.13 venv against extracted RomFS)",
+      "notes": "GameBanana's prebuilt Mac .app remains on v2.3.2. To play v4.2.0 on macOS, dump your Product.111 RomFS and run install.py from source or the Python ZIP."
+    },
+    {
+      "id": "lsmod-native",
+      "platform": "Advanced / Mod Builders",
+      "loader": "Longshot Nightly 1539+ (.lsmod)",
+      "file": "dist/hyraald.hyrulesurvivors_4.2.0.lsmod (self-built)",
+      "version": "4.2.0",
+      "status": "Requires Nightly 1539+ (not Stable 4.1.0)",
+      "time_space": "Builds alias + .lspatch archive from unmodified RomFS",
+      "command": "python installers/build_longshot.py --romfs \"/path/to/romfs\" --longshot-builder \"/path/to/longshot-builder\"",
+      "notes": "Longshot Stable 4.1.0 lacks content aliases and asset patches. Disable any local/hyrulesurvivors install before importing a built .lsmod."
+    }
+  ],
+  "install_fixes": [
+    {
+      "symptom": "Windows Defender blocks or deletes HylianSurvivors-Setup.exe",
+      "cause": "The Windows EXE is unsigned and bundles an embedded Python build runner.",
+      "fix": "Use hyrulesurvivors-420-python-win-install.zip with Install for Longshot.cmd or Install for Emulators.cmd instead. Alternatively, clone raald/hyrule-survivors and build the EXE locally with py -3.11 installers/build_windows.py."
+    },
+    {
+      "symptom": "\"No readable *ocarina*.nup was found\" or \"LongshotLauncher-data was not found\"",
+      "cause": "Installer was launched from inside the profiles/mods subfolder instead of beside the main Longshot data folder and .nup image.",
+      "fix": "Close Longshot Launcher completely. Place the installer folder directly beside both your *.nup file and LongshotLauncher-data (or Longshot/data), or switch to Manual mode and browse directly to your dumped romfs folder."
+    },
+    {
+      "symptom": "Infinite loading screen or crash when entering Kakariko, Gerudo Valley, or Lake Hylia",
+      "cause": "Multiple Hyrule Survivors folders in mods/, incomplete RomFS dump, or conflicting overhaul mods editing GameDataList or Banc maps.",
+      "fix": "Keep only one local~hyrulesurvivors (or HylianSurvivors) folder inside mods/, disable conflicting map/weather mods, and rebuild from a clean unmodified Product.111 RomFS containing Pack, RSDB, Event, and Land_HrlCity_PotsRoom."
+    },
+    {
+      "symptom": "Python version mismatch or missing dependencies during script install",
+      "cause": "An older Python (3.10 or below) or broken system PATH is picked up instead of 64-bit Python 3.12 or 3.13.",
+      "fix": "Create a clean 64-bit Python 3.12 or 3.13 virtual environment, run python -m pip install -r requirements.txt inside install-scripts, then execute install.py --romfs ... --output-dir ... --output-name HyruleSurvivors-mod."
+    },
+    {
+      "symptom": "Upgrading from V2/V3 to V4.2.0 breaks old story triggers or skips new endings",
+      "cause": "V4 overhauled the Temple of Light finale, Mirage Sea handoff, and Inside Hyrule Castle ending.",
+      "fix": "Remove old Hyrule Survivors folders before installing v4.2.0. In-game, interact with the knife in Impa's house in Kakariko and pick Restart Light Temple (use Next Floor on floor medallions to skip cleared floors and replay the new V4 finale)."
+    },
+    {
+      "symptom": "Steam Deck or Fritchii reports \"no mod found\" after extracting the ZIP",
+      "cause": "The downloaded GameBanana ZIP is an installer/generator, not a ready-to-drop mod overlay.",
+      "fix": "Do not drop the installer ZIP into your mod manager. Dump your game's RomFS first, run the builder (Windows EXE Manual tab, Install for Emulators.cmd, or install.py) to generate the actual HylianSurvivors / HyruleSurvivors-mod folder, then import that output folder."
+    }
+  ],
+  "farore_waypoints": [
+    {
+      "id": "wp-well",
+      "name": "Bottom of the Well Waypoint",
+      "quest": "Hylian Hillside Homes (Saburo)",
+      "site": "Kakariko",
+      "era_find": "Child (via Kakariko Forest Seal)",
+      "location": "Forest Temple — Room 15 (golden-tiled chest)",
+      "unlocks": "Lets Adult Link warp into Bottom of the Well via Farore's Wind",
+      "icon": "/assets/hyrule-survivors/icons/blueprint-waypoint.webp"
+    },
+    {
+      "id": "wp-shadow",
+      "name": "Shadow Temple Waypoint",
+      "quest": "Hylian Hillside Homes (Saburo)",
+      "site": "Kakariko",
+      "era_find": "Child (via Kakariko Forest Seal)",
+      "location": "Forest Temple — Room 23 (golden-tiled chest)",
+      "unlocks": "Lets Child & Adult Link reach Shadow Temple Room 20 for Blueprint A",
+      "icon": "/assets/hyrule-survivors/icons/bp-shadow.webp"
+    },
+    {
+      "id": "wp-spirit",
+      "name": "Spirit Temple Waypoint",
+      "quest": "Hylian Lakeside Homes (Jiro)",
+      "site": "Lake Hylia",
+      "era_find": "Child (via Lake Hylia Spirit Seal)",
+      "location": "Gerudo Valley (Child) — reachable via Gerudo archery route",
+      "unlocks": "Lets Child Link enter Spirit Temple right side (Room 7) for Blueprint C",
+      "icon": "/assets/hyrule-survivors/icons/bp-gerudo.webp"
+    },
+    {
+      "id": "wp-deku",
+      "name": "Inside the Deku Tree Waypoint",
+      "quest": "Hylian Lakeside Homes (Jiro)",
+      "site": "Lake Hylia",
+      "era_find": "Adult (after Gerudo Pass)",
+      "location": "Gerudo Fortress (Adult) — upper fortress chest",
+      "unlocks": "Lets Adult Link enter Inside the Deku Tree (Room 3) for Blueprint D",
+      "icon": "/assets/hyrule-survivors/icons/bp-lake.webp"
+    },
+    {
+      "id": "wp-fire",
+      "name": "Fire Temple Waypoint",
+      "quest": "Hylian Hillside Homes — Final Stage (Saburo)",
+      "site": "Kakariko",
+      "era_find": "Adult (after handing in Blueprints A & B)",
+      "location": "Locked chest right beside Saburo in Adult Kakariko (Saburo hands you the key)",
+      "unlocks": "Lets Child Link warp to Fire Temple Room 5 to climb the scarecrow lift for Blueprint E",
+      "icon": "/assets/hyrule-survivors/icons/bp-kakariko.webp"
+    }
+  ],
+  "blueprints": [
+    {
+      "id": "bp-a",
+      "code": "Blueprint A",
+      "project": "Kakariko Access & Walkways",
+      "carpenter": "Saburo (Kakariko Village)",
+      "site": "Kakariko",
+      "age": "Child",
+      "location": "Shadow Temple — Room 20 (via Shadow Temple Farore's Wind waypoint)",
+      "prereq": "Gerudo Pass + Shadow Temple Farore's Wind upgrade",
+      "reward": "Builds upper Kakariko walkways and access structures (pay 500 Rupees for instant build or reload area).",
+      "icon": "/assets/hyrule-survivors/icons/bp-shadow.webp"
+    },
+    {
+      "id": "bp-b",
+      "code": "Blueprint B",
+      "project": "Kakariko Hillside Houses",
+      "carpenter": "Saburo (Kakariko Village)",
+      "site": "Kakariko",
+      "age": "Adult",
+      "location": "Adult Kakariko Village — elevated market row behind the windmill",
+      "prereq": "Gerudo Pass + Saburo side quest started",
+      "reward": "Constructs the rebuilt Hillside Homes and populates Adult Kakariko with new settlers.",
+      "icon": "/assets/hyrule-survivors/icons/bp-kakariko.webp"
+    },
+    {
+      "id": "bp-e",
+      "code": "Blueprint E",
+      "project": "Kakariko Drain & Well Restoration",
+      "carpenter": "Saburo (Kakariko Village)",
+      "site": "Kakariko",
+      "age": "Child",
+      "location": "Fire Temple — Room 8 highest platform (use Fire Temple waypoint as Child, take the scarecrow lift, climb both ladders fast against heat)",
+      "prereq": "Hand in Blueprints A & B to Saburo, take his key, open chest beside him for Fire Temple waypoint",
+      "reward": "Repairs Kakariko's dry drain, restores village water flow and intact well fountain, and completes Hylian Hillside Homes.",
+      "icon": "/assets/hyrule-survivors/icons/blueprint-waypoint.webp"
+    },
+    {
+      "id": "bp-c",
+      "code": "Blueprint C",
+      "project": "Lake Hylia Lab & Sunrise Housing",
+      "carpenter": "Jiro (Lake Hylia)",
+      "site": "Lake Hylia",
+      "age": "Child",
+      "location": "Spirit Temple — Room 7 (right side, via Spirit Temple Farore's Wind waypoint)",
+      "prereq": "Gerudo Pass + Spirit Temple Farore's Wind upgrade",
+      "reward": "Builds Lake Hylia lakeside housing and expands camp encounters as you clear Fire, Water, and Spirit medallions.",
+      "icon": "/assets/hyrule-survivors/icons/bp-gerudo.webp"
+    },
+    {
+      "id": "bp-d",
+      "code": "Blueprint D",
+      "project": "Lake Hylia Fishing Pond & Community Hall",
+      "carpenter": "Jiro (Lake Hylia)",
+      "site": "Lake Hylia",
+      "age": "Adult",
+      "location": "Inside the Deku Tree — Room 3 (via Deku Tree Farore's Wind waypoint)",
+      "prereq": "Gerudo Pass + Deku Tree Farore's Wind upgrade",
+      "reward": "Builds the enterable Lake Hylia Community Hall and lakeside pond housing with NPC evening routines.",
+      "icon": "/assets/hyrule-survivors/icons/bp-lake.webp"
+    },
+    {
+      "id": "bp-f",
+      "code": "Blueprint F",
+      "project": "Lake Hylia Bridges to Mirage Sea",
+      "carpenter": "Jiro (Lake Hylia)",
+      "site": "Lake Hylia",
+      "age": "Adult",
+      "location": "Locked chest right beside Jiro's seat at Lake Hylia (unlock with the Lakeside Chest Small Key)",
+      "prereq": "Gerudo Pass + MirageSea_LakesideKey Small Key",
+      "reward": "Constructs the two lakeside bridges connecting Lake Hylia directly to the Mirage Sea region.",
+      "icon": "/assets/hyrule-survivors/icons/bp-mirage.webp"
+    }
+  ],
+  "main_quest_acts": [
+    {
+      "id": "act-1",
+      "act": "Part I — The Heroes' Call",
+      "start": "Adult Link enters the new door behind the Kakariko Windmill (Light Arrows required to open the portal).",
+      "steps": "Speak to all six translucent Sage spirits in Kakariko Gardens to reveal the courtyard Triforce, shoot the Triforce with a Light Arrow, then step through to enter the 6-floor Temple of Light.",
+      "note": "In V4, you can play the entire main story without completing any carpenter housing quests."
+    },
+    {
+      "id": "act-2",
+      "act": "Part II — The Princess's Plan",
+      "start": "After the Temple of Light finale rescues Link to Mirage Sea, accept Sheik taking over and speak to Impa near the shelter tent.",
+      "steps": "Cleanse three Great Fairy Fountains as Sheik: (1) Zora's Fountain — 5 Freezards in a semicircle, (2) Desert Colossus — Black Iron Knuckle, (3) Death Mountain Summit — 4 initial + 3 reinforcement Wallmasters. Return to Impa and rest in the tent bed to play 4 days inside Hyrule Castle as Princess Zelda.",
+      "note": "Sheik can equip Link's Goron Tunic (heat protection) and Zora Tunic (underwater breathing) without switching back to Link."
+    },
+    {
+      "id": "act-3",
+      "act": "Part III — The Heroes' Call Finale",
+      "start": "After completing The Princess's Plan, play the Song of Time to return to the shelter at Mirage Sea.",
+      "steps": "Reunite Link and Zelda beside the tent (as Link speak to Zelda; as Sheik speak to Link and pick Continue the Mission). Enter Desert Province for the reworked V4 final duel against Ganondorf and strike him with a Light Arrow while suspended above the Triforce.",
+      "note": "Returning V2/V3 saves can interact with the knife in Impa's house in Kakariko and choose Restart Light Temple to experience the new V4 story, using Next Floor to skip already-cleared temple basements."
+    }
+  ],
+  "temple_floors": [
+    {
+      "id": "floor-1",
+      "floor": "Floor 1",
+      "theme": "Entrance & Gerudo Memories",
+      "enemies": "Poe Sisters Beth & Amy + Phantom Ganon encounter",
+      "child_false": "Gerudo 005 (Child): \"The captain set a horse aside for you. She said you'd earned a turn at the archery range.\"",
+      "adult_false": "Gerudo 007 with spear (Adult): \"Nabooru made it out safely. She's waiting at the Colossus. I'll take you straight to her.\"",
+      "key_mechanic": "Open both entrance chests first to add Change Age (zero magic cost) and Sage's Help to Nayru's Love, then speak to Sheik before using the floor travel medallion."
+    },
+    {
+      "id": "floor-2",
+      "floor": "Floor 2",
+      "theme": "Zora Domain Memories",
+      "enemies": "Jabu-Jabu Green Tentacle (takes damage ONLY from Boomerang)",
+      "child_false": "King Zora (Child): \"Ruto is safe, lad. She came home all on her own. You won't have to go inside Lord Jabu-Jabu.\"",
+      "adult_false": "Zora 005 (Adult): \"You made it back in time. The Domain never froze, and Ruto is waiting with Lord Jabu-Jabu.\"",
+      "key_mechanic": "Use Nayru's Love -> Change Age to become Child Link and defeat the Green Tentacle with the Boomerang (all other weapon damage rates are set to 0 in source)."
+    },
+    {
+      "id": "floor-3",
+      "floor": "Floor 3",
+      "theme": "Goron City Memories",
+      "enemies": "West Dinolfos, Lizalfos, and East Dinolfos",
+      "child_false": "Goron Shopkeeper (Child): \"Go on, little brother. Take some Deku sticks for the cavern. Big Brother said they're on him.\"",
+      "adult_false": "Goron 005 (Adult): \"Darunia came back from the temple with everyone. He saved you a place by the fire, Brother.\"",
+      "key_mechanic": "Expose both the Child and Adult false memories (select Expose the false memory) to unlock the floor switches, then use Sage's Help to hold one switch while stepping on the other."
+    },
+    {
+      "id": "floor-4",
+      "floor": "Floor 4",
+      "theme": "Kokiri Forest Memories",
+      "enemies": "Stalfos + West Blue Bubble + East Blue Bubble",
+      "child_false": "Deku Tree Sprout (Child): \"I sprouted the very day you left the forest. The Kokiri watched me grow for seven years.\"",
+      "adult_false": "Mido (Adult): \"I always knew it was you, Link. I always knew you were destined for great things.\"",
+      "key_mechanic": "Speak to the Kokiri witnesses and Skull Kid across both ages, expose Mido (Adult) and Deku Sprout (Child), and charge the Kokiri reflection receiver."
+    },
+    {
+      "id": "floor-5",
+      "floor": "Floor 5",
+      "theme": "Mirror Circuit & Sage Beam Relay",
+      "enemies": "Floor encounters + Capstan Mirror & Solar Switch relay",
+      "child_false": "No witness false-memory pair on this basement; focus on mirror alignment and floor plates.",
+      "adult_false": "No witness false-memory pair on this basement; focus on mirror alignment and floor plates.",
+      "key_mechanic": "Rotate the Capstan Mirrors to route light shafts into the Solar Switch receivers, using Nayru's Love -> Sage's Help when a switch must be held or a beam needs blocking."
+    },
+    {
+      "id": "floor-6",
+      "floor": "Floor 6",
+      "theme": "Stalchildren Gauntlet & Dual-Beam Finale",
+      "enemies": "16 Stalchildren (10 initial + 6 reinforcements, locked above ground)",
+      "child_false": "Clear all 16 Stalchildren first (they cannot burrow underground in this custom arena).",
+      "adult_false": "Enter the downstairs side room with two light beams, switch to Adult Link via Nayru's Love, and align the Mirror Shield reflection.",
+      "key_mechanic": "Defeating all 16 Stalchildren and completing the side-room light reflection charges the final hatch toward the Sacred Realm and V4 Mirage Sea transition. If a room ever glitches, use the small corner teleport by the entrance."
+    }
+  ],
+  "regions_and_maps": [
+    {
+      "id": "reg-castle",
+      "name": "Inside Hyrule Castle",
+      "map_img": "/assets/hyrule-survivors/frames/map-hyrule-castle-1280.webp",
+      "access": "Played across 4 story days during The Princess's Plan (rest in Impa's tent bed) and revisitable in the past as Zelda outside the quest.",
+      "landmarks": "Chamber, Library, Throne Room, Castle Grounds exit, Feast Hall, Storage, and Kitchen.",
+      "secrets": "Find little Diego on all 4 days (added in v4.0.1); Day 4 Feast loops custom music; use the bed menu to travel between Kakariko and Day 4."
+    },
+    {
+      "id": "reg-mirage-sea",
+      "name": "Mirage Sea",
+      "map_img": "/assets/hyrule-survivors/frames/map-mirage-sea-1280.webp",
+      "access": "Reached automatically after Temple of Light, by playing the Song of Time anywhere once unlocked, or via the Lake Hylia bridges (Blueprint F).",
+      "landmarks": "Lake Hylia bridge entrance, Sea Zora Village (v4.1.0), Sheik & Impa's Tent, Rug'n'Soar Cucci minigame island, and northern pass to Desert Province.",
+      "secrets": "Expanded swim borders and salt-water Zora houses (v4.1.0), rupee chest, Gerudo/Hyrule mountain horizons (v4.2.0), and Cucci chicken flight minigame."
+    },
+    {
+      "id": "reg-desert",
+      "name": "Desert Province",
+      "map_img": "/assets/hyrule-survivors/frames/map-desert-province-1280.webp",
+      "access": "North from Mirage Sea, or via the Gerudo Fortress region shortcut unlocked after visiting once (v4.2.0).",
+      "landmarks": "Mirage Sea southern entry, Central Triangular Seal Arena (V4 final battle), Shortcut Carpet, and Mirage Desert northern border.",
+      "secrets": "Remains permanently explorable after striking Ganondorf with the final Light Arrow while the six Sages maintain the seal."
+    }
+  ],
+  "optional_bosses": [
+    {
+      "name": "King Dodongo (Gerudo Range)",
+      "location": "Gerudo Fortress Horseback Archery Range (Child/Adult quest route)",
+      "notes": "Rolls across the archery range while the Gerudo host comments; uses bomb flowers and native roll mechanics."
+    },
+    {
+      "name": "Dark Link (Bottom of the Well)",
+      "location": "Bottom of the Well basement (via Farore's Wind Well waypoint as Adult)",
+      "notes": "Guarded by the Well Barricade in the drained basin; tracks separate defeat flag HousingEncounter_WellDarkLinkDefeated."
+    },
+    {
+      "name": "Big Octo (3x HP)",
+      "location": "Optional water/dungeon encounter",
+      "notes": "Configured with 3x base health multiplier (OCTO_HEALTH_MULTIPLIER = 3) in source encounters.py."
+    },
+    {
+      "name": "Poe Sister Joelle",
+      "location": "Spirit Temple (Mirror Room 18)",
+      "notes": "Custom dialogue upon defeat where Joelle complains about the dry air and retreats to join her sisters in the Forest Temple."
+    },
+    {
+      "name": "Poe Sister Meg",
+      "location": "Forest Temple (duplicate spawn fixed in v2.3.5)",
+      "notes": "Triggers custom MegDefeat dialogue hinting at the sisters' trick in the Temple of Light."
+    },
+    {
+      "name": "Volvagia",
+      "location": "Optional Fire/Housing encounter",
+      "notes": "Part of the 6 optional boss encounters added in v0.7 alongside the Temple of Light's completely new custom finale boss."
+    }
+  ],
+  "cross_age_access": [
+    {
+      "age": "Child Link",
+      "destinations": "Forest Temple & Gerudo Fortress (via Kakariko/Lake teleport pedestals), Spirit Temple right side & Fire Temple (via Farore's Wind upgrades)"
+    },
+    {
+      "age": "Adult Link",
+      "destinations": "Bottom of the Well & Inside the Deku Tree (via Farore's Wind upgrades)"
+    },
+    {
+      "age": "Any Unlocked Era",
+      "destinations": "Scarecrow's Song warps to Lake Hylia scarecrow field (spawning Epona ready to ride); Song of Time warps to Mirage Sea shelter"
+    }
+  ],
+  "characters": [
+    {
+      "id": "char-sheik",
+      "name": "Sheik",
+      "role": "Playable Hero (Adult)",
+      "unlock": "Unlocked upon reaching Adult Kakariko / Kakariko Gardens and Mirage Sea tent handoff.",
+      "combat": "Fast knife attacks (sped up in v2.3.3); Biggoron Sword pickup fixed in v4.0.1.",
+      "gear": "Equips Goron Tunic (purple/vivid recolor restored v4.2.0), Zora Tunic (blue), Lens of Truth, masks, and boots without reverting to Link.",
+      "switch_how": "Speak to Link in Kakariko/Mirage Sea or use the Lake Hylia Fairy Waystone.",
+      "icon": "/assets/hyrule-survivors/icons/playable-sheik.webp"
+    },
+    {
+      "id": "char-adult-zelda",
+      "name": "Princess Zelda (Adult)",
+      "role": "Playable Hero (Adult)",
+      "unlock": "Played during The Princess's Plan inside Hyrule Castle and unlocked for free roam toward the end of the mod.",
+      "combat": "Ranged and melee light magic attacks (v2.3.3); Biggoron Sword wielding fixed in v4.0.1.",
+      "gear": "Supports Goron and Zora recolored dresses (restored on loading and fast travel). Wearing masks or Lens of Truth temporarily switches to Link until removed.",
+      "switch_how": "Use the Lake Hylia Fairy Waystone or Impa's house / castle bed prompt.",
+      "icon": "/assets/hyrule-survivors/icons/char-adult-zelda.webp"
+    },
+    {
+      "id": "char-young-zelda",
+      "name": "Young Zelda (Secret Character)",
+      "role": "Playable Hero (Child)",
+      "unlock": "Find the hidden character unlock at Impa's house / Lake Hylia Waystone after finishing the main DLC story.",
+      "combat": "Triggers garden light-magic visual burst on attack; movement while running and jumping upgraded in v4.1.0.",
+      "gear": "Child-era inventory access; can ride Young Epona and explore past locations including Inside Hyrule Castle.",
+      "switch_how": "Use the Lake Hylia Fairy Waystone after unlocking.",
+      "icon": "/assets/hyrule-survivors/icons/char-young-zelda.webp"
+    },
+    {
+      "id": "char-young-epona",
+      "name": "Young Epona",
+      "role": "Child-Era Mount",
+      "unlock": "Automatically rideable as a child once Adult Link or Sheik has obtained Epona.",
+      "combat": "High-speed child traversal across Hyrule Field, Lake Hylia, and Gerudo Valley.",
+      "gear": "Playing Scarecrow's Song to warp to Lake Hylia automatically places Epona (young or grown) ready to ride.",
+      "switch_how": "Spawn directly at the Lake Hylia Fairy Waystone or via Scarecrow's Song.",
+      "icon": "/assets/hyrule-survivors/icons/char-young-epona.webp"
+    },
+    {
+      "id": "char-cucci",
+      "name": "Cucci (Sightseeing Cucco)",
+      "role": "Super-Jump & Glide Companion",
+      "unlock": "Unlocked at Lake Hylia after clearing the Spirit Temple; pay a small rupee fee to rent.",
+      "combat": "Holding Cucci overhead massively boosts jump height (JUMP_MULTIPLIER = 20, +5m extra lift) for long glides across ledges.",
+      "gear": "Sported a golden comb in v4.2.0 for visibility; follows to Hyrule Field, Kakariko, and Gerudo Valley; perches on Epona's saddle while riding; afraid of water.",
+      "switch_how": "Rent at Lake Hylia shore; also stars in the Mirage Sea Rug'n'Soar minigame.",
+      "icon": "/assets/hyrule-survivors/icons/char-cucci.webp"
+    }
+  ],
+  "dusklight_arenas": [
+    {
+      "id": "arena-darknut",
+      "map": "Darknut Arena",
+      "mult": "1.00x (own curve)",
+      "chests": 3,
+      "pots": "6-10",
+      "elites": "5:00 Giant Lizalfos | 10:00 Giant Helmasaur | 15:00 Dynalfos | 20:00 Darknut",
+      "final_hp": 4600,
+      "icon": "/assets/hyrule-survivors/icons/dl-arena.webp"
+    },
+    {
+      "id": "arena-field",
+      "map": "Hyrule Field",
+      "mult": "1.00x (Field base)",
+      "chests": 18,
+      "pots": "40-72",
+      "elites": "5:00 Giant Bokoblin | 10:00 Bullbo + 2 Riders | 15:00 Aeralfos | 20:00 King Bulblin",
+      "final_hp": 10800,
+      "icon": "/assets/hyrule-survivors/icons/dl-glider.webp"
+    },
+    {
+      "id": "arena-desert",
+      "map": "Gerudo Desert",
+      "mult": "1.10x Field",
+      "chests": 18,
+      "pots": "40-72",
+      "elites": "5:00 Giant Stalhound | 10:00 Stalfos | 15:00 Death Sword | 20:00 Stallord's Head",
+      "final_hp": 11880,
+      "icon": "/assets/hyrule-survivors/icons/bp-gerudo.webp"
+    },
+    {
+      "id": "arena-palace",
+      "map": "Palace of Twilight",
+      "mult": "1.21x Field",
+      "chests": 6,
+      "pots": "12-24",
+      "elites": "5:00 Giant Shadow Beast | 10:00 Twilit Bloat | 15:00 Carrier Kargarok | 20:00 Phantom Zant",
+      "final_hp": 13068,
+      "icon": "/assets/hyrule-survivors/icons/dusklight-mode.webp"
+    },
+    {
+      "id": "arena-castle",
+      "map": "Hyrule Castle Throne Room",
+      "mult": "1.331x Field",
+      "chests": 4,
+      "pots": "8-12",
+      "elites": "5:00 Darknut | 10:00 Darkhammer | 15:00 Puppet Zelda | 20:00 Ganondorf",
+      "final_hp": 14375,
+      "icon": "/assets/hyrule-survivors/icons/dl-arena.webp"
+    }
+  ],
+  "dusklight_weapons": [
+    {
+      "name": "Hero's Bow",
+      "cap": "Rank 30",
+      "legendary": "Bomb Arrow (+50% bow AoE explosion)",
+      "effect": "Auto aimed arrows: 1 arrow (R1-9), 3-arrow 22.5° fan (R10-19), 5-arrow 45° fan (R20-30). Unlocks Fire Arrows and Piercing."
+    },
+    {
+      "name": "Boomerang",
+      "cap": "Rank 30",
+      "legendary": "Hurricane (double size/radius, hits all crossed)",
+      "effect": "Gale throws hopping between enemies; +1 hop every 3 ranks up to 10 hops (11 targets)."
+    },
+    {
+      "name": "Bombs",
+      "cap": "Rank 30",
+      "legendary": "Fire Bomb (10%/s burn for 5s)",
+      "effect": "Auto thrown AoE explosions; radius (170 + 12 x rank) x sqrt(Reach factor)."
+    },
+    {
+      "name": "Ball and Chain",
+      "cap": "Rank 30",
+      "legendary": "Chain Spin (360° shrinking return spiral)",
+      "effect": "Pierces and staggers outward and on return leg; ignores shared enemy iFrames."
+    },
+    {
+      "name": "Master Sword",
+      "cap": "Rank 30",
+      "legendary": "Fire Edge (applies to starting melee too)",
+      "effect": "Boosts sword damage, evolves into Light Sword at Rank 5, unlocks Jump Strike, and adds +1 Lightning Strike damage per 2 levels."
+    },
+    {
+      "name": "Ordon Sword (Dual Wield)",
+      "cap": "Rank 30",
+      "legendary": "Enables Multi Strike (2/3/4 activations)",
+      "effect": "Hits 2/3/4/5 total targets at R1/10/20/30, +2.5% melee speed and +1% melee crit per rank; coexists with Shield."
+    },
+    {
+      "name": "Shield",
+      "cap": "Rank 10",
+      "legendary": "Shockwave (piercing wave on bash)",
+      "effect": "5% block chance per rank (50% cap), evolves to Ordon at 20% and Hylian at 35%; unlocks Shield Attack."
+    },
+    {
+      "name": "Dark Link",
+      "cap": "Rank 30",
+      "legendary": "Dark Aura (10% max HP/s black flames)",
+      "effect": "Starts at 1.3x damage for 5s every 20s; reaches permanent 2x damage at Rank 30."
+    },
+    {
+      "name": "Red Potion",
+      "cap": "4 bottles / R30 heal",
+      "legendary": "Shared single equipment slot",
+      "effect": "Adds filled bottles up to 4 then refills; heals 1 heart base + 0.25 heart per Potion Healing rank (up to 8.5 hearts)."
+    }
+  ],
+  "dusklight_talents": [
+    {"name": "Max Health", "ranks": 5, "effect": "+1 starting heart/rank (up to 8; run cap 20)"},
+    {"name": "Crit Chance", "ranks": 10, "effect": "+1 percentage point base chance/rank before Luck"},
+    {"name": "Sprint", "ranks": 1, "effect": "Unlocks 125% running speed during auto-combat"},
+    {"name": "Sprint Speed", "ranks": 2, "effect": "Requires Sprint: 137.5%, then 150%"},
+    {"name": "Magnet", "ranks": 5, "effect": "+10% pickup range/rank across XP, rupees, hearts, keys"},
+    {"name": "Manual Jump", "ranks": 1, "effect": "Unlocks manual Jump input / touch button"},
+    {"name": "Glider", "ranks": 1, "effect": "Requires Manual Jump: press Jump while airborne"},
+    {"name": "Revali's Gale", "ranks": 1, "effect": "Requires Glider: 1 charge, 120s cooldown"},
+    {"name": "Gale Charges", "ranks": 2, "effect": "Requires Gale: +1 charge/rank (up to 3)"},
+    {"name": "Rerolls", "ranks": 2, "effect": "+1 free reroll/rank/run (up to 3 total)"},
+    {"name": "Banishes", "ranks": 2, "effect": "+1 free banish/rank/run (up to 3 total)"},
+    {"name": "Dodge", "ranks": 5, "effect": "5% to 10% flat dodge chance checked before Shield"},
+    {"name": "Starting Item", "ranks": 1, "effect": "Free 1-of-3 chest weapon pick at 0:00 (no price bump)"},
+    {"name": "Auto Rupees", "ranks": 5, "effect": "1-5 rupees every 5 active seconds"},
+    {"name": "Bonus Damage", "ranks": 10, "effect": "+1 weapon damage/rank before crits and Dark Link"},
+    {"name": "Melee Haste", "ranks": 5, "effect": "+5% normal sword speed/rank (up to +25%)"},
+    {"name": "Crit Damage", "ranks": 5, "effect": "+10 percentage points crit damage/rank (up to +50%)"},
+    {"name": "Legendary Chance", "ranks": 5, "effect": "+0.6 percentage points base Legendary chance/rank (1% to 4%)"},
+    {"name": "Multi Strike", "ranks": 3, "effect": "Requires Dual Wield; sequential Sword/Spin/Wave/Lightning repeats"},
+    {"name": "Lightning Strike", "ranks": 30, "effect": "20% proc on melee hit (+2% per Luck rank, up to 60%)"},
+    {"name": "Life Regen", "ranks": 5, "effect": "Cuts quarter-heart regen timer from 20s down to 15s"},
+    {"name": "Equipment Drop Rate", "ranks": 10, "effect": "+5% boss equipment drop rate/rank (20% to 70%)"},
+    {"name": "Equipment Rarity", "ranks": 10, "effect": "Improves stat rolls on newly dropped boss equipment"}
+  ],
+  "faqs": {
+    "home": [
+      {
+        "q": "Why was Hyrule Survivors renamed to The Light Between Ages?",
+        "a": "Creator Hyraald renamed the Ocarina of Time Switch 2 DLC mod to The Light Between Ages in Version 4 because the expanded main story outgrew the original title and another Twilight Princess mod already used the name Hyrule Survivors.",
+        "link_href": "/hyrule-survivors/temple-of-light-and-main-quest/",
+        "link_label": "Read the V4.2.0 Main Quest & Temple of Light guide"
+      },
+      {
+        "q": "Which Hyrule Survivors mod am I looking for: Ocarina of Time or Dusklight?",
+        "a": "If you want new quests, Kakariko/Lake Hylia building blueprints, Temple of Light, and playable Sheik and Zelda on Ocarina of Time (Switch 2 / Longshot / Fritchii), you want Hyraald's The Light Between Ages V4.2.0. If you want a 20-minute Vampire Survivors-style roguelite arena mode inside Twilight Princess on Dusklight, you want BeZide's Dawnlight v5.4.3.",
+        "link_href": "/hyrule-survivors/dusklight-survivors-mode/",
+        "link_label": "Open the Dusklight Survivors Mode guide"
+      },
+      {
+        "q": "Do I need to finish the carpenter building quests to play the V4 main story?",
+        "a": "No. Starting in Version 4, the main story quests (The Heroes' Call and The Princess's Plan) are completely separated from the Kakariko and Lake Hylia blueprint side quests, so you can play the entire Temple of Light and Mirage Sea arc without building a single house.",
+        "link_href": "/hyrule-survivors/blueprints-and-carpenter-quests/",
+        "link_label": "See all 6 Blueprints & Carpenter Quests"
+      },
+      {
+        "q": "Why does Windows Defender flag the Hyrule Survivors EXE installer?",
+        "a": "The Windows setup executable is unsigned and packages a local Python builder that patches your own RomFS files. Use the official Python ZIP installer (Install for Longshot.cmd or Install for Emulators.cmd) from GameBanana, or build the executable yourself from the GPL-3.0 GitHub source.",
+        "link_href": "/hyrule-survivors/install-and-fixes/",
+        "link_label": "Follow the Defender-safe install steps"
+      },
+      {
+        "q": "How do returning V2 or V3 players switch their save to the new V4 ending?",
+        "a": "Remove old Hyrule Survivors folders, install v4.2.0 cleanly, then inspect the knife inside Impa's house in Kakariko Village and choose Restart Light Temple. You can use Next Floor on the temple medallions to skip previously cleared floors and play the updated V4 finale.",
+        "link_href": "/hyrule-survivors/temple-of-light-and-main-quest/",
+        "link_label": "Check the V4 Temple of Light walkthrough"
+      },
+      {
+        "q": "How do you unlock playable Sheik, Zelda, and Young Epona?",
+        "a": "Sheik unlocks when you reach Adult Kakariko and the Kakariko Gardens or Mirage Sea tent, Adult Zelda becomes playable during The Princess's Plan and after the finale, Young Zelda unlocks as a secret post-DLC character via Impa's house and the Lake Hylia Waystone, and Young Epona unlocks automatically once Adult Link or Sheik obtains Epona.",
+        "link_href": "/hyrule-survivors/playable-characters-and-waystone/",
+        "link_label": "Compare all 5 playable characters & mounts"
+      }
+    ],
+    "install": [
+      {
+        "q": "Do I need to download older Hyrule Survivors updates before installing v4.2.0?",
+        "a": "No. Each v4.2.0 installer builds the complete mod directly from your unmodified Product.111 RomFS. Delete or disable any earlier Hyrule Survivors folder in mods/ so only one local~hyrulesurvivors or HylianSurvivors folder remains."
+      },
+      {
+        "q": "How much free space and build time does the v4.2.0 installer need?",
+        "a": "Building from an already-extracted RomFS takes roughly 5 minutes. If the installer extracts your .nup image automatically, allow about 10 minutes total and at least 25 GB of temporary free disk space on the output drive."
+      },
+      {
+        "q": "Does Hyrule Survivors v4.2.0 work as a direct .lsmod file on Longshot 4.1.0?",
+        "a": "No. Direct .lsmod import requires content aliases and asset patches introduced in Longshot Nightly 1539 or newer; Longshot Stable 4.1.0 lacks both features, so Stable 4.1.0 users should install via the Python ZIP or Windows EXE folder workflow."
+      }
+    ],
+    "blueprints": [
+      {
+        "q": "Why can I not start Saburo's or Jiro's blueprint quests yet?",
+        "a": "Both Hylian Hillside Homes (Saburo in Kakariko) and Hylian Lakeside Homes (Jiro at Lake Hylia) require obtaining the Gerudo Pass first by freeing the carpenters in Gerudo Fortress."
+      },
+      {
+        "q": "How can I spot mod chests easily inside dungeons and villages?",
+        "a": "Since Version 3.0.4, every quest-related blueprint and Farore's Wind waypoint chest stands on top of a small golden tile so you can distinguish it from vanilla chests."
+      },
+      {
+        "q": "Can I finish carpenter buildings without leaving and reloading the area?",
+        "a": "Yes. You can pay 500 Rupees for an instant build, or leave and re-enter the area normally. If a structure bugs out or you want to hide the elevator, water, or half the lakeside houses, step on the reset pedestal uphill to the left of the Kakariko windmill."
+      }
+    ],
+    "temple": [
+      {
+        "q": "Why does the Floor 2 Green Tentacle in Temple of Light take zero sword damage?",
+        "a": "In the mod's encounter parameters, the Floor 2 Jabu-Jabu Green Tentacle has every non-Boomerang damage rate set to zero. Cast Nayru's Love, pick Change Age to become Child Link, and hit it with the Boomerang."
+      },
+      {
+        "q": "What should I do on Floor 6 if the room will not progress?",
+        "a": "Defeat all 16 Stalchildren on the floor (10 initial plus 6 reinforcements), then go to the downstairs side room with the two light beams, switch to Adult Link via Nayru's Love, and reflect the beam with the Mirror Shield."
+      },
+      {
+        "q": "Where are the three Great Fairy Fountains for Sheik in The Princess's Plan?",
+        "a": "Visit Zora's Fountain (5 Freezards), Desert Colossus (Black Iron Knuckle), and Death Mountain Trail's windy summit (7 Wallmasters across two waves). Once all three are cleansed, return to Impa at Mirage Sea and rest in the tent bed."
+      }
+    ],
+    "maps": [
+      {
+        "q": "How do I fast travel back to Mirage Sea without walking from Lake Hylia?",
+        "a": "Play the Song of Time to warp straight to the shelter in Mirage Sea once the region is unlocked. You can also play the Scarecrow's Song when no scarecrow spot is nearby to warp to the Lake Hylia scarecrow field with Epona spawned."
+      },
+      {
+        "q": "How do you unlock the Gerudo Fortress shortcut in Desert Province?",
+        "a": "Added in v4.2.0, Gerudo Fortress is visible in the distance from Desert Province. Travel there once via the desert border to permanently unlock the shortcut between both regions."
+      },
+      {
+        "q": "Where can I find Little Diego inside Hyrule Castle?",
+        "a": "Little Diego was added in v4.0.1 as a 4-day castle family easter egg during The Princess's Plan. Check all castle wings (Chamber, Library, Throne Room, Feast Hall, Storage, and Kitchen) on each of the four days before leaving Day 4."
+      }
+    ],
+    "characters": [
+      {
+        "q": "Why does Sheik stay in Link's outfit preview when changing tunics?",
+        "a": "The equipment menu preview still displays Link, which can be safely ignored. In-game, Sheik keeps her own model with v4.2.0 recolored Goron and Zora tunics and retains full heat and underwater protection without reverting to Link."
+      },
+      {
+        "q": "When does the Lake Hylia Fairy Waystone unlock time travel?",
+        "a": "The Lake Hylia Waystone lets you travel between Child and Adult eras while keeping your currently equipped sword and shield after you clear the Forest Temple. Carrying child equipment into the future also acts as an optional hard-mode challenge."
+      },
+      {
+        "q": "How do you unlock Cucci the Sightseeing Cucco at Lake Hylia?",
+        "a": "Complete the Spirit Temple, then visit Lake Hylia to rent Cucci for a small rupee fee. Holding Cucci overhead grants a massive jump boost for long glides, and since v2.3.6b Cucci also perches on Epona while you ride."
+      }
+    ],
+    "dusklight": [
+      {
+        "q": "Why does my Dusklight Survivors run start without a sword?",
+        "a": "Every fresh Hyrule Survivors save in Dawnlight begins in the Darknut Arena hub unarmed. Speak to Zelda beside the central fire bowl first to receive the Ordon Sword before walking through the Start Run door."
+      },
+      {
+        "q": "Do cheats or other active Dusklight mods disable XP in Hyrule Survivors?",
+        "a": "No. Enabling Allow Cheats or running any other active mod stamps the run Cheated or Modded and routes the score to the separate Cheated high-score board, without reducing awarded score, XP, or permanent Talent progression."
+      },
+      {
+        "q": "How many chest weapons can you equip at once in Dusklight Hyrule Survivors?",
+        "a": "You can equip up to four chest items simultaneously (Red Potion shares one slot across up to four bottles, and Dual Wield plus Shield can coexist in separate slots), while passive level-up power-ups have no slot cap."
+      }
+    ]
+  }
+}

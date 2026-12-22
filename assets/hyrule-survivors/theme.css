@@ -1,0 +1,935 @@
+@font-face {
+  font-family: 'Metamorphous';
+  src: url('/assets/fonts/metamorphous-400-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+body.hyrule-survivors-theme {
+  --paper: #f6f3e8;
+  --surface: #fffdf7;
+  --surface-alt: #edf1e8;
+  --ink: #1a2421;
+  --muted: #465851;
+  --line: #cfd8cc;
+  --pale: #e8efe4;
+  --emerald: #0f4c3a;
+  --emerald-deep: #0b372a;
+  --emerald-soft: #e2f1ea;
+  --gold: #9a6b10;
+  --gold-bright: #e5be5c;
+  --indigo: #172c46;
+  --indigo-soft: #e7eef6;
+  --rust: #9b3526;
+  --shadow-sm: 0 2px 8px rgba(13, 38, 32, 0.07);
+  --shadow-md: 0 10px 26px rgba(13, 38, 32, 0.11);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --font-display: 'Metamorphous', Georgia, 'Times New Roman', serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+body.hyrule-survivors-theme *,
+body.hyrule-survivors-theme *::before,
+body.hyrule-survivors-theme *::after {
+  box-sizing: border-box;
+}
+
+body.hyrule-survivors-theme [hidden] {
+  display: none !important;
+}
+
+:where(body.hyrule-survivors-theme) a {
+  color: var(--emerald);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:where(body.hyrule-survivors-theme) a:hover {
+  color: var(--indigo);
+}
+
+:where(body.hyrule-survivors-theme) a:focus-visible,
+body.hyrule-survivors-theme button:focus-visible,
+body.hyrule-survivors-theme input:focus-visible,
+body.hyrule-survivors-theme select:focus-visible,
+body.hyrule-survivors-theme summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--emerald-deep);
+  color: #fff;
+  padding: 10px 16px;
+  z-index: 1000;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+  border-radius: 6px;
+}
+
+/* Header */
+body.hyrule-survivors-theme .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background-color: #0c3b2d;
+  background-image: linear-gradient(135deg, #0c3b2d 0%, #142b42 100%);
+  border-bottom: 2px solid var(--gold-bright);
+  box-shadow: 0 4px 14px rgba(10, 28, 24, 0.22);
+}
+
+body.hyrule-survivors-theme .header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+body.hyrule-survivors-theme .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff9ea;
+  text-decoration: none;
+  min-width: 0;
+}
+
+body.hyrule-survivors-theme .brand img {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: block;
+}
+
+body.hyrule-survivors-theme .brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+body.hyrule-survivors-theme .brand-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: #fff9ea;
+  letter-spacing: 0.01em;
+}
+
+body.hyrule-survivors-theme .brand-sub {
+  font-size: 0.74rem;
+  color: #c9dfd4;
+}
+
+body.hyrule-survivors-theme .desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+body.hyrule-survivors-theme .desktop-nav a {
+  color: #eef6f1;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+
+body.hyrule-survivors-theme .desktop-nav a:hover,
+body.hyrule-survivors-theme .desktop-nav a[aria-current="page"] {
+  background-color: #165944;
+  border-color: #e5be5c;
+  color: #fffaf0;
+}
+
+body.hyrule-survivors-theme .mobile-menu {
+  display: none;
+}
+
+body.hyrule-survivors-theme .mobile-menu summary {
+  list-style: none;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff9ea;
+  border: 1px solid rgba(229, 190, 92, 0.65);
+  border-radius: 7px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+body.hyrule-survivors-theme .mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+body.hyrule-survivors-theme .mobile-links {
+  position: absolute;
+  right: 16px;
+  top: 60px;
+  min-width: 220px;
+  background: #0d2b24;
+  border: 1px solid var(--gold-bright);
+  border-radius: 10px;
+  padding: 8px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+body.hyrule-survivors-theme .mobile-links a {
+  color: #f3f9f5;
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-weight: 600;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+body.hyrule-survivors-theme .mobile-links a[aria-current="page"],
+body.hyrule-survivors-theme .mobile-links a:hover {
+  background: rgba(229, 190, 92, 0.22);
+  color: #fff8dc;
+}
+
+/* Main article container for guide pages */
+body.hyrule-survivors-guide main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 52px;
+}
+
+/* Breadcrumbs (register_page.py .crumbs) */
+body.hyrule-survivors-theme .crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+body.hyrule-survivors-theme .crumbs a {
+  color: var(--emerald);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+body.hyrule-survivors-theme .crumbs a:hover {
+  text-decoration: underline;
+}
+
+/* Headings */
+body.hyrule-survivors-theme h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.68rem, 3.2vw, 2.38rem);
+  line-height: 1.22;
+  color: var(--emerald-deep);
+  margin: 0 0 10px;
+}
+
+body.hyrule-survivors-theme h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.26rem, 2.2vw, 1.56rem);
+  line-height: 1.3;
+  color: var(--emerald-deep);
+  margin: 34px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--gold-bright);
+}
+
+body.hyrule-survivors-theme h3 {
+  font-size: 1.08rem;
+  line-height: 1.35;
+  color: var(--indigo);
+  margin: 20px 0 8px;
+}
+
+body.hyrule-survivors-theme .byline {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+}
+
+body.hyrule-survivors-theme .ver-pill {
+  display: inline-block;
+  background: var(--emerald-soft);
+  color: var(--emerald-deep);
+  border: 1px solid #9bc7b4;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* First-screen answer box */
+body.hyrule-survivors-theme .answer-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--emerald);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin: 0 0 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+body.hyrule-survivors-theme .answer-box p:first-child {
+  margin-top: 0;
+}
+
+body.hyrule-survivors-theme .answer-box p:last-child,
+body.hyrule-survivors-theme .answer-box ol:last-child {
+  margin-bottom: 0;
+}
+
+body.hyrule-survivors-theme .callout-warn {
+  background: #fdf6e6;
+  border: 1px solid #e0be70;
+  border-left: 5px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin: 16px 0;
+}
+
+/* Horizontal TOC */
+body.hyrule-survivors-theme .toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+body.hyrule-survivors-theme .toc-bar a {
+  text-decoration: none;
+  background: var(--surface);
+  color: var(--emerald-deep);
+  border: 1px solid #b6c8bd;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+body.hyrule-survivors-theme .toc-bar a:hover {
+  background: var(--emerald);
+  color: #fff;
+  border-color: var(--emerald);
+}
+
+/* Figures & images */
+body.hyrule-survivors-theme figure.guide-shot {
+  margin: 18px 0 24px;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+body.hyrule-survivors-theme figure.guide-shot img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(64vh, 560px);
+  margin: 0 auto;
+  border-radius: 7px;
+  object-fit: contain;
+}
+
+body.hyrule-survivors-theme figure.guide-shot figcaption {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-top: 8px;
+  text-align: left;
+}
+
+body.hyrule-survivors-theme .shot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0 24px;
+}
+
+body.hyrule-survivors-theme .shot-grid figure.guide-shot {
+  margin: 0;
+}
+
+body.hyrule-survivors-theme .shot-grid figure.guide-shot img {
+  max-height: min(48vh, 360px);
+}
+
+/* Tables */
+body.hyrule-survivors-theme .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  margin: 16px 0 24px;
+}
+
+body.hyrule-survivors-theme table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+  font-size: 0.94rem;
+}
+
+body.hyrule-survivors-theme thead th {
+  background: linear-gradient(180deg, #104938 0%, #0b372a 100%);
+  color: #fff9e8;
+  text-align: left;
+  padding: 11px 13px;
+  font-weight: 700;
+  border-bottom: 2px solid var(--gold-bright);
+  white-space: nowrap;
+}
+
+body.hyrule-survivors-theme tbody td {
+  padding: 11px 13px;
+  border-bottom: 1px solid #dfe7dd;
+  vertical-align: top;
+}
+
+body.hyrule-survivors-theme tbody tr:nth-child(even) {
+  background: #f9faf5;
+}
+
+body.hyrule-survivors-theme tbody tr.hs-highlight {
+  background: #fdf3d5 !important;
+  outline: 2px solid var(--gold);
+}
+
+body.hyrule-survivors-theme .cell-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+body.hyrule-survivors-theme .row-icon {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 8px;
+  border: 1px solid #b5c6bc;
+  object-fit: cover;
+  display: block;
+}
+
+/* Filter bars & interactive tools */
+body.hyrule-survivors-theme .tool-panel {
+  background: var(--surface);
+  border: 1px solid #b7c8be;
+  border-top: 4px solid var(--emerald);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin: 18px 0 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+body.hyrule-survivors-theme .tool-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+body.hyrule-survivors-theme .tool-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+body.hyrule-survivors-theme .tool-field label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--emerald-deep);
+}
+
+body.hyrule-survivors-theme .tool-field input,
+body.hyrule-survivors-theme .tool-field select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 11px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid #4c6b60;
+  border-radius: 7px;
+}
+
+body.hyrule-survivors-theme .tool-status {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--emerald-deep);
+}
+
+body.hyrule-survivors-theme .btn-primary,
+body.hyrule-survivors-theme .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.93rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+
+body.hyrule-survivors-theme .btn-primary {
+  background: var(--emerald);
+  color: #fffdf7;
+  border-color: var(--emerald-deep);
+}
+
+body.hyrule-survivors-theme .btn-primary:hover {
+  background: var(--emerald-deep);
+  color: #fff;
+}
+
+body.hyrule-survivors-theme .btn-secondary {
+  background: var(--surface);
+  color: var(--emerald-deep);
+  border-color: #4c6b60;
+}
+
+body.hyrule-survivors-theme .btn-secondary:hover {
+  background: var(--emerald-soft);
+  color: var(--emerald-deep);
+}
+
+body.hyrule-survivors-theme .chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+body.hyrule-survivors-theme .chip-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--emerald-deep);
+  border: 1.5px solid #59776c;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+body.hyrule-survivors-theme .chip-btn.is-active,
+body.hyrule-survivors-theme .chip-btn[aria-pressed="true"],
+body.hyrule-survivors-theme .chip-btn:hover {
+  background: var(--emerald);
+  color: #fffdf7;
+  border-color: var(--emerald-deep);
+}
+
+body.hyrule-survivors-theme .result-card {
+  margin-top: 14px;
+  background: #f3f7f1;
+  border: 1px solid #b6cbbd;
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+
+body.hyrule-survivors-theme .score-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+body.hyrule-survivors-theme .metric-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+body.hyrule-survivors-theme .metric-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+body.hyrule-survivors-theme .metric-val {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  color: var(--emerald-deep);
+  margin-top: 2px;
+}
+
+body.hyrule-survivors-theme code {
+  background: #ebe8dc;
+  color: #162e26;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+body.hyrule-survivors-theme pre {
+  background: #132520;
+  color: #eef7f2;
+  padding: 14px 16px;
+  border-radius: 9px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+body.hyrule-survivors-theme pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+/* Info card grids */
+body.hyrule-survivors-theme .card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 16px 0 24px;
+}
+
+body.hyrule-survivors-theme .info-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body.hyrule-survivors-theme .info-card h3 {
+  margin-top: 0;
+}
+
+/* FAQ */
+body.hyrule-survivors-theme .faq-list {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 24px;
+}
+
+body.hyrule-survivors-theme .faq-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+body.hyrule-survivors-theme .faq-item summary {
+  font-weight: 700;
+  color: var(--emerald-deep);
+  cursor: pointer;
+  list-style: none;
+  padding-right: 18px;
+}
+
+body.hyrule-survivors-theme .faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+body.hyrule-survivors-theme .faq-item p {
+  margin: 10px 0 0;
+  color: var(--ink);
+}
+
+body.hyrule-survivors-theme .faq-link {
+  margin-top: 10px;
+}
+
+body.hyrule-survivors-theme .faq-link a {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--emerald);
+}
+
+body.hyrule-survivors-theme .faq-link a:hover {
+  text-decoration: underline;
+}
+
+/* Related tasks (register_page.py .related-links) */
+body.hyrule-survivors-theme .related-tasks {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 2px solid var(--line);
+}
+
+body.hyrule-survivors-theme .related-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+body.hyrule-survivors-theme .related-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 13px 15px;
+  text-decoration: none;
+  color: var(--emerald-deep);
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  min-height: 48px;
+}
+
+body.hyrule-survivors-theme .related-links a:hover {
+  border-color: var(--emerald);
+  background: var(--emerald-soft);
+}
+
+/* Footer (matching register_page.py classes) */
+body.hyrule-survivors-theme footer.site-footer {
+  background-color: #0d2b24;
+  background-image: linear-gradient(180deg, #0d2b24 0%, #091d19 100%);
+  color: #e6f0ea;
+  border-top: 3px solid var(--gold-bright);
+  padding: 36px 20px 28px;
+  margin-top: 44px;
+}
+
+body.hyrule-survivors-theme footer.site-footer .footer-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(4, minmax(140px, 1fr));
+  gap: 24px;
+}
+
+body.hyrule-survivors-theme footer.site-footer .footer-brand a {
+  color: #fff6dc;
+  text-decoration: none;
+}
+
+body.hyrule-survivors-theme footer.site-footer .footer-brand strong {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: #fff6dc;
+  display: block;
+  margin-bottom: 8px;
+}
+
+body.hyrule-survivors-theme footer.site-footer .footer-brand p {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: #cfe0d6;
+  line-height: 1.55;
+}
+
+body.hyrule-survivors-theme footer.site-footer .footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+body.hyrule-survivors-theme footer.site-footer .footer-col h2 {
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #f3d27a;
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
+}
+
+body.hyrule-survivors-theme footer.site-footer .footer-col a {
+  display: block;
+  color: #e8f3ec;
+  text-decoration: none;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+body.hyrule-survivors-theme footer.site-footer .footer-col a:hover {
+  color: #fff2be;
+  text-decoration: underline;
+}
+
+body.hyrule-survivors-theme footer.site-footer .footer-version {
+  font-size: 0.84rem;
+  color: #b7cfc3;
+  margin: 4px 0 0;
+}
+
+body.hyrule-survivors-theme footer.site-footer .footer-info {
+  max-width: 1180px;
+  margin: 24px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(229, 190, 92, 0.28);
+}
+
+body.hyrule-survivors-theme footer.site-footer .footer-info .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: center;
+}
+
+body.hyrule-survivors-theme footer.site-footer .footer-info a {
+  color: #f3d27a;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+body.hyrule-survivors-theme footer.site-footer .footer-info a:hover {
+  color: #fff9e5;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  body.hyrule-survivors-theme .desktop-nav {
+    display: none;
+  }
+  body.hyrule-survivors-theme .mobile-menu {
+    display: block;
+  }
+  body.hyrule-survivors-theme .shot-grid {
+    grid-template-columns: 1fr;
+  }
+  body.hyrule-survivors-theme footer.site-footer .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  body.hyrule-survivors-guide main {
+    padding: 12px 14px 36px;
+  }
+  body.hyrule-survivors-guide h1 {
+    font-size: 1.42rem;
+    margin-bottom: 6px;
+  }
+  body.hyrule-survivors-guide .byline {
+    font-size: 0.84rem;
+    margin-bottom: 10px;
+  }
+  body.hyrule-survivors-guide .answer-box {
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+  body.hyrule-survivors-guide .answer-box ol {
+    margin: 6px 0 0;
+    padding-left: 18px;
+  }
+  body.hyrule-survivors-guide .answer-box li {
+    margin-bottom: 3px;
+  }
+  body.hyrule-survivors-guide .toc-bar {
+    padding: 8px 10px;
+    margin-bottom: 14px;
+    gap: 6px;
+  }
+  body.hyrule-survivors-guide .toc-bar a {
+    padding: 5px 10px;
+    min-height: 34px;
+    font-size: 0.82rem;
+  }
+  body.hyrule-survivors-guide figure.guide-shot {
+    margin: 10px 0 14px;
+    padding: 6px;
+  }
+  body.hyrule-survivors-guide figure.guide-shot img {
+    max-height: 170px;
+  }
+  body.hyrule-survivors-guide h2 {
+    margin-top: 20px;
+  }
+  body.hyrule-survivors-theme .header-inner {
+    padding: 8px 14px;
+  }
+  body.hyrule-survivors-theme footer.site-footer .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  body.hyrule-survivors-theme .tool-controls {
+    grid-template-columns: 1fr;
+  }
+  body.hyrule-survivors-theme .card-grid {
+    grid-template-columns: 1fr;
+  }
+  body.hyrule-survivors-theme table {
+    min-width: 520px;
+    font-size: 0.88rem;
+  }
+}

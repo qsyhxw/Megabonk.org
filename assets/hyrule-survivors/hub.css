@@ -1,0 +1,414 @@
+/* Hub-only edge-to-edge Hyrule Twin-Age Chronicle layout */
+body.hyrule-survivors-hub main {
+  max-width: none;
+  margin: 0;
+  padding: 0 0 48px;
+}
+
+.hs-hero-band {
+  position: relative;
+  overflow: hidden;
+  background-color: #0b2d23;
+  background-image: linear-gradient(115deg, rgba(9, 43, 33, 0.93) 0%, rgba(16, 46, 62, 0.84) 55%, rgba(13, 38, 32, 0.9) 100%);
+  color: #fdf9ee;
+  border-bottom: 3px solid var(--gold-bright);
+}
+
+.hs-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.hs-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 34px 20px 38px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.hs-hero-kicker {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f6d57a;
+  background: rgba(11, 35, 28, 0.72);
+  border: 1px solid rgba(246, 213, 122, 0.55);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 12px;
+}
+
+body.hyrule-survivors-hub .hs-hero-band h1 {
+  color: #fffaf0;
+  font-size: clamp(1.72rem, 3.3vw, 2.55rem);
+  margin: 0 0 10px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.hs-hero-lead {
+  margin: 0 0 16px;
+  color: #e6f2ec;
+  font-size: 1.02rem;
+  max-width: 58ch;
+}
+
+.hs-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.hs-status-strip span {
+  background: rgba(12, 34, 29, 0.82);
+  border: 1px solid rgba(202, 224, 213, 0.34);
+  color: #eef7f2;
+  padding: 4px 11px;
+  border-radius: 7px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hs-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+body.hyrule-survivors-hub .hs-hero-actions .btn-primary {
+  background-color: #e5be5c;
+  color: #10241d;
+  border-color: #f8de96;
+}
+
+body.hyrule-survivors-hub .hs-hero-actions .btn-primary:hover {
+  background-color: #f5d378;
+  color: #0b1b15;
+}
+
+body.hyrule-survivors-hub .hs-hero-actions .btn-secondary {
+  background-color: #0c2c23;
+  color: #fff9ea;
+  border-color: #e5be5c;
+}
+
+body.hyrule-survivors-hub .hs-hero-actions .btn-secondary:hover {
+  background-color: #164839;
+  color: #fff;
+}
+
+/* Twin-Mod Disambiguation Panel inside Hero */
+.hs-split-panel {
+  background: rgba(10, 29, 25, 0.88);
+  border: 1.5px solid rgba(229, 190, 92, 0.6);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+}
+
+.hs-split-title {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: #f6d57a;
+  margin: 0 0 10px;
+}
+
+.hs-mod-cards {
+  display: grid;
+  gap: 10px;
+}
+
+.hs-mod-card {
+  display: block;
+  text-decoration: none;
+  background: rgba(255, 253, 247, 0.08);
+  border: 1px solid rgba(215, 232, 223, 0.26);
+  border-radius: 10px;
+  padding: 12px 13px;
+  color: #f4faf6;
+  min-width: 0;
+}
+
+.hs-mod-card:hover {
+  background: rgba(229, 190, 92, 0.16);
+  border-color: #f6d57a;
+}
+
+.hs-mod-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 5px;
+}
+
+.hs-mod-tag.oot {
+  background: #1b6b52;
+  color: #f5fff9;
+}
+
+.hs-mod-tag.tp {
+  background: #334e75;
+  color: #f2f7ff;
+}
+
+.hs-mod-card strong {
+  display: block;
+  color: #fffaf0;
+  font-size: 0.96rem;
+  margin-bottom: 3px;
+}
+
+.hs-mod-card span {
+  display: block;
+  font-size: 0.84rem;
+  color: #cfe0d8;
+  line-height: 1.4;
+}
+
+/* Main hub sections */
+.hs-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Asymmetric 2+4 Guide Entries Grid */
+.hs-entries-section {
+  margin-top: 26px;
+}
+
+.hs-entries-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.hs-entry-card {
+  grid-column: span 3;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1.5px solid #c4d2c3;
+  border-radius: 12px;
+  padding: 16px;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hs-entry-card.is-compact {
+  grid-column: span 3;
+}
+
+.hs-entry-card:hover {
+  border-color: var(--emerald);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.hs-entry-thumb {
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  border-radius: 10px;
+  border: 2px solid var(--gold-bright);
+  object-fit: cover;
+  display: block;
+}
+
+.hs-entry-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.hs-entry-body strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.03rem;
+  color: var(--emerald-deep);
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+
+.hs-entry-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.48;
+}
+
+/* Quick Chronicle Finder */
+.hs-finder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.hs-finder-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  border-radius: 9px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.hs-finder-item strong {
+  display: block;
+  color: var(--emerald-deep);
+  margin-bottom: 4px;
+}
+
+.hs-finder-item p {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.hs-finder-item a {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--emerald);
+}
+
+.hs-finder-item a:hover {
+  text-decoration: underline;
+}
+
+/* Updates strip */
+.hs-updates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hs-update-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.hs-update-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.hs-update-card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.hs-update-card p {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+}
+
+.hs-update-card a {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--emerald);
+}
+
+.hs-update-card a:hover {
+  text-decoration: underline;
+}
+
+/* Quick Jump Grid (even 2x3 on mobile) */
+.hs-quick-jump {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0 6px;
+}
+
+.hs-quick-jump a {
+  text-decoration: none;
+  text-align: center;
+  background: var(--surface-alt);
+  color: var(--emerald-deep);
+  border: 1px solid #b6c8bd;
+  border-radius: 8px;
+  padding: 9px 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hs-quick-jump a:hover {
+  background: var(--emerald);
+  color: #fff;
+  border-color: var(--emerald);
+}
+
+@media (max-width: 960px) {
+  .hs-hero-inner {
+    grid-template-columns: 1fr;
+    padding: 24px 16px 26px;
+  }
+  .hs-entries-grid {
+    grid-template-columns: 1fr;
+  }
+  .hs-entry-card,
+  .hs-entry-card.is-compact {
+    grid-column: span 1;
+  }
+  .hs-updates-grid {
+    grid-template-columns: 1fr;
+  }
+  .hs-quick-jump {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .hs-wrap {
+    padding: 0 14px;
+  }
+  .hs-quick-jump {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hs-entry-thumb {
+    width: 62px;
+    height: 62px;
+    flex: 0 0 62px;
+  }
+  .hs-hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}

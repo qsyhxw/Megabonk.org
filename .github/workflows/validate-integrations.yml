@@ -247,6 +247,15 @@ jobs:
           python scripts/content_gate.py --theme . doomsday-last-survivors
           python scripts/content_gate.py . doomsday-last-survivors/index.html doomsday-last-survivors/codes/index.html doomsday-last-survivors/tier-list/index.html doomsday-last-survivors/hero-combinations/index.html doomsday-last-survivors/beasts/index.html doomsday-last-survivors/hq-upgrade-requirements/index.html doomsday-last-survivors/download-and-mods/index.html
           python -m unittest tests.test_doomsday_last_survivors_codes
+      - name: Rebuild Hyrule Survivors guides
+        id: s29j
+        if: always()
+        run: |
+          python scripts/build_hyrule_survivors.py --as-of-updated
+          git diff --ignore-cr-at-eol --exit-code -- hyrule-survivors/ data/hyrule-survivors-data.json data/hyrule-survivors-pages.json data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . hyrule-survivors --check
+          python scripts/content_gate.py --theme . hyrule-survivors
+          python scripts/content_gate.py . hyrule-survivors/index.html hyrule-survivors/install-and-fixes/index.html hyrule-survivors/blueprints-and-carpenter-quests/index.html hyrule-survivors/temple-of-light-and-main-quest/index.html hyrule-survivors/maps-and-regions/index.html hyrule-survivors/playable-characters-and-waystone/index.html hyrule-survivors/dusklight-survivors-mode/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()
