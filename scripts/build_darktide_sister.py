@@ -1246,7 +1246,7 @@ def sync_integrations_tools_script():
         ],
     }
     cur_ref = str(cfg.get("change_reference", ""))
-    if not cur_ref or cur_ref[:10] <= "2026-12-21":
+    if not cur_ref or cur_ref[:10] < "2026-12-21":
         cfg["change_reference"] = "2026-12-21 darktide-sister GAME_HUB (ROADMAP Darktide Sister)"
     svcs = cfg.get("integrations", [])
     replaced = False
