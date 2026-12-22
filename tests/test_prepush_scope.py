@@ -322,5 +322,35 @@ class AllGamesManifestAndHelperOwnershipTests(unittest.TestCase):
             self.assertLessEqual(len(matches), 1, f'{rel} matched multiple games: {matches}')
 
 
+class AssetDirectoryOwnershipTests(unittest.TestCase):
+    """无跨专区脚本依赖的专属 assets/<game>/ 归属对应专区，共用资产保持共享（2026-12-22 补齐）。"""
+
+    def test_exclusive_game_assets_are_owned(self):
+        self.assertEqual(
+            S.touched_games([
+                'azeroth-survivors/onyxia/index.html',
+                'assets/azeroth-survivors/images/az-onyxia-lair-800.webp',
+                'scripts/azeroth_buquan_1221.py',
+            ]),
+            {'azeroth-survivors'},
+        )
+        for game in (
+            'azeroth-survivors', 'poke-survivor', 'survivor-ace', 'ball-x-pit',
+            'soulstone-survivors', 'warhammer-survivors', 'd2-survivors',
+            'spires-of-azeroth', 'pokepath', 'revenant-survivors',
+            'midgard-survivors', 'brotato', 'pokemon-battlegrounds', 'pokerogue',
+        ):
+            self.assertEqual(S.owner_of(f'assets/{game}/sample.webp'), game)
+
+    def test_shared_assets_stay_unowned(self):
+        # assets/pokebonk/site.css is referenced by legacy/other generators; keep unowned for safety
+        for rel in (
+            'assets/pokebonk/site.css',
+            'assets/guide-article-layout.css',
+            'assets/fonts/cinzel-latin.woff2',
+        ):
+            self.assertIsNone(S.owner_of(rel), rel)
+
+
 if __name__ == '__main__':
     unittest.main()
