@@ -268,6 +268,15 @@ jobs:
           python scripts/register_page.py . pokemon-platinum --check
           python scripts/content_gate.py --theme . pokemon-platinum
           python scripts/content_gate.py . pokemon-platinum/index.html pokemon-platinum/tier-list/index.html pokemon-platinum/best-team/index.html pokemon-platinum/gym-leaders-elite-four/index.html pokemon-platinum/evolutions-stones/index.html pokemon-platinum/hm-tm-locations/index.html
+      - name: Rebuild Pokémon UNITE guides
+        id: s29k
+        if: always()
+        run: |
+          python scripts/build_pokemon_unite.py
+          git diff --ignore-cr-at-eol --exit-code -- pokemon-unite/ data/pokemon-unite-data.json data/pokemon-unite-pages.json data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . pokemon-unite --check
+          python scripts/content_gate.py --theme . pokemon-unite
+          python scripts/content_gate.py . pokemon-unite/index.html pokemon-unite/tier-list/index.html pokemon-unite/builds/index.html pokemon-unite/held-items-tier-list/index.html pokemon-unite/emblems/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()

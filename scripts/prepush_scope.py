@@ -67,6 +67,7 @@ GAMES = {
     'darktide-sister': {'dirs': ['darktide-sister/', 'assets/darktide-sister/'], 'files': ['data/darktide-sister-'], 'scripts': ['build_darktide_sister.py']},
     'doomsday-last-survivors': {'dirs': ['doomsday-last-survivors/', 'assets/doomsday-last-survivors/'], 'files': ['data/doomsday-last-survivors-', 'tests/test_doomsday_last_survivors_codes.py'], 'scripts': ['build_doomsday_last_survivors.py']},
     'hyrule-survivors': {'dirs': ['hyrule-survivors/', 'assets/hyrule-survivors/'], 'files': ['data/hyrule-survivors-'], 'scripts': ['build_hyrule_survivors.py']},
+    'pokemon-unite': {'dirs': ['pokemon-unite/', 'assets/pokemon-unite/'], 'files': ['data/pokemon-unite-'], 'scripts': ['build_pokemon_unite.py']},
     'pokemon-platinum': {'dirs': ['pokemon-platinum/', 'assets/pokemon-platinum/'], 'files': ['data/pokemon-platinum-'], 'scripts': ['build_pokemon_platinum.py']},
 }
 
