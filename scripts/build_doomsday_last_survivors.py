@@ -274,7 +274,8 @@ def build_home(data, codes_state):
         )
         cta_codes = f"View {n_active} Tracked Codes"
         term_cta = f"Copy all {n_active} tracked codes & redeem steps ->"
-        first_code = escape(codes_state["active"][0]["code"])
+        latest_entry = max(codes_state["active"], key=lambda c: c["added"])
+        first_code = escape(latest_entry["code"])
         disp_upd = f", {n_disputed} disputed" if n_disputed else ""
         codes_update_text = (
             f'Tracking {n_active} community-reported codes (latest: <code>{first_code}</code>{disp_upd}) '

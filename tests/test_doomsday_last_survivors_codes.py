@@ -1,6 +1,7 @@
 """Dual-clock and rendering regression tests for Doomsday: Last Survivors codes & hub."""
 import datetime
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -9,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_doomsday_last_survivors as dls  # noqa: E402
+import site_watch as sw  # noqa: E402
 
 
 class TestDoomsdayCodesDualClock(unittest.TestCase):
@@ -120,6 +122,92 @@ class TestDoomsdayCodesDualClock(unittest.TestCase):
         self.assertIn("from <strong>HQ 6 onward</strong>", hq_html)
         self.assertIn(f"({n_heroes} heroes)", outputs["doomsday-last-survivors/tier-list/index.html"])
         self.assertIn(f"{n_active} tracked gift codes ({n_disputed} disputed)", dls.discovery_summary(self.data, st))
+
+    def test_latest_code_selects_newest_added_date_regardless_of_order(self):
+        unsorted_payload = {
+            "updated": "2026-12-21",
+            "patch": "1.64.0",
+            "review_by": "2026-12-28",
+            "codes": [
+                {
+                    "code": "OLDERFIRST",
+                    "reward": "Older pack",
+                    "category": "limited",
+                    "added": "2026-11-01",
+                    "expires_at": None,
+                    "review_by": "2026-12-31",
+                    "source_status": "Tracked.",
+                },
+                {
+                    "code": "NEWESTSECOND",
+                    "reward": "Newest pack",
+                    "category": "limited",
+                    "added": "2026-12-20",
+                    "expires_at": None,
+                    "review_by": "2027-01-15",
+                    "source_status": "Tracked.",
+                },
+            ],
+        }
+        dt = datetime.datetime(2026, 12, 21, 12, 0, tzinfo=datetime.timezone.utc)
+        st = dls.filter_codes(unsorted_payload, dt)
+        home_html, _ = dls.build_home(self.data, st)
+        self.assertIn("latest: <code>NEWESTSECOND</code>", home_html)
+        self.assertNotIn("latest: <code>OLDERFIRST</code>", home_html)
+
+    def test_sentinel_config_and_steam_title_match_regression(self):
+        cfg = json.loads((ROOT / "config" / "sentinel.json").read_text(encoding="utf-8"))
+        by_id = {s["id"]: s for s in cfg["sources"]}
+        for sid in (
+            "doomsday-last-survivors-appstore",
+            "doomsday-last-survivors-steam",
+            "doomsday-last-survivors-steam-app",
+        ):
+            self.assertIn(sid, by_id)
+            self.assertTrue(by_id[sid].get("affected"))
+
+        appstore = by_id["doomsday-last-survivors-appstore"]
+        self.assertEqual(appstore["type"], "json")
+        self.assertIn("results.0.version", appstore["monotonic_fields"])
+        # Verify monotonic rollback guard rejects stale CDN downgrade
+        prev = {"summary": {"values": {"results.0.version": "1.65.0"}}}
+        stale = {"values": {"results.0.version": "1.64.0"}}
+        self.assertIsNotNone(sw._is_monotonic_rollback(appstore, prev, stale))
+        newer = {"values": {"results.0.version": "1.66.0"}}
+        self.assertIsNone(sw._is_monotonic_rollback(appstore, prev, newer))
+
+        steam_src = by_id["doomsday-last-survivors-steam"]
+        self.assertEqual(steam_src["appid"], 2439510)
+        pat = re.compile(steam_src["title_match"], re.I)
+
+        should_keep = [
+            "Version 1.49.0 Update Notice",
+            "Version 1.65.0 Patch Notes & Hero Balance",
+            "v1.65.2 Hotfix Maintenance",
+            "Winter Sale & Optimization Patch",
+            "OST Release + Balance Update",
+            "Merchant Hero Balance & Bugfix",
+            "New Crossover Collab & Gift Code",
+            "Biochemical Beast & Chip Rework",
+            "macOS Steam Platform Support Roadmap",
+            "Dune Part 3 Event Notice",
+            "New Ranged Heroes Joining the Roster",
+            "Emergency Server Fix & Compensation",
+        ]
+        should_drop = [
+            "50% Off Summer Sale Bundle",
+            "Black Friday Top-Up Sale",
+            "Official Merch Store Launch",
+            "Original Soundtrack (OST) Now Available",
+            "Collector Vinyl Pre-Order",
+            "Community Giveaway & Sweepstakes",
+            "Nominate Us for Steam Awards",
+            "Wishlist Now on Steam",
+        ]
+        for title in should_keep:
+            self.assertRegex(title, pat, f"Expected keep: {title}")
+        for title in should_drop:
+            self.assertNotRegex(title, pat, f"Expected drop: {title}")
 
 
 if __name__ == "__main__":

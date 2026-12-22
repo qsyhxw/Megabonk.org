@@ -1064,6 +1064,78 @@
         "data/delve-survivors-a-dungeon-roguelike-pages.json",
         "scripts/build_delve_survivors.py"
       ]
+    },
+    {
+      "id": "doomsday-last-survivors-appstore",
+      "name": "Doomsday: Last Survivors official App Store version & collab title",
+      "type": "json",
+      "url": "https://itunes.apple.com/lookup?id=1552206075&country=us",
+      "fields": [
+        "results.0.version",
+        "results.0.trackName",
+        "results.0.currentVersionReleaseDate"
+      ],
+      "monotonic_fields": [
+        "results.0.version"
+      ],
+      "note": "Notify only (DLS-S1). Tracks IGG's official live client version (e.g. 1.64.0 -> 1.65.0), crossover title (currently Dune: Part 3), and release timestamp via the public Apple iTunes Lookup JSON API, with monotonic_fields guarding against transient CDN version rollbacks. Verify new gift codes, heroes, beasts, and balance changes before updating data/doomsday-last-survivors-*.json and rebuilding /doomsday-last-survivors/. Never auto-edits pages.",
+      "affected": [
+        "/doomsday-last-survivors/ (hub version badge, collab tagline, latest updates & FAQ)",
+        "/doomsday-last-survivors/codes/ (new collab/version gift codes & review_by refresh)",
+        "/doomsday-last-survivors/tier-list/ (new heroes, troop classes & v1.65+ meta shifts)",
+        "/doomsday-last-survivors/hero-combinations/ (new primary + assistant pairings)",
+        "/doomsday-last-survivors/beasts/ (new Biochemical Beasts & Beast Chips)",
+        "/doomsday-last-survivors/hq-upgrade-requirements/ (HQ & T6 requirement adjustments)",
+        "/doomsday-last-survivors/download-and-mods/ (platform & crossover naming)",
+        "/doomsday-last-survivors/about/",
+        "data/doomsday-last-survivors-data.json",
+        "data/doomsday-last-survivors-codes.json",
+        "data/doomsday-last-survivors-pages.json",
+        "scripts/build_doomsday_last_survivors.py"
+      ]
+    },
+    {
+      "id": "doomsday-last-survivors-steam",
+      "name": "Doomsday: Last Survivors Steam official announcements",
+      "type": "steam_news",
+      "appid": 2439510,
+      "count": 15,
+      "title_match": "^(?=.*\\b(version|v\\d+\\.\\d+|patch|hotfix|update|notice|balance|optimi[sz]\\w*|bugfix|fix(?:es)?|maintenance|hero(?:es)?|beast|chip|collab(?:oration)?|crossover|event|code|redeem|roadmap|platform|mac|steam\\s*(?:deck|cloud|client))\\b).*|^(?!.*(% off|\\bsale\\b|\\bblack friday\\b|sweepstakes|giveaway|soundtrack|\\bost\\b|\\bvinyl\\b|\\bmerch\\b|wishlist|steam awards|nominat)).*",
+      "note": "Notify only (DLS-S2). Tracks IGG SINGAPORE PTE. LTD.'s official Steam community update notices for Doomsday: Last Survivors (AppID 2439510), allowing mixed update/collab/balance posts while filtering pure discount/merch/OST/award promos. Read full official notes before updating data/doomsday-last-survivors-*.json and rebuilding /doomsday-last-survivors/.",
+      "affected": [
+        "/doomsday-last-survivors/ (hub patch badge, status highlights & latest updates)",
+        "/doomsday-last-survivors/codes/ (event & collab gift codes)",
+        "/doomsday-last-survivors/tier-list/ (hero balance & newly added commanders)",
+        "/doomsday-last-survivors/hero-combinations/ (updated meta duos)",
+        "/doomsday-last-survivors/beasts/ (Biochemical Beast & Chip balance tweaks)",
+        "/doomsday-last-survivors/hq-upgrade-requirements/ (shelter & troop updates)",
+        "/doomsday-last-survivors/download-and-mods/ (PC Steam client changes)",
+        "/doomsday-last-survivors/about/",
+        "data/doomsday-last-survivors-data.json",
+        "data/doomsday-last-survivors-codes.json",
+        "data/doomsday-last-survivors-pages.json",
+        "scripts/build_doomsday_last_survivors.py"
+      ]
+    },
+    {
+      "id": "doomsday-last-survivors-steam-app",
+      "name": "Doomsday: Last Survivors Steam Store collab title & platform support",
+      "type": "json",
+      "url": "https://store.steampowered.com/api/appdetails?appids=2439510&cc=us&l=en",
+      "fields": [
+        "2439510.data.name",
+        "2439510.data.platforms"
+      ],
+      "note": "Notify only (DLS-S3). Tracks the official Steam Store title (which updates whenever IGG switches major IP crossovers) and OS platform support flags (windows/mac/linux) for AppID 2439510 with zero volatile counters. Alerts immediately if macOS/Linux support launches or a new crossover begins.",
+      "affected": [
+        "/doomsday-last-survivors/ (hub collab naming & platform strip)",
+        "/doomsday-last-survivors/download-and-mods/ (Windows/macOS/Linux platform table & FAQ)",
+        "/doomsday-last-survivors/codes/ (new crossover promo code watch)",
+        "/doomsday-last-survivors/about/",
+        "data/doomsday-last-survivors-data.json",
+        "data/doomsday-last-survivors-pages.json",
+        "scripts/build_doomsday_last_survivors.py"
+      ]
     }
   ]
 }
