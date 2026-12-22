@@ -93,19 +93,20 @@ def compare_page():
 def build():
  from vampire_progression import pages
  from vampire_batch import pages as batch_pages
- tasks = [('/vampire-survivors/',demo_page()),('/vampire-survivors/co-op/',coop_page()),('/games-like-vampire-survivors/',compare_page())] + pages(shell, ext, table) + batch_pages(shell, ext, table)
+ from vampire_buquan_20261222 import pages as buquan_pages
+ tasks = [('/vampire-survivors/',demo_page()),('/vampire-survivors/co-op/',coop_page()),('/games-like-vampire-survivors/',compare_page())] + pages(shell, ext, table) + batch_pages(shell, ext, table) + buquan_pages(shell, ext, table)
  for route,html in tasks:
   f=ROOT/route.strip('/')/'index.html';f.parent.mkdir(parents=True,exist_ok=True);write_html(f,html,encoding='utf-8')
- f=ROOT/'faq/is-megabonk-worth-it.html';s=f.read_text(encoding='utf-8')
+ f=ROOT/'faq/is-megabonk-worth-it.html';orig=f.read_text(encoding='utf-8');s=orig
  s=s.replace('<section>\n          <h2>How Does It Compare to Vampire Survivors &amp; Other Survivors?</h2>','<section id="comparison">\n          <h2>How Does It Compare to Vampire Survivors &amp; Other Survivors?</h2>')
  s=s.replace('<li>It’s all <strong>single-player only</strong> for now.</li>','<li>The solo survivor loop is a useful comparison, but Vampire Survivors also has local and online co-op. <a href="/vampire-survivors/co-op/">Check its mode and storefront requirements</a> before planning a session with friends. <a href="https://poncle.games/vs-online-faq" target="_blank" rel="noopener noreferrer">poncle · online FAQ ↗</a> (checked 5 November 2026).</li>')
- write_html(f,s,encoding='utf-8')
- f=ROOT/'index.html';s=f.read_text(encoding='utf-8')
+ if s!=orig:write_html(f,s,encoding='utf-8')
+ f=ROOT/'index.html';orig=f.read_text(encoding='utf-8');s=orig
  if 'id="vampire-survivors-entry"' not in s:s=s.replace('<div class="route-grid">','<div class="route-grid"><a class="route-card" id="vampire-survivors-entry" href="/vampire-survivors/"><h3>Vampire Survivors</h3><p>Open the original browser demo, check edition limits and follow the first-run steps.</p><span class="route-link">Original demo &amp; start guide →</span></a><a class="route-card" id="vs-coop-entry" href="/vampire-survivors/co-op/"><h3>Can you play together?</h3><p>Check Vampire Survivors co-op by both players’ devices and storefronts.</p><span class="route-link">Check co-op copies →</span></a><a class="route-card" id="vs-alternatives-entry" href="/games-like-vampire-survivors/"><h3>Choose a browser survivor</h3><p>Compare the original demo, Pokémon, Warcraft and Diablo-inspired routes by setup.</p><span class="route-link">Compare browser choices →</span></a>',1)
- write_html(f,s,encoding='utf-8')
- f=ROOT/'privacy-policy.html';s=f.read_text(encoding='utf-8')
+ if s!=orig:write_html(f,s,encoding='utf-8')
+ f=ROOT/'privacy-policy.html';orig=f.read_text(encoding='utf-8');s=orig
  if 'id="vampire-survivors"' not in s:s=s.replace('</body>','<h2 id="vampire-survivors">Vampire Survivors guides and compatibility check</h2><p>Updated 5 November 2026. The compatibility check reads the two selections locally in the page; it does not store them, upload them, connect to a game lobby or access your saves. Original-game and support links open external destinations only when followed; no Vampire Survivors game is embedded. Existing page analytics and advertising remain as described above. The external publisher operates any game storage, account or connection features on its own site.</p></body>',1)
- write_html(f,s,encoding='utf-8')
+ if s!=orig:write_html(f,s,encoding='utf-8')
  from vampire_trust import build as build_trust
  build_trust()
  import subprocess,sys
