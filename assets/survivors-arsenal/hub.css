@@ -1,0 +1,434 @@
+/* Survivor's Arsenal — Edge-to-Edge Field Command Hub Layout */
+body.survivors-arsenal-hub main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 44px;
+}
+
+/* Full-bleed dark tactical ammo-crate hero band */
+body.survivors-arsenal-hub .sa-hero-band {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  background:
+    radial-gradient(circle at 82% 18%, rgba(245, 176, 65, 0.14), transparent 46%),
+    linear-gradient(155deg, #121a14 0%, #1c291f 55%, #141c16 100%);
+  color: var(--sa-dark-ink);
+  border-bottom: 4px solid var(--sa-amber-bright);
+  padding: 26px 20px 24px;
+}
+
+body.survivors-arsenal-hub .sa-hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 20px 24px;
+  align-items: start;
+}
+
+body.survivors-arsenal-hub .sa-hero-copy {
+  min-width: 0;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+body.survivors-arsenal-hub .sa-hero-checker {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+body.survivors-arsenal-hub .sa-supply-rail {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+body.survivors-arsenal-hub .sa-kicker {
+  display: inline-block;
+  font-family: "Pixelify Sans", monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(245, 176, 65, 0.16);
+  color: var(--sa-amber-bright);
+  border: 1px solid var(--sa-amber-bright);
+  padding: 3px 9px;
+  border-radius: 3px;
+  margin-bottom: 10px;
+}
+
+body.survivors-arsenal-hub .sa-hero-copy h1 {
+  color: #ffffff;
+  font-size: clamp(2.15rem, 4.6vw, 3.25rem);
+  margin: 0 0 10px;
+}
+
+body.survivors-arsenal-hub .sa-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.86rem;
+  color: var(--sa-dark-muted);
+  margin: 0 0 14px;
+}
+
+body.survivors-arsenal-hub .sa-status-strip span {
+  white-space: nowrap;
+}
+
+body.survivors-arsenal-hub .sa-hero-lead {
+  color: #e6ebe6;
+  margin: 0 0 16px;
+  font-size: 1rem;
+  max-width: 60ch;
+}
+
+body.survivors-arsenal-hub .sa-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+body.survivors-arsenal-hub .sa-hero-actions a.btn-primary {
+  background: var(--sa-amber-bright);
+  color: #151e17;
+  border-color: var(--sa-amber-bright);
+}
+
+body.survivors-arsenal-hub .sa-hero-actions a.btn-primary:hover {
+  background: #fbbf24;
+  color: #151e17;
+}
+
+body.survivors-arsenal-hub .sa-hero-actions a.btn-secondary {
+  background: transparent;
+  color: #ffffff;
+  border-color: #9aa89c;
+}
+
+body.survivors-arsenal-hub .sa-hero-actions a.btn-secondary:hover {
+  background: #27372b;
+  color: var(--sa-amber-bright);
+  border-color: var(--sa-amber-bright);
+}
+
+body.survivors-arsenal-hub .sa-hero-visual {
+  border: 2px solid var(--sa-dark-line);
+  border-radius: 3px;
+  overflow: hidden;
+  background: #0d130f;
+}
+
+body.survivors-arsenal-hub .sa-hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: cover;
+}
+
+/* Right Hero Panel: Live Mod Stack Checker */
+body.survivors-arsenal-hub .sa-hero-checker {
+  background: #1b261e;
+  border: 2px solid var(--sa-amber-bright);
+  border-radius: 3px;
+  padding: 16px;
+  min-width: 0;
+}
+
+body.survivors-arsenal-hub .sa-checker-head {
+  font-family: "Barlow Condensed", system-ui, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--sa-amber-bright);
+  margin: 0 0 6px;
+}
+
+body.survivors-arsenal-hub .sa-checker-sub {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: var(--sa-dark-muted);
+}
+
+body.survivors-arsenal-hub .sa-hero-checker .stack-checks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0 0 12px;
+}
+
+body.survivors-arsenal-hub .sa-hero-checker label.stack-opt {
+  background: #121a14;
+  border-color: #4f6354;
+  color: #f3f1e8;
+  padding: 7px 9px;
+  font-size: 0.85rem;
+}
+
+body.survivors-arsenal-hub .sa-hero-checker .stack-output {
+  background: #102418;
+  border-color: #34d399;
+  color: #e6faee;
+}
+
+body.survivors-arsenal-hub .sa-hero-checker .stack-output.is-conflict {
+  background: #331416;
+  border-color: #f87171;
+  color: #fee2e2;
+}
+
+/* 6-Slot Supply Rail cards */
+body.survivors-arsenal-hub .sa-rail-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 11px 12px;
+  background: #212f24;
+  border: 2px solid #485b4c;
+  border-radius: 3px;
+  color: #ffffff;
+  text-decoration: none;
+  min-width: 0;
+  min-height: 86px;
+}
+
+body.survivors-arsenal-hub .sa-rail-card:hover {
+  border-color: var(--sa-amber-bright);
+  background: #2a3c2e;
+  color: #ffffff;
+}
+
+body.survivors-arsenal-hub .sa-rail-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+body.survivors-arsenal-hub .sa-rail-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+body.survivors-arsenal-hub .sa-rail-meta {
+  font-size: 0.78rem;
+  color: var(--sa-dark-muted);
+  line-height: 1.25;
+}
+
+/* Asymmetric Command Board (2 Wide Feature Databases + 2 Compact Field Guides) */
+body.survivors-arsenal-hub .sa-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0 28px;
+}
+
+body.survivors-arsenal-hub .sa-board-card {
+  background: var(--sa-surface);
+  border: 2px solid var(--sa-dark);
+  border-radius: 3px;
+  padding: 18px;
+  box-shadow: 4px 4px 0 rgba(21, 30, 23, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+body.survivors-arsenal-hub .sa-board-card.is-feature {
+  border-top: 6px solid var(--sa-amber);
+}
+
+body.survivors-arsenal-hub .sa-board-card.is-utility {
+  border-top: 6px solid var(--sa-olive);
+  background: #faf9f4;
+}
+
+body.survivors-arsenal-hub .sa-board-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+body.survivors-arsenal-hub .sa-board-head h3 {
+  margin: 0;
+  font-family: "Barlow Condensed", system-ui, sans-serif;
+  font-size: 1.45rem;
+  font-style: italic;
+}
+
+body.survivors-arsenal-hub .sa-board-card p {
+  margin: 0;
+  color: var(--sa-ink);
+  font-size: 0.95rem;
+}
+
+body.survivors-arsenal-hub .sa-board-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+body.survivors-arsenal-hub .sa-board-links a {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 7px 12px;
+  border-radius: 3px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+
+body.survivors-arsenal-hub .sa-board-links a.link-main {
+  background: var(--sa-olive);
+  color: #ffffff;
+}
+
+body.survivors-arsenal-hub .sa-board-links a.link-main:hover {
+  background: var(--sa-olive-hover);
+  color: #ffffff;
+}
+
+body.survivors-arsenal-hub .sa-board-links a.link-sub {
+  background: var(--sa-pale);
+  color: var(--sa-ink);
+  border: 1px solid var(--sa-field-border);
+}
+
+body.survivors-arsenal-hub .sa-board-links a.link-sub:hover {
+  background: var(--sa-dark);
+  color: var(--sa-amber-bright);
+}
+
+/* Blueprint Weapons & Snapshot Strip */
+body.survivors-arsenal-hub .sa-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 22px;
+}
+
+body.survivors-arsenal-hub .sa-kpi {
+  background: var(--sa-dark);
+  color: var(--sa-dark-ink);
+  border: 2px solid var(--sa-dark-line);
+  border-radius: 3px;
+  padding: 14px;
+}
+
+body.survivors-arsenal-hub .sa-kpi strong {
+  display: block;
+  font-family: "Pixelify Sans", monospace;
+  font-size: 1.55rem;
+  color: var(--sa-amber-bright);
+  line-height: 1.1;
+}
+
+body.survivors-arsenal-hub .sa-kpi span {
+  font-size: 0.84rem;
+  color: var(--sa-dark-muted);
+}
+
+body.survivors-arsenal-hub .sa-updates-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+body.survivors-arsenal-hub .sa-updates-list li {
+  background: var(--sa-surface);
+  border: 1px solid var(--sa-line);
+  border-left: 4px solid var(--sa-olive);
+  border-radius: 3px;
+  padding: 10px 13px;
+  font-size: 0.92rem;
+}
+
+body.survivors-arsenal-hub .sa-updates-list a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+body.survivors-arsenal-hub .sa-updates-list a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+  body.survivors-arsenal-hub .sa-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  body.survivors-arsenal-hub .sa-hero-copy,
+  body.survivors-arsenal-hub .sa-hero-checker,
+  body.survivors-arsenal-hub .sa-supply-rail {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  body.survivors-arsenal-hub .sa-supply-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  body.survivors-arsenal-hub .sa-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  body.survivors-arsenal-hub main {
+    padding: 0 14px 36px;
+  }
+  body.survivors-arsenal-hub .sa-hero-band {
+    padding: 14px 14px 18px;
+  }
+  body.survivors-arsenal-hub .sa-hero-copy h1 {
+    font-size: 1.95rem;
+    margin-bottom: 6px;
+  }
+  body.survivors-arsenal-hub .sa-status-strip {
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+  }
+  body.survivors-arsenal-hub .sa-hero-lead {
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+  }
+  body.survivors-arsenal-hub .sa-hero-actions {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  body.survivors-arsenal-hub .sa-hero-actions a.btn-primary,
+  body.survivors-arsenal-hub .sa-hero-actions a.btn-secondary {
+    flex: 1 1 140px;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+  body.survivors-arsenal-hub .sa-hero-visual img {
+    max-height: 115px;
+  }
+  body.survivors-arsenal-hub .sa-hero-checker .stack-checks {
+    grid-template-columns: 1fr;
+  }
+  body.survivors-arsenal-hub .sa-supply-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  body.survivors-arsenal-hub .sa-board,
+  body.survivors-arsenal-hub .sa-updates-list {
+    grid-template-columns: 1fr;
+  }
+}
