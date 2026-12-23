@@ -1271,7 +1271,7 @@ def sync_integrations_tools_script():
         svcs.append(entry)
     cur_ref = str(cfg.get("change_reference", ""))
     target_ref = "2026-12-23 Pokémon Survivors GAME_HUB (/yanjiu): 7 ordinary AdSense pages + 4 local tools.js pages."
-    if not cur_ref or cur_ref[:10] < "2026-12-23" or (cur_ref[:10] == "2026-12-23" and "Pokémon Survivors" not in cur_ref):
+    if not cur_ref or cur_ref[:10] < "2026-12-23":
         cfg["change_reference"] = target_ref
     new_bytes = (json.dumps(cfg, ensure_ascii=False, indent=2) + "\n").replace("\n", eol).encode("utf-8")
     if new_bytes != raw:

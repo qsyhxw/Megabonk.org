@@ -124,6 +124,58 @@ class CheckCiDepsTests(unittest.TestCase):
         _, errs = D.check_workflow(wf, repo)
         self.assertEqual(errs, [])
 
+    def test_change_reference_strict_lt_passes(self):
+        repo = self.make_repo()
+        (repo / "scripts" / "build_ok.py").write_text(
+            'def sync(cfg):\n'
+            '    cur_ref = str(cfg.get("change_reference", ""))\n'
+            '    if not cur_ref or cur_ref[:10] < "2026-12-23":\n'
+            '        cfg["change_reference"] = "2026-12-23 section"\n',
+            encoding="utf-8",
+        )
+        wf = repo / ".github" / "workflows" / "ci.yml"
+        wf.write_text(
+            "jobs:\n  build:\n    steps:\n      - name: Build\n        run: python scripts/build_ok.py\n",
+            encoding="utf-8",
+        )
+        _, errs = D.check_workflow(wf, repo)
+        self.assertEqual(errs, [])
+
+    def test_change_reference_same_day_eq_or_lte_or_bare_fails(self):
+        repo = self.make_repo()
+        (repo / "scripts" / "build_eq.py").write_text(
+            'def sync(cfg):\n'
+            '    cur_ref = str(cfg.get("change_reference", ""))\n'
+            '    if not cur_ref or cur_ref[:10] < "2026-12-23" or (cur_ref[:10] == "2026-12-23" and "A" not in cur_ref):\n'
+            '        cfg["change_reference"] = "2026-12-23 A"\n',
+            encoding="utf-8",
+        )
+        (repo / "scripts" / "build_lte.py").write_text(
+            'def sync(cfg):\n'
+            '    cur_ref = str(cfg.get("change_reference", ""))\n'
+            '    if not cur_ref or cur_ref[:10] <= "2026-12-23":\n'
+            '        cfg["change_reference"] = "2026-12-23 B"\n',
+            encoding="utf-8",
+        )
+        (repo / "scripts" / "build_bare.py").write_text(
+            'def sync(cfg):\n'
+            '    cfg["change_reference"] = "2026-12-23 C"\n',
+            encoding="utf-8",
+        )
+        wf = repo / ".github" / "workflows" / "ci.yml"
+        wf.write_text(
+            "jobs:\n  build:\n    steps:\n"
+            "      - name: Eq\n        run: python scripts/build_eq.py\n"
+            "      - name: Lte\n        run: python scripts/build_lte.py\n"
+            "      - name: Bare\n        run: python scripts/build_bare.py\n",
+            encoding="utf-8",
+        )
+        _, errs = D.check_workflow(wf, repo)
+        self.assertEqual(len(errs), 3)
+        self.assertIn("same-day overwrite", errs[0])
+        self.assertIn("same-day overwrite", errs[1])
+        self.assertIn("unconditional write", errs[2])
+
     def test_repository_workflows_pass(self):
         rc = D.main(["--root", str(ROOT), "--all-workflows"])
         self.assertEqual(rc, 0)
