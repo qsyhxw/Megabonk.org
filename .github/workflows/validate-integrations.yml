@@ -313,6 +313,16 @@ jobs:
           python scripts/register_page.py . ios-games-like-pokemon --check
           python scripts/content_gate.py --theme . ios-games-like-pokemon
           python scripts/content_gate.py . ios-games-like-pokemon/index.html ios-games-like-pokemon/best-monster-tamers/index.html ios-games-like-pokemon/free-offline/index.html ios-games-like-pokemon/games-like-pokemon-go/index.html ios-games-like-pokemon/pokemon-emulators/index.html
+      - name: Rebuild PokéSurvivor Doofcraft guides
+        id: s29p
+        if: always()
+        run: |
+          python scripts/build_poke_survivor_doof.py --self-test
+          python scripts/build_poke_survivor_doof.py --as-of-updated
+          git diff --ignore-cr-at-eol --exit-code -- poke-survivor-doof/ data/poke-survivor-doof-data.json data/poke-survivor-doof-codes.json data/poke-survivor-doof-pages.json data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . poke-survivor-doof --check
+          python scripts/content_gate.py --theme . poke-survivor-doof
+          python scripts/content_gate.py . poke-survivor-doof/index.html poke-survivor-doof/tier-list/index.html poke-survivor-doof/codes/index.html poke-survivor-doof/modes/index.html poke-survivor-doof/guilds/index.html poke-survivor-doof/gacha-and-items/index.html poke-survivor-doof/beginners-guide/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()
@@ -361,7 +371,9 @@ jobs:
       - name: Verify clean URLs and matching sitemap and page inventories
         id: s38
         if: always()
-        run: python -m unittest tests.test_url_suffix_policy
+        run: |
+          python -m unittest tests.test_url_suffix_policy
+          python -m unittest tests.test_prepush_scope
       - name: Compare integration expectations with previous Git revision
         id: s39
         if: always()

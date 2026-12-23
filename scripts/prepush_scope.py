@@ -17,7 +17,7 @@ import re
 GAMES = {
     'pokebonk': {'dirs': ['pokebonk/'], 'files': ['data/pokebonk-', 'scripts/pokebonk_'],
                  'scripts': ['derive_pokebonk_evolution.py', 'pokebonk_loadouts.py', 'build_pokebonk.py']},
-    'poke-survivor': {'dirs': ['poke-survivor/', 'assets/poke-survivor/'], 'files': ['data/poke-survivor-', 'scripts/poke_survivor_'],
+    'poke-survivor': {'dirs': ['poke-survivor/', 'assets/poke-survivor/'], 'files': ['data/poke-survivor-abilities.json', 'data/poke-survivor-codes.json', 'data/poke-survivor-items.json', 'data/poke-survivor-moves.json', 'data/poke-survivor-pages.json', 'data/poke-survivor-pokedex.json', 'data/poke-survivor-rules.json', 'scripts/poke_survivor_'],
                       'scripts': ['build_poke_survivor.py']},
     'survivor-ace': {'dirs': ['survivor-ace/', 'assets/survivor-ace/'], 'files': ['data/survivor-ace-', 'scripts/survivor_ace_'],
                      'scripts': ['build_survivor_ace.py']},
@@ -72,6 +72,7 @@ GAMES = {
     'survivors-arsenal': {'dirs': ['survivors-arsenal/', 'assets/survivors-arsenal/'], 'files': ['data/survivors-arsenal-'], 'scripts': ['build_survivors_arsenal.py']},
     'pokemon-survivors': {'dirs': ['pokemon-survivors/', 'assets/pokemon-survivors/'], 'files': ['data/pokemon-survivors-'], 'scripts': ['build_pokemon_survivors.py']},
     'ios-games-like-pokemon': {'dirs': ['ios-games-like-pokemon/', 'assets/ios-games-like-pokemon/'], 'files': ['data/ios-games-like-pokemon-'], 'scripts': ['build_ios_games_like_pokemon.py']},
+    'poke-survivor-doof': {'dirs': ['poke-survivor-doof/', 'assets/poke-survivor-doof/'], 'files': ['data/poke-survivor-doof-'], 'scripts': ['build_poke_survivor_doof.py']},
 }
 
 _SCRIPT_RE = re.compile(r'scripts/([A-Za-z0-9_]+\.py)')

@@ -95,12 +95,56 @@ class SelectTests(unittest.TestCase):
 
 
 class RealWorkflowTests(unittest.TestCase):
-    def test_real_workflow_single_game_keeps_all_checks(self):
-        import yaml
-        data = yaml.safe_load((ROOT / '.github/workflows/validate-integrations.yml').read_text(encoding='utf-8'))
+    @staticmethod
+    def _parse_workflow_steps(text):
+        """Zero-dependency stdlib parser for GitHub Actions workflow steps (name + run)."""
         steps = []
-        for job in data['jobs'].values():
-            steps += [s for s in job['steps'] if 'run' in s and 'ci_summary.py' not in s['run']]
+        lines = text.splitlines()
+        i = 0
+        while i < len(lines):
+            line = lines[i]
+            m = __import__('re').match(r'^(\s*)-\s+name:\s*(.+?)\s*$', line)
+            if not m:
+                i += 1
+                continue
+            indent = len(m.group(1))
+            name = m.group(2).strip().strip('"\'')
+            run_chunks = []
+            i += 1
+            while i < len(lines):
+                cur = lines[i]
+                if cur.strip() and not cur.lstrip().startswith('#'):
+                    cur_indent = len(cur) - len(cur.lstrip(' '))
+                    if cur_indent <= indent and cur.lstrip().startswith('- '):
+                        break
+                    if cur_indent < indent:
+                        break
+                rm = __import__('re').match(r'^\s+run:\s*(.*)$', cur)
+                if rm:
+                    val = rm.group(1).strip()
+                    if val in ('|', '|-', '>', '>-'):
+                        run_indent = len(cur) - len(cur.lstrip(' '))
+                        i += 1
+                        while i < len(lines):
+                            bl = lines[i]
+                            if bl.strip() and (len(bl) - len(bl.lstrip(' '))) <= run_indent:
+                                break
+                            run_chunks.append(bl.strip())
+                            i += 1
+                        continue
+                    else:
+                        run_chunks.append(val)
+                i += 1
+            run_text = '\n'.join(run_chunks).strip()
+            if run_text and 'ci_summary.py' not in run_text:
+                steps.append({'name': name, 'run': run_text})
+        return steps
+
+    def test_real_workflow_single_game_keeps_all_checks(self):
+        steps = self._parse_workflow_steps(
+            (ROOT / '.github/workflows/validate-integrations.yml').read_text(encoding='utf-8')
+        )
+        self.assertGreater(len(steps), 20)
         kept, note = S.select_steps(['risk-of-rain-2/crossplay/index.html'], steps)
         self.assertLess(len(kept), len(steps))
         checks_all = [s for s in steps if not S.is_rebuild(s)
