@@ -1,0 +1,284 @@
+/* Mythic Survivors Hub Homepage Styles (F9) — Full-bleed Rift Hero + Roster Strip */
+.ms-hero-band {
+  position: relative;
+  background: var(--ms-navy-deep);
+  color: #fff;
+  overflow: hidden;
+  border-bottom: 3px solid var(--ms-gold-bright);
+}
+.ms-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  opacity: 0.34;
+  pointer-events: none;
+}
+.ms-hero-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(14, 20, 36, 0.94) 0%, rgba(14, 20, 36, 0.78) 55%, rgba(14, 20, 36, 0.86) 100%);
+  pointer-events: none;
+}
+.ms-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 36px 20px 32px;
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  gap: 28px;
+  align-items: center;
+}
+.ms-hero-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ms-gold-bright);
+  margin-bottom: 8px;
+}
+.ms-hero-inner h1 {
+  font-family: var(--ms-font-head);
+  font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+  line-height: 1.15;
+  margin: 0 0 12px;
+  color: #fff;
+}
+.ms-hero-lead {
+  font-size: 1rem;
+  color: #e4eaf5;
+  margin: 0 0 16px;
+  max-width: 58ch;
+}
+.ms-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.ms-status-strip span {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(229, 169, 60, 0.45);
+  color: #f8f2e4;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.ms-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ms-hero-actions .btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.ms-hero-actions .btn-secondary:hover {
+  background: #fff;
+  color: var(--ms-navy);
+}
+
+/* Right-side Live Snapshot / Roster Panel */
+.ms-snapshot-panel {
+  background: rgba(14, 20, 36, 0.86);
+  border: 1px solid rgba(229, 169, 60, 0.48);
+  border-radius: 12px;
+  padding: 18px;
+  backdrop-filter: blur(4px);
+}
+.ms-snapshot-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ms-gold-bright);
+  margin: 0 0 12px;
+}
+.ms-roster-mini {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ms-roster-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 8px 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.ms-roster-chip:hover { border-color: var(--ms-gold-bright); background: rgba(229, 169, 60, 0.18); }
+.ms-roster-chip img {
+  width: 44px;
+  height: 44px;
+  max-width: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.ms-code-teaser {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(229, 169, 60, 0.14);
+  border: 1px solid rgba(229, 169, 60, 0.42);
+  border-radius: 8px;
+  font-size: 0.86rem;
+  color: #fff7e6;
+  text-decoration: none;
+}
+.ms-code-teaser strong { color: var(--ms-gold-bright); }
+.ms-code-teaser span:last-child { white-space: nowrap; flex-shrink: 0; }
+
+/* Quick Jump Bar */
+.ms-quick-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 24px;
+  padding: 10px 12px;
+  background: var(--ms-surface-alt);
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius);
+}
+.ms-quick-jump a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ms-card);
+  border: 1px solid var(--ms-border);
+  color: var(--ms-navy);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+.ms-quick-jump a:hover { border-color: var(--ms-gold); color: var(--ms-gold); }
+
+/* Entry Cards (asymmetric featured top 2 + 4 compact below) */
+.ms-entries-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ms-entry-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--ms-card);
+  border: 1px solid var(--ms-border);
+  border-left: 4px solid var(--ms-gold);
+  border-radius: var(--ms-radius);
+  padding: 16px;
+  color: var(--ms-ink);
+  text-decoration: none;
+  box-shadow: var(--ms-shadow);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.ms-entry-card.is-compact { border-left-color: var(--ms-teal); }
+.ms-entry-card:hover { border-color: var(--ms-gold); transform: translateY(-1px); }
+.ms-entry-thumb {
+  width: 68px;
+  height: 68px;
+  max-width: 68px;
+  max-height: 68px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #171f33;
+  padding: 6px;
+  flex-shrink: 0;
+}
+.ms-entry-body strong {
+  display: block;
+  font-family: var(--ms-font-head);
+  font-size: 1.08rem;
+  color: var(--ms-navy);
+  margin-bottom: 4px;
+}
+.ms-entry-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ms-ink-soft);
+  line-height: 1.48;
+}
+
+/* Quick Finder Grid */
+.ms-finder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.ms-finder-item {
+  background: var(--ms-surface-alt);
+  border: 1px solid var(--ms-border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.ms-finder-item strong { display: block; color: var(--ms-navy); margin-bottom: 4px; }
+.ms-finder-item p { margin: 0 0 8px; font-size: 0.88rem; color: var(--ms-ink-soft); }
+.ms-finder-item a { font-size: 0.86rem; font-weight: 700; color: var(--ms-teal); text-decoration: none; }
+.ms-finder-item a:hover { color: var(--ms-gold); }
+
+/* Updates Strip */
+.ms-updates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.ms-update-card {
+  background: var(--ms-card);
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius);
+  padding: 16px;
+  box-shadow: var(--ms-shadow);
+}
+.ms-update-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--ms-ink-soft);
+  margin-bottom: 8px;
+}
+.ver-pill {
+  background: var(--ms-navy);
+  color: var(--ms-gold-bright);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.ms-update-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.ms-update-card p { margin: 0 0 10px; font-size: 0.88rem; color: var(--ms-ink-soft); }
+.ms-update-card a { color: var(--ms-teal); font-weight: 700; font-size: 0.88rem; text-decoration: none; }
+
+@media (max-width: 900px) {
+  .ms-hero-inner { grid-template-columns: 1fr; padding: 24px 16px 22px; gap: 18px; }
+  .ms-finder-grid, .ms-updates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .ms-entries-grid, .ms-finder-grid, .ms-updates-grid { grid-template-columns: 1fr; }
+  .ms-roster-mini { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ms-hero-inner { padding: 16px 14px 16px; gap: 12px; }
+  .ms-hero-inner h1 { font-size: 1.48rem; margin-bottom: 8px; }
+  .ms-hero-lead { font-size: 0.92rem; margin-bottom: 10px; }
+  .ms-status-strip { gap: 6px; margin-bottom: 10px; }
+  .ms-snapshot-panel { padding: 12px; }
+}
