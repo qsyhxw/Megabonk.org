@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 P = '/hordes-of-azeroth/'
 REPO = 'https://github.com/jonhaldors/hordes-of-azeroth'
 RELEASE = REPO + '/releases'
-AD = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+AD = ''
 
 
 def ext(url, label):

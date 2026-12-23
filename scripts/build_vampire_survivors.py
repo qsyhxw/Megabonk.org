@@ -12,7 +12,7 @@ DEMO='https://poncle.itch.io/vampire-survivors'
 ONLINE='https://poncle.games/vs-online-faq'
 LOCAL='https://poncle.games/coop-faq'
 STEAM='https://store.steampowered.com/app/1794680/Vampire_Survivors/'
-AD='<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+AD=''
 
 def ext(url,label):
  return f'<a href="{escape(url,quote=True)}" target="_blank" rel="noopener noreferrer">{label} ↗<span class="sr-only"> (external website)</span></a>'

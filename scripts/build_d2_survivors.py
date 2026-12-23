@@ -10,7 +10,7 @@ ZH=P+'zh/localization/'
 GAME='https://play.d2survivors.org/play/'
 ORIGINAL='https://d2survivors.lol/'
 PATCH='https://jtnhrbpvvm-spec.github.io/taiwan_game2/D2%E4%BF%AE%E6%94%B9%E7%89%88/'
-AD='<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+AD=''
 
 def ext(url,label):return f'<a href="{escape(url,quote=True)}" target="_blank" rel="noopener noreferrer">{label} ↗</a>'
 def ref(i):return ''

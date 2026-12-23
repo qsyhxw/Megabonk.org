@@ -15,7 +15,7 @@ from site_analytics import write_html
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "/korridor/"
-AD = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+AD = ''
 TOOLS_JS = '<script defer src="/assets/korridor/tools.js?v=20261216"></script>'
 
 # Real in-game icons extracted from verified KORRIDOR gameplay captures (/assets/korridor/icons/)

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ROUTE = '/pokeversus/'
 GAME = 'https://pokeversus.com/'
 NEWS = GAME + 'js/news.js'
-AD = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+AD = ''
 
 
 def ext(url, label):

@@ -134,7 +134,7 @@ def render_page(*, rel_url, title, desc, h1, eyebrow, format_name, answer_html, 
         f'<link rel="stylesheet" href="/assets/guide-article-layout.css">'
         f'<link rel="stylesheet" href="/assets/pokelit/theme.css?v={THEME_CSS_V}">'
         f'{hub_css}'
-        f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+        f''
         f'{scripts_html}'
         f'</head><body class="{body_cls}" data-format="{format_name}">'
         f'<a class="skip" href="#main">Skip to content</a>'

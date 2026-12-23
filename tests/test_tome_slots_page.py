@@ -70,7 +70,7 @@ class TomeSlotsPageTests(unittest.TestCase):
         self.assertEqual(len(howto["step"]), 4)
 
     def test_tracking_and_ads_match_site_requirements(self):
-        self.assertIn("ca-pub-8830315294299920", self.html)
+        self.assertNotIn("ca-pub-8830315294299920", self.html)
         self.assertIn("G-V5X87M8JFL", self.html)
 
     def test_related_pages_link_both_ways(self):

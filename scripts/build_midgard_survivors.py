@@ -70,7 +70,7 @@ def shell(route, title, description, body, home=False, trust=False, fmt='guide',
         f'<meta property="og:url" content="https://megabonk.org{route}">'
         f'<meta property="og:image" content="https://megabonk.org/assets/midgard-survivors/{og_stem}-800.webp">'
     )
-    ad = '' if trust else '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+    ad = '' if trust else ''
     fmt_attr = '' if trust else f' data-format="{fmt}"'
     cls = 'midgard-theme guide-layout midgard-guide' + (' mg-hub' if home else '')
     return (

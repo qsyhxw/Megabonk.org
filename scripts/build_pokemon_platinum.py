@@ -22,7 +22,7 @@ BASE = "/pokemon-platinum/"
 SITE = "https://megabonk.org"
 UPDATED = "2026-12-22"
 UPDATED_HUMAN = "22 Dec 2026"
-AD = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+AD = ''
 
 
 def asset_hash(rel_path):

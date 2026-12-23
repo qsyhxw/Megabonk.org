@@ -2,7 +2,7 @@
 from html import escape
 from game_sections import navigation
 
-AD = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+AD = ''
 STEAM_117 = 'https://store.steampowered.com/news/app/1794680/'
 
 

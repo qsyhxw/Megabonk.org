@@ -12,7 +12,7 @@ STEAM='https://store.steampowered.com/app/632360/Risk_of_Rain_2/'
 WIKI='https://riskofrain2.wiki.gg/wiki/'
 PATCH='https://steamcommunity.com/games/632360/announcements/detail/4608959311789637971'
 ART='https://steamcommunity.com/games/632360/announcements/detail/2098055393562282872'
-AD='<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+AD=''
 ROUTES=['/risk-of-rain-2/crossplay/','/risk-of-rain-2/gold-portal/','/risk-of-rain-2/ru/bulwarks-ambry/']
 def ext(url,label):return f'<a href="{escape(url,quote=True)}" target="_blank" rel="noopener noreferrer">{label} ↗</a>'
 def ref(n):return f'<sup class="ref"><a href="#source-{n}" aria-label="Source {n}">[{n}]</a></sup>'

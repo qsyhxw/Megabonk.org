@@ -43,7 +43,6 @@ def build():
 <meta property="og:description" content="A WoW-style arena PvP game, hosted by its original project.">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{manifest['site']}{ASSETS}/town-1052.webp">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>
 </head>
 <body class="arena-of-champions-theme arena-of-champions-hub guide-layout" data-format="play" data-v320="1">
 <a class="skip" href="#main">Skip to content</a>

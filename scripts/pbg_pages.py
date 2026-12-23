@@ -17,7 +17,7 @@ SITE = "https://megabonk.org"
 BASE = "/pokemon-battlegrounds/"
 GAME = "https://pbranked.com/"
 USAGE_URL = "https://pbranked.com/usage"
-ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+ADS = ''
 UPDATED = "2026-12-21"
 UPDATED_LABEL = "21 December 2026"
 MOBILE_UPDATED_LABEL = "23 December 2026"

@@ -29,7 +29,7 @@ NAV=[('Play',P+'play/'),('Start here',P+'beginners-guide/'),('Starters',P+'start
 def navlinks(path):
     return ''.join(f'<a href="{u}"'+(' class="nav-play"' if u==P+'play/' else '')+(' aria-current="page"' if path==u else '')+'>'+('<span aria-hidden="true">▶</span> ' if u==P+'play/' else '')+f'{label}</a>' for label,u in NAV)
 def shell(path,title,desc,body,image='forest-1280.webp',lang='en',noindex=False,script=''):
-    advertising = '' if noindex or path in [P+'about/',P+'contact/',P+'privacy/'] else '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+    advertising = '' if noindex or path in [P+'about/',P+'contact/',P+'privacy/'] else ''
     alternates=''
     if path in [P+'beginners-guide/',P+'zh/beginners-guide/']:
         alternates=f'<link rel="alternate" hreflang="en" href="{BASE+P}beginners-guide/"><link rel="alternate" hreflang="zh-Hans" href="{BASE+P}zh/beginners-guide/"><link rel="alternate" hreflang="x-default" href="{BASE+P}beginners-guide/">'

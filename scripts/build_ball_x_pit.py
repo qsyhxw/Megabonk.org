@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 P='/ball-x-pit/'
 BASE='https://megabonk.org'
 DATE='2026-12-04'
-ADS='<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+ADS=''
 NAV=[('Start here','beginners-guide/'),('Evolutions','evolutions/'),('Builds','builds/'),('Progress','trophy-guide/')]
 def slug(s):return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')
 def ext(url,label):return f'<a href="{e(url,quote=True)}" target="_blank" rel="noopener noreferrer">{e(label)} ↗</a>'

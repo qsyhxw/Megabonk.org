@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = "ios-games-like-pokemon"
 BASE = f"/{GAME}/"
 SITE = "https://megabonk.org"
-AD = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+AD = ''
 CHANGE_DATE = "2026-12-23"
 
 

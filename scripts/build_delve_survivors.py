@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SLUG = "delve-survivors-a-dungeon-roguelike"
 BASE = f"/{SLUG}/"
 SITE = "https://megabonk.org"
-AD = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+AD = ''
 
 
 def asset_hash(rel_path):

@@ -174,7 +174,7 @@ def shell(route, page, body_cls, extra_css, main, og_type='article'):
 
 def ads(html):
     """普通内容页保留站点既有 AdSense 加载器；信任页不放。"""
-    tag = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+    tag = ''
     return html.replace('</head>', tag + '</head>', 1)
 
 

@@ -10,7 +10,7 @@ from soulstone_buquan_pages import NEW_PAGES
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://megabonk.org'
 A = '/assets/soulstone-survivors/'
-AD = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+AD = ''
 FILTER_JS = f'<script src="{A}filter.js" defer></script>'
 NAV = [('Start here', P + 'beginners-guide/'), ('Builds', P + 'builds/'), ('Tier List', P + 'tier-list/'), ('Characters', P + 'characters/'), ('Titan Hunt', P + 'titan-hunt/'), ('More games', '/#more-games')]
 

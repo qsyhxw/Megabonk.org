@@ -8,7 +8,7 @@ from build_pokebonk import ext, table, section
 ROOT = Path(__file__).resolve().parents[1]
 P = '/survivor-ace/'
 BASE = 'https://megabonk.org'
-ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+ADS = ''
 UPDATED = '2026-12-21'
 PATHS = {
     'en': P + 'codes/',

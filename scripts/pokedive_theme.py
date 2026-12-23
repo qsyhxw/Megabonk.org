@@ -24,7 +24,7 @@ from play_recommendations import recommendations, stylesheet
 from site_analytics import _version_css, inject as inject_umami
 from game_seo import edit as edit_seo
 
-AD = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+AD = ''
 GAME_URL = 'https://pokedive.com/en/'
 WIKI_URL = 'https://pokedive.com/en/wiki/'
 DISCORD_URL = 'https://pokedive.com/discord'

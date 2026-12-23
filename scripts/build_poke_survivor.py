@@ -20,7 +20,7 @@ BASE='https://megabonk.org'
 P='/poke-survivor/'
 A='/assets/poke-survivor/'
 NAV=[('▶ Play',P+'play/'),('Start here',P+'beginners-guide/'),('Build checks',P+'builds/'),('Guides',P+'#guides'),('Mobile',P+'mobile/')]
-ADS='<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+ADS=''
 
 def navlinks(path):
     return ''.join(f'<a href="{url}"'+(' class="nav-play"' if url==P+'play/' else '')+(' aria-current="page"' if path==url else '')+f'>{label}</a>' for label,url in NAV)

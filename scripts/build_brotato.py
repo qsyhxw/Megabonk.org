@@ -6,7 +6,7 @@ from site_analytics import write_html
 from brotato_content import PAGES,STORE,BASE,NEWS,PRESS,link,p,table
 ROOT=Path(__file__).resolve().parents[1]
 PREFIX='/brotato/'
-AD='<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
+AD=''
 MEDIA=json.loads((ROOT/'data/brotato-media.json').read_text(encoding='utf8'))
 NAV=[('Start here',PREFIX),('Evolution',PREFIX+'evolution/'),('Co-op',PREFIX+'co-op/'),('Guides',PREFIX+'#guides'),('More games','/#more-games')]
 
