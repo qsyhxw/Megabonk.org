@@ -172,10 +172,16 @@ jobs:
         run: |
           python scripts/build_risk_of_rain_2.py
           node scripts/test_ror2_compatibility.cjs
-      - name: Rebuild Mythic Survivors installation task
+      - name: Rebuild Mythic Survivors guides
         id: s29
         if: always()
-        run: python scripts/build_mythic_survivors.py
+        run: |
+          python scripts/build_mythic_survivors.py --as-of-updated
+          python -m unittest tests.test_mythic_survivors_codes
+          git diff --ignore-cr-at-eol --exit-code -- mythic-survivors/ data/mythic-survivors-data.json data/mythic-survivors-codes.json data/mythic-survivors-pages.json data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . mythic-survivors --check
+          python scripts/content_gate.py --theme . mythic-survivors
+          python scripts/content_gate.py . mythic-survivors/index.html mythic-survivors/codes/index.html mythic-survivors/tier-list/index.html mythic-survivors/best-class/index.html mythic-survivors/runes-forge/index.html mythic-survivors/evolution/index.html mythic-survivors/download-mod/index.html
       - name: Rebuild KORRIDOR guides
         id: s29b
         if: always()

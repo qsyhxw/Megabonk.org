@@ -56,7 +56,7 @@ GAMES = {
     'hordes-of-azeroth': {'dirs': ['hordes-of-azeroth/', 'assets/hordes-of-azeroth/'], 'files': ['data/hordes-of-azeroth', 'scripts/hordes_'], 'scripts': ['build_hordes_of_azeroth.py']},
     'risk-of-rain-2': {'dirs': ['risk-of-rain-2/', 'assets/risk-of-rain-2/'], 'files': ['data/risk-of-rain-2', 'scripts/ror2_'],
                        'scripts': ['build_risk_of_rain_2.py']},
-    'mythic-survivors': {'dirs': ['mythic-survivors/', 'assets/mythic-survivors/'], 'files': ['data/mythic-', 'scripts/mythic_'],
+    'mythic-survivors': {'dirs': ['mythic-survivors/', 'assets/mythic-survivors/'], 'files': ['data/mythic-', 'scripts/mythic_', 'tests/test_mythic_survivors_codes.py'],
                          'scripts': ['build_mythic_survivors.py']},
     'korridor': {'dirs': ['korridor/', 'assets/korridor/'], 'files': ['data/korridor-'], 'scripts': ['build_korridor.py']},
     'pokemon-go': {'dirs': ['pokemon-go/', 'assets/pokemon-go/'], 'files': ['data/pokemon-go-'], 'scripts': ['build_pokemon_go.py']},
