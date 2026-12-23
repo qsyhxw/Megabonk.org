@@ -116,6 +116,51 @@ def fmt_int(n: int) -> str:
     return f"{int(n):,}"
 
 
+def fmt_unlock(raw: str, data: dict) -> str:
+    return str(raw).replace("{ECHO_GEMS}", fmt_int(data["echo_gem_cost"]))
+
+
+def fmt_slots(data: dict) -> dict:
+    lv = data["slot_unlock_levels"]
+    return {
+        "s1": lv[0],
+        "s2": lv[1],
+        "s3": lv[2],
+        "s4": lv[3],
+        "all_slash": f"{lv[0]}/{lv[1]}/{lv[2]}/{lv[3]}",
+        "later_slash": f"{lv[1]}/{lv[2]}/{lv[3]}",
+        "later_words": f"Level {lv[1]} (Slot 2), Level {lv[2]} (Slot 3), and Level {lv[3]} (Slot 4)",
+    }
+
+
+def latest_updates_list(data: dict, m: dict):
+    sl = fmt_slots(data)
+    return [
+        {
+            "date": data["updated"],
+            "text": f"Launched Monster Survivors Best hub with Patch v{data['ios_version']} weapon tier list, 4-slot Loadout Synergy Checker, hero unlocks, 4+2 gear/pet tables, and crash fixes.",
+            "href": BASE,
+        },
+        {
+            "date": data["ios_release_date"],
+            "text": f"iOS Patch v{data['ios_version']} live on US App Store ({fmt_int(data['ios_ratings_count'])} ratings, {data['ios_rating_score']:.2f}/5, {m['ios_mb']}) — smoother wave runs and performance tuning.",
+            "href": f"{BASE}best-weapons/",
+        },
+        {
+            "date": data["android_release_date"],
+            "text": f"Android Patch v{data['android_version']} live on Google Play ({data['android_reviews_label']} reviews, {data['android_rating_score']:.1f}/5); community guides cover the 4-slot weapon cadence (Lvl {sl['all_slash']}) and 4+2 gear meta.",
+            "href": f"{BASE}best-builds/",
+        },
+    ]
+
+
+def icon_or_badge(icon_path, monogram: str = "", alt: str = "", cls: str = "") -> str:
+    if icon_path:
+        return icon_img(icon_path, alt=alt, cls=cls)
+    label = escape((monogram or "MS")[:3].upper())
+    return f'<span class="icon-badge" aria-hidden="true">{label}</span>'
+
+
 def compute_metrics(data: dict) -> dict:
     weapons = data["weapons"]
     heroes = data["heroes"]
@@ -191,8 +236,8 @@ def shell(
     trust: bool = False,
     error: bool = False,
 ) -> str:
-    canon = f"{SITE}{rel_url}"
-    canon_tag = "" if error else f'<link rel="canonical" href="{escape(canon, quote=True)}">'
+    canon = f"{SITE}{BASE}404" if error else f"{SITE}{rel_url}"
+    canon_tag = f'<link rel="canonical" href="{escape(canon, quote=True)}">'
     og_url = f"{SITE}{BASE}" if error else canon
     theme_v = asset_hash(f"assets/{GAME}/theme.css")
     hub_css = f'<link rel="stylesheet" href="/assets/{GAME}/hub.css?v={asset_hash(f"assets/{GAME}/hub.css")}">' if is_hub else ""
@@ -252,18 +297,19 @@ def build_hub(data: dict, m: dict):
     top_w = data["weapons"][:4]
     hw, hh = image_dims(f"/assets/{GAME}/promo/hero-arena-800.webp")
 
+    sl = fmt_slots(data)
     hero_thumbs = "".join(
         f'<a class="msb-thumb-chip" href="{BASE}best-weapons/#weapon-{escape(w["slug"])}">'
-        f'{icon_img(w["icon"], alt="")}<span>{escape(w["name"].split(" (")[0])}</span></a>'
+        f'{icon_or_badge(w["icon"], w.get("monogram", ""), alt="")}<span>{escape(w["name"].split(" (")[0])}</span></a>'
         for w in top_w
     )
 
     preview_rows = "".join(
         f'<tr>'
-        f'<td><div class="entity-cell">{icon_img(w["icon"], alt="")}<span>{escape(w["name"])}</span></div></td>'
+        f'<td><div class="entity-cell">{icon_or_badge(w["icon"], w.get("monogram", ""), alt="")}<span>{escape(w["name"])}</span></div></td>'
         f'<td>{tier_badge(w["tier"])}</td>'
         f'<td>{escape(w["role_label"])}</td>'
-        f'<td>{escape(w["unlock"])}</td>'
+        f'<td>{escape(fmt_unlock(w["unlock"], data))}</td>'
         f'</tr>'
         for w in data["weapons"][:6]
     )
@@ -271,7 +317,7 @@ def build_hub(data: dict, m: dict):
     updates_html = "".join(
         f'<li><span class="msb-update-date">{escape(u["date"])}</span><br>'
         f'<a href="{escape(u["href"])}">{escape(u["text"])}</a></li>'
-        for u in data["latest_updates"]
+        for u in latest_updates_list(data, m)
     )
 
     faqs = [
@@ -285,7 +331,7 @@ def build_hub(data: dict, m: dict):
         ),
         (
             "When do all 4 weapon slots unlock during a run?",
-            "Slot 1 starts unlocked at Level 1. Additional weapon slots unlock inside each run at Level 5 (Slot 2), Level 12 (Slot 3), and Level 20 (Slot 4), so picking Natural Lure early speeds up your full 4-weapon spike."
+            f"Official store parkour captures show Slot 1 starting unlocked at Level {sl['s1']}, with locked slot badges at {sl['later_words']} (exact slot timing can vary by mode or build preview), so picking Natural Lure early speeds up your full 4-weapon spike."
         ),
         (
             "What is the best gear set and pet combination?",
@@ -293,11 +339,11 @@ def build_hub(data: dict, m: dict):
         ),
         (
             "Are there any active Monster Survivors redeem codes?",
-            f"As of {data['updated_label']}, the VOODOO mobile version of Monster Survivors has no public in-game redeem code menu and zero active promo codes. Earn Gems legitimately through chapter milestones, Battlepass rewards, and events."
+            f"As of {data['updated_label']}, no public in-game redeem code menu or active official promo codes have been found in VOODOO's mobile version of Monster Survivors. Earn Gems legitimately through chapter milestones, Battlepass rewards, and events."
         ),
         (
-            "Is this guide for the VOODOO mobile app or the Switch and PS5 game?",
-            f"Every build, weapon ranking, and gear table here covers the VOODOO / Rivvy Games mobile app (iOS v{data['ios_version']} and Android v{data['android_version']}). Console versions on Nintendo Switch, PS4, and PS5 are separate titles with different rosters and trophy lists."
+            "Is this guide for the VOODOO mobile app or the Switch and PS5 console versions?",
+            f"Every build, weapon ranking, and gear table here covers VOODOO / Rivvy Games' mobile app (iOS v{data['ios_version']} and Android v{data['android_version']}). QubicGames publishes official VOODOO-licensed console ports on Nintendo Switch and PlayStation (PS4 playable on PS5) with separate patch pacing and trophies, while Monster Survivors: Hunting Wilds (Kanuni Games) is a different game."
         ),
     ]
 
@@ -375,7 +421,7 @@ def build_hub(data: dict, m: dict):
           {icon_img("/assets/monster-survivors-best/icons/sword.webp", alt="")}
           <h3>Best Builds &amp; 4-Slot Synergy Checker ({m["n_builds"]} Meta Setups)</h3>
         </div>
-        <p>Copy ready-to-run builds for Echo, Balancio, Arcanix, and Miyu, check Lvl 1/5/12/20 slot tempo, and score your own 4-weapon + gear loadout live.</p>
+        <p>Copy ready-to-run builds for Echo, Balancio, Arcanix, and Miyu, check Lvl {escape(sl["all_slash"])} slot tempo, and score your own 4-weapon + gear loadout live.</p>
         <span class="msb-entry-cta">Launch 4-slot build checker →</span>
       </a>
       <a class="msb-entry msb-entry-compact" href="{BASE}best-heroes/">
@@ -383,7 +429,7 @@ def build_hub(data: dict, m: dict):
           {icon_img("/assets/monster-survivors-best/icons/hero-echo.webp", alt="")}
           <h3>Best Heroes &amp; Unlocks ({m["n_heroes"]} Heroes)</h3>
         </div>
-        <p>Compare Echo, Balancio, Arcanix, Miyu, and Rootsy perks, Level 40 stat scaling, and the 10,000-gem unlock order.</p>
+        <p>Compare Echo, Balancio, Arcanix, Miyu, and Rootsy perks, Level 40 stat scaling, and the {fmt_int(data["echo_gem_cost"])}-gem unlock order.</p>
         <span class="msb-entry-cta">See hero rankings →</span>
       </a>
       <a class="msb-entry msb-entry-compact" href="{BASE}best-gear-and-pets/">
@@ -404,7 +450,7 @@ def build_hub(data: dict, m: dict):
       </a>
       <a class="msb-entry msb-entry-compact" href="{BASE}best-weapons/?role=crowd-clear#weapon-table">
         <div class="msb-entry-top">
-          {icon_img("/assets/monster-survivors-best/icons/skill-pulse.webp", alt="")}
+          {icon_img("/assets/monster-survivors-best/icons/shotgun.webp", alt="")}
           <h3>Filter All {m["n_s_weapons"]} S-Tier Weapons</h3>
         </div>
         <p>Jump straight into the pre-filtered crowd-clear and S-tier weapon table to match your current hero unlock.</p>
@@ -455,10 +501,11 @@ def build_weapons(data: dict, m: dict):
     for w in weapons:
         by_tier.setdefault(w["tier"], []).append(w)
 
+    sl = fmt_slots(data)
     def chips_for(t):
         return "".join(
             f'<a class="tier-chip" href="#weapon-{escape(w["slug"])}">'
-            f'{icon_img(w["icon"], alt="")}<span>{escape(w["name"])}</span></a>'
+            f'{icon_or_badge(w["icon"], w.get("monogram", ""), alt="")}<span>{escape(w["name"])}</span></a>'
             for w in by_tier.get(t, [])
         )
 
@@ -466,11 +513,11 @@ def build_weapons(data: dict, m: dict):
         f'<tr id="weapon-{escape(w["slug"])}" data-slug="{escape(w["slug"])}" data-name="{escape(w["name"])}" '
         f'data-tier="{escape(w["tier"].lower())}" data-tier-order="{w["tier_order"]}" data-rank="{w["rank"]}" '
         f'data-role-key="{escape(w["role_key"])}">'
-        f'<td><div class="entity-cell">{icon_img(w["icon"], alt="")}<span>{escape(w["name"])}</span></div></td>'
+        f'<td><div class="entity-cell">{icon_or_badge(w["icon"], w.get("monogram", ""), alt="")}<span>{escape(w["name"])}</span></div></td>'
         f'<td>{tier_badge(w["tier"])}</td>'
         f'<td>{escape(w["role_label"])}</td>'
         f'<td>{escape(w["best_upgrades"])}</td>'
-        f'<td>{escape(w["unlock"])}</td>'
+        f'<td>{escape(fmt_unlock(w["unlock"], data))}</td>'
         f'<td>{escape(w["summary"])}</td>'
         f'</tr>'
         for w in weapons
@@ -487,11 +534,11 @@ def build_weapons(data: dict, m: dict):
         ),
         (
             "How many weapons can you carry in one run?",
-            "You can carry up to 4 weapons simultaneously. Slot 1 starts open, Slot 2 unlocks at in-run Level 5, Slot 3 at Level 12, and Slot 4 at Level 20."
+            f"You can carry up to 4 weapons simultaneously. Official parkour gameplay captures display Slot 1 open at Level {sl['s1']} with locked slot badges at {sl['later_words']} (exact timing can vary by mode or build preview)."
         ),
         (
             "Why do high-wave builds run Bat Gun alongside Plasma Beam?",
-            "Plasma Beam melts dense crowds but gives zero recovery. Bat Gun rolls high Life Steal (reported up to 50%), turning rapid hits into continuous healing against boss projectiles."
+            "Plasma Beam melts dense crowds but gives zero recovery. Bat Gun rolls high Life Steal (community-reported up to 50%), turning rapid hits into continuous healing against boss projectiles."
         ),
     ]
 
@@ -611,7 +658,7 @@ def build_weapons(data: dict, m: dict):
   <div class="card-grid">
     <div class="info-card">
       <h3>{icon_img("/assets/monster-survivors-best/icons/plasma-beam.webp", alt="")}Endgame 4-Slot Meta (Echo)</h3>
-      <p><strong>Plasma Beam + Sword + Bat Gun + Shotgun.</strong> Covers full-screen mob density, close knockback, 50% Life Steal recovery, and boss burst. Test variations in our <a href="{BASE}best-builds/">4-Slot Loadout Checker</a>.</p>
+      <p><strong>Plasma Beam + Sword + Bat Gun + Shotgun.</strong> Covers full-screen mob density, close knockback, community-reported up to 50% Life Steal recovery, and boss burst. Test variations in our <a href="{BASE}best-builds/">4-Slot Loadout Checker</a>.</p>
     </div>
     <div class="info-card">
       <h3>{icon_img("/assets/monster-survivors-best/icons/sword.webp", alt="")}No-Echo Progression Combo</h3>
@@ -641,19 +688,20 @@ def build_builds(data: dict, m: dict):
     g_map = {g["slug"]: g for g in data["gear_sets"]}
     p_map = {p["slug"]: p for p in data["pets"]}
 
+    sl = fmt_slots(data)
     loadout_cards = []
     for b in data["builds"]:
         hero = h_map[b["hero"]]
         gear = g_map[b["gear"]]
         pet = p_map[b["pet"]]
         slot_html = "".join(
-            f'<div class="slot-pill">{icon_img(w_map[ws]["icon"], alt="")}'
+            f'<div class="slot-pill">{icon_or_badge(w_map[ws]["icon"], w_map[ws].get("monogram", ""), alt="")}'
             f'<div><span>{escape(w_map[ws]["name"].split(" (")[0])}</span><small>Slot {i+1} · Lvl {data["slot_unlock_levels"][i]}</small></div></div>'
             for i, ws in enumerate(b["weapons"])
         )
         loadout_cards.append(
             f'<div class="loadout" id="build-{escape(b["id"])}">'
-            f'<div class="loadout-head">{icon_img(hero["icon"], alt="")}<div>'
+            f'<div class="loadout-head">{icon_or_badge(hero["icon"], hero.get("monogram", ""), alt="")}<div>'
             f'<h3>{escape(b["name"])}</h3>'
             f'<span class="badge badge-magenta">{escape(b["tag"])}</span> '
             f'<span class="badge badge-dark">{escape(hero["name"])}</span>'
@@ -703,7 +751,7 @@ def build_builds(data: dict, m: dict):
         ),
         (
             "Why should you grab Scavenger and Natural Lure early?",
-            "Natural Lure pulls XP cubes across a wide radius so you unlock Weapon Slot 2 (Lvl 5), Slot 3 (Lvl 12), and Slot 4 (Lvl 20) faster, while Scavenger scales material income and late-run attack bonuses."
+            f"Natural Lure pulls XP cubes across a wide radius so you reach later weapon slot unlocks ({sl['later_words']} in store parkour captures) faster, while Scavenger scales material income and late-run attack bonuses."
         ),
     ]
 
@@ -738,6 +786,7 @@ def build_builds(data: dict, m: dict):
 
 <section id="loadout-checker" data-loadout-checker>
   <h2>Interactive 4-Slot Loadout Synergy Checker</h2>
+  <p>Editorial role-coverage scorer: points sum unique weapon roles plus hero and gear bonuses (duplicate weapon slots are flagged and not double-counted; pet selection updates economy and utility notes rather than combat points).</p>
   <div class="tool-panel">
     <div class="chip-row" aria-label="Loadout presets">
       {preset_btns}
@@ -749,10 +798,10 @@ def build_builds(data: dict, m: dict):
       <div class="filter-field"><label for="lc-pet">Pet</label><select id="lc-pet">{p_opts}</select></div>
     </div>
     <div class="filter-bar">
-      <div class="filter-field"><label for="lc-w1">Slot 1 (Lvl 1)</label><select id="lc-w1">{w_opts}</select></div>
-      <div class="filter-field"><label for="lc-w2">Slot 2 (Lvl 5)</label><select id="lc-w2">{w_opts.replace('value="sword"', 'value="sword" selected')}</select></div>
-      <div class="filter-field"><label for="lc-w3">Slot 3 (Lvl 12)</label><select id="lc-w3">{w_opts.replace('value="bat-gun"', 'value="bat-gun" selected')}</select></div>
-      <div class="filter-field"><label for="lc-w4">Slot 4 (Lvl 20)</label><select id="lc-w4">{w_opts.replace('value="shotgun"', 'value="shotgun" selected')}</select></div>
+      <div class="filter-field"><label for="lc-w1">Slot 1 (Lvl {sl["s1"]})</label><select id="lc-w1">{w_opts}</select></div>
+      <div class="filter-field"><label for="lc-w2">Slot 2 (Lvl {sl["s2"]})</label><select id="lc-w2">{w_opts.replace('value="sword"', 'value="sword" selected')}</select></div>
+      <div class="filter-field"><label for="lc-w3">Slot 3 (Lvl {sl["s3"]})</label><select id="lc-w3">{w_opts.replace('value="bat-gun"', 'value="bat-gun" selected')}</select></div>
+      <div class="filter-field"><label for="lc-w4">Slot 4 (Lvl {sl["s4"]})</label><select id="lc-w4">{w_opts.replace('value="shotgun"', 'value="shotgun" selected')}</select></div>
     </div>
     <div class="checker-output" aria-live="polite">
       <h3>Live Loadout Balance</h3>
@@ -771,12 +820,12 @@ def build_builds(data: dict, m: dict):
 <section id="slot-pacing">
   <h2>Stage-by-Stage Upgrade Order</h2>
   <ol class="step-list">
-    <li><strong>Opening Waves (Lvl 1–5):</strong> Focus XP cubes and grab <strong>Natural Lure</strong> or <strong>Scavenger</strong> early. Push your starter weapon (Sword or Plasma Beam) rather than splitting coins across four weak Lv 1 guns.</li>
-    <li><strong>Mid-Run Spike (Lvl 5–12):</strong> Slot your second weapon at Level 5 (opposite job from Slot 1: pair AoE with boss/melee) and prioritize <strong>Attack Speed</strong> + <strong>Damage</strong> so normal waves never box you in.</li>
-    <li><strong>Late-Wave Stabilization (Lvl 12–20):</strong> Unlock Slot 3 at Level 12 and Slot 4 at Level 20. Lock in <strong>Bat Gun</strong> (Life Steal) or <strong>Thirst</strong> plus <strong>Dodge</strong> before heavy ranged elites and boss bullet rings spawn.</li>
+    <li><strong>Opening Waves (Lvl {sl["s1"]}–{sl["s2"]}):</strong> Focus XP cubes and grab <strong>Natural Lure</strong> or <strong>Scavenger</strong> early. Push your starter weapon (Sword or Plasma Beam) rather than splitting coins across four weak Lv 1 guns.</li>
+    <li><strong>Mid-Run Spike (Lvl {sl["s2"]}–{sl["s3"]}):</strong> Slot your second weapon once Slot 2 opens (opposite job from Slot 1: pair AoE with boss/melee) and prioritize <strong>Attack Speed</strong> + <strong>Damage</strong> so normal waves never box you in.</li>
+    <li><strong>Late-Wave Stabilization (Lvl {sl["s3"]}–{sl["s4"]}):</strong> Fill Slots 3 and 4 as they open (shown as Lvl {sl["s3"]} and Lvl {sl["s4"]} in store parkour captures, while some combat previews display 4 equipped slots earlier at Lvl 7). Lock in <strong>Bat Gun</strong> (Life Steal) or <strong>Thirst</strong> plus <strong>Dodge</strong> before heavy boss bullet rings spawn.</li>
     <li><strong>Boss Phases (e.g., Burnt Baron):</strong> Keep moving in staggered arcs outside fire rings while Shotgun, Sniper, or Legendary Sword burns down the boss bar.</li>
   </ol>
-  {shot_fig(f"/assets/{GAME}/frames/combat-4-slots-hud.webp", "Monster Survivors in-run combat screen displaying four active weapon slots at the top HUD while clearing skeleton hordes with piercing beam attacks")}
+  {shot_fig(f"/assets/{GAME}/frames/combat-4-slots-hud.webp", "Monster Survivors official combat preview showing four equipped weapon icons at the top HUD during a Level 7 horde wave")}
 </section>
 
 <section id="skill-cards">
@@ -815,7 +864,7 @@ def build_builds(data: dict, m: dict):
 </main>"""
 
     title = f"Monster Survivors Best Builds & Loadout Checker ({m['n_builds']})"
-    desc = f"Copy the {m['n_builds']} best Monster Survivors builds for Echo, Balancio, Arcanix, and Miyu, check weapon slot unlocks (Lvl 1/5/12/20), and test your 4-slot loadout."
+    desc = f"Copy the {m['n_builds']} best Monster Survivors builds for Echo, Balancio, Arcanix, and Miyu, check weapon slot unlocks (Lvl {sl['all_slash']}), and test your 4-slot loadout."
     html = shell(f"{BASE}best-builds/", title, desc, main_html, f"/assets/{GAME}/frames/combat-4-slots-hud.webp", data_format="build", has_tools=True)
     return html, faqs
 
@@ -828,7 +877,7 @@ def build_heroes(data: dict, m: dict):
 
     def chips(t):
         return "".join(
-            f'<a class="tier-chip" href="#hero-{escape(h["slug"])}">{icon_img(h["icon"], alt="")}<span>{escape(h["name"])}</span></a>'
+            f'<a class="tier-chip" href="#hero-{escape(h["slug"])}">{icon_or_badge(h["icon"], h.get("monogram", ""), alt="")}<span>{escape(h["name"])}</span></a>'
             for h in by_tier.get(t, [])
         )
 
@@ -836,10 +885,10 @@ def build_heroes(data: dict, m: dict):
         f'<tr id="hero-{escape(h["slug"])}" data-slug="{escape(h["slug"])}" data-name="{escape(h["name"])}" '
         f'data-tier="{escape(h["tier"].lower())}" data-tier-order="{h["tier_order"]}" data-rank="{h["rank"]}" '
         f'data-role-key="{escape(h["role_key"])}">'
-        f'<td><div class="entity-cell">{icon_img(h["icon"], alt="")}<span>{escape(h["name"])}</span></div></td>'
+        f'<td><div class="entity-cell">{icon_or_badge(h["icon"], h.get("monogram", ""), alt="")}<span>{escape(h["name"])}</span></div></td>'
         f'<td>{tier_badge(h["tier"])}</td>'
         f'<td>{escape(h["role_label"])}</td>'
-        f'<td>{escape(h["unlock"])}</td>'
+        f'<td>{escape(fmt_unlock(h["unlock"], data))}</td>'
         f'<td>{escape(h["signature"])}</td>'
         f'<td>{escape(h["best_pair"])}</td>'
         f'</tr>'
@@ -847,7 +896,7 @@ def build_heroes(data: dict, m: dict):
     )
 
     detail_cards = "".join(
-        f'<div class="info-card"><h3>{icon_img(h["icon"], alt="")}{escape(h["name"])} {tier_badge(h["tier"])}</h3>'
+        f'<div class="info-card"><h3>{icon_or_badge(h["icon"], h.get("monogram", ""), alt="")}{escape(h["name"])} {tier_badge(h["tier"])}</h3>'
         f'<p><strong>Signature Kit:</strong> {escape(h["signature"])}</p>'
         f'<p>{escape(h["summary"])}</p>'
         f'<p><strong>Best Loadout:</strong> {escape(h["best_pair"])} · <a href="{BASE}best-builds/">Test in Build Checker</a></p></div>'
@@ -860,7 +909,7 @@ def build_heroes(data: dict, m: dict):
             f"Save {fmt_int(data['echo_gem_cost'])} Gems from chapter clears, Battlepass milestones, daily logins, and events to buy Echo directly from the Heroes tab, or save Summons for 5x multi-pulls to collect Echo shards steadily."
         ),
         (
-            "Is Echo or Miyu better to buy first for 10,000 Gems?",
+            f"Is Echo or Miyu better to buy first for {fmt_int(data['echo_gem_cost'])} Gems?",
             "Unlock Echo first. Echo grants exclusive access to the Plasma Beam weapon, which dramatically speeds up wave clearing across late chapters; Miyu is a strong second unlock for speed/Crit playstyles."
         ),
         (
@@ -891,7 +940,7 @@ def build_heroes(data: dict, m: dict):
   <h2>All {m["n_heroes"]} Heroes Compared</h2>
   <nav class="toc-bar" aria-label="Page sections">
     <a href="#hero-table">All {m["n_heroes"]} Heroes Table</a>
-    <a href="#unlock-order">10,000-Gem Unlock Order</a>
+    <a href="#unlock-order">{fmt_int(data["echo_gem_cost"])}-Gem Unlock Order</a>
     <a href="#hero-profiles">Hero Breakdowns</a>
     <a href="#faq">FAQ</a>
   </nav>
@@ -953,7 +1002,7 @@ def build_heroes(data: dict, m: dict):
 </main>"""
 
     title = f"Monster Survivors Best Heroes & Unlocks ({m['n_heroes']} Ranked)"
-    desc = f"Rank all {m['n_heroes']} Monster Survivors heroes (Echo, Balancio, Arcanix, Miyu, Rootsy), learn the 10,000-gem unlock order, and pair top hero perks (v{data['ios_version']})."
+    desc = f"Rank all {m['n_heroes']} Monster Survivors heroes (Echo, Balancio, Arcanix, Miyu, Rootsy), learn the {fmt_int(data['echo_gem_cost'])}-gem unlock order, and pair top hero perks (v{data['ios_version']})."
     html = shell(f"{BASE}best-heroes/", title, desc, main_html, f"/assets/{GAME}/frames/hero-gear-6slots.webp", data_format="tier", has_tools=True)
     return html, faqs
 
@@ -976,7 +1025,7 @@ def build_gear_pets(data: dict, m: dict):
         f'<tr id="pet-{escape(p["slug"])}" data-slug="{escape(p["slug"])}" data-name="{escape(p["name"])}" '
         f'data-tier="{escape(p["tier"].lower())}" data-tier-order="{p["tier_order"]}" data-rank="{p["rank"]}" '
         f'data-role-key="{escape(p["role_key"])}">'
-        f'<td><div class="entity-cell">{icon_img(p["icon"], alt="")}<span>{escape(p["name"])}</span></div></td>'
+        f'<td><div class="entity-cell">{icon_or_badge(p["icon"], p.get("monogram", ""), alt="")}<span>{escape(p["name"])}</span></div></td>'
         f'<td>{tier_badge(p["tier"])}</td>'
         f'<td>{escape(p["role_label"])}</td>'
         f'<td>{escape(p["perk"])}</td>'
@@ -996,7 +1045,7 @@ def build_gear_pets(data: dict, m: dict):
         ),
         (
             "How do you get Gilded Cores past weapon Level 30?",
-            "Gilded Cores unlock weapon level caps above Level 30 alongside scraps. Free drops are scarce and primarily come from high-difficulty Death Trials and boss competition milestones, so save them exclusively for S-tier weapons like Plasma Beam or Sword."
+            "Gilded Cores unlock weapon level caps above Level 30 alongside scraps. Community-reported free sources include high-difficulty Death Trials and boss competition milestones (drop rates are low and can shift across patches), so prioritize S-tier weapons like Plasma Beam or Sword."
         ),
         (
             "Is Pandora's Box worth chasing in runs?",
@@ -1085,7 +1134,7 @@ def build_gear_pets(data: dict, m: dict):
 
 <section id="gilded-cores">
   <h2>Gilded Cores &amp; Breaking the Level 30 Weapon Cap</h2>
-  <p>Weapons stall at Level 30 until you invest <strong>Gilded Cores</strong> and scraps to raise their rank ceiling into the Lv 31 / Lv 41 / Lv 51 skill tiers. Because free-to-play Gilded Core drops are limited to high-level Death Trials and boss competition chests, never burn cores on early B-tier weapons like Blaster or Shuriken—hold them for <a href="{BASE}best-weapons/#weapon-plasma-beam">Plasma Beam</a>, <a href="{BASE}best-weapons/#weapon-sword">Sword</a>, or <a href="{BASE}best-weapons/#weapon-bat-gun">Bat Gun</a>.</p>
+  <p>Weapons stall at Level 30 until you invest <strong>Gilded Cores</strong> and scraps to raise their rank ceiling into the Lv 31 / Lv 41 / Lv 51 skill tiers. Because reported free-to-play Gilded Core sources—such as high-level Death Trials and boss competition chests—drop slowly and can shift with updates, hold your cores for <a href="{BASE}best-weapons/#weapon-plasma-beam">Plasma Beam</a>, <a href="{BASE}best-weapons/#weapon-sword">Sword</a>, or <a href="{BASE}best-weapons/#weapon-bat-gun">Bat Gun</a> rather than early B-tier guns.</p>
 </section>
 
 <section id="pandora-box">
@@ -1104,6 +1153,7 @@ def build_gear_pets(data: dict, m: dict):
 
 
 def build_tips_fixes(data: dict, m: dict):
+    sl = fmt_slots(data)
     fix_rows = "".join(
         f'<tr><td><strong>{escape(f["symptom"])}</strong></td><td>{escape(f["cause"])}</td><td>{escape(f["fix"])}</td></tr>'
         for f in data["fixes"]
@@ -1120,7 +1170,7 @@ def build_tips_fixes(data: dict, m: dict):
         ),
         (
             "Are there any working Monster Survivors promo codes or gift codes?",
-            f"No. As of {data['updated_label']}, VOODOO's mobile version has no public promo code redemption feature. Avoid third-party gem generators or mod APKs, which risk account loss and malware."
+            f"As of {data['updated_label']}, no public in-game promo code menu or active official gift codes have been found in VOODOO's mobile version. Avoid third-party gem generators or mod APKs, which risk account loss and malware."
         ),
     ]
 
@@ -1133,14 +1183,14 @@ def build_tips_fixes(data: dict, m: dict):
 
 <div class="answer-box">
   <span class="answer-kicker">First 30 Minutes &amp; Quick Fixes</span>
-  <p>Hit Weapon Slot 4 (Lvl 20) fast with Natural Lure + Scavenger, ride ziplines to reset swarms, and disable Haptics first if waves stutter.</p>
+  <p>Hit Weapon Slot 4 (Lvl {sl["s4"]} in parkour HUD) fast with Natural Lure + Scavenger, ride ziplines to reset swarms, and disable Haptics first if waves stutter.</p>
 </div>
 
 <ol class="step-list">
-  <li><strong>Pick Sword First:</strong> Grab <a href="{BASE}best-weapons/#weapon-sword">Sword</a> for knockback, then add Chain Lightning or Wand at Slot 2 (Lvl 5).</li>
-  <li><strong>Rush Slot 4 (Lvl 20):</strong> Prioritize <strong>Natural Lure</strong> and <strong>Scavenger</strong> early to unlock all 4 weapon slots fast.</li>
+  <li><strong>Pick Sword First:</strong> Grab <a href="{BASE}best-weapons/#weapon-sword">Sword</a> for knockback, then add Chain Lightning or Wand at Slot 2 (Lvl {sl["s2"]}).</li>
+  <li><strong>Rush Slot 4 (Lvl {sl["s4"]}):</strong> Prioritize <strong>Natural Lure</strong> and <strong>Scavenger</strong> early to unlock all 4 weapon slots fast.</li>
   <li><strong>Use Parkour &amp; Staggered Dodge:</strong> Ride ziplines to break swarms, pause half a beat so ranged mobs lock on, then sidestep cleanly.</li>
-  <li><strong>Save 10,000 Gems for Echo:</strong> Skip shop rerolls—unlock <a href="{BASE}best-heroes/#hero-echo">Echo</a> first and link cloud save before troubleshooting crashes.</li>
+  <li><strong>Save {fmt_int(data["echo_gem_cost"])} Gems for Echo:</strong> Skip shop rerolls—unlock <a href="{BASE}best-heroes/#hero-echo">Echo</a> first and link cloud save before troubleshooting crashes.</li>
 </ol>
 
 <section id="parkour-dodge">
@@ -1151,8 +1201,8 @@ def build_tips_fixes(data: dict, m: dict):
     <a href="#codes-status">Redeem Codes Status</a>
     <a href="#faq">FAQ</a>
   </nav>
-  {shot_fig(f"/assets/{GAME}/frames/parkour-slot-unlocks.webp", "Monster Survivors desert arena gameplay showing weapon slot unlock badges at Lvl 5, Lvl 12, and Lvl 20 alongside ziplines, jump pads, and Prospero clover pet", eager=True)}
-  <p>Watch the top HUD during early waves: Slot 2 opens at Level 5, Slot 3 at Level 12, and Slot 4 at Level 20. Ziplines cross gaps safely while your weapons keep firing, letting you reset enemy aggro during dense waves.</p>
+  {shot_fig(f"/assets/{GAME}/frames/parkour-slot-unlocks.webp", f"Monster Survivors desert arena gameplay showing weapon slot unlock badges at Lvl {sl['s2']}, Lvl {sl['s3']}, and Lvl {sl['s4']} alongside ziplines, jump pads, and Prospero clover pet", eager=True)}
+  <p>Watch the top HUD during early waves: official parkour gameplay captures display Slot 2 unlocking at Level {sl["s2"]}, Slot 3 at Level {sl["s3"]}, and Slot 4 at Level {sl["s4"]} (exact slot timing can vary by mode or build preview). Ziplines cross gaps safely while your weapons keep firing, letting you reset enemy aggro during dense waves.</p>
   {shot_fig(f"/assets/{GAME}/frames/boss-burnt-baron.webp", "Monster Survivors boss battle against Burnt Baron casting expanding radial fire rings and projectile lines across the arena")}
   <p>Against radial bullet-hell bosses like <strong>Burnt Baron</strong>, keep mid-range distance so the gaps between fire beams widen, then step laterally through each opening while Shotgun, Sniper, or Sword burns down the boss bar.</p>
 </section>
@@ -1172,8 +1222,8 @@ def build_tips_fixes(data: dict, m: dict):
   <h2>Monster Survivors Codes &amp; Free Gems Truth Check</h2>
   <div class="card-grid">
     <div class="info-card">
-      <h3>{icon_img("/assets/monster-survivors-best/icons/game-icon.webp", alt="")}No Official Promo Code Box</h3>
-      <p>As of {escape(data["updated_label"])} (iOS v{escape(data["ios_version"])} / Android v{escape(data["android_version"])}), there is no in-game promo code input menu and zero active developer gift codes.</p>
+      <h3>{icon_img("/assets/monster-survivors-best/icons/game-icon.webp", alt="")}No Official Promo Code Box Found</h3>
+      <p>As of {escape(data["updated_label"])} (iOS v{escape(data["ios_version"])} / Android v{escape(data["android_version"])}), no public in-game promo code input menu or active official gift codes have been found in the mobile app.</p>
     </div>
     <div class="info-card">
       <h3>{icon_img("/assets/monster-survivors-best/icons/skill-craft.webp", alt="")}Safe F2P Gem Sources</h3>
@@ -1187,7 +1237,7 @@ def build_tips_fixes(data: dict, m: dict):
 </main>"""
 
     title = "Monster Survivors Beginner Tips, Dodge Guide & Crash Fixes"
-    desc = f"First 30 minutes Monster Survivors tips, Lvl 5/12/20 slot unlocks, Burnt Baron dodging, {m['n_fixes']} iPhone/Android crash & lag fixes, and redeem code truth check."
+    desc = f"First 30 minutes Monster Survivors tips, Lvl {sl['later_slash']} slot unlocks, Burnt Baron dodging, {m['n_fixes']} iPhone/Android crash & lag fixes, and redeem code status."
     html = shell(f"{BASE}beginner-tips-and-fixes/", title, desc, main_html, f"/assets/{GAME}/frames/parkour-slot-unlocks.webp", data_format="beginner", has_tools=False)
     return html, faqs
 
@@ -1205,9 +1255,9 @@ def build_about(data: dict, m: dict, email: str):
 <section>
   <h2>How Information Is Checked</h2>
   <ul>
-    <li><strong>Official Storefronts ({escape(data["updated"])}):</strong> Current app versions (iOS v{escape(data["ios_version"])} released {escape(data["ios_release_date"])}, {escape(m["ios_mb"])}, {fmt_int(data["ios_ratings_count"])} US ratings; Android v{escape(data["android_version"])} updated {escape(data["android_release_date"])}, {escape(data["android_reviews_label"])} reviews) and UI captures are verified directly from the Apple iTunes API and Google Play.</li>
+    <li><strong>Official Storefronts ({escape(data["updated"])}):</strong> Current app versions (iOS v{escape(data["ios_version"])} released {escape(data["ios_release_date"])}, {escape(m["ios_mb"])}, {fmt_int(data["ios_ratings_count"])} US ratings at {data["ios_rating_score"]:.2f}/5; Android v{escape(data["android_version"])} updated {escape(data["android_release_date"])}, {escape(data["android_reviews_label"])} reviews at {data["android_rating_score"]:.1f}/5) and UI captures are verified directly from the Apple iTunes API and Google Play.</li>
     <li><strong>Structured Meta Tables:</strong> Rankings covering {m["n_weapons"]} weapons, {m["n_heroes"]} heroes, {m["n_builds"]} builds, {m["n_gear"]} gear layouts, {m["n_pets"]} pets, {m["n_skills"]} skill cards, and {m["n_fixes"]} crash fixes synthesize recurring player progression reports and official UI mechanics.</li>
-    <li><strong>Version Clarity:</strong> All pages target VOODOO's mobile Monster Survivors app and separate it from unrelated Switch, PS4, or PS5 console titles sharing the same name.</li>
+    <li><strong>Version Clarity:</strong> All pages focus on VOODOO / Rivvy Games' iOS and Android mobile app. QubicGames publishes official VOODOO-licensed console ports for Nintendo Switch and PlayStation with separate patch cadence and trophies, while <em>Monster Survivors: Hunting Wilds</em> (Kanuni Games) is an unrelated console title.</li>
   </ul>
 </section>
 <section>
@@ -1706,7 +1756,22 @@ def self_test():
     must(f"Best Heroes &amp; Unlocks ({m1['n_heroes']} Ranked)" in reg_404, "404 inherited footer hero count failed")
     must('aria-current="page"' not in reg_404, "404 nav leaked aria-current=page")
 
-    print("SELF-TEST PASS: dynamic counts (incl. minus-1 mutation + post-register footer/crumbs/404), JSON-LD, and fragment integrity verified.")
+    # 4. Field-value mutation checks (slot_unlock_levels, echo_gem_cost, android_rating_score — B07)
+    mut_f = copy.deepcopy(data)
+    mut_f["slot_unlock_levels"] = [1, 6, 13, 21]
+    mut_f["echo_gem_cost"] = 12345
+    mut_f["android_rating_score"] = 4.1
+    mf_out, _, _ = render_all(mut_f, email)
+    for rel, html_s in mf_out.items():
+        must("10,000" not in html_s, f"hardcoded 10,000 gems leaked in {rel}")
+        must("5/12/20" not in html_s, f"hardcoded 5/12/20 slots leaked in {rel}")
+        must("Level 5 (Slot 2)" not in html_s, f"hardcoded Level 5 slot leaked in {rel}")
+        must("Lvl 5," not in html_s and "Lvl 12," not in html_s and "Lvl 20" not in html_s, f"hardcoded Lvl 5/12/20 leaked in {rel}")
+    must("12,345" in mf_out[f"{GAME}/best-heroes/index.html"], "mutated echo_gem_cost missing on heroes page")
+    must("6/13/21" in mf_out[f"{GAME}/beginner-tips-and-fixes/index.html"], "mutated slot_unlock_levels missing on tips page")
+    must("4.1/5" in mf_out[f"{GAME}/index.html"] and "3.9/5" not in mf_out[f"{GAME}/index.html"], "mutated android_rating_score failed on hub")
+
+    print("SELF-TEST PASS: dynamic counts (incl. minus-1 + field mutations + post-register footer/crumbs/404), JSON-LD, and fragment integrity verified.")
 
 
 if __name__ == "__main__":

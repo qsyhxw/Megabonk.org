@@ -205,16 +205,27 @@
 
     function evaluate() {
       var hero = heroBySlug[heroSel.value] || db.heroes[0];
-      var chosen = [w1Sel.value, w2Sel.value, w3Sel.value, w4Sel.value]
-        .map(function (s) { return weaponBySlug[s]; })
-        .filter(Boolean);
+      var rawSlugs = [w1Sel.value, w2Sel.value, w3Sel.value, w4Sel.value];
+      var counts = {};
+      var uniqueWeapons = [];
+      rawSlugs.forEach(function (s) {
+        if (!weaponBySlug[s]) return;
+        counts[s] = (counts[s] || 0) + 1;
+        if (counts[s] === 1) uniqueWeapons.push(weaponBySlug[s]);
+      });
+      var duplicateLabels = [];
+      Object.keys(counts).forEach(function (s) {
+        if (counts[s] > 1) {
+          duplicateLabels.push(weaponBySlug[s].name.split(" (")[0] + " x" + counts[s]);
+        }
+      });
       var gear = gearBySlug[gearSel.value] || db.gear[0];
       var pet = petBySlug[petSel.value] || db.pets[0];
 
       var clearScore = 0;
       var bossScore = 0;
       var sustainScore = 0;
-      chosen.forEach(function (w) {
+      uniqueWeapons.forEach(function (w) {
         clearScore += Number(w.clear_score || 0);
         bossScore += Number(w.boss_score || 0);
         sustainScore += Number(w.sustain_score || 0);
@@ -224,7 +235,11 @@
       clearScore += Number(hero.clear_bonus || 0);
 
       var notes = [];
-      var hasPlasma = chosen.some(function (w) { return w.slug === "plasma-beam"; });
+      var hasDuplicates = duplicateLabels.length > 0;
+      if (hasDuplicates) {
+        notes.push("Duplicate weapon selected (" + duplicateLabels.join(", ") + "): duplicate slots are not double-counted. Mix distinct weapon roles to cover Crowd Clear, Boss Burst, and Sustain.");
+      }
+      var hasPlasma = uniqueWeapons.some(function (w) { return w.slug === "plasma-beam"; });
       if (hasPlasma && hero.slug !== "echo") {
         notes.push("Plasma Beam is Echo's exclusive weapon — switch Hero to Echo or swap Slot 1 to Chain Lightning or Wand.");
       }
@@ -238,24 +253,24 @@
         notes.push("Thin sustain: add Bat Gun (Life Steal), swap to Balancio/Rootsy, or mix Cursed Helmet for Dodge.");
       }
       if (pet.slug === "prospero") {
-        notes.push("Prospero (S-Tier) activates in-run shop 50% discounts at Legendary, accelerating weapon merges.");
+        notes.push("Pet effect (economy only): Prospero activates 50% in-run shop discounts at Legendary, accelerating weapon merges.");
       } else if (pet.slug === "shimmerling") {
-        notes.push("Shimmerling is best for gold farming runs; switch to Prospero when pushing hard stage walls.");
+        notes.push("Pet effect (economy only): Shimmerling doubles coin drops at Legendary; switch to Prospero when pushing hard stage walls.");
       } else {
-        notes.push("Combat pets fall off in late chapters; switch to Prospero for stage progression when unlocked.");
+        notes.push("Pet effect (utility note): Combat pets fall off in late chapters; switch to Prospero for stage progression when unlocked.");
       }
       notes.push("Gear rule: 4 matching pieces activate the set bonus, leaving 2 flex slots (e.g. Strike Gloves + Cursed Helmet).");
 
       var total = clearScore + bossScore + sustainScore;
-      var grade = "B";
-      if (hasPlasma && hero.slug !== "echo") {
+      var grade = "B-Tier Niche";
+      if (hasDuplicates) {
+        grade = "Duplicate Slot";
+      } else if (hasPlasma && hero.slug !== "echo") {
         grade = "Check Hero";
       } else if (clearScore >= 10 && bossScore >= 10 && sustainScore >= 5 && total >= 28) {
         grade = "S-Tier Meta";
       } else if (clearScore >= 8 && bossScore >= 8 && total >= 22) {
         grade = "A-Tier Solid";
-      } else {
-        grade = "B-Tier Niche";
       }
 
       mClear.textContent = clearScore + " pts";
