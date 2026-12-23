@@ -9,6 +9,32 @@
   var robots = document.querySelector('meta[name="robots"]');
   if (robots && /noindex/i.test(robots.getAttribute('content') || '')) return;
 
+  function getSafeRailMinWidth() {
+    var vw = window.innerWidth || document.documentElement.clientWidth || 1280;
+    var candidates = document.querySelectorAll('main > .wrap, main .wrap, main .container, .container, main article, main');
+    var maxContentW = 0;
+
+    for (var i = 0; i < candidates.length; i++) {
+      var rect = candidates[i].getBoundingClientRect();
+      if (rect.width >= 600 && rect.width < vw - 24 && rect.width > maxContentW) {
+        maxContentW = rect.width;
+      }
+    }
+
+    if (!maxContentW && window.getComputedStyle) {
+      for (var j = 0; j < candidates.length; j++) {
+        var mw = parseFloat(window.getComputedStyle(candidates[j]).maxWidth);
+        if (mw && mw >= 600 && mw <= 1600 && mw > maxContentW) {
+          maxContentW = mw;
+        }
+      }
+    }
+
+    // Reserve 160px ad + 16px gutter on each side (352px total) so rails never overlap content
+    var base = maxContentW || 1240;
+    return Math.max(1280, Math.ceil(base + 352));
+  }
+
   function registerUnits() {
     var nitro = window.nitroAds;
     if (!nitro || typeof nitro.createAd !== 'function') return;
@@ -25,34 +51,39 @@
       report: { enabled: true, icon: true, wording: 'Report Ad', position: 'top-right' }
     });
 
-    // 2. Desktop dual sticky side rails (Left + Right)
+    // 2. Desktop dual sticky side rails (Left + Right), dynamically gated by real content width
+    // Whitelist '*' avoids false collision blocking from full-bleed decorative hero/header wrappers
+    // while minRailWidth guarantees >=176px clear margin on both sides of main content.
+    var minRailWidth = getSafeRailMinWidth();
+    var railMedia = '(min-width: ' + minRailWidth + 'px)';
+
     nitro.createAd('megabonk_side_rail_left', {
       format: 'rail',
       rail: 'left',
-      railOffsetTop: 0,
-      railOffsetBottom: 0,
-      railCollisionWhitelist: [],
+      railOffsetTop: 80,
+      railOffsetBottom: 110,
+      railCollisionWhitelist: ['*'],
       railCloseColor: '#666666',
       railSpacing: 10,
       railStack: false,
-      railStickyTop: 70,
+      railStickyTop: 80,
       railVerticalAlign: 'top',
-      mediaQuery: '(min-width: 1280px)',
+      mediaQuery: railMedia,
       report: { enabled: true, icon: true, wording: 'Report Ad', position: 'top-right' }
     });
 
     nitro.createAd('megabonk_side_rail_right', {
       format: 'rail',
       rail: 'right',
-      railOffsetTop: 0,
-      railOffsetBottom: 0,
-      railCollisionWhitelist: [],
+      railOffsetTop: 80,
+      railOffsetBottom: 110,
+      railCollisionWhitelist: ['*'],
       railCloseColor: '#666666',
       railSpacing: 10,
       railStack: false,
-      railStickyTop: 70,
+      railStickyTop: 80,
       railVerticalAlign: 'top',
-      mediaQuery: '(min-width: 1280px)',
+      mediaQuery: railMedia,
       report: { enabled: true, icon: true, wording: 'Report Ad', position: 'top-left' }
     });
 
