@@ -1,0 +1,466 @@
+/* Full-bleed Comic Wasteland Outpost Hub Layout — The Walking Dead: Survivors */
+body.twds-hub main.hub-main {
+  max-width: none;
+  padding: 0 0 3rem;
+}
+
+.twds-hub .outpost-hero {
+  position: relative;
+  background: var(--twds-obsidian);
+  color: #faf4ea;
+  border-bottom: 4px solid var(--twds-rust);
+  overflow: hidden;
+}
+
+.twds-hub .outpost-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.32;
+  filter: contrast(1.08) saturate(0.85);
+  pointer-events: none;
+}
+
+.twds-hub .outpost-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 2rem 1rem 2.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.twds-hub .hero-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  margin: 0 0 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.twds-hub .hero-tag {
+  background: var(--twds-rust);
+  color: #ffffff;
+  padding: 0.22rem 0.55rem;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.twds-hub .hero-copy,
+.twds-hub .dispatch-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.twds-hub .hero-meta {
+  color: #e9decb;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.twds-hub .hero-date {
+  white-space: nowrap;
+}
+
+.twds-hub .outpost-hero h1 {
+  color: #ffffff;
+  font-size: clamp(2.15rem, 4.6vw, 3.35rem);
+  margin: 0 0 0.65rem;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.7);
+}
+
+.twds-hub .hero-lead {
+  color: #efe5d5;
+  font-size: 1.02rem;
+  margin: 0 0 1.1rem;
+  max-width: 60ch;
+}
+
+.twds-hub .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0 0 1.15rem;
+}
+
+.twds-hub .hero-cta-primary {
+  background: var(--twds-rust);
+  color: #ffffff;
+  border: 2px solid #f08a7a;
+  padding: 0.6rem 1.05rem;
+  font-weight: 800;
+  text-decoration: none;
+  border-radius: 2px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.twds-hub .hero-cta-primary:hover {
+  background: #8a2214;
+  color: #ffffff;
+}
+
+.twds-hub .hero-cta-secondary {
+  background: rgba(25, 21, 18, 0.85);
+  color: #faf4ea;
+  border: 2px solid #c9b79c;
+  padding: 0.6rem 1.05rem;
+  font-weight: 800;
+  text-decoration: none;
+  border-radius: 2px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.twds-hub .hero-cta-secondary:hover {
+  background: #332a23;
+  color: #ffffff;
+}
+
+/* Signature S+ Ace Strip inside Hero */
+.twds-hub .ace-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.twds-hub .ace-card {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(25, 21, 18, 0.88);
+  border: 1.5px solid #6e5f50;
+  padding: 0.35rem 0.5rem;
+  text-decoration: none;
+  color: #faf4ea;
+  border-radius: 2px;
+  min-width: 0;
+}
+
+.twds-hub .ace-card:hover {
+  border-color: var(--twds-amber-bright);
+  color: #ffffff;
+}
+
+.twds-hub .ace-card img {
+  width: 38px;
+  height: 38px;
+  border-radius: 2px;
+  border: 1.5px solid var(--twds-amber-bright);
+  flex-shrink: 0;
+}
+
+.twds-hub .ace-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.twds-hub .ace-info strong {
+  font-size: 0.83rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.twds-hub .ace-info span {
+  font-size: 0.72rem;
+  color: #e5c687;
+}
+
+/* Live Code Dispatch Terminal (Right Hero Column) */
+.twds-hub .dispatch-panel {
+  background: rgba(25, 21, 18, 0.94);
+  border: 2px solid var(--twds-amber-bright);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.45);
+  padding: 1rem 1.1rem;
+}
+
+.twds-hub .dispatch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1px solid #4c4036;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.7rem;
+}
+
+.twds-hub .dispatch-head strong {
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  text-transform: uppercase;
+  color: #f4c66c;
+}
+
+.twds-hub .dispatch-count {
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--twds-olive);
+  color: #ffffff;
+  padding: 0.18rem 0.5rem;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.twds-hub .dispatch-list {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.twds-hub .dispatch-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.5rem;
+  background: #27201b;
+  border: 1px solid #4b3f36;
+  padding: 0.45rem 0.6rem;
+}
+
+.twds-hub .dispatch-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 800;
+  color: #ffffff;
+  font-size: 0.94rem;
+}
+
+.twds-hub .dispatch-note {
+  font-size: 0.78rem;
+  color: #d9cbb8;
+}
+
+.twds-hub .dispatch-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: #f4c66c;
+  color: #191512;
+  font-weight: 800;
+  text-decoration: none;
+  padding: 0.55rem 0.75rem;
+  border-radius: 2px;
+  min-height: 44px;
+}
+
+.twds-hub .dispatch-link:hover {
+  background: #ffe09c;
+  color: #191512;
+}
+
+/* Hub Content Band */
+.twds-hub .hub-band {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1.75rem 1rem 0;
+}
+
+/* Asymmetric Command Board (2 featured wide + 5 compact) */
+.twds-hub .command-board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.95rem;
+  margin-top: 0.85rem;
+}
+
+.twds-hub .cmd-card {
+  grid-column: span 2;
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  background: var(--twds-card);
+  border: 2px solid var(--twds-obsidian);
+  box-shadow: 4px 4px 0 rgba(25, 21, 18, 0.16);
+  padding: 0.95rem 1rem;
+  text-decoration: none;
+  color: var(--twds-ink);
+  min-width: 0;
+}
+
+.twds-hub .cmd-card.is-featured {
+  grid-column: span 3;
+  border-left: 6px solid var(--twds-rust);
+  background: #fffdf8;
+}
+
+.twds-hub .cmd-card:hover {
+  border-color: var(--twds-rust);
+  color: var(--twds-ink);
+}
+
+.twds-hub .cmd-card img {
+  width: 58px;
+  height: 58px;
+  border: 2px solid var(--twds-obsidian);
+  border-radius: 3px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.twds-hub .cmd-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.twds-hub .cmd-tag {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--twds-rust);
+}
+
+.twds-hub .cmd-body strong {
+  font-size: 1.06rem;
+  line-height: 1.25;
+  color: var(--twds-ink);
+}
+
+.twds-hub .cmd-body p {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--twds-muted);
+  line-height: 1.45;
+}
+
+/* Quick Jump Grid (even 2x3 on 390px) */
+.twds-hub .quick-jump {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 1.25rem 0 0;
+}
+
+.twds-hub .quick-jump a {
+  background: var(--twds-paper-alt);
+  border: 1.5px solid var(--twds-line-strong);
+  color: var(--twds-ink);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 0.55rem 0.5rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+}
+
+.twds-hub .quick-jump a:hover {
+  background: var(--twds-obsidian);
+  color: #ffffff;
+  border-color: var(--twds-obsidian);
+}
+
+.twds-hub .updates-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.twds-hub .update-card {
+  background: var(--twds-card);
+  border: 2px solid var(--twds-obsidian);
+  padding: 0.85rem 1rem;
+  min-width: 0;
+}
+
+.twds-hub .update-card time {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--twds-olive);
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.twds-hub .update-card h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+}
+
+.twds-hub .update-card a {
+  text-decoration: none;
+  color: var(--twds-rust);
+}
+
+.twds-hub .update-card a:hover {
+  text-decoration: underline;
+}
+
+.twds-hub .update-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--twds-muted);
+}
+
+@media (max-width: 960px) {
+  .twds-hub .outpost-hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .twds-hub .command-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .twds-hub .cmd-card,
+  .twds-hub .cmd-card.is-featured {
+    grid-column: span 1;
+  }
+  .twds-hub .quick-jump {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .twds-hub .updates-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .twds-hub .outpost-hero-inner {
+    padding: 1.1rem 0.8rem 1.25rem;
+    gap: 0.85rem;
+  }
+  .twds-hub .outpost-hero h1 {
+    font-size: 1.95rem;
+  }
+  .twds-hub .hero-lead {
+    font-size: 0.94rem;
+    margin-bottom: 0.85rem;
+  }
+  .twds-hub .hero-actions {
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+  .twds-hub .hero-cta-primary,
+  .twds-hub .hero-cta-secondary {
+    padding: 0.5rem 0.78rem;
+    font-size: 0.88rem;
+  }
+  .twds-hub .ace-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .twds-hub .command-board {
+    grid-template-columns: 1fr;
+  }
+  .twds-hub .quick-jump {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
