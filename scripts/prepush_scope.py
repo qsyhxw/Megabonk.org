@@ -74,6 +74,7 @@ GAMES = {
     'ios-games-like-pokemon': {'dirs': ['ios-games-like-pokemon/', 'assets/ios-games-like-pokemon/'], 'files': ['data/ios-games-like-pokemon-'], 'scripts': ['build_ios_games_like_pokemon.py']},
     'poke-survivor-doof': {'dirs': ['poke-survivor-doof/', 'assets/poke-survivor-doof/'], 'files': ['data/poke-survivor-doof-'], 'scripts': ['build_poke_survivor_doof.py']},
     'pokemon-gamma-emerald': {'dirs': ['pokemon-gamma-emerald/', 'assets/pokemon-gamma-emerald/'], 'files': ['data/pokemon-gamma-emerald-'], 'scripts': ['build_pokemon_gamma_emerald.py']},
+    'the-walking-dead-survivors': {'dirs': ['the-walking-dead-survivors/', 'assets/the-walking-dead-survivors/'], 'files': ['data/the-walking-dead-survivors-', 'tests/test_the_walking_dead_survivors_codes.py'], 'scripts': ['build_the_walking_dead_survivors.py']},
 }
 
 _SCRIPT_RE = re.compile(r'scripts/([A-Za-z0-9_]+\.py)')

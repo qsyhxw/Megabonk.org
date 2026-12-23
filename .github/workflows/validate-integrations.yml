@@ -333,6 +333,17 @@ jobs:
           python scripts/register_page.py . pokemon-gamma-emerald --check
           python scripts/content_gate.py --theme . pokemon-gamma-emerald
           python scripts/content_gate.py . pokemon-gamma-emerald/index.html pokemon-gamma-emerald/download-and-platforms/index.html pokemon-gamma-emerald/codes/index.html pokemon-gamma-emerald/crash-and-save-fixes/index.html pokemon-gamma-emerald/secrets-and-locations/index.html pokemon-gamma-emerald/beginners-guide-and-best-team/index.html
+      - name: Rebuild The Walking Dead Survivors guides
+        id: s29r
+        if: always()
+        run: |
+          python scripts/build_the_walking_dead_survivors.py --self-test
+          python scripts/build_the_walking_dead_survivors.py --as-of-updated
+          python -m unittest tests.test_the_walking_dead_survivors_codes
+          git diff --ignore-cr-at-eol --exit-code -- the-walking-dead-survivors/ data/the-walking-dead-survivors-data.json data/the-walking-dead-survivors-codes.json data/the-walking-dead-survivors-pages.json data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . the-walking-dead-survivors --check
+          python scripts/content_gate.py --theme . the-walking-dead-survivors
+          python scripts/content_gate.py . the-walking-dead-survivors/index.html the-walking-dead-survivors/codes/index.html the-walking-dead-survivors/tier-list/index.html the-walking-dead-survivors/best-formations/index.html the-walking-dead-survivors/town-hall-requirements/index.html the-walking-dead-survivors/vehicles/index.html the-walking-dead-survivors/pc-download-and-mods/index.html the-walking-dead-survivors/mystery-quiz-answers/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()
