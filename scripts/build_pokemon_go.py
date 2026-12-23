@@ -378,7 +378,7 @@ def build_home(data, similar):
     faqs = [
         (
             "When does Master League: Mega Edition start in Daydream Destinations?",
-            "Master League: Mega Edition returns on December 22, 2026 at 1:00 p.m. PST and runs through December 29, 2026 with 4x Stardust win rewards, then repeats alongside Great and Ultra Mega Editions from December 29 to January 5.",
+            "Master League: Mega Edition is live December 22–29, 2026 (starting 1:00 p.m. PST) with 4x Stardust win rewards, then repeats alongside Great and Ultra Mega Editions from December 29 to January 5.",
         ),
         (
             "What is the best Pokémon in Pokémon GO Master League right now?",
@@ -398,7 +398,7 @@ def build_home(data, similar):
         ),
         (
             "Are these Pokémon GO rankings official?",
-            "No. Megabonk.org is an unofficial fan guide. PvP scores are compiled from PvPoke open-source simulations (17 Dec 2026), PvE eDPS/TDO numbers come from the Pokémon GO Hub database (19 Dec 2026), and schedule rules come directly from the official Daydream Destinations announcement.",
+            "No. Megabonk.org is an unofficial fan guide. PvP scores are compiled from PvPoke open-source simulations (23 Dec 2026), PvE eDPS/TDO numbers come from the Pokémon GO Hub database (19 Dec 2026), and schedule rules come directly from the official Daydream Destinations announcement.",
         ),
         (
             "What are the best active games like Pokémon GO in 2026?",
@@ -416,7 +416,7 @@ def build_home(data, similar):
   <section class="hub-hero">
     <div class="wrap hub-hero-grid">
       <div>
-        <p class="hub-kicker"><span class="pgo-season-pill">{escape(meta["season"])}</span><span>UNOFFICIAL FAN GUIDE · UPDATED 19 DEC 2026</span></p>
+        <p class="hub-kicker"><span class="pgo-season-pill">{escape(meta["season"])}</span><span>UNOFFICIAL FAN GUIDE · UPDATED 23 DEC 2026</span></p>
         <h1>Pokémon GO Guide &amp; Tier Lists</h1>
         <p class="hub-sub">Filterable GO Battle League tier lists (Master, Great, Ultra &amp; Mega Editions), all {n_types}-type PvE Raid attacker rankings, and verified Daydream Destinations rotations.</p>
         <div class="status-strip">
@@ -449,7 +449,7 @@ def build_home(data, similar):
 
     <section id="meta-snapshot" class="section-block">
       <h2>Current Meta Snapshot (Daydream Destinations)</h2>
-      <p>Top 5 community-reported rankings across all four major formats as of December 19, 2026. Master League: Mega Edition rotates in on December 22 with 4× Stardust win rewards.</p>
+      <p>Top 5 community-reported rankings across all four major formats as of December 23, 2026. Master League: Mega Edition and Holiday Cup are live December 22–29 with 4× Stardust win rewards.</p>
       <div class="snapshot-grid">
         <article class="snap-card">
           <h3>Master League: Mega</h3>
@@ -498,6 +498,7 @@ def build_home(data, similar):
     <section id="latest-updates" class="section-block">
       <h2>Latest Updates</h2>
       <ul class="updates-list">
+        <li><time datetime="2026-12-23">23 Dec 2026</time>Synced <a href="/pokemon-go/master-league-tier-list/?mode=mega">Master</a>, <a href="/pokemon-go/great-league-tier-list/">Great</a> &amp; <a href="/pokemon-go/ultra-league-tier-list/">Ultra Mega Edition</a> rankings to PvPoke commit 0af1aa78 (Mega Metagross #12 ML Mega, Mega Mewtwo X #14, Florges #5 UL Mega) and switched the active Dec 22–29 GBL rotation.</li>
         <li><time datetime="{escape(similar["updated"])}">{escape(similar["updated_display"])}</time><a href="/pokemon-go/games-like-pokemon-go/">{n_sim_active} Fun Games Like Pokémon GO</a> added with filterable GPS, step-counter, and offline rankings plus a {n_sim_dead}-app shutdown tracker (including Peridot and Pocket Mortys).</li>
         <li><time datetime="2026-12-19">19 Dec 2026</time><a href="/pokemon-go/master-league-tier-list/">Master League Tier List</a> synced for Dec 22 Mega Edition (Primal Kyogre #1, Origin Palkia #2, Mega Gyarados #3) and Master Premier.</li>
         <li><time datetime="2026-12-19">19 Dec 2026</time><a href="/pokemon-go/tier-list/">Overall &amp; PvE Raid Tier List</a> updated with all {n_types} elemental types ({sum(len(v) for v in data['pve']['by_type'].values())} attacker entries) and Super Mega moves.</li>
@@ -601,11 +602,11 @@ def build_master_league(data):
   <header class="article-head">
     <p class="eyebrow">GO Battle League · No CP Cap</p>
     <h1>Pokémon GO Master League Tier List (Open, Mega &amp; Premier)</h1>
-    <p class="byline">Megabonk.org · Updated 19 Dec 2026 · Daydream Destinations Season</p>
-    <p class="lead">Compare all three Master League formats in one place. <strong>Origin Palkia</strong> (#1 Open, 98.3) and <strong>Crowned Sword Zacian</strong> (#2 Open, 97.1) lead standard play, while <strong>Primal Kyogre</strong> (#1 Mega, 99.5) headlines Master League: Mega Edition starting December 22, 2026.</p>
+    <p class="byline">Megabonk.org · Updated 23 Dec 2026 · Daydream Destinations Season</p>
+    <p class="lead">Compare all three Master League formats in one place. <strong>Origin Palkia</strong> (#1 Open, 98.3) and <strong>Crowned Sword Zacian</strong> (#2 Open, 97.1) lead standard play, while <strong>Primal Kyogre</strong> (#1 Mega, 99.5) headlines Master League: Mega Edition running December 22–29, 2026.</p>
   </header>
 
-  <p class="meta-strip"><strong>Daydream Destinations · Community-Reported Rankings</strong> · Ranked for GO Battle League Open Master ({len(open_rows)} Pokémon), Mega Edition ({len(mega_rows)} Pokémon), and Master Premier ({len(prem_rows)} Pokémon) using PvPoke open-source simulations (17 Dec 2026). Click any Pokémon chip below to jump straight to its full moveset and checks.</p>
+  <p class="meta-strip"><strong>Daydream Destinations · Community-Reported Rankings</strong> · Ranked for GO Battle League Open Master ({len(open_rows)} Pokémon), Mega Edition ({len(mega_rows)} Pokémon), and Master Premier ({len(prem_rows)} Pokémon) using PvPoke open-source simulations (23 Dec 2026). Click any Pokémon chip below to jump straight to its full moveset and checks.</p>
 
   {render_pvp_tier_grid(open_rows, "open")}
 
@@ -643,7 +644,7 @@ def build_master_league(data):
     <p>Unlike traditional seasons where Mega Master appeared only briefly, {ext(data["meta"]["official_announcement"], "Daydream Destinations")} schedules <strong>Master League: Mega Edition</strong> {len(ml_mega_weeks)} separate weeks from December 2026 through March 2, 2027 (with 4× win Stardust on {dust_phrase}). Prioritizing one Level 50 Mega or Primal anchor pays off all season.</p>
     <ul>
       <li><strong>Primal Kyogre (#1 Mega, 99.5):</strong> Beats Steels, Grounds, and Fires while threatening Dragons with Avalanche and mirror Waters with Thunder.</li>
-      <li><strong>Super Mega Entries (#6 Mega Dragonite, #10 Mega Mewtwo Y, #15 Mega Mewtwo X):</strong> Enhanced "+" moves such as Outrage+, Future Sight+, and Dynamic Punch+ push Super Mega evolutions straight into top-15 contention, though the December 1 <strong>Psystrike</strong> energy increase slightly slows Mewtwo's first charged attack.</li>
+      <li><strong>Super Mega Entries (#6 Mega Dragonite, #10 Mega Mewtwo Y, #14 Mega Mewtwo X):</strong> Enhanced "+" moves such as Outrage+, Future Sight+, and Dynamic Punch+ push Super Mega evolutions straight into top-15 contention, though the December 1 <strong>Psystrike</strong> energy increase slightly slows Mewtwo's first charged attack.</li>
       <li><strong>Therian Landorus &amp; Genies Buffed:</strong> Sandsear Storm, Wildbolt Storm, and Bleakwind Storm all climbed from 60 to 70 Trainer Battle power on December 1, improving Ground and Electric closing power against Steel cores.</li>
       <li><strong>Budget Bridge into Open ML:</strong> Maxing <strong>Metagross</strong> (Shadow Claw / Meteor Mash + Earthquake, #4 Open and #2 Premier) and <strong>Mega Gyarados</strong> (#3 Mega Edition) gives a realistic path to Legend without spending hundreds of Raid Passes on Legendary XL Candy.</li>
     </ul>
@@ -779,11 +780,11 @@ def build_overall_tier_list(data):
   <header class="article-head">
     <p class="eyebrow">Overall PvE &amp; PvP Tier List · December 2026</p>
     <h1>Pokémon GO Tier List: Best Raid Attackers &amp; PvP Meta</h1>
-    <p class="byline">Megabonk.org · Updated 19 Dec 2026 · Daydream Destinations Season</p>
+    <p class="byline">Megabonk.org · Updated 23 Dec 2026 · Daydream Destinations Season</p>
     <p class="lead">Pokémon GO uses two separate metas: <strong>PvE Raid Attackers</strong> (ranked by eDPS &amp; TDO across all {n_types} types) and <strong>GO Battle League PvP</strong> (split by CP cap). Start with the SS/S Raid grid below, filter all {n_type_entries} elemental attackers, or jump straight to your PvP league.</p>
   </header>
 
-  <p class="meta-strip"><strong>Daydream Destinations · Community-Reported Rankings</strong> · PvE Raid rankings cover top {len(pve_overall)} overall attackers and all {n_types} elemental types ({n_type_entries} entries, Pokémon GO Hub eDPS/TDO snapshot 19 Dec 2026). PvP links use PvPoke simulations (17 Dec 2026).</p>
+  <p class="meta-strip"><strong>Daydream Destinations · Community-Reported Rankings</strong> · PvE Raid rankings cover top {len(pve_overall)} overall attackers and all {n_types} elemental types ({n_type_entries} entries, Pokémon GO Hub eDPS/TDO snapshot 19 Dec 2026). PvP links use PvPoke simulations (23 Dec 2026).</p>
 
   {tier_grid_html}
 
@@ -914,11 +915,11 @@ def build_great_league(data):
   <header class="article-head">
     <p class="eyebrow">GO Battle League · 1,500 CP Cap</p>
     <h1>Pokémon GO Great League Tier List (Open, Mega &amp; Holiday Cup)</h1>
-    <p class="byline">Megabonk.org · Updated 19 Dec 2026 · Daydream Destinations Season</p>
+    <p class="byline">Megabonk.org · Updated 23 Dec 2026 · Daydream Destinations Season</p>
     <p class="lead"><strong>Melmetal</strong> (#1 Open, 94.1), <strong>Cramorant</strong> (#3), <strong>Quagsire</strong> (#4–5), and newly buffed <strong>Mystical Fire Clefable</strong> (#7 Open, #4 Mega) shape Great League in Daydream Destinations, with <strong>Mega Sableye</strong> leading Mega Edition at 94.2.</p>
   </header>
 
-  <p class="meta-strip"><strong>Daydream Destinations · Community-Reported Rankings</strong> · Covers Open Great League ({len(open_rows)} Pokémon), Mega Edition ({len(mega_rows)} Pokémon), and active Holiday Cup ({len(hol_rows)} Pokémon) from PvPoke simulations (17 Dec 2026). Entries marked with * reflect PvPoke combat-form modeling.</p>
+  <p class="meta-strip"><strong>Daydream Destinations · Community-Reported Rankings</strong> · Covers Open Great League ({len(open_rows)} Pokémon), Mega Edition ({len(mega_rows)} Pokémon), and active Holiday Cup ({len(hol_rows)} Pokémon) from PvPoke simulations (23 Dec 2026). Entries marked with * reflect PvPoke combat-form modeling.</p>
 
   {render_pvp_tier_grid(open_rows, "open")}
 
@@ -988,7 +989,7 @@ def build_ultra_league(data):
         ),
         (
             "Is Ultra League: Mega Edition active right now?",
-            "Ultra League: Mega Edition runs December 15–22, 2026 and returns December 29–January 5 (with 4x win Stardust), January 12–19, January 26–February 2, February 9–16, and February 23–March 2.",
+            "Ultra League: Mega Edition ran December 15–22, 2026 and returns December 29–January 5 (with 4x win Stardust), then rotates back January 12–19, January 26–February 2, February 9–16, and February 23–March 2.",
         ),
         (
             "Which Ultra League Pokémon do not need XL Candy?",
@@ -1021,11 +1022,11 @@ def build_ultra_league(data):
   <header class="article-head">
     <p class="eyebrow">GO Battle League · 2,500 CP Cap</p>
     <h1>Pokémon GO Ultra League Tier List (Open &amp; Mega Edition)</h1>
-    <p class="byline">Megabonk.org · Updated 19 Dec 2026 · Daydream Destinations Season</p>
+    <p class="byline">Megabonk.org · Updated 23 Dec 2026 · Daydream Destinations Season</p>
     <p class="lead"><strong>Tinkaton</strong> (#1 Open 94.9, #1 Mega 95.6), <strong>Corviknight</strong> (#2 Open), and <strong>Mystical Fire Clefable</strong> (#3 Open, #2 Mega) lead the December 2026 Ultra League meta, while buffed <strong>Alolan Muk</strong> rises to #4 in Ultra League: Mega Edition.</p>
   </header>
 
-  <p class="meta-strip"><strong>Daydream Destinations · Community-Reported Rankings</strong> · Covers Open Ultra League ({len(open_rows)} Pokémon) and active Ultra League: Mega Edition ({len(mega_rows)} Pokémon) using PvPoke simulations (17 Dec 2026). Use the Roster filter below to hide XL Candy builds.</p>
+  <p class="meta-strip"><strong>Daydream Destinations · Community-Reported Rankings</strong> · Covers Open Ultra League ({len(open_rows)} Pokémon) and Ultra League: Mega Edition ({len(mega_rows)} Pokémon) using PvPoke simulations (23 Dec 2026). Use the Roster filter below to hide XL Candy builds.</p>
 
   {render_pvp_tier_grid(open_rows, "open")}
 
@@ -1039,7 +1040,7 @@ def build_ultra_league(data):
 
   <section id="rankings" class="section-block">
     <h2>Interactive Ultra League Rankings (Open &amp; Mega Edition)</h2>
-    <p>Ultra League: Mega Edition is live December 15–22 and returns every two weeks through March 2, 2027. Switch formats below, sort by Lead/Switch/Closer score, or pick <strong>No XL Candy required</strong> to build a fast budget team.</p>
+    <p>Ultra League: Mega Edition returns December 29–January 5 (4× win Stardust) and rotates in every two weeks through March 2, 2027. Switch formats below, sort by Lead/Switch/Closer score, or pick <strong>No XL Candy required</strong> to build a fast budget team.</p>
     {render_pvp_tool(modes, include_roles=True)}
   </section>
 
@@ -1371,7 +1372,7 @@ def build_trust_and_404(data, email, similar):
   <header class="article-head">
     <p class="eyebrow">Pokémon GO Section · Editorial Scope</p>
     <h1>About This Pokémon GO Guide</h1>
-    <p class="byline">Megabonk.org · Updated 19 Dec 2026</p>
+    <p class="byline">Megabonk.org · Updated 23 Dec 2026</p>
   </header>
   <article class="prose">
     <section class="section-block">
