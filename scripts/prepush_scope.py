@@ -188,30 +188,82 @@ def registry_entries(path, old, new):
             return {_rel(k) for k in _changed_keys(json.loads(old), json.loads(new))}
         if path == 'data/game-seo.json':
             o, n = json.loads(old), json.loads(new)
-            if {k: v for k, v in o.items() if k != 'pages'} != {k: v for k, v in n.items() if k != 'pages'}:
+            if ({k: v for k, v in o.items() if k not in ('pages', 'groups')}
+                    != {k: v for k, v in n.items() if k not in ('pages', 'groups')}):
                 return None
-            return {_rel(k) for k in _changed_keys(o.get('pages', {}), n.get('pages', {}))}
-        if path == 'config/integrations.json':
-            # 新页上线只会往某个集成的 include/exclude 列表里加/删页面路径；
-            # 除这两个列表外任何字段（脚本哈希、数量、授权说明、启用状态、顶层字段）有变化都不归属，仍视为共享。
-            o, n = json.loads(old), json.loads(new)
+            entries = {_rel(k) for k in _changed_keys(o.get('pages', {}), n.get('pages', {}))}
+            if o.get('groups') != n.get('groups'):
+                og = o.get('groups', [])
+                ng = n.get('groups', [])
+                if not isinstance(og, list) or not isinstance(ng, list):
+                    return None
 
-            def strip(cfg):
-                cfg = dict(cfg)
-                cfg['integrations'] = [{k: v for k, v in it.items() if k not in ('include', 'exclude')}
-                                       for it in cfg.get('integrations', [])]
-                return cfg
-            if strip(o) != strip(n):
+                def grp_map(lst):
+                    out = {}
+                    for item in lst:
+                        if not isinstance(item, dict) or not isinstance(item.get('pages'), dict) or not item['pages']:
+                            raise ValueError('invalid game-seo group')
+                        key = json.dumps(item, sort_keys=True, ensure_ascii=False)
+                        out[key] = list(item['pages'].values())
+                    return out
+
+                om, nm = grp_map(og), grp_map(ng)
+                for diff_key in set(om) ^ set(nm):
+                    vals = om.get(diff_key) or nm.get(diff_key) or []
+                    for v in vals:
+                        if not isinstance(v, str) or not v.strip():
+                            return None
+                        entries.add(_rel(v))
+            return entries
+        if path == 'config/integrations.json':
+            # 单专区变更常见三类安全修改：
+            # 1) 顶层仅 review_date 更新（change_reference/baseline_revision/containers 等其他顶层字段变化仍强制全量）；
+            # 2) 已有规则仅 include/exclude 列表增删页面路径（脚本哈希/数量/授权/启用状态变化仍强制全量）；
+            # 3) 新增或删除纯本地专区 functional 脚本规则（kind=='functional'，include 非空，checks 全为站内 /assets/ 脚本）。
+            # 所有涉及的页面路径与本地脚本路径均提取参与 owner_of() 归属判定；任何无法证明之处一律返回 None 强制全量。
+            o, n = json.loads(old), json.loads(new)
+            top_o = {k: v for k, v in o.items() if k not in ('integrations', 'review_date')}
+            top_n = {k: v for k, v in n.items() if k not in ('integrations', 'review_date')}
+            if top_o != top_n:
                 return None
+            if o.get('review_date') != n.get('review_date'):
+                rd = n.get('review_date')
+                if not isinstance(rd, str) or not re.match(r'^\d{4}-\d{2}-\d{2}$', rd):
+                    return None
             oi = {it['id']: it for it in o.get('integrations', [])}
             ni = {it['id']: it for it in n.get('integrations', [])}
-            if set(oi) != set(ni):
-                return None
             entries = set()
-            for ident in ni:
+            for ident in set(oi) & set(ni):
+                o_rest = {k: v for k, v in oi[ident].items() if k not in ('include', 'exclude')}
+                n_rest = {k: v for k, v in ni[ident].items() if k not in ('include', 'exclude')}
+                if o_rest != n_rest:
+                    return None
                 for key in ('include', 'exclude'):
-                    entries |= set(oi[ident].get(key, [])) ^ set(ni[ident].get(key, []))
-            return {_rel(x) for x in entries}
+                    entries |= {_rel(x) for x in (set(oi[ident].get(key, [])) ^ set(ni[ident].get(key, [])))}
+            for ident in set(oi) ^ set(ni):
+                rule = ni.get(ident) or oi.get(ident)
+                if not isinstance(rule, dict) or rule.get('kind') != 'functional':
+                    return None
+                inc = rule.get('include')
+                checks = rule.get('checks')
+                if not isinstance(inc, list) or not inc or not isinstance(checks, list) or not checks:
+                    return None
+                for p in inc + list(rule.get('exclude') or []):
+                    if not isinstance(p, str) or not p.strip():
+                        return None
+                    entries.add(_rel(p))
+                for chk in checks:
+                    if not isinstance(chk, dict) or chk.get('tag') != 'script' or 'text_sha256' in chk:
+                        return None
+                    attrs = chk.get('attrs')
+                    src = attrs.get('src') if isinstance(attrs, dict) else None
+                    if not isinstance(src, str) or not src.startswith('/assets/') or '://' in src:
+                        return None
+                    entries.add(src.lstrip('/').split('?', 1)[0])
+            # 仅改了 review_date 而无任何条目变动时按共享处理，避免空变更绕过全量
+            if not entries and o.get('review_date') != n.get('review_date'):
+                return None
+            return entries
     except (ValueError, AttributeError, TypeError, KeyError):
         return None
     return None

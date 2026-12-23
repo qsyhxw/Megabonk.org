@@ -230,6 +230,64 @@ class IntegrationsRegistryTests(unittest.TestCase):
         base = self.cfg(['a/index.html'])
         self.assertEqual(self.expand(base, base), [])
 
+    def test_review_date_and_new_local_functional_rule_stay_scoped(self):
+        import json
+        old = json.dumps({
+            'version': 1, 'review_date': '2026-12-21',
+            'integrations': [
+                {'id': 'adsense-1', 'kind': 'adsense', 'enabled': True, 'include': ['poke-survivor/index.html'], 'exclude': [],
+                 'checks': [{'tag': 'script', 'attrs': {'src': 'https://example.com/ads.js'}, 'count': 1}]},
+            ],
+        })
+        new = json.dumps({
+            'version': 1, 'review_date': '2026-12-23',
+            'integrations': [
+                {'id': 'adsense-1', 'kind': 'adsense', 'enabled': True,
+                 'include': ['poke-survivor/index.html', 'poke-survivor/abilities/index.html'], 'exclude': [],
+                 'checks': [{'tag': 'script', 'attrs': {'src': 'https://example.com/ads.js'}, 'count': 1}]},
+                {'id': 'poke-survivor-abilities-filter', 'kind': 'functional', 'enabled': True,
+                 'include': ['poke-survivor/abilities/index.html'], 'exclude': [],
+                 'checks': [{'tag': 'script', 'attrs': {'src': '/assets/poke-survivor/abilities.js'}, 'count': 1}]},
+            ],
+        })
+        out = self.expand(old, new)
+        self.assertEqual(S.touched_games(out), {'poke-survivor'})
+
+    def test_new_non_functional_or_external_script_rule_forces_full(self):
+        import json
+        old = json.dumps({'version': 1, 'review_date': '2026-12-21', 'integrations': []})
+        # 非 functional 新规则必须全量
+        new_ads = json.dumps({'version': 1, 'review_date': '2026-12-23', 'integrations': [
+            {'id': 'adsense-2', 'kind': 'adsense', 'enabled': True, 'include': ['poke-survivor/abilities/index.html'], 'exclude': [],
+             'checks': [{'tag': 'script', 'attrs': {'src': '/assets/poke-survivor/abilities.js'}, 'count': 1}]},
+        ]})
+        self.assertEqual(self.expand(old, new_ads), ['config/integrations.json'])
+        # 外域脚本必须全量
+        new_ext = json.dumps({'version': 1, 'review_date': '2026-12-23', 'integrations': [
+            {'id': 'ps-ext', 'kind': 'functional', 'enabled': True, 'include': ['poke-survivor/abilities/index.html'], 'exclude': [],
+             'checks': [{'tag': 'script', 'attrs': {'src': 'https://cdn.example.com/x.js'}, 'count': 1}]},
+        ]})
+        self.assertEqual(self.expand(old, new_ext), ['config/integrations.json'])
+        # 仅改 review_date 无任何条目变动必须全量
+        only_date = json.dumps({'version': 1, 'review_date': '2026-12-23', 'integrations': []})
+        self.assertEqual(self.expand(old, only_date), ['config/integrations.json'])
+
+    def test_game_seo_single_game_hreflang_group_stays_scoped(self):
+        import json
+        old = json.dumps({'pages': {'poke-survivor/codes/index.html': {'q': 1}}, 'groups': []})
+        new = json.dumps({
+            'pages': {'poke-survivor/codes/index.html': {'q': 1}, 'poke-survivor/zh/codes/index.html': {'q': 1}},
+            'groups': [{'reason': 'codes', 'pages': {'en': 'poke-survivor/codes/index.html', 'zh-Hans': 'poke-survivor/zh/codes/index.html'}}],
+        })
+        out = S.expand_registry(['data/game-seo.json'], lambda p: old, lambda p: new)
+        self.assertEqual(S.touched_games(out), {'poke-survivor'})
+        # 含主站页面的 group 仍判共享
+        bad = json.dumps({
+            'pages': {}, 'groups': [{'reason': 'x', 'pages': {'en': 'guides/x/index.html'}}],
+        })
+        out_bad = S.expand_registry(['data/game-seo.json'], lambda p: old, lambda p: bad)
+        self.assertIsNone(S.touched_games(out_bad))
+
 
 class SyncStepAndFileScopeTests(unittest.TestCase):
     SYNC = {'name': 'Verify public-source sync rejects unsafe updates', 'run': 'python scripts/test_pokebonk_sync.py'}
