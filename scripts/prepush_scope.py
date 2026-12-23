@@ -71,6 +71,7 @@ GAMES = {
     'pokemon-platinum': {'dirs': ['pokemon-platinum/', 'assets/pokemon-platinum/'], 'files': ['data/pokemon-platinum-'], 'scripts': ['build_pokemon_platinum.py']},
     'survivors-arsenal': {'dirs': ['survivors-arsenal/', 'assets/survivors-arsenal/'], 'files': ['data/survivors-arsenal-'], 'scripts': ['build_survivors_arsenal.py']},
     'pokemon-survivors': {'dirs': ['pokemon-survivors/', 'assets/pokemon-survivors/'], 'files': ['data/pokemon-survivors-'], 'scripts': ['build_pokemon_survivors.py']},
+    'ios-games-like-pokemon': {'dirs': ['ios-games-like-pokemon/', 'assets/ios-games-like-pokemon/'], 'files': ['data/ios-games-like-pokemon-'], 'scripts': ['build_ios_games_like_pokemon.py']},
 }
 
 _SCRIPT_RE = re.compile(r'scripts/([A-Za-z0-9_]+\.py)')
