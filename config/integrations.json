@@ -3,7 +3,7 @@
   "site": "megabonk.org",
   "reviewed": true,
   "baseline_revision": "59ea81c1bdb55d7abefd63276f74e1d1f2fa6fe8",
-  "review_date": "2026-12-21",
+  "review_date": "2026-12-23",
   "integrations": [
     {
       "id": "existing-inline-0",
@@ -436,10 +436,12 @@
         "player-count/index.html",
         "poke-isaac/index.html",
         "poke-solaire/index.html",
+        "poke-survivor/abilities/index.html",
         "poke-survivor/arceus-judgment/index.html",
         "poke-survivor/beginners-guide/index.html",
         "poke-survivor/builds/index.html",
         "poke-survivor/codes/index.html",
+        "poke-survivor/es/codes/index.html",
         "poke-survivor/es/mobile/index.html",
         "poke-survivor/events/index.html",
         "poke-survivor/gacha/index.html",
@@ -450,12 +452,14 @@
         "poke-survivor/moves/index.html",
         "poke-survivor/multiplayer/index.html",
         "poke-survivor/play/index.html",
+        "poke-survivor/pokedex/index.html",
         "poke-survivor/powers/index.html",
         "poke-survivor/rifts/index.html",
         "poke-survivor/save-and-sync/index.html",
         "poke-survivor/shinies/index.html",
         "poke-survivor/troubleshooting/index.html",
         "poke-survivor/zh/beginners-guide/index.html",
+        "poke-survivor/zh/codes/index.html",
         "pokearena-2d/index.html",
         "pokearena-2d/mobile-download/index.html",
         "pokearena-2d/pokemon-list/index.html",
@@ -8173,6 +8177,52 @@
           "tag": "script",
           "attrs": {
             "src": "/assets/poke-survivor/moves.js"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "location": "body",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "poke-survivor-abilities-filter",
+      "kind": "functional",
+      "enabled": true,
+      "authorization": "2026-12-23 PokéSurvivor /buquan local abilities table filtering; no network or storage.",
+      "include": [
+        "poke-survivor/abilities/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "tag": "script",
+          "attrs": {
+            "src": "/assets/poke-survivor/abilities.js"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "location": "body",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "poke-survivor-pokedex-filter",
+      "kind": "functional",
+      "enabled": true,
+      "authorization": "2026-12-23 PokéSurvivor /buquan local Pokédex table filtering; no network or storage.",
+      "include": [
+        "poke-survivor/pokedex/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "tag": "script",
+          "attrs": {
+            "src": "/assets/poke-survivor/pokedex.js"
           },
           "boolean_attrs": [
             "defer"
