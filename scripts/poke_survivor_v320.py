@@ -9,14 +9,36 @@ poke_survivor_content.make_pages(); URL, title and canonical stay (00 §5A), des
 removed content are corrected and logged in ROADMAP PS-REWRITE.
 """
 from html import escape
+import json
+from pathlib import Path
 from poke_survivor_rules import load as load_rules, fill, long_date, clock
 
+ROOT = Path(__file__).resolve().parents[1]
 P = '/poke-survivor/'
 G = '/assets/poke-survivor/game/'
 SITE = 'https://pokesurvivor.com/en/'
 RULES = load_rules()
 UPDATED = long_date(max('2026-11-16', RULES['changed']))  # pages follow the last rule change
 ORDINAL = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth']
+
+
+def legendaries_by_arena_table():
+    data = json.loads((ROOT / 'data/poke-survivor-pokedex.json').read_text(encoding='utf-8'))
+    arenas = data['arenas']
+    by_type = {t: [] for t in arenas}
+    leg_total = 0
+    for p in data['pokemon']:
+        if not p['legendary']:
+            continue
+        leg_total += 1
+        for t in p['types']:
+            if t in by_type:
+                by_type[t].append(p['name'])
+    rows = [
+        [escape(t), f'<strong>{escape(arena)}</strong>', str(len(by_type[t])), escape(', '.join(by_type[t]))]
+        for t, arena in arenas.items()
+    ]
+    return leg_total, tbl(['Type', 'Arena', 'Count', 'Legendaries that can appear (dual-types listed under both)'], rows)
 
 
 def rift_table():
@@ -147,12 +169,12 @@ PAGES['beginners-guide/'] = dict(
 # ---------------------------------------------------------------- builds (mechanics + concrete setups)
 PAGES['builds/'] = dict(
     format='other', h1='PokéSurvivor builds: physical, special and bonds',
-    updated_iso='2026-12-17',
+    updated_iso='2026-12-23',
     desc='Build PokéSurvivor moves around your partner’s Attack or Special Attack, pick the matching buff, link moves with rift bonds and choose the upgrades and items that fit.',
     answer=('Build around your partner’s stronger attack stat. A physical attacker wants physical moves plus Swords Dance or Dragon Dance; '
             'a special attacker wants special moves plus Nasty Plot. The level-up card tells you which side fits: “With Scorbunny it deals 84%: it hits harder with physical moves.”'),
     parts=[
-        ('december-update', 'Check damage before changing your build', '<p>Before building around an ability, open Settings → Guides and select the abilities guide. Check which Pokémon have it, how it works during a run and how to change it.</p><p>Use F3 or pause and open Run stats to compare real damage (excluding overkill), damage per second, regeneration and the <strong>“To Arceus”</strong> column per move (including broken moves). Since December 16, <strong>critical hit chance caps at 60%</strong> (Pause stats say so when reached, and the <strong>Critical Eye</strong> card stops appearing), effects that boost both Attack and Special Attack together (such as Charge) display as <strong>“ATK+SP.ATK”</strong> rather than just ATK, and HP-regenerating abilities (<strong>Regenerator</strong>, <strong>Natural Cure</strong>, <strong>Healer</strong>) plus <strong>Leftovers</strong> scale with your current max HP including in-run gains. Second item (1,500 coins) and Third item (3,000 coins) are also much cheaper since December 13, bringing full per-Pokémon upgrades to 57,970 coins. For a move that spends HP, watch your health over several attacks before adding more speed. On a combo move, let the third hit land before switching. The December rework kept levels and mastery on existing moves.</p>'),
+        ('december-update', 'Check damage and abilities before changing your build', '<p>Before investing coins in a partner, check its passive in our ' + a('abilities/', 'all 293 abilities database') + ' (Huge Power, Adaptability, Multiscale and Regenerator change run strength significantly, and Kecleon Shop capsules let you reroll it) and browse every partner’s types and abilities in the ' + a('pokedex/', '1,025-Pokémon Pokédex') + '. Larger legendary sprites also carry wider hitboxes in dense minute-15+ waves, so smaller special attackers with tracking moves often dodge more cleanly.</p><p>Use F3 or pause and open Run stats to compare real damage (excluding overkill), damage per second, regeneration and the <strong>“To Arceus”</strong> column per move (including broken moves). Since December 16, <strong>critical hit chance caps at 60%</strong> (Pause stats say so when reached, and the <strong>Critical Eye</strong> card stops appearing), effects that boost both Attack and Special Attack together (such as Charge) display as <strong>“ATK+SP.ATK”</strong> rather than just ATK, and HP-regenerating abilities (<strong>Regenerator</strong>, <strong>Natural Cure</strong>, <strong>Healer</strong>) plus <strong>Leftovers</strong> scale with your current max HP including in-run gains. Second item (1,500 coins) and Third item (3,000 coins) are also much cheaper since December 13, bringing full per-Pokémon upgrades to 57,970 coins. For a move that spends HP, watch your health over several attacks before adding more speed. On a combo move, let the third hit land before switching. The December rework kept levels and mastery on existing moves.</p>'),
         ('stat', 'Physical or special: the one rule that decides a build',
          '<p>Physical moves hit with your Pokémon’s Attack and special moves with its Special Attack. Moves on the strong side hit at 100%; moves on the other side hit in proportion, so a Pokémon with 120 Attack and 60 Special Attack deals half damage with special moves. A move’s type (Fire, Psychic…) is separate from its physical or special category. Partners that start already evolved (Gallade, Lucario, Volcarona) fight with their first stage’s stats until level 40.</p>'
          + fig('levelup-physical')
@@ -249,23 +271,18 @@ PAGES['gacha/'] = dict(
     ])
 
 # ---------------------------------------------------------------- rifts
+_LEG_COUNT, _LEG_ARENA_TBL = legendaries_by_arena_table()
 PAGES['rifts/'] = dict(
     format='other', h1='PokéSurvivor rifts: times, arenas and bonds',
-    updated_iso='2026-12-20',
+    updated_iso='2026-12-23',
     desc='When PokéSurvivor rifts open ([[rift_all]] minutes), the 18 legendary arenas, and what a win gives: a ×10 ticket, a bond and a held item.',
     answer=('Rifts open at [[rift_all]] minutes of a run. Step in to fight a legendary in an arena of its type: a win gives a ×10 ticket, a bond that links two moves into one slot, and a held item; '
             'a loss sends you back to the map with nothing. The minute-[[rift_last]] rift only gives a bond if you missed an earlier one.'),
     parts=[
         ('times', 'When rifts open',
          rift_table() + '<p>In co-op everyone enters together. Legendaries you are missing in your collection show up more often, and since 16 December 2026 rifts also lean toward arenas of types you have not beaten yet, making the <strong>“Rift traveler”</strong> achievement easier to finish. In ' + a('events/#december-update', 'Creator tournaments') + ' (updated 19 December 2026), rift arenas sit in the same spot for every player so you can see other entrants inside rifts too, and fusion, item and form choices carry a <strong>10-second</strong> timer.</p>'),
-        ('arenas', 'The 18 arenas',
-         tbl(['Type', 'Arena', 'Type', 'Arena'], [
-             ['Normal', 'Eternal Meadow', 'Flying', 'Sky Peak'], ['Fire', 'Igneous Volcano', 'Psychic', 'Mind Temple'],
-             ['Water', 'Sea Grotto', 'Bug', 'Hive Forest'], ['Grass', 'Emerald Jungle', 'Rock', 'Ancient Quarry'],
-             ['Electric', 'Volt Plant', 'Ghost', 'Gloomy Graveyard'], ['Ice', 'Eternal Glacier', 'Dragon', 'Dragon Sanctuary'],
-             ['Fighting', 'Ancient Dojo', 'Dark', 'Dark Alley'], ['Poison', 'Toxic Swamp', 'Steel', 'Steel Fortress'],
-             ['Ground', 'Red Desert', 'Fairy', 'Enchanted Forest'],
-         ]) + '<p>Dual-type legendaries pick one of their types for the arena. Terrain matters: lava burns, ice is slippery and water slows you. Legendaries fight in three phases with five moving attacks per type and an ultimate; since 15 November their whirlwinds (Gust, Whirlpool, Fire Spin) pull you in less.</p>'),
+        ('arenas', f'The 18 arenas and all {_LEG_COUNT} legendaries',
+         '<p>Dual-type legendaries pick one of their types for the arena, so they appear in both matching rows below. Terrain matters: lava burns, ice is slippery and water slows you. Legendaries fight in three phases with five moving attacks per type and an ultimate. Filter all ' + str(_LEG_COUNT) + ' legendaries with their abilities in the ' + a('pokedex/?role=legendary', 'PokéSurvivor Pokédex (Legendaries)') + '.</p>' + _LEG_ARENA_TBL),
         ('win', 'How to win a rift',
          ul(['Bring a move that is super effective against the arena’s type; the weather in the arena also changes type damage.',
              'Keep moving in wide circles and step out of ground markers before they fill.',
@@ -504,7 +521,7 @@ PAGES['es/mobile/'] = dict(
              '<strong>Límite de FPS</strong> 60 o 30: el juego va igual de rápido y el móvil se calienta menos.'])
          + fig('graphics')),
         ('seguro', 'Descargas que evitar',
-         '<p>PokéSurvivor es gratis, sin anuncios ni compras, y la única web oficial es pokesurvivor.com: si alguien te pide pagar, no es el creador. Un APK de otra web no es la app del creador y puede tener otro guardado y otras reglas. Guía en inglés: ' + a('mobile/', 'PokéSurvivor on mobile') + '.</p>'),
+         '<p>PokéSurvivor es gratis, sin anuncios ni compras, y la única web oficial es pokesurvivor.com: si alguien te pide pagar, no es el creador. Un APK de otra web no es la app del creador y puede tener otro guardado y otras reglas. Consulta también los ' + a('es/codes/', 'códigos de regalo activos de PokéSurvivor') + ' y la guía en inglés: ' + a('mobile/', 'PokéSurvivor on mobile') + '.</p>'),
     ])
 
 # ---------------------------------------------------------------- Chinese beginner guide
@@ -522,7 +539,7 @@ PAGES['zh/beginners-guide/'] = dict(
         '结束后用 PokéCoins 在 Upgrades 里给主力伙伴买 Magnet、Vitality、Strength。',
     ]),
     parts=[
-        ('december-update', '想要的招式一直不出怎么办', '<p>升级招式和蛋招式可以从卡牌中获得。若伙伴靠招式学习器或教学才能学会该招式，先去变隐龙商店查找对应的学习器，商店的学习器图鉴共收录 247 种。当天没上架想要的学习器时，可以花 50,000 金币换一批，换出另外 8 种。每天最多换 3 次，只影响自己的商店。每过五分钟，敌人数量再增加 10%。暂停后查看本局统计（默认 F3），对比每秒伤害再决定强化哪一招。</p><p><strong>12 月 18–19 日创作者社区与锦标赛变动：</strong>主菜单新增 <strong>Communities</strong> 按钮，可加入最多 3 个创作者社区一键领取每周礼包码（详见' + a('codes/', '礼包码与日历攻略') + '）并报名创作者锦标赛（Normal 单人同图开局，Tier 3 锦标赛可设直播口令；裂隙、无极汰那与阿尔宙斯大厅全员同场地可见，阵亡后可按 ◀ ▶ 或列表观战存活玩家；升级卡 5 秒未选自动随机选取，融合/忘招师/物品/力量/进化/形态限时 10 秒、暂停限时 30 秒）；12 月倒数日历位于顶部栏 What’s new 旁的礼物图标。</p>'),
+        ('december-update', '想要的招式一直不出怎么办', '<p>升级招式和蛋招式可以从卡牌中获得。若伙伴靠招式学习器或教学才能学会该招式，先去变隐龙商店查找对应的学习器，商店的学习器图鉴共收录 247 种。当天没上架想要的学习器时，可以花 50,000 金币换一批，换出另外 8 种。每天最多换 3 次，只影响自己的商店。每过五分钟，敌人数量再增加 10%。暂停后查看本局统计（默认 F3），对比每秒伤害再决定强化哪一招。</p><p><strong>12 月 18–19 日创作者社区与锦标赛变动：</strong>主菜单新增 <strong>Communities</strong> 按钮，可加入最多 3 个创作者社区一键领取每周礼包码（详见' + a('zh/codes/', '中文兑换码 / 兌換碼汇总') + '）并报名创作者锦标赛（Normal 单人同图开局，Tier 3 锦标赛可设直播口令；裂隙、无极汰那与阿尔宙斯大厅全员同场地可见，阵亡后可按 ◀ ▶ 或列表观战存活玩家；升级卡 5 秒未选自动随机选取，融合/忘招师/物品/力量/进化/形态限时 10 秒、暂停限时 30 秒）；12 月倒数日历位于顶部栏 What’s new 旁的礼物图标。</p>'),
         ('language', '把游戏切换成中文',
          '<p>游戏自带 简体中文 和 繁體中文：设置 → Graphics 最上面的 Language 一栏，选好后游戏会重新载入，不需要第三方汉化。</p>' + fig('graphics-language')),
         ('controls', '操作',

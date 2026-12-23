@@ -100,7 +100,7 @@ def hub_main(m):
     from poke_survivor_rules import load, fill, tokens
     rules = load()
     faq = ''.join(f'<details class="ps-faq"><summary>{escape(f["q"])}</summary><p>{escape(fill(f["a"], rules))}</p>'
-                  f'<a class="ps-more" href="{_url(f["link"])}">{escape(by[f["link"].split("#")[0]]["title"])} →</a></details>' for f in m['faq'])
+                  f'<div class="ps-faq-more"><nav aria-label="Full guide"><a class="ps-more" href="{_url(f["link"])}">{escape(by[f["link"].split("#")[0]]["title"])} →</a></nav></div></details>' for f in m['faq'])
     return f'''<main id="main">
 <section class="ps-hero" id="guide"><img class="ps-hero-bg" src="{A}images/title-field-1440.webp" srcset="{A}images/title-field-800.webp 800w, {A}images/title-field-1440.webp 1440w" sizes="100vw" width="1440" height="900" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
 <div class="wrap"><div class="ps-panel ps-hero-panel">

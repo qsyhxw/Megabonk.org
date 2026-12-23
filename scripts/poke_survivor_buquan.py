@@ -1,19 +1,178 @@
-"""New PokéSurvivor guide pages added in the 2026-12-05 /buquan batch (SOP 05A / 08).
+"""New PokéSurvivor guide pages added in the 2026-12-05 and 2026-12-23 /buquan batches (SOP 05A / 08).
 
-All game mechanics, move evolutions, held items, powers, shinies, run events, weather,
-type multipliers, mastery milestones and upgrades are built from versioned JSON files in
-data/ (sourced from pokesurvivor.com on 2026-12-05). Keep this module free of _private
-dependencies so CI and scheduled rule sync rebuilds remain deterministic.
+All game mechanics, codes, abilities, Pokédex entries, move evolutions, held items, powers,
+shinies, run events, weather, type multipliers, mastery milestones and upgrades are built from
+versioned JSON files in data/ (sourced from pokesurvivor.com and multi-source code trackers).
+Keep this module free of _private dependencies so CI and scheduled rule sync rebuilds remain deterministic.
 """
+from datetime import datetime, timezone
 from html import escape
 import json
 from pathlib import Path
-from poke_survivor_rules import load as load_rules, fill, money
+from poke_survivor_rules import load as load_rules, fill, money, long_date
 from poke_survivor_v320 import fig, tbl, ol, ul, a, GAME
 
 ROOT = Path(__file__).resolve().parents[1]
 ICONS = '/assets/poke-survivor/icons/'
-UPDATED = 'December 5, 2026'
+UPDATED = 'December 23, 2026'
+
+
+def _load_codes(as_of=None):
+    data = json.loads((ROOT / 'data/poke-survivor-codes.json').read_text(encoding='utf-8'))
+    ref_iso = as_of or data['updated']
+    ref_dt = datetime.fromisoformat(ref_iso + 'T23:59:59+00:00') if len(ref_iso) == 10 else datetime.fromisoformat(ref_iso)
+    if ref_dt.tzinfo is None:
+        ref_dt = ref_dt.replace(tzinfo=timezone.utc)
+    active, older, expired = [], [], []
+    for row in data['codes']:
+        if row['added'] > ref_iso[:10]:
+            continue
+        exp = row.get('expires_at')
+        is_exp = row.get('status') == 'expired'
+        if exp:
+            exp_dt = datetime.fromisoformat(exp)
+            if exp_dt.tzinfo is None:
+                exp_dt = exp_dt.replace(tzinfo=timezone.utc)
+            if exp_dt <= ref_dt:
+                is_exp = True
+        if is_exp:
+            expired.append(row)
+        elif row.get('status') == 'older':
+            older.append(row)
+        else:
+            active.append(row)
+    return data, active, older, expired
+
+
+def _codes_table(rows, lang='en'):
+    rk = f'reward_{lang}'
+    nk = f'note_{lang}'
+    headers = {
+        'en': ['Code', 'Listed reward', 'Status / notes'],
+        'zh': ['兑换码 / 兌換碼', '公开奖励内容', '状态说明'],
+        'es': ['Código', 'Recompensa listada', 'Estado / notas'],
+    }[lang]
+    return tbl(headers, [
+        [f'<code class="ps-code">{escape(r["code"])}</code>', escape(r[rk]), escape(r[nk])]
+        for r in rows
+    ])
+
+
+def _abilities_table_html():
+    data = json.loads((ROOT / 'data/poke-survivor-abilities.json').read_text(encoding='utf-8'))
+    items = data['abilities']
+    cats = []
+    for x in items:
+        if x['category'] not in cats:
+            cats.append(x['category'])
+    custom_n = sum(1 for x in items if x['custom'])
+    cat_opts = ''.join(f'<option value="{escape(c, quote=True)}">{escape(c)}</option>' for c in cats)
+    rows = []
+    for ab in items:
+        pokes = ', '.join(ab['pokemon'][:10])
+        if len(ab['pokemon']) > 10:
+            pokes += f' (+{len(ab["pokemon"]) - 10} more)'
+        if not pokes:
+            pokes = '—'
+        search = f"{ab['name']} {ab['category']} {ab['effect']} {' '.join(ab['pokemon'])}".lower()
+        rows.append(
+            f'<tr data-idx="{len(rows)}" data-name="{escape(ab["name"].lower(), quote=True)}" data-pokes="{ab["pokemon_count"]}" '
+            f'data-cat="{escape(ab["category"], quote=True)}" data-custom="{"1" if ab["custom"] else "0"}" '
+            f'data-search="{escape(search, quote=True)}">'
+            f'<td><strong>{escape(ab["name"])}</strong></td>'
+            f'<td>{escape(ab["category"])}</td>'
+            f'<td>{escape(ab["effect"])}</td>'
+            f'<td>{escape(pokes)}</td></tr>'
+        )
+    controls = (
+        '<div class="ps-filter-bar" role="search" aria-label="Filter PokéSurvivor abilities">'
+        '<input id="ps-ab-q" type="search" placeholder="Search ability, effect or Pokémon…" aria-label="Search abilities">'
+        f'<select id="ps-ab-cat" aria-label="Filter by category"><option value="">All {len(cats)} categories</option>{cat_opts}</select>'
+        '<select id="ps-ab-sort" aria-label="Sort abilities">'
+        '<option value="default">Sort: Official groups</option>'
+        '<option value="name">Sort: Name (A–Z)</option>'
+        '<option value="pokes">Sort: Most Pokémon</option>'
+        '</select>'
+        f'<label class="ps-check"><input id="ps-ab-custom" type="checkbox"> Unique effects only ({custom_n})</label>'
+        '</div>'
+        f'<p class="ps-filter-count" id="ps-ab-count">Showing {len(items)} of {len(items)} abilities</p>'
+    )
+    table = (
+        '<div class="table-wrap"><table id="ps-abilities-table"><thead><tr>'
+        '<th scope="col">Ability</th><th scope="col">Category</th>'
+        '<th scope="col">In-run effect</th><th scope="col">Pokémon with it (H = hidden)</th>'
+        '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>'
+    )
+    return data, controls + table + '<script defer src="/assets/poke-survivor/abilities.js"></script>'
+
+
+def _pokedex_table_html():
+    data = json.loads((ROOT / 'data/poke-survivor-pokedex.json').read_text(encoding='utf-8'))
+    pokes = data['pokemon']
+    regions = []
+    types = set()
+    for p in pokes:
+        if p['region'] not in regions:
+            regions.append(p['region'])
+        for t in p['types']:
+            types.add(t)
+    reg_opts = ''.join(f'<option value="{escape(r, quote=True)}">{escape(r)}</option>' for r in regions)
+    type_opts = ''.join(f'<option value="{escape(t, quote=True)}">{escape(t)}</option>' for t in sorted(types))
+    rows = []
+    for p in pokes:
+        role_tags = []
+        if p['starter']:
+            role_tags.append('Starter')
+        if p['legendary']:
+            role_tags.append('Legendary')
+        if p['regional']:
+            role_tags.append('Regional')
+        role_txt = ', '.join(role_tags) if role_tags else 'Standard'
+        ab_txt = ', '.join(p['abilities']) if p['abilities'] else '—'
+        arena_txt = ' / '.join(p['arenas']) if p['arenas'] else '—'
+        search = f"{p['num']} {p['name']} {p['region']} {' '.join(p['types'])} {role_txt} {ab_txt} {arena_txt}".lower()
+        rows.append(
+            f'<tr data-idx="{len(rows)}" data-name="{escape(p["name"].lower(), quote=True)}" '
+            f'data-region="{escape(p["region"], quote=True)}" '
+            f'data-types="{escape("|".join(p["types"]), quote=True)}" '
+            f'data-starter="{"1" if p["starter"] else "0"}" '
+            f'data-legendary="{"1" if p["legendary"] else "0"}" '
+            f'data-regional="{"1" if p["regional"] else "0"}" '
+            f'data-search="{escape(search, quote=True)}">'
+            f'<td>{escape(p["num"])}</td>'
+            f'<td><strong>{escape(p["name"])}</strong></td>'
+            f'<td>{escape(p["region"])}</td>'
+            f'<td>{escape(" / ".join(p["types"]))}</td>'
+            f'<td>{escape(role_txt)}</td>'
+            f'<td>{escape(ab_txt)}</td>'
+            f'<td>{escape(arena_txt)}</td></tr>'
+        )
+    controls = (
+        '<div class="ps-filter-bar" role="search" aria-label="Filter PokéSurvivor Pokédex">'
+        '<input id="ps-dex-q" type="search" placeholder="Search Pokémon, #number, ability or arena…" aria-label="Search Pokédex">'
+        f'<select id="ps-dex-gen" aria-label="Filter by region"><option value="">All {len(regions)} regions</option>{reg_opts}</select>'
+        f'<select id="ps-dex-type" aria-label="Filter by type"><option value="">All {len(types)} types</option>{type_opts}</select>'
+        '<select id="ps-dex-role" aria-label="Filter by category">'
+        '<option value="">All Pokémon</option>'
+        '<option value="starter">Starters (29)</option>'
+        '<option value="legendary">Legendaries (97)</option>'
+        '<option value="regional">Regional forms (57)</option>'
+        '</select>'
+        '<select id="ps-dex-sort" aria-label="Sort Pokédex">'
+        '<option value="default">Sort: Pokédex #</option>'
+        '<option value="name">Sort: Name (A–Z)</option>'
+        '</select>'
+        '</div>'
+        f'<p class="ps-filter-count" id="ps-dex-count">Showing {len(pokes)} of {len(pokes)} Pokémon forms</p>'
+    )
+    table = (
+        '<div class="table-wrap"><table id="ps-pokedex-table"><thead><tr>'
+        '<th scope="col">#</th><th scope="col">Pokémon</th><th scope="col">Region</th>'
+        '<th scope="col">Type</th><th scope="col">Category</th>'
+        '<th scope="col">Abilities (H = hidden)</th><th scope="col">Rift arena</th>'
+        '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>'
+    )
+    return data, controls + table + '<script defer src="/assets/poke-survivor/pokedex.js"></script>'
 
 
 def _icon_label(icon, label):
@@ -86,26 +245,59 @@ def _upgrades_full_table():
 def extra_pages():
     r = load_rules()
     held_tbl, single_tbl, orb_tbl = _items_tables()
+    codes_data, active_codes, older_codes, expired_codes = _load_codes()
+    codes_date = long_date(codes_data['updated'])
+    ab_data, ab_table_html = _abilities_table_html()
+    ab_total = len(ab_data['abilities'])
+    ab_custom = sum(1 for x in ab_data['abilities'] if x['custom'])
+    ab_rest = ab_total - ab_custom
+    dex_data, dex_table_html = _pokedex_table_html()
+    dex_total = len(dex_data['pokemon'])
+    dex_base = sum(1 for x in dex_data['pokemon'] if not x['regional'])
+    dex_reg = sum(1 for x in dex_data['pokemon'] if x['regional'])
+    dex_starters = sum(1 for x in dex_data['pokemon'] if x['starter'])
+    dex_legs = sum(1 for x in dex_data['pokemon'] if x['legendary'])
+    gen_counts = {}
+    for x in dex_data['pokemon']:
+        g = x['region']
+        gen_counts.setdefault(g, [0, 0, 0])
+        if x['regional']:
+            gen_counts[g][1] += 1
+        else:
+            gen_counts[g][0] += 1
+        if x['legendary']:
+            gen_counts[g][2] += 1
+    gen_summary_tbl = tbl(['Region', 'Base Pokémon', 'Regional forms', 'Legendaries'], [
+        [escape(g), str(c[0]), str(c[1]), str(c[2])] for g, c in gen_counts.items()
+    ])
     pages = [
-        # 1. Gift Codes & Advent Calendar (08 F1 codes)
+        # 1. Gift Codes & Advent Calendar (08 F1 codes) — TDK/H1/canonical protected (00 §5A)
         dict(
             slug='codes/',
             format='codes',
-            updated='December 20, 2026',
+            updated=codes_date,
             title='PokéSurvivor Codes (December 2026) – Active Gift Codes & How to Redeem',
             desc='Active PokéSurvivor gift codes for coins, gacha tickets and TMs, how to redeem them in Settings → Codes, December Advent calendar gifts and why codes expire.',
             h1='PokéSurvivor codes: gift codes and Advent calendar',
-            answer=(
-                'Redeem PokéSurvivor gift codes inside the game under Settings → Codes (online account required; each code works once per account), '
-                'or open the Communities menu button (added 18 December 2026) to redeem weekly creator Codes of the week with one tap. '
-                'Three public codes were listed in early December 2026 for coins, gacha tickets and TMs, and every Saturday (Spain time) Code Saturdays drops two new codes per 100 new YouTube subscribers — one on Discord and one on the in-game forum (10,000 coins and 20 ×10 tickets each).'
+            language=(
+                '<p class="language-switch">Languages: '
+                '<a href="/poke-survivor/zh/codes/" lang="zh-Hans">中文兑换码 / 兌換碼</a> · '
+                '<a href="/poke-survivor/es/codes/" lang="es">Español: Códigos</a></p>'
             ),
-            lead='<h2>Active PokéSurvivor codes (December 2026)</h2>' + tbl(['Code', 'Listed reward', 'Status (5 Dec 2026)'], [
-                ['<code class="ps-code">MORE-COINS</code>', '150,000 PokéCoins', 'Listed · claim limit may apply'],
-                ['<code class="ps-code">ERLEV-MK4AY</code>', '150 tickets + 30 ×10 tickets', 'Listed · claim limit may apply'],
-                ['<code class="ps-code">C7RJA-P327T</code>', '5 Hex, 5 Shadow Balls, 10 Empty TMs', 'Listed · claim limit may apply'],
-            ]) + '<p>Since 4 December 2026, gift codes can grant random prizes such as a shiny Pokémon you do not yet own, and since 5 December 2026 they can also grant random TMs. Rewards go straight to your cloud save. Gifts sent directly by the team now open a reward window automatically, including any boxes. You do not need a code for those gifts.</p>',
+            answer=(
+                f'There are {len(active_codes)} recently listed PokéSurvivor gift codes for PokéCoins, gacha tickets, TMs, Ability Capsules and shiny Pokémon. '
+                'Redeem them in Settings → Codes on pokesurvivor.com (online account required; once per account), or open the Communities menu button to claim weekly creator Codes of the week with one tap.'
+            ),
+            lead=(
+                f'<p class="ps-lead-heading"><strong>Active PokéSurvivor codes ({len(active_codes)} listed, checked {codes_date})</strong></p>'
+                + _codes_table(active_codes, 'en')
+                + '<p>Milestone and community drops often carry a global claim cap or short time window, so redeem newer codes first. '
+                  'Gifts sent directly by the team arrive in <strong>Settings → Mailbox</strong> without needing a code.</p>'
+            ),
             parts=[
+                ('expired', f'Older &amp; expired codes ({len(older_codes) + len(expired_codes)})',
+                 '<p>Check this table before retrying a code that returns an error.</p>'
+                 + _codes_table(older_codes + expired_codes, 'en')),
                 ('redeem', 'How to redeem a code in PokéSurvivor',
                  ol([
                      f'Open {GAME} in your browser and sign in to your account (guest accounts cannot redeem codes).',
@@ -314,7 +506,7 @@ def extra_pages():
         dict(
             slug='events/',
             format='other',
-            updated='December 20, 2026',
+            updated='December 23, 2026',
             title='PokéSurvivor Events, Weather, Map Objects & Type Chart',
             desc='Every PokéSurvivor run event (every 4–5 minutes), Hungry Munchlax, Coin Thieves, Team Rocket Casino, all 5 weather multipliers, map objects and the softened type chart.',
             h1='PokéSurvivor run events, weather and type chart',
@@ -331,7 +523,7 @@ def extra_pages():
                 [_icon_label('dice.svg', 'Team Rocket Casino'), 'Solo only · 1 in 3 runs reaching Arceus (clock pauses; auto-exits after 3 min in Creator tournaments)', 'Slots jackpot unlocks the exclusive Team Rocket trail; keep winnings when leaving'],
             ]),
             parts=[
-                ('december-update', 'Christmas Chase, Creator tournaments &amp; candy canes', '<p>Select Christmas Chase in the menu. Keep Santa Snorlax in sight but leave room to dodge his swipe and rolling gifts. Break his sack and follow him through each rift to fuse a move. Choose your power at the final rift. Your first win unlocks the Great Sleigh Frame and Sleigh Tracks. Endless continues with your remaining lives. Since <strong>16 December 2026</strong>, if a Chase run is cut off (logout, page reload or connection drop), any candy canes you earned are paid when you return to the menu, and Carbink shields or enemy heals no longer affect Santa Snorlax.</p><p><strong>Creator tournaments (added 18 December, updated 19 December 2026):</strong> open <strong>Communities</strong> in the main menu to see open tournaments and live creators (you must join a creator’s community first, and you can only join one tournament at a time; Tier 3 tournaments can also require a join code given out on the creator’s stream). In the waiting room you pick your Pokémon and see other entrants’ avatars and frames; when the creator starts, everyone enters the same map at once in a <strong>Normal, solo</strong> run (any active run you were already playing ends and is saved). Challenges track either <strong>survive the longest</strong> or <strong>deal the most damage</strong>. Other players appear as cosmetic ghosts with nicknames—and since <strong>19 December 2026</strong>, you also see each other inside <strong>rifts, against Eternatus and in Arceus’s Hall of Origin</strong> (their arenas sit in the same place for everyone in the tournament run). The bottom right tracks how many are still alive (the last survivor’s run ends automatically as the winner), and when you fall you stay in the match watching the survivors—pick who to watch with <strong>◀ ▶</strong> or from the player list, and open your summary whenever you like. To keep tournament runs moving, level-up cards auto-pick randomly after <strong>5 seconds</strong>, fusions, the Move Deleter, items, powers, evolutions and forms get <strong>10 seconds</strong> (if time runs out, one is picked for you; the Move Deleter changes nothing), pausing is capped at <strong>30 seconds</strong>, and Team Rocket’s Casino lets you go automatically after <strong>3 minutes</strong> (keeping what you won). Creators can play their own tournament, and if they cancel it mid-run everyone exits with their run saved and paid out normally.</p><p>Choose a partner whose Mastery or Prestige you want to advance. The chase now credits that Pokémon for time survived and enemies defeated. To hear the usual soundtrack during Christmas, set Settings → Sound → Event music to No.</p><p>In regular runs, race Sneasel to the six presents instead of attacking it. Three recoveries earn an item and six add an Exp. Candy. Each present also gives a cane and XP. Ice Pokémon drop more canes, and reaching Arceus adds 60. Old Halloween candy converts one for one. The December 16 patch also fixed Delibird’s banner counting extra ground gifts beyond the 3 required and stopped longer events from starting right before Eternatus with no time to claim their reward.</p><p>Open Kecleon → Christmas. Each of nine featured skins costs 200 canes. A Santa-hat starter costs 50 canes or 30,000 PokéCoins. Spend coins on hats if you are saving for a featured skin.</p><p><strong>Seeing a full-screen video prompt?</strong> The December 10 menu update shows a trailer alert on your next visit after a release. The watch button opens YouTube. To play the event, choose Christmas Chase in the game menu.</p>'),
+                ('december-update', 'Christmas Chase, Creator tournaments &amp; candy canes', '<p>Select Christmas Chase in the menu. Keep Santa Snorlax in sight but leave room to dodge his swipe and rolling gifts. Break his sack and follow him through each rift to fuse a move. Choose your power at the final rift. Your first win unlocks the Great Sleigh Frame and Sleigh Tracks. Endless continues with your remaining lives. Since <strong>16 December 2026</strong>, if a Chase run is cut off (logout, page reload or connection drop), any candy canes you earned are paid when you return to the menu, and Carbink shields or enemy heals no longer affect Santa Snorlax.</p><p><strong>Creator tournaments (added 18 December, updated 19 December 2026):</strong> open <strong>Communities</strong> in the main menu to see open tournaments and live creators (you must join a creator’s community first, and you can only join one tournament at a time; Tier 3 tournaments can also require a join code given out on the creator’s stream). In the waiting room you pick your Pokémon and see other entrants’ avatars and frames; when the creator starts, everyone enters the same map at once in a <strong>Normal, solo</strong> run (any active run you were already playing ends and is saved). Challenges track either <strong>survive the longest</strong> or <strong>deal the most damage</strong>. Other players appear as cosmetic ghosts with nicknames—and since <strong>19 December 2026</strong>, you also see each other inside <strong>rifts, against Eternatus and in Arceus’s Hall of Origin</strong> (their arenas sit in the same place for everyone in the tournament run). The bottom right tracks how many are still alive (the last survivor’s run ends automatically as the winner), and when you fall you stay in the match watching the survivors—pick who to watch with <strong>◀ ▶</strong> or from the player list, and open your summary whenever you like. To keep tournament runs moving, level-up cards auto-pick randomly after <strong>5 seconds</strong>, fusions, the Move Deleter, items, powers, evolutions and forms get <strong>10 seconds</strong> (if time runs out, one is picked for you; the Move Deleter changes nothing), pausing is capped at <strong>30 seconds</strong>, and Team Rocket’s Casino lets you go automatically after <strong>3 minutes</strong> (keeping what you won). Creators can play their own tournament, and if they cancel it mid-run everyone exits with their run saved and paid out normally.</p><p>Choose a partner whose Mastery or Prestige you want to advance. The chase now credits that Pokémon for time survived and enemies defeated. To hear the usual soundtrack during Christmas, set Settings → Sound → Event music to No.</p><p>In regular runs, race Sneasel to the six presents instead of attacking it. Three recoveries earn an item and six add an Exp. Candy. Each present also gives a cane and XP. Ice Pokémon drop more canes, and reaching Arceus adds 60. Old Halloween candy converts one for one. The December 16 patch also fixed Delibird’s banner counting extra ground gifts beyond the 3 required and stopped longer events from starting right before Eternatus with no time to claim their reward.</p><p>Open Kecleon → Christmas. Each of nine featured skins costs 200 canes. A Santa-hat starter costs 50 canes or 30,000 PokéCoins. Spend coins on hats if you are saving for a featured skin.</p><p><strong>Twitch Streamer mode (added 15 December 2026):</strong> requires a PokéSurvivor online account and a Twitch Affiliate or Partner channel for Bits actions (the extension still shows on non-Affiliate channels without Bits buttons). Viewers can trigger 4 categories of effects (Mess with, Help, Chaos and Legendary warps) plus free viewer votes every 3 minutes; streamer runs are solo-only, keep normal progression saves, and feed a monthly streamer leaderboard.</p><p><strong>Seeing a full-screen video prompt?</strong> The December 10 menu update shows a trailer alert on your next visit after a release. The watch button opens YouTube. To play the event, choose Christmas Chase in the game menu.</p>'),
                 ('weather', 'All 5 weather effects (minute 3+, 55–75 s)',
                  '<p>Weather affects both your attacks and enemy attacks. Carry <strong>Safety Goggles</strong> if you want to ignore weather penalties while keeping its boosts.</p>'
                  + tbl(['Weather', 'Boosts', 'Weakens', 'Extra effect'], [
@@ -400,6 +592,185 @@ def extra_pages():
             sources=[],
             related=[('beginners-guide/', 'Beginner guide: your first run'), ('items/', 'Held items (Second & Third item)'), ('gacha/', 'Tickets and gacha pulls')],
             image='game/upgrades.webp',
+        ),
+
+        # 8. All 293 Abilities & Capsules Database (08 F4 database, 2026-12-23 /buquan)
+        dict(
+            slug='abilities/',
+            format='database',
+            updated='December 23, 2026',
+            title='PokéSurvivor Abilities: All 293 Effects & Capsules',
+            desc=f'Search all {ab_total} PokéSurvivor abilities ({ab_custom} unique effects and {ab_rest} type passives), hidden ability odds and Kecleon Shop Capsule costs.',
+            h1=f'PokéSurvivor abilities: all {ab_total} effects and how to change them',
+            answer=(
+                f'PokéSurvivor includes {ab_total} abilities across its playable roster: {ab_custom} have unique in-run effects '
+                f'(damage, speed, weather, defense, counterattack, loot and utility) and {ab_rest} give a +8% main-type damage passive. '
+                'Each Pokémon rolls one fixed account ability (1 in 20 for a hidden ability); swap it at the Kecleon Shop with an Ability Capsule (1,500 PokéCoins) or Hidden Ability Capsule (5,000 PokéCoins).'
+            ),
+            lead=(
+                f'<h2>Search all {ab_total} PokéSurvivor abilities</h2>'
+                f'<p>Data: pokesurvivor.com abilities guide ({ab_total} abilities: {ab_custom} unique effects, {ab_rest} standard passives; checked 23 December 2026). Filter by name, effect, category or Pokémon below.</p>'
+                + ab_table_html
+            ),
+            parts=[
+                ('best', 'Top abilities to look for before upgrading a partner',
+                 tbl(['Goal', 'High-impact abilities', 'Why they stand out'], [
+                     ['Maximum damage', _icon_label('upgrades.svg', 'Huge Power · Pure Power · Adaptability · Beast Boost'), 'Direct damage multipliers or +25% STAB on all same-type moves; Beast Boost stacks up to +15% after 30 KOs'],
+                     ['Survival &amp; Arceus', _icon_label('leftovers.svg', 'Multiscale · Regenerator · Natural Cure · Healer'), 'Cuts incoming hits at full HP or heals based on your current max HP (including in-run Vigor and Health Mochi gains since 16 Dec)'],
+                     ['Weather &amp; burst', _icon_label('star.svg', 'Drought · Drizzle · Sand Stream · Snow Warning'), 'Triggers weather multipliers automatically without spending a level-up card slot; pair with ' + a('events/#weather', 'weather rules')],
+                     ['Farming loot &amp; XP', _icon_label('coin.svg', 'Pickup · Honey Gather'), 'Adds extra drops and economy value over long farming runs'],
+                 ]) + fig('upgrades')),
+                ('change', 'How abilities are rolled and changed (Kecleon Shop)',
+                 ul([
+                     '<strong>Fixed per account:</strong> when you unlock a Pokémon, the game picks one of its regular abilities or its hidden ability (<strong>1 in 20</strong> chance). That roll stays fixed for your account across all devices and appears on the Pokémon’s card in your Collection.',
+                     '<strong>Ability Capsule (1,500 PokéCoins):</strong> buy in the Kecleon Shop and use it on the Pokémon’s card to swap to another of its regular abilities.',
+                     '<strong>Hidden Ability Capsule (5,000 PokéCoins):</strong> swaps to any of the Pokémon’s abilities, including its hidden ability. Some milestone ' + a('codes/', 'gift codes') + ' also award free capsules.',
+                     '<strong>Standard passives (“The rest”):</strong> the ' + str(ab_rest) + ' abilities without a bespoke combat effect still add <strong>+8% damage</strong> to moves matching the Pokémon’s main type, and “Small helps” abilities combine +8% main-type damage with a secondary bonus.',
+                 ]) + fig('levelup-buffs') + '<p>Check which Pokémon can carry each ability in the ' + a('pokedex/', 'full PokéSurvivor Pokédex') + ', then match it with ' + a('builds/', 'physical and special builds') + ' and ' + a('moves/', 'all 442 moves') + '.</p>'),
+            ],
+            sources=[],
+            related=[('pokedex/', 'Full Pokédex (1,025 Pokémon)'), ('builds/', 'Builds: physical, special and bonds'), ('moves/', 'All 442 moves and evolutions'), ('items/', 'All 24 held items and orbs')],
+            image='game/upgrades.webp',
+        ),
+
+        # 9. Full Pokédex (1,025 Pokémon + 57 Regional Forms + Abilities + 97 Legendaries) (08 F4 database)
+        dict(
+            slug='pokedex/',
+            format='database',
+            updated='December 23, 2026',
+            title='PokéSurvivor Pokédex: All 1,025 Pokémon & 97 Legendaries',
+            desc=f'Search all {dex_total} playable PokéSurvivor forms ({dex_base} Pokémon + {dex_reg} regional forms) with types, {dex_starters} starters, {dex_legs} legendaries, abilities and rift arenas.',
+            h1=f'PokéSurvivor Pokédex: all {dex_base:,} Pokémon, {dex_reg} regional forms and {dex_legs} legendaries',
+            answer=(
+                f'PokéSurvivor has {dex_total:,} playable forms across all 9 regions ({dex_base:,} base Pokémon plus {dex_reg} regional forms), '
+                f'including {dex_starters} starters and {dex_legs} legendaries. Unlock partners through the regional gacha banners (70-pull legendary pity per region), wild shinies or events, '
+                'and use the table below to check every Pokémon’s types, regular and hidden abilities, and rift arena.'
+            ),
+            lead=(
+                f'<h2>Search all {dex_total:,} playable Pokémon forms</h2>'
+                f'<p>Data: cross-indexed from pokesurvivor.com Pokédex, Legendaries and Abilities lists ({dex_base:,} base Pokémon, {dex_reg} regional forms, {dex_legs} legendaries, {dex_starters} starters; checked 23 December 2026). Filter by name, region, type or role.</p>'
+                + dex_table_html
+            ),
+            parts=[
+                ('regions', 'All 9 regions and form counts',
+                 '<p>Each region has its own banner and its own 70-pull Legendary pity counter in the ' + a('gacha/', 'gacha') + '. Regional forms (Alolan, Galarian, Hisuian and Paldean) are listed right after their base species and have their own types and stats.</p>'
+                 + gen_summary_tbl + fig('gacha')),
+                ('unlock', 'How to get more Pokémon and legendaries',
+                 ol([
+                     '<strong>Pick a starter (29 options):</strong> answer the opening questions or press Change on the partner screen to pick any of the ' + str(dex_starters) + ' starters.',
+                     '<strong>Focus one regional banner:</strong> spend ×10 tickets on the region containing the Pokémon or legendary you want until its 70-pull legendary pity triggers.',
+                     '<strong>Clear rifts for ×10 tickets and eggs:</strong> beat the ' + str(dex_legs) + ' rift legendaries across the 18 type arenas (see ' + a('rifts/', 'rifts and 18 arenas') + ') to earn ×10 tickets and rift eggs.',
+                     '<strong>Watch events &amp; codes:</strong> Lost Pokémon run events have a 1 in 5 chance to join your collection, defeating a wild shiny unlocks it permanently, and milestone ' + a('codes/', 'gift codes') + ' often grant random Pokémon or shinies.',
+                 ]) + fig('menu') + '<p>Once you unlock a partner, check its passive in ' + a('abilities/', 'all 293 abilities') + ' and plan its active slots with ' + a('builds/', 'physical and special builds') + '.</p>'),
+            ],
+            sources=[],
+            related=[('abilities/', 'All 293 abilities and capsules'), ('rifts/', 'Rifts and 97 legendaries'), ('builds/', 'Builds: physical, special and bonds'), ('gacha/', 'Tickets and gacha pulls')],
+            image='game/gacha.webp',
+        ),
+
+        # 10. Chinese Gift Codes (zh-Hans + Traditional 兌換碼 coverage, 08 F1 codes)
+        dict(
+            slug='zh/codes/',
+            format='codes',
+            lang='zh-Hans',
+            updated='2026年12月23日',
+            title='PokéSurvivor 兑换码 / 兌換碼（12月最新）',
+            desc=f'2026年12月最新 PokéSurvivor 兑换码与兌換碼汇总（共 {len(active_codes)} 个近期码），含 Settings → Codes 兑换步骤、社区每周码与圣诞日历。',
+            h1='PokéSurvivor 兑换码（兌換碼）与 12 月圣诞日历奖励',
+            language=(
+                '<p class="language-switch">其他语言：'
+                '<a href="/poke-survivor/codes/" lang="en">English codes</a> · '
+                '<a href="/poke-survivor/es/codes/" lang="es">Español: Códigos</a> · '
+                '<a href="/poke-survivor/zh/beginners-guide/">中文入门攻略</a></p>'
+            ),
+            answer=(
+                f'截至 2026 年 12 月 23 日，PokéSurvivor 共有 {len(active_codes)} 个近期公开兑换码（兌換碼），可领金币、普通与 ×10 抽卡券、招式学习器（TM）、特性胶囊与闪光宝可梦。'
+                '在 pokesurvivor.com 登录云端账号后，点右上角 Settings（设置）→ Codes 即可兑换（每个码每账号限用一次）；也可在主菜单 Communities 加入最多 3 个创作者社区一键领取每周礼包码。'
+            ),
+            lead=(
+                f'<p class="ps-lead-heading"><strong>最新 PokéSurvivor 兑换码 / 兌換碼（共 {len(active_codes)} 个，2026-12-23 核对）</strong></p>'
+                + _codes_table(active_codes, 'zh')
+                + '<p>提示：部分里程碑码和活动码设有全服限量或限时窗口，请优先兑换最新码并保留连字符。官方直接发放的补偿或奖励会进入 <strong>Settings → Mailbox（邮箱）</strong>，无需输入兑换码。</p>'
+            ),
+            parts=[
+                ('expired', f'早期与已过期兑换码（共 {len(older_codes) + len(expired_codes)} 个）',
+                 '<p>若输入下方代码提示无效，通常是因为已过限时窗口或达到全服领取上限。</p>'
+                 + _codes_table(older_codes + expired_codes, 'zh')),
+                ('redeem', 'PokéSurvivor 兑换码怎么用（4 步兑换）',
+                 ol([
+                     f'打开原站 {GAME} 并登录线上账号（<strong>访客 / Guest 模式无法兑换礼包码</strong>）。',
+                     '如需中文界面，可先在右上角齿轮 Settings → Graphics → Language 切换简体中文或繁體中文。',
+                     '点右上角 <strong>Settings（设置）</strong> 齿轮图标，打开 <strong>Codes（兑换码 / 兌換碼）</strong> 标签页。',
+                     '完整输入或粘贴含连字符的代码，点击 <strong>Redeem（兑换）</strong>，奖励会直接写入云端存档。',
+                 ]) + fig('account') + fig('graphics-language')),
+                ('where', '新兑换码来源与创作者社区每周码',
+                 ul([
+                     '<strong>创作者社区（Communities，12 月 18 日新增）：</strong>在主菜单点击 Communities，输入创作者代码或搜索名称即可加入最多 3 个社区（每周最多加入 10 次、退出免费，周一重置），在同一窗口内可一键领取该创作者的每周礼包码；每周游玩满 1 小时或参加锦标赛还会于周一邮箱发放金币与稀有礼盒。',
+                     '<strong>周六礼包日（Code Saturdays）：</strong>西班牙时间每周六，官方 YouTube 每新增 100 订阅，就会在官方 Discord 和游戏内论坛各发 1 个兑换码，每个奖励 <strong>10,000 金币 + 20 张 ×10 抽卡券</strong>。',
+                     '<strong>20,000 订阅派对可达鸭皮肤：</strong>12 月 15 日起进入主菜单自动发放，无需输入兑换码。',
+                     '<strong>兑换失败常见原因：</strong>超过全服领取上限（常见 350–500 份）、同一账号重复兑换、误留空格或以访客模式登录。',
+                 ])),
+                ('advent', '12 月圣诞倒数日历（12 月 1–24 日）与原站辨认',
+                 '<p>12 月 1 日至 24 日期间，登录账号点击顶部栏 What’s new 旁的<strong>礼物图标</strong>即可打开每日信使鸟礼盒（12 月 15、21、24 日为传说礼盒，必得闪光冰系宝可梦与圣诞皮肤；除 12 月 1–2 日外须当日领取）。</p>'
+                 '<p>注意：官方兑换码仅在 <strong>pokesurvivor.com</strong> 生效，<code>pokesurvivor.doofcraft.com</code> 等镜像站或第三方移植版不共享账号与兑换码。新手起步与操作请看 '
+                 + a('zh/beginners-guide/', 'PokéSurvivor 中文入门攻略') + '，抽卡与保底见 ' + a('gacha/', '抽卡券与 70 抽保底（英文）') + '。</p>'),
+            ],
+            sources=[],
+            related=[('zh/beginners-guide/', '中文入门攻略'), ('codes/', 'English gift codes'), ('gacha/', 'Tickets & gacha pulls')],
+            image='game/account.webp',
+        ),
+
+        # 11. Spanish Gift Codes (08 F1 codes, official ES UI terms)
+        dict(
+            slug='es/codes/',
+            format='codes',
+            lang='es',
+            updated='23 de diciembre de 2026',
+            title='Códigos de PokéSurvivor (Diciembre 2026) – Cómo Canjear',
+            desc=f'Lista actualizada con {len(active_codes)} códigos de regalo de PokéSurvivor (diciembre 2026), pasos para canjear en Ajustes → Códigos, Comunidades y Calendario de Adviento.',
+            h1='Códigos de PokéSurvivor: regalos activos y cómo canjearlos',
+            language=(
+                '<p class="language-switch">Otros idiomas: '
+                '<a href="/poke-survivor/codes/" lang="en">English codes</a> · '
+                '<a href="/poke-survivor/zh/codes/" lang="zh-Hans">中文兑换码 / 兌換碼</a> · '
+                '<a href="/poke-survivor/es/mobile/">Jugar y descargar en móvil</a></p>'
+            ),
+            answer=(
+                f'Hay {len(active_codes)} códigos públicos listados para PokéSurvivor (revisados el 23 de diciembre de 2026) con PokéCoins, boletos de gacha, MT, Cápsulas de Habilidad y Pokémon variocolor. '
+                'Canjéalos en pokesurvivor.com dentro de Ajustes → Códigos con cuenta iniciada (un uso por cuenta) o reclama el código semanal de creadores en un toque desde el botón Comunidades.'
+            ),
+            lead=(
+                f'<p class="ps-lead-heading"><strong>Códigos activos de PokéSurvivor ({len(active_codes)} listados, 23 dic 2026)</strong></p>'
+                + _codes_table(active_codes, 'es')
+                + '<p>Muchos códigos de hitos y eventos tienen límite global de canjes o fecha de cierre, así que conviene probar primero los más recientes. '
+                  'Los regalos enviados directamente por el equipo llegan a <strong>Ajustes → Buzón</strong> sin necesidad de código.</p>'
+            ),
+            parts=[
+                ('expired', f'Códigos anteriores y expirados ({len(older_codes) + len(expired_codes)})',
+                 '<p>Si un código devuelve error, comprueba si ya figura en esta lista de códigos antiguos o expirados.</p>'
+                 + _codes_table(older_codes + expired_codes, 'es')),
+                ('redeem', 'Cómo canjear un código paso a paso',
+                 ol([
+                     f'Abre la web oficial {GAME} e inicia sesión con tu cuenta (en <strong>modo invitado</strong> no se pueden canjear códigos).',
+                     'Pulsa el icono de engranaje <strong>Ajustes</strong> en la esquina superior derecha.',
+                     'Abre la pestaña <strong>Códigos</strong>.',
+                     'Escribe o pega el código respetando los guiones y pulsa <strong>Canjear</strong>.',
+                 ]) + fig('account')),
+                ('where', 'Dónde salen nuevos códigos (Comunidades y Sábados de Códigos)',
+                 ul([
+                     '<strong>Comunidades de creadores (18 dic 2026):</strong> abre <strong>Comunidades</strong> en el menú principal para unirte hasta a 3 comunidades (máximo 10 uniones por semana; salir es gratis) y canjear con un toque el código semanal de cada creador, además de recibir monedas y cajas cada lunes en el Buzón.',
+                     '<strong>Sábados de Códigos:</strong> cada sábado (hora de España), por cada 100 nuevos suscriptores en el canal de YouTube del creador se publica un código en Discord y otro en el foro del juego (<strong>10.000 PokéCoins y 20 boletos ×10</strong> cada uno).',
+                     '<strong>Directos y vídeos:</strong> cuando el creador está en directo aparece un aviso bajo el botón rojo LIVE indicando el reparto de códigos en stream.',
+                     '<strong>Límites habituales:</strong> muchos códigos se agotan tras 350–500 usos globales y cada cuenta solo puede canjear un código una vez.',
+                 ])),
+                ('advent', 'Calendario de Adviento (1–24 dic) y webs no oficiales',
+                 '<p>Del 1 al 24 de diciembre, abre cada día tu caja de Delibird desde el <strong>icono de regalo en la barra superior</strong> junto a Novedades (requiere cuenta; los días 15, 21 y 24 garantizan un variocolor tipo Hielo y una skin navideña).</p>'
+                 '<p>Los códigos solo funcionan en el juego oficial <strong>pokesurvivor.com</strong>; direcciones como <code>pokesurvivor.doofcraft.com</code> u otros mirrors no comparten cuentas ni canjes. Si juegas desde el teléfono, revisa nuestra guía de '
+                 + a('es/mobile/', 'PokéSurvivor en móvil (Android e iPhone)') + ' y cómo conseguir más boletos en ' + a('gacha/', 'la guía de gacha (inglés)') + '.</p>'),
+            ],
+            sources=[],
+            related=[('es/mobile/', 'Español: jugar y descargar'), ('codes/', 'English gift codes'), ('gacha/', 'Tickets & gacha pulls')],
+            image='game/account.webp',
         ),
     ]
     for p in pages:
