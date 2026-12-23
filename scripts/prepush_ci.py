@@ -17,9 +17,12 @@
   只运行这些专区的重建步骤；校验步骤、发现页与任何共享改动始终全量。`--full` 可强制全量。
 - 只对推送到 main 的提交生效。
 - 步骤日志保存在 .git/prepush-logs/，不会进入 Git。
+- 全部步骤通过后会在 .git/prepush-logs/<sha8>/pass-stamp.json 写入带 origin/main 基线哈希与工作流摘要的短时通过印记（默认 10 分钟，可用 PREPUSH_STAMP_TTL 调整）；仅 --from-hook 在同一 <HEAD, base, workflow> 且未超时时直接复用放行，避免手动全量预跑后 git push 重复跑两遍。手动模式或 --no-cache 始终实跑。
 - 跳过检查：git push --no-verify
 """
 import argparse
+import hashlib
+import json
 import os
 import re
 import shutil
@@ -29,14 +32,13 @@ import tempfile
 import time
 from pathlib import Path
 
-import yaml
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import prepush_scope  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = '.github/workflows/validate-integrations.yml'
 ZERO = '0' * 40
+STAMP_TTL_SEC = 600
 # --fast 默认只跑这些共享检查（按步骤名子串匹配）；专区自己的 Rebuild 步骤用 --game 追加
 FAST_SHARED = ('stdlib or declared deps', 'guard rejects', 'game-scoped discovery', 'page-specific game images',
                'shared game-section layout', 'clean URLs', 'integration expectations')
@@ -64,15 +66,200 @@ def glob_to_re(pattern):
     return re.compile('^' + out + '$')
 
 
-def workflow_spec(commit):
-    data = yaml.safe_load(git('show', f'{commit}:{WORKFLOW}'))
-    on = data.get('on', data.get(True))  # PyYAML 把 on 解析为 True
-    paths = ((on or {}).get('push') or {}).get('paths') or []
+def workflow_raw(commit):
+    return subprocess.run(
+        ['git', 'show', f'{commit}:{WORKFLOW}'],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+    ).stdout
+
+
+def workflow_digest(commit):
+    return hashlib.sha256(workflow_raw(commit)).hexdigest()
+
+
+def parse_workflow_yaml_stdlib(text):
+    """零第三方依赖解析 GitHub Actions workflow 的 push.paths 与 steps(name/run/env)。"""
+    lines = text.splitlines()
+    paths = []
+    # 1. 提取 on.push.paths（支持行内数组 ['a', 'b'] 与多行列表）
+    for idx, line in enumerate(lines):
+        if re.match(r'^\s*push:\s*$', line):
+            push_indent = len(line) - len(line.lstrip(' '))
+            j = idx + 1
+            while j < len(lines):
+                cur = lines[j]
+                if cur.strip() and not cur.lstrip().startswith('#'):
+                    ind = len(cur) - len(cur.lstrip(' '))
+                    if ind <= push_indent:
+                        break
+                    m_inline = re.match(r'^\s*paths:\s*\[(.*)\]\s*$', cur)
+                    if m_inline:
+                        for tok in re.findall(r"""'([^']*)'|"([^"]*)"|([^,\s]+)""", m_inline.group(1)):
+                            val = tok[0] or tok[1] or tok[2]
+                            if val:
+                                paths.append(val)
+                        break
+                    if re.match(r'^\s*paths:\s*$', cur):
+                        p_ind = ind
+                        k = j + 1
+                        while k < len(lines):
+                            cl = lines[k]
+                            if cl.strip() and not cl.lstrip().startswith('#'):
+                                c_ind = len(cl) - len(cl.lstrip(' '))
+                                if c_ind <= p_ind:
+                                    break
+                                m_item = re.match(r"""^\s*-\s*(?:'([^']*)'|"([^"]*)"|(\S+))""", cl)
+                                if m_item:
+                                    paths.append(m_item.group(1) or m_item.group(2) or m_item.group(3))
+                            k += 1
+                        break
+                j += 1
+            break
+
+    # 2. 提取 steps（name / run / env）
     steps = []
-    for job in data['jobs'].values():
-        # ci_summary.py 只在 CI 中汇总 toJSON(steps)，本地由本脚本自行汇总，跳过
-        steps += [s for s in job['steps'] if 'run' in s and 'ci_summary.py' not in s['run']]
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        m = re.match(r'^(\s*)-\s+name:\s*(.+?)\s*$', line)
+        if not m:
+            i += 1
+            continue
+        indent = len(m.group(1))
+        name = m.group(2).strip().strip('"\'')
+        run_cmd = ''
+        env_map = {}
+        i += 1
+        while i < len(lines):
+            cur = lines[i]
+            if cur.strip() and not cur.lstrip().startswith('#'):
+                cur_ind = len(cur) - len(cur.lstrip(' '))
+                if cur_ind <= indent and cur.lstrip().startswith('- '):
+                    break
+                if cur_ind < indent:
+                    break
+                if re.match(r'^\s*env:\s*$', cur):
+                    env_ind = cur_ind
+                    i += 1
+                    while i < len(lines):
+                        el = lines[i]
+                        if el.strip() and not el.lstrip().startswith('#'):
+                            e_ind = len(el) - len(el.lstrip(' '))
+                            if e_ind <= env_ind:
+                                break
+                            me = re.match(r'^\s*([A-Za-z_][A-Za-z0-9_]*):\s*(.+?)\s*$', el)
+                            if me:
+                                env_map[me.group(1)] = me.group(2).strip().strip('"\'')
+                        i += 1
+                    continue
+                mr = re.match(r'^(\s*)run:\s*(.*)$', cur)
+                if mr:
+                    run_ind = len(mr.group(1))
+                    rhs = mr.group(2).strip()
+                    if rhs in ('|', '|-', '|+', '>', '>-'):
+                        block = []
+                        i += 1
+                        while i < len(lines):
+                            bl = lines[i]
+                            if not bl.strip():
+                                block.append('')
+                                i += 1
+                                continue
+                            b_ind = len(bl) - len(bl.lstrip(' '))
+                            if b_ind <= run_ind:
+                                break
+                            block.append(bl[run_ind + 2:] if len(bl) >= run_ind + 2 else bl.lstrip())
+                            i += 1
+                        run_cmd = '\n'.join(block).strip()
+                        continue
+                    run_cmd = rhs.strip('"\'')
+            i += 1
+        if run_cmd and 'ci_summary.py' not in run_cmd:
+            item = {'name': name, 'run': run_cmd}
+            if env_map:
+                item['env'] = env_map
+            steps.append(item)
     return paths, steps
+
+
+def workflow_spec(commit):
+    return parse_workflow_yaml_stdlib(workflow_raw(commit).decode('utf-8', errors='replace'))
+
+
+def stamp_ttl_seconds():
+    raw = os.environ.get('PREPUSH_STAMP_TTL', '').strip()
+    if not raw:
+        return STAMP_TTL_SEC
+    try:
+        return max(0, int(raw))
+    except ValueError:
+        return STAMP_TTL_SEC
+
+
+def stamp_path(gdir, commit):
+    return Path(gdir) / 'prepush-logs' / commit[:8] / 'pass-stamp.json'
+
+
+def read_valid_stamp(gdir, commit, base, wf_sha, full=False, now=None, ttl_sec=None):
+    """校验短时通过印记：必须精确匹配 commit/base/workflow_sha256、scope 覆盖且在有效 TTL 内。"""
+    ttl = stamp_ttl_seconds() if ttl_sec is None else max(0, int(ttl_sec))
+    if ttl <= 0 or not commit or not base or not wf_sha:
+        return None
+    p = stamp_path(gdir, commit)
+    if not p.is_file():
+        return None
+    try:
+        data = json.loads(p.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    if data.get('commit') != commit or data.get('base') != base or data.get('workflow_sha256') != wf_sha:
+        return None
+    scope = data.get('scope')
+    if scope not in ('full', 'scoped'):
+        return None
+    if full and scope != 'full':
+        return None
+    passed_at = data.get('passed_at')
+    if not isinstance(passed_at, (int, float)):
+        return None
+    cur = time.time() if now is None else float(now)
+    age = cur - float(passed_at)
+    if age < 0 or age > ttl:
+        return None
+    return data
+
+
+def write_pass_stamp(gdir, commit, base, wf_sha, scope, step_count, now=None):
+    """全部步骤 0 失败后落盘通过印记，供紧随其后的 pre-push 钩子在同基线短时内免重复跑。"""
+    if not commit or not base or not wf_sha:
+        return None
+    p = stamp_path(gdir, commit)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        'commit': commit,
+        'base': base,
+        'scope': 'full' if scope == 'full' else 'scoped',
+        'workflow_sha256': wf_sha,
+        'step_count': int(step_count),
+        'passed_at': float(time.time() if now is None else now),
+    }
+    p.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return p
+
+
+def resolve_manual_base(commit, origin_ref='origin/main', git_fn=None):
+    """手动模式基线解析：若 origin/main 是 commit 的严格祖先，则以 origin/main 为 base（与 git push 钩子完全同口径），否则回退 commit^。"""
+    g = git if git_fn is None else git_fn
+    origin_sha = g('rev-parse', '--verify', origin_ref, check=False)
+    if origin_sha and origin_sha != commit:
+        mb = g('merge-base', origin_sha, commit, check=False)
+        if mb == origin_sha:
+            return origin_sha
+    return g('rev-parse', commit + '^', check=False)
 
 
 def execute(steps, cwd, tmp, base, logs, label, games=None):
@@ -236,7 +423,20 @@ def _prune_stale_tmp_worktrees(max_age_sec=86400):
         subprocess.run(['git', 'worktree', 'prune'], cwd=ROOT, capture_output=True, env=_clean_env())
 
 
-def run_for(commit, base, full=False):
+def run_for(commit, base, full=False, from_hook=False, no_cache=False):
+    gdir = Path(git('rev-parse', '--git-common-dir').strip())
+    gdir = gdir if gdir.is_absolute() else ROOT / gdir
+    wf_sha = workflow_digest(commit)
+    if from_hook and not no_cache and base:
+        cached = read_valid_stamp(gdir, commit, base, wf_sha, full=full)
+        if cached is not None:
+            age = int(max(0, time.time() - float(cached['passed_at'])))
+            print(
+                f'命中近期通过印记（{age} 秒前，{cached.get("scope")} {cached.get("step_count")} 步，'
+                f'基线 {base[:8]} 未变），跳过钩子重复运行，允许推送。'
+            )
+            return 0
+
     paths, steps = workflow_spec(commit)
     changed = git('diff', '--name-only', base, commit, check=False).splitlines() if base else ['*']
     if paths:
@@ -245,6 +445,7 @@ def run_for(commit, base, full=False):
             print('推送的改动未命中 validate-integrations 的触发路径，跳过本地复现。')
             return 0
     games = None
+    ran_full = bool(full)
     if not full and git('diff', '--name-only', '--diff-filter=DR', base, commit, check=False).strip():
         changed = ['*']  # 有文件被删除/重命名：其他专区可能仍指向它，不缩范围
     if not full:
@@ -253,15 +454,15 @@ def run_for(commit, base, full=False):
                                encoding='utf-8', errors='replace', env={k: v for k, v in os.environ.items() if not k.startswith('GIT_')})
             return r.stdout if r.returncode == 0 else None
         scoped = prepush_scope.expand_registry(changed, lambda f: show(base, f), lambda f: show(commit, f))
+        all_step_count = len(steps)
         steps, note = prepush_scope.select_steps(scoped, steps)
         games = prepush_scope.touched_games(scoped)
+        ran_full = (games is None and len(steps) == all_step_count)
         print(note)
     else:
         print('已指定 --full，全量运行。')
 
     # worktree 里 .git 是文件：日志放到共用 git 目录（git rev-parse --git-common-dir）
-    gdir = Path(git('rev-parse', '--git-common-dir').strip())
-    gdir = gdir if gdir.is_absolute() else ROOT / gdir
     logs = gdir / 'prepush-logs' / commit[:8]
     shutil.rmtree(logs, ignore_errors=True)
     logs.mkdir(parents=True)
@@ -277,6 +478,8 @@ def run_for(commit, base, full=False):
         _prune_stale_tmp_worktrees()
 
     if not failures:
+        if base:
+            write_pass_stamp(gdir, commit, base, wf_sha, 'full' if ran_full else 'scoped', len(steps))
         print(f'全部 {len(steps)} 个步骤通过，允许推送。')
         return 0
     print(f'\n共 {len(failures)} 个步骤失败：')
@@ -292,9 +495,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--from-hook', action='store_true', help='从 pre-push 钩子调用，读取 stdin 的推送引用')
     ap.add_argument('--commit', default='HEAD', help='手动模式下要复现的提交')
+    ap.add_argument('--base', default='', help='手动模式下显式指定对比基线 SHA（默认自动对齐 origin/main 或 commit^）')
     ap.add_argument('--fast', action='store_true', help='在当前工作区只跑共享检查（含未提交改动），见文件头说明')
     ap.add_argument('--game', default='', help='与 --fast 合用：追加名称或命令含该关键词的 Rebuild 步骤')
-    ap.add_argument('--full', action='store_true', help='不按改动范围选择步骤，强制运行全部 39 步')
+    ap.add_argument('--full', action='store_true', help='不按改动范围选择步骤，强制运行全部步骤')
+    ap.add_argument('--no-cache', action='store_true', help='忽略近期通过印记，强制重新执行')
     a = ap.parse_args()
     if a.fast:
         return fast(a.game)
@@ -312,11 +517,12 @@ def main():
             pushes.append((local_sha, base))
     else:
         commit = git('rev-parse', a.commit)
-        pushes.append((commit, git('rev-parse', commit + '^', check=False)))
+        base = git('rev-parse', a.base) if a.base else resolve_manual_base(commit)
+        pushes.append((commit, base))
 
     rc = 0
     for commit, base in pushes:
-        rc |= run_for(commit, base, full=a.full)
+        rc |= run_for(commit, base, full=a.full, from_hook=a.from_hook, no_cache=a.no_cache)
     return rc
 
 
