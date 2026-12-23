@@ -195,11 +195,12 @@ jobs:
         id: s29c
         if: always()
         run: |
+          python scripts/build_pokemon_go.py --self-test
           python scripts/build_pokemon_go.py
-          git diff --ignore-cr-at-eol --exit-code -- pokemon-go/ data/pokemon-go-data.json data/pokemon-go-pages.json data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html
+          git diff --ignore-cr-at-eol --exit-code -- pokemon-go/ data/pokemon-go-data.json data/pokemon-go-similar.json data/pokemon-go-pages.json data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
           python scripts/register_page.py . pokemon-go --check
           python scripts/content_gate.py --theme . pokemon-go
-          python scripts/content_gate.py . pokemon-go/index.html pokemon-go/master-league-tier-list/index.html pokemon-go/tier-list/index.html pokemon-go/great-league-tier-list/index.html pokemon-go/ultra-league-tier-list/index.html
+          python scripts/content_gate.py . pokemon-go/index.html pokemon-go/master-league-tier-list/index.html pokemon-go/tier-list/index.html pokemon-go/great-league-tier-list/index.html pokemon-go/ultra-league-tier-list/index.html pokemon-go/games-like-pokemon-go/index.html
       - name: Rebuild Pokémon Survivor Burst guides
         id: s29d
         if: always()

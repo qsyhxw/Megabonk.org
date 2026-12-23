@@ -367,9 +367,184 @@
     render();
   }
 
+  /* 4. Similar Games Filterable Database (/pokemon-go/games-like-pokemon-go/) */
+  function initSimilarTool(panel) {
+    var tabs = Array.from(panel.querySelectorAll(".mode-tab[data-sim-mode]"));
+    var searchInput = panel.querySelector("[data-sim-search]");
+    var platformSelect = panel.querySelector("[data-sim-platform]");
+    var sortSelect = panel.querySelector("[data-sim-sort]");
+    var resetBtn = panel.querySelector("[data-sim-reset]");
+    var statusEl = panel.querySelector("[data-sim-status]");
+    var tbody = panel.querySelector("tbody[data-sim-body]");
+    if (!tbody) return;
+
+    var allRows = Array.from(tbody.querySelectorAll("tr[data-slug]"));
+    var emptyRow = tbody.querySelector("tr.empty-row");
+    var activeMode = (tabs[0] && tabs[0].getAttribute("data-sim-mode")) || "all";
+    var pinnedSlug = "";
+
+    function applyParams() {
+      var params = new URLSearchParams(window.location.search);
+      var m = params.get("mode");
+      if (m && tabs.some(function (t) { return t.getAttribute("data-sim-mode") === m; })) {
+        activeMode = m;
+      }
+      var pf = params.get("platform");
+      if (pf && platformSelect) {
+        Array.from(platformSelect.options).forEach(function (o) {
+          if (o.value.toLowerCase() === pf.toLowerCase()) platformSelect.value = o.value;
+        });
+      }
+      var q = params.get("q");
+      if (q && searchInput) searchInput.value = q;
+      var ent = params.get("game");
+      if (ent && allRows.some(function (r) { return r.getAttribute("data-slug") === ent; })) {
+        pinnedSlug = ent;
+      }
+    }
+
+    function syncTabs() {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute("data-sim-mode") === activeMode;
+        t.setAttribute("aria-pressed", on ? "true" : "false");
+        t.classList.toggle("is-active", on);
+      });
+    }
+
+    function compareRows(a, b, sortKey) {
+      var ra = Number(a.getAttribute("data-order")) || 999;
+      var rb = Number(b.getAttribute("data-order")) || 999;
+      if (sortKey === "pick") return ra - rb;
+      if (sortKey === "rating") {
+        var sa = a.getAttribute("data-rating");
+        var sb = b.getAttribute("data-rating");
+        var na = sa === "" ? -1 : parseFloat(sa);
+        var nb = sb === "" ? -1 : parseFloat(sb);
+        if (nb !== na) return nb - na;
+        return ra - rb;
+      }
+      if (sortKey === "reviews") {
+        var ca = a.getAttribute("data-reviews");
+        var cb = b.getAttribute("data-reviews");
+        var ia = ca === "" ? -1 : parseInt(ca, 10);
+        var ib = cb === "" ? -1 : parseInt(cb, 10);
+        if (ib !== ia) return ib - ia;
+        return ra - rb;
+      }
+      if (sortKey === "updated") {
+        var da = a.getAttribute("data-updated") || "";
+        var db = b.getAttribute("data-updated") || "";
+        if (db !== da) return db.localeCompare(da);
+        return ra - rb;
+      }
+      return ra - rb;
+    }
+
+    function render() {
+      syncTabs();
+      var q = searchInput ? searchInput.value.trim().toLowerCase() : "";
+      var pf = platformSelect ? platformSelect.value.toLowerCase() : "";
+      var sk = sortSelect ? sortSelect.value : "pick";
+
+      var sorted = allRows.slice().sort(function (a, b) {
+        return compareRows(a, b, sk);
+      });
+
+      var shown = 0;
+      sorted.forEach(function (tr) {
+        tbody.appendChild(tr);
+        var slug = tr.getAttribute("data-slug") || "";
+        var tags = (tr.getAttribute("data-tags") || "").split(",");
+        var plats = (tr.getAttribute("data-platforms") || "").toLowerCase().split(",");
+        var hay = Array.from(tr.cells).map(function (c) { return c.textContent.trim(); }).join(" ").toLowerCase();
+
+        var ok = true;
+        if (pinnedSlug) {
+          ok = slug === pinnedSlug;
+        }
+        if (ok && activeMode !== "all" && tags.indexOf(activeMode) === -1) ok = false;
+        if (ok && pf && plats.indexOf(pf) === -1) ok = false;
+        if (ok && q && hay.indexOf(q) === -1) ok = false;
+
+        tr.hidden = !ok;
+        if (ok) shown += 1;
+      });
+
+      if (emptyRow) {
+        tbody.appendChild(emptyRow);
+        emptyRow.hidden = shown > 0;
+      }
+      if (statusEl) {
+        statusEl.textContent = "Showing " + shown + " of " + allRows.length + " active games like Pokémon GO.";
+      }
+    }
+
+    function unlockAnchor(hashId) {
+      if (!hashId) return;
+      var target = document.getElementById(hashId);
+      if (!target || !tbody.contains(target)) return;
+      if (target.hidden) {
+        activeMode = "all";
+        pinnedSlug = "";
+        if (searchInput) searchInput.value = "";
+        if (platformSelect) platformSelect.value = "";
+        render();
+      }
+      highlightAndScroll(target, tbody);
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        activeMode = t.getAttribute("data-sim-mode");
+        render();
+      });
+    });
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        pinnedSlug = "";
+        render();
+      });
+    }
+    if (platformSelect) platformSelect.addEventListener("change", render);
+    if (sortSelect) sortSelect.addEventListener("change", render);
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        activeMode = "all";
+        pinnedSlug = "";
+        if (searchInput) searchInput.value = "";
+        if (platformSelect) platformSelect.value = "";
+        if (sortSelect) sortSelect.value = "pick";
+        render();
+      });
+    }
+
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest('a[href^="#game-"]');
+      if (!a) return;
+      var id = a.getAttribute("href").slice(1);
+      if (document.getElementById(id)) {
+        ev.preventDefault();
+        history.replaceState(null, "", "#" + id);
+        unlockAnchor(id);
+      }
+    });
+
+    window.addEventListener("hashchange", function () {
+      var id = window.location.hash.replace(/^#/, "");
+      if (id.indexOf("game-") === 0) unlockAnchor(id);
+    });
+
+    applyParams();
+    render();
+    if (window.location.hash && window.location.hash.indexOf("#game-") === 0) {
+      unlockAnchor(window.location.hash.slice(1));
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("[data-pvp-tool]").forEach(initPvpTool);
     document.querySelectorAll("[data-pve-tool]").forEach(initPveTool);
     document.querySelectorAll("[data-hub-lookup]").forEach(initHubLookup);
+    document.querySelectorAll("[data-similar-tool]").forEach(initSimilarTool);
   });
 })();

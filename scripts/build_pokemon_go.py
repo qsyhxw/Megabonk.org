@@ -74,6 +74,10 @@ def load_data():
     return json.loads((ROOT / "data/pokemon-go-data.json").read_text(encoding="utf-8"))
 
 
+def load_similar_data():
+    return json.loads((ROOT / "data/pokemon-go-similar.json").read_text(encoding="utf-8"))
+
+
 def load_contact_email():
     cfg = json.loads((ROOT / "config/site-contact.json").read_text(encoding="utf-8"))
     return cfg["email"]
@@ -287,7 +291,7 @@ def render_teams(team_list):
     return f'<div class="team-grid">{"".join(cards)}</div>'
 
 
-def build_home(data):
+def build_home(data, similar):
     meta = data["meta"]
     ml_open = data["master_league"]["open"]
     ml_mega = data["master_league"]["mega"]
@@ -297,6 +301,8 @@ def build_home(data):
     n_lookup = len(data["quick_lookup"])
     n_weeks = len(data["schedule"])
     n_types = len(data["pve"]["by_type"])
+    n_sim_active = len(similar["active_games"])
+    n_sim_dead = len(similar["shutdown_games"])
 
     hero_w, hero_h = image_dims("assets/pokemon-go/promo/hero-daydream-800.webp")
 
@@ -322,6 +328,13 @@ def build_home(data):
         ("/pokemon-go/ultra-league-tier-list/", "/assets/pokemon-go/icons/p-959.webp", "Ultra League Tier List", "2,500 CP Open & Mega Edition + XL filter", "ultra"),
         ("/pokemon-go/#schedule", "/assets/pokemon-go/icons/p-484.webp", "Daydream GBL Schedule", f"{n_weeks}-week rotation & 4x Stardust dates", "schedule"),
         ("/pokemon-go/#move-changes", "/assets/pokemon-go/icons/p-36.webp", "Dec 2026 Move Changes", "Buffs, nerfs & new move pool winners", "moves"),
+        (
+            "/pokemon-go/games-like-pokemon-go/",
+            "/assets/pokemon-go/similar/monster-hunter-now.webp",
+            f"{n_sim_active} Fun Games Like Pokémon GO (2026)",
+            f"Filter {n_sim_active} active GPS, step-counter & offline alternatives + {n_sim_dead} shut-down apps to skip",
+            "similar",
+        ),
     ]
     tasks_html = "".join(
         f'<a class="pgo-tool-card is-{tag}" href="{href}">'
@@ -386,6 +399,10 @@ def build_home(data):
         (
             "Are these Pokémon GO rankings official?",
             "No. Megabonk.org is an unofficial fan guide. PvP scores are compiled from PvPoke open-source simulations (17 Dec 2026), PvE eDPS/TDO numbers come from the Pokémon GO Hub database (19 Dec 2026), and schedule rules come directly from the official Daydream Destinations announcement.",
+        ),
+        (
+            "What are the best active games like Pokémon GO in 2026?",
+            f"Our {n_sim_active}-game filterable directory highlights Monster Hunter Now for action combat, Pikmin Bloom for cozy daily walks, Soundmap for GPS music collecting, Jurassic World Alive for dinosaurs, Orna for deep GPS RPG play, and Coromon or Hero of Aethric for no-walking play, while flagging {n_sim_dead} shut-down titles including Peridot and Pocket Mortys.",
         ),
     ]
 
@@ -481,6 +498,7 @@ def build_home(data):
     <section id="latest-updates" class="section-block">
       <h2>Latest Updates</h2>
       <ul class="updates-list">
+        <li><time datetime="{escape(similar["updated"])}">{escape(similar["updated_display"])}</time><a href="/pokemon-go/games-like-pokemon-go/">{n_sim_active} Fun Games Like Pokémon GO</a> added with filterable GPS, step-counter, and offline rankings plus a {n_sim_dead}-app shutdown tracker (including Peridot and Pocket Mortys).</li>
         <li><time datetime="2026-12-19">19 Dec 2026</time><a href="/pokemon-go/master-league-tier-list/">Master League Tier List</a> synced for Dec 22 Mega Edition (Primal Kyogre #1, Origin Palkia #2, Mega Gyarados #3) and Master Premier.</li>
         <li><time datetime="2026-12-19">19 Dec 2026</time><a href="/pokemon-go/tier-list/">Overall &amp; PvE Raid Tier List</a> updated with all {n_types} elemental types ({sum(len(v) for v in data['pve']['by_type'].values())} attacker entries) and Super Mega moves.</li>
         <li><time datetime="2026-12-19">19 Dec 2026</time><a href="/pokemon-go/great-league-tier-list/">Great League</a> &amp; <a href="/pokemon-go/ultra-league-tier-list/">Ultra League</a> synced with Dec 1 Mystical Fire Clefable, Brutal Swing buff, and Holiday Cup.</li>
@@ -1065,7 +1083,289 @@ def build_ultra_league(data):
     return html, [q for q, _ in faqs]
 
 
-def build_trust_and_404(data, email):
+def build_similar_games(similar):
+    games = list(similar["active_games"])
+    dead = list(similar["shutdown_games"])
+    picks = list(similar["quick_picks"])
+    split_rows = list(similar["scopely_split"])
+    hubs = list(similar["site_pokemon_hubs"])
+    by_slug = {g["slug"]: g for g in games}
+
+    n_all = len(games)
+    n_dead = len(dead)
+    n_gps = sum(1 for g in games if "gps" in g["playstyle"])
+    n_steps = sum(1 for g in games if "steps" in g["playstyle"])
+    n_none = sum(1 for g in games if "none" in g["playstyle"])
+    n_rpg = sum(1 for g in games if "rpg" in g["playstyle"] or "combat" in g["playstyle"])
+    n_cozy = sum(1 for g in games if "cozy" in g["playstyle"] or "kids" in g["playstyle"])
+
+    tabs = [
+        ("all", f"All Active ({n_all})"),
+        ("gps", f"Active GPS & AR ({n_gps})"),
+        ("steps", f"Step Counter ({n_steps})"),
+        ("none", f"No Walking / Offline ({n_none})"),
+        ("rpg", f"RPG & Combat ({n_rpg})"),
+        ("cozy", f"Cozy & Kids ({n_cozy})"),
+    ]
+    tabs_html = "".join(
+        f'<button type="button" class="mode-tab{" is-active" if i == 0 else ""}" '
+        f'data-sim-mode="{escape(k)}" aria-pressed="{"true" if i == 0 else "false"}">{escape(lbl)}</button>'
+        for i, (k, lbl) in enumerate(tabs)
+    )
+
+    def plat_tokens(g):
+        toks = set()
+        for p in g["platforms"]:
+            pl = p.lower()
+            if pl == "ios":
+                toks.add("ios")
+            elif pl == "android":
+                toks.add("android")
+            elif "steam" in pl or "pc" in pl:
+                toks.add("pc")
+            elif "switch" in pl or "console" in pl:
+                toks.add("console")
+        return ",".join(sorted(toks))
+
+    def fmt_count(cnt):
+        if cnt is None:
+            return ""
+        if cnt >= 1000:
+            return f"{cnt / 1000:.1f}K"
+        return str(cnt)
+
+    rows_html = []
+    for g in games:
+        tags = set(g["playstyle"])
+        if "combat" in tags:
+            tags.add("rpg")
+        if "kids" in tags:
+            tags.add("cozy")
+        rating_val = "" if g.get("rating") is None else f'{g["rating"]:.2f}'
+        reviews_val = "" if g.get("rating_count") is None else str(g["rating_count"])
+        if g.get("rating") is not None:
+            rating_cell = (
+                f'<strong>{g["rating"]:.2f} ★</strong>'
+                f'<div class="sim-note">{escape(fmt_count(g.get("rating_count")))} · {escape(g["rating_note"])}</div>'
+            )
+        else:
+            rating_cell = f'<strong>—</strong><div class="sim-note">{escape(g["rating_note"])}</div>'
+
+        st = g["status"]
+        if st == "Active":
+            st_badge = '<span class="tag tag-buff">Active</span>'
+        elif st == "Beta":
+            st_badge = '<span class="tag tag-mega">Beta</span>'
+        else:
+            st_badge = f'<span class="tag tag-rework">{escape(st)}</span>'
+
+        rows_html.append(
+            f'<tr id="game-{escape(g["slug"])}" data-slug="{escape(g["slug"])}" '
+            f'data-order="{g["rank_order"]}" data-tags="{escape(",".join(sorted(tags)))}" '
+            f'data-platforms="{escape(plat_tokens(g))}" data-rating="{rating_val}" '
+            f'data-reviews="{reviews_val}" data-updated="{escape(g["last_updated"])}">'
+            f'<td><div class="pkm-cell">{icon_img(g["icon"], 36, "sim-icon")}'
+            f'<div class="sim-name-wrap"><span>{escape(g["name"])} {st_badge}</span>'
+            f'<span class="sim-pub">{escape(g["publisher"])}</span></div></div></td>'
+            f'<td><strong>{escape(g["movement_label"])}</strong><div class="sim-note">{escape(g["region_note"])}</div></td>'
+            f'<td>{escape(g["platform_label"])}<div class="sim-note">{escape(g["price"])}</div></td>'
+            f'<td>{rating_cell}</td>'
+            f'<td>{escape(g["last_updated"])}</td>'
+            f'<td><strong>{escape(g["best_for"])}</strong><div class="sim-note">{escape(g["vs_pogo"])}</div></td>'
+            f'</tr>'
+        )
+
+    pick_cards = []
+    for pk in picks:
+        g = by_slug.get(pk["slug"])
+        if not g:
+            continue
+        pick_cards.append(
+            f'<article class="pick-card">'
+            f'<div class="pick-head">{icon_img(g["icon"], 36, "sim-icon")}'
+            f'<div><span class="pick-need">{escape(pk["need"])}</span>'
+            f'<a href="#game-{escape(g["slug"])}">{escape(g["name"])}</a></div></div>'
+            f'<p>{escape(pk["reason"])}</p></article>'
+        )
+
+    dead_rows = []
+    for d in dead:
+        rep_slug = d["try_instead_slug"]
+        rep_html = (
+            f'<a href="#game-{escape(rep_slug)}">{escape(d["try_instead_name"])}</a>'
+            if rep_slug in by_slug else escape(d["try_instead_name"])
+        )
+        dead_rows.append(
+            f'<tr><td><strong>{escape(d["name"])}</strong><div class="sim-note">{escape(d["publisher"])}</div></td>'
+            f'<td><span class="tag tag-nerf">{escape(d["shutdown_date"])}</span></td>'
+            f'<td>{escape(d["status_detail"])}</td>'
+            f'<td>{rep_html}</td></tr>'
+        )
+
+    split_html = "".join(
+        f'<tr><td><strong>{escape(r["title"])}</strong></td>'
+        f'<td>{escape(r["owner_2026"])}</td>'
+        f'<td><span class="tag {"tag-buff" if r["status"] == "Active" else "tag-nerf"}">{escape(r["status"])}</span></td>'
+        f'<td>{escape(r["note"])}</td></tr>'
+        for r in split_rows
+    )
+
+    hub_cards = "".join(
+        f'<article class="hub-cross-card">'
+        f'<span class="pick-need">{escape(h["tag"])}</span>'
+        f'<a class="hub-cross-title" href="{escape(h["href"])}">{escape(h["name"])} →</a>'
+        f'<p>{escape(h["desc"])}</p></article>'
+        for h in hubs
+    )
+
+    faqs = [
+        (
+            "What is the closest active game to Pokémon GO in 2026?",
+            f"Monster Hunter Now is the closest active GPS combat alternative (operated by Scopely Explore alongside Capcom), while Pikmin Bloom is the closest relaxed walking companion. All {n_all} games in our main database are currently active or in public testing, whereas {n_dead} older AR titles on outdated lists have shut down.",
+        ),
+        (
+            "Are there fun games like Pokémon GO without walking or offline?",
+            "Yes. Hero of Aethric gives you Orna's exact fantasy RPG depth on a classic overworld with zero GPS walking, while Coromon and Cassette Beasts offer full offline monster-taming campaigns on iOS, Android, PC (Steam), and consoles. For indoor treadmill steps without staring at a map, try Monster Walk, Walkr, or WalkScape.",
+        ),
+        (
+            "What happened to Peridot, Pocket Mortys, and Harry Potter: Wizards Unite?",
+            "All three mobile games have shut down. Niantic Spatial delisted Peridot on May 14, 2026 and closed its mobile servers on August 31, 2026; Adult Swim Games shut down Rick and Morty: Pocket Mortys on April 13, 2026; and Harry Potter: Wizards Unite closed on January 31, 2022.",
+        ),
+        (
+            "What are games like Pokémon GO called?",
+            "Games that use real-world GPS maps and cameras are called location-based games or geolocation AR games. Titles that convert background health-app step counts into RPG progress without an outdoor map are called pedometer RPGs or step-counter games.",
+        ),
+        (
+            "Which game like Pokémon GO is best for rural players?",
+            "Orna: The GPS RPG is the strongest outdoor option for rural areas because monsters, bosses, and player-built town shops do not rely solely on dense urban landmarks. Step-counter apps like Monster Walk, Walkr, Fantasy Hike, and WalkScape also work identically in rural neighborhoods or indoors.",
+        ),
+        (
+            "Can you play Dragon Quest Walk or WalkScape right now?",
+            "Dragon Quest Walk is active and regularly updated, but remains locked to Japanese app stores and Japan map spawns. WalkScape is in Closed Beta with an Android Early Access build on Google Play (December 2026) and iOS tester access; note that its developers plan a full progress wipe when transitioning to Open Beta.",
+        ),
+    ]
+
+    pgo_ref = similar["pokemon_go_ref"]
+    title = f"{n_all} Fun Games Like Pokémon GO (2026 Active List)"
+    desc = (
+        f"Compare {n_all} active games like Pokémon GO in December 2026 by GPS, step counter, "
+        f"offline play, platform, and rating—plus {n_dead} shut-down apps to skip."
+    )
+
+    main_html = f'''<main class="wrap" id="main">
+  <header class="article-head">
+    <p class="eyebrow">Pokémon GO Alternatives · Active 2026 Directory</p>
+    <h1>{n_all} Fun Games Like Pokémon GO (2026 Active Guide)</h1>
+    <p class="byline">Megabonk.org · Updated {escape(similar["updated_display"])}</p>
+    <p class="lead"><strong>Best picks right now:</strong> Pick <strong>Monster Hunter Now</strong> for GPS combat, <strong>Pikmin Bloom</strong> for cozy walks, <strong>Soundmap</strong> for music drops, <strong>Orna</strong> for GPS RPGs, or <strong>Coromon / Hero of Aethric</strong> without walking. Filter all <strong>{n_all} active alternatives</strong> and skip <strong>{n_dead} shut-down apps</strong>.</p>
+  </header>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#active-database">All {n_all} Active Games</a>
+    <a href="#quick-picks">Quick Picks by Playstyle</a>
+    <a href="#shutdown-tracker">{n_dead} Shut-Down Apps</a>
+    <a href="#scopely-niantic">Niantic vs. Scopely Split</a>
+    <a href="#pokemon-hubs">More Pokémon Guides</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <section id="active-database" class="section-block">
+    <h2>Active Games Like Pokémon GO ({n_all} Live Titles)</h2>
+    <p class="meta-strip">Baseline reference: {ext(pgo_ref["official_url"], "Pokémon GO official site")} ({escape(pgo_ref["publisher"])}, {pgo_ref["rating"]:.2f}★ from {pgo_ref["rating_count"]:,} US App Store ratings, updated {escape(pgo_ref["last_updated"])}). Filter the {n_all} live alternatives by movement type, platform, or store rating below; WalkScape is currently in public testing via {ext("https://walkscape.app/", "WalkScape official site")}.</p>
+    <div class="tool-panel" data-similar-tool>
+      <div class="mode-tabs" role="group" aria-label="Playstyle filter">{tabs_html}</div>
+      <div class="filter-bar">
+        <label>Search game, genre, or studio<input type="search" data-sim-search placeholder="e.g. dinosaur, offline, rural, RPG, music"></label>
+        <label>Platform<select data-sim-platform>
+          <option value="">All platforms</option>
+          <option value="ios">iOS (iPhone / iPad)</option>
+          <option value="android">Android</option>
+          <option value="pc">PC / Steam</option>
+          <option value="console">Switch / Console</option>
+        </select></label>
+        <label>Sort by<select data-sim-sort>
+          <option value="pick">Editors' Pick</option>
+          <option value="rating">Highest App Store Rating</option>
+          <option value="reviews">Most Store Ratings</option>
+          <option value="updated">Most Recently Updated</option>
+        </select></label>
+      </div>
+      <div class="filter-status-row">
+        <span data-sim-status aria-live="polite">Showing {n_all} of {n_all} active games like Pokémon GO.</span>
+        <button type="button" class="btn-reset" data-sim-reset>Reset filters</button>
+      </div>
+      <div class="table-scroll"><table class="data-table">
+        <thead><tr>
+          <th>Game &amp; Status</th>
+          <th>Movement Style</th>
+          <th>Platforms &amp; Price</th>
+          <th>Store Rating</th>
+          <th>Last Update</th>
+          <th>Best For &amp; Difference vs. Pokémon GO</th>
+        </tr></thead>
+        <tbody data-sim-body>{"".join(rows_html)}
+          <tr class="empty-row" hidden><td colspan="6">No active games matched your filters. Clear search or reset filters to view all {n_all} titles.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="quick-picks" class="section-block">
+    <h2>Quick Picks by Playstyle</h2>
+    <p>Jump straight to the single best active match for what you enjoy most—click any title to highlight its full specs in the table above.</p>
+    <div class="pick-grid">{"".join(pick_cards)}</div>
+  </section>
+
+  <section id="shutdown-tracker" class="section-block">
+    <h2>Shut-Down Games Like Pokémon GO to Skip ({n_dead} Titles)</h2>
+    <p>Many older lists still recommend discontinued AR apps—including <strong>Peridot</strong> and <strong>Pocket Mortys</strong>, both of which shut down during 2026. Skip these {n_dead} titles and use the active replacements on the right.</p>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr>
+        <th>Discontinued Game</th>
+        <th>Shutdown / Status Date</th>
+        <th>What Happened</th>
+        <th>Active Replacement</th>
+      </tr></thead>
+      <tbody>{"".join(dead_rows)}</tbody>
+    </table></div>
+  </section>
+
+  <section id="scopely-niantic" class="section-block">
+    <h2>Niantic vs. Scopely Ownership Split (2025–2026)</h2>
+    <p>If you search for “Niantic games like Pokémon GO,” note that Scopely completed its $3.5 billion acquisition of Niantic's core gaming portfolio on May 29, 2025. Here is who runs each title today:</p>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr>
+        <th>Game</th>
+        <th>Operator (Dec 2026)</th>
+        <th>Status</th>
+        <th>Details</th>
+      </tr></thead>
+      <tbody>{split_html}</tbody>
+    </table></div>
+  </section>
+
+  <section id="pokemon-hubs" class="section-block">
+    <h2>More Pokémon Guides on Megabonk.org</h2>
+    <p>Staying inside Pokémon GO? Jump back to our <a href="{BASE}master-league-tier-list/">Master League Tier List</a> or <a href="{BASE}tier-list/">18-Type PvE Raid Attackers</a>. Looking for non-GPS Pokémon games and fan favorites covered on this site? Explore these active hubs:</p>
+    <div class="hub-cross-grid">{hub_cards}</div>
+  </section>
+
+  {faq_section(faqs)}
+</main>'''
+
+    html = shell(
+        BASE + "games-like-pokemon-go/",
+        title,
+        desc,
+        main_html,
+        "/assets/pokemon-go/promo/hero-daydream-800.webp",
+        fmt="database",
+        tools=True,
+    )
+    return html, [q for q, _ in faqs]
+
+
+def build_trust_and_404(data, email, similar):
     meta = data["meta"]
     about_main = f'''<main class="wrap" id="main">
   <header class="article-head">
@@ -1089,7 +1389,7 @@ def build_trust_and_404(data, email):
     </section>
     <section class="section-block">
       <h2>What This Section Covers</h2>
-      <p>The Pokémon GO section focuses on filterable tier lists and battle preparation tools: <a href="{BASE}master-league-tier-list/">Master League</a>, <a href="{BASE}tier-list/">Overall &amp; 18-Type Raid Attackers</a>, <a href="{BASE}great-league-tier-list/">Great League</a>, and <a href="{BASE}ultra-league-tier-list/">Ultra League</a>. To report outdated movesets or seasonal changes, use our <a href="{BASE}contact/">Contact page</a>.</p>
+      <p>The Pokémon GO section focuses on filterable tier lists, battle preparation tools, and live alternative directories: <a href="{BASE}master-league-tier-list/">Master League</a>, <a href="{BASE}tier-list/">Overall &amp; 18-Type Raid Attackers</a>, <a href="{BASE}great-league-tier-list/">Great League</a>, <a href="{BASE}ultra-league-tier-list/">Ultra League</a>, and our <a href="{BASE}games-like-pokemon-go/">{len(similar["active_games"])} Fun Games Like Pokémon GO</a> database. To report outdated movesets, shutdowns, or seasonal changes, use our <a href="{BASE}contact/">Contact page</a>.</p>
     </section>
   </article>
 </main>'''
@@ -1161,10 +1461,10 @@ def patch_privacy():
     s = raw.decode("utf-8")
     block = (
         '<h2 id="pokemon-go">Pokémon GO tier lists and local filters</h2>'
-        '<p>Updated 19 December 2026. The Pokémon GO cross-mode rank lookup, GBL league filters, and 18-type Raid attacker tables run locally in your browser. '
+        '<p>Updated 23 December 2026. The Pokémon GO cross-mode rank lookup, GBL league filters, 18-type Raid attacker tables, and Games Like Pokémon GO filters run locally in your browser. '
         'They do not store personal data, transmit input, connect to Niantic/Scopely accounts, or access Pokémon GO game data. '
         'Ordinary Pokémon GO guide pages inherit Megabonk.org\'s existing AdSense and site-wide Umami services described above; '
-        'section About, Contact, and 404 pages carry no advertising. External links to pokemongo.com open third-party sites governed by their own policies.</p>'
+        'section About, Contact, and 404 pages carry no advertising. External links to pokemongo.com or third-party game sites open external websites governed by their own policies.</p>'
     )
     pat = re.compile(r'<h2 id="pokemon-go">.*?</h2>\s*<p>.*?</p>', re.S)
     if pat.search(s):
@@ -1192,12 +1492,13 @@ def sync_integrations_tools_script():
         "pokemon-go/tier-list/index.html",
         "pokemon-go/great-league-tier-list/index.html",
         "pokemon-go/ultra-league-tier-list/index.html",
+        "pokemon-go/games-like-pokemon-go/index.html",
     ]
     entry = {
         "id": "pokemon-go-tools",
         "kind": "functional",
         "enabled": True,
-        "authorization": "2026-12-19 Pokémon GO /yanjiu local cross-mode lookup, GBL league filters, and 18-type Raid attacker filters; no network or storage.",
+        "authorization": "2026-12-23 Pokémon GO /yanjiu local cross-mode lookup, GBL league filters, 18-type Raid attacker filters, and Games Like Pokémon GO filters; no network or storage.",
         "include": tools_pages,
         "exclude": [],
         "checks": [
@@ -1214,16 +1515,20 @@ def sync_integrations_tools_script():
     }
     svcs = cfg.get("integrations", [])
     replaced = False
+    changed = False
     for i, sv in enumerate(svcs):
         if sv.get("id") == "pokemon-go-tools":
-            svcs[i] = entry
+            if sv != entry:
+                svcs[i] = entry
+                changed = True
             replaced = True
             break
     if not replaced:
         svcs.append(entry)
+        changed = True
     cur_ref = str(cfg.get("change_reference", ""))
-    if not cur_ref or cur_ref[:10] < "2026-12-19":
-        cfg["change_reference"] = "2026-12-19 Pokémon GO GAME_HUB (/yanjiu): 5 ordinary AdSense pages + local tools.js."
+    if changed and (not cur_ref or cur_ref[:10] < "2026-12-23"):
+        cfg["change_reference"] = "2026-12-23 Pokémon GO (/yanjiu): add /pokemon-go/games-like-pokemon-go/ to AdSense & local tools.js."
     new_text = json.dumps(cfg, ensure_ascii=False, indent=2) + "\n"
     new_bytes = new_text.replace("\n", eol).encode("utf-8")
     if new_bytes != raw:
@@ -1280,6 +1585,7 @@ def register_seo_and_pages_list(faq_map):
         f"{SITE}{BASE}tier-list/",
         f"{SITE}{BASE}great-league-tier-list/",
         f"{SITE}{BASE}ultra-league-tier-list/",
+        f"{SITE}{BASE}games-like-pokemon-go/",
         f"{SITE}{BASE}about/",
         f"{SITE}{BASE}contact/",
     ]
@@ -1293,15 +1599,17 @@ def register_seo_and_pages_list(faq_map):
 
 def build():
     data = load_data()
+    similar = load_similar_data()
     email = load_contact_email()
     faq_map = {}
 
-    home_html, home_qs = build_home(data)
+    home_html, home_qs = build_home(data, similar)
     ml_html, ml_qs = build_master_league(data)
     tl_html, tl_qs = build_overall_tier_list(data)
     gl_html, gl_qs = build_great_league(data)
     ul_html, ul_qs = build_ultra_league(data)
-    about_html, contact_html, e404_html = build_trust_and_404(data, email)
+    sim_html, sim_qs = build_similar_games(similar)
+    about_html, contact_html, e404_html = build_trust_and_404(data, email, similar)
 
     outputs = [
         ("pokemon-go/index.html", home_html, home_qs),
@@ -1309,6 +1617,7 @@ def build():
         ("pokemon-go/tier-list/index.html", tl_html, tl_qs),
         ("pokemon-go/great-league-tier-list/index.html", gl_html, gl_qs),
         ("pokemon-go/ultra-league-tier-list/index.html", ul_html, ul_qs),
+        ("pokemon-go/games-like-pokemon-go/index.html", sim_html, sim_qs),
         ("pokemon-go/about/index.html", about_html, []),
         ("pokemon-go/contact/index.html", contact_html, []),
         ("pokemon-go/404.html", e404_html, []),
@@ -1344,5 +1653,65 @@ def build():
     print(f"Built {len(outputs)} Pokémon GO pages and synced manifest/SEO/pages_list/integrations.")
 
 
+def _check_similar_counts(sim_html, home_html, about_html, n_active, n_dead, label):
+    meta_m = re.search(r'<meta name="description" content="([^"]+)"', sim_html)
+    if not meta_m or f"Compare {n_active} active games" not in meta_m.group(1) or f"plus {n_dead} shut-down apps" not in meta_m.group(1):
+        raise RuntimeError(f"[{label}] <meta description> count mismatch for active={n_active}, dead={n_dead}")
+    lead_m = re.search(r'<p class="lead">(.*?)</p>', sim_html, re.S)
+    if not lead_m or f"{n_active} active alternatives" not in lead_m.group(1) or f"{n_dead} shut-down apps" not in lead_m.group(1):
+        raise RuntimeError(f"[{label}] .lead first-answer count mismatch for active={n_active}, dead={n_dead}")
+    status_m = re.search(r'data-sim-status[^>]*>(.*?)</span>', sim_html, re.S)
+    if not status_m or f"Showing {n_active} of {n_active} active games" not in status_m.group(1):
+        raise RuntimeError(f"[{label}] filter status count mismatch for active={n_active}")
+    tbody_m = re.search(r'<tbody data-sim-body>(.*?)</tbody>', sim_html, re.S)
+    row_count = len(re.findall(r'<tr id="game-', tbody_m.group(1))) if tbody_m else 0
+    if row_count != n_active:
+        raise RuntimeError(f"[{label}] table row count {row_count} != active={n_active}")
+    faq_m = re.search(r'<section id="faq".*?</section>', sim_html, re.S)
+    if not faq_m or f"All {n_active} games" not in faq_m.group(0) or f"whereas {n_dead} older AR titles" not in faq_m.group(0):
+        raise RuntimeError(f"[{label}] #faq count mismatch for active={n_active}, dead={n_dead}")
+    if f"{n_active} Fun Games Like Pokémon GO" not in home_html or f"{n_dead} shut-down" not in home_html:
+        raise RuntimeError(f"[{label}] hub home count mismatch for active={n_active}, dead={n_dead}")
+    if f"{n_active} Fun Games Like Pokémon GO" not in about_html:
+        raise RuntimeError(f"[{label}] about page count mismatch for active={n_active}")
+
+
+def run_self_test():
+    import copy
+    data = load_data()
+    similar = load_similar_data()
+    email = load_contact_email()
+    n_a = len(similar["active_games"])
+    n_d = len(similar["shutdown_games"])
+
+    # 1. Baseline section assertions
+    sim_html, _ = build_similar_games(similar)
+    home_html, _ = build_home(data, similar)
+    about_html, _, _ = build_trust_and_404(data, email, similar)
+    _check_similar_counts(sim_html, home_html, about_html, n_a, n_d, "baseline")
+
+    # Verify all icon files exist on disk and 100% row icon coverage
+    for g in similar["active_games"]:
+        ic = ROOT / g["icon"].lstrip("/")
+        if not ic.exists():
+            raise RuntimeError(f"Missing similar game icon: {g['icon']}")
+
+    # 2. Mutation test: remove 1 active game & 1 shutdown game in memory (00 §0.2 #5)
+    mut = copy.deepcopy(similar)
+    mut["active_games"].pop()
+    mut["shutdown_games"].pop()
+    mut_sim, _ = build_similar_games(mut)
+    mut_home, _ = build_home(data, mut)
+    mut_about, _, _ = build_trust_and_404(data, email, mut)
+    _check_similar_counts(mut_sim, mut_home, mut_about, n_a - 1, n_d - 1, "mutated")
+    if f"{n_a} Fun Games" in mut_sim or f"Showing {n_a} of {n_a}" in mut_sim:
+        raise RuntimeError(f"[mutated] Stale hardcoded count {n_a} remained after popping 1 record")
+
+    print(f"build_pokemon_go.py --self-test PASS (active={n_a}->{n_a-1}, shutdown={n_d}->{n_d-1}).")
+
+
 if __name__ == "__main__":
-    build()
+    if "--self-test" in sys.argv:
+        run_self_test()
+    else:
+        build()
