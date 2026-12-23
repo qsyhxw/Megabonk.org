@@ -927,7 +927,7 @@ def build_formations(data: dict):
 
 <section id="troop-stats">
   <h2>T1–T10 Troop Stats &amp; Counter Reference ({n_troops} Tiers)</h2>
-  <p><strong>Counter rule:</strong> Melee beats Sharpshooters, Sharpshooters beat Cavalry, and Cavalry beats Melee. Every T10 troop reaches 224 individual Power once its training building hits Level 25.</p>
+  <p><strong>Counter rule:</strong> Melee beats Sharpshooters, Sharpshooters beat Cavalry, and Cavalry beats Melee. Every T10 troop reaches 224 individual Power once its training building hits Level 25. Data: community troop stat table (twds.wiki, Sep 2024 snapshot, cross-checked against community strategy guides).</p>
   <div class="filter-bar" data-filter-table="troop-table" data-noun="troop tiers">
     <div class="filter-field">
       <label for="troop-type">Filter Troop Class</label>
@@ -1184,6 +1184,7 @@ def build_vehicles(data: dict):
   <button type="button" class="btn-reset" data-filter-reset>Reset</button>
 </div>
 <p id="vehicle-table-count" class="result-count" aria-live="polite">Showing {n_veh} of {n_veh} vehicles</p>
+<p>Data: single-source community vehicle database (twds.wiki, Sep 2024 snapshot).</p>
 <div class="table-wrap"><table id="vehicle-table" class="data-table">
   <thead><tr><th>Vehicle</th><th>Role</th><th>Copper</th><th>Iron</th><th>Steel</th><th>Total Mats</th><th>Upgrade Priority</th></tr></thead>
   <tbody>
@@ -1206,7 +1207,7 @@ def build_vehicles(data: dict):
       <p>Shares the exact same <strong>497,070 total material cost</strong> as the School Bus and cuts non-Bullet Research Lab costs before you hit the steepest T8–T10 military tech nodes.</p>
     </div>
   </div>
-  {fig(f"/assets/{GAME}/frames/school-bus-combat-frame.webp", "In-game highway lane combat showing a player vehicle firing at approaching walkers", eager=True)}
+  {fig(f"/assets/{GAME}/frames/school-bus-combat-frame.webp", "In-game highway lane combat frame showing approaching walkers and incoming projectiles along the road", eager=True)}
 </section>
 
 <section id="war-carts">
@@ -1404,7 +1405,7 @@ def build_quiz(data: dict):
 <section id="quiz-tips">
   <h2>Quick Exploration Event Tips</h2>
   <p>Data note: all {n_quiz} prompts come from the single-source community quiz archive (twds.wiki, Jun 2023 snapshot). Pair daily quiz rewards with active <a href="{BASE}codes/">gift codes</a> and keep your <a href="{BASE}town-hall-requirements/">Town Hall and Square</a> queues rolling while clearing map nodes.</p>
-  {fig(f"/assets/{GAME}/frames/camp-hud-overview.webp", "In-game settlement camp HUD displaying top resource counters, left-side builder icons, and active structures")}
+  {fig(f"/assets/{GAME}/frames/camp-hud-overview.webp", "In-game settlement camp HUD displaying top resource counters, a left-side construction icon, and settlement buildings")}
 </section>
 
 {faq_section(faqs)}
