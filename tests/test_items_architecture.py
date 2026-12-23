@@ -228,7 +228,8 @@ class ItemArchitectureTests(unittest.TestCase):
         body = re.search(r"<body\b[^>]*>(.*)</body>", self.legendary_tier, re.S).group(1)
         self.assertNotRegex(body, r'href="https://megabonk\.org/')
         self.assertNotRegex(body, r'href="[^"]+\.html(?:[#?][^"]*)?"')
-        self.assertIn("pagead2.googlesyndication.com", self.legendary_tier)
+        self.assertNotIn("pagead2.googlesyndication.com", self.legendary_tier)
+        self.assertIn("https://s.nitropay.com/ads-2373.js", self.legendary_tier)
         self.assertIn("G-V5X87M8JFL", self.legendary_tier)
 
     def test_item_tier_sitemap_dates_are_current(self):
