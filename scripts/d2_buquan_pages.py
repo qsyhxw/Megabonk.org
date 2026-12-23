@@ -295,9 +295,9 @@ NEW_PAGES = [
     dict(
         slug='ubers',
         fmt='entry',
-        updated='2026-12-20',
-        patch='20261219.1',
-        tag='Endgame & Ubers · Patch 20261219.1',
+        updated='2026-12-23',
+        patch='20261222.1',
+        tag='Endgame & Ubers · Patch 20261222.1',
         title='D2 Survivors Ubers & Keys Guide: Torch, Organs & Annihilus',
         h1='D2 Survivors Ubers, Keys & Annihilus Guide',
         desc='How to farm and use Key of Terror, Hate, and Destruction in D2 Survivors, open Pandemonium levels for organs, clear Uber Tristram for Hellfire Torch, and spawn Diablo Clone for Annihilus.',
@@ -339,7 +339,7 @@ NEW_PAGES = [
 <li><strong>Acts III and IV bonus:</strong> Because Acts III and IV do not have key droppers, their Terror tier bosses drop an extra <strong>Burning Essence of Terror</strong> for <a href="/d2-survivors/forge/">Charsi’s Forge</a> instead.</li>
 <li><strong>Amazon in Terror:</strong> Check Dodge, Avoid and Evade in the character panel. The 11 December display fix shows the higher Terror values (82.5% or 87.5%). The old 65% and 75% readings understated them.</li>
 <li><strong>Terror tier &amp; Ladder notes (Patch 20261207.1–20261219.1):</strong> Crushing Blow removes less life past Terror tier 266 the deeper you push; clearing a Terror tier opens a named red portal for each waypoint offer (Acts IV and V included). From Patch 20261214.1, fear, blindness, and confusion in a Terror tier’s final wave no longer stop champions and uniques from walking up to your hero, online leaderboard clears no longer remain stuck pending while an earlier gear run waits for verification, and all active auras, shrines, warcries, and debuffs display above your life globe with timers. From <strong>Patch 20261219.1</strong>, the monster bar shows post-curse/Lower Resist elemental resistance numbers under immunities, the camp Ladder adds a <strong>Warlock</strong> tab when your game has him, gear-granted <strong>Evade</strong> (such as Hysteria’s +6) works while moving on every class, and if a Terror clear stops counting for the Ladder (for instance when the game runs slower than real time), the game notifies you immediately with the reason.</li>
-<li><strong>Warlock Hellfire Torch &amp; Bind Demon rules (Patch 20261217.1–20261217.2):</strong> When running with Diablo II: Resurrected game files, Hellfire Torch can now roll <strong>+3 to Warlock Skill Levels</strong> as well. Warlock’s <em>Bind Demon</em> skill cannot bind Uber Tristram’s Prime Evils or the Diablo Clone.</li>
+<li><strong>Warlock Hellfire Torch, Bind Demon &amp; Uber crowd-control immunities (Patch 20261217.1–20261222.1):</strong> When running with Diablo II: Resurrected game files, Hellfire Torch can now roll <strong>+3 to Warlock Skill Levels</strong> as well. Warlock’s <em>Bind Demon</em> skill cannot bind Uber Tristram’s Prime Evils or the Diablo Clone, and as of <strong>Patch 20261222.1</strong>, <strong>Terror, Dim Vision, Confuse, and Howl</strong> no longer affect Uber Tristram’s Prime Evils or the Diablo Clone (matching original Diablo II).</li>
 <li><strong>What does Standard of Heroes do?</strong> Dropped alongside Hellfire Torch in Uber Tristram, Standard of Heroes is a trophy item with no combat stat; it can be stored in shared stash or sold to Charsi at a unique’s gold value.</li>
 </ul>
 <p>Before taking on Uber Tristram, make sure your build caps resistances and Damage Reduced (up to 75% in Terror tiers)—see <a href="/d2-survivors/builds/">Best Builds &amp; Classes</a> and <a href="/d2-survivors/runewords/">Runewords &amp; Loot Filter</a>.</p>
@@ -349,9 +349,9 @@ NEW_PAGES = [
     dict(
         slug='forge',
         fmt='entry',
-        updated='2026-12-18',
-        patch='20261217.2',
-        tag='Crafting & upgrades · Patch 20261217.2',
+        updated='2026-12-23',
+        patch='20261222.1',
+        tag='Crafting & upgrades · Patch 20261222.1',
         title="D2 Survivors Charsi's Forge: Temper, Hellforge, Upgrade & Imbue",
         h1="Charsi's Forge: Temper, Hellforge & Imbue Guide",
         desc="Complete Charsi's Forge guide for D2 Survivors (Patch 20261214.1): Burning Essence of Terror drops, Temper chances & caps, Undo, Clean, Hellforge doubling, Upgrade, and Tools of the Trade Imbue.",
@@ -364,7 +364,7 @@ NEW_PAGES = [
 <thead><tr><th>Service</th><th>Cost</th><th>Eligible items</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><strong>Temper</strong></td><td>1 Essence</td><td>Rare, Set, Unique, Runeword, Crafted (no Magic, Charms, Jewels)</td><td>Raises 1 random blue/orange stat line (+1 skill/aura or +40% of rolled base value).</td></tr>
-<tr><td><strong>Undo</strong></td><td>3 Essences</td><td>Immediately after a successful Temper</td><td>Reverts only the last temper landed (100% deterministic; instant click with no 0.5s wait from Patch 20261205.1; disabled after a fail or other action).</td></tr>
+<tr><td><strong>Undo</strong></td><td>3 Essences</td><td>Immediately after a successful Temper</td><td>Reverts only the last temper landed (100% deterministic; instant click with no 0.5s wait from Patch 20261205.1; disabled after a fail or other action). Patch 20261222.1 also fixed rapid clicks on Undo, Confirm, or Temper going unanswered while the anvil updates.</td></tr>
 <tr><td><strong>Clean</strong></td><td>1 Essence</td><td>Any tempered item</td><td>Removes all tempers and resets next Temper chance to 100% (no 0.5s delay from Patch 20261205.1); keeps base Upgrades.</td></tr>
 <tr><td><strong>Hellforge</strong></td><td>1 Essence</td><td>Item at its full Temper cap (e.g. 6/6 or 10/10)</td><td><strong>70% God Tier:</strong> doubles the temper count on each line. Hover before confirming to preview each result. The base stat itself does not double. From Patch 20261209.1, even a doubled item can return to the Hellforge after you Clean it and temper back to cap (including items previously Cleaned after doubling). <strong>30% Fail:</strong> wipes tempers, no longer displays red “Hellforge Failed”, and can re-temper to cap and try again.</td></tr>
 <tr><td><strong>Upgrade</strong></td><td>Essences</td><td>Magic, Rare, Runeword, Crafted weapons &amp; armor</td><td>Upgrades base tier (Normal → Exceptional → Elite), keeping all lines and tempers. Uniques/Sets keep their own base.</td></tr>

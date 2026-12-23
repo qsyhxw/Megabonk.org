@@ -314,7 +314,7 @@ def build_home(data, pages_cfg):
         f'        <span>Updated {escape(data["updated"])}</span>\n'
         "      </div>\n"
         '      <div class="hs-hero-actions">\n'
-        f'        <a class="btn-primary" href="{BASE}install-and-fixes/">Install V4.2.0</a>\n'
+        f'        <a class="btn-primary" href="{BASE}install-and-fixes/">Install V{escape(oot["version"])}</a>\n'
         f'        <a class="btn-secondary" href="{BASE}blueprints-and-carpenter-quests/">All {bp_count} Blueprints</a>\n'
         "      </div>\n"
         "    </div>\n"
@@ -328,7 +328,7 @@ def build_home(data, pages_cfg):
         '  <nav class="hs-quick-jump" aria-label="Quick section jump">\n'
         '    <a href="#guides">6 Core Guides</a>\n'
         '    <a href="#chronicle-finder">Quick Finder</a>\n'
-        '    <a href="#updates">V4.2.0 Changes</a>\n'
+        '    <a href="#updates">V4.3.1 Changes</a>\n'
         '    <a href="#mod-compare">OoT vs Dusklight</a>\n'
         '    <a href="#guide-groups">All Sections</a>\n'
         '    <a href="#faq">FAQ</a>\n'
@@ -338,7 +338,7 @@ def build_home(data, pages_cfg):
         f'    <div class="hs-entries-grid">{"".join(cards_html)}</div>\n'
         "  </section>\n"
         '  <section id="chronicle-finder" aria-labelledby="finder-h2">\n'
-        '    <h2 id="finder-h2">V4.2.0 Chronicle Quick Finder</h2>\n'
+        '    <h2 id="finder-h2">V4.3.1 Chronicle Quick Finder</h2>\n'
         '    <div class="tool-panel">\n'
         '      <p>Switch tabs to jump straight to the V4 story starts, all 6 blueprint rooms, Temple of Light floor weaknesses, or platform installer commands.</p>\n'
         '      <div class="chip-row" role="group" aria-label="Quick finder categories">\n'
@@ -359,9 +359,9 @@ def build_home(data, pages_cfg):
         "  </section>\n"
         '  <section id="mod-compare" aria-labelledby="compare-h2">\n'
         '    <h2 id="compare-h2">Hyrule Survivors: Ocarina of Time DLC vs. Dusklight Survivors Mode</h2>\n'
-        '    <p>Players searching for Hyrule Survivors land on two active open-source Zelda mods updated on December 20, 2026. Check the table below so you download the right package for your base game.</p>\n'
+        '    <p>Players searching for Hyrule Survivors land on two active open-source Zelda mods (OoT DLC updated Dec 22, 2026 to v4.3.1; Dusklight Dawnlight v5.4.3 updated Dec 20, 2026). Check the table below so you download the right package for your base game.</p>\n'
         '    <div class="table-wrap"><table><thead><tr><th>Project</th><th>Creator &amp; Version</th><th>Base Game</th><th>Core Gameplay</th><th>Official Download</th></tr></thead><tbody>\n'
-        f'      <tr><td><strong>The Light Between Ages [DLC] (Hyrule Survivors V4)</strong></td><td>Hyraald &middot; v{escape(oot["version"])}</td><td>Ocarina of Time (Switch 2 / Longshot / Fritchii)</td><td>4 Threads of Time quests, 5 new maps, 6-floor Temple of Light, {bp_count} blueprints, playable Sheik &amp; Zelda</td><td><a href="{escape(oot["gamebanana_url"])}" target="_blank" rel="noopener noreferrer">GameBanana V4.2.0</a></td></tr>\n'
+        f'      <tr><td><strong>The Light Between Ages [DLC] (Hyrule Survivors V4)</strong></td><td>Hyraald &middot; v{escape(oot["version"])}</td><td>Ocarina of Time (Switch 2 / Longshot / Fritchii)</td><td>4 Threads of Time quests, 5 new maps, own Mirage Sea island &amp; custom boat (4 sails), 6-floor Temple of Light, {bp_count} blueprints, playable Sheik &amp; Zelda</td><td><a href="{escape(oot["github_url"])}" target="_blank" rel="noopener noreferrer">GitHub v4.3.1</a> &middot; <a href="{escape(oot["gamebanana_url"])}" target="_blank" rel="noopener noreferrer">GameBanana</a></td></tr>\n'
         f'      <tr><td><strong>Dawnlight: Hyrule Survivors Mode</strong></td><td>BeZide &middot; v{escape(dl["version"])}</td><td>Twilight Princess (Dusklight PC &amp; Mobile)</td><td>20-minute bullet-heaven arena mode, {ar_count} maps, 20 timed elites, {weap_count} chest weapons, 23 permanent talents</td><td><a href="{escape(dl["twilit_url"])}" target="_blank" rel="noopener noreferrer">Twilit Realm v5.4.3</a></td></tr>\n'
         "    </tbody></table></div>\n"
         "  </section>\n"
@@ -372,10 +372,10 @@ def build_home(data, pages_cfg):
         f'  {faq_section(data["faqs"]["home"])}\n'
         "</div>\n"
     )
-    title = "Hyrule Survivors Guide & Wiki (Light Between Ages V4.2)"
+    title = "Hyrule Survivors Guide & Wiki (Light Between Ages V4.3)"
     desc = (
-        f"Hyrule Survivors V4.2.0 (The Light Between Ages) guide: install fixes, {bp_count} blueprints, "
-        f"Temple of Light lies, Sheik & Zelda, and Dusklight mode."
+        f"Hyrule Survivors V4.3.1 (The Light Between Ages) guide: install fixes, {bp_count} blueprints, "
+        f"Mirage Sea island & boat, Temple of Light, Sheik & Dusklight."
     )
     ld = json_ld_tag(
         {
@@ -432,10 +432,10 @@ def build_install(data):
 
     main_html = (
         '<nav class="crumbs" data-reg aria-label="Breadcrumb"></nav>\n'
-        "<h1>How to Install Hyrule Survivors V4.2.0 (Longshot, Fritchii &amp; Fixes)</h1>\n"
+        "<h1>How to Install Hyrule Survivors V4.3.1 (Longshot, Fritchii &amp; Fixes)</h1>\n"
         f'<p class="byline"><span>Megabonk.org &middot; Updated {escape(data["updated_display"])}</span><span class="ver-pill">v{escape(oot["version"])} (The Light Between Ages)</span></p>\n'
         '<div class="answer-box">\n'
-        f'  <p><strong>Fastest clean setup on Windows:</strong> Download <code>hyrulesurvivors-420-python-win-install.zip</code> from the <a href="{escape(oot["gamebanana_url"])}" target="_blank" rel="noopener noreferrer">official GameBanana V4.2.0 page</a>, close Longshot, place the extracted folder beside your <code>*.nup</code> and <code>LongshotLauncher-data</code>, and run <code>Install for Longshot.cmd</code> (or <code>Install for Emulators.cmd</code> for Fritchii). Allow 5-10 minutes and ~25 GB of free temporary disk space if extracting a <code>.nup</code>.</p>\n'
+        f'  <p><strong>Fastest clean setup on Windows:</strong> Download the Python patcher scripts from the <a href="{escape(oot["github_url"])}" target="_blank" rel="noopener noreferrer">official Hyraald GitHub repository</a> (or the <a href="{escape(oot["gamebanana_url"])}" target="_blank" rel="noopener noreferrer">GameBanana page</a> once its December 22 Rule 37 moderation hold clears), close Longshot, place the extracted folder beside your <code>*.nup</code> and <code>LongshotLauncher-data</code>, and run <code>Install for Longshot.cmd</code> (or <code>Install for Emulators.cmd</code> for Fritchii). Allow 5-10 minutes and ~25 GB of free temporary disk space if extracting a <code>.nup</code>.</p>\n'
         "</div>\n"
         '<div class="table-wrap" id="setup-table"><table><thead><tr><th>Platform</th><th>Loader / Emulator</th><th>Package</th><th>Release Status</th><th>Time &amp; Temp Space</th></tr></thead><tbody>\n'
         f'{"".join(pkg_rows)}\n'
@@ -453,10 +453,10 @@ def build_install(data):
         "</section>\n"
         '<section id="windows-longshot" aria-labelledby="win-h2">\n'
         '  <h2 id="win-h2">Windows Setup: Longshot 4+ and Defender-Safe Python Builder</h2>\n'
-        "  <p>Hyrule Survivors v4.2.0 generates its overlay locally from your own unmodified <code>Product.111</code> Ocarina of Time RomFS so no copyrighted game assets are distributed. The mod has been verified with Longshot 3.1.1, 4.0, 4.1, LongshotVR, and Fritchii.</p>\n"
+        "  <p>Hyrule Survivors v4.3.1 generates its overlay locally from your own unmodified <code>Product.111</code> Ocarina of Time RomFS so no copyrighted game assets are distributed. The mod has been verified with Longshot 3.1.1, 4.0, 4.1, LongshotVR, and Fritchii (with Longshot Mod API support added on GitHub on December 22, 2026).</p>\n"
         "  <ol>\n"
         "    <li><strong>Close Longshot Launcher completely</strong> and remove any old Hyrule Survivors folders from your profile <code>mods</code> directory.</li>\n"
-        "    <li><strong>Extract the full Python ZIP</strong> (<code>hyrulesurvivors-420-python-win-install.zip</code>) and keep <code>Install for Longshot.cmd</code> beside the <code>install-scripts</code> folder.</li>\n"
+        "    <li><strong>Extract the full Python patcher archive</strong> (<code>hyrulesurvivors-431-python-patcher.zip</code> or GitHub source) and keep <code>Install for Longshot.cmd</code> beside the <code>install-scripts</code> folder.</li>\n"
         "    <li><strong>Place the folder next to your game data</strong> (same directory as your <code>*.nup</code> file and <code>LongshotLauncher-data</code> or <code>Longshot/data</code>) for Automatic mode.</li>\n"
         "    <li><strong>Run <code>Install for Longshot.cmd</code></strong>: choose <code>[1] Automatic</code> (~10 min, extracts RomFS and installs into your profile) or <code>[2] Manual</code> (~5 min, outputs <code>HyruleSurvivors-mod</code> for <em>Mods &rarr; Add mods &rarr; Add a folder</em>).</li>\n"
         "    <li><strong>Verify only one mod folder is enabled</strong> (<code>local~hyrulesurvivors</code> or <code>HylianSurvivors</code>), then launch Longshot.</li>\n"
@@ -716,7 +716,7 @@ def build_maps(data):
             f'{shot_figure(r["map_img"], f"Official hand-drawn v4.2.0 region map of {rname} showing landmarks and exits", f"Official v4.2.0 {rname} map.", eager=(idx == 0))}'
             f'<p><strong>How to reach:</strong> {escape(r["access"])}</p>'
             f'<p><strong>Key landmarks:</strong> {escape(r["landmarks"])}</p>'
-            f'<p><strong>V4.1-V4.2 additions &amp; secrets:</strong> {escape(r["secrets"])}</p>'
+            f'<p><strong>V4.1–V4.3.1 additions &amp; secrets:</strong> {escape(r["secrets"])}</p>'
             "</article>"
         )
 
@@ -731,15 +731,15 @@ def build_maps(data):
 
     main_html = (
         '<nav class="crumbs" data-reg aria-label="Breadcrumb"></nav>\n'
-        "<h1>Hyrule Survivors V4.2.0 Maps: Mirage Sea, Desert Province &amp; 6 Bosses</h1>\n"
+        "<h1>Hyrule Survivors V4.3.1 Maps: Mirage Sea, Island, Boats &amp; 6 Bosses</h1>\n"
         f'<p class="byline"><span>Megabonk.org &middot; Updated {escape(data["updated_display"])}</span><span class="ver-pill">v{escape(data["oot_mod"]["version"])}</span></p>\n'
         '<div class="answer-box">\n'
-        f'  <p><strong>5 new maps &amp; warps:</strong> V4.2.0 adds Inside Hyrule Castle, Mirage Sea (Song of Time warp or Lake bridges), and Desert Province (v4.2.0 Gerudo Fortress shortcut). Below are all {len(regs)} official region maps and {len(bosses)} optional bosses.</p>\n'
+        f'  <p><strong>5 new maps, own island &amp; custom boat:</strong> V4.3.1 spans Inside Hyrule Castle, Mirage Sea (Song of Time warp, Lake bridges, v4.3.0 buyable player island &amp; free boat rental near Sea Zora Village, and v4.3.1 custom red-and-white boat with 2 speeds and 4 obtainable sails), and Desert Province (v4.2.0 Gerudo Fortress shortcut). Below are all {len(regs)} official region maps and {len(bosses)} optional bosses.</p>\n'
         "</div>\n"
-        f'{shot_figure("/assets/hyrule-survivors/frames/mirage-sea-coast-1280.webp", "Adult Zelda standing on a sandy hill overlooking Mirage Sea turquoise waters, offshore islands, and distant shipwreck", "Mirage Sea after the v4.1.0 and v4.2.0 coastal, horizon, and swim-border overhauls.", eager=True)}\n'
+        f'{shot_figure("/assets/hyrule-survivors/frames/mirage-sea-coast-1280.webp", "Adult Zelda standing on a sandy hill overlooking Mirage Sea turquoise waters, offshore islands, and distant shipwreck", "Mirage Sea after the v4.1.0–v4.3.1 coastal, player island, and customizable boat overhauls.", eager=True)}\n'
         f'{toc_bar([("region-maps", "3 Official Region Maps"), ("boss-encounters", f"{len(bosses)} Optional Bosses"), ("cross-age", "Cross-Age Shortcuts & Warps"), ("faq", "FAQ")])}\n'
         '<section id="region-maps" aria-labelledby="maps-h2">\n'
-        f'  <h2 id="maps-h2">All {len(regs)} Official V4.2.0 Region Maps</h2>\n'
+        f'  <h2 id="maps-h2">All {len(regs)} Official V4 Region Maps (v4.3.1)</h2>\n'
         f'  {"".join(reg_blocks)}\n'
         "</section>\n"
         '<section id="boss-encounters" aria-labelledby="boss-h2">\n'
@@ -763,8 +763,8 @@ def build_maps(data):
         f'{faq_section(data["faqs"]["maps"])}\n'
         '<section class="related-tasks" data-reg aria-label="Related guides"></section>\n'
     )
-    title = "Hyrule Survivors V4.2 Maps: Mirage Sea, Desert & Bosses"
-    desc = "Official V4.2.0 maps for Inside Hyrule Castle, Mirage Sea, and Desert Province, plus 6 optional bosses, Song of Time warps, and shortcuts."
+    title = "Hyrule Survivors V4.3 Maps: Mirage Sea, Island & Bosses"
+    desc = "Official V4.3.1 maps for Inside Hyrule Castle, Mirage Sea (own island & 4 boat sails), and Desert Province, plus 6 optional bosses and shortcuts."
     return (
         shell(
             f"{BASE}maps-and-regions/",
@@ -960,7 +960,7 @@ def build_dusklight(data):
         '  <div class="table-wrap"><table><thead><tr><th>Permanent Talent</th><th>Max Ranks</th><th>Effect &amp; Prerequisite</th></tr></thead><tbody>\n'
         f'    {talent_rows}\n'
         "  </tbody></table></div>\n"
-        f'  <p>Were you actually looking for Hyraald\'s Ocarina of Time DLC mod? Return to the <a href="{BASE}">Hyrule Survivors V4.2.0 hub</a> or jump straight to <a href="{BASE}install-and-fixes/">Ocarina of Time installation</a>.</p>\n'
+        f'  <p>Were you actually looking for Hyraald\'s Ocarina of Time DLC mod? Return to the <a href="{BASE}">Hyrule Survivors V4.3.1 hub</a> or jump straight to <a href="{BASE}install-and-fixes/">Ocarina of Time installation</a>.</p>\n'
         "</section>\n"
         f'{faq_section(data["faqs"]["dusklight"])}\n'
         '<section class="related-tasks" data-reg aria-label="Related guides"></section>\n'
@@ -999,7 +999,7 @@ def build_trust_and_404(data, email):
         f'  <li><a href="{BASE}install-and-fixes/">Install &amp; Compatibility Fixes</a> (Longshot 4+, Fritchii, Python 3.12/3.13, Defender workarounds)</li>\n'
         f'  <li><a href="{BASE}blueprints-and-carpenter-quests/">All 6 Blueprints &amp; 5 Farore\'s Wind Waypoints</a></li>\n'
         f'  <li><a href="{BASE}temple-of-light-and-main-quest/">Temple of Light Walkthrough &amp; V4 Main Quest</a></li>\n'
-        f'  <li><a href="{BASE}maps-and-regions/">V4.2.0 Region Maps &amp; 6 Optional Bosses</a></li>\n'
+        f'  <li><a href="{BASE}maps-and-regions/">V4.3.1 Region Maps, Island &amp; 6 Optional Bosses</a></li>\n'
         f'  <li><a href="{BASE}playable-characters-and-waystone/">Playable Sheik, Zelda, Young Epona &amp; Lake Hylia Waystone</a></li>\n'
         f'  <li><a href="{BASE}dusklight-survivors-mode/">Dusklight Dawnlight Hyrule Survivors Mode</a></li>\n'
         "</ul>\n"
@@ -1009,7 +1009,7 @@ def build_trust_and_404(data, email):
     about_html = shell(
         f"{BASE}about/",
         "About — Hyrule Survivors Guide | Megabonk.org",
-        "Editorial scope, open-source verification method, and independence notice for the Hyrule Survivors V4.2.0 and Dusklight guide section on Megabonk.org.",
+        "Editorial scope, open-source verification method, and independence notice for the Hyrule Survivors V4.3.1 and Dusklight guide section on Megabonk.org.",
         about_main,
         "/assets/hyrule-survivors/promo/hero-lake-800.webp",
         trust=True,
@@ -1023,7 +1023,7 @@ def build_trust_and_404(data, email):
         "</div>\n"
         "<h2>What to Include in a Correction</h2>\n"
         "<ul>\n"
-        "  <li><strong>Exact mod and version:</strong> Specify whether your note applies to Hyraald's Ocarina of Time DLC (e.g. v4.2.0) or BeZide's Dusklight Dawnlight Survivors mode (e.g. v5.4.3).</li>\n"
+        "  <li><strong>Exact mod and version:</strong> Specify whether your note applies to Hyraald's Ocarina of Time DLC (e.g. v4.3.1) or BeZide's Dusklight Dawnlight Survivors mode (e.g. v5.4.3).</li>\n"
         "  <li><strong>Page URL and section:</strong> Link the specific guide page on Megabonk.org and name the blueprint, Temple floor, install error, or arena row that changed.</li>\n"
         "  <li><strong>Loader or platform details:</strong> For install reports, mention whether you used Longshot 4+, Fritchii, Linux AppImage, or the Python CLI.</li>\n"
         "</ul>\n"
@@ -1050,7 +1050,7 @@ def build_trust_and_404(data, email):
         f'  <li><a href="{BASE}install-and-fixes/">Install V4.2.0 (Longshot, Fritchii &amp; Fixes)</a></li>\n'
         f'  <li><a href="{BASE}blueprints-and-carpenter-quests/">All 6 Blueprints &amp; 5 Farore\'s Wind Upgrades</a></li>\n'
         f'  <li><a href="{BASE}temple-of-light-and-main-quest/">Temple of Light Walkthrough &amp; False Memories</a></li>\n'
-        f'  <li><a href="{BASE}maps-and-regions/">V4.2.0 Region Maps &amp; 6 Optional Bosses</a></li>\n'
+        f'  <li><a href="{BASE}maps-and-regions/">V4.3.1 Region Maps, Island &amp; 6 Optional Bosses</a></li>\n'
         f'  <li><a href="{BASE}playable-characters-and-waystone/">Playable Sheik, Zelda, Young Epona &amp; Waystone</a></li>\n'
         f'  <li><a href="{BASE}dusklight-survivors-mode/">Dusklight Dawnlight Survivors Mode Guide</a></li>\n'
         "</ul>\n"

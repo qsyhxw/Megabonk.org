@@ -95,7 +95,8 @@ def article(p):
             + ''.join(f'<a href="#{s[0]}">{s[1]}</a>' for s in p['sections'])
             + '</aside>'
         )
-    meta_txt = 'Редакция Megabonk.org · Обновлено 4 декабря 2026 · Патч 1.0+' if ru else 'Megabonk.org · Updated 4 December 2026 · Patch 1.0+'
+    upd_en = p.get('updated_label', '4 December 2026')
+    meta_txt = 'Редакция Megabonk.org · Обновлено 4 декабря 2026 · Патч 1.0+' if ru else f'Megabonk.org · Updated {upd_en} · Patch 1.0+'
     lead_extra = p.get('lead_extra', '')
     body = (
         f'<header class="article-head" id="guide"><span class="tag">Soulstone Survivors guide</span>'

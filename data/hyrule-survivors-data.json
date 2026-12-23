@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-22",
-  "updated_display": "December 22, 2026",
+  "updated": "2026-12-23",
+  "updated_display": "December 23, 2026",
   "oot_mod": {
     "title": "The Light Between Ages [DLC] (Hyrule Survivors V4)",
     "short_title": "Hyrule Survivors / The Light Between Ages",
-    "version": "4.2.0",
-    "release_date": "2026-12-20",
+    "version": "4.3.1",
+    "release_date": "2026-12-22",
     "first_release": "2026-11-20",
     "author": "Hyraald",
     "base_game": "The Legend of Zelda: Ocarina of Time (Switch 2 / OOTNS2)",
@@ -36,9 +36,9 @@
       "author": "Hyraald",
       "base_game": "Ocarina of Time (Switch 2 / Longshot / Fritchii)",
       "genre": "Story expansion DLC, 5 new regions, Temple of Light dungeon, playable Sheik & Zelda",
-      "version": "v4.2.0 (Dec 20, 2026)",
+      "version": "v4.3.1 (Dec 22, 2026)",
       "start_href": "/hyrule-survivors/install-and-fixes/",
-      "start_label": "Install & Play V4.2.0"
+      "start_label": "Install & Play V4.3.1"
     },
     {
       "id": "tp-dusklight",
@@ -52,6 +52,20 @@
     }
   ],
   "latest_updates": [
+    {
+      "version": "v4.3.1",
+      "date": "2026-12-22",
+      "title": "Customizable Boat, 4 Obtainable Sails & Island Upgrades",
+      "summary": "Replaced the rentable boat with a custom red-and-white model featuring 2 speeds, improved controls without running-in-place, water sounds, and 4 obtainable sails (from mini-games, chests, and companions), plus barrel rupees, sail cloth racks on your island, and custom signs for Cucci, boat rental, and Lake Hylia Hall.",
+      "href": "/hyrule-survivors/maps-and-regions/#reg-mirage-sea"
+    },
+    {
+      "version": "v4.3.0",
+      "date": "2026-12-22",
+      "title": "Your Own Island & Boat Cruises on Mirage Sea (10,000 Downloads)",
+      "summary": "Added a purchasable player island and house via the island owner on the west coast of Mirage Sea near Sea Zora Village, boat rentals (free once you own the island), a direct-return sea surprise (avoid fast travel after exploring), new palm trees, and improved sea decorations and collisions.",
+      "href": "/hyrule-survivors/maps-and-regions/#reg-mirage-sea"
+    },
     {
       "version": "v4.2.0",
       "date": "2026-12-20",
@@ -86,53 +100,53 @@
       "id": "win-python",
       "platform": "Windows (Recommended)",
       "loader": "Longshot 4+ / Fritchii / Emulators",
-      "file": "hyrulesurvivors-420-python-win-install.zip",
-      "version": "4.2.0",
-      "status": "Recommended (avoids Defender EXE flags)",
+      "file": "hyrulesurvivors-431-python-patcher.zip (or GitHub source)",
+      "version": "4.3.1",
+      "status": "Recommended (GameBanana page temporarily withheld under Rule 37 on Dec 22; build from GitHub source if GB download is paused)",
       "time_space": "5-10 min build, ~25 GB temp space if extracting .nup",
-      "command": "Double-click Install for Longshot.cmd or Install for Emulators.cmd (or powershell.exe -NoProfile -ExecutionPolicy Bypass -File \".\\install-scripts\\install-win.ps1\")",
-      "notes": "Uses 64-bit Python 3.12 or 3.13 in a temporary virtual environment. Automatic mode installs directly into your Longshot profile; Manual mode outputs HyruleSurvivors-mod."
+      "command": "Double-click Install for Longshot.cmd or Install for Emulators.cmd (or powershell.exe -NoProfile -ExecutionPolicy Bypass -File \".\\install-scripts\\install-win-longshot.ps1\")",
+      "notes": "Uses 64-bit Python 3.12 or 3.13 in a temporary virtual environment. GameBanana placed a Rule 37 hold ('needs to not be an installer') on Dec 22 while Hyraald adds Longshot Mod API support; GitHub raald/hyrule-survivors hosts the full v4.3.1 source."
     },
     {
       "id": "win-exe",
       "platform": "Windows x64",
       "loader": "Longshot 3.1.1 / 4.0 / 4.1 / LongshotVR / Fritchii",
-      "file": "hyrulesurvivors-420-windows-setupexe.zip",
-      "version": "4.2.0",
-      "status": "Official GameBanana release (unsigned EXE; Defender may flag)",
+      "file": "hyrulesurvivors-420-windows-setupexe.zip (local EXE build for v4.3.1)",
+      "version": "4.3.1 (source build)",
+      "status": "Unsigned EXE (Defender may flag); compile locally from GitHub for v4.3.1",
       "time_space": "5-10 min build, ~25 GB temp space for .nup extraction",
-      "command": "Place EXE beside your *.nup and LongshotLauncher-data folder, run EXE, click Build & install (or use Manual tab for extracted RomFS).",
-      "notes": "Unsigned binary bundled with Python. If Windows Security blocks it, switch to the Python ZIP variant or compile locally from GitHub with py -3.11 installers/build_windows.py."
+      "command": "py -3.11 installers/build_windows.py (then place EXE beside your *.nup and LongshotLauncher-data folder and click Build & install)",
+      "notes": "Unsigned binary bundled with Python. If Windows Security blocks it or GameBanana downloads are paused, run the Python patcher or build locally from raald/hyrule-survivors."
     },
     {
       "id": "linux-appimage",
       "platform": "Linux x86-64 / Steam Deck",
       "loader": "Extracted RomFS + Emulator / CLI",
-      "file": "hyrulesurvivors-420-installappimage.zip",
-      "version": "4.2.0",
-      "status": "Experimental (author-marked unverified on Linux)",
+      "file": "raald/hyrule-survivors v4.3.1 CLI (or older 4.2.0 AppImage)",
+      "version": "4.3.1 (CLI)",
+      "status": "Python CLI recommended for v4.3.1 (AppImage marked experimental/unverified)",
       "time_space": "5-10 min build from extracted RomFS",
       "command": "python -m pip install -r requirements.txt && python install.py --romfs \"/path/to/romfs\" --mods \"/path/to/mods\" --create-mods",
-      "notes": "If the AppImage fails on Steam Deck or Linux, extract your game RomFS first and run the cross-platform Python CLI in a Python 3.12/3.13 venv."
+      "notes": "Extract your unmodified Product.111 RomFS first and run the cross-platform Python CLI in a Python 3.12/3.13 venv from the GitHub repository."
     },
     {
       "id": "mac-app",
       "platform": "macOS (Apple Silicon / Intel)",
       "loader": "Extracted RomFS + CLI",
-      "file": "hyrulesurvivors-232-setup-mac.zip (older package) / CLI for v4.2.0",
-      "version": "2.3.2 (.app) / 4.2.0 (CLI)",
-      "status": "Older v2.3.2 build (author-marked unverified); use Python CLI for v4.2.0",
+      "file": "hyrulesurvivors-232-setup-mac.zip (older package) / CLI for v4.3.1",
+      "version": "2.3.2 (.app) / 4.3.1 (CLI)",
+      "status": "Older v2.3.2 build (author-marked unverified); use Python CLI for v4.3.1",
       "time_space": "5-10 min build from extracted RomFS",
       "command": "python3.13 installers/build_macos.py (or run install.py inside Python 3.12/3.13 venv against extracted RomFS)",
-      "notes": "GameBanana's prebuilt Mac .app remains on v2.3.2. To play v4.2.0 on macOS, dump your Product.111 RomFS and run install.py from source or the Python ZIP."
+      "notes": "GameBanana's prebuilt Mac .app remains on v2.3.2. To play v4.3.1 on macOS, dump your Product.111 RomFS and run install.py from source."
     },
     {
       "id": "lsmod-native",
       "platform": "Advanced / Mod Builders",
       "loader": "Longshot Nightly 1539+ (.lsmod)",
-      "file": "dist/hyraald.hyrulesurvivors_4.2.0.lsmod (self-built)",
-      "version": "4.2.0",
-      "status": "Requires Nightly 1539+ (not Stable 4.1.0)",
+      "file": "dist/hyraald.hyrulesurvivors_4.3.1.lsmod (self-built)",
+      "version": "4.3.1",
+      "status": "Requires Nightly 1539+ (not Stable 4.1.0); Longshot Mod API support added in Dec 22 repo commit",
       "time_space": "Builds alias + .lspatch archive from unmodified RomFS",
       "command": "python installers/build_longshot.py --romfs \"/path/to/romfs\" --longshot-builder \"/path/to/longshot-builder\"",
       "notes": "Longshot Stable 4.1.0 lacks content aliases and asset patches. Disable any local/hyrulesurvivors install before importing a built .lsmod."
@@ -140,9 +154,14 @@
   ],
   "install_fixes": [
     {
+      "symptom": "GameBanana mod page shows \"Withheld\" (Rule 37) and blocks downloads",
+      "cause": "On December 22, 2026, GameBanana moderation placed a Rule 37 hold stating the submission 'needs to not be an installer', pausing direct mod-page downloads while Hyraald migrates packaging toward the Longshot Mod API.",
+      "fix": "Clone or download the GPL-3.0 source directly from https://github.com/raald/hyrule-survivors (commits 56e61d38 / 33c65696 for v4.3.1) and run the Python builder against your own unmodified Product.111 RomFS."
+    },
+    {
       "symptom": "Windows Defender blocks or deletes HylianSurvivors-Setup.exe",
       "cause": "The Windows EXE is unsigned and bundles an embedded Python build runner.",
-      "fix": "Use hyrulesurvivors-420-python-win-install.zip with Install for Longshot.cmd or Install for Emulators.cmd instead. Alternatively, clone raald/hyrule-survivors and build the EXE locally with py -3.11 installers/build_windows.py."
+      "fix": "Use the Python patcher scripts (Install for Longshot.cmd or Install for Emulators.cmd) instead. Alternatively, clone raald/hyrule-survivors and build the EXE locally with py -3.11 installers/build_windows.py."
     },
     {
       "symptom": "\"No readable *ocarina*.nup was found\" or \"LongshotLauncher-data was not found\"",
@@ -160,9 +179,9 @@
       "fix": "Create a clean 64-bit Python 3.12 or 3.13 virtual environment, run python -m pip install -r requirements.txt inside install-scripts, then execute install.py --romfs ... --output-dir ... --output-name HyruleSurvivors-mod."
     },
     {
-      "symptom": "Upgrading from V2/V3 to V4.2.0 breaks old story triggers or skips new endings",
+      "symptom": "Upgrading from V2/V3 to V4.3.1 breaks old story triggers or skips new endings",
       "cause": "V4 overhauled the Temple of Light finale, Mirage Sea handoff, and Inside Hyrule Castle ending.",
-      "fix": "Remove old Hyrule Survivors folders before installing v4.2.0. In-game, interact with the knife in Impa's house in Kakariko and pick Restart Light Temple (use Next Floor on floor medallions to skip cleared floors and replay the new V4 finale)."
+      "fix": "Remove old Hyrule Survivors folders before installing v4.3.1. In-game, interact with the knife in Impa's house in Kakariko and pick Restart Light Temple (use Next Floor on floor medallions to skip cleared floors and replay the new V4 finale)."
     },
     {
       "symptom": "Steam Deck or Fritchii reports \"no mod found\" after extracting the ZIP",
@@ -389,8 +408,8 @@
       "name": "Mirage Sea",
       "map_img": "/assets/hyrule-survivors/frames/map-mirage-sea-1280.webp",
       "access": "Reached automatically after Temple of Light, by playing the Song of Time anywhere once unlocked, or via the Lake Hylia bridges (Blueprint F).",
-      "landmarks": "Lake Hylia bridge entrance, Sea Zora Village (v4.1.0), Sheik & Impa's Tent, Rug'n'Soar Cucci minigame island, and northern pass to Desert Province.",
-      "secrets": "Expanded swim borders and salt-water Zora houses (v4.1.0), rupee chest, Gerudo/Hyrule mountain horizons (v4.2.0), and Cucci chicken flight minigame."
+      "landmarks": "Lake Hylia bridge entrance, Sea Zora Village (v4.1.0), West-Coast Island Owner & Boat Rental (v4.3.0), Your Own Island & House (v4.3.0/v4.3.1), Sheik & Impa's Tent, Rug'n'Soar Cucci minigame island, and northern pass to Desert Province.",
+      "secrets": "Expanded swim borders and salt-water Zora houses (v4.1.0), Gerudo/Hyrule mountain horizons (v4.2.0), buyable player island & house with free boat rental and direct-return sea surprise (v4.3.0—return directly to Mirage Sea without fast travel, or speak to the seller again), plus v4.3.1 custom red-and-white boat (2 speeds, water sounds), 4 obtainable sails (mini-games, chests, companions), island barrel rupees/sail cloth racks, and custom signs for Cucci, boat rental, and Lake Hylia Hall."
     },
     {
       "id": "reg-desert",
@@ -675,11 +694,11 @@
         "q": "Why was Hyrule Survivors renamed to The Light Between Ages?",
         "a": "Creator Hyraald renamed the Ocarina of Time Switch 2 DLC mod to The Light Between Ages in Version 4 because the expanded main story outgrew the original title and another Twilight Princess mod already used the name Hyrule Survivors.",
         "link_href": "/hyrule-survivors/temple-of-light-and-main-quest/",
-        "link_label": "Read the V4.2.0 Main Quest & Temple of Light guide"
+        "link_label": "Read the V4.3.1 Main Quest & Temple of Light guide"
       },
       {
         "q": "Which Hyrule Survivors mod am I looking for: Ocarina of Time or Dusklight?",
-        "a": "If you want new quests, Kakariko/Lake Hylia building blueprints, Temple of Light, and playable Sheik and Zelda on Ocarina of Time (Switch 2 / Longshot / Fritchii), you want Hyraald's The Light Between Ages V4.2.0. If you want a 20-minute Vampire Survivors-style roguelite arena mode inside Twilight Princess on Dusklight, you want BeZide's Dawnlight v5.4.3.",
+        "a": "If you want new quests, Kakariko/Lake Hylia building blueprints, Temple of Light, playable Sheik and Zelda, and your own Mirage Sea island & customizable boat on Ocarina of Time (Switch 2 / Longshot / Fritchii), you want Hyraald's The Light Between Ages V4.3.1. If you want a 20-minute Vampire Survivors-style roguelite arena mode inside Twilight Princess on Dusklight, you want BeZide's Dawnlight v5.4.3.",
         "link_href": "/hyrule-survivors/dusklight-survivors-mode/",
         "link_label": "Open the Dusklight Survivors Mode guide"
       },
@@ -697,7 +716,7 @@
       },
       {
         "q": "How do returning V2 or V3 players switch their save to the new V4 ending?",
-        "a": "Remove old Hyrule Survivors folders, install v4.2.0 cleanly, then inspect the knife inside Impa's house in Kakariko Village and choose Restart Light Temple. You can use Next Floor on the temple medallions to skip previously cleared floors and play the updated V4 finale.",
+        "a": "Remove old Hyrule Survivors folders, install v4.3.1 cleanly, then inspect the knife inside Impa's house in Kakariko Village and choose Restart Light Temple. You can use Next Floor on the temple medallions to skip previously cleared floors and play the updated V4 finale.",
         "link_href": "/hyrule-survivors/temple-of-light-and-main-quest/",
         "link_label": "Check the V4 Temple of Light walkthrough"
       },
@@ -710,16 +729,16 @@
     ],
     "install": [
       {
-        "q": "Do I need to download older Hyrule Survivors updates before installing v4.2.0?",
-        "a": "No. Each v4.2.0 installer builds the complete mod directly from your unmodified Product.111 RomFS. Delete or disable any earlier Hyrule Survivors folder in mods/ so only one local~hyrulesurvivors or HylianSurvivors folder remains."
+        "q": "Do I need to download older Hyrule Survivors updates before installing v4.3.1?",
+        "a": "No. Each v4.3.1 build generates the complete mod directly from your unmodified Product.111 RomFS. Delete or disable any earlier Hyrule Survivors folder in mods/ so only one local~hyrulesurvivors or HylianSurvivors folder remains."
       },
       {
-        "q": "How much free space and build time does the v4.2.0 installer need?",
+        "q": "How much free space and build time does the v4.3.1 installer need?",
         "a": "Building from an already-extracted RomFS takes roughly 5 minutes. If the installer extracts your .nup image automatically, allow about 10 minutes total and at least 25 GB of temporary free disk space on the output drive."
       },
       {
-        "q": "Does Hyrule Survivors v4.2.0 work as a direct .lsmod file on Longshot 4.1.0?",
-        "a": "No. Direct .lsmod import requires content aliases and asset patches introduced in Longshot Nightly 1539 or newer; Longshot Stable 4.1.0 lacks both features, so Stable 4.1.0 users should install via the Python ZIP or Windows EXE folder workflow."
+        "q": "Does Hyrule Survivors v4.3.1 work as a direct .lsmod file on Longshot 4.1.0?",
+        "a": "No. Direct .lsmod import requires content aliases and asset patches introduced in Longshot Nightly 1539 or newer; Longshot Stable 4.1.0 lacks both features, so Stable 4.1.0 users should install via the Python builder or GitHub source workflow."
       }
     ],
     "blueprints": [

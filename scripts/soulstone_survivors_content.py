@@ -89,25 +89,26 @@ PAGES = [
             ('choose', 'Which route fits your group?', table(
                 ['Your Setup', 'Mod Project', 'Requirements & Version Notes'],
                 [
-                    ['Separate Windows PCs', 'Soulstone Coop (gskolber)', 'BepInEx 6 IL2CPP; README targets game 1.5.3.2. Everyone needs the exact same mod version.'],
+                    ['Separate Windows PCs', 'Soulstone Coop (gskolber)', 'v1.12.0 (22 Dec 2026); BepInEx 6 IL2CPP; targets game 1.5.3.2. Everyone must run 1.12.0 (does not connect to 1.1.x).'],
                     ['One Windows PC', 'Soulstone-Coop (robertojun22)', 'BepInEx 6 IL2CPP; README tested on 1.5d2. Connect one controller per extra player.'],
                     ['PS5, Xbox, macOS or Linux', 'Single-player only', 'Windows BepInEx loader packages do not apply to consoles or non-Windows builds.'],
                 ]
-            ) + para('The online mod supports up to 8 players in code, with two-player Steam sessions being the primary real-world setup. Keep backups of your save folder before installing either plugin.')),
-            ('online', 'Online Co-op Installation & Joining', para('Download the latest release from <a href="https://github.com/gskolber/soulstone-survivors-coop/releases" target="_blank" rel="noopener noreferrer">GitHub · gskolber Releases ↗</a> and follow these steps:') + ol([
-                'Close the game, back up your saves, and confirm the release matches your installed Steam game version.',
-                'In Steam, open Manage → Browse local files. Extract the archive so winhttp.dll and the BepInEx folder sit next to Soulstone Survivors.exe.',
-                'Launch through Steam and allow the first-time BepInEx initialization to finish. A Co-op tab confirms the plugin loaded.',
-                'The host sends a Steam invite (or uses the invite-code option if Steam relay fails), picks the map, and starts the run.',
+            ) + para('Soulstone Coop 1.12.0 supports up to 8 players (1 host + 7 guests) across <strong>Survivors</strong> (with Endless and Boss Rush), <strong>Mastery (Unholy Cathedral)</strong>, and <strong>Crusade (Titan Hunt)</strong>. It adds an in-game <strong>Settings</strong> button on the Co-op tab, shared debuffs and Team XP, chests/ore/map tasks and saved weapon materials for guests, upgrade choices that pause every player (up to 60 s per pick, or host <strong>F4</strong> to resume at once), and 45-second automatic reconnect plus mid-run rejoin via <strong>Fight</strong>. Keep backups of your save folder before installing either plugin.')),
+            ('online', 'Online Co-op Installation & Joining (v1.12.0)', para('Download <code>SoulstoneCoop-1.12.0.zip</code> only from <a href="https://github.com/gskolber/soulstone-survivors-coop/releases" target="_blank" rel="noopener noreferrer">GitHub · gskolber Releases ↗</a> (author-published SHA-256: <code>0adb23f682f9bde10620784b803b2fe8d603322d5026ac2d47b2430f78f03fd4</code>, verifiable with <code>Get-FileHash .\\SoulstoneCoop-1.12.0.zip</code> in PowerShell) and follow these steps:') + ol([
+                'Close the game, back up your saves, and confirm your Steam install is on game version 1.5.3.2 and everyone in your party uses Soulstone Coop 1.12.0.',
+                'In Steam, open Manage → Browse local files. Extract the archive over any previous version so winhttp.dll and the BepInEx folder sit next to Soulstone Survivors.exe (not inside a subfolder).',
+                'Launch through Steam and allow the first-time BepInEx initialization to finish (a few minutes on first launch). A Co-op tab with a Settings button confirms the plugin loaded.',
+                'The host sends a Steam invite (or uses Copy code / direct IP on UDP 7777), picks Survivors, Mastery, or Crusade, and presses Fight. In Crusade, players vote for the next map.',
             ])),
             ('local', 'Same-PC Local Co-op Setup', para('Use <a href="https://github.com/robertojun22/Soulstone-Coop" target="_blank" rel="noopener noreferrer">GitHub · robertojun22 Soulstone-Coop ↗</a> for split-controller play on one Windows machine. Choose the full “completo” archive for a clean install, or the plugin-only archive if BepInEx 6 is already present. Never stack two full BepInEx bundles in the same folder. One keyboard/mouse counts as Player 1; each extra player needs a controller. First launch can pause for 1–3 minutes while libraries generate.')),
             ('limits', 'Known Limits & Clean Uninstall', ul([
-                '<strong>No mid-run rejoin:</strong> Disconnecting online does not rejoin an active match, and the host leaving ends the run for everyone.',
-                '<strong>Crusade mode unsupported:</strong> Stick to standard Void Fields and supported modes when running the online plugin.',
-                '<strong>Missing guest visuals:</strong> Partner aura and channel visuals may not render on guest screens even when damage still registers.',
-                '<strong>Clean rollback:</strong> Remove only the files listed in that mod’s archive, or restore your pre-mod folder backup if you share BepInEx with other plugins. See the <a href="' + P + 'mods/">Mods &amp; Loaders guide</a> for loader conflicts.',
+                '<strong>Mid-run rejoin caveats:</strong> Dropped connections auto-reconnect for 45 s with your current build, and menu players can press Fight to rejoin (<code>[Coop] AllowRejoin</code> is on by default in 1.12.0). However, surrendering and rejoining—or reconnecting after the host changes stage—brings you back as a new character.',
+                '<strong>Crusade (Titan Hunt) limits:</strong> Crusade lobby, map voting, map tasks, and boss rooms are shared in 1.12.0, but after a map boss dies, Titan Blood and exit portals remain host-only, Goblin Cave chests and the final boss are not shared yet, and Restart is not followed.',
+                '<strong>Remaining guest visual &amp; upgrade limits:</strong> 1.12.0 renders partner heroes, skins, ascensions, beams, shields, and mini-game objects, but each player only sees their own channeling effect in the Mastery boss arena, guest “on dash dodge” upgrades do not trigger yet, and the Machinist’s rotating crystals do not show on partners.',
+                '<strong>Loader conflict &amp; clean rollback:</strong> Not compatible with MelonLoader mods (one mod loader at a time). To uninstall gskolber’s mod cleanly, delete <code>winhttp.dll</code>, <code>doorstop_config.ini</code>, <code>.doorstop_version</code>, the <code>dotnet</code> folder, and the <code>BepInEx</code> folder from the game directory. See the <a href="' + P + 'mods/">Mods &amp; Loaders guide</a> for loader details.',
             ])),
         ],
+        updated_label='23 December 2026',
     ),
     dict(
         slug='builds',
@@ -214,7 +215,7 @@ PAGES = [
             ('choose', 'Mod & Loader Compatibility Table', table(
                 ['Goal', 'Mod Project', 'Required Loader & Target Version', 'Next Step'],
                 [
-                    ['Online multiplayer (Windows)', 'Soulstone Coop (gskolber)', 'BepInEx 6 IL2CPP · targets 1.5.3.2', f'Follow the <a href="{P}co-op/#online">online co-op setup</a>.'],
+                    ['Online multiplayer (Windows)', 'Soulstone Coop (gskolber)', 'v1.12.0 · BepInEx 6 IL2CPP · targets 1.5.3.2 (not compatible with 1.1.x or MelonLoader)', f'Follow the <a href="{P}co-op/#online">online co-op setup</a>.'],
                     ['Same-PC local co-op', 'Soulstone-Coop (robertojun22)', 'BepInEx 6 IL2CPP · tested 1.5d2', f'Follow the <a href="{P}co-op/#local">local co-op setup</a>.'],
                     ['Live DPS meter & HUD stats', 'BetterSoulstone', 'MelonLoader 0.7.x', 'Place BetterSoulstone.dll inside the Mods folder after MelonLoader setup.'],
                     ['Legacy tweaks & cheats', 'Soulstone Tweaks (Leyren)', 'BepInEx 6 · Early Access 0.11.038a', 'Outdated for 1.0+; avoid on current Steam builds.'],
@@ -229,6 +230,7 @@ PAGES = [
             ('rollback', 'Clean Rollback Without Breaking Saves', para('Keep a copy of your clean game directory list before extracting any archive. If a game patch breaks a plugin, remove the loader DLLs (such as winhttp.dll) and plugin folder, then verify game files in Steam to restore a vanilla installation cleanly.')),
             ('trainers', 'Trainers & Save Editors', para('Standalone trainers modify game memory outside BepInEx/MelonLoader and break frequently after patches. Always back up your local save files before testing any external memory tool, and stick to version-matched plugins when playing co-op.')),
         ],
+        updated_label='23 December 2026',
     ),
     dict(
         slug='ru/builds',

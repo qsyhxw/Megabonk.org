@@ -22,7 +22,7 @@ OLD_HOST = 'ranked.pokemonbattlegrounds.com'
 CHANNEL = 'https://pokemonbattlegrounds.com/'
 CHECKED = '5 November 2026'
 ADDRESS_CHECKED = '22 November 2026'
-MODES_CHECKED = '22 December 2026'
+MODES_CHECKED = '23 December 2026'
 ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
 
 

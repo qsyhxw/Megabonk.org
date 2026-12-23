@@ -332,7 +332,7 @@ def build_home(data, codes_state):
         ),
         (
             "What is the latest Dead by Daylight patch and active seasonal event?",
-            f"As of 21 December 2026, Dead by Daylight runs on Patch {data['patch']} following the December 17 Live Balance Update and the Patch 10.3.0 Terrifier Chapter. The {data['event']['name']} winter event runs until January 5, 2027, followed by {data['event']['next_modifier']}."
+            f"As of 23 December 2026, Dead by Daylight runs on Patch {data['patch']} following the December 17 Live Balance Update and the Patch 10.3.0 Terrifier Chapter. The {data['event']['name']} winter event runs until January 5, 2027 (with 500 daily Advent Calendar Iridescent Shards and 1,000 on Dec 24, 25, and 31), followed by {data['event']['next_modifier']}."
         ),
         (
             "How many Dead by Daylight codes are active right now?",
@@ -353,7 +353,7 @@ def build_home(data, codes_state):
         f'<section class="dbd-fog-hero">'
         f'<div class="wrap dbd-fog-in">'
         f'<div class="hub-hero-copy">'
-        f'<p class="hub-eyebrow"><span class="pill">PATCH {escape(data["patch"])}</span><span>UNOFFICIAL FAN GUIDE · UPDATED 21 DEC 2026</span></p>'
+        f'<p class="hub-eyebrow"><span class="pill">PATCH {escape(data["patch"])}</span><span>UNOFFICIAL FAN GUIDE · UPDATED 23 DEC 2026</span></p>'
         f'<h1>Dead by Daylight Guide &amp; Wiki</h1>'
         f'<p class="hub-status"><span>PC · PS5 · Xbox · Switch</span><span>$19.99 Base ($7.99 Winter Sale)</span><span>{n_surv} Survivors · {n_kill} Killers · {n_perks} Perks</span></p>'
         f'<p class="hub-lead">Asymmetric Patch {escape(data["patch"])} Survivor unlock priorities, meta perk loadouts, Killer rankings after the Dec 17 Live Balance Update, and {n_active_codes} active Store codes.</p>'
@@ -866,7 +866,7 @@ def build_codes(data, codes_payload, codes_state):
         f'<div class="page-head">'
         f'<h1>Dead by Daylight Codes (December 2026)</h1>'
         f'<p class="meta-line"><span class="badge">{n_active} Community-Reported Active Codes</span><span>{total_bp:,} Total Bloodpoints · Listed as of {escape(codes_state["as_of_date"])}</span><span>Megabonk.org · Patch {escape(data["patch"])}</span></p>'
-        f'<p class="lead">Copy the community-reported active Dead by Daylight Bloodpoint, seasonal charm, and permanent Pride codes below (each limited-time entry shows its next scheduled review date). Spend Bloodpoint rewards on <a href="{BASE}best-survivors/">S-Tier Survivor Prestiges</a>.</p>'
+        f'<p class="lead">Copy the community-reported active Dead by Daylight Bloodpoint, seasonal charm, and permanent Pride codes below (each limited-time entry shows its next scheduled review date). Alongside Store codes, the December 22 holiday Blood Feast runs 3x Bloodpoints through January 5, 2027, and the Advent Calendar grants 500 Iridescent Shards daily (1,000 on Dec 24, 25, and 31) with no code needed. Spend Bloodpoint rewards on <a href="{BASE}best-survivors/">S-Tier Survivor Prestiges</a>.</p>'
         f'</div>'
         f'<div class="codes-summary">'
         f'<div style="display:flex;align-items:center;gap:10px;">'
