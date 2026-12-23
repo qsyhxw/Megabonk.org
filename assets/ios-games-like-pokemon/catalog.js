@@ -1,0 +1,198 @@
+(function () {
+  "use strict";
+
+  function norm(s) {
+    return (s || "").toLowerCase().replace(/\s+/g, " ").trim();
+  }
+
+  function rowText(tr) {
+    var parts = [];
+    var cells = tr.querySelectorAll("td");
+    for (var i = 0; i < cells.length; i++) {
+      parts.push((cells[i].textContent || "").trim());
+    }
+    if (tr.dataset.tags) parts.push(tr.dataset.tags);
+    if (tr.dataset.slug) parts.push(tr.dataset.slug);
+    return norm(parts.join(" "));
+  }
+
+  function initWidget(root) {
+    var table = root.querySelector("table.igp-table");
+    if (!table) return;
+    var tbody = table.querySelector("tbody");
+    if (!tbody) return;
+    var rows = Array.prototype.slice.call(tbody.querySelectorAll("tr[data-slug]"));
+    var searchInput = root.querySelector("[data-role='search']");
+    var sortSelect = root.querySelector("[data-role='sort']");
+    var resetBtn = root.querySelector("[data-role='reset']");
+    var chips = Array.prototype.slice.call(root.querySelectorAll(".filter-chip[data-filter]"));
+    var statusEl = root.querySelector("[data-role='status']");
+    var emptyRow = tbody.querySelector("tr.empty-row");
+    var totalCount = rows.length;
+    var state = {
+      filter: "all",
+      query: "",
+      sort: sortSelect ? sortSelect.value : "rating-desc",
+      exactSlug: ""
+    };
+
+    function matchesFilter(tr, filterKey) {
+      if (!filterKey || filterKey === "all") return true;
+      var tags = (tr.dataset.tags || "").split(/\s+/).filter(Boolean);
+      return tags.indexOf(filterKey) !== -1;
+    }
+
+    function compareRows(a, b, mode) {
+      var ra = parseFloat(a.dataset.rating || "0") || 0;
+      var rb = parseFloat(b.dataset.rating || "0") || 0;
+      var ca = parseFloat(a.dataset.cost || "0") || 0;
+      var cb = parseFloat(b.dataset.cost || "0") || 0;
+      var va = parseInt(a.dataset.votes || "0", 10) || 0;
+      var vb = parseInt(b.dataset.votes || "0", 10) || 0;
+      var ua = a.dataset.updated || "";
+      var ub = b.dataset.updated || "";
+      var na = (a.dataset.name || "").toLowerCase();
+      var nb = (b.dataset.name || "").toLowerCase();
+      if (mode === "cost-asc") return ca - cb || rb - ra || na.localeCompare(nb);
+      if (mode === "votes-desc") return vb - va || rb - ra || na.localeCompare(nb);
+      if (mode === "updated-desc") return ub.localeCompare(ua) || rb - ra || na.localeCompare(nb);
+      if (mode === "name-asc") return na.localeCompare(nb);
+      return rb - ra || vb - va || na.localeCompare(nb);
+    }
+
+    function syncChips() {
+      for (var i = 0; i < chips.length; i++) {
+        var active = chips[i].dataset.filter === state.filter;
+        chips[i].setAttribute("aria-pressed", active ? "true" : "false");
+      }
+    }
+
+    function apply() {
+      rows.sort(function (a, b) {
+        return compareRows(a, b, state.sort);
+      });
+      var shown = 0;
+      var q = norm(state.query);
+      for (var i = 0; i < rows.length; i++) {
+        var tr = rows[i];
+        tbody.appendChild(tr);
+        var ok = matchesFilter(tr, state.filter);
+        if (ok && state.exactSlug) {
+          ok = tr.dataset.slug === state.exactSlug;
+        } else if (ok && q) {
+          ok = rowText(tr).indexOf(q) !== -1;
+        }
+        tr.hidden = !ok;
+        if (ok) shown += 1;
+      }
+      if (emptyRow) {
+        tbody.appendChild(emptyRow);
+        emptyRow.hidden = shown > 0;
+      }
+      if (statusEl) {
+        var extra = state.exactSlug ? " (filtered by game link)" : "";
+        statusEl.textContent = "Showing " + shown + " of " + totalCount + " verified App Store entries" + extra + ".";
+      }
+      syncChips();
+    }
+
+    function resetAll() {
+      state.filter = "all";
+      state.query = "";
+      state.exactSlug = "";
+      if (searchInput) searchInput.value = "";
+      if (sortSelect) {
+        sortSelect.value = sortSelect.dataset.defaultSort || "rating-desc";
+        state.sort = sortSelect.value;
+      }
+      apply();
+    }
+
+    function revealAnchorTarget(hash) {
+      if (!hash || hash.length < 2) return;
+      var id = decodeURIComponent(hash.slice(1));
+      var target = document.getElementById(id);
+      if (!target || !tbody.contains(target)) return;
+      if (target.hidden) {
+        resetAll();
+      }
+      rows.forEach(function (r) { r.classList.remove("row-highlight"); });
+      target.classList.add("row-highlight");
+      if (typeof target.scrollIntoView === "function") {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    chips.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.filter = btn.dataset.filter || "all";
+        apply();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        state.exactSlug = "";
+        state.query = searchInput.value;
+        apply();
+      });
+    }
+
+    if (sortSelect) {
+      sortSelect.addEventListener("change", function () {
+        state.sort = sortSelect.value;
+        apply();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", resetAll);
+    }
+
+    // URL query parameter pre-selection (?filter=...&game=...&q=...)
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var pFilter = params.get("filter");
+      if (pFilter && chips.some(function (c) { return c.dataset.filter === pFilter; })) {
+        state.filter = pFilter;
+      }
+      var pGame = params.get("game");
+      if (pGame) {
+        var matched = rows.some(function (r) { return r.dataset.slug === pGame; });
+        if (matched) {
+          state.exactSlug = pGame;
+        }
+      }
+      var pQ = params.get("q");
+      if (pQ && !state.exactSlug) {
+        state.query = pQ;
+        if (searchInput) searchInput.value = pQ;
+      }
+    } catch (e) {}
+
+    apply();
+
+    // Support anchor jump unlocking hidden rows (03 §8)
+    document.addEventListener("click", function (ev) {
+      var link = ev.target && ev.target.closest ? ev.target.closest("a[href^='#']") : null;
+      if (!link) return;
+      var href = link.getAttribute("href");
+      if (href && href.length > 1) {
+        revealAnchorTarget(href);
+      }
+    });
+    window.addEventListener("hashchange", function () {
+      revealAnchorTarget(window.location.hash);
+    });
+    if (window.location.hash) {
+      revealAnchorTarget(window.location.hash);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var widgets = document.querySelectorAll("[data-igp-catalog]");
+    for (var i = 0; i < widgets.length; i++) {
+      initWidget(widgets[i]);
+    }
+  });
+})();

@@ -1,0 +1,452 @@
+/* iOS Games Like Pokémon — Edge-to-Edge Handheld App Deck Hub Layout (08 F9) */
+body.ios-games-like-pokemon-hub main.hub-main {
+  max-width: none;
+  padding: 0 0 40px;
+}
+
+/* Full-bleed dark-navy handheld showcase hero */
+.igp-hero-band {
+  background-color: #0b1d30;
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(43, 212, 168, 0.2), transparent 44%),
+    radial-gradient(circle at 14% 85%, rgba(201, 45, 32, 0.18), transparent 48%),
+    linear-gradient(135deg, #091726 0%, #102a45 55%, #163a5c 100%);
+  color: #f2f7fc;
+  padding: 32px 20px 44px;
+  border-bottom: 1px solid #24486b;
+}
+.igp-hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+.igp-hero-copy {
+  min-width: 0;
+}
+.igp-hero-status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #9bf1da;
+  background: rgba(11, 29, 48, 0.72);
+  border: 1px solid rgba(110, 231, 200, 0.35);
+  border-radius: 999px;
+  padding: 5px 13px;
+  margin: 0 0 14px;
+}
+.igp-hero-status span.igp-date {
+  white-space: nowrap;
+}
+.igp-hero-copy h1 {
+  font-family: var(--igp-font-display);
+  font-weight: 800;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  line-height: 1.12;
+  margin: 0 0 12px;
+  color: #ffffff;
+}
+.igp-hero-lead {
+  font-size: 1.02rem;
+  color: #d6e6f5;
+  margin: 0 0 18px;
+  max-width: 58ch;
+}
+.igp-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.igp-btn-primary,
+.igp-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 11px;
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.igp-btn-primary {
+  background: #d93829;
+  color: #ffffff;
+  border: 2px solid #d93829;
+}
+.igp-btn-primary:hover {
+  background: #b9281b;
+  border-color: #b9281b;
+  color: #ffffff;
+}
+.igp-btn-secondary {
+  background-color: #163a5c;
+  color: #ffffff;
+  border: 2px solid #6ee7c8;
+}
+.igp-btn-secondary:hover {
+  background-color: #1f4d78;
+  color: #ffffff;
+}
+
+/* Even 2x2 / 2x3 quick-jump grid on mobile (02 §4) */
+.igp-quick-jump {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.igp-quick-jump a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 42px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: rgba(11, 29, 48, 0.72);
+  border: 1px solid #355d82;
+  color: #e4f0fb;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.igp-quick-jump a:hover {
+  background: #2bd4a8;
+  color: #07221b;
+  border-color: #2bd4a8;
+}
+
+/* Right Hero Deck: 4 Flagship iOS Game Cartridges */
+.igp-cart-deck {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+.igp-cart {
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--igp-ink);
+  border: 2px solid #2bd4a8;
+  border-radius: 14px;
+  padding: 13px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+  transition: transform 0.12s ease;
+}
+.igp-cart:hover {
+  transform: translateY(-2px);
+  color: var(--igp-ink);
+}
+.igp-cart-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.igp-cart-top img {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  flex: 0 0 48px;
+  border: 1px solid #c6d4e4;
+}
+.igp-cart-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.igp-cart-name strong {
+  display: block;
+  font-family: var(--igp-font-display);
+  font-size: 0.98rem;
+  color: var(--igp-navy);
+  line-height: 1.2;
+}
+.igp-cart-name span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--igp-muted);
+  font-weight: 600;
+}
+.igp-cart-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* Overlapping Stat Strip */
+.igp-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.igp-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: -24px 0 26px;
+  position: relative;
+  z-index: 5;
+}
+.igp-stat-box {
+  background: var(--igp-surface);
+  border: 1.5px solid var(--igp-line);
+  border-radius: 13px;
+  padding: 14px 16px;
+  box-shadow: var(--igp-shadow);
+  min-width: 0;
+}
+.igp-stat-box strong {
+  display: block;
+  font-family: var(--igp-font-display);
+  font-size: 1.4rem;
+  color: var(--igp-navy);
+  line-height: 1.15;
+}
+.igp-stat-box span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--igp-muted);
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+/* Asymmetric Magazine Task Entry Layout (anti-3x2-box) */
+.igp-section {
+  margin: 0 0 32px;
+}
+.igp-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--igp-line);
+  padding-bottom: 6px;
+}
+.igp-section-head h2 {
+  font-family: var(--igp-font-display);
+  font-weight: 800;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  color: var(--igp-navy);
+  margin: 0;
+}
+.igp-section-head p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--igp-muted);
+}
+
+.igp-routes-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.igp-route-feature {
+  background: var(--igp-surface);
+  border: 1.5px solid var(--igp-line);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--igp-ink);
+  box-shadow: var(--igp-shadow);
+}
+.igp-route-feature:hover {
+  border-color: var(--igp-navy);
+  color: var(--igp-ink);
+}
+.igp-route-feature-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+.igp-route-feature-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.igp-route-feature-body h3 {
+  font-family: var(--igp-font-display);
+  font-size: 1.25rem;
+  color: var(--igp-navy);
+  margin: 0;
+}
+.igp-route-feature-body p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--igp-muted);
+}
+.igp-route-cta {
+  margin-top: 4px;
+  font-weight: 700;
+  color: var(--igp-blue);
+  font-size: 0.92rem;
+}
+
+.igp-route-stack {
+  display: grid;
+  gap: 12px;
+}
+.igp-route-row {
+  background: var(--igp-surface);
+  border: 1.5px solid var(--igp-line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--igp-ink);
+  box-shadow: var(--igp-shadow);
+  min-width: 0;
+}
+.igp-route-row:hover {
+  border-color: var(--igp-navy);
+  background: #f9fbfe;
+  color: var(--igp-ink);
+}
+.igp-route-row img {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  flex: 0 0 54px;
+  border: 1px solid var(--igp-line);
+}
+.igp-route-row-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.igp-route-row-text h3 {
+  font-family: var(--igp-font-display);
+  font-size: 1.04rem;
+  color: var(--igp-navy);
+  margin: 0 0 4px;
+}
+.igp-route-row-text p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--igp-muted);
+  line-height: 1.45;
+}
+
+.igp-subroutes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Official Pokémon Strip */
+.igp-official-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.igp-official-card {
+  background: var(--igp-surface);
+  border: 1.5px solid var(--igp-line);
+  border-radius: 13px;
+  padding: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+.igp-official-card img {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  flex: 0 0 48px;
+}
+.igp-official-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.igp-official-body h3 {
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+  color: var(--igp-navy);
+}
+.igp-official-body p {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: var(--igp-muted);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .igp-hero-inner,
+  .igp-routes-layout {
+    grid-template-columns: 1fr;
+  }
+  .igp-stat-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .igp-hero-band {
+    padding: 16px 14px 24px;
+  }
+  .igp-hero-copy h1 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+  .igp-hero-lead {
+    font-size: 0.92rem;
+    margin-bottom: 12px;
+  }
+  .igp-wrap {
+    padding: 0 14px;
+  }
+  .igp-hero-ctas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 10px;
+  }
+  .igp-btn-primary,
+  .igp-btn-secondary {
+    padding: 8px 8px;
+    font-size: 0.84rem;
+    white-space: normal;
+    text-align: center;
+  }
+  .igp-quick-jump {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .igp-cart-deck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .igp-cart {
+    padding: 9px;
+  }
+  .igp-cart-top img {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+  }
+  .igp-cart-name strong {
+    font-size: 0.86rem;
+  }
+  .igp-stat-strip {
+    margin: -14px 0 18px;
+  }
+  .igp-subroutes {
+    grid-template-columns: 1fr;
+  }
+}
