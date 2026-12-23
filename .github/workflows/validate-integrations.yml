@@ -344,6 +344,16 @@ jobs:
           python scripts/register_page.py . the-walking-dead-survivors --check
           python scripts/content_gate.py --theme . the-walking-dead-survivors
           python scripts/content_gate.py . the-walking-dead-survivors/index.html the-walking-dead-survivors/codes/index.html the-walking-dead-survivors/tier-list/index.html the-walking-dead-survivors/best-formations/index.html the-walking-dead-survivors/town-hall-requirements/index.html the-walking-dead-survivors/vehicles/index.html the-walking-dead-survivors/pc-download-and-mods/index.html the-walking-dead-survivors/mystery-quiz-answers/index.html
+      - name: Rebuild Monster Survivors Best guides
+        id: s29s
+        if: always()
+        run: |
+          python scripts/build_monster_survivors_best.py --self-test
+          python scripts/build_monster_survivors_best.py
+          git diff --ignore-cr-at-eol --exit-code -- monster-survivors-best/ data/monster-survivors-best-data.json data/monster-survivors-best-pages.json data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . monster-survivors-best --check
+          python scripts/content_gate.py --theme . monster-survivors-best
+          python scripts/content_gate.py . monster-survivors-best/index.html monster-survivors-best/best-weapons/index.html monster-survivors-best/best-builds/index.html monster-survivors-best/best-heroes/index.html monster-survivors-best/best-gear-and-pets/index.html monster-survivors-best/beginner-tips-and-fixes/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()
