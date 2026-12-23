@@ -20,6 +20,7 @@ USAGE_URL = "https://pbranked.com/usage"
 ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>'
 UPDATED = "2026-12-21"
 UPDATED_LABEL = "21 December 2026"
+MOBILE_UPDATED_LABEL = "23 December 2026"
 TIER_UPDATED_LABEL = "23 December 2026"
 
 ALL_TYPES = [
@@ -129,6 +130,10 @@ MOBILE_QA = [
     (
         "Why does PB Ranked lag on my phone, and can I play offline?",
         "Open your Trainer icon (top right) → Settings, switch Graphics to Light (smoother on weak phones), keep Battle view on 2D, and turn on Calm camera. PB Ranked cannot be played offline because even Solo modes run on its server."
+    ),
+    (
+        "Is Pokémon Battlegrounds (PB Ranked) on Roblox, Steam or itch.io?",
+        "No. Pokémon Battlegrounds (PB Ranked) is a standalone browser game at pbranked.com, not a Roblox experience or Steam/itch.io download. You do not need the Roblox app or any installer—open pbranked.com directly in Chrome, Safari, Edge or Firefox on PC or mobile."
     ),
 ]
 
@@ -490,6 +495,7 @@ def build_mobile():
         ["<strong>iPhone / iPad</strong> (Safari)", "Yes (Browser + PWA)", "Free", "No App Store listing on official pages — open pbranked.com or tap Share → Add to Home Screen", "Open from the Home Screen icon (Safari has no in-tab full-screen API)"],
         ["<strong>Windows / Mac / Chromebook</strong>", "Yes (Browser)", "Free", "No desktop installer — open pbranked.com directly", "Click ⛶ Full screen in battle or enable <em>Full screen battles</em>"],
         ["<strong>Nintendo Switch / PS5 / Xbox</strong>", "No native app", "—", "Not listed on console stores", "Plug Xbox, PlayStation or Switch Pro controller into PC/phone to play"],
+        ["<strong>Roblox / Steam / itch.io</strong>", "No (Standalone web game)", "—", "Not hosted on Roblox, Steam or itch.io; skip unofficial Roblox lookalikes", "Open pbranked.com directly in any PC or mobile browser"],
         ["<strong>Offline Play</strong>", "No", "—", "All current client modes connect to the game's server", "Online and Solo modes (Hollen Adventure, Battle Tower, Tutorial, Dojo, Practice) require internet"],
     ]
 
@@ -507,7 +513,7 @@ def build_mobile():
     main_html = f'''<header class="article-head" id="guide">
 <p class="eyebrow">Pokémon Battlegrounds · Platforms &amp; Setup</p>
 <h1>Pokémon Battlegrounds Mobile, PC &amp; Download Guide</h1>
-<p class="byline">Megabonk.org · Updated {UPDATED_LABEL} · PB Ranked Browser Client (pbranked.com)</p>
+<p class="byline">Megabonk.org · Updated {MOBILE_UPDATED_LABEL} · PB Ranked Browser Client (pbranked.com)</p>
 <p class="article-deck"><strong>Yes, you can play Pokémon Battlegrounds (PB Ranked) free on Android, iPhone, iPad and PC directly in your browser with no download.</strong> Official pages distribute only the web client at pbranked.com (no APK or store app). Android and desktop browsers support in-tab full screen, while iPhone players add it to the Home Screen to hide Safari bars.</p>
 </header>
 
