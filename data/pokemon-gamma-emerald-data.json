@@ -1,0 +1,426 @@
+{
+  "game_name": "Pokémon Gamma Emerald",
+  "official_title": "Gamma Emerald - Early Access",
+  "developer": "UndreamedPanic",
+  "updated": "2026-12-23",
+  "ea_release_date": "2026-08-15",
+  "gj_modified_date": "2026-12-22",
+  "version_label": "Early Access · Hoenn Part 1 (3 Gyms)",
+  "official_builds": [
+    {
+      "host": "Game Jolt",
+      "url": "https://gamejolt.com/games/GammaEmeraldEA/1092033",
+      "version": "v1.13.2",
+      "filename": "windows.rar",
+      "size_label": "1.35 GB (1,348,452,314 bytes)",
+      "extract_tool": "7-Zip or WinRAR (RAR archive)"
+    },
+    {
+      "host": "itch.io",
+      "url": "https://undreamedpanic.itch.io/gamma-emerald-ea",
+      "version": "v1.13.1",
+      "filename": "gamma-emerald-ea-windows.zip",
+      "size_label": "1.3 GB",
+      "extract_tool": "Built-in Windows Extract All or 7-Zip (ZIP archive)"
+    }
+  ],
+  "official_links": {
+    "gamejolt": "https://gamejolt.com/games/GammaEmeraldEA/1092033",
+    "itch": "https://undreamedpanic.itch.io/gamma-emerald-ea",
+    "discord": "https://discord.com/invite/JFtPDmy59u"
+  },
+  "vs_emerald": [
+    {
+      "feature": "Engine & Format",
+      "gamma": "Standalone Unreal Engine 5 PC executable (Windows 64-bit, HD-2D)",
+      "vanilla": "Game Boy Advance ROM (requires GBA hardware or emulator)"
+    },
+    {
+      "feature": "Map & Story Scope",
+      "gamma": "Early Access covers Hoenn Part 1: Littleroot Town through Mauville City (3-6 hours, 3 Gyms, roadblock past Mauville)",
+      "vanilla": "Full Hoenn region through 8 Gyms, Elite Four, and Battle Frontier"
+    },
+    {
+      "feature": "HM Field Moves",
+      "gamma": "Automatic HMs: once obtained, interact directly with trees or rocks without teaching the move to a party slot",
+      "vanilla": "Must teach Cut, Rock Smash, Flash, and other HMs into active move slots"
+    },
+    {
+      "feature": "TM Teaching",
+      "gamma": "Taught directly from the Change Move screen (Available TMs tab), not from the Bag",
+      "vanilla": "Selected and consumed from the TM Case inside the Bag"
+    },
+    {
+      "feature": "Battle Mechanics",
+      "gamma": "Gen 6 Physical/Special split and damage formulas; Single Battles only in Early Access (no Double Battles yet)",
+      "vanilla": "Gen 3 type-based Physical/Special split; includes Double Battles"
+    },
+    {
+      "feature": "PC & Box Storage",
+      "gamma": "Accessible anywhere at any time without returning to a Pokémon Center",
+      "vanilla": "Only accessible at Pokémon Center terminals"
+    },
+    {
+      "feature": "Overworld & Time",
+      "gamma": "Lead Pokémon follows behind you; Day/Night cycle shifts encounters; Berries grow on an 8-hour real-world clock",
+      "vanilla": "No follower Pokémon; internal RTC battery events without full dynamic lighting"
+    },
+    {
+      "feature": "Multiplayer & Post-EA",
+      "gamma": "Built-in peer-to-peer (P2P) trading for friends and shiny hunting; separate 2nd-floor Pokémon Center Trainer Rematches unlock after earning all 3 EA Badges",
+      "vanilla": "Link Cable / Wireless Adapter trading; PokéNav Match Call rematches"
+    },
+    {
+      "feature": "Cheats & Soft Reset",
+      "gamma": "GBA GameShark/AR codes and A+B+Start+Select soft reset do not work; Mystery Gift uses the Pokémon Center 2F Online Counter",
+      "vanilla": "Supports GBA emulator cheats and classic button-combo soft resets"
+    }
+  ],
+  "platforms": [
+    {
+      "slug": "windows-pc",
+      "platform": "Windows 10 / 11 (64-bit)",
+      "status": "Supported (Official)",
+      "method": "Game Jolt v1.13.2 (windows.rar, 1.35 GB) or itch.io v1.13.1 (gamma-emerald-ea-windows.zip, 1.3 GB)",
+      "notes": "Recommended 16 GB RAM (8 GB minimum), GTX 1060 / RX 580+, 5 GB free space. First launch compiles UE5 shaders for several minutes."
+    },
+    {
+      "slug": "steam-deck",
+      "platform": "Steam Deck / SteamOS",
+      "status": "Community-Reported (Proton)",
+      "method": "Extract itch.io .zip (or unpack Game Jolt .rar) in Desktop Mode -> Add Non-Steam Game -> Force Proton Experimental or GE-Proton",
+      "notes": "Community OLED showcases test 1280x720 with SteamOS 30 FPS cap; stick strictly to gamepad input to avoid UI lockups."
+    },
+    {
+      "slug": "linux-pc",
+      "platform": "Linux Desktop (x86_64)",
+      "status": "Community-Reported (Proton/Wine)",
+      "method": "Run the Windows 64-bit build through Steam Proton Experimental or Lutris Wine-GE",
+      "notes": "No native Linux binary; Vulkan-capable GPU required for Unreal Engine 5 shader pipeline."
+    },
+    {
+      "slug": "ayn-thor-winlator",
+      "platform": "AYN Thor / High-End Snapdragon Android",
+      "status": "Unofficial Workaround (High Crash Risk)",
+      "method": "Community Windows translation container via Winlator (Turnip/Zink) or GameHub Lite / GameNative",
+      "notes": "Not supported by UndreamedPanic. Community handheld footage exists, but mobile translation remains experimental with high OOM/shader crash risk."
+    },
+    {
+      "slug": "android-ios",
+      "platform": "Standard Android Phones & iOS / iPhone",
+      "status": "Not Supported (Official)",
+      "method": "No official APK, IPA, or mobile build exists",
+      "notes": "Developer explicitly confirmed minimum UE5 memory usage exceeds what standard Android and iOS devices can handle."
+    },
+    {
+      "slug": "macos",
+      "platform": "macOS (Apple Silicon / Intel)",
+      "status": "Not Supported (No Native Build)",
+      "method": "No macOS release on Game Jolt or itch.io",
+      "notes": "UE5 DirectX/Vulkan translation layers on macOS frequently hit RenderThread timeout crashes."
+    },
+    {
+      "slug": "switch-3ds",
+      "platform": "Nintendo Switch & Nintendo 3DS",
+      "status": "Not Supported",
+      "method": "Impossible via GBA VC or console homebrew",
+      "notes": "Compiled for Windows x64 Unreal Engine 5, not ARM/GBA ROM architecture."
+    },
+    {
+      "slug": "gba-joiplay",
+      "platform": "GBA Emulators (mGBA / Delta) & JoiPlay",
+      "status": "Not Supported",
+      "method": "Cannot load .exe UE5 projects",
+      "notes": "Gamma Emerald is not a .gba ROM hack and not an RPG Maker XP game, so Delta, mGBA, VisualBoyAdvance, and JoiPlay cannot run it."
+    }
+  ],
+  "system_reqs": [
+    {"spec": "Operating System", "minimum": "Windows 10 (64-bit)", "recommended": "Windows 10 / 11 (64-bit)"},
+    {"spec": "Memory (RAM)", "minimum": "8 GB RAM", "recommended": "16 GB RAM"},
+    {"spec": "Graphics (GPU)", "minimum": "GTX 1060 / RX 580 class (DX11/DX12)", "recommended": "GTX 1060 / RX 580 or better"},
+    {"spec": "Storage", "minimum": "5 GB free space (~1.3–1.35 GB archive)", "recommended": "5 GB+ on SSD for faster async route loading"},
+    {"spec": "First Boot Time", "minimum": "Several minutes (UE5 shader compilation)", "recommended": "Do not close black screen during initial boot"}
+  ],
+  "controls": [
+    {"action": "Move", "keyboard": "W / A / S / D", "controller": "Left Stick / D-Pad"},
+    {"action": "Interact / Confirm", "keyboard": "Space / Enter", "controller": "A (Bottom Face Button)"},
+    {"action": "Cancel / Back", "keyboard": "Tab / Escape", "controller": "B (Right Face Button)"},
+    {"action": "Open Menu", "keyboard": "Escape / Tab", "controller": "Start"},
+    {"action": "Run", "keyboard": "Left Shift", "controller": "Hold B"},
+    {"action": "Fish", "keyboard": "F", "controller": "X (Left Face Button)"},
+    {"action": "Menu Next / Previous", "keyboard": "Q / E", "controller": "Left / Right Shoulder (LB / RB)"},
+    {"action": "Register / Bike", "keyboard": "R", "controller": "Select"}
+  ],
+  "fixes": [
+    {
+      "slug": "pure-virtual-function",
+      "symptom": "LowLevelFatalError / Pure virtual function being called (Line 439) on launch or New Game",
+      "cause": "Unreal Engine 5 shader/buffer initialization conflict (first widely documented in the June 2025 Demo build) or non-English Windows IME input",
+      "fix": "Community-reported workaround (originated in the June 2025 Demo; verify on current EA): open title-screen Options and set Shadow Quality and Texture Buffer to Low before starting or loading a save, switch Windows keyboard input to English, and if a Windows folder-permission crash persists on a protected path, move the game out of Program Files rather than routinely running as Administrator."
+    },
+    {
+      "slug": "black-screen-startup",
+      "symptom": "Black screen or frozen window on first launch",
+      "cause": "Official known behavior: first-time Unreal Engine 5 shader compilation caching",
+      "fix": "Wait several full minutes without clicking or force-closing the window. Closing early can interrupt shader initialization; subsequent launches load noticeably faster."
+    },
+    {
+      "slug": "cutscene-freeze",
+      "symptom": "Freeze or crash leaving the moving truck or entering Littleroot interiors",
+      "cause": "Community-reported heavy lighting/shadow pass stalling on lower-VRAM GPUs",
+      "fix": "Relaunch the game and try pressing F5 on the title screen (community-reported graphics toggle) before loading your save or starting a New Game."
+    },
+    {
+      "slug": "controller-ui-lock",
+      "symptom": "Controller stops responding, only A button works, or menus lock up",
+      "cause": "Official known issue: switching between controller, keyboard, and mouse clogs the UE5 UI system",
+      "fix": "Restart the game and follow UndreamedPanic's strong recommendation to commit to a single peripheral per session (controller only OR keyboard only). On Steam Deck, use one Gamepad layout and avoid touching the trackpad/mouse."
+    },
+    {
+      "slug": "save-missing-or-update",
+      "symptom": "Progress missing after updating or lost after a crash",
+      "cause": "Official reminder to save often; no background autosave and local Saved folders are separate from fresh archives",
+      "fix": "Save manually via the in-game menu (Escape/Tab/Start) every 15–20 minutes. Before extracting a newer EA build, back up both C:\\Users\\<YourUsername>\\AppData\\Local\\PokemonEmerald\\Saved and the install folder's Saved/Logs/ directory."
+    },
+    {
+      "slug": "render-thread-timeout",
+      "symptom": "Slow async route loading or battle hitches (swapping, XP, attacking)",
+      "cause": "Official known issue on lower-RAM or slower-storage systems",
+      "fix": "Update GPU drivers, close browser tabs and background apps to free RAM (16 GB recommended), move the extracted game folder to an SSD, and keep resolution at 1280×720."
+    },
+    {
+      "slug": "settings-not-saving",
+      "symptom": "Zoomed-in screen or Options resetting on handhelds / high-DPI monitors",
+      "cause": "Community-reported display scaling mismatch on handhelds or Windows DPI scaling",
+      "fix": "Adjust resolution (e.g., 1280×720) directly from the title-screen Options menu before loading a save, and set high-DPI scaling override to Application in Windows Compatibility settings if menus clip off-screen."
+    }
+  ],
+  "secrets": [
+    {
+      "slug": "mysterious-flower",
+      "name": "Mysterious Flower (Guaranteed Shiny)",
+      "type": "Community-Reported Key Item",
+      "location": "Devon Corp, Rustboro City (President's Office)",
+      "requirement": "Defeat Gym 1 (Roxanne) and rescue Wingull in the cave (community-reported EA route)",
+      "icon": "/assets/pokemon-gamma-emerald/thumbs/thumb-hm.webp",
+      "summary": "Community Early Access guides report that choosing Mysterious Flower instead of Devon Dividends cash grants a single-use guaranteed Shiny item—save manually before triggering it."
+    },
+    {
+      "slug": "mew-shiny-hunt",
+      "name": "Mew & Shiny Mew Hunt",
+      "type": "Community-Reported Mythical Hunt",
+      "location": "Special Early Access overworld encounter mechanics",
+      "requirement": "Community shiny-hunt clips recommend Repels and extra Poké Balls before resetting",
+      "icon": "/assets/pokemon-survivors/icons/p-151.webp",
+      "summary": "Early Access shiny-hunting clips show players hunting Mew and restarting the PC client to reset encounters, since classic GBA button-combo soft resets do not exist in UE5."
+    },
+    {
+      "slug": "ralts-route-102",
+      "name": "Ralts Early Psychic Catch",
+      "type": "Rare Wild Spawn",
+      "location": "Route 102 tall grass (between Oldale Town and Petalburg City)",
+      "requirement": "Available once you receive Poké Balls after helping Professor Birch",
+      "icon": "/assets/pokemon-survivors/icons/p-280.webp",
+      "summary": "Ralts is integrated into Early Access as a rare early-route catch (exact EA encounter percentage is not officially published). Adding it early gives a clean Psychic answer for Brawly."
+    },
+    {
+      "slug": "automatic-hms-cut",
+      "name": "Automatic HMs (Cut & Rock Smash)",
+      "type": "Official Exploration QoL",
+      "location": "Cutter's House (Rustboro City) & Mauville City progression",
+      "requirement": "Obtain the HM item during Early Access progression",
+      "icon": "/assets/pokemon-gamma-emerald/thumbs/thumb-secrets.webp",
+      "summary": "Official EA feature: you do not need to teach HMs to party move slots. Once obtained, interact directly with trees, rocks, or boulders and your party clears them automatically."
+    },
+    {
+      "slug": "daycare-berries",
+      "name": "Full Daycare Breeding & 8-Hour Berries",
+      "type": "Official Overworld Systems",
+      "location": "Route 117 Daycare (west of Mauville City) & Berry soil patches",
+      "requirement": "Reach Mauville / Route 117 for Daycare; Berries track real-world clock",
+      "icon": "/assets/pokemon-gamma-emerald/thumbs/thumb-beginner.webp",
+      "summary": "Official EA systems: Daycare egg breeding is fully implemented, and planted Berries grow on an 8-hour real-world clock."
+    },
+    {
+      "slug": "post-ea-rematch-p2p",
+      "name": "2F Trainer Rematches (3 Badges) & P2P Trading",
+      "type": "Official Multiplayer & Post-EA",
+      "location": "2nd Floor of any Pokémon Center (Rematch Counter) & built-in P2P Trading",
+      "requirement": "Rematches require Stone, Knuckle, and Dynamo Badges; P2P Trading has no 3-Badge gate listed",
+      "icon": "/assets/pokemon-gamma-emerald/thumbs/thumb-codes.webp",
+      "summary": "Official EA features: earning all 3 Early Access Badges unlocks 2nd-floor Pokémon Center Trainer Rematches, while built-in peer-to-peer (P2P) trading lets friends trade and shiny hunt together."
+    }
+  ],
+  "starters": [
+    {
+      "slug": "mudkip",
+      "name": "Mudkip → Marshtomp",
+      "types": "Water / Ground",
+      "rank": "S (Best EA Pick)",
+      "roxanne": "Dominant (Water)",
+      "brawly": "Solid Neutral",
+      "wattson": "Dominant (Electric Immune)",
+      "icon": "/assets/pokemon-survivors/icons/p-258.webp",
+      "evo_icon": "/assets/pokemon-survivors/icons/p-260.webp",
+      "why": "Evolving Mudkip into Marshtomp at Lv. 16 gives you Ground typing before Mauville, sweeping Gym 1 (Roxanne) with Water moves and walling Gym 3 (Wattson) with Electric immunity."
+    },
+    {
+      "slug": "treecko",
+      "name": "Treecko → Grovyle",
+      "types": "Grass",
+      "rank": "A (Fast & Smooth)",
+      "roxanne": "Dominant (Grass)",
+      "brawly": "Neutral",
+      "wattson": "Good (Resists Electric)",
+      "icon": "/assets/pokemon-survivors/icons/p-252.webp",
+      "evo_icon": "/assets/pokemon-survivors/icons/p-254.webp",
+      "why": "Breezes past Roxanne and resists Wattson's Electric moves; pair with Ralts or Wingull for Brawly and a Ground type like Geodude for Wattson's Magneton."
+    },
+    {
+      "slug": "torchic",
+      "name": "Torchic → Combusken",
+      "types": "Fire / Fighting",
+      "rank": "A (High Offense)",
+      "roxanne": "Needs Lv. 16 Double Kick",
+      "brawly": "Good (Peck Coverage)",
+      "wattson": "Strong vs Magneton",
+      "icon": "/assets/pokemon-survivors/icons/p-255.webp",
+      "evo_icon": "/assets/pokemon-survivors/icons/p-257.webp",
+      "why": "Slowest start into Roxanne unless evolved to Combusken at Lv. 16 for Double Kick, but Combusken's Fighting STAB hits Magneton hard at Mauville."
+    }
+  ],
+  "gyms": [
+    {
+      "num": 1,
+      "leader": "Roxanne",
+      "city": "Rustboro City",
+      "badge": "Stone Badge",
+      "type": "Rock",
+      "ace_icon": "/assets/pokemon-platinum/icons/nosepass.webp",
+      "counters": "Mudkip, Treecko, Shroomish (Petalburg Woods), or Combusken Lv. 16",
+      "note": "First Early Access Badge; opens Rustboro story progression including Devon Corp."
+    },
+    {
+      "num": 2,
+      "leader": "Brawly",
+      "city": "Dewford Town",
+      "badge": "Knuckle Badge",
+      "type": "Fighting",
+      "ace_icon": "/assets/pokemon-survivors/icons/p-280.webp",
+      "counters": "Ralts (Route 102), Abra (Granite Cave), Wingull (Route 103/104), or Taillow (Route 116)",
+      "note": "Gen 6 Physical/Special split rules let special Psychic and Flying moves cut through Brawly's Fighting team."
+    },
+    {
+      "num": 3,
+      "leader": "Wattson",
+      "city": "Mauville City",
+      "badge": "Dynamo Badge",
+      "type": "Electric",
+      "ace_icon": "/assets/pokemon-survivors/icons/p-310.webp",
+      "counters": "Marshtomp (Water/Ground), Geodude (Granite Cave), Combusken (Fire/Fighting), or Shroomish",
+      "note": "Final Gym in Early Access Part 1. Holding all 3 Badges unlocks Pokémon Center 2nd-floor Trainer Rematches; roads past Mauville are currently roadblocked."
+    }
+  ],
+  "early_team_picks": [
+    {
+      "slug": "mudkip",
+      "name": "Mudkip (Marshtomp)",
+      "types": "Water / Ground",
+      "location": "Starter (Route 101)",
+      "best_vs": "Roxanne & Wattson",
+      "role": "Core Carry",
+      "icon": "/assets/pokemon-survivors/icons/p-258.webp",
+      "note": "Highest-value Early Access carry; beats 2 of 3 available Gyms once evolved to Marshtomp."
+    },
+    {
+      "slug": "ralts",
+      "name": "Ralts (Kirlia / Gardevoir)",
+      "types": "Psychic / Fairy",
+      "location": "Route 102 (rare tall grass)",
+      "best_vs": "Brawly",
+      "role": "Special Sweeper",
+      "icon": "/assets/pokemon-survivors/icons/p-280.webp",
+      "note": "Worth searching Route 102 for; shuts down Brawly and remains strong through Mauville Rematches."
+    },
+    {
+      "slug": "shroomish",
+      "name": "Shroomish",
+      "types": "Grass (→ Grass/Fighting)",
+      "location": "Petalburg Woods",
+      "best_vs": "Roxanne & Wattson",
+      "role": "Status & Physical",
+      "icon": "/assets/pokemon-survivors/icons/p-285.webp",
+      "note": "Reliable backup if you picked Torchic; Leech Seed and Grass STAB cruise past Roxanne."
+    },
+    {
+      "slug": "geodude",
+      "name": "Geodude",
+      "types": "Rock / Ground",
+      "location": "Granite Cave (Dewford)",
+      "best_vs": "Wattson",
+      "role": "Electric Wall",
+      "icon": "/assets/pokemon-survivors/icons/p-74.webp",
+      "note": "Go-to Ground wall for Treecko or Torchic runs heading into Wattson's Mauville Gym."
+    },
+    {
+      "slug": "wingull",
+      "name": "Wingull",
+      "types": "Water / Flying",
+      "location": "Routes 103 & 104",
+      "best_vs": "Roxanne & Brawly",
+      "role": "Dual Coverage",
+      "icon": "/assets/pokemon-platinum/icons/wingull.webp",
+      "note": "Easy early catch covering both Rock (Water Gun) and Fighting (Wing Attack) Gyms."
+    },
+    {
+      "slug": "abra",
+      "name": "Abra",
+      "types": "Psychic",
+      "location": "Granite Cave (Dewford)",
+      "best_vs": "Brawly",
+      "role": "Fast Special",
+      "icon": "/assets/pokemon-survivors/icons/p-63.webp",
+      "note": "Alternative to Ralts if you skipped the Route 102 hunt; pairs well with P2P Trading for Alakazam."
+    },
+    {
+      "slug": "aron",
+      "name": "Aron",
+      "types": "Steel / Rock",
+      "location": "Granite Cave (Dewford)",
+      "best_vs": "General Tank",
+      "role": "Physical Wall",
+      "icon": "/assets/pokemon-survivors/icons/p-304.webp",
+      "note": "Resists Normal, Flying, and Rock trainer routes around Slateport and Mauville."
+    },
+    {
+      "slug": "magnemite",
+      "name": "Shiny Magnemite (Reported Gift)",
+      "types": "Electric / Steel",
+      "location": "Reported Mystery Gift ZAPPY (verify at 2F)",
+      "best_vs": "Rematches & Water Routes",
+      "role": "Special Wallbreaker",
+      "icon": "/assets/pokemon-survivors/icons/p-81.webp",
+      "note": "If the community-reported ZAPPY Mystery Gift still claims on your build, Steel/Electric typing dominates coastal routes."
+    },
+    {
+      "slug": "treecko",
+      "name": "Treecko (Grovyle)",
+      "types": "Grass",
+      "location": "Starter (Route 101)",
+      "best_vs": "Roxanne",
+      "role": "Fast Striker",
+      "icon": "/assets/pokemon-survivors/icons/p-252.webp",
+      "note": "Fastest starter with strong Gen 6 physical Leaf Blade scaling."
+    },
+    {
+      "slug": "torchic",
+      "name": "Torchic (Combusken)",
+      "types": "Fire / Fighting",
+      "location": "Starter (Route 101)",
+      "best_vs": "Wattson (Magneton)",
+      "role": "Mixed Breaker",
+      "icon": "/assets/pokemon-survivors/icons/p-255.webp",
+      "note": "High offense after Lv. 16 evolution; melts Steel types in Mauville."
+    }
+  ]
+}

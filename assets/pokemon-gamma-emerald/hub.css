@@ -1,0 +1,477 @@
+/* Pokémon Gamma Emerald Hub Layout: Edge-to-edge UE5 Forest Canopy Hero + Overlapping Atlas Strip (02 §2.1 v3.48) */
+
+body.pge-hub main#main {
+  max-width: none;
+  padding: 0 0 48px;
+  margin: 0;
+}
+
+/* Edge-to-edge Full-bleed Canopy Hero */
+.pge-hero {
+  position: relative;
+  background: var(--pge-forest-950);
+  color: #f7f5ec;
+  overflow: hidden;
+  border-bottom: 4px solid var(--pge-gold-500);
+}
+
+.pge-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.pge-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% center;
+  display: block;
+  opacity: 0.56;
+}
+
+.pge-hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(10, 31, 23, 0.96) 0%,
+    rgba(10, 31, 23, 0.88) 46%,
+    rgba(10, 31, 23, 0.34) 100%
+  );
+}
+
+.pge-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px 20px 68px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.85fr);
+  gap: 28px;
+  align-items: end;
+}
+
+.pge-eyebrow {
+  display: inline-block;
+  font-family: "Pixelify Sans", system-ui, sans-serif;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(244, 198, 92, 0.18);
+  color: var(--pge-gold-300);
+  border: 1px solid rgba(244, 198, 92, 0.55);
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin: 0 0 12px;
+}
+
+.pge-hero h1 {
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+  line-height: 1.12;
+  margin: 0 0 12px;
+  color: #ffffff;
+}
+
+.pge-hero-sub {
+  font-size: 1.04rem;
+  line-height: 1.55;
+  color: #e4efe8;
+  max-width: 58ch;
+  margin: 0 0 16px;
+}
+
+.pge-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #d6e7dd;
+  margin: 0 0 18px;
+}
+
+.pge-status-strip span {
+  white-space: nowrap;
+}
+
+.pge-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pge-btn-primary,
+.pge-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pge-btn-primary {
+  background: var(--pge-gold-300);
+  color: var(--pge-forest-950);
+  border: 2px solid var(--pge-gold-300);
+}
+
+.pge-btn-primary:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--pge-forest-950);
+}
+
+.pge-btn-secondary {
+  background: rgba(10, 31, 23, 0.72);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+}
+
+.pge-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+/* Live Snapshot Card inside Hero Right Column */
+.pge-hero-snapshot {
+  background: rgba(10, 31, 23, 0.88);
+  border: 1.5px solid rgba(244, 198, 92, 0.55);
+  border-radius: 12px;
+  padding: 16px 18px;
+  backdrop-filter: blur(4px);
+}
+
+.pge-hero-snapshot-title {
+  font-family: "Pixelify Sans", system-ui, sans-serif;
+  font-size: 0.92rem;
+  color: var(--pge-gold-300);
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.pge-snapshot-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.pge-snapshot-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 6px;
+}
+
+.pge-snapshot-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.pge-snapshot-list strong {
+  color: #ffffff;
+}
+
+.pge-snapshot-list span {
+  color: #d6e7dd;
+  text-align: right;
+}
+
+.pge-hero-snapshot a {
+  color: var(--pge-gold-300);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.pge-hero-snapshot a:hover {
+  color: #ffffff;
+}
+
+/* Overlapping Asymmetric Task Ribbon (breaks uniform 3x2 box) */
+.pge-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.pge-entries-band {
+  position: relative;
+  z-index: 5;
+  margin-top: -38px;
+  margin-bottom: 34px;
+}
+
+.pge-entries-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pge-entry-card {
+  grid-column: span 3;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--pge-surface);
+  border: 1.5px solid var(--pge-line);
+  border-top: 4px solid var(--pge-emerald-600);
+  border-radius: 10px;
+  padding: 14px;
+  text-decoration: none;
+  color: var(--pge-ink);
+  box-shadow: 0 8px 20px rgba(10, 31, 23, 0.1);
+  min-width: 0;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.pge-entry-card.featured {
+  grid-column: span 6;
+  border-top-color: var(--pge-gold-500);
+  background: #ffffff;
+  gap: 14px;
+  padding: 16px;
+}
+
+.pge-entry-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--pge-emerald-700);
+}
+
+.pge-entry-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--pge-line);
+  flex-shrink: 0;
+}
+
+.pge-entry-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pge-entry-kicker {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pge-emerald-700);
+  margin-bottom: 2px;
+}
+
+.pge-entry-card.featured .pge-entry-kicker {
+  color: #8a5600;
+}
+
+.pge-entry-title {
+  display: block;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.06rem;
+  line-height: 1.25;
+  color: var(--pge-forest-950);
+  margin-bottom: 4px;
+}
+
+.pge-entry-desc {
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--pge-muted);
+}
+
+/* Hub Content Bands */
+.hub-band {
+  margin: 0 0 36px;
+}
+
+.hub-band h2 {
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.35rem, 2.3vw, 1.7rem);
+  color: var(--pge-forest-900);
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--pge-gold-500);
+}
+
+/* Dual Preview Strip: Active Codes + EA 3 Gyms */
+.preview-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.preview-panel {
+  background: var(--pge-surface);
+  border: 1px solid var(--pge-line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  min-width: 0;
+}
+
+.preview-panel h3 {
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  margin: 0 0 10px;
+  color: var(--pge-forest-950);
+}
+
+.preview-mini-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.preview-mini-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border: 1px solid var(--pge-line);
+  border-radius: 8px;
+}
+
+.preview-mini-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.preview-action {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--pge-emerald-700);
+  text-decoration: none;
+}
+
+.preview-action:hover {
+  text-decoration: underline;
+}
+
+/* Updates List */
+.updates-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.updates-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  background: var(--pge-surface);
+  border: 1px solid var(--pge-line);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.updates-date {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--pge-forest-900);
+  background: var(--pge-gold-100);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+@media (max-width: 960px) {
+  .pge-hero-inner {
+    grid-template-columns: 1fr;
+    padding: 28px 18px 54px;
+  }
+  .pge-entry-card,
+  .pge-entry-card.featured {
+    grid-column: span 6;
+  }
+  .preview-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .pge-container {
+    padding: 0 14px;
+  }
+  .pge-hero-inner {
+    padding: 18px 14px 34px;
+    gap: 14px;
+  }
+  .pge-eyebrow {
+    font-size: 0.76rem;
+    padding: 3px 9px;
+    margin-bottom: 8px;
+  }
+  .pge-hero h1 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+  }
+  .pge-hero-sub {
+    font-size: 0.92rem;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+  .pge-status-strip {
+    font-size: 0.8rem;
+    gap: 4px 8px;
+    margin-bottom: 12px;
+  }
+  .pge-hero-snapshot {
+    display: none;
+  }
+  .pge-hero-bg::after {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 31, 23, 0.86) 0%,
+      rgba(10, 31, 23, 0.94) 100%
+    );
+  }
+  .pge-entries-band {
+    margin-top: -18px;
+  }
+  .pge-entries-grid {
+    grid-template-columns: 1fr;
+  }
+  .pge-entry-card,
+  .pge-entry-card.featured {
+    grid-column: span 1;
+  }
+  .pge-hero-cta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pge-btn-primary,
+  .pge-btn-secondary {
+    font-size: 0.86rem;
+    padding: 8px 10px;
+  }
+}
