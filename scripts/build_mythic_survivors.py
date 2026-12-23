@@ -137,11 +137,14 @@ def filter_codes(payload, as_of_dt):
     active.sort(key=lambda x: x["added"], reverse=True)
     expired.sort(key=lambda x: x["added"], reverse=True)
     disputed_count = sum(1 for c in active if c.get("disputed"))
+    creator_count = sum(1 for c in active if c.get("category") == "creator")
+    official_count = len(active) - creator_count
     payload_rev = payload.get("review_by")
     payload_overdue = bool(payload_rev and as_of_date > datetime.date.fromisoformat(payload_rev))
     needs_review = payload_overdue or any(c["overdue_review"] for c in active)
     return {
         "updated": payload["updated"],
+        "as_of_date": as_of_date.isoformat(),
         "patch": payload.get("patch", "1.1.6"),
         "review_by": payload.get("review_by", ""),
         "portal_url": payload.get("portal_url", REDEEM),
@@ -149,6 +152,8 @@ def filter_codes(payload, as_of_dt):
         "active": active,
         "expired": expired,
         "disputed_count": disputed_count,
+        "creator_count": creator_count,
+        "official_count": official_count,
         "needs_review": needs_review,
         "latest_code": active[0]["code"] if active else None,
     }
@@ -285,14 +290,15 @@ def discovery_summary(data, st):
     n_active = len(st["active"])
     n_cls = len(data["classes"])
     n_weap = len(data["weapons"])
+    status_date = st["as_of_date"]
     if n_active == 0:
-        code_part = f"0 active gift codes on record as of {st['updated']}"
+        code_part = f"0 active gift codes on record as of {status_date}"
     else:
         disp = f" ({st['disputed_count']} creator-shared, verify in-game)" if st["disputed_count"] else ""
         code_part = f"{n_active} tracked gift code{'' if n_active == 1 else 's'}{disp}"
     return (
         f"Pixery v{data['wiki_version']} guide hub covering all {n_cls} classes, {n_weap} weapons, "
-        f"runes & Forge Lv.1-25, and {code_part}."
+        f"runes & Forge Lv.1-{len(data['forge_levels'])}, and {code_part}."
     )
 
 
@@ -334,10 +340,11 @@ def build_home(data, pages_cfg, st):
         for c in data["classes"]
     )
 
+    status_date = st["as_of_date"]
     if n_active == 0:
         code_teaser_html = (
             f'<a class="ms-code-teaser" href="{BASE}codes/">'
-            f'<span><strong>0 active gift codes on record as of {escape(st["updated"])}</strong> &middot; Use official redeem portal</span>'
+            f'<span><strong>0 active gift codes on record as of {escape(status_date)}</strong> &middot; Use official redeem portal</span>'
             '<span>Check &rarr;</span></a>'
         )
     else:
@@ -384,9 +391,9 @@ def build_home(data, pages_cfg, st):
 
     updates_html = "".join(
         f'<article class="ms-update-card"><div class="ms-update-meta"><span class="ver-pill">{escape(u["version"])}</span><span>{escape(u["date"])}</span></div>'
-        f'<h3>{escape(u["title"])}</h3><p>{escape(u["summary"])}</p>'
+        f'<h3>{escape(f"{n_cls} Classes, {n_weap} Weapons, {n_sets} Armor Sets & Forge Lv.{n_forge} Tables Verified" if idx == 0 else u["title"])}</h3><p>{escape(u["summary"])}</p>'
         f'<a href="{escape(u["href"])}">Open guide &rarr;</a></article>'
-        for u in data["latest_updates"]
+        for idx, u in enumerate(data["latest_updates"])
     )
 
     unlock_rows = "".join(
@@ -403,7 +410,7 @@ def build_home(data, pages_cfg, st):
         ),
         (
             "Where do you redeem Mythic Survivors gift codes?",
-            f"Copy your Player ID from your in-game Avatar -> Player Info menu, then enter your ID and code on Pixery's official portal at redeem.mythicsurvivors.games. Rewards arrive in your in-game mailbox. As of {st['updated']}, {n_active} tracked code{'' if n_active == 1 else 's'} {'is' if n_active == 1 else 'are'} listed for verification.",
+            f"Copy your Player ID from your in-game Avatar -> Player Info menu, then enter your ID and code on Pixery's official portal at redeem.mythicsurvivors.games. Rewards arrive in your in-game mailbox. As of {status_date}, {n_active} tracked code{'' if n_active == 1 else 's'} {'is' if n_active == 1 else 'are'} listed for verification.",
             f"{BASE}codes/",
             "Check Gift Codes & Redeem steps",
         ),
@@ -446,8 +453,8 @@ def build_home(data, pages_cfg, st):
         f'        <a class="btn-secondary" href="{BASE}tier-list/">All {n_weap} Weapons Tier List</a>\n'
         "      </div>\n"
         "    </div>\n"
-        '    <aside class="ms-snapshot-panel ms-preview" aria-label="All 6 Mythic Survivors classes and code status">\n'
-        '      <p class="ms-snapshot-title">Jump to Any Class Build (Lv.1-100)</p>\n'
+        '    <aside class="ms-snapshot-panel ms-preview" aria-label="All Mythic Survivors classes and code status">\n'
+        f'      <p class="ms-snapshot-title">Jump to Any Class Build ({n_cls} Classes)</p>\n'
         f'      <div class="ms-roster-mini">{roster_chips}</div>\n'
         f'      {code_teaser_html}\n'
         "    </aside>\n"
@@ -517,7 +524,10 @@ def build_codes(data, st):
     n_active = len(st["active"])
     n_expired = len(st["expired"])
     n_disp = st["disputed_count"]
+    n_creator = st["creator_count"]
+    n_official = st["official_count"]
     upd = st["updated"]
+    status_date = st["as_of_date"]
 
     review_banner = (
         f'<div class="notice-box"><strong>Manual verification due:</strong> This code list passed its {escape(st["review_by"])} review window. Confirm availability directly on the official portal below before claiming.</div>'
@@ -527,22 +537,39 @@ def build_codes(data, st):
 
     if n_active == 0:
         answer_html = (
-            f"<p><strong>0 active codes on record as of {escape(upd)}.</strong> No active promotional gift codes are on record for Pixery's Mythic Survivors right now. "
+            f"<p><strong>0 active codes on record as of {escape(status_date)}.</strong> No active promotional gift codes are on record for Pixery's Mythic Survivors right now. "
             f"When Pixery drops event or creator codes, claim them with your Player ID at {external(st['portal_url'], 'redeem.mythicsurvivors.games')}.</p>"
         )
-        desc = f"0 active Mythic Survivors gift codes on record as of {upd}. Official redeem.mythicsurvivors.games portal steps, Player ID guide, and fake code checks."
+        desc = f"0 active Mythic Survivors gift codes on record as of {status_date}. Official redeem.mythicsurvivors.games portal steps, Player ID guide, and fake code checks."
         table_html = (
             '<div class="notice-box"><strong>No active promotional gift codes are on record</strong> as of '
-            f'{escape(upd)}. Watch Pixery\'s official Discord announcements and Winter Festival / update notices for new drops.</div>'
+            f'{escape(status_date)}. Watch Pixery\'s official Discord announcements and Winter Festival / update notices for new drops.</div>'
+        )
+        faq_active_answer = (
+            f"There are 0 active gift codes on record as of {status_date}. Pixery does not keep permanent starter codes online; check official Discord announcements for limited drops."
         )
     else:
         disp_note = f" ({n_disp} creator-shared; verify in-game)" if n_disp else ""
         answer_html = (
-            f"<p><strong>{n_active} tracked code{'' if n_active == 1 else 's'}{escape(disp_note)} as of {escape(upd)}.</strong> "
+            f"<p><strong>{n_active} tracked code{'' if n_active == 1 else 's'}{escape(disp_note)} as of {escape(status_date)}.</strong> "
             f"Pixery distributes Mythic Survivors gift codes sparingly through creator promotions and seasonal events rather than permanent global lists. "
             f"Redeem any code with your Player ID at the official portal ({external(st['portal_url'], 'redeem.mythicsurvivors.games')}) and claim rewards from your in-game mailbox.</p>"
         )
-        desc = f"Mythic Survivors gift codes ({upd}): {n_active} tracked code, official redeem.mythicsurvivors.games steps, Player ID instructions, and fake code checks."
+        desc = f"Mythic Survivors gift codes ({status_date}): {n_active} tracked code{'' if n_active == 1 else 's'}, official redeem.mythicsurvivors.games steps, Player ID guide, and fake code checks."
+        if n_official > 0 and n_creator > 0:
+            faq_active_answer = (
+                f"As of {status_date}, {n_active} codes are tracked ({n_official} event/official code{'' if n_official == 1 else 's'} and {n_creator} creator-shared code{'' if n_creator == 1 else 's'}; latest: {st['latest_code']}). "
+                "Creator codes lack official expiry timestamps and community notes cite a Chapter 5 claim threshold, so verify availability on redeem.mythicsurvivors.games."
+            )
+        elif n_creator == n_active:
+            faq_active_answer = (
+                f"As of {status_date}, {n_active} creator-shared code{'' if n_active == 1 else 's'} ({st['latest_code']}) {'is' if n_active == 1 else 'are'} tracked for Mythic Survivors. "
+                "Because Pixery does not publish official expiry timestamps for creator codes and community notes cite a Chapter 5 claim threshold, verify availability directly on redeem.mythicsurvivors.games."
+            )
+        else:
+            faq_active_answer = (
+                f"As of {status_date}, {n_active} event/promotional code{'' if n_active == 1 else 's'} (latest: {st['latest_code']}) {'is' if n_active == 1 else 'are'} tracked for Mythic Survivors. Claim each code once per account on redeem.mythicsurvivors.games."
+            )
         rows = []
         for c in st["active"]:
             status_lbl = '<span class="badge badge-warn">Verify in-game</span>' if c.get("disputed") else '<span class="badge badge-ok">Tracked</span>'
@@ -575,11 +602,7 @@ def build_codes(data, st):
     faqs = [
         (
             "Are there active Mythic Survivors gift codes right now?",
-            (
-                f"There are 0 active gift codes on record as of {upd}. Pixery does not keep permanent starter codes online; check official Discord announcements for limited drops."
-                if n_active == 0
-                else f"As of {upd}, {n_active} creator-shared code ({st['latest_code']}) is tracked for Mythic Survivors. Because Pixery does not publish fixed expiry timestamps for creator codes, test it on redeem.mythicsurvivors.games after reaching Chapter 5."
-            ),
+            faq_active_answer,
             "",
             "",
         ),
@@ -731,6 +754,14 @@ def build_tier_list(data):
         ),
     ]
 
+    class_counts = {}
+    for w in weapons:
+        class_counts[w["class"]] = class_counts.get(w["class"], 0) + 1
+    class_filter_opts = f'<option value="all">All {n_cls} Classes</option>' + "".join(
+        f'<option value="{escape(c["name"])}">{escape(c["name"])} ({class_counts.get(c["name"], 0)})</option>'
+        for c in classes
+    )
+
     s_classes = [c for c in classes if c["tier_overall"] == "S"]
     a_classes = [c for c in classes if c["tier_overall"] in ("A+", "A")]
     splus_weaps = [w for w in weapons if w["tier"] == "S+"]
@@ -742,7 +773,7 @@ def build_tier_list(data):
         '<div class="tier-slot"><strong>A+ / A Specialist Classes</strong><div class="tier-slot-icons">'
         + "".join(f'<span class="item-cell">{img_tag(c["icon"], c["name"] + " A-tier badge", cls="class-icon-sm")}<span>{escape(c["name"])} ({escape(c["tier_overall"])})</span></span>' for c in a_classes)
         + '</div></div>'
-        '<div class="tier-slot"><strong>S+ Ascended Weapons (6)</strong><div class="tier-slot-icons">'
+        f'<div class="tier-slot"><strong>S+ Ascended Weapons ({len(splus_weaps)})</strong><div class="tier-slot-icons">'
         + "".join(f'<span class="item-cell">{img_tag(w["icon"], w["name"] + " S+ icon", cls="item-icon")}<span>{escape(w["name"])}</span></span>' for w in splus_weaps[:3])
         + '</div></div></div>'
     )
@@ -769,7 +800,7 @@ def build_tier_list(data):
         '    <p class="prose-col">All S-Tier and Ascended weapons share Rare <strong>+40% Damage</strong> and Epic <strong>+60% Damage</strong> before scaling their signature procs through Exalted Divine. Standard chapter weapons cap out at generic True Divine (+5% Final Damage) and Exalted Divine (+5% Final Max HP) passives.</p>\n'
         '    <div class="tool-panel">\n'
         '      <div class="filter-controls">\n'
-        '        <label>Class <select id="filter-weapon-class"><option value="all">All 6 Classes</option><option value="Warlord">Warlord (7)</option><option value="Vanguard">Vanguard (7)</option><option value="Ranger">Ranger (7)</option><option value="Arcanist">Arcanist (7)</option><option value="Reaver">Reaver (2)</option><option value="Druid">Druid (2)</option></select></label>\n'
+        f'        <label>Class <select id="filter-weapon-class">{class_filter_opts}</select></label>\n'
         '        <label>Weapon Grade <select id="filter-weapon-grade"><option value="all">All Grades</option><option value="Ascended">Ascended (S+)</option><option value="S-Tier">S-Tier Challenge / Event</option><option value="Standard">Standard Drops</option></select></label>\n'
         '        <label>Search Weapon / Effect <input type="search" id="filter-weapon-search" placeholder="e.g. Excalibur, wyrm, chain..."></label>\n'
         '      </div>\n'
@@ -1027,7 +1058,7 @@ def build_runes_forge(data):
     faqs = [
         (
             "How do you get runes in Mythic Survivors?",
-            "Runes drop whenever you salvage Epic or higher equipment, including items crafted in the Forge (with Auto-salvage enabled). Drop chance rises from 0.2% on standard Epic gear (0.5% S-Tier) up to 40%/75% on True Divine and 100% on Exalted Divine or Ascended Divine gear.",
+            "Runes have a chance to drop when you salvage Epic or higher equipment, including items crafted in the Forge (with Auto-salvage enabled). Drop odds scale from 0.2% on standard Epic gear (0.5% S-Tier) up to 40%/75% on True Divine and 100% on Exalted Divine or Ascended Divine gear.",
             "",
             "",
         ),
@@ -1045,7 +1076,7 @@ def build_runes_forge(data):
         ),
         (
             "Is it worth upgrading the Forge all the way to Level 25?",
-            "Yes. Every Forge level returns roughly 55-57 Epics worth of gear per 1,000 Embers, so upgrading does not waste Embers. Higher Forge levels dramatically raise your post-Chapter 35 Exalted Rune roll rate (from 0.01% at Lv.1 to 2.0% at Lv.25) and reduce bag clutter by crafting Legendary, Celestial, Ethereal, and Divine pieces directly.",
+            "Yes. Every Forge level returns roughly 55-57 Epics worth of gear per 1,000 Embers. Per-craft Exalted odds peak at Level 25 (2.0%, ~50 crafts / ~30,250 Embers before salvage returns); pure Ember efficiency peaks slightly earlier near Level 21 (~0.0349 vs ~0.0331 Exalted rolls per 1,000 Embers unrecycled), while Level 25 saves bag merges and offers the highest direct Divine craft chance (4%).",
             "",
             "",
         ),
@@ -1067,6 +1098,7 @@ def build_runes_forge(data):
         '    <p id="rune-drop-summary" class="muted-note"></p>\n'
         '    <div class="table-wrap"><table id="rune-values-table"><thead><tr><th>Rune Type</th><th>Group</th><th>Roll Weight</th><th>Selected Rank Range</th><th>Exalted Divine</th><th>Ascended Divine</th></tr></thead>'
         f'<tbody>{"".join(rune_rows)}</tbody></table></div>\n'
+        '    <p class="muted-note">Displayed roll weights reflect Pixery Wiki single-decimal rounding (sum = 99.4% across all 18 entries).</p>\n'
         f'    <script type="application/json" id="ms-drops-json">{drop_map_json}</script>\n'
         '  </div>\n'
         f'  {toc_bar([("rune-lookup", f"All {n_runes} Runes Lookup"), ("how-to-get", "Salvage Drop Rates"), ("exalted-runes", "Exalted Runes (Ch.40-45)"), ("forge-table", f"Forge Lv.1-{n_forge} Odds"), ("faq", "FAQ")])}\n'
@@ -1168,7 +1200,7 @@ def build_evolution(data):
         '      <li>Check subsequent level-up drafts for the ultimate. Reaching 5 stars makes the ultimate eligible in the pick pool rather than guaranteeing it on the very next roll.</li>\n'
         '      <li>If a base ability never appears, check whether it is restricted to a specific class or unlocks in a later chapter.</li>\n'
         '    </ol>\n'
-        '    <p>For example, <strong>Eclipse Pyre &rarr; Tempest Avatar</strong> is available across classes, while <strong>Arcane Cut &rarr; Dragon&rsquo;s Ashes</strong> is restricted to Vanguard. Ignore generic advice asking for passive catalysts and gold chests; rely on each ultimate&rsquo;s named base ability prerequisites. Permanent equipment merging is a separate out-of-run system.</p></div>\n'
+        '    <p>For example, <strong>Eclipse Pyre &rarr; Tempest Avatar</strong> is a single-ingredient evolution available across classes, while <strong>Arcane Cut + Kratos &rarr; Dragon&rsquo;s Ashes</strong> requires both base abilities maxed to 5 stars and is restricted to Vanguard (because Arcane Cut is Vanguard-only). Ignore generic advice asking for passive catalysts and gold chests; rely on each ultimate&rsquo;s named base ability prerequisites. Permanent equipment merging is a separate out-of-run system.</p></div>\n'
         "  </section>\n"
         '  <section id="report">\n'
         '    <h2>If the requirements appear satisfied</h2>\n'
@@ -1269,6 +1301,9 @@ def build_download_mod(data):
 def build_trust_and_404(data, email):
     n_cls = len(data["classes"])
     n_weap = len(data["weapons"])
+    n_sets = len(data["armor_sets"])
+    n_runes = len(data["runes"])
+    n_forge = len(data["forge_levels"])
 
     about_main = (
         '<div class="ms-wrap ms-guide">\n'
@@ -1280,7 +1315,7 @@ def build_trust_and_404(data, email):
         '  <div class="prose-col">\n'
         '    <p>This Mythic Survivors section is an independent, unofficial fan guide published by <strong>Megabonk.org</strong>. It is not affiliated with, sponsored by, or endorsed by Pixery Bilgi Teknolojileri.</p>\n'
         f'    <h2>How We Compile &amp; Update Data</h2>\n'
-        f'    <p>Class talents, {n_cls}-class Mastery bonuses, {n_weap} weapon rank effects, 7 armor sets, 18 rune roll ranges, Forge Level 1-25 odds, and evolution rules are cross-checked against Pixery&rsquo;s official Wiki (v{escape(data["wiki_version"])}), live Apple App Store / Google Play listings (v{escape(data["store_version"])}), and the official gift code portal ({external(REDEEM, "redeem.mythicsurvivors.games")}).</p>\n'
+        f'    <p>Class talents, {n_cls}-class Mastery bonuses, {n_weap} weapon rank effects, {n_sets} armor sets, {n_runes} rune roll ranges, Forge Level 1-{n_forge} odds, and evolution rules are cross-checked against Pixery&rsquo;s official Wiki (v{escape(data["wiki_version"])}), live Apple App Store / Google Play listings (v{escape(data["store_version"])}), and the official gift code portal ({external(REDEEM, "redeem.mythicsurvivors.games")}).</p>\n'
         '    <p>Gift code entries distinguish official expiry timestamps from unconfirmed creator codes and display review dates clearly. All interactive filters and calculators run locally in your browser without collecting personal data or game accounts.</p>\n'
         f'    <h2>Corrections &amp; Contact</h2>\n'
         f'    <p>Spotted a patch change, new code, or stat adjustment? Email <a href="mailto:{escape(email)}">{escape(email)}</a> or visit our <a href="{BASE}contact/">Contact page</a>.</p>\n'
@@ -1331,9 +1366,9 @@ def build_trust_and_404(data, email):
         '  <div class="card-grid-3">\n'
         f'    <div class="info-card"><h3><a href="{BASE}">Mythic Survivors Hub</a></h3><p>Full v1.1.6 overview, chapter unlocks, and quick finder.</p></div>\n'
         f'    <div class="info-card"><h3><a href="{BASE}codes/">Tracked Gift Codes</a></h3><p>Official redeem.mythicsurvivors.games steps and Player ID guide.</p></div>\n'
-        f'    <div class="info-card"><h3><a href="{BASE}tier-list/">Tier List ({n_weap} Weapons)</a></h3><p>Filter all {n_cls} classes, S-Tier weapons, and 7 armor sets.</p></div>\n'
+        f'    <div class="info-card"><h3><a href="{BASE}tier-list/">Tier List ({n_weap} Weapons)</a></h3><p>Filter all {n_cls} classes, S-Tier weapons, and {n_sets} armor sets.</p></div>\n'
         f'    <div class="info-card"><h3><a href="{BASE}best-class/">Best Class &amp; Builds</a></h3><p>Compare Reaver vs Druid, Lv.100 Mastery order, and Transfer Class.</p></div>\n'
-        f'    <div class="info-card"><h3><a href="{BASE}runes-forge/">Runes &amp; Forge Lv.1-25</a></h3><p>Salvage drop rates, 18-rune lookup, and Ch.40-45 Exalted gates.</p></div>\n'
+        f'    <div class="info-card"><h3><a href="{BASE}runes-forge/">Runes &amp; Forge Lv.1-{n_forge}</a></h3><p>Salvage drop rates, {n_runes}-rune lookup, and Ch.40-45 Exalted gates.</p></div>\n'
         f'    <div class="info-card"><h3><a href="{BASE}evolution/">Evolutions &amp; Download</a></h3><p>Campaign ultimate checks and <a href="{BASE}download-mod/">official store IDs</a>.</p></div>\n'
         "  </div>\n"
         "</div>\n"

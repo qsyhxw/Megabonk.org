@@ -25,14 +25,18 @@
     btn.addEventListener("click", function () {
       var code = btn.getAttribute("data-copy-code") || "";
       var status = document.getElementById("copy-status");
-      function done() {
+      function done(ok) {
+        if (!ok) {
+          if (status) status.textContent = "Copy unavailable in this browser; select and copy " + code + " manually.";
+          return;
+        }
         var prev = btn.textContent;
         btn.textContent = "Copied";
         if (status) status.textContent = "Copied code " + code + " to clipboard.";
         setTimeout(function () { btn.textContent = prev; }, 1600);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(done).catch(function () { fallbackCopy(code, done); });
+        navigator.clipboard.writeText(code).then(function () { done(true); }).catch(function () { fallbackCopy(code, done); });
       } else {
         fallbackCopy(code, done);
       }
@@ -47,9 +51,10 @@
     ta.style.left = "-9999px";
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand("copy"); } catch (e) {}
+    var ok = false;
+    try { ok = Boolean(document.execCommand("copy")); } catch (e) { ok = false; }
     document.body.removeChild(ta);
-    cb();
+    cb(ok);
   }
 
   // 3. Weapon Tier List Filter (/mythic-survivors/tier-list/)

@@ -133,12 +133,67 @@ class TestMythicSurvivorsDualClock(unittest.TestCase):
         self.assertIn(f"Level 1-{n_forge} Craft Odds", runes_html)
         self.assertIn('id="faq"', runes_html)
 
-        # Protected legacy TDK/H1/live_versions
+        # Protected legacy TDK/H1/live_versions & B01 dual-prerequisite recipe
         dl_html = outputs["mythic-survivors/download-mod/index.html"]
         self.assertIn("<title>Mythic Survivors Download &amp; Mod APK Identity Checks</title>", dl_html)
         self.assertEqual(dl_html.count('data-live="mythic-ios"'), 1)
         evo_html = outputs["mythic-survivors/evolution/index.html"]
         self.assertIn("<title>Mythic Survivors Evolution: Requirements &amp; Missing Picks</title>", evo_html)
+        self.assertIn("Arcane Cut + Kratos &rarr; Dragon&rsquo;s Ashes", evo_html)
+
+    def test_historical_replay_uses_as_of_date_not_updated_date(self):
+        # B02: replay on 2026-09-15 must render "as of 2026-09-15" (0 active), never "as of 2026-12-23"
+        dt = datetime.datetime(2026, 9, 15, 12, 0, tzinfo=datetime.timezone.utc)
+        st = ms.filter_codes(self.payload, dt)
+        self.assertEqual(st["as_of_date"], "2026-09-15")
+        self.assertEqual(len(st["active"]), 0)
+        codes_html, _ = ms.build_codes(self.data, st)
+        home_html, _ = ms.build_home(self.data, self.pages_cfg, st)
+        disc = ms.discovery_summary(self.data, st)
+        self.assertIn("0 active codes on record as of 2026-09-15", codes_html)
+        self.assertIn("0 active Mythic Survivors gift codes on record as of 2026-09-15", codes_html)
+        self.assertNotIn("0 active codes on record as of 2026-12-23", codes_html)
+        self.assertIn("0 active gift codes on record as of 2026-09-15", home_html)
+        self.assertIn("0 active gift codes on record as of 2026-09-15", disc)
+
+    def test_mixed_event_and_creator_codes_faq_and_community_scope(self):
+        # B03: FAQ separates event/official vs creator codes and keeps community-reported Chapter 5 wording
+        mixed = json.loads(json.dumps(self.payload))
+        mixed["codes"].append(
+            {
+                "code": "WINTERFEST26",
+                "reward": "500 Gems",
+                "category": "event",
+                "added": "2026-12-15",
+                "expires_at": "2027-01-15T00:00:00+00:00",
+                "review_by": "2026-12-30",
+                "disputed": False,
+            }
+        )
+        dt = datetime.datetime(2026, 12, 23, 12, 0, tzinfo=datetime.timezone.utc)
+        st = ms.filter_codes(mixed, dt)
+        codes_html, _ = ms.build_codes(self.data, st)
+        self.assertIn("2 codes are tracked (1 event/official code and 1 creator-shared code", codes_html)
+        self.assertIn("community notes cite a Chapter 5 claim threshold", codes_html)
+        self.assertNotIn("2 creator-shared code", codes_html)
+
+    def test_dynamic_counts_follow_in_memory_data_mutations(self):
+        # A01: removing one weapon, armor set, and rune updates all rendered counts dynamically
+        mut = json.loads(json.dumps(self.data))
+        mut["weapons"].pop()
+        mut["armor_sets"].pop()
+        mut["runes"].pop()
+        dt = ms.parse_as_of("__UPDATED__", self.payload["updated"])
+        st = ms.filter_codes(self.payload, dt)
+        home_html, _ = ms.build_home(mut, self.pages_cfg, st)
+        tier_html, _ = ms.build_tier_list(mut)
+        about_html, _, e404_html = ms.build_trust_and_404(mut, "contact@megabonk.org")
+        self.assertIn("31 weapons", home_html)
+        self.assertNotIn("32 Weapons", home_html)
+        self.assertIn("31 Weapons &amp; 6 Sets", tier_html)
+        self.assertIn("31 weapon rank effects, 6 armor sets, 17 rune roll ranges", about_html)
+        self.assertIn("31 Weapons", e404_html)
+        self.assertIn("17-rune lookup", e404_html)
 
 
 if __name__ == "__main__":
