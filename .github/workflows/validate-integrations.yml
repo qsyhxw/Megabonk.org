@@ -292,6 +292,16 @@ jobs:
           python scripts/register_page.py . survivors-arsenal --check
           python scripts/content_gate.py --theme . survivors-arsenal
           python scripts/content_gate.py . survivors-arsenal/index.html survivors-arsenal/download-install-versions/index.html survivors-arsenal/essentials-weapons-gear/index.html survivors-arsenal/loot-crates-decor/index.html survivors-arsenal/community-structures-still-alive/index.html
+      - name: Rebuild Pokémon Survivors guides
+        id: s29n
+        if: always()
+        run: |
+          python scripts/build_pokemon_survivors.py --self-test
+          python scripts/build_pokemon_survivors.py --as-of-updated
+          git diff --ignore-cr-at-eol --exit-code -- pokemon-survivors/ data/pokemon-survivors-data.json data/pokemon-survivors-pages.json data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . pokemon-survivors --check
+          python scripts/content_gate.py --theme . pokemon-survivors
+          python scripts/content_gate.py . pokemon-survivors/index.html pokemon-survivors/tier-list/index.html pokemon-survivors/evolutions/index.html pokemon-survivors/builds/index.html pokemon-survivors/legendaries-and-megas/index.html pokemon-survivors/codes/index.html pokemon-survivors/beginners-guide/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()

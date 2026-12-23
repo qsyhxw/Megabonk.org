@@ -1,0 +1,919 @@
+/* Pokémon Survivors (pokemonsurvivors.com) — Aurora Pixel Field Atlas Theme */
+@font-face {
+  font-family: "Jersey 10";
+  src: url("/assets/fonts/jersey10-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("/assets/fonts/pixelify-sans-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ps-bg: #0c1222;
+  --ps-bg-deep: #080d1a;
+  --ps-surface: #141d34;
+  --ps-surface-alt: #1b2744;
+  --ps-surface-raised: #223154;
+  --ps-ink: #f1f5f9;
+  --ps-ink-muted: #b8c7de;
+  --ps-line: rgba(148, 163, 184, 0.35);
+  --ps-line-strong: #38bdf8;
+  --ps-border-ui: #5eead4;
+  --ps-aurora: #2dd4bf;
+  --ps-aurora-ink: #072227;
+  --ps-gold: #facc15;
+  --ps-gold-ink: #1f1700;
+  --ps-crimson: #fb7185;
+  --ps-sky: #38bdf8;
+  --ps-violet: #c084fc;
+  --ps-radius: 10px;
+  --ps-shadow: 0 8px 24px rgba(2, 6, 23, 0.45);
+
+  /* Map shared guide-article-layout.css tokens */
+  --paper: var(--ps-bg);
+  --ink: var(--ps-ink);
+  --line: var(--ps-line);
+  --pale: var(--ps-surface);
+  --muted: var(--ps-ink-muted);
+  --accent: var(--ps-aurora);
+  --surface: var(--ps-surface);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--ps-bg);
+  color: var(--ps-ink);
+  scroll-behavior: smooth;
+}
+
+body.pokemon-survivors-theme {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 420px at 15% -60px, rgba(45, 212, 191, 0.14), transparent 65%),
+    radial-gradient(900px 360px at 85% -40px, rgba(168, 85, 247, 0.14), transparent 65%),
+    var(--ps-bg);
+  color: var(--ps-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+/* Zero-specificity base link styling so buttons/nav/footer/cards keep clean no-underline */
+:where(body.pokemon-survivors-theme) a {
+  color: #5eead4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:where(body.pokemon-survivors-theme) a:hover {
+  color: var(--ps-gold);
+}
+:where(body.pokemon-survivors-theme) a:focus-visible,
+:where(body.pokemon-survivors-theme) button:focus-visible,
+:where(body.pokemon-survivors-theme) input:focus-visible,
+:where(body.pokemon-survivors-theme) select:focus-visible,
+:where(body.pokemon-survivors-theme) summary:focus-visible {
+  outline: 2px solid var(--ps-gold);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ps-gold);
+  color: var(--ps-gold-ink);
+  padding: 10px 16px;
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 1000;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+/* Header & Navigation */
+body.pokemon-survivors-theme .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(8, 13, 26, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid rgba(45, 212, 191, 0.35);
+}
+body.pokemon-survivors-theme .header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+body.pokemon-survivors-theme .site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ps-gold);
+  font-family: "Pixelify Sans", "Jersey 10", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+body.pokemon-survivors-theme .site-brand img {
+  width: 34px;
+  height: 34px;
+  display: block;
+  border-radius: 6px;
+}
+body.pokemon-survivors-theme .brand-sub {
+  display: block;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ps-ink-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+body.pokemon-survivors-theme .desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+body.pokemon-survivors-theme .desktop-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  text-decoration: none;
+  color: var(--ps-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+body.pokemon-survivors-theme .desktop-nav a:hover {
+  background: var(--ps-surface-alt);
+  border-color: var(--ps-line-strong);
+  color: var(--ps-gold);
+}
+body.pokemon-survivors-theme .desktop-nav a[aria-current="page"] {
+  background: rgba(45, 212, 191, 0.16);
+  border-color: var(--ps-aurora);
+  color: #99f6e4;
+}
+
+/* Mobile collapsible nav */
+body.pokemon-survivors-theme .nav-drawer {
+  display: none;
+  position: relative;
+}
+body.pokemon-survivors-theme .nav-drawer summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 68px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--ps-surface-alt);
+  border: 1px solid var(--ps-line-strong);
+  color: var(--ps-ink);
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+body.pokemon-survivors-theme .nav-drawer summary::-webkit-details-marker { display: none; }
+body.pokemon-survivors-theme .mobile-links {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(280px, calc(100vw - 24px));
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-line-strong);
+  border-radius: 10px;
+  padding: 8px;
+  box-shadow: var(--ps-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 80;
+}
+body.pokemon-survivors-theme .mobile-links a {
+  display: block;
+  padding: 11px 12px;
+  border-radius: 7px;
+  text-decoration: none;
+  color: var(--ps-ink);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+body.pokemon-survivors-theme .mobile-links a[aria-current="page"],
+body.pokemon-survivors-theme .mobile-links a:hover {
+  background: var(--ps-surface-raised);
+  color: var(--ps-gold);
+}
+
+@media (max-width: 1020px) {
+  body.pokemon-survivors-theme .desktop-nav { display: none; }
+  body.pokemon-survivors-theme .nav-drawer { display: block; }
+}
+
+/* Main guide shell & typography */
+body.pokemon-survivors-theme main.guide-main {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+}
+body.pokemon-survivors-theme .prose,
+body.pokemon-survivors-theme .guide-content {
+  max-width: 72ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+body.pokemon-survivors-theme .wide-block {
+  max-width: 1100px;
+  margin: 24px auto;
+}
+
+body.pokemon-survivors-theme h1 {
+  font-family: "Pixelify Sans", "Jersey 10", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+  line-height: 1.15;
+  color: var(--ps-gold);
+  margin: 8px 0 10px;
+  letter-spacing: 0.01em;
+}
+body.pokemon-survivors-theme h2 {
+  font-family: "Pixelify Sans", "Jersey 10", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  line-height: 1.25;
+  color: #e2f8f5;
+  margin: 34px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid rgba(45, 212, 191, 0.3);
+}
+body.pokemon-survivors-theme h3 {
+  font-size: 1.12rem;
+  line-height: 1.35;
+  color: #fde68a;
+  margin: 20px 0 8px;
+}
+
+.page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 0.88rem;
+  color: var(--ps-ink-muted);
+  margin: 0 0 18px;
+}
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(45, 212, 191, 0.14);
+  border: 1px solid rgba(45, 212, 191, 0.45);
+  color: #99f6e4;
+  font-size: 0.8rem;
+  font-weight: 700;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.35;
+}
+.meta-pill.gold {
+  background: rgba(250, 204, 21, 0.15);
+  border-color: rgba(250, 204, 21, 0.5);
+  color: #fef08a;
+}
+.meta-pill.crimson {
+  background: rgba(244, 63, 94, 0.16);
+  border-color: rgba(251, 113, 133, 0.5);
+  color: #fecdd3;
+}
+
+/* Breadcrumbs (register_page.py outputs nav.crumbs) */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--ps-ink-muted);
+  margin: 0 0 10px;
+}
+.crumbs a {
+  text-decoration: none;
+  color: #7dd3fc;
+}
+.crumbs a:hover { color: var(--ps-gold); }
+
+/* Answer box & Callouts */
+.answer-box,
+.answer {
+  background: linear-gradient(135deg, rgba(20, 29, 52, 0.96), rgba(27, 39, 68, 0.92));
+  border: 1px solid var(--ps-line-strong);
+  border-left: 4px solid var(--ps-aurora);
+  border-radius: var(--ps-radius);
+  padding: 16px 18px;
+  margin: 0 0 22px;
+  box-shadow: var(--ps-shadow);
+}
+.answer-box p:first-child,
+.answer p:first-child { margin-top: 0; }
+.answer-box p:last-child,
+.answer p:last-child { margin-bottom: 0; }
+
+.callout-warn {
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  border-left: 4px solid #fb7185;
+  border-radius: var(--ps-radius);
+  padding: 14px 16px;
+  margin: 16px 0;
+}
+
+/* Short horizontal TOC */
+.toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 12px 14px;
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+}
+.toc-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: var(--ps-surface-alt);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: var(--ps-ink);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.toc-bar a:hover {
+  border-color: var(--ps-aurora);
+  color: var(--ps-gold);
+}
+
+/* Buttons */
+.ps-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.ps-btn-primary {
+  background: var(--ps-gold);
+  color: var(--ps-gold-ink);
+  border-color: #eab308;
+}
+.ps-btn-primary:hover {
+  background: #fde047;
+  color: #140f00;
+}
+.ps-btn-secondary {
+  background: var(--ps-surface-alt);
+  color: var(--ps-ink);
+  border-color: var(--ps-border-ui);
+}
+.ps-btn-secondary:hover {
+  background: var(--ps-surface-raised);
+  color: var(--ps-gold);
+}
+
+/* Pixel Portraits & Media */
+.px-icon {
+  image-rendering: pixelated;
+  display: inline-block;
+  vertical-align: middle;
+  background: #0c1222;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  border-radius: 6px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.px-32 { width: 32px; height: 32px; }
+.px-40 { width: 40px; height: 40px; }
+.px-48 { width: 48px; height: 48px; }
+.px-64 { width: 64px; height: 64px; }
+
+figure.game-frame {
+  margin: 18px 0 24px;
+  padding: 10px;
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-line-strong);
+  border-radius: var(--ps-radius);
+  text-align: center;
+}
+figure.game-frame img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(62vh, 520px);
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+figure.game-frame figcaption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--ps-ink-muted);
+}
+
+/* Tier Grid (F3) */
+.tier-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0 26px;
+}
+.tier-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+  overflow: hidden;
+}
+.tier-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Pixelify Sans", system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0b1020;
+}
+.tier-S { background: #fb923c; }
+.tier-A { background: #facc15; }
+.tier-B { background: #34d399; }
+.tier-C { background: #38bdf8; }
+.tier-D { background: #94a3b8; }
+
+.tier-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  min-width: 0;
+}
+.tier-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 5px;
+  border-radius: 8px;
+  background: var(--ps-surface-alt);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: var(--ps-ink);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+  min-height: 40px;
+}
+.tier-chip:hover {
+  border-color: var(--ps-gold);
+  color: var(--ps-gold);
+}
+.tier-chip .chip-sub {
+  font-size: 0.76rem;
+  color: var(--ps-ink-muted);
+  font-weight: 500;
+}
+
+/* Filter Bar (WCAG 1.4.11 non-text contrast >= 3:1 + 390px zero-overflow) */
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  padding: 14px;
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-line-strong);
+  border-radius: var(--ps-radius);
+  margin: 16px 0 14px;
+}
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.filter-field label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+.filter-field input,
+.filter-field select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: #0c1326;
+  color: var(--ps-ink);
+  border: 1.5px solid #64748b;
+  font-size: 0.94rem;
+}
+.filter-field input::placeholder { color: #94a3b8; }
+.filter-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--ps-ink-muted);
+}
+.filter-reset {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: var(--ps-surface-alt);
+  color: var(--ps-ink);
+  border: 1px solid #64748b;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-reset:hover { border-color: var(--ps-gold); color: var(--ps-gold); }
+
+/* Data Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+  margin: 14px 0 24px;
+}
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+table.data-table thead th {
+  background: #10203a;
+  color: #99f6e4;
+  text-align: left;
+  padding: 11px 12px;
+  font-weight: 700;
+  border-bottom: 2px solid rgba(45, 212, 191, 0.35);
+  white-space: nowrap;
+}
+table.data-table tbody td,
+table.data-table tbody th {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  vertical-align: middle;
+  text-align: left;
+}
+table.data-table tbody tr:hover {
+  background: rgba(45, 212, 191, 0.06);
+}
+table.data-table tbody tr.is-highlighted {
+  background: rgba(250, 204, 21, 0.14);
+  outline: 2px solid var(--ps-gold);
+}
+.cell-entity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--ps-ink);
+}
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: #0b1020;
+}
+.type-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #233356;
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  white-space: nowrap;
+}
+.empty-row td {
+  text-align: center;
+  padding: 24px 14px;
+  color: var(--ps-ink-muted);
+}
+
+/* Build Loadout Cards (F2) */
+.loadout {
+  background: linear-gradient(160deg, #16213c 0%, #11192e 100%);
+  border: 1px solid var(--ps-line-strong);
+  border-radius: 12px;
+  padding: 18px;
+  margin: 18px 0 26px;
+  box-shadow: var(--ps-shadow);
+}
+.loadout-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ps-line);
+}
+.loadout-title {
+  margin: 0;
+  font-family: "Pixelify Sans", system-ui, sans-serif;
+  font-size: 1.35rem;
+  color: var(--ps-gold);
+}
+.loadout-role {
+  margin: 3px 0 0;
+  font-size: 0.9rem;
+  color: #99f6e4;
+  font-weight: 600;
+}
+.loadout-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.loadout-box {
+  background: rgba(12, 18, 34, 0.72);
+  border: 1px solid var(--ps-line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+.loadout-box h4 {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #7dd3fc;
+}
+.loadout-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.loadout-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Info Cards Grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 16px 0 24px;
+}
+.info-card {
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+  padding: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.info-card h3 {
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* FAQ Block */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 28px;
+}
+.faq-item {
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+  padding: 14px 16px;
+}
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.04rem;
+  color: #fef08a;
+  line-height: 1.35;
+}
+.faq-item p {
+  margin: 8px 0 0;
+  color: var(--ps-ink);
+  font-size: 0.95rem;
+}
+
+/* Related Guides (register_page.py outputs section.related-tasks > .related-links > a) */
+.related-tasks {
+  margin-top: 38px;
+  padding-top: 22px;
+  border-top: 1px solid var(--ps-line);
+}
+.related-tasks h2 {
+  margin-top: 0;
+}
+.related-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.related-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: var(--ps-radius);
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-line);
+  text-decoration: none;
+  color: var(--ps-ink);
+  font-weight: 600;
+  font-size: 0.93rem;
+  min-width: 0;
+}
+.related-links a:hover {
+  border-color: var(--ps-aurora);
+  background: var(--ps-surface-alt);
+  color: var(--ps-gold);
+}
+
+/* Footer (exact register_page.py classes: .site-footer, .wrap.footer-grid, .footer-brand, .footer-col, .footer-version, .footer-info) */
+body.pokemon-survivors-theme footer.site-footer {
+  background: var(--ps-bg-deep);
+  border-top: 2px solid rgba(45, 212, 191, 0.32);
+  color: var(--ps-ink-muted);
+  margin-top: 56px;
+  padding: 36px 20px 28px;
+}
+body.pokemon-survivors-theme footer.site-footer .wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+body.pokemon-survivors-theme .footer-grid {
+  display: grid;
+  grid-template-columns: minmax(230px, 1.55fr) repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+body.pokemon-survivors-theme .footer-brand a {
+  text-decoration: none;
+  color: var(--ps-gold);
+}
+body.pokemon-survivors-theme .footer-brand strong {
+  display: block;
+  font-family: "Pixelify Sans", system-ui, sans-serif;
+  font-size: 1.2rem;
+  color: var(--ps-gold);
+  margin-bottom: 8px;
+}
+body.pokemon-survivors-theme .footer-brand p {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+body.pokemon-survivors-theme .footer-col {
+  min-width: 0;
+}
+body.pokemon-survivors-theme .footer-col h2 {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #99f6e4;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+}
+body.pokemon-survivors-theme .footer-col a {
+  display: block;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  padding: 3px 0;
+  line-height: 1.4;
+}
+body.pokemon-survivors-theme .footer-col a:hover {
+  color: var(--ps-gold);
+}
+body.pokemon-survivors-theme .footer-version {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin: 10px 0 0;
+}
+body.pokemon-survivors-theme .footer-info {
+  padding-top: 16px;
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
+  font-size: 0.86rem;
+}
+body.pokemon-survivors-theme .footer-info .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+body.pokemon-survivors-theme .footer-info a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+body.pokemon-survivors-theme .footer-info a:hover {
+  color: var(--ps-gold);
+}
+
+@media (max-width: 1020px) {
+  body.pokemon-survivors-theme .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.pokemon-survivors-theme .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile-first responsive adjustments */
+.compact-steps {
+  margin: 0;
+  padding-left: 20px;
+}
+.compact-steps li {
+  margin: 4px 0;
+  line-height: 1.45;
+}
+@media (max-width: 720px) {
+  body.pokemon-survivors-theme .header-inner { padding: 8px 14px; }
+  body.pokemon-survivors-theme main.guide-main { padding: 14px 14px 44px; }
+  body.pokemon-survivors-theme h1 { font-size: 1.55rem; margin: 6px 0 8px; }
+  .answer { padding: 12px 14px; margin-bottom: 14px; font-size: 0.94rem; }
+  .loadout { padding: 14px; margin: 12px 0 20px; }
+  .loadout-head { gap: 10px; margin-bottom: 10px; padding-bottom: 10px; }
+  .loadout-cols { grid-template-columns: 1fr; }
+  .tier-row { grid-template-columns: 46px minmax(0, 1fr); }
+  .tier-label { font-size: 1.2rem; }
+  body.pokemon-survivors-theme .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

@@ -70,6 +70,7 @@ GAMES = {
     'pokemon-unite': {'dirs': ['pokemon-unite/', 'assets/pokemon-unite/'], 'files': ['data/pokemon-unite-'], 'scripts': ['build_pokemon_unite.py']},
     'pokemon-platinum': {'dirs': ['pokemon-platinum/', 'assets/pokemon-platinum/'], 'files': ['data/pokemon-platinum-'], 'scripts': ['build_pokemon_platinum.py']},
     'survivors-arsenal': {'dirs': ['survivors-arsenal/', 'assets/survivors-arsenal/'], 'files': ['data/survivors-arsenal-'], 'scripts': ['build_survivors_arsenal.py']},
+    'pokemon-survivors': {'dirs': ['pokemon-survivors/', 'assets/pokemon-survivors/'], 'files': ['data/pokemon-survivors-'], 'scripts': ['build_pokemon_survivors.py']},
 }
 
 _SCRIPT_RE = re.compile(r'scripts/([A-Za-z0-9_]+\.py)')

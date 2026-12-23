@@ -1200,6 +1200,59 @@
         "assets/hyrule-survivors/tools.js",
         "scripts/build_hyrule_survivors.py"
       ]
+    },
+    {
+      "id": "pokemon-survivors-changelog",
+      "name": "Pokémon Survivors official changelog (pokemonsurvivors.com/en/changelog)",
+      "type": "page_hash",
+      "url": "https://www.pokemonsurvivors.com/en/changelog",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 50000,
+      "note": "Notify only (PS-S1). Tracks Pedro Barretto's official English changelog on pokemonsurvivors.com/en/changelog for new updates, seasonal events (e.g. Christmas Party), balance changes, new Pokémon families, moves, or modes. Never auto-edits pages; review diffs and re-fetch official TS data before updating data/pokemon-survivors-data.json and rebuilding /pokemon-survivors/.",
+      "affected": [
+        "/pokemon-survivors/ (hub version badge, patch highlights & FAQ)",
+        "/pokemon-survivors/tier-list/ (30-day run stats & starter rankings)",
+        "/pokemon-survivors/evolutions/ (53 move evolutions, 7 Duo Moves & 32 held items)",
+        "/pokemon-survivors/builds/ (verified native learnset builds)",
+        "/pokemon-survivors/legendaries-and-megas/ (62 legendaries, 5 Legend Paths & 71 Megas)",
+        "/pokemon-survivors/codes/ (seasonal event & gift campaigns)",
+        "/pokemon-survivors/beginners-guide/ (controls, 7 modes, difficulties & Co-op)",
+        "/pokemon-survivors/about/",
+        "data/pokemon-survivors-data.json",
+        "data/pokemon-survivors-pages.json",
+        "scripts/build_pokemon_survivors.py"
+      ]
+    },
+    {
+      "id": "pokemon-survivors-guide",
+      "name": "Pokémon Survivors official English guide (mechanics, evolutions, Mega & Co-op)",
+      "type": "page_hash",
+      "url": "https://www.pokemonsurvivors.com/en/guide",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 50000,
+      "note": "Notify only (PS-S2). Tracks the official English guide (evolutions, held items, Duo Moves, Mega stones, Legend Paths, Poké Realm, difficulty modifiers, and Co-op rules). Verify diffs against the GitHub repo before updating /pokemon-survivors/.",
+      "affected": [
+        "/pokemon-survivors/evolutions/",
+        "/pokemon-survivors/legendaries-and-megas/",
+        "/pokemon-survivors/beginners-guide/",
+        "/pokemon-survivors/builds/",
+        "data/pokemon-survivors-data.json",
+        "scripts/build_pokemon_survivors.py"
+      ]
+    },
+    {
+      "id": "pokemon-survivors-promo-codes",
+      "name": "Pokémon Survivors official promo campaigns source (promoCampaigns.ts)",
+      "type": "page_hash",
+      "url": "https://raw.githubusercontent.com/pedrobarretto/pokemon-survivors/main/src/data/promoCampaigns.ts",
+      "min_chars": 200,
+      "note": "Notify only (PS-S3). Tracks Pedro Barretto's open-source promoCampaigns.ts file for newly added promo campaigns or gift codes with zero volatile counters. Verify live redemption rules before updating /pokemon-survivors/codes/.",
+      "affected": [
+        "/pokemon-survivors/codes/",
+        "/pokemon-survivors/ (FAQ)",
+        "data/pokemon-survivors-data.json",
+        "scripts/build_pokemon_survivors.py"
+      ]
     }
   ]
 }
