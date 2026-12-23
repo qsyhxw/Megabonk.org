@@ -143,7 +143,7 @@ def latest_updates_list(data: dict, m: dict):
         },
         {
             "date": data["ios_release_date"],
-            "text": f"iOS Patch v{data['ios_version']} live on US App Store ({fmt_int(data['ios_ratings_count'])} ratings, {data['ios_rating_score']:.2f}/5, {m['ios_mb']}) — smoother wave runs and performance tuning.",
+            "text": f"iOS Patch v{data['ios_version']} live on US App Store ({fmt_int(data['ios_ratings_count'])} ratings, {data['ios_rating_score']:.2f}/5, {m['ios_mb']}) — smoother runs and more monsters to survive.",
             "href": f"{BASE}best-weapons/",
         },
         {
@@ -587,7 +587,7 @@ def build_weapons(data: dict, m: dict):
         <tr><td><strong>Best Overall Late Game</strong></td><td>Plasma Beam + Sword</td><td>Full-lane piercing clear paired with melee knockback and boss damage.</td><td>Plasma Beam requires unlocking Echo first.</td></tr>
         <tr><td><strong>Best Starter / F2P</strong></td><td>Sword + Chain Lightning</td><td>Available early, strong knockback, zero exclusive hero gate.</td><td>Needs Bat Gun or Thirst card for late-game sustain.</td></tr>
         <tr><td><strong>Best Boss Killer</strong></td><td>Shotgun / Sniper / Sword</td><td>High focused burst chunks down bosses like Burnt Baron quickly.</td><td>Weak solo wave clear; always pair with AoE.</td></tr>
-        <tr><td><strong>Best Survival &amp; Sustain</strong></td><td>Bat Gun + Water Gun</td><td>Up to 50% Life Steal recovery plus pushback spacing.</td><td>Lower raw boss DPS unless paired with Sword/Shotgun.</td></tr>
+        <tr><td><strong>Best Survival &amp; Sustain</strong></td><td>Bat Gun + Water Gun</td><td>Community-reported up to 50% Life Steal recovery plus pushback spacing.</td><td>Lower raw boss DPS unless paired with Sword/Shotgun.</td></tr>
       </tbody>
     </table>
   </div>
