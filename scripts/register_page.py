@@ -2,8 +2,10 @@
 """Sync a game section's structure from its page manifest (SOP v3.24, 02 §2.6).
 
 Usage:
-  python register_page.py PROJECT_DIR GAME            apply: rewrite nav / breadcrumbs / related, sync registries
-  python register_page.py PROJECT_DIR GAME --check    report differences only (exit 1 if any)
+  python register_page.py PROJECT_DIR GAME                  apply: rewrite nav / breadcrumbs / related, sync registries
+  python register_page.py PROJECT_DIR GAME --sync-dates     also advance stale content-dates.json & sitemap.xml lastmod in place
+  python register_page.py PROJECT_DIR GAME --check [--sync-dates]  report differences only (exit 1 if any)
+  python register_page.py --self-test                       run built-in unit tests (stdlib only)
 
 Manifest: PROJECT_DIR/data/GAME-pages.json (see 模板/pages.example.json). Rows with "plain": true
 (trust pages, other-language pages) get the nav only, no breadcrumbs or related list.
@@ -15,8 +17,9 @@ Applied to every page listed (idempotent; run as the LAST build step or after ma
                             <footer class="site-footer" data-reg> (brand, section columns from rows with
                             "footer": true, fixed "links" anchors per column, recently updated, official links,
                             info row) — all pages incl. plain
-Registries synced (only entries for this game's pages are added; nothing else is removed):
-  sitemap.xml <url>, data/content-dates.json, data/game-seo.json "pages", config/integrations.json includes.
+Registries synced (only entries for this game's pages are added; with --sync-dates existing dates also advance monotonically in place; nothing else is removed):
+  sitemap.xml <url> (& <lastmod> with --sync-dates), data/content-dates.json,
+  data/game-seo.json "pages", config/integrations.json includes.
 Checks: footer link count (15–25) and footer links back to the main site other than the info row,
 orphan pages (fewer than 2 inbound links from other pages of the section), pages in the folder
 missing from the manifest, manifest rows without a file.
@@ -25,7 +28,14 @@ import html
 import json
 import re
 import sys
+import tempfile
 from pathlib import Path
+
+ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _is_iso_date(val):
+    return isinstance(val, str) and bool(ISO_DATE_RE.match(val))
 
 
 def load(root, game):
@@ -194,33 +204,46 @@ def write_json_if_changed(path, data):
             f.write(text.replace("\n", eol))
 
 
-def sync_registries(root, m, check):
+def sync_registries(root, m, check, sync_dates=False):
     diffs = []
     pages = [p for p in m["pages"] if file_of(root, m, p["slug"]).exists()]
     rels = [file_of(root, m, p["slug"]).relative_to(root).as_posix() for p in pages]
-    # sitemap
+    # sitemap: add missing <url> entries; with sync_dates=True also advance existing <lastmod> in place only when manifest updated > current
     sp = root / "sitemap.xml"
     if sp.exists():
         t = open(sp, encoding="utf-8", newline="").read()
         for p in pages:
             loc = m["site"] + url(m, p["slug"])
+            upd = p.get("updated", "")
             if f"<loc>{loc}</loc>" not in t:
                 diffs.append(f"sitemap missing {loc}")
                 if not check:
-                    entry = f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{p.get('updated', '')}</lastmod>\n    <changefreq>weekly</changefreq>\n  </url>\n"
+                    entry = f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{upd}</lastmod>\n    <changefreq>weekly</changefreq>\n  </url>\n"
                     nl = "\r\n" if "\r\n" in t else "\n"
                     t = t.replace("</urlset>", entry.replace("\n", nl) + "</urlset>", 1)
+            elif sync_dates and _is_iso_date(upd):
+                pat = re.compile(rf"(<loc>{re.escape(loc)}</loc>\s*<lastmod>)(\d{{4}}-\d{{2}}-\d{{2}})(</lastmod>)")
+                match = pat.search(t)
+                if match and upd > match.group(2):
+                    cur = match.group(2)
+                    diffs.append(f"sitemap lastmod stale {loc}: {cur} -> {upd}")
+                    if not check:
+                        t = t[:match.start(2)] + upd + t[match.end(2):]
         if not check:
             write_if_changed(sp, t)
-    # content dates
+    # content dates: add missing entries; with sync_dates=True also advance existing ISO dates in place only when manifest updated > current
     cp = root / "data" / "content-dates.json"
     if cp.exists():
         d = json.loads(cp.read_text(encoding="utf-8"))
         for p in pages:
             k = m["site"] + url(m, p["slug"])
-            if k not in d and p.get("updated"):
+            upd = p.get("updated")
+            if k not in d and upd:
                 diffs.append(f"content-dates missing {k}")
-                d[k] = p["updated"]
+                d[k] = upd
+            elif sync_dates and k in d and _is_iso_date(upd) and _is_iso_date(d.get(k)) and upd > d[k]:
+                diffs.append(f"content-dates stale {k}: {d[k]} -> {upd}")
+                d[k] = upd
         if not check:
             write_json_if_changed(cp, d)
     # SEO registry
@@ -253,9 +276,124 @@ def sync_registries(root, m, check):
     return diffs
 
 
+def self_test():
+    """Verify monotonic forward date sync, key/order & CRLF preservation, --check mode, and idempotency."""
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        (root / "data").mkdir()
+        (root / "demo" / "guide-a").mkdir(parents=True)
+        (root / "demo" / "guide-b").mkdir(parents=True)
+        (root / "demo" / "guide-new").mkdir(parents=True)
+        for p in ("demo/index.html", "demo/guide-a/index.html", "demo/guide-b/index.html", "demo/guide-new/index.html"):
+            (root / p).write_text("<html><body></body></html>\n", encoding="utf-8")
+
+        manifest = {
+            "game": "demo",
+            "name": "Demo",
+            "base": "/demo/",
+            "site": "https://example.com",
+            "sections": [{"id": "g", "label": "Guides"}],
+            "nav": ["guide-a"],
+            "pages": [
+                {"slug": "", "title": "Demo Home", "section": "", "updated": "2026-12-23"},
+                {"slug": "guide-a", "title": "Guide A", "section": "g", "updated": "2026-12-23"},
+                {"slug": "guide-b", "title": "Guide B", "section": "g", "updated": "2026-12-10"},
+                {"slug": "guide-new", "title": "Guide New", "section": "g", "updated": "2026-12-23"},
+            ],
+        }
+        (root / "data" / "demo-pages.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+        # Seed CRLF sitemap & content-dates:
+        # - home & guide-a have stale older dates (should advance in place)
+        # - guide-b has a newer date 2026-12-20 > manifest 2026-12-10 (must NOT roll back)
+        # - other-game entry sits between them (order & EOL must stay intact)
+        sm_seed = (
+            '<?xml version="1.0" encoding="UTF-8"?>\r\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\r\n'
+            '  <url>\r\n    <loc>https://example.com/demo/</loc>\r\n    <lastmod>2026-12-20</lastmod>\r\n    <changefreq>weekly</changefreq>\r\n  </url>\r\n'
+            '  <url>\r\n    <loc>https://example.com/other/</loc>\r\n    <lastmod>2026-11-01</lastmod>\r\n    <changefreq>weekly</changefreq>\r\n  </url>\r\n'
+            '  <url>\r\n    <loc>https://example.com/demo/guide-a/</loc>\r\n    <lastmod>2026-12-21</lastmod>\r\n    <changefreq>weekly</changefreq>\r\n  </url>\r\n'
+            '  <url>\r\n    <loc>https://example.com/demo/guide-b/</loc>\r\n    <lastmod>2026-12-20</lastmod>\r\n    <changefreq>weekly</changefreq>\r\n  </url>\r\n'
+            '</urlset>\r\n'
+        )
+        (root / "sitemap.xml").write_bytes(sm_seed.encode("utf-8"))
+        cd_seed = (
+            '{\r\n'
+            '  "https://example.com/demo/": "2026-12-20",\r\n'
+            '  "https://example.com/other/": "2026-11-01",\r\n'
+            '  "https://example.com/demo/guide-a/": "2026-12-21",\r\n'
+            '  "https://example.com/demo/guide-b/": "2026-12-20"\r\n'
+            '}\r\n'
+        )
+        (root / "data" / "content-dates.json").write_bytes(cd_seed.encode("utf-8"))
+
+        m = load(root, "demo")
+        # 0. Default mode (sync_dates=False) only reports/adds missing URLs and leaves existing dates untouched
+        diffs_default = sync_registries(root, m, check=True)
+        if any("stale" in x for x in diffs_default):
+            raise RuntimeError(f"Default mode must not touch existing dates, got: {diffs_default}")
+        # 1. --check --sync-dates reports stale + missing without mutating files
+        diffs_chk = sync_registries(root, m, check=True, sync_dates=True)
+        if not any("sitemap lastmod stale https://example.com/demo/: 2026-12-20 -> 2026-12-23" in x for x in diffs_chk):
+            raise RuntimeError(f"Expected stale sitemap diff for home, got: {diffs_chk}")
+        if not any("content-dates stale https://example.com/demo/guide-a/: 2026-12-21 -> 2026-12-23" in x for x in diffs_chk):
+            raise RuntimeError(f"Expected stale content-dates diff for guide-a, got: {diffs_chk}")
+        if any("guide-b" in x for x in diffs_chk):
+            raise RuntimeError(f"Unexpected rollback diff for guide-b: {diffs_chk}")
+        if (root / "sitemap.xml").read_bytes() != sm_seed.encode("utf-8"):
+            raise RuntimeError("--check mode must not modify sitemap.xml")
+        if (root / "data" / "content-dates.json").read_bytes() != cd_seed.encode("utf-8"):
+            raise RuntimeError("--check mode must not modify content-dates.json")
+
+        # 2. Apply mode with sync_dates=True updates in place, preserves CRLF and order, does not roll back guide-b
+        sync_registries(root, m, check=False, sync_dates=True)
+        sm_after = (root / "sitemap.xml").read_bytes()
+        cd_after = (root / "data" / "content-dates.json").read_bytes()
+        if b"\r\n" not in sm_after or b"\r\r\n" in sm_after:
+            raise RuntimeError("sitemap.xml CRLF preservation failed")
+        if b"\r\n" not in cd_after or b"\r\r\n" in cd_after:
+            raise RuntimeError("content-dates.json CRLF preservation failed")
+        cd_obj = json.loads(cd_after.decode("utf-8"))
+        want_keys = [
+            "https://example.com/demo/",
+            "https://example.com/other/",
+            "https://example.com/demo/guide-a/",
+            "https://example.com/demo/guide-b/",
+            "https://example.com/demo/guide-new/",
+        ]
+        if list(cd_obj.keys()) != want_keys:
+            raise RuntimeError(f"content-dates key order mutated: {list(cd_obj.keys())}")
+        if cd_obj["https://example.com/demo/"] != "2026-12-23" or cd_obj["https://example.com/demo/guide-a/"] != "2026-12-23":
+            raise RuntimeError(f"content-dates did not advance stale entries: {cd_obj}")
+        if cd_obj["https://example.com/demo/guide-b/"] != "2026-12-20":
+            raise RuntimeError(f"content-dates rolled back newer date: {cd_obj}")
+        if cd_obj["https://example.com/demo/guide-new/"] != "2026-12-23":
+            raise RuntimeError(f"content-dates missed new entry: {cd_obj}")
+        sm_text = sm_after.decode("utf-8")
+        if "<loc>https://example.com/demo/</loc>\r\n    <lastmod>2026-12-23</lastmod>" not in sm_text:
+            raise RuntimeError("sitemap home lastmod not updated in place")
+        if "<loc>https://example.com/demo/guide-b/</loc>\r\n    <lastmod>2026-12-20</lastmod>" not in sm_text:
+            raise RuntimeError("sitemap guide-b lastmod unexpectedly changed")
+        if sm_text.index("/demo/</loc>") > sm_text.index("/other/</loc>") or sm_text.index("/other/</loc>") > sm_text.index("/demo/guide-a/</loc>"):
+            raise RuntimeError("sitemap entry order mutated")
+
+        # 3. Idempotent second run produces zero diffs and identical bytes
+        diffs_2 = sync_registries(root, m, check=True, sync_dates=True)
+        if diffs_2:
+            raise RuntimeError(f"Expected 0 diffs after apply, got: {diffs_2}")
+        sync_registries(root, m, check=False, sync_dates=True)
+        if (root / "sitemap.xml").read_bytes() != sm_after or (root / "data" / "content-dates.json").read_bytes() != cd_after:
+            raise RuntimeError("Second apply run was not byte-identical")
+    print("PASS: register_page.py --self-test (default isolation, --sync-dates monotonic forward sync, order/CRLF preservation, no rollback, idempotent)")
+
+
 def main():
+    if "--self-test" in sys.argv:
+        self_test()
+        return
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     check = "--check" in sys.argv
+    sync_dates = "--sync-dates" in sys.argv
     root, game = Path(args[0]).resolve(), args[1]
     m = load(root, game)
     diffs = []
@@ -275,7 +413,7 @@ def main():
             diffs.append(f"structure out of date: {f.relative_to(root).as_posix()}")
             if not check:
                 f.write_text(new, encoding="utf-8", newline="\n")
-    diffs += sync_registries(root, m, check)
+    diffs += sync_registries(root, m, check, sync_dates=sync_dates)
     diffs += ["footer: " + x for x in footer_problems(m)]
     # orphans: inbound links from other section pages
     texts = {p["slug"]: file_of(root, m, p["slug"]).read_text(encoding="utf-8") for p in m["pages"] if file_of(root, m, p["slug"]).exists()}
