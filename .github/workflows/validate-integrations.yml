@@ -323,6 +323,16 @@ jobs:
           python scripts/register_page.py . poke-survivor-doof --check
           python scripts/content_gate.py --theme . poke-survivor-doof
           python scripts/content_gate.py . poke-survivor-doof/index.html poke-survivor-doof/tier-list/index.html poke-survivor-doof/codes/index.html poke-survivor-doof/modes/index.html poke-survivor-doof/guilds/index.html poke-survivor-doof/gacha-and-items/index.html poke-survivor-doof/beginners-guide/index.html
+      - name: Rebuild Pokémon Gamma Emerald guides
+        id: s29q
+        if: always()
+        run: |
+          python scripts/build_pokemon_gamma_emerald.py --self-test
+          python scripts/build_pokemon_gamma_emerald.py --as-of-updated
+          git diff --ignore-cr-at-eol --exit-code -- pokemon-gamma-emerald/ data/pokemon-gamma-emerald-data.json data/pokemon-gamma-emerald-codes.json data/pokemon-gamma-emerald-pages.json data/game-sections.json data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . pokemon-gamma-emerald --check
+          python scripts/content_gate.py --theme . pokemon-gamma-emerald
+          python scripts/content_gate.py . pokemon-gamma-emerald/index.html pokemon-gamma-emerald/download-and-platforms/index.html pokemon-gamma-emerald/codes/index.html pokemon-gamma-emerald/crash-and-save-fixes/index.html pokemon-gamma-emerald/secrets-and-locations/index.html pokemon-gamma-emerald/beginners-guide-and-best-team/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()
