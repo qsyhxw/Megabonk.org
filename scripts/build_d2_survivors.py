@@ -10,7 +10,7 @@ ZH=P+'zh/localization/'
 GAME='https://play.d2survivors.org/play/'
 ORIGINAL='https://d2survivors.lol/'
 PATCH='https://jtnhrbpvvm-spec.github.io/taiwan_game2/D2%E4%BF%AE%E6%94%B9%E7%89%88/'
-AD=''
+AD='<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
 
 def ext(url,label):return f'<a href="{escape(url,quote=True)}" target="_blank" rel="noopener noreferrer">{label} ↗</a>'
 def ref(i):return ''

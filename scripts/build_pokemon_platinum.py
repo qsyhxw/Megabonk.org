@@ -22,7 +22,7 @@ BASE = "/pokemon-platinum/"
 SITE = "https://megabonk.org"
 UPDATED = "2026-12-22"
 UPDATED_HUMAN = "22 Dec 2026"
-AD = ''
+AD = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
 
 
 def asset_hash(rel_path):

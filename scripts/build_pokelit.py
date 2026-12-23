@@ -1,3 +1,4 @@
+NITRO_ADS = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
 """PokéLit section generator: hub + Moves/Evolutions + Legendaries/Rifts + Items/Shinies."""
 from collections import defaultdict
 import hashlib
@@ -134,7 +135,7 @@ def render_page(*, rel_url, title, desc, h1, eyebrow, format_name, answer_html, 
         f'<link rel="stylesheet" href="/assets/guide-article-layout.css">'
         f'<link rel="stylesheet" href="/assets/pokelit/theme.css?v={THEME_CSS_V}">'
         f'{hub_css}'
-        f''
+        f'{NITRO_ADS}'
         f'{scripts_html}'
         f'</head><body class="{body_cls}" data-format="{format_name}">'
         f'<a class="skip" href="#main">Skip to content</a>'

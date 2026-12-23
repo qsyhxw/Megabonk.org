@@ -1,3 +1,4 @@
+NITRO_ADS = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
 """Build the Arena of Champions original-game entry and quickstart."""
 from html import escape
 from pathlib import Path
@@ -43,6 +44,7 @@ def build():
 <meta property="og:description" content="A WoW-style arena PvP game, hosted by its original project.">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{manifest['site']}{ASSETS}/town-1052.webp">
+{NITRO_ADS}
 </head>
 <body class="arena-of-champions-theme arena-of-champions-hub guide-layout" data-format="play" data-v320="1">
 <a class="skip" href="#main">Skip to content</a>

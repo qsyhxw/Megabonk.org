@@ -2,7 +2,7 @@
 from html import escape
 from game_sections import navigation
 
-AD = ''
+AD = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
 STEAM_117 = 'https://store.steampowered.com/news/app/1794680/'
 
 

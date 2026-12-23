@@ -23,7 +23,7 @@ CHANNEL = 'https://pokemonbattlegrounds.com/'
 CHECKED = '5 November 2026'
 ADDRESS_CHECKED = '22 November 2026'
 MODES_CHECKED = '23 December 2026'
-ADS = ''
+ADS = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
 
 
 def manifest():

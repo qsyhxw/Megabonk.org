@@ -24,7 +24,7 @@ from play_recommendations import recommendations, stylesheet
 from site_analytics import _version_css, inject as inject_umami
 from game_seo import edit as edit_seo
 
-AD = ''
+AD = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
 GAME_URL = 'https://pokedive.com/en/'
 WIKI_URL = 'https://pokedive.com/en/wiki/'
 DISCORD_URL = 'https://pokedive.com/discord'

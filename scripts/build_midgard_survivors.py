@@ -70,7 +70,7 @@ def shell(route, title, description, body, home=False, trust=False, fmt='guide',
         f'<meta property="og:url" content="https://megabonk.org{route}">'
         f'<meta property="og:image" content="https://megabonk.org/assets/midgard-survivors/{og_stem}-800.webp">'
     )
-    ad = '' if trust else ''
+    ad = '' if trust else '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
     fmt_attr = '' if trust else f' data-format="{fmt}"'
     cls = 'midgard-theme guide-layout midgard-guide' + (' mg-hub' if home else '')
     return (

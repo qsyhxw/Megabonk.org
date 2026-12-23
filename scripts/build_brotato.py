@@ -6,7 +6,7 @@ from site_analytics import write_html
 from brotato_content import PAGES,STORE,BASE,NEWS,PRESS,link,p,table
 ROOT=Path(__file__).resolve().parents[1]
 PREFIX='/brotato/'
-AD=''
+AD='<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
 MEDIA=json.loads((ROOT/'data/brotato-media.json').read_text(encoding='utf8'))
 NAV=[('Start here',PREFIX),('Evolution',PREFIX+'evolution/'),('Co-op',PREFIX+'co-op/'),('Guides',PREFIX+'#guides'),('More games','/#more-games')]
 

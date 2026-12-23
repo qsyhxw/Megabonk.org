@@ -10,7 +10,7 @@ from soulstone_buquan_pages import NEW_PAGES
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://megabonk.org'
 A = '/assets/soulstone-survivors/'
-AD = ''
+AD = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
 FILTER_JS = f'<script src="{A}filter.js" defer></script>'
 NAV = [('Start here', P + 'beginners-guide/'), ('Builds', P + 'builds/'), ('Tier List', P + 'tier-list/'), ('Characters', P + 'characters/'), ('Titan Hunt', P + 'titan-hunt/'), ('More games', '/#more-games')]
 

@@ -20,7 +20,7 @@ BASE='https://megabonk.org'
 P='/poke-survivor/'
 A='/assets/poke-survivor/'
 NAV=[('▶ Play',P+'play/'),('Start here',P+'beginners-guide/'),('Build checks',P+'builds/'),('Guides',P+'#guides'),('Mobile',P+'mobile/')]
-ADS=''
+ADS='<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
 
 def navlinks(path):
     return ''.join(f'<a href="{url}"'+(' class="nav-play"' if url==P+'play/' else '')+(' aria-current="page"' if path==url else '')+f'>{label}</a>' for label,url in NAV)

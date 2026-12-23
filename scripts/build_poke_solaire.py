@@ -13,7 +13,7 @@ MANIFEST = json.loads((ROOT / 'data/poke-solaire-pages.json').read_text(encoding
 CHECKED_HOST = '18 December 2026'
 GAME = 'https://pokesolaire.com/'
 REDDIT = 'https://www.reddit.com/r/playmygame/comments/1xlk2ga/pok%C3%A9solaire_i_built_a_browserbased_pok%C3%A9mon/'
-AD = ''
+AD = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
 
 TITLE = 'PokéSolaire: Play the Original & Start Guide | Megabonk'
 DESC = 'Play PokéSolaire in an original-host window, switch the client to English from Settings, keep guest saves safe, and tell it apart from same-name games.'

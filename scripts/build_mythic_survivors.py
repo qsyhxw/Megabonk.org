@@ -24,7 +24,7 @@ from site_analytics import write_html
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "/mythic-survivors/"
 SITE = "https://megabonk.org"
-AD = ''
+AD = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
 PLAY = "https://play.google.com/store/apps/details?id=com.pixery.mythicsurvivors"
 APPLE = "https://apps.apple.com/us/app/mythic-survivors/id6775568333"
 OFFICIAL = "https://mythicsurvivors.games/"

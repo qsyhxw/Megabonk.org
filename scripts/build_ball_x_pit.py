@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 P='/ball-x-pit/'
 BASE='https://megabonk.org'
 DATE='2026-12-04'
-ADS=''
+ADS='<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
 NAV=[('Start here','beginners-guide/'),('Evolutions','evolutions/'),('Builds','builds/'),('Progress','trophy-guide/')]
 def slug(s):return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')
 def ext(url,label):return f'<a href="{e(url,quote=True)}" target="_blank" rel="noopener noreferrer">{e(label)} ↗</a>'

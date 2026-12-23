@@ -1,3 +1,4 @@
+NITRO_ADS = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
 """Original-host launch guide and companion reference pages for Poké Arena 2D."""
 import json
 from html import escape
@@ -30,7 +31,7 @@ def shell(title, description, route, og_image, og_desc, nav_html, main_html, bod
 <title>{escape(title)}</title><meta name="description" content="{escape(description)}">
 <link rel="canonical" href="https://megabonk.org{route}"><meta property="og:type" content="website"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(og_desc)}"><meta property="og:url" content="https://megabonk.org{route}"><meta property="og:image" content="https://megabonk.org{og_image}">
 <link rel="stylesheet" href="/assets/guide-article-layout.css"><link rel="stylesheet" href="/assets/pokearena-2d/theme.css"><link rel="stylesheet" href="/assets/pokearena-2d/hub.css">
-</head>
+{NITRO_ADS}</head>
 <body data-v320="1" data-format="{escape(body_format)}" class="guide-layout pa-guide"><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap"><a class="brand" href="/"><span>Megabonk.org<small>Game guides</small></span></a><nav class="desktop-nav" aria-label="Main navigation">{nav_html}</nav><details class="mobile-nav"><summary>Menu</summary><nav class="mobile-links" aria-label="Mobile navigation">{nav_html}</nav></details></div></header>
 <main id="main">{main_html}</main><footer class="footer"><div class="wrap footer-grid"><div><strong>Megabonk.org</strong><p>Independent fan guide by Megabonk.org. Poké Arena 2D is operated by pokearena2d.com and is unaffiliated with Nintendo, GAME FREAK, or The Pokémon Company.</p><a href="/#more-games">More games &amp; guides →</a></div><nav aria-label="Site information"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy#pokearena-2d">Privacy</a></nav></div></footer></body></html>'''
 

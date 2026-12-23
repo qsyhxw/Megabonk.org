@@ -29,7 +29,7 @@ NAV=[('Play',P+'play/'),('Start here',P+'beginners-guide/'),('Starters',P+'start
 def navlinks(path):
     return ''.join(f'<a href="{u}"'+(' class="nav-play"' if u==P+'play/' else '')+(' aria-current="page"' if path==u else '')+'>'+('<span aria-hidden="true">▶</span> ' if u==P+'play/' else '')+f'{label}</a>' for label,u in NAV)
 def shell(path,title,desc,body,image='forest-1280.webp',lang='en',noindex=False,script=''):
-    advertising = '' if noindex or path in [P+'about/',P+'contact/',P+'privacy/'] else ''
+    advertising = '' if noindex or path in [P+'about/',P+'contact/',P+'privacy/'] else '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
     alternates=''
     if path in [P+'beginners-guide/',P+'zh/beginners-guide/']:
         alternates=f'<link rel="alternate" hreflang="en" href="{BASE+P}beginners-guide/"><link rel="alternate" hreflang="zh-Hans" href="{BASE+P}zh/beginners-guide/"><link rel="alternate" hreflang="x-default" href="{BASE+P}beginners-guide/">'

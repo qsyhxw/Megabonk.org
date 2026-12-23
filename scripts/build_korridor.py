@@ -15,7 +15,7 @@ from site_analytics import write_html
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "/korridor/"
-AD = ''
+AD = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
 TOOLS_JS = '<script defer src="/assets/korridor/tools.js?v=20261216"></script>'
 
 # Real in-game icons extracted from verified KORRIDOR gameplay captures (/assets/korridor/icons/)

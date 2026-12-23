@@ -174,7 +174,7 @@ def shell(route, page, body_cls, extra_css, main, og_type='article'):
 
 def ads(html):
     """普通内容页保留站点既有 AdSense 加载器；信任页不放。"""
-    tag = ''
+    tag = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
     return html.replace('</head>', tag + '</head>', 1)
 
 
