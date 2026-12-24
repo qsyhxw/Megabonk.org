@@ -453,10 +453,11 @@ def run_for(commit, base, full=False, from_hook=False, no_cache=False):
             r = subprocess.run(['git', 'show', f'{rev}:{path}'], cwd=ROOT, capture_output=True,
                                encoding='utf-8', errors='replace', env={k: v for k, v in os.environ.items() if not k.startswith('GIT_')})
             return r.stdout if r.returncode == 0 else None
-        scoped = prepush_scope.expand_registry(changed, lambda f: show(base, f), lambda f: show(commit, f))
+        games_map = prepush_scope.effective_games(changed, lambda f: show(base, f), lambda f: show(commit, f))
+        scoped = prepush_scope.expand_registry(changed, lambda f: show(base, f), lambda f: show(commit, f), games=games_map)
         all_step_count = len(steps)
-        steps, note = prepush_scope.select_steps(scoped, steps)
-        games = prepush_scope.touched_games(scoped)
+        steps, note = prepush_scope.select_steps(scoped, steps, games=games_map)
+        games = prepush_scope.touched_games(scoped, games=games_map)
         ran_full = (games is None and len(steps) == all_step_count)
         print(note)
     else:

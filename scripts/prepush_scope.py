@@ -1,13 +1,18 @@
-"""按改动范围选择推送前预跑的重建步骤（方案见 _private/prepush-scope/PLAN.md，2026-11-23 批准）。
+"""按改动范围选择推送前预跑的重建步骤（方案见 _private/prepush-scope/PLAN.md，2026-11-23 批准；
+2026-12-24 扩展新增专区纯追加 CI 步骤、GAMES 登记、发现卡与隐私单行增量判定）。
 
 规则（默认安全：拿不准一律全量）：
 - 改动集合为空、或有任何文件不在某个专区的专属路径内 → 运行全部步骤。
-- 改动只落在一个或多个专区的专属路径内 → 只保留这些专区的重建步骤；
+- 改动只落在一个或多个专区的专属路径内（含可严格证明仅变更单专区条目的登记文件、
+  仅在 GAMES 字典合法增补的 prepush_scope.py、仅纯净增改单专区 Rebuild 步骤的
+  validate-integrations.yml）→ 只保留这些专区的重建步骤；
   其他专区的重建步骤跳过；校验步骤、无法归属的重建步骤、会写共享目录的重建步骤始终保留。
 
 专属路径来自 2026-11-23 的写入探测（修改时间变化法，见 PLAN）。未登记的生成脚本不会被跳过。
 本模块是纯函数，不调用 git，便于 tests/test_prepush_scope.py 单独测试。
 """
+import ast
+import difflib
 import json
 import re
 
@@ -82,11 +87,48 @@ GAMES = {
 }
 
 _SCRIPT_RE = re.compile(r'scripts/([A-Za-z0-9_]+\.py)')
+_SLUG_RE = re.compile(r'^[a-z0-9][a-z0-9-]*$')
+_DISCOVERY_IMG_RE = re.compile(r'^assets/game-discovery/([a-z0-9-]+)-\d+\.(?:webp|png|jpe?g)$')
+_SCRIPT_NAME_RE = re.compile(r'^[A-Za-z0-9_]+\.py$')
+_FORBIDDEN_DIRS = frozenset({
+    '', '/', 'assets/', 'data/', 'scripts/', 'tests/', 'config/', '.github/', '.githooks/',
+    'guides/', 'functions/', 'about/', 'contact/', 'games/', 'play/',
+})
+_FORBIDDEN_FILE_PREFIXES = frozenset({
+    '', '/', 'assets/', 'data/', 'scripts/', 'tests/', 'config/', '.github/', '.githooks/',
+    'data/content-dates', 'data/game-seo', 'data/game-sections', 'data/guide-images',
+    'data/play-games', 'data/live-versions',
+})
+_CORE_SHARED_SCRIPTS = frozenset({
+    'register_page.py', 'prepush_scope.py', 'prepush_ci.py', 'verify_integrations.py',
+    'ci_integrations.py', 'ci_summary.py', 'build_game_discovery.py', 'site_analytics.py',
+    'check_scope.py', 'content_gate.py', 'check_ci_deps.py', 'check_ads.py',
+    'check_game_navigation.py', 'check_public_contact.py', 'check_remaining_editorial.py',
+    'check_game_seo.py', 'check_guide_images.py', 'check_game_image_captions.py',
+    'check_guide_layout.py', 'build_indexing_feeds.py', 'worktree_audit.py',
+})
+WORKFLOW_ALLOWED_HELPER_SCRIPTS = frozenset({
+    'register_page.py', 'content_gate.py',
+    'check_azeroth_editorial.py', 'check_pokebonk_editorial.py', 'check_remaining_editorial.py',
+})
+_UNSAFE_HTML_RE = re.compile(r'(?i)<\s*(?:script|iframe|style|link|object|embed)\b|javascript\s*:|\bon[a-z]+\s*=')
+_UNSAFE_WORKFLOW_CMD_RE = re.compile(
+    r'(?i)(?:ci_summary\.py|\bgit\s+(?:push|reset|checkout|commit)\b|--no-verify|\b(?:curl|wget)\b)'
+)
 
 
-def owner_of(path):
+def _gmap(games=None):
+    return GAMES if games is None else games
+
+
+def owner_of(path, games=None):
     """返回改动路径所属的游戏；不属于任何游戏的专属路径返回 None。"""
-    for game, spec in GAMES.items():
+    gmap = _gmap(games)
+    m_disc = _DISCOVERY_IMG_RE.match(path)
+    if m_disc:
+        slug = m_disc.group(1)
+        return slug if slug in gmap else None
+    for game, spec in gmap.items():
         if any(path.startswith(d) for d in spec['dirs']) or any(path.startswith(f) for f in spec['files']):
             return game
         # 本专区自己的生成脚本只产出本专区页面（写根目录共享文件的部分由保留的重建步骤和发现页覆盖）
@@ -95,14 +137,13 @@ def owner_of(path):
     return None
 
 
-def step_game(step):
-    """重建步骤所属游戏：步骤命令中的生成脚本属于哪个专区。无法归属返回 None（始终保留）。"""
+def step_game(step, games=None):
+    """重建步骤所属游戏：步骤命令中的生成脚本唯一属于哪个专区。无法归属或跨专区返回 None（始终保留）。"""
+    gmap = _gmap(games)
     run = step.get('run') or ''
     scripts = set(_SCRIPT_RE.findall(run))
-    for game, spec in GAMES.items():
-        if scripts & set(spec['scripts']):
-            return game
-    return None
+    matched = [game for game, spec in gmap.items() if scripts & set(spec['scripts'])]
+    return matched[0] if len(matched) == 1 else None
 
 
 def is_rebuild(step):
@@ -110,13 +151,13 @@ def is_rebuild(step):
     return name.startswith('Rebuild')
 
 
-def touched_games(changed):
+def touched_games(changed, games=None):
     """改动全部落在专区专属路径内时返回涉及的专区集合；否则（含未知）返回 None。"""
     if not changed or '*' in changed:
         return None
     touched = set()
     for path in changed:
-        game = owner_of(path)
+        game = owner_of(path, games=games)
         if game is None:
             return None
         touched.add(game)
@@ -127,19 +168,19 @@ def touched_games(changed):
 SYNC_STEPS = {'public-source sync rejects unsafe updates': {'pokebonk', 'azeroth-survivors'}}
 
 
-def select_steps(changed, steps):
+def select_steps(changed, steps, games=None):
     """返回 (保留的步骤列表, 说明文字)。changed 为改动路径列表，changed 为空或含 '*' 时全量。"""
     if not changed or '*' in changed:
         return list(steps), '改动集合未知，全量运行'
     touched = set()
     for path in changed:
-        game = owner_of(path)
+        game = owner_of(path, games=games)
         if game is None:
             return list(steps), f'改动 {path} 不在任何专区的专属路径内，全量运行'
         touched.add(game)
     kept, skipped = [], []
     for step in steps:
-        game = step_game(step)
+        game = step_game(step, games=games)
         if is_rebuild(step) and game is not None and game not in touched:
             skipped.append(step.get('name') or '?')
             continue
@@ -151,15 +192,35 @@ def select_steps(changed, steps):
     return kept, note
 
 
-# ---- 登记文件按条目归属（v3.30）----
-# 新页上线必然改这几个全站登记文件；若只看文件名会一律判“共享→全量”，让单专区推送白跑全量。
-# 这里逐条比较新旧内容：只要变化的条目全部落在专区专属路径内，就把该文件替换成这些条目路径参与归属判断；
-# 任何一处无法证明（解析失败、非条目区域有改动、条目不属于专区）都保留原文件名，仍按共享处理。
-REGISTRY_FILES = ('pages_list.txt', 'sitemap.xml', 'data/content-dates.json', 'data/game-seo.json',
-                  'config/integrations.json')
+# ---- 登记文件按条目归属（v3.30；2026-12-24 扩展单专区新增场景）----
+# 新页/新专区上线必然改这几个全站登记与接线文件；若只看文件名会一律判“共享→全量”，让单专区推送白跑全量。
+# 这里逐条/逐结构严格比对新旧内容：只要变化的条目全部可证明落在专区专属路径内，且其余区域逐字/逐节点未变，
+# 就把该文件替换成这些条目路径参与归属判断；任何一处无法证明都保留原文件名，仍按共享处理。
+REGISTRY_FILES = (
+    'pages_list.txt',
+    'sitemap.xml',
+    'data/content-dates.json',
+    'data/game-seo.json',
+    'data/game-sections.json',
+    'config/integrations.json',
+    'index.html',
+    'privacy-policy.html',
+    'scripts/prepush_scope.py',
+    '.github/workflows/validate-integrations.yml',
+)
 _HOST_RE = re.compile(r'^https?://[^/]+/?')
 _URL_BLOCK_RE = re.compile(r'<url>.*?</url>', re.S)
 _LOC_RE = re.compile(r'<loc>\s*([^<]+?)\s*</loc>')
+_DISCOVERY_SECTION_RE = re.compile(
+    r'(<section\s+id="more-games"\s+class="section section-alt game-discovery"\s+aria-labelledby="game-discovery-title">.*?<div\s+class="game-discovery-grid">)(.*?)(</div></div></section>)',
+    re.S,
+)
+_GAME_CARD_RE = re.compile(
+    r'<article\s+class="game-card"\s+data-game="([a-z0-9-]+)"\s+id="game-\1">.*?</article>',
+    re.S,
+)
+_PRIVACY_LINE_RE = re.compile(r'^<h2\s+id="([a-z0-9-]+)">[^<]+</h2><p>.*?</p>$')
+_WORKFLOW_STEP_SPLIT_RE = re.compile(r'(?m)^(?=      - name: )')
 
 
 def _rel(entry):
@@ -170,10 +231,345 @@ def _changed_keys(old, new):
     return {k for k in set(old) | set(new) if old.get(k) != new.get(k)}
 
 
-def registry_entries(path, old, new):
+def _validate_game_spec(slug, spec):
+    """校验单个 GAMES 条目结构与路径边界，防误放宽或覆盖共享目录/核心脚本。"""
+    if not isinstance(slug, str) or not _SLUG_RE.match(slug):
+        return False
+    if not isinstance(spec, dict) or set(spec.keys()) != {'dirs', 'files', 'scripts'}:
+        return False
+    dirs, files, scripts = spec['dirs'], spec['files'], spec['scripts']
+    if not isinstance(dirs, list) or not dirs or not isinstance(files, list) or not isinstance(scripts, list) or not scripts:
+        return False
+    for d in dirs:
+        if not isinstance(d, str) or not d.endswith('/') or '..' in d or d in _FORBIDDEN_DIRS:
+            return False
+        if not (d == f'{slug}/' or d.startswith(f'{slug}/') or d == f'assets/{slug}/' or d.startswith(f'assets/{slug}/')):
+            return False
+    for f in files:
+        if not isinstance(f, str) or not f or '..' in f or f in _FORBIDDEN_FILE_PREFIXES:
+            return False
+        if f.startswith('scripts/') and f[len('scripts/'):] in _CORE_SHARED_SCRIPTS:
+            return False
+        if any(f == bad or bad.startswith(f) for bad in _FORBIDDEN_FILE_PREFIXES if bad):
+            return False
+        if not (
+            f.startswith(f'data/{slug}')
+            or f.startswith(f'assets/{slug}/')
+            or f.startswith('scripts/')
+            or f.startswith('tests/test_')
+        ):
+            return False
+        # 若声明 scripts/<prefix> 前缀，长度须足够具体（不含空前缀或泛前缀）
+        if f.startswith('scripts/') and len(f) <= len('scripts/a_'):
+            return False
+    for sc in scripts:
+        if not isinstance(sc, str) or not _SCRIPT_NAME_RE.match(sc) or sc in _CORE_SHARED_SCRIPTS:
+            return False
+    return True
+
+
+def _extract_games_ast_and_skeleton(source):
+    """解析 prepush_scope.py：返回 (GAMES 字典字面量, 剥离 GAMES 值后的 AST 骨架字符串)。"""
+    tree = ast.parse(source)
+    games_assign = None
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1:
+            t = node.targets[0]
+            if isinstance(t, ast.Name) and t.id == 'GAMES':
+                if games_assign is not None:
+                    return None, None
+                games_assign = node
+    if games_assign is None:
+        return None, None
+    games_val = ast.literal_eval(games_assign.value)
+    if not isinstance(games_val, dict):
+        return None, None
+    games_assign.value = ast.Dict(keys=[], values=[])
+    return games_val, ast.dump(tree, include_attributes=False)
+
+
+def _scope_file_diff(old, new):
+    """若 prepush_scope.py 仅在 GAMES 字典合法增补且其余 AST 100% 不变，返回 (new_games, touched_slugs)。"""
+    if old is None or new is None:
+        return None, None
+    try:
+        old_g, old_skel = _extract_games_ast_and_skeleton(old)
+        new_g, new_skel = _extract_games_ast_and_skeleton(new)
+    except (SyntaxError, ValueError, TypeError):
+        return None, None
+    if old_g is None or new_g is None or old_skel != new_skel:
+        return None, None
+    # 严禁删除已有专区
+    if set(old_g) - set(new_g):
+        return None, None
+    touched = set()
+    for slug in set(new_g):
+        if slug not in old_g or old_g[slug] != new_g[slug]:
+            if not _validate_game_spec(slug, new_g[slug]):
+                return None, None
+            if slug in old_g:
+                # 已有专区只允许追加路径/脚本，禁止删减既有条目
+                for field in ('dirs', 'files', 'scripts'):
+                    if not set(old_g[slug].get(field, [])).issubset(set(new_g[slug].get(field, []))):
+                        return None, None
+            touched.add(slug)
+    if not touched:
+        return None, None
+    # 校验新增/修改后的脚本与目录不与其他专区重叠冲突
+    seen_scripts = {}
+    seen_dirs = {}
+    for slug, spec in new_g.items():
+        for sc in spec['scripts']:
+            if sc in seen_scripts and seen_scripts[sc] != slug:
+                return None, None
+            seen_scripts[sc] = slug
+        for d in spec['dirs']:
+            for prev_d, prev_slug in seen_dirs.items():
+                if prev_slug != slug and (d.startswith(prev_d) or prev_d.startswith(d)):
+                    return None, None
+            seen_dirs[d] = slug
+    return new_g, touched
+
+
+def effective_games(changed, read_old, read_new):
+    """若本轮仅安全增补 scripts/prepush_scope.py 的 GAMES 字典，返回新版 GAMES 映射；否则返回当前 GAMES。"""
+    if not changed or '*' in changed or 'scripts/prepush_scope.py' not in changed:
+        return GAMES
+    new_g, _ = _scope_file_diff(read_old('scripts/prepush_scope.py'), read_new('scripts/prepush_scope.py'))
+    return new_g if new_g is not None else GAMES
+
+
+def _split_workflow_steps(text):
+    """按 '      - name: ' 严格切分工作流头部与各步骤原始文本块。"""
+    norm = text.replace('\r\n', '\n')
+    parts = _WORKFLOW_STEP_SPLIT_RE.split(norm)
+    if len(parts) < 3:
+        return None, None
+    return parts[0], parts[1:]
+
+
+def _parse_single_workflow_block(block):
+    """解析单个 workflow step 原始块，返回 dict(name, id, run, unsafe_keys) 或 None。"""
+    lines = block.splitlines()
+    if not lines:
+        return None
+    m_name = re.match(r'^      - name:\s*(.+?)\s*$', lines[0])
+    if not m_name:
+        return None
+    name = m_name.group(1).strip().strip('"\'')
+    step_id = None
+    run_lines = []
+    allowed_keys = {'id', 'if', 'run'}
+    i = 1
+    while i < len(lines):
+        line = lines[i]
+        if not line.strip():
+            i += 1
+            continue
+        if line.lstrip().startswith('#'):
+            i += 1
+            continue
+        # 若缩进小于 8 空格，说明块后混入了新 job / 顶层字段，拒绝
+        if len(line) - len(line.lstrip(' ')) < 8:
+            return None
+        mk = re.match(r'^        ([A-Za-z0-9_-]+):\s*(.*)$', line)
+        if not mk:
+            return None
+        key, rhs = mk.group(1), mk.group(2).strip()
+        if key not in allowed_keys:
+            return None
+        if key == 'id':
+            if step_id is not None or not rhs:
+                return None
+            step_id = rhs.strip('"\'')
+            i += 1
+        elif key == 'if':
+            i += 1
+        elif key == 'run':
+            if rhs in ('|', '|-', '|+', '>', '>-'):
+                i += 1
+                while i < len(lines):
+                    bl = lines[i]
+                    if not bl.strip():
+                        run_lines.append('')
+                        i += 1
+                        continue
+                    if len(bl) - len(bl.lstrip(' ')) < 10:
+                        break
+                    run_lines.append(bl[10:])
+                    i += 1
+            else:
+                run_lines.append(rhs.strip('"\''))
+                i += 1
+    run_text = '\n'.join(run_lines).strip()
+    if not run_text:
+        return None
+    return {'name': name, 'id': step_id, 'run': run_text}
+
+
+def _workflow_entries(old, new, gmap):
+    """若 validate-integrations.yml 仅纯净增改单/多专区的 Rebuild 步骤且其余区域一字不改，返回专区路径集合。"""
+    old_head, old_blocks = _split_workflow_steps(old)
+    new_head, new_blocks = _split_workflow_steps(new)
+    if old_head is None or new_head is None or old_head != new_head:
+        return None
+    # 检查新工作流全部步骤的显式 id 无重复
+    seen_ids = set()
+    for blk in new_blocks:
+        m_id = re.search(r'(?m)^        id:\s*(\S+)\s*$', blk)
+        if m_id:
+            sid = m_id.group(1).strip('"\'')
+            if sid in seen_ids:
+                return None
+            seen_ids.add(sid)
+
+    sm = difflib.SequenceMatcher(None, old_blocks, new_blocks)
+    entries = set()
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == 'equal':
+            continue
+        # 只允许在 Rebuild 步上做增/改（删除任意步骤一律保守回退全量）
+        if tag == 'delete':
+            return None
+        diff_blocks = old_blocks[i1:i2] + new_blocks[j1:j2]
+        for blk in diff_blocks:
+            parsed = _parse_single_workflow_block(blk)
+            if parsed is None or not is_rebuild(parsed):
+                return None
+            if _UNSAFE_WORKFLOW_CMD_RE.search(parsed['run']):
+                return None
+            gid = step_game(parsed, games=gmap)
+            if gid is None:
+                return None
+            # 校验 run 里所有 scripts/*.py 只能是该专区脚本或明确白名单只读门禁脚本
+            for sc in _SCRIPT_RE.findall(parsed['run']):
+                if sc in WORKFLOW_ALLOWED_HELPER_SCRIPTS:
+                    continue
+                if owner_of(f'scripts/{sc}', games=gmap) != gid:
+                    return None
+            entries.add(f'{gid}/')
+    return entries if entries else None
+
+
+def _game_sections_entries(old, new, gmap):
+    """校验 data/game-sections.json 仅增删/修改归属明确专区的发现卡片条目。"""
+    o, n = json.loads(old), json.loads(new)
+    if not isinstance(o, list) or not isinstance(n, list):
+        return None
+
+    def to_map(lst):
+        out = {}
+        for item in lst:
+            if not isinstance(item, dict):
+                raise ValueError('section not dict')
+            gid = item.get('id')
+            if not isinstance(gid, str) or not _SLUG_RE.match(gid) or gid in out:
+                raise ValueError('invalid or duplicate section id')
+            out[gid] = item
+        return out
+
+    om, nm = to_map(o), to_map(n)
+    entries = set()
+    for gid in _changed_keys(om, nm):
+        for item in (om.get(gid), nm.get(gid)):
+            if item is None:
+                continue
+            if item.get('url') != f'/{gid}/':
+                return None
+            img = item.get('image')
+            if img is not None:
+                if not isinstance(img, str) or not (
+                    img == f'/assets/game-discovery/{gid}'
+                    or img.startswith(f'/assets/game-discovery/{gid}-')
+                    or img.startswith(f'/assets/{gid}/')
+                ):
+                    return None
+            orig = item.get('original_image')
+            if orig is not None:
+                if not isinstance(orig, str):
+                    return None
+                rel_orig = orig.lstrip('/')
+                if not (rel_orig.startswith(f'assets/game-discovery/{gid}') or owner_of(rel_orig, games=gmap) == gid):
+                    return None
+        entries.add(f'{gid}/')
+    return entries
+
+
+def _index_discovery_entries(old, new, gmap):
+    """校验 index.html 仅改动 #more-games .game-discovery-grid 内的单专区卡片，页面其余字节 100% 不变。"""
+    o_norm = old.replace('\r\n', '\n')
+    n_norm = new.replace('\r\n', '\n')
+    mo = list(_DISCOVERY_SECTION_RE.finditer(o_norm))
+    mn = list(_DISCOVERY_SECTION_RE.finditer(n_norm))
+    if len(mo) != 1 or len(mn) != 1:
+        return None
+    ph = '__DISCOVERY_GRID_PLACEHOLDER__'
+    if (_DISCOVERY_SECTION_RE.sub(r'\1' + ph + r'\3', o_norm, count=1)
+            != _DISCOVERY_SECTION_RE.sub(r'\1' + ph + r'\3', n_norm, count=1)):
+        return None
+
+    def parse_cards(grid_html):
+        cards = {}
+        reconstructed = []
+        for m in _GAME_CARD_RE.finditer(grid_html):
+            gid = m.group(1)
+            if gid in cards:
+                return None
+            cards[gid] = m.group(0)
+            reconstructed.append(m.group(0))
+        if ''.join(reconstructed) != grid_html:
+            return None
+        return cards
+
+    oc = parse_cards(mo[0].group(2))
+    nc = parse_cards(mn[0].group(2))
+    if oc is None or nc is None:
+        return None
+    entries = set()
+    for gid in _changed_keys(oc, nc):
+        for card in (oc.get(gid), nc.get(gid)):
+            if card is None:
+                continue
+            if _UNSAFE_HTML_RE.search(card):
+                return None
+            hrefs = re.findall(r'href="([^"]+)"', card)
+            if not hrefs or any(h != f'/{gid}/' for h in hrefs):
+                return None
+            for src in re.findall(r'src="([^"]+)"', card):
+                rel_src = src.lstrip('/')
+                if owner_of(rel_src, games=gmap) != gid:
+                    return None
+            for srcset in re.findall(r'srcset="([^"]+)"', card):
+                for part in srcset.split(','):
+                    tok = part.strip().split()
+                    if not tok or owner_of(tok[0].lstrip('/'), games=gmap) != gid:
+                        return None
+        entries.add(f'{gid}/')
+    return entries
+
+
+def _privacy_policy_entries(old, new):
+    """校验 privacy-policy.html 仅增删/修改合法的 <h2 id="<slug>">...</h2><p>...</p> 单行。"""
+    ol = old.replace('\r\n', '\n').splitlines()
+    nl = new.replace('\r\n', '\n').splitlines()
+    sm = difflib.SequenceMatcher(None, ol, nl)
+    entries = set()
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == 'equal':
+            continue
+        for line in ol[i1:i2] + nl[j1:j2]:
+            m = _PRIVACY_LINE_RE.match(line.strip())
+            if not m or _UNSAFE_HTML_RE.search(line):
+                return None
+            entries.add(f'{m.group(1)}/')
+    return entries
+
+
+def registry_entries(path, old, new, games=None):
     """返回该登记文件中变化的条目（相对站点根的路径）；无法证明时返回 None。"""
     if old is None or new is None:
         return None
+    gmap = _gmap(games)
     try:
         if path == 'pages_list.txt':
             a = {l.strip() for l in old.splitlines() if l.strip()}
@@ -223,11 +619,22 @@ def registry_entries(path, old, new):
                             return None
                         entries.add(_rel(v))
             return entries
+        if path == 'data/game-sections.json':
+            return _game_sections_entries(old, new, gmap)
+        if path == 'index.html':
+            return _index_discovery_entries(old, new, gmap)
+        if path == 'privacy-policy.html':
+            return _privacy_policy_entries(old, new)
+        if path == 'scripts/prepush_scope.py':
+            _, touched = _scope_file_diff(old, new)
+            return {f'{slug}/' for slug in touched} if touched else None
+        if path == '.github/workflows/validate-integrations.yml':
+            return _workflow_entries(old, new, gmap)
         if path == 'config/integrations.json':
             # 单专区变更常见三类安全修改：
             # 1) 顶层仅 review_date 更新（change_reference/baseline_revision/containers 等其他顶层字段变化仍强制全量）；
             # 2) 已有规则仅 include/exclude 列表增删页面路径（脚本哈希/数量/授权/启用状态变化仍强制全量）；
-            # 3) 新增或删除纯本地专区 functional 脚本规则（kind=='functional'，include 非空，checks 全为站内 /assets/ 脚本）。
+            # 3) 新增或删除纯本地专区 functional / local-script 脚本规则（include 非空，checks 全为站内 /assets/ 脚本）。
             # 所有涉及的页面路径与本地脚本路径均提取参与 owner_of() 归属判定；任何无法证明之处一律返回 None 强制全量。
             o, n = json.loads(old), json.loads(new)
             top_o = {k: v for k, v in o.items() if k not in ('integrations', 'review_date')}
@@ -250,7 +657,7 @@ def registry_entries(path, old, new):
                     entries |= {_rel(x) for x in (set(oi[ident].get(key, [])) ^ set(ni[ident].get(key, [])))}
             for ident in set(oi) ^ set(ni):
                 rule = ni.get(ident) or oi.get(ident)
-                if not isinstance(rule, dict) or rule.get('kind') != 'functional':
+                if not isinstance(rule, dict) or rule.get('kind') not in ('functional', 'local-script'):
                     return None
                 inc = rule.get('include')
                 checks = rule.get('checks')
@@ -277,14 +684,15 @@ def registry_entries(path, old, new):
     return None
 
 
-def expand_registry(changed, read_old, read_new):
+def expand_registry(changed, read_old, read_new, games=None):
     """把改动列表里的登记文件换成其变化条目；read_old/read_new(path) 返回文本，不存在返回 None。"""
     if not changed or '*' in changed:
         return list(changed)
+    gmap = effective_games(changed, read_old, read_new) if games is None else games
     out = []
     for path in changed:
         if path in REGISTRY_FILES:
-            entries = registry_entries(path, read_old(path), read_new(path))
+            entries = registry_entries(path, read_old(path), read_new(path), games=gmap)
             if entries is not None:
                 out.extend(sorted(entries))
                 continue
