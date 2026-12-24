@@ -1,7 +1,7 @@
 """Build the KORRIDOR game hub, 4 core guide pages, trust pages, and 404 on Megabonk.org.
 
 Single source of truth:
-- Gameplay data: data/korridor-data.json (balance baseline Week +3 Patch 11 Dec 2026; bugfix sync Pre-Winter Patch 16 Dec 2026)
+- Gameplay data: data/korridor-data.json (balance & OST baseline: Winter Patch 24 Dec 2026)
 - Page manifest: data/korridor-pages.json (synced via scripts/register_page.py)
 - Public contact: config/site-contact.json
 """
@@ -163,7 +163,7 @@ def build_home(data, page_dates):
 
     cards = [
         ("/korridor/builds/", "/assets/korridor/icons/rune-spread.webp", "Best Builds & Weight", f"{n_builds} current setups, Weight & Bullet Noise tables, and an interactive Weight calculator."),
-        ("/korridor/runes-tier-list/", "/assets/korridor/icons/rune-focus.webp", f"All {n_runes} Runes & Tier List", f"S/A/B rankings and filterable {n_runes}-rune database calibrated to the 11 Dec patch."),
+        ("/korridor/runes-tier-list/", "/assets/korridor/icons/rune-focus.webp", f"All {n_runes} Runes & Tier List", f"S/A/B rankings and filterable {n_runes}-rune database calibrated to the 24 Dec Winter Patch."),
         ("/korridor/catacombs-map/", "/assets/korridor/icons/icon-dice.webp", "Catacombs Map & Keys", f"6-step key chain (Paris Key, Fireball, Ladder, Pipe), {n_rooms} rooms, and 4 reroll bowls."),
         ("/korridor/bosses-scrolls-ending/", "/assets/korridor/icons/rune-echo.webp", f"{n_bosses} Bosses & 5 Scrolls", "Forgive vs Slay rules, Naples bookshelf secret ending, and Sloth Endless prep."),
         ("/korridor/runes-tier-list/#unique-gems", "/assets/korridor/icons/gem-orange.webp", f"All {n_runes} Unique Gems", "Every rune gem across all 7 catacomb shops with updated 2,500g Shadow and Aura prices."),
@@ -192,11 +192,11 @@ def build_home(data, page_dates):
     )
 
     faqs = [
-        ("What does Weight do in KORRIDOR?", "Weight slows both your movement speed and your fire rate. Heavy runes such as Destroyer (+180 weight), Pierce (+80), and Burst (+80) require Haste or shop speed items to avoid bogging down your dodge speed in Cluny and Sorbonne."),
+        ("What does Weight do in KORRIDOR?", "Weight slows both your movement speed and your fire rate. Heavy runes such as Destroyer (+180 weight), Pierce (+80), and Burst (+80) require Haste or shop speed items to avoid bogging down your dodge speed in Cluny and Sorbonne. Since the 24 Dec Winter Patch, negative weight adds to fire-rate bonuses instead of multiplying them."),
         ("What is Bullet Noise in KORRIDOR?", "Bullet Noise increases random shot spread across the corridor. The Noise rune adds +2 bullet noise and +80% fire rate for wave clearing, while Focus (-1 noise) and the Radius Gem (-1 noise) tighten shots back onto bosses."),
         ("How do you get the Ladder in KORRIDOR?", "Beat Marseille to grab the Paris Key in Naples, open Paris from Clermont to take the Fireball on the left hanging ring, use the Fireball on Lyon's left floor hatch to enter Avignon, and pick up the Ladder in the lower right beside the hanging skulls."),
         ("Should you Forgive or Slay bosses for the secret ending?", "Choose Forgive on all 5 historical bosses (Anagni, Cluny, Toulouse, Marseille, and Inab), click each dropped Scroll to pick it up manually, and place all 5 on the bookshelf behind the Naples merchant before entering The Sorbonne."),
-        ("Is KORRIDOR on Mobile, Switch, PS5, or Xbox?", "No. As of 16 December 2026, KORRIDOR is Windows PC only on Steam ($7.99, with a free Demo) and rated Playable on Steam Deck. TinyToad plans to announce platform ports in January 2027."),
+        ("Is KORRIDOR on Mobile, Switch, PS5, or Xbox?", "No. As of 25 December 2026, KORRIDOR is Windows PC only on Steam ($7.99, with a free Demo) and rated Playable on Steam Deck. TinyToad plans to announce platform ports in January 2027."),
         ("How many permanent rerolls and Grunt Teeth can you keep?", "You can unlock 4 permanent starting reroll dice bowls across Rome, Clermont, Avignon, and Antioch (the 4th bowl was added 29 Nov) and carry up to 30 Grunt Teeth (+300 bonus starting max HP) between runs."),
         ("Does KORRIDOR have mods, Steam Workshop, or cheat codes?", "No. As of 21 December 2026, KORRIDOR has no official mod tools, Steam Workshop support, or built-in cheat menu on Steam. Third-party trainers and Cheat Engine tables exist unofficially, but modifying runs risks corrupting Steam Cloud saves or failing the stricter Leaderboard score checks introduced in the 16 Dec Pre-Winter Patch."),
     ]
@@ -206,7 +206,7 @@ def build_home(data, page_dates):
     <div>
       <p class="hero-kicker"><span class="kr-kicker-tag">STEAM ROGUELIKE FPS</span><span>{escape(g["current_patch"])} · Updated {escape(home_updated)}</span></p>
       <h1>KORRIDOR Guide &amp; Wiki</h1>
-      <p class="hero-sub">Jump straight to 11 Dec patch builds, all {n_runes} runes and unique gems, the 6-step catacombs key chain, and the 5-scroll secret ending route.</p>
+      <p class="hero-sub">Jump straight to 24 Dec Winter Patch builds, all {n_runes} runes and unique gems, the 6-step catacombs key chain, and the 5-scroll secret ending route.</p>
       <div class="status-strip">
         <span class="status-pill">Windows PC · {escape(g["price_usd"])}</span>
         <span class="status-pill">Steam Deck: {escape(g["steam_deck"])}</span>
@@ -257,15 +257,15 @@ def build_home(data, page_dates):
   </section>
 
   <section class="hub-section" id="meta-preview">
-    <h2>Current Meta Snapshot (Week +3 Patch · 11 Dec 2026)</h2>
+    <h2>Current Meta Snapshot (Winter Patch · 24 Dec 2026)</h2>
     <div class="preview-grid">
       <div class="preview-card">
-        <strong>Biggest 11 Dec Shifts</strong>
-        <p><strong>Silver Bullet</strong> buffed to +3 pierce and <strong>Bloodbile</strong> doubled to 20 damage over 2s. <strong>Laser + Portals</strong> lost its 2× fire-rate bonus; Shadow (30%), Aura (33 weight), Onde (110%), and Holy Collapse (150 HP) were trimmed.</p>
+        <strong>24 Dec Rune Buffs &amp; Bust Reworks</strong>
+        <p><strong>Bloodlust</strong> (240% fire rate), <strong>Bloodbile</strong> (20% slow), <strong>Bloodshots</strong> (15 weight), <strong>Goliath</strong> (700 HP/stage), and <strong>Damocles</strong> (20 armor, +40% armor multiplier) were adjusted. <strong>Bust of Saint Francis</strong> now blocks only Boss Strikes, Arrows, and Lances; <strong>Bust of Saint Elizabeth</strong> now blocks Magic, Fire, and Plague plus regen.</p>
       </div>
       <div class="preview-card">
-        <strong>Endless Cap &amp; Deck Fix</strong>
-        <p>Fire rate is hard-capped at <strong>{escape(g["fire_rate_cap"])}</strong> with bullet packing, leaderboards reset on 11 Dec, Nails can no longer be sold, and Sorbonne crashes on Steam Deck were fixed.</p>
+        <strong>Additive Negative Weight &amp; Sloth Endless</strong>
+        <p><strong>Negative weight</strong> now stacks additively with Haste/Radius instead of multiplying fire rate (tempering early Glass Nail scaling), <strong>Sloth's Endless HP</strong> was nerfed to compensate, bullet size is capped smaller, and the remastered OST is live.</p>
       </div>
     </div>
   </section>
@@ -273,9 +273,8 @@ def build_home(data, page_dates):
   <section class="hub-section" id="updates">
     <h2>Latest Updates &amp; Guide Highlights</h2>
     <ul class="updates-list">
-      <li><span class="u-date">17 Dec 2026</span><br><strong>Pre-Winter Patch (16 Dec 2026):</strong> Fixed Destroyer Gem reducing bullets to nothing on fire, Marseille drawing, Bestiary/Explorer/Boss Kills achievements, 300g Boss drops loading tip, Russian/CJK 100g sell translation, Epiphanies pulsating lights, and Leaderboard score reporting (OST album coming shortly; 11 Dec rune balance unchanged). See <a href="/korridor/runes-tier-list/#dec11-changes">Patch notes</a> and <a href="/korridor/bosses-scrolls-ending/#endless-mode">Endless &amp; Leaderboard</a>.</li>
-      <li><span class="u-date">16 Dec 2026</span><br><a href="/korridor/runes-tier-list/">All {n_runes} Runes &amp; {n_runes} Unique Gems</a> calibrated to the 11 Dec patch (Silver Bullet +3 pierce, Bloodbile 20 dmg, Shadow/Aura 2,500g).</li>
-      <li><span class="u-date">16 Dec 2026</span><br><a href="/korridor/builds/">Builds &amp; Weight Calculator</a> updated post-Laser+Portals nerf with Weight &amp; Bullet Noise mechanics.</li>
+      <li><span class="u-date">25 Dec 2026</span><br><strong>Winter Patch (24 Dec 2026):</strong> Remastered OST (plus new Endless+1 and faster Endless+2+ Sorbonne tracks), 5 rune buffs (Bloodlust 240%, Bloodbile 20% slow, Bloodshots 15 weight, Goliath 700 HP, Damocles 20 armor / +40%), additive negative-weight fire rate, Sloth Endless HP nerf, Bust of Saint Francis/Elizabeth reworks, smaller bullet-size cap, and Marseille Gold / achievement fixes. See <a href="/korridor/runes-tier-list/#dec11-changes">Patch notes</a>, <a href="/korridor/builds/#weight-noise">Weight rules</a>, and <a href="/korridor/bosses-scrolls-ending/#endless-mode">Sloth &amp; Endless</a>.</li>
+      <li><span class="u-date">17 Dec 2026</span><br><strong>Pre-Winter Patch (16 Dec 2026):</strong> Fixed Destroyer Gem reducing bullets to nothing on fire, Marseille drawing, Bestiary/Explorer/Boss Kills achievements, 300g Boss drops loading tip, Russian/CJK 100g sell translation, Epiphanies pulsating lights, and Leaderboard score reporting.</li>
       <li><span class="u-date">16 Dec 2026</span><br><a href="/korridor/catacombs-map/">Catacombs Map &amp; Unlocks</a> includes all 6 key steps, Descent/Sleep starts, 30 Grunt Teeth, and the 4th Antioch reroll bowl.</li>
     </ul>
   </section>
@@ -309,7 +308,7 @@ def build_home(data, page_dates):
     html = shell(
         BASE,
         "KORRIDOR Guide & Wiki: Builds, Runes, Map & Scrolls",
-        "KORRIDOR guide calibrated to the 11 Dec patch: best builds, Weight & Bullet Noise calculator, all 35 runes and gems, catacombs key map, and 5-scroll ending.",
+        "KORRIDOR guide calibrated to the 24 Dec Winter Patch: best builds, Weight & Bullet Noise calculator, all 35 runes and gems, catacombs key map, and 5-scroll ending.",
         main,
         "/assets/korridor/promo/hero-gate-1280.webp",
         fmt="hub",
@@ -385,7 +384,7 @@ def build_builds(data, page_dates):
         )
 
     faqs = [
-        ("What does Weight do in KORRIDOR?", "Weight reduces both your character movement speed and weapon fire rate. Keep total published rune weight under 60 during early runs unless you already have Haste or negative-weight shop items."),
+        ("What does Weight do in KORRIDOR?", "Weight reduces both your character movement speed and weapon fire rate. Keep total published rune weight under 60 during early runs unless you already have Haste or negative-weight shop items. Since the 24 Dec Winter Patch, negative weight adds to Haste/Radius fire-rate bonuses instead of multiplying them, curbing early Glass Nail fire-rate spikes."),
         ("How do you counter Bullet Noise?", "Pair Noise (+2 bullet noise) with Focus (-1 noise, -10% spread) or the Radius Gem (-1 noise from Constantinople). High-fire-rate spread increases are capped to prevent runs from becoming uncontrollable."),
         ("Does Laser + Portals still give double fire rate?", "No. The 11 December Week +3 Patch explicitly removed the 2× fire-rate bonus on Laser + Portals, so Endless builds now favor Echo, Scar, Silver Bullet, and Focus."),
     ]
@@ -396,7 +395,7 @@ def build_builds(data, page_dates):
     <h1>Best KORRIDOR Builds, Weight &amp; Bullet Noise Guide</h1>
     <p class="byline">Megabonk.org · Updated {escape(updated_str)} · {escape(g.get("balance_patch", g["current_patch"]))}</p>
     <div class="answer">
-      <p><strong>Best all-round setup (11 Dec patch): Focus + Spread + Scar + Echo</strong> with Echo Gem, Spread Gem, and Scar Gem. Its published rune weight subtotal is <strong>{first_total}</strong> ({escape(first_breakdown)}; {len(first_unlisted)} runes have no published weight card), keeping known movement and fire-rate drag low. Pick one of the {len(data["builds"])} ready loadouts below, then sum your known weighted runes in the calculator.</p>
+      <p><strong>Best all-round setup (24 Dec Winter Patch): Focus + Spread + Scar + Echo</strong> with Echo Gem, Spread Gem, and Scar Gem. Its published rune weight subtotal is <strong>{first_total}</strong> ({escape(first_breakdown)}; {len(first_unlisted)} runes have no published weight card), keeping known movement and fire-rate drag low. Pick one of the {len(data["builds"])} ready loadouts below, then sum your known weighted runes in the calculator.</p>
     </div>
   </header>
 
@@ -404,7 +403,7 @@ def build_builds(data, page_dates):
 
   <article class="prose">
     <section id="more-builds">
-      <h2>More Patch-Current Loadouts (11 Dec)</h2>
+      <h2>More Patch-Current Loadouts (24 Dec Winter Patch)</h2>
       <nav class="toc" aria-label="On this page">
         <strong>On this page</strong>
         <a href="#more-builds">More Loadouts</a>
@@ -438,9 +437,9 @@ def build_builds(data, page_dates):
         <table>
           <thead><tr><th>Stat</th><th>Exact Effect</th><th>Biggest Sources</th><th>How to Counter / Control</th></tr></thead>
           <tbody>
-            <tr><td><strong>Weight</strong></td><td>Slows movement speed and reduces weapon fire rate.</td><td>Destroyer (+180), Pierce (+80), Burst (+80), Silver Bullet (+40), Aura (+33), Spread (+25), Strength (+20), Bloodshots (+20), Lightning (+20), Silver Gem (+20), Scar (+5).</td><td>Buy negative-weight shop items, pair with Haste (+70% fire rate, +5% move speed), and avoid combining Spread + Destroyer early.</td></tr>
+            <tr><td><strong>Weight</strong></td><td>Slows movement speed and reduces weapon fire rate. Since the 24 Dec Winter Patch, <strong>negative weight</strong> adds to Haste/Radius fire-rate increases instead of acting as a multiplier (tempering early Glass Nail builds).</td><td>Destroyer (+180), Pierce (+80), Burst (+80), Silver Bullet (+40), Aura (+33), Spread (+25), Strength (+20), Lightning (+20), Silver Gem (+20), Bloodshots (+15, lowered from +20 on 24 Dec), Scar (+5).</td><td>Buy negative-weight shop items to cancel drag, pair with Haste (+70% fire rate, +5% move speed), and scale damage multipliers rather than expecting multiplicative negative-weight fire rate.</td></tr>
             <tr><td><strong>Bullet Noise</strong></td><td>Adds random angular deviation to every fired bullet, widening wave coverage at the cost of boss accuracy.</td><td>Noise rune (+2 bullet noise, +80% fire rate); extreme fire rates also raise spread up to a hard cap.</td><td>Take <strong>Focus</strong> (-1 noise, -10% spread), buy <strong>Radius Gem</strong> (-1 noise in Constantinople), or buy <strong>Spread Gem</strong> (-25% side-cannon spread in Lyon).</td></tr>
-            <tr><td><strong>Fire Rate Cap</strong></td><td>Hard-capped at <strong>10,000 bullets/sec</strong> since the 11 Dec patch; extreme rates pack bullets into larger projectiles for stability.</td><td>Haste, Bloodlust, Holy Fervor, Onde, Portals, Hystery.</td><td>Once near late Endless speeds, invest in damage multipliers (Echo, Focus, Scar, Passion) instead of extra fire-rate lag.</td></tr>
+            <tr><td><strong>Fire Rate &amp; Bullet Caps</strong></td><td>Fire rate is hard-capped at <strong>10,000 bullets/sec</strong> (since 11 Dec) with bullet packing, and the 24 Dec Winter Patch capped <strong>bullet size</strong> to a smaller value.</td><td>Haste, Bloodlust (+240%), Holy Fervor, Onde, Portals, Hystery, Destroyer (+1 bullet size).</td><td>Once near late Endless speeds, invest in damage multipliers (Echo, Focus, Scar, Passion) instead of extra fire-rate lag.</td></tr>
           </tbody>
         </table>
       </div>
@@ -475,7 +474,7 @@ def build_builds(data, page_dates):
     html = shell(
         BASE + "builds/",
         "Best KORRIDOR Builds, Weight & Bullet Noise Guide",
-        "4 best KORRIDOR builds updated for the 11 Dec patch, interactive Rune Weight calculator, Bullet Noise rules, stage order, and key shop gems.",
+        "4 best KORRIDOR builds updated for the 24 Dec Winter Patch, interactive Rune Weight calculator, Bullet Noise rules, stage order, and key shop gems.",
         main,
         "/assets/korridor/frames/goliath-plague-build.webp",
         fmt="build",
@@ -531,6 +530,7 @@ def build_runes_tier(data):
             f'<td>{escape(r["gem_effect"])}</td></tr>'
         )
 
+    patch_dec24_bullets = "".join(f"<li>{escape(p)}</li>" for p in data.get("patch_dec24", []))
     patch_bullets = "".join(f"<li>{escape(p)}</li>" for p in data["patch_dec11"])
     patch_dec16_bullets = "".join(f"<li>{escape(p)}</li>" for p in data.get("patch_dec16", []))
 
@@ -566,7 +566,7 @@ def build_runes_tier(data):
     <h1>KORRIDOR Rune Tier List &amp; All {n_runes} Runes</h1>
     <p class="byline">Megabonk.org · Updated {escape(g["updated_display"])} · {escape(g["current_patch"])} · Ranked for full clears &amp; Endless scaling</p>
     <div class="answer">
-      <p><strong>S-Tier picks (11 Dec patch): Focus, Holy Bullet, Scar, Damocles, and Echo.</strong> Rankings combine current patch balance, published Weight cost, and boss scaling across all {n_runes} runes. Click any rune below to jump to its stats and matching Unique Gem.</p>
+      <p><strong>S-Tier picks (24 Dec Winter Patch): Focus, Holy Bullet, Scar, Damocles, and Echo.</strong> Rankings combine current patch balance, published Weight cost, and boss scaling across all {n_runes} runes. Click any rune below to jump to its stats and matching Unique Gem.</p>
     </div>
   </header>
 
@@ -576,7 +576,7 @@ def build_runes_tier(data):
     <strong>On this page</strong>
     <a href="#ab-tiers">A &amp; B Tiers</a>
     <a href="#all-runes">All {n_runes} Runes Table</a>
-    <a href="#dec11-changes">11–16 Dec Patch Shifts</a>
+    <a href="#dec11-changes">Dec 11–24 Patch Shifts</a>
     <a href="#unique-gems">All {n_runes} Unique Gems &amp; 7 Shops</a>
     <a href="#common-gems">5 Common Drop Gems</a>
     <a href="#faq">FAQ</a>
@@ -616,7 +616,7 @@ def build_runes_tier(data):
       </div>
       <div class="table-wrap" tabindex="0" role="region" aria-label="All 35 KORRIDOR runes">
         <table id="runes-table">
-          <thead><tr><th>Rune</th><th>Area Pool</th><th>Tier</th><th>Weight</th><th>Current Effect (11 Dec Patch)</th><th>Matching Gem</th></tr></thead>
+          <thead><tr><th>Rune</th><th>Area Pool</th><th>Tier</th><th>Weight</th><th>Current Effect (24 Dec Winter Patch)</th><th>Matching Gem</th></tr></thead>
           <tbody>{"".join(rune_rows)}</tbody>
         </table>
       </div>
@@ -624,12 +624,14 @@ def build_runes_tier(data):
     </section>
 
     <section id="dec11-changes">
-      <h2>Week +3 Patch (11 Dec 2026) &amp; Pre-Winter Patch (16 Dec 2026)</h2>
+      <h2>Winter Patch (24 Dec 2026) &amp; Prior December Patches</h2>
+      <h3>Winter Patch (24 Dec 2026) — Rune Buffs, Weight Rework &amp; Busts</h3>
+      <ul>{patch_dec24_bullets}</ul>
       <h3>Pre-Winter Patch (16 Dec 2026) — Bugfix Notes</h3>
       <ul>{patch_dec16_bullets}</ul>
-      <h3>Week +3 Patch (11 Dec 2026) — Who Rose &amp; Who Dropped</h3>
+      <h3>Week +3 Patch (11 Dec 2026) — Prior Balance Shifts</h3>
       <ul>{patch_bullets}</ul>
-      <p><strong>Key meta takeaway:</strong> No rune numbers or gem prices changed on 16 Dec (Destroyer Gem's bullet-vanishing bug is fixed). Silver Bullet stays A-Tier thanks to +3 pierce, and Bloodbile remains a close-range shredder at 20 damage over 2s. Avoid chasing the old Holy Laser + Portals double-fire-rate combo—check our <a href="/korridor/builds/">updated KORRIDOR Builds</a> for post-patch setups.</p>
+      <p><strong>Key meta takeaway:</strong> On 24 Dec, Blood builds received three direct buffs (Bloodlust 240% fire rate, Bloodbile 20% slow, Bloodshots 15 weight), Goliath jumped to +700 HP/stage, and Damocles shifted to +20 flat armor / +40% armor multiplier (scaling even better with Holy Bash). Because negative weight now stacks additively with fire-rate buffs instead of multiplying them, prioritize multiplicative damage runes (Echo, Focus, Scar) in our <a href="/korridor/builds/">updated KORRIDOR Builds</a>.</p>
     </section>
 
     <section id="unique-gems">
@@ -680,7 +682,7 @@ def build_runes_tier(data):
     html = shell(
         BASE + "runes-tier-list/",
         f"KORRIDOR Rune Tier List & All {n_runes} Runes + Gems",
-        f"KORRIDOR tier list and filterable database for all {n_runes} runes and {n_runes} unique gems across 7 shops, updated for the 11 Dec patch.",
+        f"KORRIDOR tier list and filterable database for all {n_runes} runes and {n_runes} unique gems across 7 shops, updated for the 24 Dec Winter Patch.",
         main,
         "/assets/korridor/frames/sorbonne-fire-burst.webp",
         fmt="tier",
@@ -843,7 +845,7 @@ def build_bosses(data):
       <h2>All {len(bosses)} KORRIDOR Bosses &amp; Counter Tactics</h2>
       <div class="table-wrap" tabindex="0" role="region" aria-label="All 6 KORRIDOR bosses">
         <table>
-          <thead><tr><th>Boss</th><th>Combat Area</th><th>Route Role</th><th>Forgive Scroll</th><th>Mechanics &amp; 11 Dec Patch Tips</th></tr></thead>
+          <thead><tr><th>Boss</th><th>Combat Area</th><th>Route Role</th><th>Forgive Scroll</th><th>Mechanics &amp; Patch Tips</th></tr></thead>
           <tbody>{boss_rows}</tbody>
         </table>
       </div>
@@ -851,13 +853,14 @@ def build_bosses(data):
     </section>
 
     <section id="endless-mode">
-      <h2>Beating Sloth &amp; Endless Mode Rules (11–16 Dec Patches)</h2>
+      <h2>Beating Sloth &amp; Endless Mode Rules (Winter Patch · 24 Dec)</h2>
       <ul>
-        <li><strong>Pendulum phase &amp; Damocles:</strong> If you carry <strong>Damocles</strong>, its sword strikes Sloth once right before the pendulum phase begins (and clears automatically on boss death).</li>
-        <li><strong>Memory Trolls &amp; Sorcerers:</strong> Memory Trolls detonate twice—clear out after the first blast unless you hold the <em>Bust of Saint Francis</em> shop item. Dodge Sorcerer casts first to avoid stun-locks.</li>
+        <li><strong>24 Dec Winter Patch Endless &amp; Bust updates:</strong> <strong>Sloth's HP in Endless was nerfed</strong> to compensate for negative weight switching from multiplicative to additive fire-rate scaling. <strong>Bust of Saint Francis</strong> now protects only against Boss Strikes, Arrows, and Lances; <strong>Bust of Saint Elizabeth</strong> now protects against Magic, Fire, and Plague and adds small regen (previous effects removed). Bullet size is also capped to a smaller value, and the remastered OST adds a new Endless+1 track plus a faster Sorbonne track for Endless+2+.</li>
+        <li><strong>Pendulum phase &amp; Damocles:</strong> If you carry <strong>Damocles</strong> (+20 armor, +40% armor multiplier since 24 Dec), its sword strikes Sloth once right before the pendulum phase begins (and clears automatically on boss death).</li>
+        <li><strong>Memory Trolls &amp; Sorcerers:</strong> Memory Trolls detonate twice—step clear after the first blast rather than relying on the old Bust of Saint Francis effect. Dodge Sorcerer casts first to avoid stun-locks.</li>
         <li><strong>Sleep Mode ending fix:</strong> Since the 2 Dec hotfix, you can still defeat Sloth and enter Endless Mode after completing the Sleep historical route even if you skipped the parchments.</li>
         <li><strong>11 Dec Endless stability limits:</strong> Fire rate is hard-capped at <strong>10,000 bullets/sec</strong> with automatic bullet packing, bosses can be looted at most 20 times per second, and leaderboards were reset on 11 Dec for the post-patch meta. See our <a href="/korridor/builds/">Best KORRIDOR Builds</a> for Endless-ready loadouts.</li>
-        <li><strong>16 Dec Pre-Winter Patch fixes:</strong> Improved score checking and reporting to the Leaderboard, fixes for the Bestiary, Explorer, and Boss Kills achievements, complete Marseille drawing fix, restored pulsating lights between Epiphanies, and corrected the loading screen tip about Boss drops to mention 300 gold.</li>
+        <li><strong>16–24 Dec achievement &amp; leaderboard fixes:</strong> The 16 Dec patch improved Leaderboard score reporting and fixed Bestiary, Explorer, and Boss Kills achievements; the 24 Dec Winter Patch additionally fixed the <em>Marseille Gold from Wheelbarrow Fleas</em> feat plus previously unobtainable achievements (Sorbonne &amp; Marseille book completion, purchasing all shop items, visiting all rooms, and more).</li>
       </ul>
     </section>
 
@@ -906,7 +909,7 @@ def build_trust_and_404(data, email, page_dates):
     </section>
     <section id="methodology">
       <h2>How Facts &amp; Patch Numbers Are Verified</h2>
-      <p>Game facts, pricing, platform details, and balance changes are verified against official Steam store listings, TinyToad's Steam patch notes (including the 16 December 2026 Pre-Winter Patch, 11 December 2026 Week +3 Patch, and 9 December 2026 roadmap), and cross-checked Steam Community gameplay guides. Published values are updated when official patches alter rune stats, gem prices, or mechanics.</p>
+      <p>Game facts, pricing, platform details, and balance changes are verified against official Steam store listings, TinyToad's Steam patch notes (including the 24 December 2026 Winter Patch, 16 December 2026 Pre-Winter Patch, 11 December 2026 Week +3 Patch, and 9 December 2026 roadmap), and cross-checked Steam Community gameplay guides. Published values are updated when official patches alter rune stats, gem prices, or mechanics.</p>
       <p><strong>Visual assets:</strong> The hub hero image comes from the official Steam Store page for KORRIDOR (AppID 3739580). Inner-page gameplay screenshots and 64×64 HUD icons are cropped from public Steam Community gameplay captures of KORRIDOR and are used strictly for visual reference; common category icons are shared across related rune/gem rows where individual unique art is not separately isolated.</p>
     </section>
     <section id="disambiguation">

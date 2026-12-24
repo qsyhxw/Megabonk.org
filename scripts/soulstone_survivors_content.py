@@ -84,14 +84,14 @@ PAGES = [
         h1='Choose online or local co-op',
         desc='Compare Soulstone Survivors single-player support, online and local fan mods, installation requirements, joining steps and known limits.',
         image='coop',
-        answer='Soulstone Survivors is single-player in the base game. On Windows PC, two separate fan mods add either online co-op (gskolber) or same-PC local co-op (robertojun22). Pick the mod that matches where your friends play, then match your installed game version to that release.',
+        answer='Soulstone Survivors is currently single-player in the base game, with <strong>official co-op multiplayer support</strong> announced on 24 December 2026 for the <strong>second half of 2027</strong>. Until the official mode launches, Windows PC players can use two separate fan mods for online co-op (gskolber) or same-PC local co-op (robertojun22)—pick the mod that fits your group and match your installed game version to that release.',
         sections=[
             ('choose', 'Which route fits your group?', table(
                 ['Your Setup', 'Mod Project', 'Requirements & Version Notes'],
                 [
                     ['Separate Windows PCs', 'Soulstone Coop (gskolber)', 'v1.12.0 (22 Dec 2026); BepInEx 6 IL2CPP; targets game 1.5.3.2. Everyone must run 1.12.0 (does not connect to 1.1.x).'],
                     ['One Windows PC', 'Soulstone-Coop (robertojun22)', 'BepInEx 6 IL2CPP; README tested on 1.5d2. Connect one controller per extra player.'],
-                    ['PS5, Xbox, macOS or Linux', 'Single-player only', 'Windows BepInEx loader packages do not apply to consoles or non-Windows builds.'],
+                    ['PS5, Xbox, macOS, Linux (or waiting for official)', 'Single-player now · Official co-op planned H2 2027', 'Windows BepInEx loaders do not run on consoles or non-Windows builds. Game Smithing’s 24 Dec 2026 roadmap schedules official co-op multiplayer for the second half of 2027 (platform details TBD).'],
                 ]
             ) + para('Soulstone Coop 1.12.0 supports up to 8 players (1 host + 7 guests) across <strong>Survivors</strong> (with Endless and Boss Rush), <strong>Mastery (Unholy Cathedral)</strong>, and <strong>Crusade (Titan Hunt)</strong>. It adds an in-game <strong>Settings</strong> button on the Co-op tab, shared debuffs and Team XP, chests/ore/map tasks and saved weapon materials for guests, upgrade choices that pause every player (up to 60 s per pick, or host <strong>F4</strong> to resume at once), and 45-second automatic reconnect plus mid-run rejoin via <strong>Fight</strong>. Keep backups of your save folder before installing either plugin.')),
             ('online', 'Online Co-op Installation & Joining (v1.12.0)', para('Download <code>SoulstoneCoop-1.12.0.zip</code> only from <a href="https://github.com/gskolber/soulstone-survivors-coop/releases" target="_blank" rel="noopener noreferrer">GitHub · gskolber Releases ↗</a> (author-published SHA-256: <code>0adb23f682f9bde10620784b803b2fe8d603322d5026ac2d47b2430f78f03fd4</code>, verifiable with <code>Get-FileHash .\\SoulstoneCoop-1.12.0.zip</code> in PowerShell) and follow these steps:') + ol([
@@ -108,7 +108,7 @@ PAGES = [
                 '<strong>Loader conflict &amp; clean rollback:</strong> Not compatible with MelonLoader mods (one mod loader at a time). To uninstall gskolber’s mod cleanly, delete <code>winhttp.dll</code>, <code>doorstop_config.ini</code>, <code>.doorstop_version</code>, the <code>dotnet</code> folder, and the <code>BepInEx</code> folder from the game directory. See the <a href="' + P + 'mods/">Mods &amp; Loaders guide</a> for loader details.',
             ])),
         ],
-        updated_label='23 December 2026',
+        updated_label='25 December 2026',
     ),
     dict(
         slug='builds',

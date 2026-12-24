@@ -143,8 +143,8 @@ def home():
         f'<nav class="quick" aria-label="Most opened guides"><span>Most opened</span>'
         f'<a href="{P}tier-list/">Tier List</a><a href="{P}characters/">23 Characters</a>'
         f'<a href="{P}runes/">83 Runes</a><a href="{P}titan-hunt/">Titan Hunt</a><a href="{P}builds/">Builds</a></nav>'
-        f'<ul class="status" aria-label="Game status"><li>Platforms<b>PC · PS5 · Xbox</b></li>'
-        f'<li>Players<b>Single-player (Co-op mods)</b></li><li>Release<b>1.0+ · 23 Characters</b></li>'
+        f'<ul class="status" aria-label="Game status"><li>Platforms<b>PC · PS5 · Xbox (Switch 2)</b></li>'
+        f'<li>Players<b>Solo · Co-op H2 2027</b></li><li>Release<b>1.0+ · 23 Characters</b></li>'
         f'<li>Updated<b>{CHECKED}</b></li><li class="unofficial">Status<b>Unofficial fan guide</b></li></ul></div>'
         f'<div class="hero-visual">' + figure('combat') + '</div></header>'
     )
@@ -168,7 +168,7 @@ def home():
     allguides = f'<section class="section" id="all-guides"><div class="section-head"><h2>All guides by task</h2></div><div class="groups">{grp}</div></section>'
     about = (
         f'<section class="section" id="platforms"><div class="about-game"><div><h2>About the game</h2>'
-        f'<p>Soulstone Survivors is a 3D horde-survival action roguelite by Game Smithing Limited. Steam App 2066020 left Early Access on 17 June 2025 with 23 playable Void Hunters, Titan Hunt, Unholy Cathedral, and Relic Artifact Powers across Windows, macOS, and Linux, alongside PS5 and Xbox Series releases.</p>'
+        f'<p>Soulstone Survivors is a 3D horde-survival action roguelite by Game Smithing Limited. Steam App 2066020 left Early Access on 17 June 2025 with 23 playable Void Hunters, Titan Hunt, Unholy Cathedral, and Relic Artifact Powers across Windows, macOS, and Linux, alongside PS5 and Xbox Series releases. On 24 December 2026, the official 2027 roadmap outlined an Early 2027 QoL/balance update and Switch 2 version, a mid-2027 DLC plus free progression system overhaul, and official co-op multiplayer in the second half of 2027.</p>'
         f'<p>Official pages: ' + ext(S['store'][0], 'Steam') + ' · ' + ext(S['official'][0], 'Official site') + '.</p></div>'
         f'<div><h2>How to use this guide</h2><p>Start with the <a href="{P}characters/">23-character unlock database</a> and <a href="{P}runes/">83-rune filter</a> to plan your Runic Power, then pick a <a href="{P}tier-list/">tier-list</a> hero and follow a <a href="{P}builds/">1.0+ build</a> into Overlord or <a href="{P}titan-hunt/">Titan Hunt</a>.</p></div></div></section>'
     )
