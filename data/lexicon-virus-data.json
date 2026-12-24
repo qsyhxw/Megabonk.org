@@ -1,0 +1,2482 @@
+{
+  "game": "lexicon-virus",
+  "name": "Lexicon Virus",
+  "zh_name": "詞條感染",
+  "developer": "WailiGames",
+  "version": "3.6.0-web.2",
+  "release_date": "2026-12-16",
+  "updated": "2026-12-24",
+  "official_url": "https://wailigames.itch.io/lexicon-virus",
+  "devlog_url": "https://wailigames.itch.io/lexicon-virus/devlog/1869893/lexicon-virus-is-now-in-public-playtest",
+  "constants": {
+    "sectors": 3,
+    "floors": 24,
+    "floors_per_sector": 8,
+    "bosses": 3,
+    "puzzles": 9,
+    "compute_per_turn": 3,
+    "free_moves": 2,
+    "extract_range": 3,
+    "chamber_slots": 2,
+    "collision_dmg": 5,
+    "blast_dmg": 20,
+    "chain_max_depth": 5,
+    "mod_limit": 5,
+    "enemy_slot_recovery_turns": 1,
+    "ally_slot_recovery_turns": 2,
+    "enemy_inject_durability": 1,
+    "ally_inject_durability": 3,
+    "crash_turn_normal": 8,
+    "crash_turn_boss": 10
+  },
+  "tags": [
+    {
+      "id": "R1_ROUND_END",
+      "slug": "turn-end",
+      "name": "Turn End",
+      "zh": "回合結束時",
+      "short": "End",
+      "color": "red",
+      "slot": "Trigger",
+      "source": "Standard",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "At the end of every turn",
+      "desc": "Triggers once at the end of every turn.",
+      "usage": "Put it on any rule and it runs by itself every turn."
+    },
+    {
+      "id": "R2_ON_DAMAGE",
+      "slug": "when-hit",
+      "name": "When Hit",
+      "zh": "受傷時",
+      "short": "Hurt",
+      "color": "red",
+      "slot": "Trigger",
+      "source": "Standard",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "When damaged",
+      "desc": "Triggers when its owner takes damage (collisions included), even if the damage is lethal.",
+      "usage": "On yourself it is a counterattack; on an enemy, it only acts when hit."
+    },
+    {
+      "id": "R3_ON_MOVE",
+      "slug": "on-move",
+      "name": "On Move",
+      "zh": "位移後",
+      "short": "Move",
+      "color": "red",
+      "slot": "Trigger",
+      "source": "Standard",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "After each move",
+      "desc": "Triggers every time its owner finishes a move (moving, being pushed, pulled, swapped, or knocked back).",
+      "usage": "Put it on an enemy that walks so it triggers with every step, or on yourself with Sprint Module."
+    },
+    {
+      "id": "R4_ON_INJECT",
+      "slug": "on-inject",
+      "name": "On Inject",
+      "zh": "被注入時",
+      "short": "Inject",
+      "color": "red",
+      "slot": "Trigger",
+      "source": "Standard",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "When injected",
+      "desc": "Triggers right away whenever a tag is injected into this unit and its rule is complete. Injecting On Inject itself does not count.",
+      "usage": "Set it up first, then inject any tag to fire the rule immediately on demand."
+    },
+    {
+      "id": "R5_ON_DEATH",
+      "slug": "on-death",
+      "name": "On Death",
+      "zh": "死亡時",
+      "short": "Death",
+      "color": "red",
+      "slot": "Trigger",
+      "source": "Standard",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "On death",
+      "desc": "Triggers once when its owner dies from any cause (self-destruct included). Ordinary damage does not trigger it.",
+      "usage": "Slot onto a low-HP enemy so it blasts or heals on its way out; doubles with Remote Fuse."
+    },
+    {
+      "id": "R6_ON_KILL",
+      "slug": "other-death",
+      "name": "Other Death",
+      "zh": "他人死亡",
+      "short": "Kill",
+      "color": "red",
+      "slot": "Trigger",
+      "source": "Standard",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "When another unit dies",
+      "desc": "Triggers when any other unit dies: enemies, powder kegs, and crates all count. Its own death does not.",
+      "usage": "Implant on yourself so every destroyed enemy or barrel triggers your rule automatically."
+    },
+    {
+      "id": "B1_SELF",
+      "slug": "self",
+      "name": "Self",
+      "zh": "自己",
+      "short": "Self",
+      "color": "blue",
+      "slot": "Target",
+      "source": "Standard",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "itself",
+      "desc": "Affects only its owner.",
+      "usage": "Inject into an enemy attacker so it hits itself; pair with Shield or Heal on yourself."
+    },
+    {
+      "id": "B2_CROSS_ADJACENT",
+      "slug": "cross",
+      "name": "Cross",
+      "zh": "十字相鄰",
+      "short": "Cross",
+      "color": "blue",
+      "slot": "Target",
+      "source": "Standard",
+      "evolves_to": "Surround",
+      "evolves_from": null,
+      "phrase": "all orthogonally adjacent units",
+      "desc": "Hits all four orthogonal neighbors (up, down, left, right), friend or foe.",
+      "usage": "Inject into an enemy clustered near allies so it hits its own squad; stand diagonally to stay safe."
+    },
+    {
+      "id": "B2X_SURROUND",
+      "slug": "surround",
+      "name": "Surround",
+      "zh": "周圍八格",
+      "short": "Ring",
+      "color": "blue",
+      "slot": "Target",
+      "source": "Evolved",
+      "evolves_to": null,
+      "evolves_from": "Cross",
+      "phrase": "all units in the 8 surrounding tiles",
+      "desc": "Hits every unit in the 8 surrounding tiles, corners included, friend or foe. Evolved from Cross (Rapid).",
+      "usage": "Upgrades Cross coverage from 4 tiles to 8; lethal on Mirror counter builds and Blast chains."
+    },
+    {
+      "id": "B3_NEAREST_FOE",
+      "slug": "nearest-foe",
+      "name": "Nearest Foe",
+      "zh": "最近敵方",
+      "short": "Near",
+      "color": "blue",
+      "slot": "Target",
+      "source": "Standard",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "the nearest foe",
+      "desc": "Targets the nearest hostile unit within range. Enemies pick you, you pick enemies, neutral units pick anyone (tie goes to first unit spawned).",
+      "usage": "Best on neutral Auto Turrets or on yourself for reliable single-target hits within range."
+    },
+    {
+      "id": "B4_LINE",
+      "slug": "lines",
+      "name": "Lines",
+      "zh": "直線",
+      "short": "Lines",
+      "color": "blue",
+      "slot": "Target",
+      "source": "Standard",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "all units in its row and column",
+      "desc": "Hits every unit in the owner's full row and column, friend or foe, piercing through units in between.",
+      "usage": "Core engine of Resonance Protocol; clears entire corridors and triggers multi-unit chains."
+    },
+    {
+      "id": "B5_WEAKEST_FOE",
+      "slug": "weakest-foe",
+      "name": "Weakest Foe",
+      "zh": "最弱敵方",
+      "short": "Weak",
+      "color": "blue",
+      "slot": "Target",
+      "source": "Reward",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "the foe with the lowest HP",
+      "desc": "Targets the hostile unit in range with the lowest HP (ties go to the unit that entered first).",
+      "usage": "Pairs with Execute Protocol (+10/+20 dmg vs HP <= 15) to guarantee clean executions."
+    },
+    {
+      "id": "B6_DIAGONAL",
+      "slug": "diagonal",
+      "name": "Diagonal",
+      "zh": "斜角相鄰",
+      "short": "Diag",
+      "color": "blue",
+      "slot": "Target",
+      "source": "Standard",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "all diagonally adjacent units",
+      "desc": "Targets all four diagonally touching units, friend or foe. Knockback and pull resolve horizontally.",
+      "usage": "Inject into an enemy so standing orthogonally next to it becomes a safe blind spot."
+    },
+    {
+      "id": "B7_ATTACKER",
+      "slug": "source",
+      "name": "Source",
+      "zh": "觸發者",
+      "short": "Source",
+      "color": "blue",
+      "slot": "Target",
+      "source": "Standard",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "the unit that set it off",
+      "desc": "Targets the unit that caused this trigger (damage, push, or inject) at any distance. Does nothing if no source unit exists.",
+      "usage": "Pair with When Hit for unlimited-range counterattacks against Snipers and Railguns."
+    },
+    {
+      "id": "B8_NEUTRALS",
+      "slug": "all-neutral",
+      "name": "All Neutral",
+      "zh": "所有中立",
+      "short": "Neut",
+      "color": "blue",
+      "slot": "Target",
+      "source": "Boss",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "all neutral units",
+      "desc": "Carried by the Sector 2 Forge Boss part Igniter; targets every neutral object on the board (such as powder kegs and mines).",
+      "usage": "Extract from Igniter to stop board-wide barrel detonations or weaponize kegs on your own turn."
+    },
+    {
+      "id": "G1_DAMAGE_15",
+      "slug": "dmg-15",
+      "name": "Dmg 15",
+      "zh": "傷害 15",
+      "short": "Dmg15",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Standard",
+      "evolves_to": "Dmg 25",
+      "evolves_from": null,
+      "phrase": "deal 15 damage to {t}",
+      "desc": "Deals 15 damage to the target.",
+      "usage": "Default weapon in Standard Protocol; scales to 25+ with Compute Warhead or Rapid evolution."
+    },
+    {
+      "id": "G1X_DAMAGE_25",
+      "slug": "dmg-25",
+      "name": "Dmg 25",
+      "zh": "傷害 25",
+      "short": "Dmg25",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Evolved",
+      "evolves_to": null,
+      "evolves_from": "Dmg 15",
+      "phrase": "deal 25 damage to {t}",
+      "desc": "Deals 25 damage to the target. Evolved from Dmg 15 (Rapid).",
+      "usage": "One-shots most Sector 1-2 enemies and breaks 20 HP Boss parts (Claws, Cooler, Hammer) in a single hit."
+    },
+    {
+      "id": "G2_KNOCKBACK_2",
+      "slug": "knockback-2",
+      "name": "Knockback 2",
+      "zh": "擊退 2",
+      "short": "KB2",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Standard",
+      "evolves_to": "Knockback 4",
+      "evolves_from": null,
+      "phrase": "knock {t} back 2 tiles",
+      "desc": "Knocks the target 2 tiles away from the owner; colliding with a wall or unit deals 5 damage to both.",
+      "usage": "Slam enemies into walls, anchored pillars, or powder kegs to ignite chain blasts."
+    },
+    {
+      "id": "G2X_KNOCKBACK_4",
+      "slug": "knockback-4",
+      "name": "Knockback 4",
+      "zh": "擊退 4",
+      "short": "KB4",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Evolved",
+      "evolves_to": null,
+      "evolves_from": "Knockback 2",
+      "phrase": "knock {t} back 4 tiles",
+      "desc": "Knocks the target 4 tiles away from the owner; collisions deal 5 damage to both (10/15 with Kinetic Boost). Evolved from Knockback 2 (Rapid).",
+      "usage": "Virtually guarantees a wall or unit collision from anywhere on the board."
+    },
+    {
+      "id": "G3_HEAL_10",
+      "slug": "heal-10",
+      "name": "Heal 10",
+      "zh": "回復 10",
+      "short": "Heal10",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Standard",
+      "evolves_to": "Heal 20",
+      "evolves_from": null,
+      "phrase": "restore 10 HP to {t}",
+      "desc": "Restores 10 HP, capped at your starting HP for the current battle.",
+      "usage": "Inject into an enemy targeting you so its attack heals you instead, or feed to Virus Core once safely."
+    },
+    {
+      "id": "G3X_HEAL_20",
+      "slug": "heal-20",
+      "name": "Heal 20",
+      "zh": "回復 20",
+      "short": "Heal20",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Evolved",
+      "evolves_to": null,
+      "evolves_from": "Heal 10",
+      "phrase": "restore 20 HP to {t}",
+      "desc": "Restores 20 HP, capped at battle starting HP. Evolved from Heal 10 (Rapid).",
+      "usage": "Turns enemy attacks into massive emergency sustain during long Sector 3 fights."
+    },
+    {
+      "id": "G4_EXPLODE_SELF_30",
+      "slug": "blast-20",
+      "name": "Blast 20",
+      "zh": "自爆 20",
+      "short": "Bomb20",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Standard",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "deal 20 damage to {t} and take 20",
+      "desc": "Deals 20 damage to each target and 20 self-damage to the owner (if targeting Self, owner takes 20 only once). Chains up to depth 5.",
+      "usage": "Signature Demolition tag; inject into enemies next to allies or onto moving Charge Hounds."
+    },
+    {
+      "id": "G5_PULL_2",
+      "slug": "pull-2",
+      "name": "Pull 2",
+      "zh": "拉近 2",
+      "short": "Pull2",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Standard",
+      "evolves_to": "Pull 4",
+      "evolves_from": null,
+      "phrase": "pull {t} in 2 tiles",
+      "desc": "Pulls the target 2 tiles toward the owner; colliding with a wall or any unit (owner included) deals 5 damage to both.",
+      "usage": "Drag ranged Snipers into powder kegs or trigger On Move effects on enemies."
+    },
+    {
+      "id": "G5X_PULL_4",
+      "slug": "pull-4",
+      "name": "Pull 4",
+      "zh": "拉近 4",
+      "short": "Pull4",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Evolved",
+      "evolves_to": null,
+      "evolves_from": "Pull 2",
+      "phrase": "pull {t} in 4 tiles",
+      "desc": "Pulls the target 4 tiles toward the owner; collisions deal 5 damage to both. Evolved from Pull 2 (Rapid).",
+      "usage": "Cross-board displacement that reliably collides targets into obstacles or Mines."
+    },
+    {
+      "id": "G6_DRAIN_10",
+      "slug": "drain-10",
+      "name": "Drain 10",
+      "zh": "吸取 10",
+      "short": "Drain10",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Standard",
+      "evolves_to": "Drain 20",
+      "evolves_from": null,
+      "phrase": "drain 10 HP from {t}",
+      "desc": "Deals 10 damage to the target and restores 10 HP to the owner (up to battle starting HP for the player).",
+      "usage": "Implant on yourself for simultaneous offense and sustain without wasting Compute on heals."
+    },
+    {
+      "id": "G6X_DRAIN_20",
+      "slug": "drain-20",
+      "name": "Drain 20",
+      "zh": "吸取 20",
+      "short": "Drain20",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Evolved",
+      "evolves_to": null,
+      "evolves_from": "Drain 10",
+      "phrase": "drain 20 HP from {t}",
+      "desc": "Deals 20 damage to the target and restores 20 HP to the owner. Evolved from Drain 10 (Rapid).",
+      "usage": "One of the strongest late-game sustain finishers in Infection 3-5."
+    },
+    {
+      "id": "G7_SWAP",
+      "slug": "swap",
+      "name": "Swap",
+      "zh": "交換",
+      "short": "Swap",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Standard",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "swap places with {t}",
+      "desc": "Swaps positions with the first movable target. Counts as a move for the target, not for the owner.",
+      "usage": "Drop enemies onto lethal tiles or trigger their On Move rules; refunds 1 Compute with Sync Protocol."
+    },
+    {
+      "id": "G8_EXECUTE",
+      "slug": "execute",
+      "name": "Execute",
+      "zh": "強制執行",
+      "short": "Force",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Standard",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "force {t} to run its rule",
+      "desc": "Forces the target to execute its own complete rule immediately, ignoring its trigger condition.",
+      "usage": "Detonate powder kegs on command or force rewritten enemies to fire twice per turn."
+    },
+    {
+      "id": "G9_SAMPLE",
+      "slug": "sample",
+      "name": "Sample",
+      "zh": "採樣",
+      "short": "Sample",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Reward",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "sample the effect of {t}",
+      "desc": "Copies the target's gold Effect tag into your chamber without spending an Extract action (fails if chamber is full).",
+      "usage": "Harvest rare enemy effects from across the board while staying outside 3-tile extract distance."
+    },
+    {
+      "id": "G10_SHIELD_10",
+      "slug": "shield-10",
+      "name": "Shield 10",
+      "zh": "護盾 10",
+      "short": "Shld10",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Standard",
+      "evolves_to": "Shield 20",
+      "evolves_from": null,
+      "phrase": "give 10 Shield to {t}",
+      "desc": "Grants 10 Shield that absorbs damage first and fades at end of turn (stacks up to 30). Fully blocked hits do not trigger When Hit. Does not block System Crash.",
+      "usage": "Inject into an enemy targeting you so it shields you instead, or feed safely to Virus Core."
+    },
+    {
+      "id": "G10X_SHIELD_20",
+      "slug": "shield-20",
+      "name": "Shield 20",
+      "zh": "護盾 20",
+      "short": "Shld20",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Evolved",
+      "evolves_to": null,
+      "evolves_from": "Shield 10",
+      "phrase": "give 20 Shield to {t}",
+      "desc": "Grants 20 Shield (stacks to 30, fades at turn end). Evolved from Shield 10 (Rapid).",
+      "usage": "Neutralizes heavy Sector 3 hits and boss bursts without losing permanent run HP."
+    },
+    {
+      "id": "G11_CHARGE",
+      "slug": "charge",
+      "name": "Charge",
+      "zh": "充能",
+      "short": "Charge",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Reward",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "charge {t} with 1 Compute",
+      "desc": "If the target is you, gain +1 Compute next turn (max +2 per turn). No effect on other units.",
+      "usage": "Inject into an enemy targeting you to convert its attack into extra Compute next turn."
+    },
+    {
+      "id": "G12_BITE",
+      "slug": "bite",
+      "name": "Bite",
+      "zh": "追咬",
+      "short": "Bite",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Boss",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "bite {t} (10 damage, +5 per tile the target moved this turn, max 25)",
+      "desc": "Sector 1 Boss Watchdog signature tag. Deals 10 base damage plus +5 per tile the target moved this turn (up to 25 max; walking, pushing, and pulling all count). Extract and win to draft instead of a relic (1/battle, no implants/evolution/affixes).",
+      "usage": "Push or pull an enemy first, then bite it: the more tiles the target moved this turn, the harder Bite hits (up to 25)."
+    },
+    {
+      "id": "G13_FORGE",
+      "slug": "forge",
+      "name": "Forge",
+      "zh": "鍛造",
+      "short": "Forge",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Boss",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "forge a powder barrel beside {t}",
+      "desc": "Sector 2 Boss part Forge Hammer signature tag. Places a powder barrel on the free tile beside the target closest to the owner (at most 2 forged barrels on the board at once). Extract and win to draft instead of a relic.",
+      "usage": "Synergizes heavily with Demolition mods (High Explosive, Shaped Charge, Salvage) and Execute."
+    },
+    {
+      "id": "G14_MUTATE",
+      "slug": "mutate",
+      "name": "Mutate",
+      "zh": "變異",
+      "short": "Mutate",
+      "color": "gold",
+      "slot": "Effect",
+      "source": "Boss",
+      "evolves_to": null,
+      "evolves_from": null,
+      "phrase": "mutate against {t} (cycles Dmg 15 -> Pull 2 -> Drain 10)",
+      "desc": "Sector 3 Boss Virus Core signature tag. Cycles effects in order each turn: Dmg 15 -> Pull 2 -> Drain 10 (Phase 2 Mutate+ cycles Dmg 25 -> Pull 4 -> Drain 20). Extract Mutate and clear the run to permanently unlock Mutate in future rewards.",
+      "usage": "Check which effect is active this turn before injecting; destroy Crusher claw to unlock Virus Core's gold slot and extract Mutate."
+    }
+  ],
+  "affixes": [
+    {
+      "name": "Rapid",
+      "zh": "連發",
+      "effect": "Can be used twice per battle instead of once. Required prerequisite to Evolve eligible tags at Rest Stops or Shops.",
+      "how_to_get": "Buy or draft a duplicate capsule already in your Magazine, use Tag Duplicator event, or Engrave at a Shop/Rest Stop."
+    },
+    {
+      "name": "Long",
+      "zh": "持久",
+      "effect": "Adds +2 turns of injection durability (enemy injections last 3 turns instead of 1; ally/neutral last 5 instead of 3).",
+      "how_to_get": "Engrave at a Shop (40 bits), Rest Stop upgrade, or Rewrite Lab event (-6 HP)."
+    },
+    {
+      "name": "Eco",
+      "zh": "節能",
+      "effect": "The tag's first injection each battle costs 0 Compute instead of 1.",
+      "how_to_get": "Engrave at a Shop (40 bits), Rest Stop upgrade, or Rewrite Lab event (-6 HP)."
+    }
+  ],
+  "evolutions": [
+    {
+      "base": "Cross",
+      "base_zh": "十字相鄰",
+      "evolved": "Surround",
+      "evolved_zh": "周圍八格",
+      "color": "blue",
+      "upgrade": "4 orthogonal tiles -> all 8 surrounding tiles (includes diagonals)"
+    },
+    {
+      "base": "Dmg 15",
+      "base_zh": "傷害 15",
+      "evolved": "Dmg 25",
+      "evolved_zh": "傷害 25",
+      "color": "gold",
+      "upgrade": "15 damage -> 25 damage (+67% single-hit output)"
+    },
+    {
+      "base": "Knockback 2",
+      "base_zh": "擊退 2",
+      "evolved": "Knockback 4",
+      "evolved_zh": "擊退 4",
+      "color": "gold",
+      "upgrade": "2-tile knockback -> 4-tile knockback (reliable wall slams)"
+    },
+    {
+      "base": "Heal 10",
+      "base_zh": "回復 10",
+      "evolved": "Heal 20",
+      "evolved_zh": "回復 20",
+      "color": "gold",
+      "upgrade": "10 HP heal -> 20 HP heal (up to battle starting HP)"
+    },
+    {
+      "base": "Pull 2",
+      "base_zh": "拉近 2",
+      "evolved": "Pull 4",
+      "evolved_zh": "拉近 4",
+      "color": "gold",
+      "upgrade": "2-tile pull -> 4-tile pull (cross-board drags)"
+    },
+    {
+      "base": "Drain 10",
+      "base_zh": "吸取 10",
+      "evolved": "Drain 20",
+      "evolved_zh": "吸取 20",
+      "color": "gold",
+      "upgrade": "10 dmg + 10 heal -> 20 dmg + 20 heal"
+    },
+    {
+      "base": "Shield 10",
+      "base_zh": "護盾 10",
+      "evolved": "Shield 20",
+      "evolved_zh": "護盾 20",
+      "color": "gold",
+      "upgrade": "10 Shield -> 20 Shield (stacks up to 30)"
+    }
+  ],
+  "protocols": [
+    {
+      "slug": "standard",
+      "name": "Standard Protocol",
+      "zh": "標準協定",
+      "hp": 50,
+      "moves": 2,
+      "compute": 3,
+      "unlock": "Unlocked from start",
+      "magazine": [
+        "Dmg 15"
+      ],
+      "starting_rule": "Empty (fill via Implants)",
+      "starting_mods": [],
+      "core_loop": "Inject Dmg 15 into enemies targeting Self or allies, or pivot into whichever Starter Kit drops after Floor 1.",
+      "best_tags": [
+        "Self",
+        "Dmg 15 -> Dmg 25",
+        "Weakest Foe",
+        "Drain 10"
+      ],
+      "best_mods": [
+        "Compute Warhead",
+        "Execute Protocol",
+        "Quickdraw",
+        "Data Siphon"
+      ],
+      "best_relics": [
+        "Overclock Core",
+        "Ammo Loop"
+      ],
+      "early_plan": "Focus on safe rewrites and Flawless/turn-limit Bounties in Sector 1 to stockpile bits for your first Shop on Floor 5.",
+      "mid_plan": "Duplicate Dmg 15 into Rapid and evolve it to Dmg 25 at a Rest Stop before Sector 2 Boss Forge so you can one-shot 20 HP parts.",
+      "late_plan": "Complete your own 3-slot rule via Implants (When Hit or Other Death + Weakest Foe + Drain 10/Dmg 15) to clear Sector 3 elites.",
+      "mistake": "Hoarding bits instead of buying a strong Uncommon Mod or Magazine expansion before Watchdog.",
+      "summary": "50 HP, Magazine holds [Dmg 15]. The most balanced start with full flexibility into any Starter Kit."
+    },
+    {
+      "slug": "demolition",
+      "name": "Demolition Protocol",
+      "zh": "爆破協定",
+      "hp": 46,
+      "moves": 2,
+      "compute": 3,
+      "unlock": "Beat Sector 1 Boss (Watchdog)",
+      "magazine": [
+        "Blast 20"
+      ],
+      "starting_rule": "Empty (fill via Implants)",
+      "starting_mods": [
+        "High Explosive"
+      ],
+      "core_loop": "High Explosive turns every Blast 20 into 30 damage (40 at Lv2). Inject Blast 20 into Cross/On Move enemies so they detonate their own squad.",
+      "best_tags": [
+        "Blast 20",
+        "Cross -> Surround",
+        "On Move",
+        "On Death",
+        "Execute"
+      ],
+      "best_mods": [
+        "High Explosive",
+        "Shaped Charge",
+        "Blast Suit",
+        "Salvage",
+        "Powder Ration"
+      ],
+      "best_relics": [
+        "Overclock Core",
+        "Symbiote"
+      ],
+      "early_plan": "Never stand orthogonally beside a Blast unit until you pick up Blast Suit; let Charge Hounds and Bombers carry your Blast 20 into clusters.",
+      "mid_plan": "Draft Shaped Charge (+10/+20 enemy blast dmg) and Salvage (blast kills drop fresh powder kegs) to wipe Sector 2 Forge parts in one chain.",
+      "late_plan": "Extract Forge from Sector 2 Hammer if offered, or stack Remote Fuse with On Death + Blast 20 to clear Sector 3 rooms on Turn 1.",
+      "mistake": "Forgetting High Explosive also increases self-blast damage to you from 20 to 30 (40 at Lv2) without Blast Suit.",
+      "summary": "46 HP, Magazine holds [Blast 20], starts with High Explosive (all blast damage 20 -> 30)."
+    },
+    {
+      "slug": "mirror",
+      "name": "Mirror Protocol",
+      "zh": "鏡像協定",
+      "hp": 46,
+      "moves": 2,
+      "compute": 3,
+      "unlock": "Beat Sector 2 Boss (Forge)",
+      "magazine": [],
+      "starting_rule": "When Hit -> Cross -> Dmg 15 (complete)",
+      "starting_mods": [
+        "Thorn Shell"
+      ],
+      "core_loop": "Your own 3-slot counter rule is live from Floor 1. Step beside enemies, let a weak hit land, and blow up every orthogonal neighbor for 15+ damage.",
+      "best_tags": [
+        "When Hit",
+        "Cross -> Surround",
+        "Source",
+        "Drain 10 -> Drain 20",
+        "Shield 10"
+      ],
+      "best_mods": [
+        "Thorn Shell",
+        "Shock Shell",
+        "Self-Repair",
+        "Dual Core",
+        "Compute Warhead",
+        "Adrenaline"
+      ],
+      "best_relics": [
+        "Overload Rules",
+        "Expansion Slot"
+      ],
+      "early_plan": "Use Preview (V) on every turn to trade small 5-10 HP hits for multi-kills; keep Shock Shell (-2/-4 dmg taken) as your #1 defensive priority.",
+      "mid_plan": "Implant Drain 10 into your gold slot or pick Self-Repair (+3/+6 HP per own-rule trigger) so counterattacks become HP-positive.",
+      "late_plan": "Grab Dual Core (own rule triggers twice) and Overload Rules (2 triggers/turn) to delete Virus Core claws on enemy turns.",
+      "mistake": "Stacking Shield 10 too high on Mirror: fully blocked hits do NOT count as damage and will not trigger When Hit.",
+      "summary": "46 HP, starts with Thorn Shell and a complete self-rule: When Hit -> Cross -> Dmg 15."
+    },
+    {
+      "slug": "resonance",
+      "name": "Resonance Protocol",
+      "zh": "共振協定",
+      "hp": 44,
+      "moves": 2,
+      "compute": 3,
+      "unlock": "Trigger a single chain of 6+ rules (Chain x6)",
+      "magazine": [
+        "Lines"
+      ],
+      "starting_rule": "Empty (fill via Implants)",
+      "starting_mods": [
+        "Resonance"
+      ],
+      "core_loop": "Resonance adds +5 damage (+8 at Lv2) per chain level from depth 2 onward. Use Lines to hit multiple On Damage / Powder Keg units simultaneously.",
+      "best_tags": [
+        "Lines",
+        "Execute",
+        "On Inject",
+        "Other Death",
+        "Knockback 2"
+      ],
+      "best_mods": [
+        "Resonance",
+        "Chain Refund",
+        "Critical Mass",
+        "Chain Bonus",
+        "Fuse Ration"
+      ],
+      "best_relics": [
+        "Overclock Core",
+        "Ammo Loop"
+      ],
+      "early_plan": "Line up enemies in rows and columns with Push before firing Lines; Chain Bonus prints extra bits every floor.",
+      "mid_plan": "Combine Chain Refund (3+ chain refunds 1 Compute) and Critical Mass (5+ chain deals 10 AoE to all enemies) for Turn-1 room clears.",
+      "late_plan": "Inject On Inject + Lines onto a Firewall or neutral unit so every tag injection immediately cascades across the entire board.",
+      "mistake": "Standing in the same row or column as a unit you injected with Lines (Lines pierces units and hits friend or foe).",
+      "summary": "44 HP, Magazine holds [Lines], starts with Resonance (+5 dmg per chain level from level 2)."
+    },
+    {
+      "slug": "gale",
+      "name": "Gale Protocol",
+      "zh": "疾風協定",
+      "hp": 36,
+      "moves": 3,
+      "compute": 3,
+      "unlock": "Clear the game once (24 floors)",
+      "magazine": [],
+      "starting_rule": "Empty (fill via Implants)",
+      "starting_mods": [
+        "Sprint Module",
+        "Quickdraw"
+      ],
+      "core_loop": "3 free moves per turn + free first Extract every turn. Disarm threats before they act and reposition out of every red danger tile.",
+      "best_tags": [
+        "On Move",
+        "Self",
+        "Swap",
+        "Pull 2",
+        "Shield 10"
+      ],
+      "best_mods": [
+        "Sprint Module",
+        "Quickdraw",
+        "Parasite Needle",
+        "Sealer",
+        "Signal Jammer",
+        "Armor"
+      ],
+      "best_relics": [
+        "Long Probe",
+        "Twin Chamber",
+        "Inertia Engine"
+      ],
+      "early_plan": "You only have 36 HP (30 HP at Infection 2+). Prioritize zero-damage clears, Sealer (enemy slots stay empty 2-3 turns), and Armor (+10/+20 Max HP).",
+      "mid_plan": "Implant On Move on yourself with Nearest Foe + Dmg 15 or Drain 10 so your 3 free steps trigger offense automatically.",
+      "late_plan": "Pair Quickdraw with Parasite Needle (first Inject free) for a 0-Compute Extract+Inject disarm every single turn.",
+      "mistake": "Taking Overclock Core (-8 Max HP) or Memory Leak (-6 Max HP) without first stabilizing your HP pool.",
+      "summary": "36 HP, starts with Sprint Module (3 moves/turn) and Quickdraw (first Extract each turn is free)."
+    }
+  ],
+  "infection_levels": [
+    {
+      "level": 0,
+      "name": "Infection 0",
+      "effect": "Standard difficulty. Base 50 HP (Standard), Rest Stops heal 15 HP, 3 resets per battle.",
+      "tip": "Learn enemy lock patterns and unlock Demolition, Mirror, Resonance, and Gale."
+    },
+    {
+      "level": 1,
+      "name": "Infection 1",
+      "effect": "Rest Stops heal 15 -> 10 HP.",
+      "tip": "Take Drain 10, Data Siphon, or Self-Repair early so you do not rely on Rest Stops for HP."
+    },
+    {
+      "level": 2,
+      "name": "Infection 2",
+      "effect": "Starting Max HP -6 (stacks with Infection 1).",
+      "tip": "Avoid -Max HP relics/events on Gale (30 HP) unless you draft Armor or Shock Shell."
+    },
+    {
+      "level": 3,
+      "name": "Infection 3",
+      "effect": "One fewer battle reward option (3 -> 2 choices; Bonus Contracts become 3 choices).",
+      "tip": "Prioritize Multi-Decode (+1 reward choice) and safe Bonus Contracts to keep build consistency."
+    },
+    {
+      "level": 4,
+      "name": "Infection 4",
+      "effect": "Battle resets reduced from 3 -> 1 per battle.",
+      "tip": "Turn Preview (V) and Danger Zone (E) on permanently; use Undo (Z) instead of burning your sole reset."
+    },
+    {
+      "level": 5,
+      "name": "Infection 5",
+      "effect": "Shop prices +25% and bit income -25% (all previous penalties active).",
+      "tip": "Black Market Pass (-25%/-40% shop prices), Bounty Hunter (x2/x3 bounty bits), and Miner become S-tier."
+    }
+  ],
+  "mods": [
+    {
+      "slug": "high-explosive",
+      "name": "High Explosive",
+      "zh": "高爆裝藥",
+      "category": "Demolition",
+      "lv1": "All blast damage 20 -> 30 (including damage you take).",
+      "lv2": "All blast damage 20 -> 40 (including damage you take).",
+      "synergy": "Blast 20, Powder Keg, Demolition Protocol",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "powder-ration",
+      "name": "Powder Ration",
+      "zh": "火藥配給",
+      "category": "Demolition",
+      "lv1": "Each battle, your magazine carries an extra [Blast 20].",
+      "lv2": "Extra [Blast 20 · Rapid] (2 uses per battle).",
+      "synergy": "High Explosive, Shaped Charge, Salvage",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "blast-suit",
+      "name": "Blast Suit",
+      "zh": "防爆服",
+      "category": "Demolition",
+      "lv1": "Blast damage you take is halved.",
+      "lv2": "No Lv2 scaling; halves self/enemy blast hits.",
+      "synergy": "High Explosive, Demolition Protocol",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "shaped-charge",
+      "name": "Shaped Charge",
+      "zh": "定向裝藥",
+      "category": "Demolition",
+      "lv1": "Enemies caught in explosions take +10 extra damage.",
+      "lv2": "Enemies caught in explosions take +20 extra damage.",
+      "synergy": "Blast 20, Powder Keg, Mine, Forge",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "remote-fuse",
+      "name": "Remote Fuse",
+      "zh": "遠端引信",
+      "category": "Demolition",
+      "lv1": "Rules with [On Death] trigger their effect twice.",
+      "lv2": "No Lv2 scaling; doubles On Death payloads.",
+      "synergy": "On Death, Shellbug, Blast 20",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "salvage",
+      "name": "Salvage",
+      "zh": "殘骸回收",
+      "category": "Demolition",
+      "lv1": "Enemies killed by a blast leave a powder keg where they fell.",
+      "lv2": "No Lv2 scaling; chains rooms automatically.",
+      "synergy": "Blast 20, Shaped Charge, Execute",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "kinetic-boost",
+      "name": "Kinetic Boost",
+      "zh": "動能增幅",
+      "category": "Collision",
+      "lv1": "All collision damage 5 -> 10 (including damage you take).",
+      "lv2": "All collision damage 5 -> 15 (including damage you take).",
+      "synergy": "Push, Knockback 2/4, Pull 2/4",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "hydraulic-arm",
+      "name": "Hydraulic Arm",
+      "zh": "液壓推臂",
+      "category": "Collision",
+      "lv1": "Push moves the target 2 tiles (was 1).",
+      "lv2": "Push moves the target 3 tiles.",
+      "synergy": "Kinetic Boost, Impact Link, Powder Keg",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "buffer-armor",
+      "name": "Buffer Armor",
+      "zh": "緩衝裝甲",
+      "category": "Collision",
+      "lv1": "You take no collision damage.",
+      "lv2": "No Lv2 scaling; full collision immunity.",
+      "synergy": "Kinetic Boost, Watchdog Pull",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "impact-link",
+      "name": "Impact Link",
+      "zh": "衝擊連動",
+      "category": "Collision",
+      "lv1": "Your first Push each turn costs 0 Compute.",
+      "lv2": "No Lv2 scaling; free opening push every turn.",
+      "synergy": "Hydraulic Arm, Kinetic Boost",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "fuse-ration",
+      "name": "Fuse Ration",
+      "zh": "導線配給",
+      "category": "Chain",
+      "lv1": "Each battle, your magazine carries an extra [Lines].",
+      "lv2": "Extra [Lines · Rapid] (2 uses per battle).",
+      "synergy": "Resonance, Critical Mass",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "chain-bonus",
+      "name": "Chain Bonus",
+      "zh": "連鎖紅利",
+      "category": "Chain",
+      "lv1": "On victory, gain 3 bits per trigger in your longest chain.",
+      "lv2": "Gain 5 bits per trigger in your longest chain.",
+      "synergy": "Lines, Resonance, Blast chains",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "resonance",
+      "name": "Resonance",
+      "zh": "共振放大",
+      "category": "Chain",
+      "lv1": "From chain level 2 on, each extra level deals +5 damage to enemies.",
+      "lv2": "From chain level 2 on, each extra level deals +8 damage to enemies.",
+      "synergy": "Lines, Execute, On Inject, Powder Keg",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "chain-refund",
+      "name": "Chain Refund",
+      "zh": "連鎖返還",
+      "category": "Chain",
+      "lv1": "When your action starts a chain of 3+ triggers, refund 1 Compute (1/turn).",
+      "lv2": "No Lv2 scaling; free Compute loop.",
+      "synergy": "Resonance, Lines, Critical Mass",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "critical-mass",
+      "name": "Critical Mass",
+      "zh": "臨界反應",
+      "category": "Chain",
+      "lv1": "When a single chain hits 5+ triggers, all enemies take 10 damage (1/turn).",
+      "lv2": "No Lv2 scaling; board-wide finisher.",
+      "synergy": "Resonance, Salvage, Lines",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "compute-warhead",
+      "name": "Compute Warhead",
+      "zh": "穿甲彈頭",
+      "category": "Attack",
+      "lv1": "Injected [Dmg 15] and your own rule deal +10 damage.",
+      "lv2": "Injected [Dmg 15] and your own rule deal +15 damage (Traditional Chinese source text states +15; v3.6.0-web.2 English localization displays +10).",
+      "synergy": "Dmg 15, Mirror Protocol, Dual Core",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "execute-protocol",
+      "name": "Execute Protocol",
+      "zh": "處決協議",
+      "category": "Attack",
+      "lv1": "When [Weakest Foe] targets an enemy with HP <= 15, that hit deals +10 damage.",
+      "lv2": "When [Weakest Foe] targets an enemy with HP <= 15, that hit deals +20 damage.",
+      "synergy": "Weakest Foe Starter Kit, Dmg 15",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "data-siphon",
+      "name": "Data Siphon",
+      "zh": "資料汲取",
+      "category": "Attack",
+      "lv1": "Heal 4 HP whenever an enemy dies.",
+      "lv2": "Heal 7 HP whenever an enemy dies.",
+      "synergy": "All protocols; top sustain in Infection 1-5",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "thorn-shell",
+      "name": "Thorn Shell",
+      "zh": "荊棘外殼",
+      "category": "Attack",
+      "lv1": "On pickup, empty slots in your rule fill with When Hit -> Cross -> Dmg 15.",
+      "lv2": "No Lv2 scaling; instant complete counter rule.",
+      "synergy": "Shock Shell, Self-Repair, Dual Core",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "armor",
+      "name": "Armor",
+      "zh": "強化外殼",
+      "category": "Attack",
+      "lv1": "Max HP +10 and heal 10 HP.",
+      "lv2": "Max HP +20 total (+10 more and heal 10 HP on upgrade).",
+      "synergy": "Gale Protocol, Infection 2+",
+      "hp_delta": 10,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "shock-shell",
+      "name": "Shock Shell",
+      "zh": "減震外殼",
+      "category": "Attack",
+      "lv1": "Each instance of damage you take is reduced by 2 (min 1).",
+      "lv2": "Each instance of damage you take is reduced by 4 (min 1).",
+      "synergy": "Mirror Protocol, Thorn Shell, Overload Rules",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "adrenaline",
+      "name": "Adrenaline",
+      "zh": "腎上腺",
+      "category": "Attack",
+      "lv1": "When hit during the enemy turn, gain +1 Compute next turn.",
+      "lv2": "No Lv2 scaling; fuels counter turns.",
+      "synergy": "Mirror Protocol, Shock Shell",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "self-repair",
+      "name": "Self-Repair",
+      "zh": "自癒迴路",
+      "category": "Attack",
+      "lv1": "Heal 3 HP after your own rule triggers.",
+      "lv2": "Heal 6 HP after your own rule triggers.",
+      "synergy": "Thorn Shell, Overload Rules, On Move",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "dual-core",
+      "name": "Dual Core",
+      "zh": "雙重核心",
+      "category": "Attack",
+      "lv1": "Your own rule triggers its effect twice.",
+      "lv2": "No Lv2 scaling; doubles implanted payoffs.",
+      "synergy": "Mirror Protocol, Compute Warhead, Drain 10",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "extended-chamber",
+      "name": "Extended Chamber",
+      "zh": "槍膛擴容",
+      "category": "Inject & Chamber",
+      "lv1": "Chamber capacity +1 (2 -> 3).",
+      "lv2": "No Lv2 scaling; holds 3 extracted tags.",
+      "synergy": "Quickdraw, Recycler, Sample",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "sealer",
+      "name": "Sealer",
+      "zh": "封印器",
+      "category": "Inject & Chamber",
+      "lv1": "Extracted enemy slots take 2 turns to recover (was 1).",
+      "lv2": "Extracted enemy slots take 3 turns to recover.",
+      "synergy": "Quickdraw, Gale Protocol",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "longevity-coil",
+      "name": "Longevity Coil",
+      "zh": "延壽線圈",
+      "category": "Inject & Chamber",
+      "lv1": "Injected tags last +1 turn (enemies: 1 -> 2 turns).",
+      "lv2": "Injected tags last +2 turns (enemies: 1 -> 3 turns).",
+      "synergy": "Self, Cross, Blast 20",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "parasite-needle",
+      "name": "Parasite Needle",
+      "zh": "寄生針",
+      "category": "Inject & Chamber",
+      "lv1": "Your first Inject each turn costs 0 Compute.",
+      "lv2": "No Lv2 scaling; saves 1 Compute every turn.",
+      "synergy": "Quickdraw, On Inject, Double Mag",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "quickdraw",
+      "name": "Quickdraw",
+      "zh": "速抽扳機",
+      "category": "Inject & Chamber",
+      "lv1": "Your first Extract each turn costs 0 Compute.",
+      "lv2": "No Lv2 scaling; free disarm every turn.",
+      "synergy": "Gale Protocol, Sealer, Parasite Needle",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "recycler",
+      "name": "Recycler",
+      "zh": "回收迴路",
+      "category": "Inject & Chamber",
+      "lv1": "When an injected tag burns out, it returns to your chamber if there is room.",
+      "lv2": "No Lv2 scaling; loops rare extracted tags.",
+      "synergy": "Extended Chamber, Twin Chamber",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "double-mag",
+      "name": "Double Mag",
+      "zh": "雙發彈匣",
+      "category": "Inject & Chamber",
+      "lv1": "Magazine tags can be used +1 more time per battle.",
+      "lv2": "No Lv2 scaling; doubles entire Magazine.",
+      "synergy": "Evolved tags, Parasite Needle",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "sprint-module",
+      "name": "Sprint Module",
+      "zh": "疾行模組",
+      "category": "Movement",
+      "lv1": "Move 1 extra tile per turn (2 -> 3).",
+      "lv2": "Move 2 extra tiles per turn (2 -> 4).",
+      "synergy": "Gale Protocol, On Move Starter Kit",
+      "hp_delta": 0,
+      "move_delta": 1,
+      "compute_delta": 0
+    },
+    {
+      "slug": "first-strike",
+      "name": "First Strike",
+      "zh": "先手協議",
+      "category": "Movement",
+      "lv1": "+1 Compute on Turn 1 of each battle.",
+      "lv2": "+2 Compute on Turn 1 of each battle.",
+      "synergy": "Turn-1 Bounties, Boss openers",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "signal-jammer",
+      "name": "Signal Jammer",
+      "zh": "訊號干擾",
+      "category": "Movement",
+      "lv1": "All enemy range -1 (min 1).",
+      "lv2": "All enemy range -2 (min 1).",
+      "synergy": "Counters Snipers, Heavy Guards, Grapplers",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "sync-protocol",
+      "name": "Sync Protocol",
+      "zh": "同步協定",
+      "category": "Movement",
+      "lv1": "The first [Swap] during each of your turns refunds 1 Compute.",
+      "lv2": "No Lv2 scaling; enables free positional swaps.",
+      "synergy": "Swap, Phaser, On Move",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "miner",
+      "name": "Miner",
+      "zh": "挖礦程式",
+      "category": "Economy & Safety",
+      "lv1": "Gain +8 extra bits per battle won.",
+      "lv2": "Gain +14 extra bits per battle won.",
+      "synergy": "Shop upgrades, Infection 5",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "black-market-pass",
+      "name": "Black Market Pass",
+      "zh": "黑市會員",
+      "category": "Economy & Safety",
+      "lv1": "Shop prices -25%.",
+      "lv2": "Shop prices -40%.",
+      "synergy": "Infection 5, Refresh/Engrave spam",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "expansion-mag",
+      "name": "Expansion Mag",
+      "zh": "擴充匣",
+      "category": "Economy & Safety",
+      "lv1": "Magazine capacity +1.",
+      "lv2": "No Lv2 scaling; carries more capsules.",
+      "synergy": "Double Mag, Ammo Loop",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "bounty-hunter",
+      "name": "Bounty Hunter",
+      "zh": "賞金獵人",
+      "category": "Economy & Safety",
+      "lv1": "Bounty bit rewards x2.",
+      "lv2": "Bounty bit rewards x3.",
+      "synergy": "First Strike, Turn-1 clears, Infection 5",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "multi-decode",
+      "name": "Multi-Decode",
+      "zh": "多重解碼",
+      "category": "Economy & Safety",
+      "lv1": "Battle rewards offer +1 extra choice.",
+      "lv2": "No Lv2 scaling; counters Infection 3.",
+      "synergy": "Infection 3-5, Bonus Contracts",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    },
+    {
+      "slug": "backup-core",
+      "name": "Backup Core",
+      "zh": "備份核心",
+      "category": "Economy & Safety",
+      "lv1": "+1 battle reset per battle.",
+      "lv2": "+2 battle resets per battle.",
+      "synergy": "Infection 4-5, Twin Chamber",
+      "hp_delta": 0,
+      "move_delta": 0,
+      "compute_delta": 0
+    }
+  ],
+  "boss_relics": [
+    {
+      "slug": "overclock-core",
+      "name": "Overclock Core",
+      "zh": "超頻核心",
+      "gain": "+1 Compute per turn (3 -> 4).",
+      "cost": "Max HP -8.",
+      "verdict": "S-Tier pick on 44-50 HP protocols (Standard, Demolition, Resonance). Avoid on Gale unless you own Armor."
+    },
+    {
+      "slug": "overload-rules",
+      "name": "Overload Rules",
+      "zh": "過載規則",
+      "gain": "Your own rule can trigger 2 times per turn.",
+      "cost": "Each instance of damage you take +2.",
+      "verdict": "S-Tier on Mirror Protocol or complete On Move / Other Death self-rules; offset the cost with Shock Shell."
+    },
+    {
+      "slug": "ammo-loop",
+      "name": "Ammo Loop",
+      "zh": "彈藥循環",
+      "gain": "Each turn, reuse the first spent Magazine tag.",
+      "cost": "Magazine capacity -1 (excess tags recycle into bits).",
+      "verdict": "Top pick once you own an Evolved gold tag (Dmg 25, Drain 20, or Shield 20) you want to inject every single turn."
+    },
+    {
+      "slug": "long-probe",
+      "name": "Long Probe",
+      "zh": "長距探針",
+      "gain": "Extract range increased from 3 -> 5 tiles.",
+      "cost": "All enemy range +1.",
+      "verdict": "Strong with Quickdraw, Sealer, or Signal Jammer so you disarm Snipers and Virus Core claws from safety."
+    },
+    {
+      "slug": "expansion-slot",
+      "name": "Expansion Slot",
+      "zh": "擴充插槽",
+      "gain": "Mod limit +2 (5 -> 7 slots).",
+      "cost": "Shop prices +25%.",
+      "verdict": "Great when running elite-heavy routes or Black Market Pass; weak if taken late in Sector 2 with empty slots."
+    },
+    {
+      "slug": "twin-chamber",
+      "name": "Twin Chamber",
+      "zh": "雙倍槍膛",
+      "gain": "Chamber capacity +1 (2 -> 3).",
+      "cost": "-1 reset per battle.",
+      "verdict": "Safe pickup on Infection 0-3 when you still have 2 resets left; risky on Infection 4-5 where resets drop to 0."
+    },
+    {
+      "slug": "symbiote",
+      "name": "Symbiote",
+      "zh": "共生體",
+      "gain": "Tags injected into enemies last +1 turn.",
+      "cost": "Rest Stops can no longer heal you.",
+      "verdict": "Take only if you already have combat healing (Drain 10/20, Data Siphon, or Self-Repair) and plan to upgrade tags at Rest Stops."
+    },
+    {
+      "slug": "inertia-engine",
+      "name": "Inertia Engine",
+      "zh": "慣性引擎",
+      "gain": "Move +1 tile per turn and Push distance +1.",
+      "cost": "-1 Compute on Turn 1 of each battle.",
+      "verdict": "Strong for Collision/Kinetic builds; counteract the Turn 1 Compute loss with First Strike or Quickdraw."
+    }
+  ],
+  "events": [
+    {
+      "name": "Abandoned Terminal",
+      "zh": "廢棄終端",
+      "choice": "Download: Lose 8 HP -> Gain a random Mod (or Leave).",
+      "rec": "Take if HP >= 28; a random Mod is worth 60-80 bits."
+    },
+    {
+      "name": "Data Black Market",
+      "zh": "資料黑市",
+      "choice": "Sell the last tag in your Magazine for 35 bits (or Leave).",
+      "rec": "Only sell unwanted filler capsules before a Shop floor."
+    },
+    {
+      "name": "Broken Med Pod",
+      "zh": "損壞的醫療艙",
+      "choice": "Use: Restore 20 HP | Scrap: Gain 30 bits.",
+      "rec": "Always take one; heal below 70% HP, otherwise scrap for 30 free bits."
+    },
+    {
+      "name": "Tag Duplicator",
+      "zh": "詞條複製機",
+      "choice": "Copy a Magazine tag into [Rapid] (2 uses/battle) for free.",
+      "rec": "High-value pick; creates an immediate Rapid prerequisite for Rest Stop evolution."
+    },
+    {
+      "name": "Back-Alley Implant Clinic",
+      "zh": "地下植入診所",
+      "choice": "Implant a free random tag that overwrites that slot's default tag in your own rule (or Leave).",
+      "rec": "Take if your self-rule is empty; skip on Mirror so it does not overwrite Thorn Shell."
+    },
+    {
+      "name": "Memory Leak",
+      "zh": "記憶體洩漏",
+      "choice": "Pack It Up: Max HP -6 -> Gain a random Mod (or Leave).",
+      "rec": "Take on 46-50 HP starts; skip on Gale or Infection 2+ low-HP runs."
+    },
+    {
+      "name": "Gambling Program",
+      "zh": "賭局程式",
+      "choice": "Bet 20 bits for a 50% chance to win 60 bits (+40 net / -20 loss).",
+      "rec": "Positive expected value (+10 bits EV); roll only if losing 20 bits will not block a Shop buy."
+    },
+    {
+      "name": "Encrypted Chest",
+      "zh": "加密寶箱",
+      "choice": "Brute Force: Lose 12 HP -> Gain 60 bits (or Leave).",
+      "rec": "Take right before a Shop or Rest Stop if HP >= 32."
+    },
+    {
+      "name": "Signal Echo",
+      "zh": "訊號殘響",
+      "choice": "Restore (15 bits): Gain an Uncommon or Rare tag capsule.",
+      "rec": "Cheap 15-bit upgrade compared to 20-30 bit shop capsules."
+    },
+    {
+      "name": "Overheating Server",
+      "zh": "過熱的伺服器",
+      "choice": "Cool Down (25 bits): Max HP +4 and Restore 15 HP.",
+      "rec": "One of the best HP-per-bit trades in the game; almost always take."
+    },
+    {
+      "name": "Rewrite Lab",
+      "zh": "改寫實驗室",
+      "choice": "Etch an affix (Rapid/Long/Eco) onto a Magazine tag for 6 HP.",
+      "rec": "Strong alternative to spending 40 bits at a Shop if you have spare HP."
+    }
+  ],
+  "bosses": [
+    {
+      "id": "B1",
+      "slug": "watchdog",
+      "sector": 1,
+      "sector_name": "Firewall",
+      "sector_zh": "外圍防火牆",
+      "floor": 8,
+      "name": "Watchdog",
+      "zh": "看門狗",
+      "hp": 70,
+      "locked_slots": [
+        "Red (Trigger)"
+      ],
+      "signature_tag": "Bite (10 dmg + 5 per tile the target moved this turn, max 25; walking, push, and pull count)",
+      "default_rule": "Odd turns: Turn End -> Lines -> Pull 2 | Even turns: Hunt (+1 chase tile per step you take) + Bites adjacent units (10 dmg + 5 per tile the target moved, max 25)",
+      "phase2_name": "Loose (斷鏈)",
+      "phase2_detail": "Damage caps at the white HP tick and Phase 2 triggers next turn (Phase Guard blocks overflow that turn). Pull becomes 4 tiles, chase range expands, and Bite hits diagonals too.",
+      "how_to_beat": [
+        "On even (Bite) turns, stand still 3+ tiles away: each step you take gives Watchdog +1 chase tile (Hunt) and increases the target-movement bonus on Bite (+5 per tile you moved, up to 25 total damage).",
+        "Watchdog only locks its Red Trigger slot—both its Blue Target and Gold Effect slots are open to rewrite.",
+        "Swap its Pull 2 or Bite target to Self, or use surrounding Mines/Powder Kegs and Bombers to deal 20-30 burst damage while staying off its row/column.",
+        "Extract Bite during the fight if you want the option to draft Watchdog's boss tag instead of a Boss Relic upon victory."
+      ]
+    },
+    {
+      "id": "B2",
+      "slug": "forge",
+      "sector": 2,
+      "sector_name": "Deep Data",
+      "sector_zh": "資料深層",
+      "floor": 16,
+      "name": "Forge (Furnace Core)",
+      "zh": "熔爐（爐心）",
+      "hp": 60,
+      "locked_slots": [
+        "Core: Red",
+        "Hammer: Red",
+        "Igniter: Gold",
+        "Cooler: Red"
+      ],
+      "signature_tag": "Forge (spawns a Powder Keg beside target)",
+      "default_rule": "4-part boss: Furnace Core (60 HP: When Hit -> Self -> Shield 10) + Forge Hammer (20 HP: drops kegs beside you) + Igniter (20 HP: triggers All Neutral units) + Coolant Tank (20 HP: heals adjacent parts every other turn).",
+      "phase2_name": "Heat (過熱)",
+      "phase2_detail": "Hammer and Igniter both act every turn, and Furnace Core burns surrounding tiles for 15 damage. Destroying any part deals 15 direct HP to the Core; destroying Coolant Tank burns the Core for 10 HP every turn (ignores Shield).",
+      "how_to_beat": [
+        "Break Coolant Tank (20 HP) first: it stops part repairs, immediately deals -15 HP to Furnace Core, and applies permanent -10 HP/turn Overheat burn that bypasses the Core's Shield.",
+        "Use Forge Hammer's spawns against the boss: stand beside Furnace Core or a part on a Forge turn so the powder keg lands next to it, then walk away before Igniter detonates all kegs.",
+        "Furnace Core only locks Red—inject Self -> Dmg 15 or remove its Shield 10 tag before bursting it down.",
+        "When Furnace Core falls, all remaining parts shut down immediately."
+      ]
+    },
+    {
+      "id": "B3",
+      "slug": "virus-core",
+      "sector": 3,
+      "sector_name": "Core",
+      "sector_zh": "核心",
+      "floor": 24,
+      "name": "Virus Core",
+      "zh": "病毒核心",
+      "hp": 60,
+      "locked_slots": [
+        "Core: Red (permanently locked), Blue (unlocks when Gripper breaks), Gold (unlocks when Crusher breaks)",
+        "Gripper: Red",
+        "Crusher: Red"
+      ],
+      "signature_tag": "Mutate (cycles Dmg 15 -> Pull 2 -> Drain 10; Phase 2 Mutate+ cycles Dmg 25 -> Pull 4 -> Drain 20; extract & clear to permanently unlock)",
+      "default_rule": "Virus Core (60 HP, Range 4: Turn End -> Nearest Foe -> Mutate) + Gripper (20 HP: pulls you 2 tiles, locks Core's Blue Target slot) + Crusher (20 HP: hits diagonals for 15, locks Core's Gold Effect slot). Devours chamber tags at turn end (+5 HP each and copies last effect).",
+      "phase2_name": "Rage (狂化)",
+      "phase2_detail": "Both Gripper and Crusher act every turn instead of alternating, and Virus Core's Mutate effects upgrade to stronger variants.",
+      "how_to_beat": [
+        "Never end your turn with offensive tags left inside your Chamber: Virus Core devours them for +5 HP each and copies the last tag's effect on the next turn.",
+        "Hidden counter: you can intentionally leave [Heal 10/20] or [Shield 10/20] in your Chamber once each—feeding it Heal or Shield causes no harm while burning its Mutate slot.",
+        "Break Gripper (20 HP) to deal -15 HP to Virus Core and unlock its Blue Target slot; break Crusher (20 HP) to deal another -15 HP and unlock its Gold Effect slot.",
+        "Once Crusher is down, extract [Mutate] from Virus Core and finish the run to permanently unlock [Mutate] in future reward pools."
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Heavy Guard",
+      "zh": "重裝守衛",
+      "faction": "Enemy",
+      "hp": 15,
+      "range": 4,
+      "locks": "None",
+      "rule": "Turn End -> Nearest Foe -> Dmg 15",
+      "counter": "Extract any slot to disable it, or inject Self into Blue so it kills itself."
+    },
+    {
+      "name": "Sentry",
+      "zh": "哨兵",
+      "faction": "Enemy",
+      "hp": 25,
+      "range": 3,
+      "locks": "None",
+      "rule": "Turn End -> Nearest Foe -> Dmg 15",
+      "counter": "Higher HP guard; push into a powder keg or rewrite Target to Self."
+    },
+    {
+      "name": "Sniper",
+      "zh": "狙擊手",
+      "faction": "Enemy",
+      "hp": 15,
+      "range": 5,
+      "locks": "Gold",
+      "rule": "Turn End -> Nearest Foe -> Dmg 15",
+      "counter": "Gold is locked, so extract Red/Blue or inject Self into Blue."
+    },
+    {
+      "name": "Charge Hound",
+      "zh": "衝鋒獵犬",
+      "faction": "Enemy",
+      "hp": 15,
+      "range": 1,
+      "locks": "None",
+      "rule": "On Move -> Cross -> Knockback 2 (Dash 3)",
+      "counter": "Inject Blast 20 or Dmg 15 into Gold so every step it takes blasts its own allies."
+    },
+    {
+      "name": "Patrol Hound",
+      "zh": "巡邏犬",
+      "faction": "Enemy",
+      "hp": 20,
+      "range": 1,
+      "locks": "None",
+      "rule": "On Move -> Cross -> Knockback 2 (Dash 2)",
+      "counter": "Slower dash than Charge Hound; kite near neutral turrets or rewrite Gold."
+    },
+    {
+      "name": "Bomber",
+      "zh": "自爆兵",
+      "faction": "Enemy",
+      "hp": 10,
+      "range": 1,
+      "locks": "None",
+      "rule": "When Hit -> Cross -> Blast 20",
+      "counter": "Push it into a wall or neighbor to detonate a 20-damage chain reaction."
+    },
+    {
+      "name": "Medic",
+      "zh": "醫護兵",
+      "faction": "Enemy",
+      "hp": 15,
+      "range": 2,
+      "locks": "None",
+      "rule": "Turn End -> Self -> Heal 10",
+      "counter": "Free source of Self and Heal 10 tags; swap its Gold to Dmg 15 to finish it."
+    },
+    {
+      "name": "Thorn Guard",
+      "zh": "荊棘兵",
+      "faction": "Enemy",
+      "hp": 20,
+      "range": 3,
+      "locks": "None",
+      "rule": "When Hit -> Nearest Foe -> Dmg 15",
+      "counter": "Counterattacks when hit within Range 3; extract Blue/Gold before attacking."
+    },
+    {
+      "name": "Avenger",
+      "zh": "報復者",
+      "faction": "Enemy",
+      "hp": 20,
+      "range": 1,
+      "locks": "None",
+      "rule": "When Hit -> Source -> Dmg 15 (Dash 2)",
+      "counter": "Strikes back at whoever hits it at ANY range; make an enemy hit it or steal Source."
+    },
+    {
+      "name": "Pulse Tower",
+      "zh": "脈衝塔",
+      "faction": "Enemy",
+      "hp": 30,
+      "range": 1,
+      "locks": "None",
+      "rule": "Turn End -> Cross -> Dmg 15",
+      "counter": "Damages all 4 orthogonal neighbors (friend or foe); push enemies beside it."
+    },
+    {
+      "name": "Stalker",
+      "zh": "追獵者",
+      "faction": "Enemy",
+      "hp": 15,
+      "range": 2,
+      "locks": "None",
+      "rule": "On Move -> Nearest Foe -> Dmg 15 (Dash 2)",
+      "counter": "Hits once per tile moved in range; extract On Move or inject Self."
+    },
+    {
+      "name": "Repulsor",
+      "zh": "擊退砲",
+      "faction": "Enemy",
+      "hp": 20,
+      "range": 3,
+      "locks": "None",
+      "rule": "Turn End -> Nearest Foe -> Knockback 2",
+      "counter": "Check behind you so it does not slam you into a wall or keg."
+    },
+    {
+      "name": "Regenerator",
+      "zh": "再生體",
+      "faction": "Enemy",
+      "hp": 25,
+      "range": 1,
+      "locks": "None",
+      "rule": "When Hit -> Self -> Heal 10",
+      "counter": "Heals 10 whenever damaged; extract Heal 10 first or kill in one 25+ hit."
+    },
+    {
+      "name": "Reactive Armor",
+      "zh": "反應裝甲",
+      "faction": "Enemy",
+      "hp": 20,
+      "range": 1,
+      "locks": "None",
+      "rule": "When Hit -> Cross -> Knockback 2",
+      "counter": "Knocks adjacent units back on hit; position enemies beside it for wall slams."
+    },
+    {
+      "name": "Grappler",
+      "zh": "鉤索手",
+      "faction": "Enemy",
+      "hp": 15,
+      "range": 4,
+      "locks": "None",
+      "rule": "Turn End -> Nearest Foe -> Pull 2",
+      "counter": "Pulls you 2 tiles closer; do not stay lined up with a powder keg or Mine."
+    },
+    {
+      "name": "Leech",
+      "zh": "吸血蟲",
+      "faction": "Enemy",
+      "hp": 15,
+      "range": 2,
+      "locks": "None",
+      "rule": "Turn End -> Nearest Foe -> Drain 10 (Dash 2)",
+      "counter": "Steal Drain 10 for your own rule—without Gold it can only crawl."
+    },
+    {
+      "name": "Railgun",
+      "zh": "軌道砲",
+      "faction": "Enemy",
+      "hp": 20,
+      "range": 0,
+      "locks": "None",
+      "rule": "Turn End -> Lines -> Dmg 15 (Unlimited range)",
+      "counter": "Hits entire row and column including allies; bait enemies into its lane or steal Lines."
+    },
+    {
+      "name": "Shield Guard",
+      "zh": "護盾兵",
+      "faction": "Enemy",
+      "hp": 20,
+      "range": 1,
+      "locks": "None",
+      "rule": "When Hit -> Cross -> Shield 10",
+      "counter": "Shields adjacent allies when damaged; clear its neighbors first and hit it last."
+    },
+    {
+      "name": "Diagonal Sentry",
+      "zh": "斜角哨",
+      "faction": "Enemy",
+      "hp": 25,
+      "range": 1,
+      "locks": "None",
+      "rule": "Turn End -> Diagonal -> Dmg 15",
+      "counter": "Orthogonal tiles right beside it are completely safe; great Diagonal tag donor."
+    },
+    {
+      "name": "Phaser",
+      "zh": "相位者",
+      "faction": "Enemy",
+      "hp": 15,
+      "range": 4,
+      "locks": "None",
+      "rule": "Turn End -> Nearest Foe -> Swap",
+      "counter": "Swaps places with you every turn; check its standing tile for Mines/danger zones."
+    },
+    {
+      "name": "Commander",
+      "zh": "指揮官",
+      "faction": "Enemy",
+      "hp": 20,
+      "range": 1,
+      "locks": "None",
+      "rule": "Turn End -> Cross -> Execute",
+      "counter": "Forces adjacent units to fire again—push a powder keg beside it to detonate its squad."
+    },
+    {
+      "name": "Shellbug",
+      "zh": "裂殼蟲",
+      "faction": "Enemy",
+      "hp": 15,
+      "range": 1,
+      "locks": "None",
+      "rule": "On Death -> Cross -> Dmg 15 (Dash 2)",
+      "counter": "Explodes orthogonally on death; finish it off from 2+ tiles away or next to allies."
+    },
+    {
+      "name": "Hunter",
+      "zh": "獵頭者",
+      "faction": "Enemy",
+      "hp": 20,
+      "range": 3,
+      "locks": "None",
+      "rule": "Other Death -> Nearest Foe -> Dmg 15",
+      "counter": "Fires at you whenever ANY unit dies in Range 3; kill it first or chain outside range."
+    },
+    {
+      "name": "Firewall",
+      "zh": "防火牆",
+      "faction": "Enemy",
+      "hp": 30,
+      "range": 0,
+      "locks": "None",
+      "rule": "On Inject -> Lines -> Dmg 15",
+      "counter": "Never attacks on its own; inject any tag into it as a remote laser switch against its row/column."
+    },
+    {
+      "name": "Powder Keg",
+      "zh": "火藥桶",
+      "faction": "Neutral",
+      "hp": 5,
+      "range": 3,
+      "locks": "None",
+      "rule": "When Hit -> Cross -> Blast 20",
+      "counter": "Push into a wall or push an enemy into it for 5 collision + 20 blast chain damage."
+    },
+    {
+      "name": "Mine",
+      "zh": "地雷",
+      "faction": "Neutral",
+      "hp": 5,
+      "range": 3,
+      "locks": "None",
+      "rule": "On Move -> Cross -> Blast 20",
+      "counter": "Detonates the instant it is pushed, pulled, swapped, or knocked back."
+    },
+    {
+      "name": "Repair Drone",
+      "zh": "維修無人機",
+      "faction": "Neutral",
+      "hp": 10,
+      "range": 3,
+      "locks": "None",
+      "rule": "Turn End -> Self -> Heal 10",
+      "counter": "Your #1 tag battery for [Self] and [Heal 10]."
+    },
+    {
+      "name": "Repair Station",
+      "zh": "修復站",
+      "faction": "Neutral",
+      "hp": 30,
+      "range": 3,
+      "locks": "None",
+      "rule": "Turn End -> Cross -> Heal 10",
+      "counter": "Heals adjacent units (you included); inject Dmg 15 or Blast 20 if enemies camp beside it."
+    },
+    {
+      "name": "Auto Turret",
+      "zh": "自動砲台",
+      "faction": "Neutral",
+      "hp": 99,
+      "range": 3,
+      "locks": "None",
+      "rule": "Turn End -> Nearest Foe -> Dmg 15",
+      "counter": "Targets whoever is closest (friend or foe); kite enemies closer to it than yourself."
+    },
+    {
+      "name": "Crate",
+      "zh": "貨箱",
+      "faction": "Neutral",
+      "hp": 30,
+      "range": 3,
+      "locks": "None",
+      "rule": "Empty (all 3 slots open)",
+      "counter": "Push into enemies/kegs for 5 collision damage, or block enemy charge lanes."
+    },
+    {
+      "name": "Pillar",
+      "zh": "承重柱",
+      "faction": "Neutral",
+      "hp": 99,
+      "range": 3,
+      "locks": "None",
+      "rule": "Empty (Anchored / Immobile)",
+      "counter": "Cannot be pushed; use as a hard backstop to slam enemies into for collision damage."
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "L1",
+      "slug": "l1",
+      "name": "Practice 1: Push",
+      "zh": "練習一：推擠",
+      "subtitle": "Push the Guard into the keg",
+      "brief": "Click a lit tile to move (up to 2 tiles per turn, no Compute cost, before or after acting). Click an adjacent enemy, then press \"Push\". Push the guard into the powder keg: a collision deals 5 damage to both, and a damaged powder keg explodes.",
+      "starting_chamber": [],
+      "steps": [
+        "Move to tile (2, 2).",
+        "Push Sentry (G) to trigger collision."
+      ],
+      "units": [
+        {
+          "id": "P",
+          "name": "Hacker",
+          "zh": "駭入者",
+          "faction": "Player",
+          "pos": "(1, 2)",
+          "hp": 40,
+          "rule": "Empty -> Empty -> Empty",
+          "locks": "None"
+        },
+        {
+          "id": "G",
+          "name": "Sentry",
+          "zh": "哨兵",
+          "faction": "Enemy",
+          "pos": "(3, 2)",
+          "hp": 25,
+          "rule": "Turn End -> Nearest Foe -> Dmg 15",
+          "locks": "None"
+        },
+        {
+          "id": "C",
+          "name": "Unstable Powder Keg",
+          "zh": "不穩定火藥桶",
+          "faction": "Neutral",
+          "pos": "(4, 2)",
+          "hp": 5,
+          "rule": "When Hit -> Cross -> Blast 20",
+          "locks": "None"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "slug": "l2",
+      "name": "Practice 2: Inject",
+      "zh": "練習二：注入",
+      "subtitle": "Inject a tag to change the target",
+      "brief": "Your chamber holds [Adjacent]. Select it, then click a blue slot to inject it.",
+      "starting_chamber": [
+        "Cross"
+      ],
+      "steps": [
+        "Inject [Cross] into Gunner A's Blue slot.",
+        "Press End Turn (Space) to resolve the chain."
+      ],
+      "units": [
+        {
+          "id": "P",
+          "name": "Hacker",
+          "zh": "駭入者",
+          "faction": "Player",
+          "pos": "(0, 4)",
+          "hp": 25,
+          "rule": "Empty -> Empty -> Empty",
+          "locks": "None"
+        },
+        {
+          "id": "A",
+          "name": "Gunner A",
+          "zh": "砲手甲",
+          "faction": "Enemy",
+          "pos": "(3, 1)",
+          "hp": 15,
+          "rule": "Turn End -> Nearest Foe -> Dmg 15",
+          "locks": "None"
+        },
+        {
+          "id": "C",
+          "name": "Unstable Powder Keg",
+          "zh": "不穩定火藥桶",
+          "faction": "Neutral",
+          "pos": "(3, 2)",
+          "hp": 5,
+          "rule": "When Hit -> Cross -> Blast 20",
+          "locks": "None"
+        },
+        {
+          "id": "B",
+          "name": "Gunner B",
+          "zh": "砲手乙",
+          "faction": "Enemy",
+          "pos": "(4, 2)",
+          "hp": 15,
+          "rule": "Turn End -> Nearest Foe -> Dmg 15",
+          "locks": "None"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "slug": "l3",
+      "name": "Practice 3: Extract",
+      "zh": "練習三：提取",
+      "subtitle": "Make the Guard attack itself",
+      "brief": "Select a unit with cyan corners within 3 tiles. Click a slot to extract its tag into the chamber. Try Self on the Repair Drone.",
+      "starting_chamber": [],
+      "steps": [
+        "Move to tile (3, 1).",
+        "Extract [Self] from Repair Drone's Blue slot into your Chamber.",
+        "Inject [Self] into Heavy Guard's Blue slot.",
+        "Press End Turn (Space) to resolve the chain."
+      ],
+      "units": [
+        {
+          "id": "P",
+          "name": "Hacker",
+          "zh": "駭入者",
+          "faction": "Player",
+          "pos": "(2, 1)",
+          "hp": 20,
+          "rule": "Empty -> Empty -> Empty",
+          "locks": "None"
+        },
+        {
+          "id": "G",
+          "name": "Heavy Guard",
+          "zh": "重裝守衛",
+          "faction": "Enemy",
+          "pos": "(4, 3)",
+          "hp": 15,
+          "rule": "Turn End -> Nearest Foe -> Dmg 15",
+          "locks": "None"
+        },
+        {
+          "id": "D",
+          "name": "Repair Drone",
+          "zh": "維修無人機",
+          "faction": "Neutral",
+          "pos": "(5, 0)",
+          "hp": 10,
+          "rule": "Turn End -> Self -> Heal 10",
+          "locks": "None"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "slug": "l4",
+      "name": "Borrowed Knife",
+      "zh": "借刀殺人",
+      "subtitle": "The neutral turret only knows \"nearest\"",
+      "brief": "At the end of the turn, the neutral turret attacks the nearest unit in range, friend or foe. The hound will keep chasing you. Make it the \"nearest\" one.",
+      "starting_chamber": [],
+      "steps": [
+        "Move to tile (2, 4).",
+        "Move to tile (2, 5).",
+        "Press End Turn (Space) to resolve the chain."
+      ],
+      "units": [
+        {
+          "id": "P",
+          "name": "Hacker",
+          "zh": "駭入者",
+          "faction": "Player",
+          "pos": "(2, 3)",
+          "hp": 30,
+          "rule": "Empty -> Empty -> Empty",
+          "locks": "None"
+        },
+        {
+          "id": "T",
+          "name": "Auto Turret",
+          "zh": "自動砲台",
+          "faction": "Neutral",
+          "pos": "(2, 2)",
+          "hp": 99,
+          "rule": "Turn End -> Nearest Foe -> Dmg 15",
+          "locks": "None"
+        },
+        {
+          "id": "H",
+          "name": "Charge Hound",
+          "zh": "衝鋒獵犬",
+          "faction": "Enemy",
+          "pos": "(5, 5)",
+          "hp": 15,
+          "rule": "On Move -> Cross -> Knockback 2",
+          "locks": "None"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "slug": "l5",
+      "name": "Forge Outpost",
+      "zh": "熔爐前哨戰",
+      "subtitle": "Combined Practice",
+      "brief": "The Guard's Trigger is locked. Rewrite its Target or Effect. Move within extraction range before the Hound passes the keg.",
+      "starting_chamber": [],
+      "steps": [
+        "Move to tile (1, 1).",
+        "Extract [Dmg 15] from Heavy Guard's Gold slot into your Chamber.",
+        "Inject [Dmg 15] into Charge Hound's Gold slot.",
+        "Press End Turn (Space) to resolve the chain.",
+        "Move to tile (2, 1).",
+        "Extract [Self] from Repair Drone's Blue slot into your Chamber.",
+        "Inject [Self] into Heavy Guard's Blue slot.",
+        "Press End Turn (Space) to resolve the chain."
+      ],
+      "units": [
+        {
+          "id": "P",
+          "name": "Hacker",
+          "zh": "駭入者",
+          "faction": "Player",
+          "pos": "(0, 1)",
+          "hp": 40,
+          "rule": "Empty -> Empty -> Empty",
+          "locks": "None"
+        },
+        {
+          "id": "A",
+          "name": "Charge Hound",
+          "zh": "衝鋒獵犬",
+          "faction": "Enemy",
+          "pos": "(4, 4)",
+          "hp": 20,
+          "rule": "On Move -> Cross -> Knockback 2",
+          "locks": "None"
+        },
+        {
+          "id": "B",
+          "name": "Heavy Guard",
+          "zh": "重裝守衛",
+          "faction": "Enemy",
+          "pos": "(3, 2)",
+          "hp": 35,
+          "rule": "Turn End -> Nearest Foe -> Dmg 15",
+          "locks": "Red"
+        },
+        {
+          "id": "C",
+          "name": "Unstable Powder Keg",
+          "zh": "不穩定火藥桶",
+          "faction": "Neutral",
+          "pos": "(3, 3)",
+          "hp": 5,
+          "rule": "When Hit -> Cross -> Blast 20",
+          "locks": "None"
+        },
+        {
+          "id": "D",
+          "name": "Repair Drone",
+          "zh": "維修無人機",
+          "faction": "Neutral",
+          "pos": "(5, 1)",
+          "hp": 10,
+          "rule": "Turn End -> Self -> Heal 10",
+          "locks": "None"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "slug": "l6",
+      "name": "Kamikaze Charge",
+      "zh": "自爆衝鋒",
+      "subtitle": "Let it run with the bomb",
+      "brief": "Every step the hound takes triggers its rule. What if its effect wasn't knockback, but something else?",
+      "starting_chamber": [],
+      "steps": [
+        "Extract [Blast 20] from Unstable Powder Keg's Gold slot into your Chamber.",
+        "Inject [Blast 20] into Charge Hound's Gold slot.",
+        "Press End Turn (Space) to resolve the chain."
+      ],
+      "units": [
+        {
+          "id": "P",
+          "name": "Hacker",
+          "zh": "駭入者",
+          "faction": "Player",
+          "pos": "(0, 3)",
+          "hp": 30,
+          "rule": "Empty -> Empty -> Empty",
+          "locks": "None"
+        },
+        {
+          "id": "H",
+          "name": "Charge Hound",
+          "zh": "衝鋒獵犬",
+          "faction": "Enemy",
+          "pos": "(5, 1)",
+          "hp": 20,
+          "rule": "On Move -> Cross -> Knockback 2",
+          "locks": "None"
+        },
+        {
+          "id": "G",
+          "name": "Heavy Guard",
+          "zh": "重裝守衛",
+          "faction": "Enemy",
+          "pos": "(3, 1)",
+          "hp": 20,
+          "rule": "Turn End -> Nearest Foe -> Dmg 15",
+          "locks": "Red, Blue"
+        },
+        {
+          "id": "C",
+          "name": "Unstable Powder Keg",
+          "zh": "不穩定火藥桶",
+          "faction": "Neutral",
+          "pos": "(0, 5)",
+          "hp": 5,
+          "rule": "When Hit -> Cross -> Blast 20",
+          "locks": "None"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "slug": "l7",
+      "name": "Chain Blast",
+      "zh": "連環爆破",
+      "subtitle": "One match, a row of powder",
+      "brief": "Both guards are locked. Set off the row of powder kegs to hit them.",
+      "starting_chamber": [],
+      "steps": [
+        "Move to tile (3, 3).",
+        "Move to tile (2, 3).",
+        "Push Crate (K) to trigger collision."
+      ],
+      "units": [
+        {
+          "id": "P",
+          "name": "Hacker",
+          "zh": "駭入者",
+          "faction": "Player",
+          "pos": "(3, 4)",
+          "hp": 25,
+          "rule": "Empty -> Empty -> Empty",
+          "locks": "None"
+        },
+        {
+          "id": "A",
+          "name": "Heavy Guard",
+          "zh": "重裝守衛",
+          "faction": "Enemy",
+          "pos": "(0, 1)",
+          "hp": 20,
+          "rule": "Turn End -> Nearest Foe -> Dmg 15",
+          "locks": "Red, Blue, Gold"
+        },
+        {
+          "id": "C1",
+          "name": "Unstable Powder Keg",
+          "zh": "不穩定火藥桶",
+          "faction": "Neutral",
+          "pos": "(1, 1)",
+          "hp": 5,
+          "rule": "When Hit -> Cross -> Blast 20",
+          "locks": "None"
+        },
+        {
+          "id": "C2",
+          "name": "Unstable Powder Keg",
+          "zh": "不穩定火藥桶",
+          "faction": "Neutral",
+          "pos": "(2, 1)",
+          "hp": 5,
+          "rule": "When Hit -> Cross -> Blast 20",
+          "locks": "None"
+        },
+        {
+          "id": "C3",
+          "name": "Unstable Powder Keg",
+          "zh": "不穩定火藥桶",
+          "faction": "Neutral",
+          "pos": "(3, 1)",
+          "hp": 5,
+          "rule": "When Hit -> Cross -> Blast 20",
+          "locks": "None"
+        },
+        {
+          "id": "B",
+          "name": "Heavy Guard",
+          "zh": "重裝守衛",
+          "faction": "Enemy",
+          "pos": "(4, 1)",
+          "hp": 20,
+          "rule": "Turn End -> Nearest Foe -> Dmg 15",
+          "locks": "Red, Blue, Gold"
+        },
+        {
+          "id": "K",
+          "name": "Crate",
+          "zh": "貨箱",
+          "faction": "Neutral",
+          "pos": "(2, 2)",
+          "hp": 30,
+          "rule": "Empty -> Empty -> Empty",
+          "locks": "None"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "slug": "l8",
+      "name": "Counter Protocol",
+      "zh": "反擊協定",
+      "subtitle": "You are a rule too",
+      "brief": "Your counter needs an Effect. Inject one into your gold slot to hit adjacent units when hurt.",
+      "starting_chamber": [],
+      "steps": [
+        "Move to tile (2, 2).",
+        "Extract [Dmg 15] from Elite Guard A's Gold slot into your Chamber.",
+        "Inject [Dmg 15] into Hacker's Gold slot.",
+        "Press End Turn (Space) to resolve the chain."
+      ],
+      "units": [
+        {
+          "id": "P",
+          "name": "Hacker",
+          "zh": "駭入者",
+          "faction": "Player",
+          "pos": "(2, 3)",
+          "hp": 30,
+          "rule": "When Hit -> Cross -> Empty",
+          "locks": "Red, Blue"
+        },
+        {
+          "id": "A",
+          "name": "Elite Guard A",
+          "zh": "近衛甲",
+          "faction": "Enemy",
+          "pos": "(1, 2)",
+          "hp": 15,
+          "rule": "Turn End -> Nearest Foe -> Dmg 15",
+          "locks": "None"
+        },
+        {
+          "id": "B",
+          "name": "Elite Guard B",
+          "zh": "近衛乙",
+          "faction": "Enemy",
+          "pos": "(3, 2)",
+          "hp": 15,
+          "rule": "Turn End -> Nearest Foe -> Dmg 15",
+          "locks": "None"
+        },
+        {
+          "id": "C",
+          "name": "Elite Guard C",
+          "zh": "近衛丙",
+          "faction": "Enemy",
+          "pos": "(2, 1)",
+          "hp": 15,
+          "rule": "Turn End -> Nearest Foe -> Dmg 15",
+          "locks": "None"
+        }
+      ]
+    },
+    {
+      "id": "L9",
+      "slug": "l9",
+      "name": "Virus Core",
+      "zh": "病毒核心",
+      "subtitle": "Finale",
+      "brief": "The core targets its nearest foe in range each turn. Check its locked slots.",
+      "starting_chamber": [],
+      "steps": [
+        "Move to tile (3, 4).",
+        "Extract [Cross] from Charge Hound's Blue slot into your Chamber.",
+        "Inject [Cross] into Virus Core's Blue slot.",
+        "Press End Turn (Space) to resolve the chain.",
+        "Push Charge Hound (H1) to trigger collision.",
+        "Extract [Self] from Repair Drone's Blue slot into your Chamber.",
+        "Inject [Self] into Virus Core's Blue slot.",
+        "Press End Turn (Space) to resolve the chain."
+      ],
+      "units": [
+        {
+          "id": "P",
+          "name": "Hacker",
+          "zh": "駭入者",
+          "faction": "Player",
+          "pos": "(3, 5)",
+          "hp": 40,
+          "rule": "Empty -> Empty -> Empty",
+          "locks": "None"
+        },
+        {
+          "id": "V",
+          "name": "Virus Core",
+          "zh": "病毒核心",
+          "faction": "Enemy",
+          "pos": "(3, 2)",
+          "hp": 35,
+          "rule": "Turn End -> Nearest Foe -> Dmg 15",
+          "locks": "Red, Gold"
+        },
+        {
+          "id": "H1",
+          "name": "Charge Hound",
+          "zh": "衝鋒獵犬",
+          "faction": "Enemy",
+          "pos": "(5, 3)",
+          "hp": 20,
+          "rule": "On Move -> Cross -> Knockback 2",
+          "locks": "None"
+        },
+        {
+          "id": "H2",
+          "name": "Patrol Hound",
+          "zh": "巡邏犬",
+          "faction": "Enemy",
+          "pos": "(1, 0)",
+          "hp": 20,
+          "rule": "On Move -> Cross -> Knockback 2",
+          "locks": "None"
+        },
+        {
+          "id": "C",
+          "name": "Unstable Powder Keg",
+          "zh": "不穩定火藥桶",
+          "faction": "Neutral",
+          "pos": "(2, 2)",
+          "hp": 5,
+          "rule": "When Hit -> Cross -> Blast 20",
+          "locks": "None"
+        },
+        {
+          "id": "D",
+          "name": "Repair Drone",
+          "zh": "維修無人機",
+          "faction": "Neutral",
+          "pos": "(5, 5)",
+          "hp": 10,
+          "rule": "Turn End -> Self -> Heal 10",
+          "locks": "None"
+        }
+      ]
+    }
+  ],
+  "daily_rules": [
+    {
+      "name": "Big Bore",
+      "zh": "大口徑",
+      "effect": "Start with Expanded Chamber (chamber capacity +1)."
+    },
+    {
+      "name": "Travel Light",
+      "zh": "輕裝",
+      "effect": "Start with Sprint Module (+1 move tile per turn)."
+    },
+    {
+      "name": "Seal Day",
+      "zh": "封印日",
+      "effect": "Start with Sealer (extracted enemy slots take 2 turns to recover)."
+    },
+    {
+      "name": "Bounty Season",
+      "zh": "懸賞季",
+      "effect": "Start with Bounty Hunter (bounty bit rewards x2)."
+    },
+    {
+      "name": "Black-Market Funds",
+      "zh": "黑市資金",
+      "effect": "Start with +60 extra bits, but Max HP -6."
+    },
+    {
+      "name": "Heavy Armor",
+      "zh": "重裝",
+      "effect": "Max HP +10, but you start with 0 bits."
+    },
+    {
+      "name": "Radio Silence",
+      "zh": "靜默日",
+      "effect": "Start with Signal Jammer (all enemy range -1)."
+    },
+    {
+      "name": "Crash Rush",
+      "zh": "急速崩潰",
+      "effect": "System Crash starts 2 turns earlier, but every battle win pays +8 bits."
+    }
+  ]
+}
