@@ -634,6 +634,7 @@ def build_monster_tamers(data, m):
   <section id="profiles">
     <h2>All {m['n_tamers']} iOS Monster Tamers: Short Verdicts</h2>
     <div class="pick-grid">{''.join(profiles)}</div>
+    <p>Looking for a quicker action-roguelite break between turn-based monster RPG runs? If you also enjoy Monster Survivors, our companion <a href="https://monstersurvivors.plus/">Monster Survivors Guide</a> covers beginner tips, unlock routes, and reference tables.</p>
   </section>
 
   {faq_section(faqs)}
