@@ -21,7 +21,7 @@ def shell(route,title,desc,body,image='steam-0',error=False,hub=False):
 
 def article(slug,title,desc,answer,image,sections):
  toc='<nav class="toc" aria-label="On this page">'+''.join(f'<a href="#{i}">{h}</a>'for i,h,_ in sections)+'</nav>'
- review_date='23 December 2026' if slug in {'bosses','evolution','updates','caveman','shop'} else '12 December 2026' if slug in {'mods'} else '4 December 2026' if slug in {'veteran','co-op'} else ('26 November 2026' if slug in {'unlocks','platforms','saves'} else '9 November 2026')
+ review_date='24 December 2026' if slug in {'mods','updates'} else '23 December 2026' if slug in {'bosses','evolution','caveman','shop'} else '4 December 2026' if slug in {'veteran','co-op'} else ('26 November 2026' if slug in {'unlocks','platforms','saves'} else '9 November 2026')
  body=f'<header class="article-head" id="guide"><p class="eyebrow">BROTATO · FIELD GUIDE</p><h1>{title}</h1><div class="answer"><p>{answer}</p></div><p class="byline">Megabonk.org editors · Checked {review_date} · Source-based guidance, no gameplay test</p></header><div class="article-layout">'+toc+'<article class="prose">'
  for n,(i,h,t) in enumerate(sections):
   body+=f'<section id="{i}"><h2>{h}</h2>{t}</section>'

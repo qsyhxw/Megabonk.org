@@ -1,7 +1,7 @@
 """Pokémon Battlegrounds inner guide pages: Tier List (F3), Mobile & Download (F7), Ranks & Rules (F4/Entry).
 
 Single source of truth:
-- Ladder usage, 314 fighters, 15 held items & 10 G-Max data: data/pokemon-battlegrounds-tier-data.json
+- Ladder usage, 316 fighters, 15 held items & 10 G-Max data: data/pokemon-battlegrounds-tier-data.json
 - Pure Python stdlib only (CI zero third-party deps, SOP v3.46).
 """
 from html import escape
@@ -21,7 +21,7 @@ ADS = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:f
 UPDATED = "2026-12-21"
 UPDATED_LABEL = "21 December 2026"
 MOBILE_UPDATED_LABEL = "23 December 2026"
-TIER_UPDATED_LABEL = "23 December 2026"
+TIER_UPDATED_LABEL = "24 December 2026"
 
 ALL_TYPES = [
     "Normal", "Fire", "Water", "Grass", "Electric", "Ice", "Fighting", "Poison", "Ground",
@@ -106,11 +106,11 @@ def faq_block(qa_pairs):
 TIER_QA = [
     (
         "How are the Pokémon Battlegrounds tiers calculated?",
-        "Tiers combine 14-day official Master Ball+ 3v3 ladder usage (148,476 teams) with win rates from pbranked.com/usage. S-tier requires OU usage (4.5% or higher) and at least a 60.0% win rate; A-tier covers remaining OU picks plus UU fighters winning 61.5% or more; B-tier covers 54.0%–61.4% UU picks; C-tier highlights lower-win-rate UU staples and high-win-rate RU specialists."
+        "Tiers combine 14-day official Master Ball+ 3v3 ladder usage (141,970 teams) with win rates from pbranked.com/usage. S-tier requires OU usage (4.5% or higher) and at least a 60.0% win rate; A-tier covers remaining OU picks plus UU fighters winning 61.5% or more; B-tier covers 54.0%–61.4% UU picks; C-tier highlights lower-win-rate UU staples and high-win-rate RU specialists."
     ),
     (
         "Why is Zapdos #1 in Master Ball+ 3v3?",
-        "Zapdos has a base stat total of 580, which stays below PB Ranked's 600-BST gimmick threshold. That lets a team pair Zapdos with a Mega Evolution, Gigantamax or Battle Bond without losing its gimmick slot, keeping Zapdos at 26.3% Master Ball+ usage and a 61.6% win rate alongside #1 usage leader Armarouge."
+        "Zapdos has a base stat total of 580, which stays below PB Ranked's 600-BST gimmick threshold. That lets a team pair Zapdos with a Mega Evolution, Gigantamax or Battle Bond without losing its gimmick slot, keeping Zapdos at 25.5% Master Ball+ usage and a 60.4% win rate alongside #1 usage leader Armarouge (32.8% usage, 59.8% WR)."
     ),
     (
         "How many held items can a team bring in PB Ranked?",
@@ -227,8 +227,8 @@ def build_tier_list():
     goal_rows = [
         [
             "<strong>Master Ball+ 3v3 Core</strong>",
-            "Armarouge, Zapdos, Golisopod, Magearna",
-            "Armarouge (29.4% usage, 60.1% WR) and Zapdos (26.3%, 61.6% WR; 580 BST so it leaves your Mega/Gimmick slot open) anchor the ladder; Golisopod (13.5%, 61.0% WR) dominates mid-range trades, and Magearna hits 65.0% WR.",
+            "Zapdos, Garchomp, Magearna, Armarouge, Golisopod",
+            "Armarouge (32.8% usage, 59.8% WR) and Zapdos (25.5%, 60.4% WR; 580 BST so it leaves your Mega/Gimmick slot open) anchor the ladder; Garchomp (10.6%, 60.9% WR) and Golisopod (13.8%, 59.6% WR) dominate mid-range trades, and Magearna hits 64.6% WR.",
             "Magearna (600 BST) takes your team's single gimmick slot, locking out Mega Evolution."
         ],
         [
@@ -239,21 +239,21 @@ def build_tier_list():
         ],
         [
             "<strong>6v6 Ladder Staples</strong>",
-            "Zapdos, Armarouge, Golisopod, Garchomp, Kingambit",
+            "Zapdos, Armarouge, Garchomp, Kingambit, Golisopod",
             "6v6 allows 2 held items per team and 7-minute clocks, rewarding hazard/sustain balance and late-game Kingambit sweeps.",
             "Longer matches mean healing moves (2 uses per fighter) must be saved for key matchups."
         ],
         [
             "<strong>High-Win-Rate Specialists (UU / RU)</strong>",
-            "Mawile, Fezandipiti, Golurk",
-            "Mawile (67.5% WR in Master Ball+ 3v3 RU) and Fezandipiti (65.9% WR, now climbing into UU) punish predictable OU cores at low pick rates.",
+            "Fezandipiti, Mawile, Gyarados",
+            "Fezandipiti (66.2% WR in Master Ball+ 3v3 UU), Mawile (64.1% WR in RU) and Gyarados (63.5% WR in UU) punish predictable OU cores at low pick rates.",
             "Smaller sample sizes and stricter matchup positioning than plug-and-play OU picks."
         ],
         [
             "<strong>Popularity Traps to Build Around</strong>",
             "Charizard, Greninja, Gengar, Dragonite",
-            "Top-picked across All Players (Charizard 18.1% usage, Greninja 11.1%), yet All-Player win rates hover near or under 50% (Charizard 50.6%, Gengar 51.4%, Dragonite 50.0%, Greninja 48.9%).",
-            "Still viable in Master Ball+ with proper moves/Mega slots (Charizard climbs to 58.5% WR in Master Ball+), but weak if played carelessly."
+            "Top-picked across All Players (Charizard 18.0% usage, Greninja 10.9%), yet All-Player win rates hover near or under 50% (Charizard 51.3%, Gengar 52.4%, Dragonite 50.2%, Greninja 49.4%).",
+            "Still viable in Master Ball+ with proper moves/Mega slots (Charizard climbs to 57.2% WR in Master Ball+), but weak if played carelessly."
         ],
     ]
 
@@ -296,7 +296,7 @@ def build_tier_list():
             )
         return f'<div class="pbg-detail-grid">{"".join(cards)}</div>'
 
-    # Full 314-fighter interactive table rows (unified across all 314 keys)
+    # Full 316-fighter interactive table rows (unified across all 316 keys)
     all_keys = []
     seen_k = set()
     for bucket in (m3["list"], a3["list"], m6["list"], a6["list"]):
@@ -386,7 +386,7 @@ def build_tier_list():
 <p class="eyebrow">Pokémon Battlegrounds · Meta &amp; Usage</p>
 <h1>Pokémon Battlegrounds Tier List (PB Ranked Meta)</h1>
 <p class="byline">Megabonk.org · Updated {TIER_UPDATED_LABEL} · 14-day Official Ladder Data (3v3: Master Ball+ {m3["teams"]:,} / All {a3["teams"]:,} teams · 6v6: Master Ball+ {m6["teams"]:,} / All {a6["teams"]:,} teams)</p>
-<p class="article-deck"><strong>S-tier 3v3 leaders in Master Ball+ are Armarouge, Zapdos, Golisopod, Garchomp and Magearna.</strong> Rankings below combine official 14-day PB Ranked usage tiers (OU ≥4.5%, UU ≥1.5%, RU ≥0.5%) with win rates across all {len(all_keys)} fighters (including new addition Heliolisk). Click any fighter chip to jump straight to its full stats row.</p>
+<p class="article-deck"><strong>S-tier 3v3 leaders in Master Ball+ are Zapdos, Garchomp and Magearna</strong> (just ahead of #1 usage leader Armarouge at 59.8% WR and Golisopod at 59.6% WR in A-tier). Rankings below combine official 14-day PB Ranked usage tiers (OU ≥4.5%, UU ≥1.5%, RU ≥0.5%) with win rates across all {len(all_keys)} fighters (including new additions Purugly and Skuntank). Click any fighter chip to jump straight to its full stats row.</p>
 </header>
 <nav class="pbg-toc filter-bar" aria-label="On this page"><a href="#by-goal">Best Picks by Goal</a><a href="#s-tier">S-Tier</a><a href="#a-tier">A-Tier</a><a href="#all-fighters">All {len(all_keys)} Fighters</a><a href="#held-items">Held Items (15)</a><a href="#faq">FAQ</a></nav>
 <section class="pbg-tier-hero" id="tier-grid" aria-label="3v3 Master Ball+ Tier List">
@@ -396,7 +396,7 @@ def build_tier_list():
 
 <section class="pbg-section" id="by-goal">
 <h2>Best Picks by Goal</h2>
-<p class="pbg-prose">Usage alone can mislead new trainers: popular starters like Charizard (18.1% All-Player usage) and Greninja (11.1%) hover near or below a 50% win rate in general queues, while balanced real-time bruisers and ranged pressure picks climb past 60%. Pick your core based on your ladder goal:</p>
+<p class="pbg-prose">Usage alone can mislead new trainers: popular starters like Charizard (18.0% All-Player usage) and Greninja (10.9%) hover near or below a 50% win rate in general queues, while balanced real-time bruisers and ranged pressure picks climb past 60%. Pick your core based on your ladder goal:</p>
 {table("PB Ranked best picks by goal", ["Goal", "Best Picks", "Why They Win", "Trade-Off"], goal_rows)}
 </section>
 
@@ -408,7 +408,7 @@ def build_tier_list():
 
 <section class="pbg-section" id="a-tier">
 <h2>A-Tier Breakdown (Core Threats &amp; High-Win UU)</h2>
-<p class="pbg-prose">A-tier covers the remaining high-usage OU staples (Kingambit, Charizard, Marshadow, Ursaluna, Blaziken, Lucario, Gardevoir, Alolan Ninetales, Tyranitar, Swampert) plus five UU standouts clearing 61.5% win rates in Master Ball+ (Galarian Moltres, Spiritomb, Hydrapple, Golurk and Fezandipiti).</p>
+<p class="pbg-prose">A-tier covers the remaining high-usage OU staples (Armarouge, Golisopod, Kingambit, Marshadow, Charizard, Ursaluna, Blaziken, Lucario, Gardevoir, Swampert and Alolan Ninetales) plus four UU standouts clearing 61.5% win rates in Master Ball+ (Galarian Moltres, Hydrapple, Fezandipiti and Gyarados).</p>
 {detail_cards(data["tiers_3v3_master"]["A"], "A")}
 </section>
 

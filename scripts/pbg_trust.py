@@ -10,7 +10,7 @@ from site_analytics import write_html
 
 ROOT = Path(__file__).resolve().parents[1]
 P = '/pokemon-battlegrounds/'
-REVIEWED = '23 December 2026'
+REVIEWED = '24 December 2026'
 CONTACT_REVIEWED = '22 November 2026'
 GAME = 'https://pbranked.com/'
 USAGE = 'https://pbranked.com/usage'
@@ -29,7 +29,7 @@ def about():
     return f'''<main class="wrap" id="main"><article class="legal"><header class="article-head" id="guide"><p class="eyebrow">Pokémon Battlegrounds · About</p><h1>About the Pokémon Battlegrounds guide</h1>
 <p class="byline">Megabonk.org editors · Facts reviewed {REVIEWED} · Original client flow checked 5 November 2026</p></header>
 <section id="who"><h2>Who runs this section</h2><p>This is an unofficial fan guide published by the editors of Megabonk.org. We do not make PB Ranked, we do not run the Pokémon Battlegrounds channel, and nothing here is endorsed by either. Pokémon names and artwork belong to their owners.</p><p>PB Ranked is a free fan game; its own privacy page names its maker. The guide points you to the game, summarizes its public ladder usage and rules, and explains what you meet before your first match. It does not host the game, your sign-in or any progress.</p></section>
-<section id="covers"><h2>What it covers</h2><p>The <a href="{P}">guide home</a> gives the game’s <a href="{P}#address">current address</a>, the <a href="{P}#start">first-battle path</a> from sign-in to Tutorial or Easy practice, <a href="{P}#controls">Auto, called-move and Manual choices</a>, <a href="{P}#account">account storage boundaries</a> and a table for <a href="{P}#which-game">telling PB Ranked apart</a> from separate fan games. Dedicated guides cover the <a href="{P}tier-list/">3v3 &amp; 6v6 Tier List</a> (built from 14-day official ladder usage across 314 fighters and 15 held items), <a href="{P}mobile/">Mobile &amp; Download setup</a> (iOS Home Screen full screen, Android PWA and Light graphics) and <a href="{P}ranks/">Ranks, Elo, Stars &amp; Battle Rules</a>.</p></section>
+<section id="covers"><h2>What it covers</h2><p>The <a href="{P}">guide home</a> gives the game’s <a href="{P}#address">current address</a>, the <a href="{P}#start">first-battle path</a> from sign-in to Tutorial or Easy practice, <a href="{P}#controls">Auto, called-move and Manual choices</a>, <a href="{P}#account">account storage boundaries</a> and a table for <a href="{P}#which-game">telling PB Ranked apart</a> from separate fan games. Dedicated guides cover the <a href="{P}tier-list/">3v3 &amp; 6v6 Tier List</a> (built from 14-day official ladder usage across 316 fighters and 15 held items), <a href="{P}mobile/">Mobile &amp; Download setup</a> (iOS Home Screen full screen, Android PWA and Light graphics) and <a href="{P}ranks/">Ranks, Elo, Stars &amp; Battle Rules</a>.</p></section>
 <section id="sources"><h2>Where the answers come from</h2><ul>
 <li><strong>The original client &amp; public data:</strong> pbranked.com client menus, in-game help, Controls modal, Guide rules, roster/held-item tables and the 14-day public {ext(USAGE, 'Usage stats')} snapshot, reviewed {REVIEWED}. Sign-in and an Easy practice battle were walked through on 5 November 2026.</li>
 <li><strong>The game’s published pages:</strong> {ext(GAME + 'privacy', 'privacy')} and {ext(GAME + 'terms', 'terms')}, both updated 1 November 2026, supply what the game stores and how seasons work.</li>
