@@ -354,6 +354,16 @@ jobs:
           python scripts/register_page.py . monster-survivors-best --check
           python scripts/content_gate.py --theme . monster-survivors-best
           python scripts/content_gate.py . monster-survivors-best/index.html monster-survivors-best/best-weapons/index.html monster-survivors-best/best-builds/index.html monster-survivors-best/best-heroes/index.html monster-survivors-best/best-gear-and-pets/index.html monster-survivors-best/beginner-tips-and-fixes/index.html
+      - name: Rebuild Match Shot Chimera guides
+        id: s29t
+        if: always()
+        run: |
+          python scripts/build_match_shot_chimera.py --self-test
+          python scripts/build_match_shot_chimera.py
+          git diff --ignore-cr-at-eol --exit-code -- match-shot-chimera/ data/match-shot-chimera-data.json data/match-shot-chimera-pages.json data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . match-shot-chimera --check
+          python scripts/content_gate.py --theme . match-shot-chimera
+          python scripts/content_gate.py . match-shot-chimera/index.html match-shot-chimera/beginners-guide/index.html match-shot-chimera/characters/index.html match-shot-chimera/bosses/index.html match-shot-chimera/ichor-shop-and-upgrades/index.html match-shot-chimera/achievements/index.html match-shot-chimera/coop-controls-and-platforms/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()

@@ -76,6 +76,7 @@ GAMES = {
     'pokemon-gamma-emerald': {'dirs': ['pokemon-gamma-emerald/', 'assets/pokemon-gamma-emerald/'], 'files': ['data/pokemon-gamma-emerald-'], 'scripts': ['build_pokemon_gamma_emerald.py']},
     'the-walking-dead-survivors': {'dirs': ['the-walking-dead-survivors/', 'assets/the-walking-dead-survivors/'], 'files': ['data/the-walking-dead-survivors-', 'tests/test_the_walking_dead_survivors_codes.py'], 'scripts': ['build_the_walking_dead_survivors.py']},
     'monster-survivors-best': {'dirs': ['monster-survivors-best/', 'assets/monster-survivors-best/'], 'files': ['data/monster-survivors-best-'], 'scripts': ['build_monster_survivors_best.py']},
+    'match-shot-chimera': {'dirs': ['match-shot-chimera/', 'assets/match-shot-chimera/'], 'files': ['data/match-shot-chimera-'], 'scripts': ['build_match_shot_chimera.py']},
 }
 
 _SCRIPT_RE = re.compile(r'scripts/([A-Za-z0-9_]+\.py)')
