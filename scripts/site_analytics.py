@@ -1,19 +1,30 @@
-"""User-authorized site-wide Umami tag, shared by HTML generators."""
+"""User-authorized site-wide analytics tags (Umami + GA4), shared by HTML generators."""
 from pathlib import Path
 import re
 
 TAG = '<script defer src="https://stats.megabonk.org/script.js" data-website-id="be597e21-a994-45fc-8c3c-5893c6cece58"></script>'
+GA4_ID = 'G-V5X87M8JFL'
+GA4_LOADER = f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>'
+GA4_INLINE = (
+    "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
+    f"gtag('js',new Date());gtag('config','{GA4_ID}');</script>"
+)
+GA4_TAG = GA4_LOADER + '\n' + GA4_INLINE
 NOTICE = '<h2 id="umami-analytics">Site-wide Umami analytics</h2><p>Updated 3 November 2026. All Megabonk.org pages, including guide sections, privacy and contact pages, and error pages, load Umami from umami-nine-rust.vercel.app to measure website usage. Your browser connects to that service and sends page-view information such as the page URL, referrer and browser/device details. This site-wide service also applies to sections described below as adding no separate analytics tag.</p>'
 
 
 def inject(html):
-    if TAG in html:
-        return html
-    if 'stats.megabonk.org/script.js' in html:
-        raise ValueError('Unexpected Umami tag; review instead of duplicating')
     if not re.search(r'</head\s*>', html, re.I):
         raise ValueError('HTML document has no closing head')
-    return re.sub(r'</head\s*>', lambda m: TAG + '\n' + m[0], html, count=1, flags=re.I)
+    if TAG not in html:
+        if 'stats.megabonk.org/script.js' in html:
+            raise ValueError('Unexpected Umami tag; review instead of duplicating')
+        html = re.sub(r'</head\s*>', lambda m: TAG + '\n' + m[0], html, count=1, flags=re.I)
+    if f'googletagmanager.com/gtag/js?id={GA4_ID}' not in html:
+        if 'googletagmanager.com/gtag/js' in html:
+            raise ValueError('Unexpected Google Analytics tag; review instead of duplicating')
+        html = re.sub(r'</head\s*>', lambda m: GA4_TAG + '\n' + m[0], html, count=1, flags=re.I)
+    return html
 
 
 _CSS_HASH = {}
