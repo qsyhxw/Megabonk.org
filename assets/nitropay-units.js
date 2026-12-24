@@ -111,12 +111,19 @@
     return out;
   }
 
+  function isLayoutContainer(el) {
+    if (!el || el.nodeType !== 1 || !window.getComputedStyle) return false;
+    var disp = window.getComputedStyle(el).display || '';
+    return /^(?:inline-)?(?:grid|flex)$/i.test(disp);
+  }
+
   function filterContentSections(list) {
     var out = [];
     for (var i = 0; i < list.length; i++) {
       var s = list[i];
       var cls = (s.className && typeof s.className === 'string') ? s.className : '';
       if (/\b(?:hero|related-tasks|breadcrumbs)\b/i.test(cls)) continue;
+      if (isLayoutContainer(s.parentNode)) continue;
       out.push(s);
     }
     return out;
@@ -187,7 +194,7 @@
       }
       for (var i = 0; i < plan.length; i++) {
         var target = sections[plan[i].idx];
-        if (target && target.parentNode) {
+        if (target && target.parentNode && !isLayoutContainer(target.parentNode)) {
           var slot = makeSlot(plan[i].id);
           if (!slot.parentNode) {
             target.parentNode.insertBefore(slot, target.nextSibling);
@@ -197,7 +204,7 @@
       }
     } else {
       var fallback = document.querySelector('main article') || document.querySelector('main') || document.querySelector('.container');
-      if (fallback && (fallback.textContent || '').trim().length > 400) {
+      if (fallback && !isLayoutContainer(fallback) && (fallback.textContent || '').trim().length > 400) {
         var slot0 = makeSlot('megabonk_in_content');
         if (!slot0.parentNode) fallback.appendChild(slot0);
         placed.push('megabonk_in_content');
