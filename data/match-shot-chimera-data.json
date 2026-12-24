@@ -1,0 +1,541 @@
+{
+  "game": "Match Shot Chimera",
+  "slug": "match-shot-chimera",
+  "developer": "Floating Island Games",
+  "developer_person": "Tyrus Peace",
+  "version": "1.0",
+  "release_date": "2026-12-09",
+  "ea_release_date": "2025-09-24",
+  "updated": "2026-12-24",
+  "steam_appid": 3552220,
+  "steam_url": "https://store.steampowered.com/app/3552220/Match_Shot_Chimera/",
+  "itch_url": "https://tyrus.itch.io/match-shot-chimera",
+  "official_site_url": "https://floatingislandgames.com/",
+  "price_usd": "$4.99",
+  "storage_mb": 200,
+  "ram_gb": 2,
+  "steam_demo_available": false,
+  "itch_demo_version": "Alpha 0.5.1",
+  "itch_demo_sizes_mb": {
+    "windows": 72,
+    "macos": 92,
+    "linux": 74
+  },
+  "coop_max_players": 4,
+  "match_burst_count": 3,
+  "match_burst_levels": 3,
+  "rocket_half_heart_coin": 200,
+  "rocket_full_heart_coin": 400,
+  "characters": [
+    {
+      "slug": "jeremy",
+      "name": "Jeremy",
+      "role": "Balanced Starter · Focus Fire",
+      "base_hp": 3,
+      "hp_note": "3 base hearts (EA character-select UI; unchanged in 1.0 notes)",
+      "skill_name": "Focus Fire",
+      "skill_exact": "Focus fire on charge (2x rate, 0.5x spread), power up on break.",
+      "unlock": "Unlocked from start",
+      "best_for": "First clear (Difficulty 0), learning boss block grids, and boss burst windows.",
+      "tradeoff": "No built-in defensive barrier or parry; relies strictly on pupil hitbox dodging.",
+      "achievement_api": "winAsJeremy",
+      "icon": "/assets/match-shot-chimera/icons/ach-winAsJeremy.webp",
+      "frame": "/assets/match-shot-chimera/frames/character-select-ui.webp",
+      "frame_alt": "Match Shot Chimera character select screen highlighting Jeremy with 3 HP and Focus Fire charge description"
+    },
+    {
+      "slug": "wally",
+      "name": "Wally",
+      "role": "Defensive Tank · Shield Wall",
+      "base_hp": 3,
+      "hp_note": "3 base hearts (EA character-select UI; unchanged in 1.0 notes)",
+      "skill_name": "Shield Bubble",
+      "skill_exact": "Shield on charge (+50% break on hit), drop wall on break.",
+      "unlock": "Unlockable character (added in Early Access launch)",
+      "best_for": "Surviving dense bullet curtains in Level 2/3, high-speed runs (x2–x3), and learning Deadeye or King Killion patterns.",
+      "tradeoff": "Shield hitbox is much larger than the standard pupil weak point; two hits fill the break meter and shatter the held block into a temporary shield wall.",
+      "achievement_api": "winAsWally",
+      "icon": "/assets/match-shot-chimera/icons/ach-winAsWally.webp",
+      "frame": "/assets/match-shot-chimera/frames/wally-shield-wall.webp",
+      "frame_alt": "Wally deploying a circular shield bubble to block an incoming orange laser beam while charging the break meter"
+    },
+    {
+      "slug": "perry",
+      "name": "Perry",
+      "role": "High-Risk Specialist · Swap Parry",
+      "base_hp": 2,
+      "hp_note": "2 base hearts (explicitly adjusted in Patch 1.0 on 2026-12-09)",
+      "skill_name": "Swap Parry",
+      "skill_exact": "Parries enemy shots on block swap.",
+      "unlock": "Unlockable character (added in Early Access launch)",
+      "best_for": "Aggressive bullet-clearing routes, high-score chasing (5k/10k), and experienced shmup players comfortable with timing.",
+      "tradeoff": "Lowest base durability at 2 HP in 1.0; missing a parry timing punishes harder until you invest in Grow Heart and Match Heal.",
+      "achievement_api": "winAsPerry",
+      "icon": "/assets/match-shot-chimera/icons/ach-winAsPerry.webp",
+      "frame": "/assets/match-shot-chimera/frames/perry-chimera.webp",
+      "frame_alt": "Perry bio-chimera sprite holding a white block diamond above its eye on a dark purple combat backdrop"
+    }
+  ],
+  "difficulties": [
+    {
+      "level": 0,
+      "label": "Difficulty 0 (Standard)",
+      "summary": "Baseline enemy speed, standard level length, best for first win and unlocking alternate bosses.",
+      "achievement_api": "winDifficulty0"
+    },
+    {
+      "level": 1,
+      "label": "Difficulty 1",
+      "summary": "Stronger and faster enemies with extended level waves; unlocks Stepping Up.",
+      "achievement_api": "winDifficulty1"
+    },
+    {
+      "level": 2,
+      "label": "Difficulty 2",
+      "summary": "Denser bullet patterns and higher wave pressure; pair with Grow Heart and Formation Bonus.",
+      "achievement_api": "winDifficulty2"
+    },
+    {
+      "level": 3,
+      "label": "Difficulty 3 (Max)",
+      "summary": "Highest difficulty setting for The Destroyer achievement; prioritize survivability and Scouts route picks.",
+      "achievement_api": "winDifficulty3"
+    }
+  ],
+  "speeds": [
+    {
+      "id": "1.0",
+      "label": "x1.0 (Default)",
+      "score_bonus": false,
+      "achievement_api": null
+    },
+    {
+      "id": "1.5",
+      "label": "x1.5 Speed",
+      "score_bonus": true,
+      "achievement_api": "winSpeed1_5"
+    },
+    {
+      "id": "2.0",
+      "label": "x2.0 Speed",
+      "score_bonus": true,
+      "achievement_api": "winSpeed2"
+    },
+    {
+      "id": "2.5",
+      "label": "x2.5 Speed",
+      "score_bonus": true,
+      "achievement_api": "winSpeed2_5"
+    },
+    {
+      "id": "3.0",
+      "label": "x3.0 Speed",
+      "score_bonus": true,
+      "achievement_api": "winSpeed3"
+    }
+  ],
+  "bosses": [
+    {
+      "slug": "heliclawpter",
+      "name": "Heliclawpter",
+      "kind": "Stage Boss",
+      "level": "Level 1",
+      "level_num": 1,
+      "unlock_rule": "Default Level 1 boss pool from first run.",
+      "global_unlock_pct": 15.5,
+      "achievement_api": "beatCrab",
+      "grid_note": "4x3 red/blue/yellow chest grid flanked by two mechanical crab claws.",
+      "counterplay": "Align vertical shots with the bottom empty slot to chain 3-matches while weaving between slow white and magenta side pellets.",
+      "icon": "/assets/match-shot-chimera/icons/ach-beatCrab.webp",
+      "frame": "/assets/match-shot-chimera/frames/heliclawpter-fight-800.webp",
+      "frame_1280": "/assets/match-shot-chimera/frames/heliclawpter-fight-1280.webp",
+      "frame_alt": "Heliclawpter boss fight in Level 1 showing its 4x3 colored block grid, dual crab claws, and player aiming a blue block"
+    },
+    {
+      "slug": "carpy-die-em",
+      "name": "Carpy Die 'em",
+      "kind": "Stage Boss",
+      "level": "Level 1",
+      "level_num": 1,
+      "unlock_rule": "Unlocks into the Level 1 boss pool after defeating Level 1 once; selectable mid-run via Scouts.",
+      "global_unlock_pct": 11.1,
+      "achievement_api": "beatCarp",
+      "grid_note": "4x2 side-mounted grid along the mechanical koi body.",
+      "counterplay": "Track the koi's horizontal sweeps and fire matching blocks into the 2-row hull; Match Burst upgrades shine against its wide hitbox.",
+      "icon": "/assets/match-shot-chimera/icons/ach-beatCarp.webp",
+      "frame": "/assets/match-shot-chimera/frames/carpy-match-burst.webp",
+      "frame_1280": "/assets/match-shot-chimera/frames/carpy-match-burst.webp",
+      "frame_alt": "Carpy Die 'em koi rocket boss taking damage from a three-way yellow Match Burst explosion while exposing its 4x2 grid"
+    },
+    {
+      "slug": "deadeye",
+      "name": "Deadeye",
+      "kind": "Stage Boss",
+      "level": "Level 2",
+      "level_num": 2,
+      "unlock_rule": "Default Level 2 boss pool.",
+      "global_unlock_pct": 2.2,
+      "achievement_api": "beatSkull",
+      "grid_note": "Exposed tooth-row color blocks beneath twin sweeping orange eye lasers.",
+      "counterplay": "Stay outside the twin orange laser lanes from its blue eye sockets and tuck shots up into the jaw blocks between sweeps.",
+      "icon": "/assets/match-shot-chimera/icons/ach-beatSkull.webp",
+      "frame": "/assets/match-shot-chimera/frames/deadeye-lasers-800.webp",
+      "frame_1280": "/assets/match-shot-chimera/frames/deadeye-lasers-1280.webp",
+      "frame_alt": "Deadeye skull boss firing twin orange eye beams downward while revealing yellow and blue mouth blocks"
+    },
+    {
+      "slug": "maw-maw",
+      "name": "Maw Maw",
+      "kind": "Stage Boss",
+      "level": "Level 2",
+      "level_num": 2,
+      "unlock_rule": "Unlocks into the Level 2 boss pool after clearing Level 2 once; selectable with Scouts.",
+      "global_unlock_pct": 0.0,
+      "achievement_api": "beatFactory",
+      "grid_note": "4x3 factory mouth grid containing special bomb and striped blocks behind serrated teeth.",
+      "counterplay": "Trigger the special bomb tiles inside its maw to clear adjacent blocks rapidly while watching the mechanical side arms.",
+      "icon": "/assets/match-shot-chimera/icons/ach-beatFactory.webp",
+      "frame": "/assets/match-shot-chimera/frames/factory-drill-warning-800.webp",
+      "frame_1280": "/assets/match-shot-chimera/frames/factory-drill-warning-1280.webp",
+      "frame_alt": "Level 2 factory hazard showing WARNING vertical lanes, red and blue block grid, and orange bullet chains"
+    },
+    {
+      "slug": "king-killion-billions",
+      "name": "King Killion Billions",
+      "kind": "Stage Boss",
+      "level": "Level 3",
+      "level_num": 3,
+      "unlock_rule": "Level 3 (Space) primary stage boss.",
+      "global_unlock_pct": 2.2,
+      "achievement_api": "beatKing",
+      "grid_note": "Detached boxing-glove attacks and mobile block carrier modules in open space.",
+      "counterplay": "Read the red and blue boxing glove lunges early and bank coins from Level 2 to bring upgraded Match Bursts into Space.",
+      "icon": "/assets/match-shot-chimera/icons/ach-beatKing.webp",
+      "frame": "/assets/match-shot-chimera/frames/king-killion-fight-800.webp",
+      "frame_1280": "/assets/match-shot-chimera/frames/king-killion-fight-1280.webp",
+      "frame_alt": "King Killion Billions crowned brain boss in Space swinging red and blue boxing gloves during Level 3"
+    },
+    {
+      "slug": "final-boss-homeworld",
+      "name": "Final Boss (Homeworld)",
+      "kind": "Secret Boss",
+      "level": "Level 4",
+      "level_num": 4,
+      "unlock_rule": "Defeat the Level 3 boss (King Killion Billions) to reveal the space portal and enter the unlockable 4th boss encounter.",
+      "global_unlock_pct": 0.0,
+      "achievement_api": "beatHive",
+      "grid_note": "Multi-phase endgame encounter; Patch 1.0 reduced HP and adjusted bullet patterns compared to Beta 0.10.",
+      "counterplay": "Save full-heart refills or Match Heal ranks before entering the post-Level-3 portal; 1.0 lowered its total health pool.",
+      "icon": "/assets/match-shot-chimera/icons/ach-beatHive.webp",
+      "frame": "/assets/match-shot-chimera/frames/final-boss-portal.webp",
+      "frame_1280": "/assets/match-shot-chimera/frames/final-boss-portal.webp",
+      "frame_alt": "Biochimera ascending a glowing blue beam toward the space portal that unlocks the 4th final boss after Level 3"
+    },
+    {
+      "slug": "greg",
+      "name": "Greg",
+      "kind": "Miniboss",
+      "level": "Level 1",
+      "level_num": 1,
+      "unlock_rule": "Level 1 miniboss encounter (leads into the Upgrade Rocket shop).",
+      "global_unlock_pct": null,
+      "achievement_api": null,
+      "grid_note": "Clam shell opens to expose match blocks; Beta 0.10 added a slam attack and reduced grid-pattern shuffling.",
+      "counterplay": "Dodge the slow 5-spread shot and new Beta 0.10 slam, then dump queued matches immediately while the shell stays open.",
+      "icon": "/assets/match-shot-chimera/icons/upgrade-rocket.webp",
+      "frame": "/assets/match-shot-chimera/frames/spear-squid-manta-800.webp",
+      "frame_1280": "/assets/match-shot-chimera/frames/spear-squid-manta-1280.webp",
+      "frame_alt": "Level 1 combat scene with Spear Squid telegraph lines and a black manta enemy exposing two red match blocks"
+    },
+    {
+      "slug": "death-starfish",
+      "name": "Death Starfish",
+      "kind": "Miniboss",
+      "level": "Level 1",
+      "level_num": 1,
+      "unlock_rule": "Miniboss added in Alpha 0.9; post-first-shop miniboss HP rose ~50% in Beta 0.11.",
+      "global_unlock_pct": null,
+      "achievement_api": null,
+      "grid_note": "Compact 2x2 central core surrounded by radial mechanical arms.",
+      "counterplay": "Circle the arms to keep a clean line of sight to the 2x2 center grid and bank XP crystals for the Upgrade Rocket.",
+      "icon": "/assets/match-shot-chimera/icons/miniboss-death-starfish.webp",
+      "frame": "/assets/match-shot-chimera/frames/miniboss-death-starfish.webp",
+      "frame_1280": "/assets/match-shot-chimera/frames/miniboss-death-starfish.webp",
+      "frame_alt": "Death Starfish miniboss with a 2x2 colored block core firing magenta shots across the screen"
+    },
+    {
+      "slug": "sunbeam",
+      "name": "Sunbeam",
+      "kind": "Miniboss",
+      "level": "Level 2",
+      "level_num": 2,
+      "unlock_rule": "Armored miniboss added in Alpha 0.9.",
+      "global_unlock_pct": null,
+      "achievement_api": null,
+      "grid_note": "Armored shell that projects intersecting orange laser grids.",
+      "counterplay": "Standard gunfire bounces off armor—specifically trigger match-3 explosions to punch through Sunbeam's armor while holding inside a safe laser box.",
+      "icon": "/assets/match-shot-chimera/icons/miniboss-sunbeam.webp",
+      "frame": "/assets/match-shot-chimera/frames/miniboss-sunbeam.webp",
+      "frame_1280": "/assets/match-shot-chimera/frames/miniboss-sunbeam.webp",
+      "frame_alt": "Sunbeam armored miniboss projecting a grid of intersecting orange laser beams around the player"
+    }
+  ],
+  "upgrades": [
+    {
+      "slug": "formation-bonus",
+      "name": "Formation Bonus",
+      "source": "Ichor Permanent",
+      "currency": "Ichor",
+      "cost_note": "Ichor Shop (added Beta 0.10; exact coin scaling unprinted in patch notes)",
+      "ranks": "Permanent unlock",
+      "priority": "S — First Economy Pick",
+      "effect": "Rewards careful aiming and formation clears with extra coins—explicitly recommended by the developer to afford 200+ coin Upgrade Rocket items early.",
+      "icon": "/assets/match-shot-chimera/icons/ach-spendCoin10k.webp"
+    },
+    {
+      "slug": "scouts",
+      "name": "Scouts",
+      "source": "Ichor Permanent",
+      "currency": "Ichor",
+      "cost_note": "Ichor Shop (added Alpha 0.9)",
+      "ranks": "Permanent unlock",
+      "priority": "S — Route Control",
+      "effect": "Spawns mid-level Scout targets that let you pick which boss to fight (e.g. Carpy Die 'em vs Heliclawpter) and grab large coin or XP payouts.",
+      "icon": "/assets/match-shot-chimera/icons/scouts-emblem.webp"
+    },
+    {
+      "slug": "grow-heart",
+      "name": "Grow Heart",
+      "source": "Ichor Permanent",
+      "currency": "Ichor",
+      "cost_note": "100 Ichor at Rank 1 (EA preview UI)",
+      "ranks": "2 ranks",
+      "priority": "S — Essential for Perry",
+      "effect": "Get 1 more heart permanently. Crucial survival buffer, especially after Patch 1.0 lowered Perry to 2 base HP.",
+      "icon": "/assets/match-shot-chimera/icons/ichor-grow-heart.webp"
+    },
+    {
+      "slug": "match-heal-ichor",
+      "name": "Match Heal (Ichor)",
+      "source": "Ichor Permanent",
+      "currency": "Ichor",
+      "cost_note": "50 Ichor Rank 1 / 750 Ichor Rank 2 (EA preview UI)",
+      "ranks": "2 ranks",
+      "priority": "A — High Sustain",
+      "effect": "+25% chance for matches to spawn 1/4 heart. Rank 1 is one of the cheapest early Ichor buys at 50 Ichor.",
+      "icon": "/assets/match-shot-chimera/icons/ichor-match-heal.webp"
+    },
+    {
+      "slug": "deadly-ammunition",
+      "name": "Deadly Ammunition",
+      "source": "Ichor Permanent",
+      "currency": "Ichor",
+      "cost_note": "250 Ichor Rank 2 / 500 Ichor Rank 3 (EA preview UI)",
+      "ranks": "5 ranks",
+      "priority": "A — Core DPS",
+      "effect": "Shot Damage +10% per rank. Speeds up post-shop bosses after Beta 0.11 increased later boss HP by ~50%.",
+      "icon": "/assets/match-shot-chimera/icons/ichor-deadly-ammo.webp"
+    },
+    {
+      "slug": "fast-bullets",
+      "name": "Fast Bullets",
+      "source": "Ichor Permanent",
+      "currency": "Ichor",
+      "cost_note": "Ichor Shop (EA preview UI)",
+      "ranks": "5 ranks",
+      "priority": "B — Comfort & Hit Confirm",
+      "effect": "Increases bullet travel speed across 5 ranks, making fast-moving Level 3 enemies and bosses easier to tag cleanly.",
+      "icon": "/assets/match-shot-chimera/icons/ichor-fast-bullets.webp"
+    },
+    {
+      "slug": "boosters",
+      "name": "Boosters",
+      "source": "Ichor Permanent",
+      "currency": "Ichor",
+      "cost_note": "Ichor Shop (EA preview UI)",
+      "ranks": "2 ranks",
+      "priority": "B — Mobility",
+      "effect": "Permanent movement speed boost across 2 ranks for tighter micro-dodging and faster coin/XP pickup before screen scroll.",
+      "icon": "/assets/match-shot-chimera/icons/ichor-boosters.webp"
+    },
+    {
+      "slug": "revive",
+      "name": "Revive",
+      "source": "Ichor Permanent",
+      "currency": "Ichor",
+      "cost_note": "Ichor Shop (EA preview UI)",
+      "ranks": "2 ranks",
+      "priority": "A — Endgame Insurance",
+      "effect": "Grants extra recovery/revive charges across 2 ranks—high value when pushing Difficulty 2–3 or the unlockable Final Boss portal.",
+      "icon": "/assets/match-shot-chimera/icons/ichor-revive.webp"
+    },
+    {
+      "slug": "match-burst-weapons",
+      "name": "Match Burst Weapons (3 Types)",
+      "source": "Upgrade Rocket",
+      "currency": "Coins",
+      "cost_note": "In-run Upgrade Rocket shop (3 weapons × 3 power levels; added Beta 0.10)",
+      "ranks": "3 power levels each",
+      "priority": "S — Main Boss Killer",
+      "effect": "Fires automated burst attacks (such as multi-direction beams) whenever you clear a match-3; highest value coin spend once your HP is stable.",
+      "icon": "/assets/match-shot-chimera/icons/upgrade-rocket.webp"
+    },
+    {
+      "slug": "half-heart-rocket",
+      "name": "Half Heart Heal",
+      "source": "Upgrade Rocket",
+      "currency": "Coins",
+      "cost_note": "200 Coins (Alpha 0.9+ Rocket UI)",
+      "ranks": "Consumable",
+      "priority": "B — Emergency Only",
+      "effect": "Heals half a heart inside the Upgrade Rocket shop. Early runs without Formation Bonus often reach the first rocket under 200 coins—do not panic; invest Ichor first.",
+      "icon": "/assets/match-shot-chimera/icons/ach-lose50Hearts.webp"
+    },
+    {
+      "slug": "full-heart-rocket",
+      "name": "Full Heart Heal",
+      "source": "Upgrade Rocket",
+      "currency": "Coins",
+      "cost_note": "400 Coins (Alpha 0.9+ Rocket UI)",
+      "ranks": "Consumable",
+      "priority": "B — Pre-Boss Safety",
+      "effect": "Restores one full heart at the Upgrade Rocket shop. Best saved for pre-Space or pre-portal runs when sitting at 1–2 hearts.",
+      "icon": "/assets/match-shot-chimera/icons/ichor-grow-heart.webp"
+    },
+    {
+      "slug": "big-shot-card",
+      "name": "Big Shot",
+      "source": "In-Run Level-Up",
+      "currency": "XP Level",
+      "cost_note": "Post-boss / miniboss Level-Up choice",
+      "ranks": "Stackable card",
+      "priority": "A — Heavy Shot Tradeoff",
+      "effect": "Shot Size & Damage +30%, Shot Rate -15%, Spread +15%. Strong with Jeremy's Focus Fire (which halves spread to 0.5x and doubles fire rate).",
+      "icon": "/assets/match-shot-chimera/icons/upgrade-big-shot.webp"
+    },
+    {
+      "slug": "match-heal-card",
+      "name": "Match Heal (In-Run Card)",
+      "source": "In-Run Level-Up",
+      "currency": "XP Level",
+      "cost_note": "Post-boss / miniboss Level-Up choice",
+      "ranks": "Stackable card",
+      "priority": "A — Coin Saver",
+      "effect": "+25% chance for matches to spawn 1/4 heart during the current run, freeing your Rocket coins for Match Burst weapons instead of heals.",
+      "icon": "/assets/match-shot-chimera/icons/ichor-match-heal.webp"
+    },
+    {
+      "slug": "side-assist-card",
+      "name": "Side Assist",
+      "source": "In-Run Level-Up",
+      "currency": "XP Level",
+      "cost_note": "Post-boss / miniboss Level-Up choice",
+      "ranks": "Stackable card",
+      "priority": "A — Screen Clear",
+      "effect": "Side assist weapon power up—adds flanking firepower that clears trash waves faster and speeds up dynamic level scroll.",
+      "icon": "/assets/match-shot-chimera/icons/upgrade-side-assist.webp"
+    }
+  ],
+  "achievements": [
+    { "api_name": "winDifficulty0", "name": "First Win", "description": "Win on difficulty 0.", "category": "Difficulty", "global_percent": 2.2, "tip": "Use Jeremy (3 HP) or Wally (shield wall) and unlock Grow Heart + Match Heal Rank 1 first.", "icon": "/assets/match-shot-chimera/icons/ach-winDifficulty0.webp" },
+    { "api_name": "winDifficulty1", "name": "Stepping Up", "description": "Win on difficulty 1.", "category": "Difficulty", "global_percent": 0.0, "tip": "Unlock Formation Bonus and Scouts so you can buy upgraded Match Burst weapons before Level 2.", "icon": "/assets/match-shot-chimera/icons/ach-winDifficulty1.webp" },
+    { "api_name": "winDifficulty2", "name": "Bravery", "description": "Win on difficulty 2.", "category": "Difficulty", "global_percent": 0.0, "tip": "Prioritize Grow Heart + Revive in the Ichor Shop and pick coin Scouts to max a Match Burst.", "icon": "/assets/match-shot-chimera/icons/ach-winDifficulty2.webp" },
+    { "api_name": "winDifficulty3", "name": "The Destroyer", "description": "Win on max difficulty.", "category": "Difficulty", "global_percent": 0.0, "tip": "Run Wally for shield walls on dense curtains or Jeremy with upgraded Deadly Ammunition + Match Heal.", "icon": "/assets/match-shot-chimera/icons/ach-winDifficulty3.webp" },
+    { "api_name": "winSpeed1_5", "name": "Speedster", "description": "Win at x1.5 speed.", "category": "Speed", "global_percent": 0.0, "tip": "Set speed in the pre-game menu on Difficulty 0; higher speed also grants score bonuses.", "icon": "/assets/match-shot-chimera/icons/ach-winSpeed1_5.webp" },
+    { "api_name": "winSpeed2", "name": "GOTTA GO", "description": "Win at x2 speed.", "category": "Speed", "global_percent": 0.0, "tip": "Combine x2 speed with Difficulty 0 and Wally's shield bubble to absorb faster bullet volleys.", "icon": "/assets/match-shot-chimera/icons/ach-winSpeed2.webp" },
+    { "api_name": "winSpeed2_5", "name": "FAST", "description": "Win at x2.5 speed.", "category": "Speed", "global_percent": 0.0, "tip": "Keep Difficulty at 0 and stack Boosters + Match Heal so speed does not trap you in corners.", "icon": "/assets/match-shot-chimera/icons/ach-winSpeed2_5.webp" },
+    { "api_name": "winSpeed3", "name": "That was too fast.", "description": "Win at x3 speed.", "category": "Speed", "global_percent": 0.0, "tip": "Run on Difficulty 0 with max Grow Heart, Revive, and Wally shield walls; also great for stacking the 10k score bonus.", "icon": "/assets/match-shot-chimera/icons/ach-winSpeed3.webp" },
+    { "api_name": "beatCrab", "name": "Crab Down", "description": "Defeat the heliclawpter.", "category": "Bosses", "global_percent": 15.5, "tip": "Level 1 starter boss; feed vertical matches into the bottom of its 4x3 chest grid.", "icon": "/assets/match-shot-chimera/icons/ach-beatCrab.webp" },
+    { "api_name": "beatCarp", "name": "Carpy Died", "description": "Defeat Carpy Die 'em.", "category": "Bosses", "global_percent": 11.1, "tip": "Unlocks in Level 1 after your first Level 1 clear; pick its Scout target to guarantee the spawn.", "icon": "/assets/match-shot-chimera/icons/ach-beatCarp.webp" },
+    { "api_name": "beatSkull", "name": "Dead Guy", "description": "Defeat Deadeye.", "category": "Bosses", "global_percent": 2.2, "tip": "Level 2 boss; dodge outside the twin orange eye beams and clear the lower jaw blocks.", "icon": "/assets/match-shot-chimera/icons/ach-beatSkull.webp" },
+    { "api_name": "beatFactory", "name": "Factory Defect", "description": "Defeat Maw Maw.", "category": "Bosses", "global_percent": 0.0, "tip": "Unlocks in Level 2 after beating Level 2 once; detonate bomb blocks inside its 4x3 maw grid.", "icon": "/assets/match-shot-chimera/icons/ach-beatFactory.webp" },
+    { "api_name": "beatKing", "name": "Dethroned", "description": "Defeat King Killion Billions.", "category": "Bosses", "global_percent": 2.2, "tip": "Level 3 Space boss; watch the detached boxing glove lunges and bring Match Burst upgrades.", "icon": "/assets/match-shot-chimera/icons/ach-beatKing.webp" },
+    { "api_name": "beatHive", "name": "Homeworld", "description": "Defeat the final boss.", "category": "Bosses", "global_percent": 0.0, "tip": "Enter the space portal that opens after defeating King Killion Billions; Patch 1.0 lowered its HP.", "icon": "/assets/match-shot-chimera/icons/ach-beatHive.webp" },
+    { "api_name": "score1k", "name": "Getting Started", "description": "Score 1000 in a single run.", "category": "Score & Economy", "global_percent": 11.1, "tip": "Unlocks naturally by reaching Level 2 while chaining 3-matches.", "icon": "/assets/match-shot-chimera/icons/ach-score1k.webp" },
+    { "api_name": "score3k", "name": "Power Whelming", "description": "Score 3000 in a single run.", "category": "Score & Economy", "global_percent": 2.2, "tip": "Clear through Level 3 (Space) with consistent match combos.", "icon": "/assets/match-shot-chimera/icons/ach-score3k.webp" },
+    { "api_name": "score5k", "name": "Arrived", "description": "Score 5000 in a single run.", "category": "Score & Economy", "global_percent": 0.0, "tip": "Enable x1.5 or x2 speed in the pre-game menu to benefit from Beta 0.11+ speed score bonuses.", "icon": "/assets/match-shot-chimera/icons/ach-score5k.webp" },
+    { "api_name": "score10k", "name": "Ascendant", "description": "Score 10000 in a single run.", "category": "Score & Economy", "global_percent": 0.0, "tip": "Stack higher pre-game speed multipliers (x2–x3) and enter the post-Level-3 portal for extra boss points.", "icon": "/assets/match-shot-chimera/icons/ach-score10k.webp" },
+    { "api_name": "playerLevel15", "name": "Well Matched", "description": "Reach XP level 15 in a run", "category": "Score & Economy", "global_percent": 2.2, "tip": "Pick XP reward Scouts and maximize match-3 clears on large enemy grids rather than raw gun kills.", "icon": "/assets/match-shot-chimera/icons/ach-playerLevel15.webp" },
+    { "api_name": "spendCoin10k", "name": "Big Spender", "description": "Spend 10000 coin total.", "category": "Score & Economy", "global_percent": 0.0, "tip": "Cumulative across runs; buy Formation Bonus early so every run fuels Upgrade Rocket purchases.", "icon": "/assets/match-shot-chimera/icons/ach-spendCoin10k.webp" },
+    { "api_name": "singleItem1kCoin", "name": "Big Ticket Item", "description": "Spend 1000 coin on a single item.", "category": "Score & Economy", "global_percent": 0.0, "tip": "Save coins through Level 1–2 with Formation Bonus + coin Scouts for top-tier Upgrade Rocket Match Burst ranks.", "icon": "/assets/match-shot-chimera/icons/ach-singleItem1kCoin.webp" },
+    { "api_name": "buy10IchorUpgrades", "name": "Big Gains", "description": "Buy 10 upgrades in the ichor shop.", "category": "Score & Economy", "global_percent": 2.2, "tip": "Start with cheaper Rank 1 buys (Match Heal 50, Grow Heart 100, Boosters, Scouts, Formation Bonus) to hit 10 quickly.", "icon": "/assets/match-shot-chimera/icons/ach-buy10IchorUpgrades.webp" },
+    { "api_name": "winAsJeremy", "name": "Jeremy the Great", "description": "Win as Jeremy.", "category": "Characters & Runs", "global_percent": 2.2, "tip": "Hold Focus Fire (2x fire rate, 0.5x spread) during boss openings to melt exposed match blocks.", "icon": "/assets/match-shot-chimera/icons/ach-winAsJeremy.webp" },
+    { "api_name": "winAsWally", "name": "Wally Was Here", "description": "Win as Wally.", "category": "Characters & Runs", "global_percent": 0.0, "tip": "Trigger your shield wall intentionally on heavy curtains instead of grazing random stray bullets.", "icon": "/assets/match-shot-chimera/icons/ach-winAsWally.webp" },
+    { "api_name": "winAsPerry", "name": "Reflector", "description": "Win as Perry.", "category": "Characters & Runs", "global_percent": 0.0, "tip": "Because Patch 1.0 set Perry to 2 base HP, buy Grow Heart in the Ichor Shop before pushing a full clear.", "icon": "/assets/match-shot-chimera/icons/ach-winAsPerry.webp" },
+    { "api_name": "winAs3", "name": "The Three", "description": "Win as three different characters.", "category": "Characters & Runs", "global_percent": 0.0, "tip": "Unlocks automatically once you record wins with Jeremy, Wally, and Perry.", "icon": "/assets/match-shot-chimera/icons/ach-winAs3.webp" },
+    { "api_name": "lose50Hearts", "name": "Ouchies", "description": "Lose 50 hearts.", "category": "Characters & Runs", "global_percent": 2.2, "tip": "Cumulative damage tracker across all runs; pops naturally while learning Level 2–3 bosses.", "icon": "/assets/match-shot-chimera/icons/ach-lose50Hearts.webp" },
+    { "api_name": "lose10", "name": "Learning", "description": "Lose 10 runs.", "category": "Characters & Runs", "global_percent": 4.4, "tip": "Every defeated run still awards Ichor for permanent upgrades.", "icon": "/assets/match-shot-chimera/icons/ach-lose10.webp" },
+    { "api_name": "win10", "name": "Homeworlds", "description": "Win 10 runs.", "category": "Characters & Runs", "global_percent": 0.0, "tip": "Combines naturally while clearing all 3 characters, 4 difficulties, and 4 speed tiers.", "icon": "/assets/match-shot-chimera/icons/ach-win10.webp" }
+  ],
+  "platforms": [
+    {
+      "platform": "Windows PC (Steam)",
+      "status": "Confirmed (v1.0)",
+      "price": "$4.99 USD",
+      "min_spec": "Windows 10 64-bit · 2 GB RAM · DX10+ · 200 MB storage",
+      "notes": "Full controller support (Xbox/DualShock/DualSense), keyboard, mouse buttons, Steam Cloud, 29 Achievements, Remote Play Together."
+    },
+    {
+      "platform": "macOS (Steam)",
+      "status": "Confirmed (v1.0)",
+      "price": "$4.99 USD (SteamPlay)",
+      "min_spec": "macOS Big Sur 11+ · Apple Silicon or Intel 64-bit · Metal · 2 GB RAM · 200 MB",
+      "notes": "Native macOS build included with Steam purchase."
+    },
+    {
+      "platform": "Linux & Steam Deck (SteamOS)",
+      "status": "Confirmed SteamOS native build (Valve Deck badge: Unknown)",
+      "price": "$4.99 USD (SteamPlay)",
+      "min_spec": "Ubuntu 22.04+ or SteamOS · 64-bit · OpenGL 3.2+ / Vulkan · 2 GB RAM · 200 MB",
+      "notes": "Developer explicitly improved UI scaling for Steam Deck in Alpha 0.6 and stated the game works well on Deck; formal Valve Deck Verified rating is not yet listed."
+    },
+    {
+      "platform": "Steam Free Demo",
+      "status": "Not listed (as of 2026-12-24)",
+      "price": "N/A",
+      "min_spec": "N/A",
+      "notes": "Steam store API lists no active demo package after 1.0 launch."
+    },
+    {
+      "platform": "itch.io Early Alpha Demo",
+      "status": "Available (Alpha 0.5.1)",
+      "price": "Free",
+      "min_spec": "Windows (72 MB) · macOS (92 MB) · Linux (74 MB)",
+      "notes": "Hosted by Tyrus on itch.io; predates Wally, Perry, Ichor Shop spending, Scouts, Match Bursts, and Local Co-op—treat as a mechanics preview only."
+    },
+    {
+      "platform": "Consoles & Mobile (Switch / PS / Xbox / iOS / Android)",
+      "status": "Not announced",
+      "price": "N/A",
+      "min_spec": "N/A",
+      "notes": "PC/Mac/Linux via Steam only as of Patch 1.0."
+    }
+  ],
+  "fixed_issues": [
+    {
+      "issue": "Upgrade Rocket stalling / blocking level progression after repeated runs",
+      "status": "Fixed in Alpha 0.9.1 (2026-04-18)",
+      "detail": "Triggered when running multiple back-to-back sessions without restarting; resolved via safeguards and Unity engine update."
+    },
+    {
+      "issue": "Match Burst failing across consecutive runs with the same burst",
+      "status": "Fixed in Patch 1.0 (2026-12-09)",
+      "detail": "1.0 resolved repeat Match Burst activation failures and missing new high-score flags on the finish screen."
+    },
+    {
+      "issue": "Ultrawide aspect-ratio playfield distortion",
+      "status": "Fixed in Beta 0.11 (2026-10-30)",
+      "detail": "Playable arena is now capped at a 16:9 max ratio with clean side framing."
+    },
+    {
+      "issue": "Mouse cursor staying visible mid-run",
+      "status": "Fixed in Patch 1.0 (2026-12-09)",
+      "detail": "Cursor now auto-hides when launching a run; control remapping UI was also added in 1.0."
+    },
+    {
+      "issue": "Mouse-cursor ship movement request",
+      "status": "Open community request (not confirmed in 1.0)",
+      "detail": "Mouse left/middle/right clicks work as alternatives to Z/X/C action keys, but movement remains controller, arrow keys, or remapped keyboard keys."
+    }
+  ]
+}

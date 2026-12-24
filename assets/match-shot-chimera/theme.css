@@ -1,0 +1,940 @@
+/* Match Shot Chimera — Dark Comic Vector Shmup Theme (shared across hub + all guides + trust + 404) */
+@font-face {
+  font-family: "Bangers";
+  src: url("/assets/fonts/bangers-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("/assets/fonts/nunito-800-latin.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+body.match-shot-chimera-theme {
+  --msc-night: #1c1629;
+  --msc-night-2: #271f3a;
+  --msc-night-3: #34284d;
+  --msc-paper: #f6f3ec;
+  --msc-card: #fffdf8;
+  --msc-pale: #ece6da;
+  --msc-ink: #191526;
+  --msc-muted: #4b4360;
+  --msc-line: #cfc6b8;
+  --msc-red: #d92d3a;
+  --msc-blue: #2350cf;
+  --msc-yellow: #f2be22;
+  --msc-orange: #c9470e;
+  --msc-green: #167a4e;
+
+  /* Map shared guide-article-layout.css tokens */
+  --paper: var(--msc-paper);
+  --ink: var(--msc-ink);
+  --line: var(--msc-line);
+  --pale: var(--msc-pale);
+  --muted: var(--msc-muted);
+  --accent: var(--msc-blue);
+
+  background: var(--msc-paper);
+  color: var(--msc-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0;
+  overflow-x: clip;
+}
+
+/* Zero-specificity base link styling so dark footers, navs, buttons & cards never lose color or get stray underlines */
+:where(body.match-shot-chimera-theme) a {
+  color: var(--msc-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+:where(body.match-shot-chimera-theme) a:hover {
+  color: var(--msc-red);
+}
+body.match-shot-chimera-theme :focus-visible {
+  outline: 3px solid var(--msc-yellow);
+  outline-offset: 2px;
+}
+
+/* Skip link */
+body.match-shot-chimera-theme .skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--msc-yellow);
+  color: var(--msc-ink);
+  font-weight: 800;
+  padding: 10px 16px;
+  text-decoration: none;
+  z-index: 1000;
+}
+body.match-shot-chimera-theme .skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+/* Header & Navigation */
+body.match-shot-chimera-theme .site-header {
+  background: var(--msc-night);
+  border-bottom: 4px solid var(--msc-yellow);
+  color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+body.match-shot-chimera-theme .header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+body.match-shot-chimera-theme .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  min-width: 0;
+}
+body.match-shot-chimera-theme .brand img {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+body.match-shot-chimera-theme .brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+body.match-shot-chimera-theme .brand-title {
+  font-family: "Bangers", "Nunito", system-ui, sans-serif;
+  font-size: 1.55rem;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+body.match-shot-chimera-theme .brand-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #f6d870;
+}
+
+body.match-shot-chimera-theme .desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+body.match-shot-chimera-theme .desktop-nav a {
+  color: #f3effa;
+  text-decoration: none;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  white-space: nowrap;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+body.match-shot-chimera-theme .desktop-nav a:hover {
+  background: var(--msc-night-3);
+  color: var(--msc-yellow);
+  border-color: var(--msc-yellow);
+}
+body.match-shot-chimera-theme .desktop-nav a[aria-current="page"] {
+  background: var(--msc-red);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+body.match-shot-chimera-theme .mobile-menu {
+  display: none;
+}
+body.match-shot-chimera-theme .mobile-menu summary {
+  list-style: none;
+  cursor: pointer;
+  background: var(--msc-yellow);
+  color: var(--msc-ink);
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 2px solid #ffffff;
+  white-space: nowrap;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+body.match-shot-chimera-theme .mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+body.match-shot-chimera-theme .mobile-links {
+  position: absolute;
+  right: 16px;
+  top: 64px;
+  background: var(--msc-night-2);
+  border: 3px solid var(--msc-yellow);
+  border-radius: 10px;
+  padding: 10px;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  z-index: 300;
+}
+body.match-shot-chimera-theme .mobile-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 800;
+  padding: 10px 12px;
+  border-radius: 6px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+body.match-shot-chimera-theme .mobile-links a[aria-current="page"] {
+  background: var(--msc-red);
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  body.match-shot-chimera-theme .desktop-nav {
+    display: none;
+  }
+  body.match-shot-chimera-theme .mobile-menu {
+    display: block;
+  }
+}
+
+/* Guide main container & comic paper surface */
+body.match-shot-chimera-guide main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+}
+
+/* Breadcrumbs */
+body.match-shot-chimera-theme .crumbs,
+body.match-shot-chimera-theme .breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--msc-muted);
+  margin: 0 0 14px;
+}
+body.match-shot-chimera-theme .crumbs a,
+body.match-shot-chimera-theme .breadcrumbs a {
+  color: var(--msc-blue);
+  text-decoration: none;
+}
+body.match-shot-chimera-theme .crumbs a:hover,
+body.match-shot-chimera-theme .breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+/* Typography */
+body.match-shot-chimera-theme h1 {
+  font-family: "Bangers", "Nunito", system-ui, sans-serif;
+  font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+  letter-spacing: 0.03em;
+  line-height: 1.08;
+  margin: 0 0 10px;
+  color: var(--msc-ink);
+}
+body.match-shot-chimera-theme .byline {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--msc-muted);
+  margin: 0 0 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+body.match-shot-chimera-theme .patch-pill {
+  display: inline-block;
+  background: var(--msc-night);
+  color: var(--msc-yellow);
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 3px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+body.match-shot-chimera-guide h2 {
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.55rem;
+  line-height: 1.25;
+  margin: 34px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--msc-ink);
+  color: var(--msc-ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+body.match-shot-chimera-guide h2::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--msc-red);
+  border: 2px solid var(--msc-ink);
+  flex-shrink: 0;
+}
+body.match-shot-chimera-guide h3 {
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.18rem;
+  margin: 22px 0 8px;
+  color: var(--msc-ink);
+}
+
+/* First-screen Answer Box & Comic Cards */
+body.match-shot-chimera-theme .answer-box,
+body.match-shot-chimera-theme .loadout,
+body.match-shot-chimera-theme .comic-panel {
+  background: var(--msc-card);
+  border: 3px solid var(--msc-ink);
+  border-left: 8px solid var(--msc-red);
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 5px 5px 0 var(--msc-ink);
+  margin: 0 0 22px;
+}
+body.match-shot-chimera-theme .loadout {
+  border-left-color: var(--msc-blue);
+}
+body.match-shot-chimera-theme .answer-box p:last-child,
+body.match-shot-chimera-theme .loadout p:last-child {
+  margin-bottom: 0;
+}
+
+/* Short horizontal TOC bar */
+body.match-shot-chimera-theme .toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 10px 12px;
+  background: var(--msc-pale);
+  border: 2px solid var(--msc-ink);
+  border-radius: 8px;
+}
+body.match-shot-chimera-theme .toc-bar a {
+  text-decoration: none;
+  color: var(--msc-ink);
+  background: var(--msc-card);
+  border: 2px solid var(--msc-ink);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+body.match-shot-chimera-theme .toc-bar a:hover {
+  background: var(--msc-yellow);
+  color: var(--msc-ink);
+}
+
+/* Prose readability */
+body.match-shot-chimera-guide .prose-block {
+  max-width: 72ch;
+}
+body.match-shot-chimera-guide ol.step-list {
+  padding-left: 22px;
+  margin: 10px 0 18px;
+}
+body.match-shot-chimera-guide ol.step-list li {
+  margin-bottom: 8px;
+}
+
+/* Filter bar & interactive tools (WCAG 1.4.11 borders + 390px anti-overflow) */
+body.match-shot-chimera-theme .tool-box {
+  background: var(--msc-card);
+  border: 3px solid var(--msc-ink);
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 5px 5px 0 var(--msc-ink);
+  margin: 18px 0 24px;
+}
+body.match-shot-chimera-theme .filter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 14px;
+}
+body.match-shot-chimera-theme .filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+body.match-shot-chimera-theme .filter-field label {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--msc-ink);
+}
+body.match-shot-chimera-theme .filter-field input,
+body.match-shot-chimera-theme .filter-field select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 2px solid #4b4360;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--msc-ink);
+  font-size: 0.96rem;
+  box-sizing: border-box;
+}
+body.match-shot-chimera-theme .btn-primary,
+body.match-shot-chimera-theme .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 7px;
+  border: 2px solid var(--msc-ink);
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 0.94rem;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--msc-ink);
+}
+body.match-shot-chimera-theme .btn-primary {
+  background: var(--msc-red);
+  color: #ffffff;
+}
+body.match-shot-chimera-theme .btn-primary:hover {
+  background: #b8202c;
+  color: #ffffff;
+}
+body.match-shot-chimera-theme .btn-secondary {
+  background: var(--msc-yellow);
+  color: var(--msc-ink);
+}
+body.match-shot-chimera-theme .btn-secondary:hover {
+  background: #e3af14;
+  color: var(--msc-ink);
+}
+
+body.match-shot-chimera-theme .chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+body.match-shot-chimera-theme .chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 2px solid var(--msc-ink);
+  border-radius: 999px;
+  background: var(--msc-card);
+  color: var(--msc-ink);
+  font-weight: 800;
+  font-size: 0.86rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+body.match-shot-chimera-theme .chip-btn[aria-pressed="true"],
+body.match-shot-chimera-theme .chip-btn:hover {
+  background: var(--msc-night);
+  color: var(--msc-yellow);
+}
+body.match-shot-chimera-theme .status-line {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--msc-muted);
+  margin: 6px 0 12px;
+}
+
+/* Tables */
+body.match-shot-chimera-theme .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 3px solid var(--msc-ink);
+  border-radius: 10px;
+  background: var(--msc-card);
+  box-shadow: 4px 4px 0 var(--msc-ink);
+  margin: 14px 0 24px;
+}
+body.match-shot-chimera-theme table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+  font-size: 0.94rem;
+}
+body.match-shot-chimera-theme table.data-table th {
+  background: var(--msc-night);
+  color: #ffffff;
+  text-align: left;
+  padding: 11px 12px;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 800;
+  white-space: nowrap;
+}
+body.match-shot-chimera-theme table.data-table td {
+  padding: 10px 12px;
+  border-top: 1px solid var(--msc-line);
+  vertical-align: top;
+}
+body.match-shot-chimera-theme table.data-table tr:nth-child(even) td {
+  background: #faf7f0;
+}
+body.match-shot-chimera-theme table.data-table tr.row-highlight td {
+  background: #fff3c4;
+}
+body.match-shot-chimera-theme .entity-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 165px;
+}
+body.match-shot-chimera-theme .entity-icon {
+  width: 44px;
+  height: 44px;
+  max-width: 44px;
+  border-radius: 7px;
+  border: 2px solid var(--msc-ink);
+  background: var(--msc-night);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+body.match-shot-chimera-theme .badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+body.match-shot-chimera-theme .badge-red {
+  background: #fde4e6;
+  color: #9e1823;
+  border: 1px solid #d92d3a;
+}
+body.match-shot-chimera-theme .badge-blue {
+  background: #e5ecff;
+  color: #163794;
+  border: 1px solid #2350cf;
+}
+body.match-shot-chimera-theme .badge-gold {
+  background: #fdf2cc;
+  color: #6b4c00;
+  border: 1px solid #b58600;
+}
+body.match-shot-chimera-theme .badge-green {
+  background: #dff5ea;
+  color: #0f5a38;
+  border: 1px solid #167a4e;
+}
+
+/* Card grids for character & boss profiles */
+body.match-shot-chimera-theme .profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 16px 0 26px;
+}
+body.match-shot-chimera-theme .profile-card {
+  background: var(--msc-card);
+  border: 3px solid var(--msc-ink);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 4px 4px 0 var(--msc-ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.match-shot-chimera-theme .profile-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+body.match-shot-chimera-theme .profile-head img {
+  width: 56px;
+  height: 56px;
+  max-width: 56px;
+  border-radius: 8px;
+  border: 2px solid var(--msc-ink);
+  background: var(--msc-night);
+  flex-shrink: 0;
+}
+body.match-shot-chimera-theme .profile-head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+/* Gameplay screenshots framing (00 §3 anti-TALL & clean center framing) */
+body.match-shot-chimera-theme figure.game-shot {
+  margin: 18px 0 22px;
+  text-align: center;
+}
+body.match-shot-chimera-theme figure.game-shot img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(62vh, 540px);
+  object-fit: contain;
+  margin: 0 auto;
+  border: 3px solid var(--msc-ink);
+  border-radius: 10px;
+  box-shadow: 5px 5px 0 var(--msc-ink);
+  background: var(--msc-night);
+}
+
+/* Planner result panel */
+body.match-shot-chimera-theme .planner-result {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: var(--msc-night);
+  color: #ffffff;
+  border: 3px solid var(--msc-yellow);
+  border-radius: 8px;
+}
+body.match-shot-chimera-theme .planner-result h3 {
+  color: var(--msc-yellow);
+  margin: 0 0 8px;
+}
+body.match-shot-chimera-theme .planner-result p {
+  margin: 6px 0;
+  color: #f3effa;
+}
+body.match-shot-chimera-theme .planner-ach-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+body.match-shot-chimera-theme .planner-ach-list li {
+  background: var(--msc-night-3);
+  border: 1px solid #8c78b8;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.86rem;
+  color: #ffffff;
+}
+
+/* FAQ section */
+body.match-shot-chimera-theme .faq-section {
+  margin: 34px 0 26px;
+}
+body.match-shot-chimera-theme .faq-list {
+  display: grid;
+  gap: 12px;
+}
+body.match-shot-chimera-theme .faq-item {
+  background: var(--msc-card);
+  border: 2px solid var(--msc-ink);
+  border-left: 6px solid var(--msc-blue);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+body.match-shot-chimera-theme .faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: var(--msc-ink);
+}
+body.match-shot-chimera-theme .faq-item p {
+  margin: 0;
+  color: var(--msc-ink);
+}
+body.match-shot-chimera-theme .faq-link-row {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* Related tasks section (injected by register_page.py) */
+body.match-shot-chimera-theme .related-tasks {
+  margin: 36px 0 12px;
+  padding: 18px 20px;
+  background: var(--msc-pale);
+  border: 3px solid var(--msc-ink);
+  border-radius: 10px;
+}
+body.match-shot-chimera-theme .related-tasks h2 {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  font-size: 1.2rem;
+}
+body.match-shot-chimera-theme .related-tasks h2::before {
+  display: none;
+}
+body.match-shot-chimera-theme .related-tasks ul,
+body.match-shot-chimera-theme .related-tasks .related-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+body.match-shot-chimera-theme .related-tasks a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  background: var(--msc-card);
+  border: 2px solid var(--msc-ink);
+  border-radius: 7px;
+  color: var(--msc-ink);
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 var(--msc-ink);
+}
+body.match-shot-chimera-theme .related-tasks a:hover {
+  background: var(--msc-yellow);
+  color: var(--msc-ink);
+}
+
+/* Shared Dark Footer (matches register_page.py classes: .footer-grid, .footer-brand, .footer-col, .footer-version, .footer-info) */
+body.match-shot-chimera-theme footer.site-footer {
+  background: var(--msc-night);
+  color: #f3effa;
+  border-top: 4px solid var(--msc-yellow);
+  padding: 36px 20px 26px;
+  margin-top: 44px;
+}
+body.match-shot-chimera-theme footer.site-footer .footer-grid {
+  max-width: 1240px;
+  margin: 0 auto 24px;
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(4, minmax(140px, 1fr));
+  gap: 24px;
+}
+body.match-shot-chimera-theme footer.site-footer .footer-brand strong,
+body.match-shot-chimera-theme footer.site-footer .footer-brand a {
+  display: block;
+  font-family: "Bangers", "Nunito", system-ui, sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+body.match-shot-chimera-theme footer.site-footer .footer-brand a:hover {
+  color: var(--msc-yellow);
+  text-decoration: underline;
+}
+body.match-shot-chimera-theme footer.site-footer .footer-brand p {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: #dbd3ec;
+}
+body.match-shot-chimera-theme footer.site-footer .footer-col h2 {
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #f6d870;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+}
+body.match-shot-chimera-theme footer.site-footer .footer-col h2::before {
+  display: none;
+}
+body.match-shot-chimera-theme footer.site-footer .footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+body.match-shot-chimera-theme footer.site-footer .footer-col a {
+  display: block;
+  color: #f3effa;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 4px 0;
+}
+body.match-shot-chimera-theme footer.site-footer .footer-col a:hover {
+  color: var(--msc-yellow);
+  text-decoration: underline;
+}
+body.match-shot-chimera-theme footer.site-footer .footer-version {
+  font-size: 0.84rem;
+  color: #cfc6e5;
+  margin-top: 8px;
+}
+body.match-shot-chimera-theme footer.site-footer .footer-info {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-top: 16px;
+  border-top: 1px solid #453763;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 0.9rem;
+}
+body.match-shot-chimera-theme footer.site-footer .footer-info .wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+body.match-shot-chimera-theme footer.site-footer .footer-info a {
+  color: #f6d870;
+  text-decoration: none;
+  font-weight: 700;
+}
+body.match-shot-chimera-theme footer.site-footer .footer-info a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Compact loadout chip grid so first H2 stays inside mobile 390px first screen */
+body.match-shot-chimera-theme .loadout-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 2px;
+}
+body.match-shot-chimera-theme .loadout-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--msc-paper);
+  border: 2px solid var(--msc-ink);
+  border-radius: 7px;
+  padding: 7px 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.match-shot-chimera-theme .loadout-item img {
+  width: 34px;
+  height: 34px;
+  max-width: 34px;
+  border-radius: 5px;
+  border: 1px solid var(--msc-ink);
+  background: var(--msc-night);
+  flex-shrink: 0;
+}
+body.match-shot-chimera-theme .loadout-item strong {
+  display: block;
+  font-size: 0.84rem;
+  line-height: 1.15;
+}
+body.match-shot-chimera-theme .loadout-item span {
+  display: block;
+  font-size: 0.74rem;
+  line-height: 1.2;
+  color: var(--msc-muted);
+}
+
+@media (max-width: 900px) {
+  body.match-shot-chimera-theme .loadout-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
+
+@media (max-width: 720px) {
+  body.match-shot-chimera-theme .loadout {
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+  }
+  body.match-shot-chimera-theme .loadout p {
+    margin: 0 0 8px;
+    line-height: 1.4;
+  }
+  body.match-shot-chimera-theme .loadout-grid {
+    gap: 5px;
+    margin: 6px 0 0;
+  }
+  body.match-shot-chimera-theme .loadout-item {
+    padding: 4px 6px;
+    gap: 5px;
+  }
+  body.match-shot-chimera-theme .loadout-item img {
+    width: 24px;
+    height: 24px;
+    max-width: 24px;
+  }
+  body.match-shot-chimera-theme .loadout-item strong {
+    font-size: 0.78rem;
+  }
+  body.match-shot-chimera-theme .loadout-item span {
+    display: none;
+  }
+  body.match-shot-chimera-theme .toc-bar {
+    gap: 5px;
+    padding: 7px 8px;
+    margin-bottom: 12px;
+  }
+  body.match-shot-chimera-theme .toc-bar a {
+    min-height: 34px;
+    padding: 4px 8px;
+    font-size: 0.78rem;
+  }
+  body.match-shot-chimera-theme .byline {
+    margin-bottom: 10px;
+  }
+  body.match-shot-chimera-theme h1 {
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+  }
+  body.match-shot-chimera-theme footer.site-footer .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  body.match-shot-chimera-theme .crumbs,
+  body.match-shot-chimera-theme .breadcrumbs {
+    margin-bottom: 6px;
+  }
+  body.match-shot-chimera-theme .tool-box {
+    margin-top: 10px;
+    padding: 14px;
+  }
+  body.match-shot-chimera-guide main {
+    padding: 10px 14px 40px;
+  }
+  body.match-shot-chimera-theme .header-inner {
+    padding: 8px 14px;
+  }
+  body.match-shot-chimera-theme .brand-title {
+    font-size: 1.32rem;
+  }
+}
