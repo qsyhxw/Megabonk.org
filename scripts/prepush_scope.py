@@ -78,6 +78,7 @@ GAMES = {
     'monster-survivors-best': {'dirs': ['monster-survivors-best/', 'assets/monster-survivors-best/'], 'files': ['data/monster-survivors-best-'], 'scripts': ['build_monster_survivors_best.py']},
     'match-shot-chimera': {'dirs': ['match-shot-chimera/', 'assets/match-shot-chimera/'], 'files': ['data/match-shot-chimera-'], 'scripts': ['build_match_shot_chimera.py']},
     'metro-madness': {'dirs': ['metro-madness/', 'assets/metro-madness/'], 'files': ['data/metro-madness-'], 'scripts': ['build_metro_madness.py']},
+    'lexicon-virus': {'dirs': ['lexicon-virus/', 'assets/lexicon-virus/'], 'files': ['data/lexicon-virus-'], 'scripts': ['build_lexicon_virus.py']},
 }
 
 _SCRIPT_RE = re.compile(r'scripts/([A-Za-z0-9_]+\.py)')

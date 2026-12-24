@@ -374,6 +374,16 @@ jobs:
           python scripts/register_page.py . metro-madness --check
           python scripts/content_gate.py --theme . metro-madness
           python scripts/content_gate.py . metro-madness/index.html metro-madness/secret-combos/index.html metro-madness/cards/index.html metro-madness/beginners-guide/index.html metro-madness/stations-and-events/index.html metro-madness/achievements/index.html
+      - name: Rebuild Lexicon Virus guides
+        id: s29v
+        if: always()
+        run: |
+          python scripts/build_lexicon_virus.py --self-test
+          python scripts/build_lexicon_virus.py
+          git diff --ignore-cr-at-eol --exit-code -- lexicon-virus/ data/lexicon-virus-data.json data/lexicon-virus-pages.json data/game-sections.json data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . lexicon-virus --check
+          python scripts/content_gate.py --theme . lexicon-virus
+          python scripts/content_gate.py . lexicon-virus/index.html lexicon-virus/tags/index.html lexicon-virus/builds/index.html lexicon-virus/mods-and-relics/index.html lexicon-virus/bosses/index.html lexicon-virus/puzzles/index.html lexicon-virus/beginners-guide/index.html lexicon-virus/zh-hant/beginners-guide/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()
