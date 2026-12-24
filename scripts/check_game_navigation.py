@@ -3,6 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 import json,subprocess
 from check_scope import scoped_games,file_in_scope
+from game_sections import home_games,HOME_MAX_CARDS
 ROOT=Path(__file__).resolve().parents[1]
 GAMES=json.loads((ROOT/'data/game-sections.json').read_text(encoding='utf8'))
 class Doc(HTMLParser):
@@ -60,7 +61,14 @@ def check():
     if href=='/#more-games' and ('games' in label.lower() or 'игры' in label):continue
     errors.append(f'{f.relative_to(ROOT)}: misleading/cross-game menu {label!r} -> {href}')
  root=(ROOT/'index.html').read_text(encoding='utf8');d=Doc();d.feed(root)
- if sorted(d.cards)!=sorted(g['id'] for g in GAMES):errors.append('Root requires exactly one card per registered game')
+ expected_home=[g['id'] for g in home_games(GAMES)]
+ if len(d.cards)>HOME_MAX_CARDS or sorted(d.cards)!=sorted(expected_home):errors.append(f'Root #more-games must match featured+incubator cap ({len(expected_home)}): got {len(d.cards)}')
+ if 'href="/games/"' not in root:errors.append('Root #more-games missing /games/ directory link')
+ games_idx=ROOT/'games/index.html'
+ if not games_idx.is_file():errors.append('Missing /games/index.html full game directory')
+ else:
+  gd=Doc();gd.feed(games_idx.read_text(encoding='utf8'))
+  if sorted(gd.cards)!=sorted(g['id'] for g in GAMES):errors.append('/games/index.html requires exactly one card per registered game')
  start=root.index('<section id="wiki-start"');end=root.index('</section>',start);guide=root[start:end]
  for g in GAMES:
   if '/'+g['id']+'/' in guide:errors.append('Other game in Megabonk guide grid: '+g['id'])

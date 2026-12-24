@@ -8,7 +8,17 @@ from html import escape
 import json,re
 ROOT=Path(__file__).resolve().parents[1]
 
+HOME_MAX_CARDS=8
+
 def games():return json.loads((ROOT/'data/game-sections.json').read_text(encoding='utf8'))
+
+def home_games(all_games=None):
+ all_games=games() if all_games is None else all_games
+ featured=[g for g in all_games if g.get('home_featured')]
+ featured_ids={g['id'] for g in featured}
+ slots=max(0,HOME_MAX_CARDS-len(featured))
+ incubator=[g for g in all_games if g['id'] not in featured_ids][-slots:] if slots else []
+ return (featured+list(reversed(incubator)))[:HOME_MAX_CARDS]
 
 def navigation(route):
  if route.startswith('/risk-of-rain-2/'):
@@ -30,8 +40,9 @@ def card_html(g):
  return f'<article class="game-card" data-game="{g["id"]}" id="game-{g["id"]}"><a class="game-card-main" href="{g["url"]}"><img src="{stem}-{min(variants)}.webp" srcset="{srcset}" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1000px) 45vw, 280px" width="{g["width"]}" height="{g["height"]}" loading="lazy" alt="{escape(g["alt"],quote=True)}"><div><h3>{escape(g["name"])}</h3><p>{escape(g["summary"])}</p><span>{escape(g.get("action","Game & guides"))} →</span></div></a>{"<div class=game-card-tasks>"+extra+"</div>" if extra else ""}{credit}</article>'
 
 def catalog():
- cards=[card_html(g) for g in games()]
- return '<section id="more-games" class="section section-alt game-discovery" aria-labelledby="game-discovery-title"><div class="container"><span id="pokebonk-guide"></span><div class="section-heading"><h2 id="game-discovery-title">More games</h2><p>Discover related games, their starting guides and edition details.</p><p class="game-discovery-all"><a href="/games/">View all games →</a></p></div><div class="game-discovery-grid">'+''.join(cards)+'</div></div></section>'
+ all_games=games()
+ cards=[card_html(g) for g in home_games(all_games)]
+ return f'<section id="more-games" class="section section-alt game-discovery" aria-labelledby="game-discovery-title"><div class="container"><span id="pokebonk-guide"></span><div class="section-heading"><h2 id="game-discovery-title">More games</h2><p>Featured &amp; newly added guide hubs. Browse the full directory for all {len(all_games)} games.</p><p class="game-discovery-all"><a href="/games/">View all {len(all_games)} games →</a></p></div><div class="game-discovery-grid">'+''.join(cards)+'</div></div></section>'
 
 def div_end(text,start):
  depth=0
