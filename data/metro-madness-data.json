@@ -1,0 +1,1943 @@
+{
+  "game": "metro-madness",
+  "name": "Metro Madness",
+  "developer": "Goober Studios",
+  "version": "0.4",
+  "version_label": "v0.4 Handheld",
+  "updated": "2026-12-24",
+  "v04_release_date": "2026-12-23",
+  "v033_release_date": "2026-12-18",
+  "v03_release_date": "2026-12-09",
+  "v02_release_date": "2026-11-13",
+  "itch_url": "https://goober-studios.itch.io/metro-madness",
+  "devlog_url": "https://goober-studios.itch.io/metro-madness/devlog",
+  "devlog_rss_url": "https://goober-studios.itch.io/metro-madness/devlog.rss",
+  "platform_label": "HTML5 Browser (PC & Mobile Landscape)",
+  "price_label": "Free Prototype on itch.io",
+  "engine_label": "Unity WebGL",
+  "secret_combo_discovery_bonus": 300,
+  "circle_cross_bonus_pct": 50,
+  "card_night_cadence": "Odd nights (Days 3, 5, 7, 9...)",
+  "extension_days": [
+    3,
+    5,
+    10,
+    15
+  ],
+  "reroll_cap": 3,
+  "keeper_day_threshold": 15,
+  "secret_combos": [
+    {
+      "slug": "rest-stop",
+      "id": 51,
+      "name": "Rest stop",
+      "line_color": "blue",
+      "line_code": "L1",
+      "icon": "/assets/metro-madness/icons/comfy-seats.webp",
+      "recipe": [
+        "Any Bench (Mini / Small / Big / Round)",
+        "Any Bin (Bin / Big bin)",
+        "Plant"
+      ],
+      "prop_keys": [
+        "bench",
+        "bin",
+        "plant"
+      ],
+      "ongoing_effect": "Everyone helped inside the overlapping circles counts ×{mult} toward your layout output.",
+      "placement_tip": "Place a Small bench or Round bench beside a waiting lane, overlap a Plant on the queue side, and put a Bin on the exit side (never adjacent to a food stand).",
+      "preset_props": [
+        "small-bench",
+        "bin",
+        "plant"
+      ],
+      "matcher": {
+        "group:bench": 1,
+        "group:bin": 1,
+        "plant": 1
+      },
+      "checker_note": "Keep these 3 overlapping circles standing for a full day to claim the +{bonus} discovery bonus and ×{mult} output for every commuter helped inside."
+    },
+    {
+      "slug": "green-wave",
+      "id": 52,
+      "name": "Green wave",
+      "line_color": "green",
+      "line_code": "L2",
+      "icon": "/assets/metro-madness/icons/waiting-zone.webp",
+      "recipe": [
+        "2× Long planter + 1× Plant (or 3× Long planter)"
+      ],
+      "prop_keys": [
+        "long-planter",
+        "long-planter",
+        "plant"
+      ],
+      "ongoing_effect": "Everyone helped inside the overlapping circles counts ×{mult} toward your layout output.",
+      "placement_tip": "Requires 3 green props whose circles all cross, with at least 2 Long planters. Line the corridor between stairs and platform doors to stack speed + patience.",
+      "preset_props": [
+        "long-planter",
+        "long-planter",
+        "plant"
+      ],
+      "matcher": {
+        "group:green": 3,
+        "min_long-planter": 2
+      },
+      "checker_note": "3 green props with at least 2 Long planters satisfy Green wave (+{bonus} discovery, ×{mult} output). Line your main corridor from stairs to doors."
+    },
+    {
+      "slug": "recycling-point",
+      "id": 53,
+      "name": "Recycling point",
+      "line_color": "yellow",
+      "line_code": "L3",
+      "icon": "/assets/metro-madness/icons/tidy-station.webp",
+      "recipe": [
+        "2× Bin (standard)",
+        "1× Big bin"
+      ],
+      "prop_keys": [
+        "bin",
+        "bin",
+        "big-bin"
+      ],
+      "ongoing_effect": "Everyone helped inside the overlapping circles counts ×{mult} toward your layout output.",
+      "placement_tip": "Cluster two standard Bins around one Big bin near your main exit stairs. Close bins also empty together when you hold-click, making trash waves effortless.",
+      "preset_props": [
+        "bin",
+        "bin",
+        "big-bin"
+      ],
+      "matcher": {
+        "bin": 2,
+        "big-bin": 1
+      },
+      "checker_note": "2 standard Bins + 1 Big bin unlock Recycling point (+{bonus} discovery, ×{mult} output). Keep all 3 bins at least 1 cell away from food stands; hold-click empties neighboring bins together."
+    },
+    {
+      "slug": "waiting-room",
+      "id": 54,
+      "name": "Waiting room",
+      "line_color": "red",
+      "line_code": "L4",
+      "icon": "/assets/metro-madness/icons/station-cat.webp",
+      "recipe": [
+        "2× Any Bench (Mini / Small / Big / Round)",
+        "1× Station clock"
+      ],
+      "prop_keys": [
+        "bench",
+        "bench",
+        "station-clock"
+      ],
+      "ongoing_effect": "Everyone helped inside the overlapping circles counts ×{mult} toward your layout output.",
+      "placement_tip": "Drop a Station clock between two benches on the main boarding platform so seated commuters stand up 2s earlier and reach doors before closing.",
+      "preset_props": [
+        "small-bench",
+        "big-bench",
+        "station-clock"
+      ],
+      "matcher": {
+        "group:bench": 2,
+        "station-clock": 1
+      },
+      "checker_note": "2 Benches of any size + 1 Station clock form Waiting room (+{bonus} discovery, ×{mult} output). Commuters sit to restore patience and rise 2s earlier for arriving trains."
+    },
+    {
+      "slug": "food-hall",
+      "id": 55,
+      "name": "Food hall",
+      "line_color": "red",
+      "line_code": "L5",
+      "icon": "/assets/metro-madness/icons/vending-upgrade.webp",
+      "recipe": [
+        "1× Food kiosk",
+        "1× Vending machine",
+        "1× Round bench"
+      ],
+      "prop_keys": [
+        "food-kiosk",
+        "vending-machine",
+        "round-bench"
+      ],
+      "ongoing_effect": "Everyone helped inside the overlapping circles counts ×{mult} toward your layout output.",
+      "placement_tip": "Keep all bins at least one full cell away from both the Food kiosk and Vending machine so neither stand goes Smelly and loses its circle.",
+      "preset_props": [
+        "food-kiosk",
+        "vending-machine",
+        "round-bench"
+      ],
+      "matcher": {
+        "food-kiosk": 1,
+        "vending-machine": 1,
+        "round-bench": 1
+      },
+      "checker_note": "Food kiosk + Vending machine + Round bench unlock Food hall (+{bonus} discovery, ×{mult} output). Never place a Bin directly adjacent to either stand or Smelly will switch its circle off."
+    }
+  ],
+  "card_synergy_combo": {
+    "name": "Snack Corner (Card Synergy)",
+    "card_required": "Snack Corner",
+    "recipe": [
+      "1× Vending machine",
+      "1× Any Bench",
+      "1× Any Bin (1+ cell away from the Vending machine)"
+    ],
+    "effect": "All three props work ×{mult} as well when their circles cross — space the Bin 1 cell away from the Vending machine so their circles overlap without triggering Smelly.",
+    "matcher": {
+      "vending-machine": 1,
+      "group:bench": 1,
+      "group:bin": 1
+    }
+  },
+  "props": [
+    {
+      "slug": "plant",
+      "name": "Plant",
+      "category": "Comfort",
+      "icon": "/assets/metro-madness/icons/waiting-zone.webp",
+      "circle_role": "People inside wait longer: queues hold out 30% longer and some tolerate one more missed train.",
+      "smelly_risk": "None",
+      "combo_group": "Rest stop / Green wave",
+      "placement": "Near ticket queues, escalators, and crowded doors."
+    },
+    {
+      "slug": "long-planter",
+      "name": "Long planter",
+      "category": "Comfort",
+      "icon": "/assets/metro-madness/icons/waiting-zone.webp",
+      "circle_role": "Slim 2-cell hedge; commuters walking beside it move 15% faster (30% upgraded).",
+      "smelly_risk": "None",
+      "combo_group": "Green wave (need 2+)",
+      "placement": "Line long corridors between stairs and platform doors."
+    },
+    {
+      "slug": "mini-bench",
+      "name": "Mini bench",
+      "category": "Seating",
+      "icon": "/assets/metro-madness/icons/comfy-seats.webp",
+      "circle_role": "Seats 2 (half a small bench). Sitting after a missed train adds patience for 1 more train.",
+      "smelly_risk": "None",
+      "combo_group": "Rest stop / Waiting room / Snack Corner",
+      "placement": "Tight corners or narrow side platforms."
+    },
+    {
+      "slug": "small-bench",
+      "name": "Small bench",
+      "category": "Seating",
+      "icon": "/assets/metro-madness/icons/comfy-seats.webp",
+      "circle_role": "Seats 4 slim profile; tired commuters inside its circle come sit to recover 1 train of patience.",
+      "smelly_risk": "None",
+      "combo_group": "Rest stop / Waiting room / Snack Corner",
+      "placement": "Along walls parallel to boarding queues."
+    },
+    {
+      "slug": "big-bench",
+      "name": "Big bench",
+      "category": "Seating",
+      "icon": "/assets/metro-madness/icons/comfy-seats.webp",
+      "circle_role": "Seats 8 back-to-back. High seating density for heavy rush days.",
+      "smelly_risk": "None",
+      "combo_group": "Rest stop / Waiting room / Snack Corner",
+      "placement": "Wide central concourses away from door choke points."
+    },
+    {
+      "slug": "round-bench",
+      "name": "Round bench",
+      "category": "Seating",
+      "icon": "/assets/metro-madness/icons/comfy-seats.webp",
+      "circle_role": "Seats 8 all around; attracts tired riders from further away and gets them up in time for their train.",
+      "smelly_risk": "None",
+      "combo_group": "Food hall (required) / Rest stop / Waiting room",
+      "placement": "Center of open plazas or paired with Food kiosk + Vending machine."
+    },
+    {
+      "slug": "bin",
+      "name": "Bin",
+      "category": "Sanitation",
+      "icon": "/assets/metro-madness/icons/tidy-station.webp",
+      "circle_role": "Collects rubbish from further away so exiting passengers avoid the −2 rubbish penalty. Hold-click to empty.",
+      "smelly_risk": "Triggers Smelly if adjacent to Food kiosk or Vending machine",
+      "combo_group": "Recycling point (need 2) / Rest stop / Snack Corner",
+      "placement": "Along exits and stairs; always keep 1 full tile gap from food stands."
+    },
+    {
+      "slug": "big-bin",
+      "name": "Big bin",
+      "category": "Sanitation",
+      "icon": "/assets/metro-madness/icons/tidy-station.webp",
+      "circle_role": "Holds 18 trash and serves 2 people at once. Slim footprint; adjacent bins empty together.",
+      "smelly_risk": "Triggers Smelly if adjacent to Food kiosk or Vending machine",
+      "combo_group": "Recycling point (required) / Rest stop / Snack Corner",
+      "placement": "Exit stair bottlenecks and Recycling point trios."
+    },
+    {
+      "slug": "vending-machine",
+      "name": "Vending machine",
+      "category": "Food & Economy",
+      "icon": "/assets/metro-madness/icons/vending-upgrade.webp",
+      "circle_role": "More commuters inside its circle get hungry and buy quick snacks for bonus score.",
+      "smelly_risk": "Disabled (Smelly) if any Bin touches it",
+      "combo_group": "Food hall (required) / Snack Corner (card)",
+      "placement": "Mid-platform waiting areas with dots facing open floor; keep bins ≥1 cell away."
+    },
+    {
+      "slug": "food-kiosk",
+      "name": "Food kiosk",
+      "category": "Food & Economy",
+      "icon": "/assets/metro-madness/icons/vending-upgrade.webp",
+      "circle_role": "Sells bigger meals slowly; on Old Market sidewalks it tempts passers-by inside for extra score.",
+      "smelly_risk": "Disabled (Smelly) if any Bin touches it",
+      "combo_group": "Food hall (required)",
+      "placement": "Old Market street sidewalk or open concourses; keep queue dots clear."
+    },
+    {
+      "slug": "ticket-kiosk",
+      "name": "Ticket kiosk",
+      "category": "Ticketing",
+      "icon": "/assets/metro-madness/icons/tourist-season.webp",
+      "circle_role": "Sells a ticket in 2s (1.5s upgraded) and speeds up ticket booths and gates inside its circle.",
+      "smelly_risk": "None",
+      "combo_group": "Crosses with Plant / Clock",
+      "placement": "Ticket hall only, overlapping booths and entry gates."
+    },
+    {
+      "slug": "station-clock",
+      "name": "Station clock",
+      "category": "Wayfinding",
+      "icon": "/assets/metro-madness/icons/waiting-zone.webp",
+      "circle_role": "Commuters inside its circle prepare for their train 2s sooner (3s upgraded).",
+      "smelly_risk": "None",
+      "combo_group": "Waiting room (required)",
+      "placement": "Between platform benches and boarding strips."
+    },
+    {
+      "slug": "map-stand",
+      "name": "Map stand",
+      "category": "Wayfinding",
+      "icon": "/assets/metro-madness/icons/strong-wave.webp",
+      "circle_role": "Exiting riders pick the quietest stairs and walk 10% faster.",
+      "smelly_risk": "None",
+      "combo_group": "Crosses with Direction sign / Planter",
+      "placement": "Where passengers step off trains near split stairs."
+    },
+    {
+      "slug": "direction-sign",
+      "name": "Direction sign",
+      "category": "Wayfinding",
+      "icon": "/assets/metro-madness/icons/strong-wave.webp",
+      "circle_role": "Incoming riders spread out to quieter train doors instead of piling on one cart.",
+      "smelly_risk": "None",
+      "combo_group": "Crosses with Map stand / Clock",
+      "placement": "Right at the bottom of entry stairs; press R to turn."
+    },
+    {
+      "slug": "queue-post",
+      "name": "Queue post",
+      "category": "Flow & Paint",
+      "icon": "/assets/metro-madness/icons/tourist-season.webp",
+      "circle_role": "Drag its dotted middle line in prep to bend ticket or gate queues out of main walkways.",
+      "smelly_risk": "None",
+      "combo_group": "Layout tool",
+      "placement": "Ticket hall bottlenecks in front of booths and gates."
+    },
+    {
+      "slug": "moving-walkway",
+      "name": "Moving walkway",
+      "category": "Flow & Paint",
+      "icon": "/assets/metro-madness/icons/strong-wave.webp",
+      "circle_role": "Walking with its arrows is 60% faster (press R to orient along high-volume routes).",
+      "smelly_risk": "None",
+      "combo_group": "Flow booster",
+      "placement": "Long straightways from stairs to far platform ends."
+    },
+    {
+      "slug": "guide-lines",
+      "name": "Guide lines",
+      "category": "Flow & Paint",
+      "icon": "/assets/metro-madness/icons/strong-wave.webp",
+      "circle_role": "1×6 directional strip; alighting passengers walk 20% faster along it.",
+      "smelly_risk": "None",
+      "combo_group": "Flow booster",
+      "placement": "Directly off train doors toward exit stairs."
+    },
+    {
+      "slug": "dry-floor",
+      "name": "Dry floor",
+      "category": "Flow & Paint",
+      "icon": "/assets/metro-madness/icons/tidy-station.webp",
+      "circle_role": "9 floor paint squares where no puddles form and wet passengers dry 3× faster.",
+      "smelly_risk": "None",
+      "combo_group": "Rain counter",
+      "placement": "Old Market street entrances and indoor stair landings."
+    },
+    {
+      "slug": "waiting-rug",
+      "name": "Waiting rug",
+      "category": "Flow & Paint",
+      "icon": "/assets/metro-madness/icons/waiting-zone.webp",
+      "circle_role": "6 floor paint squares by platform edges; commuters waiting on it can miss 1 extra train.",
+      "smelly_risk": "None",
+      "combo_group": "Patience buffer",
+      "placement": "Beside busy train doors on high-density tracks."
+    },
+    {
+      "slug": "lucky-tiles",
+      "name": "Lucky tiles",
+      "category": "Flow & Paint",
+      "icon": "/assets/metro-madness/icons/lucky-paint.webp",
+      "circle_role": "4 floor paint squares scoring +1 per passenger who steps on them (up to +40 per day).",
+      "smelly_risk": "None",
+      "combo_group": "Score generator",
+      "placement": "Single-file choke points like top of main stairs or gate exits."
+    },
+    {
+      "slug": "showcase-floor",
+      "name": "Showcase floor",
+      "category": "Flow & Paint",
+      "icon": "/assets/metro-madness/icons/lucky-paint.webp",
+      "circle_role": "9 floor paint squares; any prop standing on Showcase floor works 50% stronger.",
+      "smelly_risk": "None",
+      "combo_group": "Stacks with Secret Combos",
+      "placement": "Directly underneath your Secret Combo trios or Ticket kiosks."
+    },
+    {
+      "slug": "networking-zone",
+      "name": "Networking zone",
+      "category": "Special & Event",
+      "icon": "/assets/metro-madness/icons/business-commuters.webp",
+      "circle_role": "Directs Networking Event circles onto safe floor; props can stand on it (+10 per group member).",
+      "smelly_risk": "None",
+      "combo_group": "Event control",
+      "placement": "Side alcoves away from train doors during Networking Events."
+    },
+    {
+      "slug": "claw-machine",
+      "name": "Claw machine",
+      "category": "Special & Event",
+      "icon": "/assets/metro-madness/icons/claw-machine.webp",
+      "circle_role": "Central/Riverside special prop: +2 per play and +15 when plush winners exit safely.",
+      "smelly_risk": "None",
+      "combo_group": "Score prop",
+      "placement": "Low-urgency concourses (players can miss their train while playing)."
+    },
+    {
+      "slug": "balloon-seller",
+      "name": "Balloon seller",
+      "category": "Special & Event",
+      "icon": "/assets/metro-madness/icons/station-cat.webp",
+      "circle_role": "Central/Riverside special prop: +5 when a balloon leaves the station (clicking a balloon 3× pops it).",
+      "smelly_risk": "None",
+      "combo_group": "Score prop",
+      "placement": "Near exits so buyers walk out quickly without blocking doors."
+    }
+  ],
+  "cards": [
+    {
+      "slug": "longer-carriages",
+      "name": "Longer Carriages",
+      "category": "Metro",
+      "rarity": "Rare",
+      "icon": "/assets/metro-madness/icons/more-seats.webp",
+      "effect": "Every cart is 1 cell longer and holds 16 people instead of 12.",
+      "drawback": "None",
+      "build_tag": "dream-machine",
+      "note": "Core piece 1/5 for the Dream Machine achievement."
+    },
+    {
+      "slug": "extra-cart",
+      "name": "Extra Cart",
+      "category": "Metro",
+      "rarity": "Uncommon",
+      "icon": "/assets/metro-madness/icons/more-seats.webp",
+      "effect": "Every train gets 1 more cart, as long as it fits the platform.",
+      "drawback": "None",
+      "build_tag": "dream-machine",
+      "note": "Core piece 2/5 for Dream Machine; pair with Platform Extension."
+    },
+    {
+      "slug": "more-seats",
+      "name": "More Seats",
+      "category": "Metro",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/more-seats.webp",
+      "effect": "+4 seats in every cart (trains that open on one side only).",
+      "drawback": "None",
+      "build_tag": "dream-machine",
+      "note": "Core piece 3/5 for Dream Machine."
+    },
+    {
+      "slug": "double-doors",
+      "name": "Double Doors",
+      "category": "Metro",
+      "rarity": "Uncommon",
+      "icon": "/assets/metro-madness/icons/more-seats.webp",
+      "effect": "Every cart gets a second door (trains that open on one side only).",
+      "drawback": "None",
+      "build_tag": "dream-machine",
+      "note": "Core piece 4/5 for Dream Machine; applies only to trains that open on one side."
+    },
+    {
+      "slug": "connect-the-tubes",
+      "name": "Connect the Tubes",
+      "category": "Metro",
+      "rarity": "Rare",
+      "icon": "/assets/metro-madness/icons/more-seats.webp",
+      "effect": "Carts are joined by walk-through tubes so riders shift to emptier cars.",
+      "drawback": "None",
+      "build_tag": "dream-machine",
+      "note": "Core piece 5/5 for Dream Machine."
+    },
+    {
+      "slug": "extra-train",
+      "name": "Extra Train",
+      "category": "Metro",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/more-seats.webp",
+      "effect": "+1 train every day.",
+      "drawback": "Train doors stay open 1s less.",
+      "build_tag": "dream-machine",
+      "note": "High throughput; offset shorter doors with Express Doors or Longer Stops."
+    },
+    {
+      "slug": "longer-stops",
+      "name": "Longer Stops",
+      "category": "Metro",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/more-seats.webp",
+      "effect": "Train doors stay open 2s longer.",
+      "drawback": "Everybody walks 10% slower.",
+      "build_tag": "zero-strand",
+      "note": "Strong safety net when trains leave riders at the threshold."
+    },
+    {
+      "slug": "express-doors",
+      "name": "Express Doors",
+      "category": "Metro",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/more-seats.webp",
+      "effect": "Train doors slide open and shut twice as fast.",
+      "drawback": "Red closing warning comes 1s earlier.",
+      "build_tag": "dream-machine",
+      "note": "Synergizes directly with Rush Hour (+2 score on late boarders)."
+    },
+    {
+      "slug": "rush-hour",
+      "name": "Rush Hour",
+      "category": "Metro",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/more-seats.webp",
+      "effect": "People who board after the red closing warning score +2 instead of +1.",
+      "drawback": "None",
+      "build_tag": "score-engine",
+      "note": "Best paired with Express Doors for reliable red-warning points."
+    },
+    {
+      "slug": "lighter-trains",
+      "name": "Lighter Trains",
+      "category": "Metro",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/more-seats.webp",
+      "effect": "Trains arrive with 20% fewer people inside.",
+      "drawback": "None",
+      "build_tag": "zero-strand",
+      "note": "Directly fixes packed-train strandings in late days."
+    },
+    {
+      "slug": "empty-cart",
+      "name": "Empty Cart",
+      "category": "Metro",
+      "rarity": "Uncommon",
+      "icon": "/assets/metro-madness/icons/more-seats.webp",
+      "effect": "Every train brings 1 more cart that arrives completely empty.",
+      "drawback": "None",
+      "build_tag": "dream-machine",
+      "note": "Huge relief on Match Day and Holiday Rush."
+    },
+    {
+      "slug": "golden-express",
+      "name": "Golden Express",
+      "category": "Metro",
+      "rarity": "Rare",
+      "icon": "/assets/metro-madness/icons/lucky-paint.webp",
+      "effect": "Once a day a gold train takes anybody for triple score (+100 if it leaves full).",
+      "drawback": "Everyone surges at it.",
+      "build_tag": "score-engine",
+      "note": "Best burst-score multiplier in the Metro pool."
+    },
+    {
+      "slug": "hold-the-door",
+      "name": "Hold the Door",
+      "category": "Metro",
+      "rarity": "Uncommon",
+      "icon": "/assets/metro-madness/icons/strong-wave.webp",
+      "effect": "Hold click on a train to keep doors open; +5 per late boarder (1 use a day, +1 per 10).",
+      "drawback": "The next train runs late.",
+      "build_tag": "zero-strand",
+      "note": "Clutch save for the last train or slow riders; weigh the delayed next train."
+    },
+    {
+      "slug": "wide-doors",
+      "name": "Wide Doors",
+      "category": "Metro",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/more-seats.webp",
+      "effect": "The crowd in a train doorway can squeeze 50% more.",
+      "drawback": "None",
+      "build_tag": "dream-machine",
+      "note": "Eliminates door-frame wedging on dense platforms."
+    },
+    {
+      "slug": "last-call",
+      "name": "Last Call",
+      "category": "Metro",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/more-seats.webp",
+      "effect": "The day's last train keeps its doors open twice as long.",
+      "drawback": "None",
+      "build_tag": "zero-strand",
+      "note": "Prevents end-of-day last-train wipes."
+    },
+    {
+      "slug": "interior-designer",
+      "name": "Interior Designer",
+      "category": "Props",
+      "rarity": "Rare",
+      "icon": "/assets/metro-madness/icons/vending-upgrade.webp",
+      "effect": "Every prop's circle reaches 1 cell further.",
+      "drawback": "None",
+      "build_tag": "layout-combo",
+      "note": "S-tier v0.4 pick: lets distant props cross for +50% and Secret Sets."
+    },
+    {
+      "slug": "showcase-paint",
+      "name": "Showcase Paint",
+      "category": "Props",
+      "rarity": "Rare",
+      "icon": "/assets/metro-madness/icons/lucky-paint.webp",
+      "effect": "9 squares of floor paint: any prop standing on it works 50% stronger.",
+      "drawback": "None",
+      "build_tag": "layout-combo",
+      "note": "Place under Secret Combo trios to compound ×2 with +50%."
+    },
+    {
+      "slug": "showroom",
+      "name": "Showroom",
+      "category": "Props",
+      "rarity": "Uncommon",
+      "icon": "/assets/metro-madness/icons/lucky-paint.webp",
+      "effect": "Every person your props help counts ×1.5 toward the layout bonus.",
+      "drawback": "None",
+      "build_tag": "layout-combo",
+      "note": "Fastest route to the +70% Perfect Plan achievement."
+    },
+    {
+      "slug": "snack-corner",
+      "name": "Snack Corner",
+      "category": "Props",
+      "rarity": "Uncommon",
+      "icon": "/assets/metro-madness/icons/vending-upgrade.webp",
+      "effect": "A vending machine, a bench, and a bin whose circles all cross work twice as well.",
+      "drawback": "Bin must stay 1 cell off the vending machine to avoid Smelly.",
+      "build_tag": "layout-combo",
+      "note": "Combines cleanly with Food hall or Rest stop setups."
+    },
+    {
+      "slug": "green-corridor",
+      "name": "Green Corridor",
+      "category": "Props",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/waiting-zone.webp",
+      "effect": "People inside a plant's circle also walk 10% faster.",
+      "drawback": "None",
+      "build_tag": "layout-combo",
+      "note": "Pairs naturally with the Green wave secret combo."
+    },
+    {
+      "slug": "clear-lanes",
+      "name": "Clear Lanes",
+      "category": "Props",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/strong-wave.webp",
+      "effect": "People walk 10% faster on a straight, prop-free way from stairs to train doors, counting as helped.",
+      "drawback": "None",
+      "build_tag": "layout-combo",
+      "note": "Rewards clean central aisles without cluttering exits."
+    },
+    {
+      "slug": "upgrade-all",
+      "name": "Upgrade All",
+      "category": "Props",
+      "rarity": "Rare",
+      "icon": "/assets/metro-madness/icons/vending-upgrade.webp",
+      "effect": "Every kind of prop that can be upgraded goes up one tier.",
+      "drawback": "None",
+      "build_tag": "layout-combo",
+      "note": "Best late-run spike once you hold multiple prop types."
+    },
+    {
+      "slug": "vending-upgrade",
+      "name": "Vending Upgrade (Tier II)",
+      "category": "Props",
+      "rarity": "Tier II",
+      "icon": "/assets/metro-madness/icons/vending-upgrade.webp",
+      "effect": "Vending buyers drop half as much rubbish and can miss 1 more train.",
+      "drawback": "Each sale takes 30% longer.",
+      "build_tag": "layout-combo",
+      "note": "Applies to all current and future vending machines."
+    },
+    {
+      "slug": "comfy-seats",
+      "name": "Comfy Seats",
+      "category": "Props",
+      "rarity": "Rare",
+      "icon": "/assets/metro-madness/icons/comfy-seats.webp",
+      "effect": "Sitting down after a missed train buys 2 more trains instead of 1.",
+      "drawback": "None",
+      "build_tag": "zero-strand",
+      "note": "Turns Waiting room benches into massive anti-strand insurance."
+    },
+    {
+      "slug": "tidy-station",
+      "name": "Tidy Station",
+      "category": "Props",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/tidy-station.webp",
+      "effect": "50% fewer people carry rubbish and you empty bins 50% faster.",
+      "drawback": "None",
+      "build_tag": "zero-strand",
+      "note": "Pairs with Spotless Day (+100) and Recycling point."
+    },
+    {
+      "slug": "night-shift",
+      "name": "Night Shift",
+      "category": "Props",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/tidy-station.webp",
+      "effect": "Every bin is automatically empty at the start of each day.",
+      "drawback": "None",
+      "build_tag": "zero-strand",
+      "note": "Saves prep maintenance clicks on high-day runs."
+    },
+    {
+      "slug": "spotless-day",
+      "name": "Spotless Day",
+      "category": "Props",
+      "rarity": "Uncommon",
+      "icon": "/assets/metro-madness/icons/tidy-station.webp",
+      "effect": "A day when nobody leaves with rubbish scores +100.",
+      "drawback": "None",
+      "build_tag": "score-engine",
+      "note": "Easy daily +100 with Recycling point near exits."
+    },
+    {
+      "slug": "wayfinding-pack",
+      "name": "Wayfinding Pack",
+      "category": "Props",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/waiting-zone.webp",
+      "effect": "+1 Station clock, +1 Map stand, and +1 Direction sign to place this run.",
+      "drawback": "None",
+      "build_tag": "layout-combo",
+      "note": "Unlocks Waiting room and door-spreading in one pick."
+    },
+    {
+      "slug": "snack-bar-pack",
+      "name": "Snack Bar Pack",
+      "category": "Props",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/vending-upgrade.webp",
+      "effect": "+1 Vending machine, +1 Food kiosk, and +1 Big bin to place this run.",
+      "drawback": "None",
+      "build_tag": "layout-combo",
+      "note": "2/3 of the Food hall secret combo in a single card."
+    },
+    {
+      "slug": "lounge-pack",
+      "name": "Lounge Pack",
+      "category": "Props",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/comfy-seats.webp",
+      "effect": "+1 Round bench, +2 Plants, and +1 Long planter to place this run.",
+      "drawback": "None",
+      "build_tag": "layout-combo",
+      "note": "Supplies the Round bench for Food hall plus green pieces."
+    },
+    {
+      "slug": "recycling-pack",
+      "name": "Recycling Pack",
+      "category": "Props",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/tidy-station.webp",
+      "effect": "+3 Bins and +1 Big bin to place this run.",
+      "drawback": "None",
+      "build_tag": "layout-combo",
+      "note": "Instant full Recycling point secret combo (+300 & ×2)."
+    },
+    {
+      "slug": "stair-rails",
+      "name": "Stair Rails",
+      "category": "Station",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/station-cat.webp",
+      "effect": "Every staircase gets a divider railing (one side up, one down) and stairs are 25% faster.",
+      "drawback": "None",
+      "build_tag": "zero-strand",
+      "note": "Top priority Station card on multi-floor layouts."
+    },
+    {
+      "slug": "mind-the-gap",
+      "name": "Mind the Gap",
+      "category": "Station",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/station-cat.webp",
+      "effect": "Riders on a chosen edge wait beside doors instead of blocking them; exiting is 25% faster.",
+      "drawback": "None",
+      "build_tag": "zero-strand",
+      "note": "Cures blocked-door jams immediately."
+    },
+    {
+      "slug": "cleaner",
+      "name": "Cleaner",
+      "category": "Station",
+      "rarity": "Rare",
+      "icon": "/assets/metro-madness/icons/tidy-station.webp",
+      "effect": "Central/Riverside: a cleaner mops puddles, empties bins, and shoos sleepers (+5 a job; take twice for two cleaners at +10 each).",
+      "drawback": "None",
+      "build_tag": "zero-strand",
+      "note": "Essential for Hands in Pockets (no-click day 5+ achievement)."
+    },
+    {
+      "slug": "station-cat",
+      "name": "Station Cat",
+      "category": "Station",
+      "rarity": "Uncommon",
+      "icon": "/assets/metro-madness/icons/station-cat.webp",
+      "effect": "Central/Riverside: waiting riders pet the cat for +3 and can miss 1 more train.",
+      "drawback": "Naps on your benches.",
+      "build_tag": "score-engine",
+      "note": "High value when you have spare benches."
+    },
+    {
+      "slug": "grand-piano",
+      "name": "Grand Piano",
+      "category": "Station",
+      "rarity": "Uncommon",
+      "icon": "/assets/metro-madness/icons/station-cat.webp",
+      "effect": "Central/Riverside: a piano to place; once a day someone plays (listeners score +1 each and can miss 1 more train).",
+      "drawback": "A crowd gathers round it.",
+      "build_tag": "score-engine",
+      "note": "Turn the stool side into open floor with R."
+    },
+    {
+      "slug": "meeting-point",
+      "name": "Meeting Point",
+      "category": "Station",
+      "rarity": "Uncommon",
+      "icon": "/assets/metro-madness/icons/station-cat.webp",
+      "effect": "Central only: friends reunite and hug for +20 (+50 with Flower Stall).",
+      "drawback": "Friend cuts across crowd.",
+      "build_tag": "score-engine",
+      "note": "Huge score spike on Central when paired with Flower Stall."
+    },
+    {
+      "slug": "double-decker",
+      "name": "Double-Decker",
+      "category": "Station",
+      "rarity": "Uncommon",
+      "icon": "/assets/metro-madness/icons/double-decker.webp",
+      "effect": "Old Market: buses bring and carry twice as many passengers.",
+      "drawback": "None",
+      "build_tag": "old-market",
+      "note": "Pair with Park & Ride (+5 transfer) and extra platform capacity."
+    },
+    {
+      "slug": "park-and-ride",
+      "name": "Park & Ride",
+      "category": "Station",
+      "rarity": "Uncommon",
+      "icon": "/assets/metro-madness/icons/double-decker.webp",
+      "effect": "Old Market: changing between bus and metro scores +5 more.",
+      "drawback": "None",
+      "build_tag": "old-market",
+      "note": "Core scoring engine for Old Market bus-transfer runs."
+    },
+    {
+      "slug": "bus-pass",
+      "name": "Bus Pass",
+      "category": "Station",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/double-decker.webp",
+      "effect": "Old Market: people coming off the bus need no ticket (+1 each).",
+      "drawback": "A whole busload reaches the platform at once.",
+      "build_tag": "old-market",
+      "note": "Lets bus arrivals skip ticket booths (street arrivals still buy tickets)."
+    },
+    {
+      "slug": "close-connection",
+      "name": "Close Connection",
+      "category": "Station",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/double-decker.webp",
+      "effect": "Old Market: metros hold doors up to 6s for bus transfers (+3 each).",
+      "drawback": "That line's next metro arrives later.",
+      "build_tag": "old-market",
+      "note": "Prevents missed-train spikes right after bus drops."
+    },
+    {
+      "slug": "bendy-bus",
+      "name": "Bendy Bus",
+      "category": "Station",
+      "rarity": "Uncommon",
+      "icon": "/assets/metro-madness/icons/double-decker.webp",
+      "effect": "Old Market: long jointed buses with two wide doors carry more riders.",
+      "drawback": "Slow to pull in and out.",
+      "build_tag": "old-market",
+      "note": "Great alongside Frequent Buses and Request Stop."
+    },
+    {
+      "slug": "bigger-elevator",
+      "name": "Bigger Elevator",
+      "category": "Station",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/station-cat.webp",
+      "effect": "Pick an elevator: it now carries 10 people instead of 6.",
+      "drawback": "None",
+      "build_tag": "zero-strand",
+      "note": "Pair with Faster Elevator (+30% speed) on tall stations."
+    },
+    {
+      "slug": "contactless-ticketing",
+      "name": "Contactless Ticketing",
+      "category": "Ticketing",
+      "rarity": "Rare",
+      "icon": "/assets/metro-madness/icons/tourist-season.webp",
+      "effect": "Half of ticketless riders pay by card at the gate with zero booth queue.",
+      "drawback": "None",
+      "build_tag": "zero-strand",
+      "note": "Single strongest anti-ticket-queue card in the game."
+    },
+    {
+      "slug": "ticket-app",
+      "name": "Ticket App",
+      "category": "Ticketing",
+      "rarity": "Uncommon",
+      "icon": "/assets/metro-madness/icons/tourist-season.webp",
+      "effect": "25% of people without a ticket buy it on their phone: no queue, and it still scores.",
+      "drawback": "None",
+      "build_tag": "zero-strand",
+      "note": "Stacks cleanly with Contactless Ticketing."
+    },
+    {
+      "slug": "modern-gates",
+      "name": "Modern Gates",
+      "category": "Ticketing",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/tourist-season.webp",
+      "effect": "New glass ticket gates let people walk in almost 30% faster.",
+      "drawback": "None",
+      "build_tag": "zero-strand",
+      "note": "Unclogs ticket-hall exits right before stairways."
+    },
+    {
+      "slug": "second-window",
+      "name": "Second Window",
+      "category": "Ticketing",
+      "rarity": "Uncommon",
+      "icon": "/assets/metro-madness/icons/tourist-season.webp",
+      "effect": "The ticket booth serves 2 people at once.",
+      "drawback": "Each sale takes longer, serving about 40% more people overall.",
+      "build_tag": "zero-strand",
+      "note": "Raises booth throughput by roughly 40% without spending extra floor tiles."
+    },
+    {
+      "slug": "quick-kiosks",
+      "name": "Quick Kiosks",
+      "category": "Ticketing",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/tourist-season.webp",
+      "effect": "Ticket kiosks sell a ticket in 1.5s instead of 2s.",
+      "drawback": "None",
+      "build_tag": "zero-strand",
+      "note": "Combine with Wave-through rings for double ticket speed."
+    },
+    {
+      "slug": "tourist-season",
+      "name": "Tourist Season",
+      "category": "Ticketing",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/tourist-season.webp",
+      "effect": "Every ticket sold scores +1 more.",
+      "drawback": "15% more people arrive without a ticket.",
+      "build_tag": "score-engine",
+      "note": "Only pick after you have Contactless or 2+ kiosks."
+    },
+    {
+      "slug": "late-dash",
+      "name": "Late Dash",
+      "category": "Ticketing",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/tourist-season.webp",
+      "effect": "People who bought a ticket walk 20% faster to their train.",
+      "drawback": "None",
+      "build_tag": "zero-strand",
+      "note": "Prevents riders who waited in line from missing the doors."
+    },
+    {
+      "slug": "patient-queue",
+      "name": "Patient Queue",
+      "category": "Ticketing",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/tourist-season.webp",
+      "effect": "People queuing for a ticket wait 50% longer before giving up.",
+      "drawback": "None",
+      "build_tag": "zero-strand",
+      "note": "Stops early ticket-queue strandings on Riverside."
+    },
+    {
+      "slug": "business-commuters",
+      "name": "Business Commuters",
+      "category": "Crowd",
+      "rarity": "New Passenger",
+      "icon": "/assets/metro-madness/icons/business-commuters.webp",
+      "effect": "Fast high-value commuters (+2 boarding) start visiting; stop dead for +1 phone calls.",
+      "drawback": "Phone callers block narrow lanes.",
+      "build_tag": "score-engine",
+      "note": "1 of 5 New Passenger cards for Melting Pot."
+    },
+    {
+      "slug": "families",
+      "name": "Families",
+      "category": "Crowd",
+      "rarity": "New Passenger",
+      "icon": "/assets/metro-madness/icons/business-commuters.webp",
+      "effect": "Groups of 3–4 visit; boarding all of them on one train scores +10.",
+      "drawback": "Walk slower than solo commuters.",
+      "build_tag": "score-engine",
+      "note": "2 of 5 New Passenger cards for Melting Pot."
+    },
+    {
+      "slug": "students",
+      "name": "Students",
+      "category": "Crowd",
+      "rarity": "New Passenger",
+      "icon": "/assets/metro-madness/icons/business-commuters.webp",
+      "effect": "Groups of 2–3 visit, love snacks, and score +5 every 15s near a mate.",
+      "drawback": "Cluster around vending machines.",
+      "build_tag": "score-engine",
+      "note": "3 of 5 New Passenger cards for Melting Pot."
+    },
+    {
+      "slug": "elderly-travellers",
+      "name": "Elderly",
+      "category": "Crowd",
+      "rarity": "New Passenger",
+      "icon": "/assets/metro-madness/icons/comfy-seats.webp",
+      "effect": "Elderly travellers start visiting the station (+10 boarding each); slow walkers who love benches.",
+      "drawback": "Ignore Usher arrows and Wave-through rings.",
+      "build_tag": "score-engine",
+      "note": "4 of 5 New Passenger cards; pair with Helping Hand (+5)."
+    },
+    {
+      "slug": "big-travellers",
+      "name": "Big Travellers",
+      "category": "Crowd",
+      "rarity": "New Passenger",
+      "icon": "/assets/metro-madness/icons/business-commuters.webp",
+      "effect": "Big travellers start visiting the station (+3 boarding each; extra snack points).",
+      "drawback": "Take more floor space and 2 bench seats.",
+      "build_tag": "score-engine",
+      "note": "5 of 5 New Passenger cards for Melting Pot."
+    },
+    {
+      "slug": "running-late",
+      "name": "Running Late",
+      "category": "Crowd",
+      "rarity": "Uncommon",
+      "icon": "/assets/metro-madness/icons/strong-wave.webp",
+      "effect": "Each train somebody misses makes them walk 30% faster and push 50% harder (stacks).",
+      "drawback": "None",
+      "build_tag": "zero-strand",
+      "note": "Turns missed trains into self-correcting boarding speed."
+    },
+    {
+      "slug": "calm-crowd",
+      "name": "Calm Crowd",
+      "category": "Crowd",
+      "rarity": "Common",
+      "icon": "/assets/metro-madness/icons/waiting-zone.webp",
+      "effect": "Increases the daily stranded allowance before a run ends.",
+      "drawback": "None",
+      "build_tag": "zero-strand",
+      "note": "Extra margin when learning Old Market or Cup Final days."
+    },
+    {
+      "slug": "thick-skin",
+      "name": "Thick Skin",
+      "category": "Crowd",
+      "rarity": "Uncommon",
+      "icon": "/assets/metro-madness/icons/waiting-zone.webp",
+      "effect": "Every day from tomorrow on, +1 more person can be stranded before you lose.",
+      "drawback": "None",
+      "build_tag": "zero-strand",
+      "note": "Compounds across long Day 15+ survival runs."
+    },
+    {
+      "slug": "strong-wave",
+      "name": "Strong Wave",
+      "category": "Usher & Wave",
+      "rarity": "Permanent",
+      "icon": "/assets/metro-madness/icons/strong-wave.webp",
+      "effect": "People in a Wave-through ring walk 100% faster instead of 50%.",
+      "drawback": "Ring lasts 2s less.",
+      "build_tag": "permanent-tools",
+      "note": "v0.4 permanent tool upgrade: applies to every station and every future run."
+    },
+    {
+      "slug": "big-wave",
+      "name": "Big Wave",
+      "category": "Usher & Wave",
+      "rarity": "Permanent",
+      "icon": "/assets/metro-madness/icons/strong-wave.webp",
+      "effect": "Wave-through ring is twice as wide and lasts 4s longer.",
+      "drawback": "None",
+      "build_tag": "permanent-tools",
+      "note": "Best permanent pick for unlocking In the Loop (25 in one ring)."
+    },
+    {
+      "slug": "quick-wave",
+      "name": "Quick Wave",
+      "category": "Usher & Wave",
+      "rarity": "Permanent",
+      "icon": "/assets/metro-madness/icons/strong-wave.webp",
+      "effect": "Wave-through comes back 5s sooner.",
+      "drawback": "None",
+      "build_tag": "permanent-tools",
+      "note": "Permanent cooldown cut for nonstop rush-hour clearing."
+    },
+    {
+      "slug": "packed-house",
+      "name": "Packed House",
+      "category": "Usher & Wave",
+      "rarity": "Permanent",
+      "icon": "/assets/metro-madness/icons/strong-wave.webp",
+      "effect": "15 people in one Wave-through ring at once scores +15, plus +1 for each extra.",
+      "drawback": "None",
+      "build_tag": "permanent-tools",
+      "note": "Permanent burst-scoring engine for Chain Reaction / Avalanche."
+    },
+    {
+      "slug": "long-haul",
+      "name": "Long Haul",
+      "category": "Usher & Wave",
+      "rarity": "Permanent",
+      "icon": "/assets/metro-madness/icons/strong-wave.webp",
+      "effect": "Every 10 people along an Usher arrow keep it active 1s longer (up to +12s).",
+      "drawback": "None",
+      "build_tag": "permanent-tools",
+      "note": "Keeps high-traffic arrows alive through entire train waves."
+    },
+    {
+      "slug": "open-lane",
+      "name": "Open Lane",
+      "category": "Usher & Wave",
+      "rarity": "Permanent",
+      "icon": "/assets/metro-madness/icons/strong-wave.webp",
+      "effect": "Usher arrows no longer slow people walking against them.",
+      "drawback": "None",
+      "build_tag": "permanent-tools",
+      "note": "Critical on narrow platforms where exiting and boarding lanes overlap."
+    },
+    {
+      "slug": "double-draw",
+      "name": "Double Draw",
+      "category": "Usher & Wave",
+      "rarity": "Permanent",
+      "icon": "/assets/metro-madness/icons/strong-wave.webp",
+      "effect": "After placing an Usher arrow, you have 3s to draw a second one before cooldown starts.",
+      "drawback": "None",
+      "build_tag": "permanent-tools",
+      "note": "Lets you feed both sides of an island platform at once."
+    }
+  ],
+  "builds": [
+    {
+      "slug": "dream-machine",
+      "name": "Dream Machine (Max Train Capacity)",
+      "goal": "Day 15+ survival & Dream Machine achievement",
+      "best_station": "Riverside & Central",
+      "core_cards": [
+        "Longer Carriages",
+        "Extra Cart",
+        "More Seats",
+        "Double Doors",
+        "Connect the Tubes"
+      ],
+      "why": "Solves packed-train and door-jam strandings permanently while unlocking the 5-card Dream Machine achievement and 6-cart Endless Train milestone.",
+      "play_order": "Take platform length extensions on Day 3/5 first so Extra Cart fits, then prioritize Double Doors and Longer Carriages before Day 10."
+    },
+    {
+      "slug": "secret-combo-score",
+      "name": "Secret Combo Multiplier (Leaderboard Engine)",
+      "goal": "3,000+ single-day score & +70% layout bonus",
+      "best_station": "All stations (Central / Riverside / Old Market)",
+      "core_cards": [
+        "Interior Designer",
+        "Showcase Paint",
+        "Showroom",
+        "Snack Bar Pack",
+        "Recycling Pack"
+      ],
+      "why": "Stacks v0.4 overlapping prop circles (+50%) with Secret Sets (×2 + +300 discovery) and Showcase Paint (+50%) for massive daily layout multipliers.",
+      "play_order": "Assemble Rest stop and Recycling point by Day 5, drop Showcase Paint underneath Food hall, then take Showroom for ×1.5 layout scaling."
+    },
+    {
+      "slug": "old-market-transfer",
+      "name": "Old Market Bus-to-Metro Loop",
+      "goal": "High-score Old Market runs through snow & rain",
+      "best_station": "Old Market",
+      "core_cards": [
+        "Bus Pass",
+        "Park & Ride",
+        "Double-Decker",
+        "Close Connection",
+        "Dry Floor"
+      ],
+      "why": "Every bus-to-metro transfer pays +3 base plus +5 from Park & Ride (+8 each), while Bus Pass lets riders coming off the bus skip the ticket hall (+1 each, sending a full busload straight to the platform).",
+      "play_order": "Lock Bus Pass early, lay Dry Floor at street stair entries before rainy days, then scale volume with Double-Decker and Food kiosks on the sidewalk."
+    },
+    {
+      "slug": "hands-off-safety",
+      "name": "Zero-Strand Ticketless Safety",
+      "goal": "5-day clean streaks & Hands in Pockets achievement",
+      "best_station": "Riverside",
+      "core_cards": [
+        "Contactless Ticketing",
+        "Stair Rails",
+        "Cleaner",
+        "Comfy Seats",
+        "Night Shift"
+      ],
+      "why": "Automates bin emptying, mopping, and ticket bottlenecks so stations survive Day 5+ with zero clicks and zero stranded commuters.",
+      "play_order": "Build Stair Rails + Contactless Ticketing first, hire Cleaner before Day 5, and place a Waiting room combo near the busiest platform."
+    }
+  ],
+  "stations": [
+    {
+      "slug": "central",
+      "name": "Central",
+      "status": "Playable in v0.4",
+      "role": "4-Day Tutorial & Starter Station",
+      "unlock": "Unlocked from the start. You cannot fail Days 1–3; finishing Day 4 unlocks Riverside.",
+      "layout": "Starts as a single bare platform, extends after Day 1, and adds an upper ticketing floor after Day 2.",
+      "exclusive_cards": "Newsstand, Meeting Point (+20 hug, +50 with Flower Stall), Flower Stall, Luggage Lockers, Famous Face (+100 if exit unjammed), plus Cleaner, Station Cat, Claw Machine, Balloon Seller, Grand Piano.",
+      "tip": "Use Central to unlock your first permanent Usher & Wave upgrades and discover Rest stop + Recycling point with low crowd pressure."
+    },
+    {
+      "slug": "riverside",
+      "name": "Riverside",
+      "status": "Playable in v0.4",
+      "role": "Growing Multi-Floor Underground Hub",
+      "unlock": "Finish Day 4 at Central.",
+      "layout": "Starts compact and expands via permanent Station Extensions on Day 3, then after Days 5, 10, 15, and every 5 days.",
+      "exclusive_cards": "Shares Cleaner, Station Cat, Claw Machine, Balloon Seller, and Grand Piano; introduces delayed departure boards from Platform 2 onward.",
+      "tip": "Prioritize platform length and extra stairs on early extensions so Dream Machine train cards fit without jamming stair landings."
+    },
+    {
+      "slug": "old-market",
+      "name": "Old Market",
+      "status": "Playable in v0.4",
+      "role": "Outdoor Street, Buses & Dual Upper Metro",
+      "unlock": "Reach Riverside's unlock target score.",
+      "layout": "Street-level bus bays with passers-by below and two metro platforms above, featuring live snowfall and rainy days with street puddles.",
+      "exclusive_cards": "Double-Decker, Bendy Bus, Bus Pass, Park & Ride, Close Connection, Street View, Hop On, Bus Shelter, Parasols, Busker, Pavement Café, Busy High Street.",
+      "tip": "Place a Food kiosk along the street sidewalk to tempt passers-by inside, and grab Bus Pass early so busloads bypass ticket booths."
+    }
+  ],
+  "upcoming_stations": [
+    "Harbour (under construction in v0.4 client)",
+    "Hill Park (under construction in v0.4 client)"
+  ],
+  "passengers": [
+    {
+      "slug": "commuter",
+      "name": "Standard Commuter",
+      "behavior": "Baseline speed; red patience meter fills half on 1st missed train and full (leaves stranded) on 2nd miss unless seated.",
+      "counter": "Keep doors clear with Mind the Gap and place benches nearby."
+    },
+    {
+      "slug": "bag-traveller",
+      "name": "Bag Traveller",
+      "behavior": "Walks slower, never sits on benches by default, always buys a ticket, and scores more on boarding. Triples during Holiday Rush.",
+      "counter": "Take Luggage Lockers (+10/bag on Central) or Wheelie Bags / Prepaid Luggage."
+    },
+    {
+      "slug": "family",
+      "name": "Families (3–4)",
+      "behavior": "Parent + kids move slowly in a group; getting the entire family onto one train awards +10.",
+      "counter": "Hold the Door or drop an Usher arrow straight into wide doors."
+    },
+    {
+      "slug": "student",
+      "name": "Students (2–3)",
+      "behavior": "Arrive in packs, love vending snacks, and score +5 every 15s spent near a mate. Group Tickets lets 1 student queue for all.",
+      "counter": "Place Food hall or Snack Corner close to waiting areas."
+    },
+    {
+      "slug": "business",
+      "name": "Business Commuters",
+      "behavior": "Fast and worth +2 boarding, but stop dead in walkways to take phone calls (+1 each). Gather in circles on Networking Events.",
+      "counter": "Keep main stairs wide; never break up Networking Event circles (−15 penalty vs +25 bonus)."
+    },
+    {
+      "slug": "big-traveller",
+      "name": "Big Travellers",
+      "behavior": "Occupy extra floor space and 2 bench seats, but pay bonus points at doors and snack stands (+2 per snack).",
+      "counter": "Use Wide Doors and Big/Round benches so seats do not clog."
+    },
+    {
+      "slug": "elderly",
+      "name": "Elderly Travellers",
+      "behavior": "Slow, love benches, never give up waiting, and completely ignore Usher arrows and Wave-through rings.",
+      "counter": "Place Round benches near doors and take Helping Hand (+5 boarding together)."
+    },
+    {
+      "slug": "homeless",
+      "name": "Homeless Visitors",
+      "behavior": "Never board trains; search bins and nap on benches, leaving benches dirty. Others give them space.",
+      "counter": "Hold-click to wake them, then hold-click to clean the bench (or hire Cleaner; v0.4 allows emptying bins while they search)."
+    }
+  ],
+  "events": [
+    {
+      "slug": "match-day",
+      "name": "Match Day (3 Flavors)",
+      "trigger": "Kick-off (fans pour down stairs), Full Time (fans pour off trains), or Cup Final (both directions at once).",
+      "counter": "Keep stairs divided with Stair Rails, pre-place Direction signs, and hold Wave-through for doorway surges."
+    },
+    {
+      "slug": "rainy-day",
+      "name": "Rainy Day",
+      "trigger": "Rain splashes across outdoor streets and walkways, creating slow-down puddles.",
+      "counter": "Hold-click puddles to mop them (puddles dry overnight automatically), or lay Dry Floor paint at entrances."
+    },
+    {
+      "slug": "track-closure",
+      "name": "Track Closure",
+      "trigger": "Platform 3+ dual-track floors: tape closes one track and forces every train onto half the doors.",
+      "counter": "Spread commuters along the active track with Direction signs and keep an Usher arrow ready on the closed side."
+    },
+    {
+      "slug": "holiday-rush",
+      "name": "Holiday Rush",
+      "trigger": "Three times as many slow Bag Travellers arrive, scaling harder on later days.",
+      "counter": "Upgrade ticketing throughput first (every bag traveller buys a ticket by default) and keep straight Clear Lanes."
+    },
+    {
+      "slug": "networking-event",
+      "name": "Networking Event",
+      "trigger": "Business commuters form talking circles on the floor. Leaving them undisturbed scores +25; breaking them up costs −15.",
+      "counter": "Place Networking Zone floor paint in side alcoves so circles spawn out of doorway traffic."
+    }
+  ],
+  "controls": [
+    {
+      "input": "Space",
+      "platform": "PC",
+      "action": "Pause or resume the day (ideal while scanning jams or placing arrows)."
+    },
+    {
+      "input": "1 / 2 / 3",
+      "platform": "PC",
+      "action": "Switch simulation speed between ×1, ×2, and ×3 (or click the top-right speed badge)."
+    },
+    {
+      "input": "Q (Tap twice = repeat)",
+      "platform": "PC",
+      "action": "Draw an Usher arrow to accelerate a stream of commuters (works on stairs too). Double-tap Q to drop it on the exact last spot."
+    },
+    {
+      "input": "E",
+      "platform": "PC",
+      "action": "Place a Wave-through ring to clear door jams and boost ticket booth speed +50% (double with upgrades)."
+    },
+    {
+      "input": "R / Right-click",
+      "platform": "PC",
+      "action": "Rotate prop orientation (R) or remove a placed prop / entire floor-paint chain (Right-click)."
+    },
+    {
+      "input": "G",
+      "platform": "PC",
+      "action": "Toggle the Congestion Heat Map — red highlights exact cells where riders stalled."
+    },
+    {
+      "input": "Scroll / Ctrl + Scroll",
+      "platform": "PC",
+      "action": "Mouse wheel switches station floors (or click lift buttons); Ctrl + scroll zooms in and holds your zoom level."
+    },
+    {
+      "input": "Hold Left-click",
+      "platform": "PC",
+      "action": "Empty full bins (adjacent bins empty together), mop puddles, wake bench sleepers, clean dirty benches, or Hold the Door on trains."
+    },
+    {
+      "input": "Landscape Single-Finger Touch",
+      "platform": "Mobile / Tablet (v0.4)",
+      "action": "Turn device sideways: tap to place props, drag to reposition, press-and-hold to clean up, and use dedicated Rotate / Remove / Pause buttons."
+    }
+  ],
+  "stranded_causes": [
+    {
+      "cause": "Missed Trains",
+      "meaning": "Commuter's red patience meter filled after missing 2 trains in a row.",
+      "fix": "Add Benches (sitting buys +1 train patience, +2 with Comfy Seats) and Station Clocks so riders line up 2s earlier."
+    },
+    {
+      "cause": "Packed Trains",
+      "meaning": "Every reachable cart was already full when the train arrived.",
+      "fix": "Draft Lighter Trains, Empty Cart, Extra Cart, Longer Carriages, or Connect the Tubes."
+    },
+    {
+      "cause": "Last Train",
+      "meaning": "Commuter was still on the platform or stairs when the day's final train pulled out.",
+      "fix": "Take Last Call (2× last-train door time) or Hold the Door, and boost late-day walk speed with Planters/Usher."
+    },
+    {
+      "cause": "Missed Stop",
+      "meaning": "Passengers inside a train could not push past the waiting doorway crowd to exit.",
+      "fix": "Keep props away from door edges and pick Mind the Gap or Let Them Off."
+    },
+    {
+      "cause": "Blocked Exit",
+      "meaning": "Exiting passengers stalled for 10s+ trying to reach stairs or gates.",
+      "fix": "Remove clutter near stair landings, add Stair Rails, and place a Map Stand where riders disembark."
+    },
+    {
+      "cause": "Ticket Queue",
+      "meaning": "Ticketless commuters waited too long in line and walked out.",
+      "fix": "Add Ticket Kiosks (overlap with Plant for +30% queue patience), Wave-through the booth, or draft Contactless Ticketing."
+    }
+  ],
+  "achievements": [
+    {
+      "id": "tutorial",
+      "title": "First Shift",
+      "category": "Stations",
+      "desc": "Finish the tutorial at Central.",
+      "tip": "Complete Day 4 on Central (Days 1–3 cannot be failed)."
+    },
+    {
+      "id": "grown1",
+      "title": "Fully Grown: Central",
+      "category": "Stations",
+      "desc": "See every part of Central open, extensions included.",
+      "tip": "Progress through Central's full multi-day growth."
+    },
+    {
+      "id": "ext1",
+      "title": "Breaking Ground",
+      "category": "Stations",
+      "desc": "Build your first extension on Riverside.",
+      "tip": "Reach Day 3 on Riverside and pick any permanent station extension."
+    },
+    {
+      "id": "grown2",
+      "title": "Fully Grown: Riverside",
+      "category": "Stations",
+      "desc": "Have every extension of Riverside open in a run.",
+      "tip": "Survive past Day 15+ and take every extension offer."
+    },
+    {
+      "id": "score2",
+      "title": "High Roller: Riverside",
+      "category": "Stations",
+      "desc": "Score 2,000 points in one run on Riverside.",
+      "tip": "Stack two Secret Combos + Golden Express or Rush Hour."
+    },
+    {
+      "id": "day15",
+      "title": "Long Haul",
+      "category": "Stations",
+      "desc": "Reach day 15 in one run on a station.",
+      "tip": "Prioritize Contactless Ticketing, Stair Rails, and Dream Machine train capacity."
+    },
+    {
+      "id": "streakAny",
+      "title": "On a Roll",
+      "category": "Stations",
+      "desc": "Finish 5 days in a row with nobody stranded.",
+      "tip": "Best done on Days 1–5 with Comfy Seats and active Wave-through."
+    },
+    {
+      "id": "days50",
+      "title": "Old Hand",
+      "category": "Stations",
+      "desc": "Finish 50 days in total.",
+      "tip": "Cumulative across all stations and runs."
+    },
+    {
+      "id": "days250",
+      "title": "Lifer",
+      "category": "Stations",
+      "desc": "Finish 250 days in total.",
+      "tip": "Cumulative across all stations and runs."
+    },
+    {
+      "id": "keep1",
+      "title": "Here to Stay",
+      "category": "Stations",
+      "desc": "Keep a card for a station at the end of a run.",
+      "tip": "Select a Keeper Station or Crowd card on the end-of-run screen."
+    },
+    {
+      "id": "daily1000",
+      "title": "Great Day",
+      "category": "Score",
+      "desc": "Score 1,000 points in a single day, bonuses included.",
+      "tip": "Combine a +300 Secret Combo discovery with a +35% layout bonus."
+    },
+    {
+      "id": "daily3000",
+      "title": "Record Day",
+      "category": "Score",
+      "desc": "Score 3,000 points in a single day, bonuses included.",
+      "tip": "Run Old Market Park & Ride + Double-Decker + Showroom + Showcase Paint."
+    },
+    {
+      "id": "life10k",
+      "title": "Small Change",
+      "category": "Score",
+      "desc": "Score 10,000 points in total across all runs.",
+      "tip": "Unlocks naturally within a few full runs."
+    },
+    {
+      "id": "life100k",
+      "title": "Big Numbers",
+      "category": "Score",
+      "desc": "Score 100,000 points in total across all runs.",
+      "tip": "Farm high-multiplier Day 10+ runs on Riverside or Old Market."
+    },
+    {
+      "id": "perfect25",
+      "title": "Clockwork",
+      "category": "Score",
+      "desc": "Finish 25 days with nobody stranded.",
+      "tip": "Cumulative perfect days across all runs."
+    },
+    {
+      "id": "perfect100",
+      "title": "Immaculate",
+      "category": "Score",
+      "desc": "Finish 100 days with nobody stranded.",
+      "tip": "Cumulative perfect days; early days on Central/Riverside count quickly."
+    },
+    {
+      "id": "pop30",
+      "title": "Chain Reaction",
+      "category": "Score",
+      "desc": "Score +30 in one burst, like a crowd boarding through one door.",
+      "tip": "Use Packed House or Golden Express during a dense train wave."
+    },
+    {
+      "id": "pop80",
+      "title": "Avalanche",
+      "category": "Score",
+      "desc": "Score +80 in one burst, like a crowd boarding through one door.",
+      "tip": "Trigger Golden Express (triple score) or Meeting Point + Flower Stall + Wave burst."
+    },
+    {
+      "id": "tidyday",
+      "title": "Not a Crumb",
+      "category": "Score",
+      "desc": "Finish a day with 100 people on their trains and nobody leaving with rubbish.",
+      "tip": "Build Recycling point near exits and draft Tidy Station."
+    },
+    {
+      "id": "bet3",
+      "title": "High Stakes",
+      "category": "Score",
+      "desc": "Win 3 Perfect-Day Bets.",
+      "tip": "Buy Perfect-Day Bet from the shop only on calm, non-event days."
+    },
+    {
+      "id": "nohands",
+      "title": "Hands in Pockets",
+      "category": "Score",
+      "desc": "On day 5 or later, finish a day with nobody stranded without using a tool or holding a click.",
+      "tip": "Draft Cleaner + Night Shift + Contactless Ticketing and let Day 5 run hands-off."
+    },
+    {
+      "id": "whisker",
+      "title": "By a Whisker",
+      "category": "Score",
+      "desc": "Finish a day one stranded short of failing.",
+      "tip": "Occurs naturally on tight late-run days without Thick Skin."
+    },
+    {
+      "id": "carry5000",
+      "title": "Rush Hour",
+      "category": "Commuters",
+      "desc": "Get 5,000 people onto their trains in total.",
+      "tip": "Cumulative lifetime boardings."
+    },
+    {
+      "id": "carry10000",
+      "title": "Packed Platforms",
+      "category": "Commuters",
+      "desc": "Get 10,000 people onto their trains in total.",
+      "tip": "Cumulative lifetime boardings."
+    },
+    {
+      "id": "carry25000",
+      "title": "Metropolis",
+      "category": "Commuters",
+      "desc": "Get 25,000 people onto their trains in total.",
+      "tip": "Cumulative lifetime boardings."
+    },
+    {
+      "id": "trains500",
+      "title": "Timetable",
+      "category": "Commuters",
+      "desc": "Have 500 trains serve your stations in total.",
+      "tip": "Extra Train speeds this up across runs."
+    },
+    {
+      "id": "out1000",
+      "title": "This Way Out",
+      "category": "Commuters",
+      "desc": "Have 1,000 people leave through your exits in total.",
+      "tip": "Cumulative exiting passengers."
+    },
+    {
+      "id": "out10000",
+      "title": "Revolving Door",
+      "category": "Commuters",
+      "desc": "Have 10,000 people leave through your exits in total.",
+      "tip": "Cumulative exiting passengers."
+    },
+    {
+      "id": "tickets2500",
+      "title": "Box Office",
+      "category": "Commuters",
+      "desc": "Sell 2,500 tickets.",
+      "tip": "Tourist Season increases ticket volume quickly."
+    },
+    {
+      "id": "sit30",
+      "title": "Take a Seat",
+      "category": "Commuters",
+      "desc": "Have 30 people sitting on station benches at once.",
+      "tip": "Place 4× Big benches or Round benches (32+ seats) during a busy day."
+    },
+    {
+      "id": "peak350",
+      "title": "Human Tide",
+      "category": "Commuters",
+      "desc": "Have 350 people in the station at once.",
+      "tip": "Reach Day 12+ on an expanded Riverside or Old Market Cup Final day."
+    },
+    {
+      "id": "load60",
+      "title": "Sardines",
+      "category": "Commuters",
+      "desc": "Have 60 people board the same train at one stop.",
+      "tip": "Combine Longer Carriages + Extra Cart + Double Doors so a train holds 64+."
+    },
+    {
+      "id": "metall",
+      "title": "Everybody's Here",
+      "category": "Commuters",
+      "desc": "Meet all 8 types of passenger.",
+      "tip": "Draft all 5 New Passenger Crowd cards across runs plus standard/bag/homeless visitors."
+    },
+    {
+      "id": "families10",
+      "title": "Family Business",
+      "category": "Commuters",
+      "desc": "Get 10 whole families onto the same train together.",
+      "tip": "Keep Families card active on wide-door trains."
+    },
+    {
+      "id": "calls25",
+      "title": "Do Not Disturb",
+      "category": "Commuters",
+      "desc": "Have 25 business commuters finish a phone call.",
+      "tip": "Draft Business Commuters early; they take calls automatically."
+    },
+    {
+      "id": "club5",
+      "title": "Bench Committee",
+      "category": "Commuters",
+      "desc": "Have 5 Retirement Clubs sit together, each on one bench.",
+      "tip": "Draft Elderly Travellers and provide Big/Round benches with 8 seats."
+    },
+    {
+      "id": "failall",
+      "title": "Every Way Down",
+      "category": "Commuters",
+      "desc": "See people stranded in all six ways: missed trains, packed trains, last train, missed stop, blocked exit, and ticket queue.",
+      "tip": "Tracks cumulatively across all runs."
+    },
+    {
+      "id": "combo1",
+      "title": "Secret Ingredient",
+      "category": "Props & Combos",
+      "desc": "Discover a secret set of three props.",
+      "tip": "Overlap Bench + Bin + Plant for one full day to unlock Rest stop (+300)."
+    },
+    {
+      "id": "combo5",
+      "title": "Master Planner",
+      "category": "Props & Combos",
+      "desc": "Discover all five secret sets of three props.",
+      "tip": "Complete Rest stop, Green wave, Recycling point, Waiting room, and Food hall."
+    },
+    {
+      "id": "links5",
+      "title": "Well Connected",
+      "category": "Props & Combos",
+      "desc": "Find 5 good pairs: two different props whose circles cross.",
+      "tip": "Overlap any 5 distinct prop pairings in v0.4."
+    },
+    {
+      "id": "links30",
+      "title": "Chain Gang",
+      "category": "Props & Combos",
+      "desc": "Find 25 good pairs of props.",
+      "tip": "Use Interior Designer (+1 cell reach) to cross diverse prop types easily."
+    },
+    {
+      "id": "linkday",
+      "title": "Everything in Its Place",
+      "category": "Props & Combos",
+      "desc": "Help people in 6 different ways in one day.",
+      "tip": "Place 6 distinct prop categories (e.g., Bench, Bin, Plant, Vending, Clock, Map Stand) along busy paths."
+    },
+    {
+      "id": "bonus15",
+      "title": "Interior Design",
+      "category": "Props & Combos",
+      "desc": "Earn a layout bonus of at least +15% in one day.",
+      "tip": "Overlap 2–3 different prop circles on your main walkway."
+    },
+    {
+      "id": "bonus35",
+      "title": "Grand Design",
+      "category": "Props & Combos",
+      "desc": "Earn a layout bonus of at least +35% in one day.",
+      "tip": "Activate 1–2 Secret Combos so helped passengers count ×2."
+    },
+    {
+      "id": "bonus70",
+      "title": "Perfect Plan",
+      "category": "Props & Combos",
+      "desc": "Earn a layout bonus of at least +70% in one day.",
+      "tip": "Stack Secret Combos (×2) + Showcase Paint (+50%) + Showroom (×1.5)."
+    },
+    {
+      "id": "lstreak5",
+      "title": "Nothing Wasted",
+      "category": "Props & Combos",
+      "desc": "Reach a layout streak of 5 days.",
+      "tip": "Keep layout bonuses active across 5 consecutive days without removing core props."
+    },
+    {
+      "id": "tier3",
+      "title": "Top of the Range",
+      "category": "Props & Combos",
+      "desc": "Upgrade a prop to tier III for the first time.",
+      "tip": "Pick the same prop's Tier II and Tier III cards or use Upgrade All."
+    },
+    {
+      "id": "litter25",
+      "title": "Litterbugs",
+      "category": "Props & Combos",
+      "desc": "Finish a day in which 25 people left with rubbish.",
+      "tip": "Intentionally omit bins on an early safe day if hunting this badge."
+    },
+    {
+      "id": "uniq100",
+      "title": "Card Museum",
+      "category": "Cards & Tools",
+      "desc": "Take 100 different cards across all runs.",
+      "tip": "Rotate through all 6 card categories and Old Market street cards."
+    },
+    {
+      "id": "run12",
+      "title": "Stacked Deck",
+      "category": "Cards & Tools",
+      "desc": "Hold 12 cards in one run.",
+      "tip": "Odd-night drafts (Days 3, 5, 7...) plus Keepers and Double Draft shop perks reach 12 easily."
+    },
+    {
+      "id": "cats5",
+      "title": "Jack of All Trades",
+      "category": "Cards & Tools",
+      "desc": "Take an upgrade from every category: Station, Props, Metro, Tickets, and Crowd.",
+      "tip": "Pick at least one card from each of the five main categories in a single run."
+    },
+    {
+      "id": "melting5",
+      "title": "Melting Pot",
+      "category": "Cards & Tools",
+      "desc": "Hold all five New Passenger cards in one run.",
+      "tip": "Draft Business Commuters, Families, Students, Elderly, and Big Travellers in one run."
+    },
+    {
+      "id": "metromax",
+      "title": "Dream Machine",
+      "category": "Cards & Tools",
+      "desc": "Hold Longer Carriages, Extra Cart, More Seats, Double Doors, and Connect the Tubes in one run.",
+      "tip": "Focus Metro picks and save rerolls specifically for these 5 cards."
+    },
+    {
+      "id": "carts7",
+      "title": "Endless Train",
+      "category": "Cards & Tools",
+      "desc": "Run a train with 6 carts.",
+      "tip": "Extend platform length fully, then stack Extra Cart and Empty Cart."
+    },
+    {
+      "id": "usherflow",
+      "title": "Follow the Arrow",
+      "category": "Cards & Tools",
+      "desc": "Have 30 people walk along one Usher arrow.",
+      "tip": "Draw a long Usher arrow across a crowded stair-to-door lane on Match Day."
+    },
+    {
+      "id": "ring25",
+      "title": "In the Loop",
+      "category": "Cards & Tools",
+      "desc": "Have 25 people inside one Wave-through ring at once.",
+      "tip": "Draft permanent Big Wave and drop it on a packed platform door cluster."
+    },
+    {
+      "id": "bins50",
+      "title": "Bin Day",
+      "category": "Cards & Tools",
+      "desc": "Empty 50 full bins.",
+      "tip": "Cumulative hold-click bin clears (adjacent bins clear together)."
+    },
+    {
+      "id": "mop100",
+      "title": "Mop Star",
+      "category": "Cards & Tools",
+      "desc": "Mop up 100 puddles.",
+      "tip": "Farm on Old Market Rainy Days by holding left-click on street puddles."
+    },
+    {
+      "id": "wake10",
+      "title": "Wake-Up Call",
+      "category": "Cards & Tools",
+      "desc": "Wake 10 sleepers yourself.",
+      "tip": "Hold-click homeless visitors napping on benches before Cleaner arrives."
+    },
+    {
+      "id": "clean5",
+      "title": "Fresh Linen",
+      "category": "Cards & Tools",
+      "desc": "Clean 5 dirty benches yourself.",
+      "tip": "Hold-click the dirty bench right after waking a sleeper."
+    },
+    {
+      "id": "ghost",
+      "title": "Ghost Train",
+      "category": "Cards & Tools",
+      "desc": "Have a train leave with nobody new on board (a track's first train of the day doesn't count).",
+      "tip": "Fixed in v0.4 so Track 1's opening train no longer triggers it accidentally."
+    },
+    {
+      "id": "events",
+      "title": "Never a Dull Day",
+      "category": "Events",
+      "desc": "Finish a day with each event: match day, rain, closed track, holiday rush, and networking.",
+      "tip": "Play both Riverside and Old Market to encounter all 5 event types."
+    },
+    {
+      "id": "matchclean",
+      "title": "Home Win",
+      "category": "Events",
+      "desc": "Finish a match day with nobody stranded.",
+      "tip": "Use Stair Rails and Wave-through on door surges."
+    },
+    {
+      "id": "rain",
+      "title": "Dry Spell",
+      "category": "Events",
+      "desc": "Finish a rainy day with nobody stranded.",
+      "tip": "Lay Dry Floor paint or mop puddles aggressively on x1 speed."
+    },
+    {
+      "id": "closureclean",
+      "title": "One Track Mind",
+      "category": "Events",
+      "desc": "Finish a track closure day with nobody stranded.",
+      "tip": "Use Direction signs and double-tap Q Usher to pull riders to the open track."
+    },
+    {
+      "id": "holidayclean",
+      "title": "All Checked In",
+      "category": "Events",
+      "desc": "Finish a holiday rush day with nobody stranded.",
+      "tip": "Have Contactless Ticketing or 2+ Ticket Kiosks ready before Holiday Rush."
+    },
+    {
+      "id": "mixer3",
+      "title": "Great Networker",
+      "category": "Events",
+      "desc": "Have 3 networking circles finish with a cheer in one day.",
+      "tip": "Do not Usher or Wave through Business Commuter circles during Networking Events."
+    },
+    {
+      "id": "cup",
+      "title": "Cup Final",
+      "category": "Events",
+      "desc": "Finish a Cup Final match day.",
+      "tip": "Survive the double-surge variant where fans pour both in and out simultaneously."
+    },
+    {
+      "id": "oops",
+      "title": "Oops",
+      "category": "Events",
+      "desc": "Have somebody stranded for the first time.",
+      "tip": "Unlocks automatically on your first missed/stranded passenger."
+    },
+    {
+      "id": "rough",
+      "title": "Rough Start",
+      "category": "Events",
+      "desc": "Fail a run on day 1.",
+      "tip": "Only possible on Riverside or Old Market (Central Day 1–3 cannot be failed)."
+    }
+  ],
+  "secret_combo_repeat_multiplier": 2,
+  "prop_groups": {
+    "bench": [
+      "mini-bench",
+      "small-bench",
+      "big-bench",
+      "round-bench"
+    ],
+    "bin": [
+      "bin",
+      "big-bin"
+    ],
+    "green": [
+      "plant",
+      "long-planter"
+    ],
+    "food": [
+      "vending-machine",
+      "food-kiosk"
+    ]
+  },
+  "smelly_rule": {
+    "matcher": {
+      "min_group:food": 1,
+      "min_group:bin": 1
+    },
+    "note": "Placing a Bin directly next to a Food kiosk or Vending machine disables the food stand's circle. Keep at least 1 open cell between them so only their outer circles cross (+{cross}%)."
+  }
+}
