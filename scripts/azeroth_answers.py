@@ -39,8 +39,27 @@ def _chip(cls, name, size=32):
 
 
 def _classes():
-    data = dict(CLASSES)
+    data = {k: dict(v, routes=[list(r) for r in v['routes']]) for k, v in CLASSES.items()}
     data.update(EXTRA)
+    # Use verified talent icon chains for Demo Warlock and Frost/Arcane Mage on first-screen loadouts.
+    data['warlock']['routes'][1] = [
+        'Demonology (Demo Warlock)',
+        'Demonic Familiar → Soul Devourer → Legion Gate → Pact of the Nathrezim',
+        'Permanent Imp, Felhunter or Voidwalker, Infernal/Doomguard and Dread Lord (Searing Pain scaling) or Felguard (Butcher) melt waves and bosses.',
+        ''
+    ]
+    data['mage']['routes'][1] = [
+        'Frost',
+        'Frostbite → Splitting Ice → Summon Water Elemental',
+        'Starts with Frostbolt after the capstone, adds a Water Elemental and fires a free Frost Nova every eight seconds for crowd control.',
+        ''
+    ]
+    data['mage']['routes'][2] = [
+        'Arcane',
+        'Arcane Concentration → Presence of Mind → Arcane Power',
+        'Replaces the opener with Arcane Missiles and triggers bounded multi-strike cascades with high cooldown reduction.',
+        ''
+    ]
     return data
 
 
