@@ -119,6 +119,7 @@ def compute_metrics(data: dict) -> dict:
     levelup_upgs = [u for u in upgrades if u["source"] == "In-Run Level-Up"]
     achs = data["achievements"]
     perry = next((c for c in chars if c["slug"] == "perry"), chars[-1])
+    ic = data["ichor_preview_costs"]
     return {
         "n_chars": len(chars),
         "n_bosses": len(bosses),
@@ -136,8 +137,28 @@ def compute_metrics(data: dict) -> dict:
         "perry_hp": perry["base_hp"],
         "half_heart_coin": data["rocket_half_heart_coin"],
         "full_heart_coin": data["rocket_full_heart_coin"],
+        "ichor_mh_r1": ic["match_heal_r1"],
+        "ichor_gh_r1": ic["grow_heart_r1"],
+        "ichor_da_r2": ic["deadly_ammo_r2"],
+        "ichor_da_r3": ic["deadly_ammo_r3"],
+        "ichor_mh_r2": ic["match_heal_r2"],
         "char_names": ", ".join(c["name"] for c in chars),
     }
+
+
+def fmt_tokens(raw: str, data: dict, m: dict) -> str:
+    return (
+        str(raw)
+        .replace("{PRICE_USD}", str(data["price_usd"]))
+        .replace("{PERRY_HP}", str(m["perry_hp"]))
+        .replace("{HALF_HEART_COIN}", str(m["half_heart_coin"]))
+        .replace("{FULL_HEART_COIN}", str(m["full_heart_coin"]))
+        .replace("{ICHOR_MATCH_HEAL_R1}", str(m["ichor_mh_r1"]))
+        .replace("{ICHOR_GROW_HEART_R1}", str(m["ichor_gh_r1"]))
+        .replace("{ICHOR_DEADLY_R2}", str(m["ichor_da_r2"]))
+        .replace("{ICHOR_DEADLY_R3}", str(m["ichor_da_r3"]))
+        .replace("{ICHOR_MATCH_HEAL_R2}", str(m["ichor_mh_r2"]))
+    )
 
 
 def latest_updates_list(data: dict, m: dict):
@@ -145,7 +166,7 @@ def latest_updates_list(data: dict, m: dict):
         {
             "date": data["updated"],
             "text": (
-                f"Launched Match Shot Chimera Patch {data['version']} hub with all {m['n_chars']} characters, "
+                f"Published Match Shot Chimera Patch {data['version']} hub with all {m['n_chars']} characters, "
                 f"{m['n_stage_bosses']} stage/secret bosses + {m['n_minibosses']} minibosses, "
                 f"{m['n_upgrades']} upgrade entries, and {m['n_achs']} Steam achievements."
             ),
@@ -498,7 +519,7 @@ def render_all(data: dict, email: str):
         (
             "achievements/",
             f"All {m['n_achs']} Steam Achievements",
-            f"Searchable {m['n_achs']}-achievement tracker with live Steam global unlock rates across {m['n_diffs']} difficulties and {m['n_speeds']} speed tiers.",
+            f"Searchable {m['n_achs']}-achievement tracker with {data['updated']} Steam global unlock snapshots across {m['n_diffs']} difficulties and {m['n_speeds']} speed tiers.",
             f"100% Tracker · {m['n_achs']} unlocks",
             "/assets/match-shot-chimera/icons/ach-winDifficulty3.webp",
             False,
@@ -562,7 +583,7 @@ def render_all(data: dict, email: str):
             (f"{BASE}bosses/#secret-portal", "Read the 4th Boss portal route"),
         ),
         (
-            "Why can I not afford 200-coin items at the first Upgrade Rocket shop?",
+            f"Why can I not afford {m['half_heart_coin']}-coin items at the first Upgrade Rocket shop?",
             f"Early runs without meta-upgrades frequently arrive below the {m['half_heart_coin']}-coin Half Heart threshold. Unlock Formation Bonus and Scouts in the Ichor Shop first so careful aim and mid-run Scout pickups fund Match Burst weapons and heals.",
             (f"{BASE}ichor-shop-and-upgrades/", "Check the Ichor Shop priority order"),
         ),
@@ -612,7 +633,7 @@ def render_all(data: dict, email: str):
         <a href="#updates">Patch Updates</a>
         <a href="#directory">Topic Index</a>
         <a href="#about-game">Game Facts</a>
-        <a href="#faq">6 FAQs</a>
+        <a href="#faq">{len(hub_faqs)} FAQs</a>
       </div>
 
       <section id="guides">
@@ -627,7 +648,7 @@ def render_all(data: dict, email: str):
 
       <section id="boss-preview" class="msc-preview-band">
         <h2>Patch {escape(data['version'])} Boss Roster &amp; Steam Clear Rates</h2>
-        <p class="msc-preview-sub">Live Steam global unlock percentages recorded {escape(data['updated'])}. Select any boss to jump directly to its filtered grid breakdown and counterplay.</p>
+        <p class="msc-preview-sub">Steam global unlock percentage snapshot sampled on {escape(data['updated'])}. Select any boss to jump directly to its filtered grid breakdown and counterplay.</p>
         <div class="msc-boss-preview-grid">{"".join(boss_chips)}</div>
         <div class="msc-preview-actions">
           <a class="btn-secondary" href="{BASE}bosses/?level=Level%201#boss-table">Filter Level 1 Bosses</a>
@@ -636,12 +657,12 @@ def render_all(data: dict, email: str):
         </div>
       </section>
 
-      <div class="msc-two-col">
-        <section id="updates" class="msc-box">
+      <section class="msc-two-col" aria-label="Updates and directory">
+        <div id="updates" class="msc-box">
           <h2>Latest Updates</h2>
           <ul class="msc-updates-list">{updates_html}</ul>
-        </section>
-        <section id="directory" class="msc-box">
+        </div>
+        <div id="directory" class="msc-box">
           <h2>Browse by Player Task</h2>
           <div class="msc-groups-grid">
             <div class="msc-group-item">
@@ -677,8 +698,8 @@ def render_all(data: dict, email: str):
               </ul>
             </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
       <section id="about-game" class="comic-panel">
         <h2>About Match Shot Chimera</h2>
@@ -722,7 +743,7 @@ def render_all(data: dict, email: str):
         ),
         (
             "What should I spend my first Ichor on?",
-            "Buy Match Heal Rank 1 (50 Ichor) and Grow Heart Rank 1 (100 Ichor) for immediate survival, then unlock Formation Bonus and Scouts so you can afford Match Burst weapons in the Upgrade Rocket.",
+            f"Buy Match Heal Rank 1 ({m['ichor_mh_r1']} Ichor in EA preview UI) and Grow Heart Rank 1 ({m['ichor_gh_r1']} Ichor in EA preview UI) for immediate survival, then unlock Formation Bonus and Scouts so you can afford Match Burst weapons in the Upgrade Rocket.",
             (f"{BASE}ichor-shop-and-upgrades/", "See full Ichor Shop priority list"),
         ),
     ]
@@ -777,7 +798,7 @@ def render_all(data: dict, email: str):
       <ol class="step-list">
         <li><strong>Ignoring Scouts in the Ichor Shop:</strong> Without Scouts, Level 1 and Level 2 bosses spawn randomly after unlock and you miss large mid-run coin or XP pickups.</li>
         <li><strong>Shooting Sunbeam's armor with normal bullets:</strong> Against the Level 2 <a href="{BASE}bosses/?boss=sunbeam#boss-sunbeam">Sunbeam</a> miniboss, regular shots deflect off its shell—set up match-3 blasts to break through.</li>
-        <li><strong>Taking Perry before buying Grow Heart:</strong> Patch {escape(data['version'])} set Perry to {m['perry_hp']} base HP. Grab at least one rank of Grow Heart (100 Ichor) before pushing a full Perry clear.</li>
+        <li><strong>Taking Perry before buying Grow Heart:</strong> Patch {escape(data['version'])} set Perry to {m['perry_hp']} base HP. Grab at least one rank of Grow Heart ({m['ichor_gh_r1']} Ichor in EA preview UI) before pushing a full Perry clear.</li>
         <li><strong>Skipping high-speed settings on score runs:</strong> Pre-game speed settings (x1.5 to x3.0) add score bonuses—essential when chasing 5,000 and 10,000 single-run score achievements.</li>
       </ol>
       {shot_figure("/assets/match-shot-chimera/frames/zapper-network-800.webp", "Level 3 Space stage with intersecting orange laser beams from a Zapper Network and a 2x2 enemy block cluster")}
@@ -813,7 +834,7 @@ def render_all(data: dict, email: str):
         (f"Perry ({m['perry_hp']} HP)", "Parries shots on block swap", "/assets/match-shot-chimera/icons/ach-winAsPerry.webp"),
         ("Formation Bonus", "Core Ichor coin engine", "/assets/match-shot-chimera/icons/ach-spendCoin10k.webp"),
         ("Scouts", "Choose boss & coin/XP payouts", "/assets/match-shot-chimera/icons/scouts-emblem.webp"),
-        ("Grow Heart", "+1 permanent heart (100 Ichor)", "/assets/match-shot-chimera/icons/ichor-grow-heart.webp"),
+        ("Grow Heart", f"+1 permanent heart ({m['ichor_gh_r1']} Ichor EA preview)", "/assets/match-shot-chimera/icons/ichor-grow-heart.webp"),
         ("Match Heal", "+25% 1/4 heart on match", "/assets/match-shot-chimera/icons/ichor-match-heal.webp"),
         ("Deadly Ammo", "+10% shot damage per rank", "/assets/match-shot-chimera/icons/ichor-deadly-ammo.webp"),
         ("Big Shot", "+30% shot size & damage", "/assets/match-shot-chimera/icons/upgrade-big-shot.webp"),
@@ -842,6 +863,9 @@ def render_all(data: dict, email: str):
         )
 
     planner_payload = {
+        "version": data["version"],
+        "rocket_half_heart_coin": m["half_heart_coin"],
+        "ichor_preview_costs": data["ichor_preview_costs"],
         "characters": data["characters"],
         "difficulties": data["difficulties"],
         "speeds": data["speeds"],
@@ -1021,6 +1045,11 @@ def render_all(data: dict, email: str):
             if b["achievement_api"]
             else ""
         )
+        frame_html = (
+            shot_figure(b["frame"], b["frame_alt"])
+            if b.get("frame")
+            else '<p style="font-size:0.86rem;color:#4b4360;margin-bottom:0;">Encounter image pending dedicated clam miniboss capture (Stage 1 miniboss leading into the Upgrade Rocket).</p>'
+        )
         boss_profiles.append(
             f'<article id="profile-{escape(b["slug"])}" class="profile-card">'
             f'<div class="profile-head">{icon_img(b["icon"], alt="", cls="")}'
@@ -1029,7 +1058,7 @@ def render_all(data: dict, email: str):
             f'<p><strong>Block Grid &amp; Pattern:</strong> {escape(b["grid_note"])}</p>'
             f'<p><strong>Counterplay:</strong> {escape(b["counterplay"])}</p>'
             f'<p><strong>Unlock:</strong> {escape(b["unlock_rule"])}{ach_link}</p>'
-            f'{shot_figure(b["frame"], b["frame_alt"])}'
+            f'{frame_html}'
             f"</article>"
         )
 
@@ -1175,14 +1204,14 @@ def render_all(data: dict, email: str):
             f'<div><strong>{escape(u["name"])}</strong>'
             f'<div style="margin-top:3px;"><span class="badge {badge_cls}">{escape(u["source"])}</span></div></div></div></td>'
             f'<td>{escape(u["ranks"])}</td>'
-            f'<td>{escape(u["cost_note"])}</td>'
+            f'<td>{escape(fmt_tokens(u["cost_note"], data, m))}</td>'
             f'<td><strong>{escape(u["priority"])}</strong></td>'
-            f'<td>{escape(u["effect"])}</td></tr>'
+            f'<td>{escape(fmt_tokens(u["effect"], data, m))}</td></tr>'
         )
 
     econ_faqs = [
         (
-            "Why are Upgrade Rocket items 200+ coins when I only have 140 coins?",
+            f"Why are Upgrade Rocket items {m['half_heart_coin']}+ coins when I only have 140 coins?",
             f"Without permanent economy upgrades, reaching the first Upgrade Rocket below the {m['half_heart_coin']}-coin Half Heart price is normal. Unlock Formation Bonus (Beta 0.10) and Scouts (Alpha 0.9) in the Ichor Shop to generate steady coin surplus.",
             None,
         ),
@@ -1193,7 +1222,7 @@ def render_all(data: dict, email: str):
         ),
         (
             "How do I unlock the Big Gains and Big Ticket Item achievements?",
-            "Big Gains requires buying 10 total upgrades in the Ichor Shop (start with cheaper Rank 1 buys like Match Heal at 50 Ichor and Grow Heart at 100 Ichor). Big Ticket Item requires spending 1,000 coins on a single item in a run—stack Formation Bonus and coin Scouts.",
+            f"Big Gains requires buying 10 total upgrades in the Ichor Shop (start with lower-cost Rank 1 buys such as Match Heal at {m['ichor_mh_r1']} Ichor and Grow Heart at {m['ichor_gh_r1']} Ichor in the EA preview UI). Big Ticket Item requires spending 1,000 coins on a single item in a run—stack Formation Bonus and coin Scouts.",
             (f"{BASE}achievements/?cat=Score%20%26%20Economy#ach-table", "Filter all Score & Economy achievements"),
         ),
     ]
@@ -1204,7 +1233,7 @@ def render_all(data: dict, email: str):
     <p class="byline"><span>Megabonk.org · Updated {escape(data['updated'])}</span><span class="patch-pill">Patch {escape(data['version'])} · {m['n_upgrades']} Upgrade Entries</span></p>
 
     <div class="answer-box">
-      <p>Short on coins at the first Upgrade Rocket? Buy <strong>Match Heal Rank 1</strong> (50 Ichor), <strong>Grow Heart Rank 1</strong> (100 Ichor), <strong>Formation Bonus</strong>, and <strong>Scouts</strong> in the Ichor Shop first—then spend in-run coins on the <strong>{data['match_burst_count']} Match Burst weapons</strong> instead of {m['half_heart_coin']}-coin half hearts.</p>
+      <p>Short on coins at the first Upgrade Rocket? Buy <strong>Match Heal Rank 1</strong> ({m['ichor_mh_r1']} Ichor in EA preview UI), <strong>Grow Heart Rank 1</strong> ({m['ichor_gh_r1']} Ichor in EA preview UI), <strong>Formation Bonus</strong>, and <strong>Scouts</strong> in the Ichor Shop first—then spend in-run coins on the <strong>{data['match_burst_count']} Match Burst weapons</strong> instead of {m['half_heart_coin']}-coin half hearts.</p>
     </div>
 
     <section id="upgrade-table" class="tool-box" data-msc-table data-noun="upgrades" data-param-cat="source" data-param-slug="item">
@@ -1264,8 +1293,8 @@ def render_all(data: dict, email: str):
       <p>Ichor persists across every run (including losses). Costs labeled <em>EA preview UI</em> come directly from the official developer Ichor Shop showcase; later additions (Scouts and Formation Bonus) are verified from Alpha 0.9 and Beta 0.10 patch notes.</p>
       {shot_figure("/assets/match-shot-chimera/frames/ichor-shop-ui.webp", "Buy Upgrades with Ichor screen displaying Deadly Ammunition, Fast Bullets, Boosters, Grow Heart, Match Heal, and Revive with 250 Ichor cost", eager=True)}
       <ol class="step-list">
-        <li><strong>Match Heal Rank 1 (50 Ichor):</strong> Cheap sustain (+25% chance for matches to spawn a 1/4 heart) that immediately replaces expensive {m['half_heart_coin']}-coin Rocket hearts.</li>
-        <li><strong>Grow Heart Rank 1 (100 Ichor):</strong> Adds +1 permanent heart—mandatory before pushing <a href="{BASE}characters/#char-perry">Perry</a> ({m['perry_hp']} base HP in 1.0).</li>
+        <li><strong>Match Heal Rank 1 ({m['ichor_mh_r1']} Ichor in EA preview UI):</strong> Cheap sustain (+25% chance for matches to spawn a 1/4 heart) that immediately replaces expensive {m['half_heart_coin']}-coin Rocket hearts.</li>
+        <li><strong>Grow Heart Rank 1 ({m['ichor_gh_r1']} Ichor in EA preview UI):</strong> Adds +1 permanent heart—mandatory before pushing <a href="{BASE}characters/#char-perry">Perry</a> ({m['perry_hp']} base HP in Patch {escape(data['version'])}).</li>
         <li><strong>Formation Bonus &amp; Scouts:</strong> Formation Bonus rewards precise aim with extra coins; Scouts let you choose mid-run coin/XP drops and specific bosses.</li>
         <li><strong>Deadly Ammunition &amp; Revive:</strong> +10% shot damage per rank helps tear through the Beta 0.11 +50% post-shop boss HP increase, while Revive protects Level 3 and portal runs.</li>
       </ol>
@@ -1330,7 +1359,7 @@ def render_all(data: dict, email: str):
             f'<div style="margin-top:3px;"><span class="badge {badge_cls}">{escape(a["category"])}</span></div></div></div></td>'
             f'<td>{escape(a["description"])}</td>'
             f'<td><strong>{a["global_percent"]:.1f}%</strong></td>'
-            f'<td>{escape(a["tip"])}</td></tr>'
+            f'<td>{escape(fmt_tokens(a["tip"], data, m))}</td></tr>'
         )
 
     ach_faqs = [
@@ -1357,7 +1386,7 @@ def render_all(data: dict, email: str):
     <p class="byline"><span>Megabonk.org · Updated {escape(data['updated'])}</span><span class="patch-pill">Patch {escape(data['version'])} · {m['n_achs']} Achievements (0 Hidden)</span></p>
 
     <div class="answer-box">
-      <p>Steam Patch {escape(data['version'])} includes <strong>{m['n_achs']} visible achievements</strong> (0 hidden): {cat_counts.get('Bosses', 0)} Boss clears, {cat_counts.get('Difficulty', 0)} Difficulty clears, {cat_counts.get('Speed', 0)} Speed clears, {cat_counts.get('Score & Economy', 0)} Score &amp; Economy goals, and {cat_counts.get('Characters & Runs', 0)} Character &amp; Run milestones. Global unlock rates below reflect live Steam API data sampled on {escape(data['updated'])}.</p>
+      <p>Steam Patch {escape(data['version'])} includes <strong>{m['n_achs']} visible achievements</strong> (0 hidden): {cat_counts.get('Bosses', 0)} Boss clears, {cat_counts.get('Difficulty', 0)} Difficulty clears, {cat_counts.get('Speed', 0)} Speed clears, {cat_counts.get('Score & Economy', 0)} Score &amp; Economy goals, and {cat_counts.get('Characters & Runs', 0)} Character &amp; Run milestones. Global unlock rates below reflect Steam API snapshot data sampled on {escape(data['updated'])}.</p>
     </div>
 
     <section id="ach-table" class="tool-box" data-msc-table data-noun="achievements" data-param-cat="cat" data-param-slug="ach">
@@ -1455,7 +1484,7 @@ def render_all(data: dict, email: str):
     plat_rows = "".join(
         f"<tr><td><strong>{escape(p['platform'])}</strong></td>"
         f"<td>{escape(p['status'])}</td>"
-        f"<td>{escape(p['price'])}</td>"
+        f"<td>{escape(fmt_tokens(p['price'], data, m))}</td>"
         f"<td>{escape(p['min_spec'])}</td>"
         f"<td>{escape(p['notes'])}</td></tr>"
         for p in data["platforms"]
@@ -1474,7 +1503,7 @@ def render_all(data: dict, email: str):
         ),
         (
             "Can you move your chimera with the mouse cursor?",
-            "Left, middle, and right mouse buttons can replace the Z, X, and C action keys (and Patch 1.0 added a control remapping UI plus cursor auto-hide on launch), but mouse-cursor movement has not been confirmed in 1.0.",
+            "Official itch.io notes confirm left, middle, and right mouse clicks can replace the Z, X, and C action keys, and Patch 1.0 added a control remapping UI plus cursor auto-hide on launch; mouse-cursor movement itself is not confirmed in available official materials.",
             None,
         ),
         (
@@ -1533,7 +1562,7 @@ def render_all(data: dict, email: str):
       <ul class="step-list">
         <li><strong>Action keys &amp; mouse clicks:</strong> On keyboard, left, middle, and right mouse clicks can be used in place of the <code>Z</code>, <code>X</code>, and <code>C</code> action inputs.</li>
         <li><strong>Patch {escape(data['version'])} remapping UI:</strong> Full custom keybind remapping and automatic mouse-cursor hiding on run start shipped on {escape(data['release_date'])}.</li>
-        <li><strong>Movement precision:</strong> Alpha 0.7.4 removed movement acceleration for crisp instant-stop shmup dodging. Mouse-cursor movement remains an unconfirmed community request rather than a 1.0 option.</li>
+        <li><strong>Movement precision:</strong> Alpha 0.7.4 removed movement acceleration for crisp instant-stop shmup dodging. Mouse-cursor ship movement has not been confirmed in available official materials.</li>
         <li><strong>Steam Deck / SteamOS:</strong> Ships as a native 64-bit Linux/SteamOS binary ({data['storage_mb']} MB, {data['ram_gb']} GB RAM) with Alpha 0.6 Deck UI scaling and full gamepad navigation.</li>
       </ul>
       {shot_figure("/assets/match-shot-chimera/frames/weak-point-pupil.webp", "Pupil weak point tutorial diagram illustrating the exact hitbox center for controller and keyboard micro-dodging")}
@@ -1975,15 +2004,24 @@ def self_test():
     must(f"All {m1['n_achs']} Steam Achievements" in reg_404, "404 inherited footer ach count failed")
     must('aria-current="page"' not in reg_404, "404 nav leaked aria-current=page")
 
-    # 4. Field-value mutation checks (Perry HP & Rocket Half Heart coin cost)
+    # 4. Field-value mutation checks (price_usd, Perry HP, Rocket Half Heart coin, EA Ichor preview cost)
     mut_f = copy.deepcopy(data)
+    mut_f["price_usd"] = "$5.49"
     for c in mut_f["characters"]:
         if c["slug"] == "perry":
             c["base_hp"] = 4
     mut_f["rocket_half_heart_coin"] = 275
+    mut_f["ichor_preview_costs"]["grow_heart_r1"] = 135
     mf_out, _, _ = render_all(mut_f, email)
-    must("4 HP" in mf_out[f"{GAME}/characters/index.html"], "mutated Perry HP missing on characters page")
-    must("275-coin" in mf_out[f"{GAME}/ichor-shop-and-upgrades/index.html"], "mutated Half Heart coin missing on economy page")
+    for rel, html_s in mf_out.items():
+        no_alt = re.sub(r'\balt="[^"]*"', "", html_s)
+        must("$4.99" not in no_alt, f"hardcoded $4.99 leaked in {rel}")
+        must("200-coin" not in no_alt and "200+ coins" not in no_alt, f"hardcoded 200-coin leaked in {rel}")
+    must("4 HP" in mf_out[f"{GAME}/characters/index.html"] and "2 HP" not in mf_out[f"{GAME}/characters/index.html"] and "2 base HP" not in mf_out[f"{GAME}/characters/index.html"], "hardcoded Perry 2 HP leaked on characters page")
+    must("$5.49 USD" in mf_out[f"{GAME}/coop-controls-and-platforms/index.html"], "mutated price_usd missing on platforms page")
+    must("275-coin" in mf_out[f"{GAME}/ichor-shop-and-upgrades/index.html"] and "275+ coins" in mf_out[f"{GAME}/ichor-shop-and-upgrades/index.html"], "mutated Half Heart coin missing on economy page")
+    must("275-coin" in mf_out[f"{GAME}/index.html"], "mutated Half Heart coin missing in hub FAQ")
+    must("135 Ichor" in mf_out[f"{GAME}/ichor-shop-and-upgrades/index.html"], "mutated Ichor preview cost missing on economy page")
     must("275-coin" in mf_out[f"{GAME}/beginners-guide/index.html"], "mutated Half Heart coin missing on beginner page")
 
     print("SELF-TEST PASS: dynamic counts (incl. minus-1 + field mutations + post-register footer/crumbs/404), JSON-LD, and fragment integrity verified.")

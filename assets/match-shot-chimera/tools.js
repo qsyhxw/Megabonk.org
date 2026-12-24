@@ -292,15 +292,35 @@
       });
 
       var prep = [];
+      var costs = cfg.ichor_preview_costs || {};
+      var ghCost = costs.grow_heart_r1 != null ? costs.grow_heart_r1 : 100;
+      var mhCost = costs.match_heal_r1 != null ? costs.match_heal_r1 : 50;
+      var hhCoin = cfg.rocket_half_heart_coin != null ? cfg.rocket_half_heart_coin : 200;
       if (ch.base_hp <= 2) {
-        prep.push("Buy Grow Heart (100 Ichor Rank 1) before starting—Perry starts at 2 HP in Patch 1.0.");
+        prep.push(
+          "Buy Grow Heart (" +
+            ghCost +
+            " Ichor at Rank 1 in EA preview UI) before starting—" +
+            ch.name +
+            " starts at " +
+            ch.base_hp +
+            " base HP in Patch " +
+            (cfg.version || "1.0") +
+            "."
+        );
       } else {
         prep.push(ch.name + " starts with " + ch.base_hp + " base HP (" + ch.skill_name + ").");
       }
       if (parseInt(df.level, 10) >= 2 || goal === "portal") {
         prep.push("Unlock Formation Bonus and Scouts in the Ichor Shop so you can afford Match Burst upgrades before Level 2 and enter the post-Level-3 portal healthy.");
       } else {
-        prep.push("Grab Match Heal Rank 1 (50 Ichor) and Formation Bonus first to stop spending early Rocket coins on 200-coin half hearts.");
+        prep.push(
+          "Grab Match Heal Rank 1 (" +
+            mhCost +
+            " Ichor in EA preview UI) and Formation Bonus first to stop spending early Rocket coins on " +
+            hhCoin +
+            "-coin half hearts."
+        );
       }
       if (sp.score_bonus) {
         prep.push(sp.label + " activates Beta 0.11+ speed score bonuses—pair with Wally shield walls or Boosters if patterns feel tight.");

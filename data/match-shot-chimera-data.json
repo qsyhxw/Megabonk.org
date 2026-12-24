@@ -26,6 +26,13 @@
   "match_burst_levels": 3,
   "rocket_half_heart_coin": 200,
   "rocket_full_heart_coin": 400,
+  "ichor_preview_costs": {
+    "match_heal_r1": 50,
+    "grow_heart_r1": 100,
+    "deadly_ammo_r2": 250,
+    "deadly_ammo_r3": 500,
+    "match_heal_r2": 750
+  },
   "characters": [
     {
       "slug": "jeremy",
@@ -64,12 +71,12 @@
       "name": "Perry",
       "role": "High-Risk Specialist · Swap Parry",
       "base_hp": 2,
-      "hp_note": "2 base hearts (explicitly adjusted in Patch 1.0 on 2026-12-09)",
+      "hp_note": "Base hearts explicitly adjusted in Patch 1.0 on 2026-12-09",
       "skill_name": "Swap Parry",
       "skill_exact": "Parries enemy shots on block swap.",
       "unlock": "Unlockable character (added in Early Access launch)",
       "best_for": "Aggressive bullet-clearing routes, high-score chasing (5k/10k), and experienced shmup players comfortable with timing.",
-      "tradeoff": "Lowest base durability at 2 HP in 1.0; missing a parry timing punishes harder until you invest in Grow Heart and Match Heal.",
+      "tradeoff": "Lowest base durability in Patch 1.0; missing a parry timing punishes harder until you invest in Grow Heart and Match Heal.",
       "achievement_api": "winAsPerry",
       "icon": "/assets/match-shot-chimera/icons/ach-winAsPerry.webp",
       "frame": "/assets/match-shot-chimera/frames/perry-chimera.webp",
@@ -243,9 +250,9 @@
       "grid_note": "Clam shell opens to expose match blocks; Beta 0.10 added a slam attack and reduced grid-pattern shuffling.",
       "counterplay": "Dodge the slow 5-spread shot and new Beta 0.10 slam, then dump queued matches immediately while the shell stays open.",
       "icon": "/assets/match-shot-chimera/icons/upgrade-rocket.webp",
-      "frame": "/assets/match-shot-chimera/frames/spear-squid-manta-800.webp",
-      "frame_1280": "/assets/match-shot-chimera/frames/spear-squid-manta-1280.webp",
-      "frame_alt": "Level 1 combat scene with Spear Squid telegraph lines and a black manta enemy exposing two red match blocks"
+      "frame": null,
+      "frame_1280": null,
+      "frame_alt": ""
     },
     {
       "slug": "death-starfish",
@@ -308,10 +315,10 @@
       "name": "Grow Heart",
       "source": "Ichor Permanent",
       "currency": "Ichor",
-      "cost_note": "100 Ichor at Rank 1 (EA preview UI)",
+      "cost_note": "{ICHOR_GROW_HEART_R1} Ichor at Rank 1 (EA preview UI snapshot)",
       "ranks": "2 ranks",
       "priority": "S — Essential for Perry",
-      "effect": "Get 1 more heart permanently. Crucial survival buffer, especially after Patch 1.0 lowered Perry to 2 base HP.",
+      "effect": "Get 1 more heart permanently. Crucial survival buffer, especially after Patch 1.0 adjusted Perry to {PERRY_HP} base HP.",
       "icon": "/assets/match-shot-chimera/icons/ichor-grow-heart.webp"
     },
     {
@@ -319,10 +326,10 @@
       "name": "Match Heal (Ichor)",
       "source": "Ichor Permanent",
       "currency": "Ichor",
-      "cost_note": "50 Ichor Rank 1 / 750 Ichor Rank 2 (EA preview UI)",
+      "cost_note": "{ICHOR_MATCH_HEAL_R1} Ichor Rank 1 / {ICHOR_MATCH_HEAL_R2} Ichor Rank 2 (EA preview UI snapshot)",
       "ranks": "2 ranks",
       "priority": "A — High Sustain",
-      "effect": "+25% chance for matches to spawn 1/4 heart. Rank 1 is one of the cheapest early Ichor buys at 50 Ichor.",
+      "effect": "+25% chance for matches to spawn 1/4 heart. Rank 1 was one of the cheapest early buys in the EA preview UI ({ICHOR_MATCH_HEAL_R1} Ichor).",
       "icon": "/assets/match-shot-chimera/icons/ichor-match-heal.webp"
     },
     {
@@ -330,7 +337,7 @@
       "name": "Deadly Ammunition",
       "source": "Ichor Permanent",
       "currency": "Ichor",
-      "cost_note": "250 Ichor Rank 2 / 500 Ichor Rank 3 (EA preview UI)",
+      "cost_note": "{ICHOR_DEADLY_R2} Ichor Rank 2 / {ICHOR_DEADLY_R3} Ichor Rank 3 (EA preview UI snapshot)",
       "ranks": "5 ranks",
       "priority": "A — Core DPS",
       "effect": "Shot Damage +10% per rank. Speeds up post-shop bosses after Beta 0.11 increased later boss HP by ~50%.",
@@ -385,10 +392,10 @@
       "name": "Half Heart Heal",
       "source": "Upgrade Rocket",
       "currency": "Coins",
-      "cost_note": "200 Coins (Alpha 0.9+ Rocket UI)",
+      "cost_note": "{HALF_HEART_COIN} Coins (Alpha 0.9+ Rocket UI)",
       "ranks": "Consumable",
       "priority": "B — Emergency Only",
-      "effect": "Heals half a heart inside the Upgrade Rocket shop. Early runs without Formation Bonus often reach the first rocket under 200 coins—do not panic; invest Ichor first.",
+      "effect": "Heals half a heart inside the Upgrade Rocket shop. Early runs without Formation Bonus often reach the first rocket under {HALF_HEART_COIN} coins—do not panic; invest Ichor first.",
       "icon": "/assets/match-shot-chimera/icons/ach-lose50Hearts.webp"
     },
     {
@@ -396,7 +403,7 @@
       "name": "Full Heart Heal",
       "source": "Upgrade Rocket",
       "currency": "Coins",
-      "cost_note": "400 Coins (Alpha 0.9+ Rocket UI)",
+      "cost_note": "{FULL_HEART_COIN} Coins (Alpha 0.9+ Rocket UI)",
       "ranks": "Consumable",
       "priority": "B — Pre-Boss Safety",
       "effect": "Restores one full heart at the Upgrade Rocket shop. Best saved for pre-Space or pre-portal runs when sitting at 1–2 hearts.",
@@ -458,10 +465,10 @@
     { "api_name": "playerLevel15", "name": "Well Matched", "description": "Reach XP level 15 in a run", "category": "Score & Economy", "global_percent": 2.2, "tip": "Pick XP reward Scouts and maximize match-3 clears on large enemy grids rather than raw gun kills.", "icon": "/assets/match-shot-chimera/icons/ach-playerLevel15.webp" },
     { "api_name": "spendCoin10k", "name": "Big Spender", "description": "Spend 10000 coin total.", "category": "Score & Economy", "global_percent": 0.0, "tip": "Cumulative across runs; buy Formation Bonus early so every run fuels Upgrade Rocket purchases.", "icon": "/assets/match-shot-chimera/icons/ach-spendCoin10k.webp" },
     { "api_name": "singleItem1kCoin", "name": "Big Ticket Item", "description": "Spend 1000 coin on a single item.", "category": "Score & Economy", "global_percent": 0.0, "tip": "Save coins through Level 1–2 with Formation Bonus + coin Scouts for top-tier Upgrade Rocket Match Burst ranks.", "icon": "/assets/match-shot-chimera/icons/ach-singleItem1kCoin.webp" },
-    { "api_name": "buy10IchorUpgrades", "name": "Big Gains", "description": "Buy 10 upgrades in the ichor shop.", "category": "Score & Economy", "global_percent": 2.2, "tip": "Start with cheaper Rank 1 buys (Match Heal 50, Grow Heart 100, Boosters, Scouts, Formation Bonus) to hit 10 quickly.", "icon": "/assets/match-shot-chimera/icons/ach-buy10IchorUpgrades.webp" },
+    { "api_name": "buy10IchorUpgrades", "name": "Big Gains", "description": "Buy 10 upgrades in the ichor shop.", "category": "Score & Economy", "global_percent": 2.2, "tip": "Start with lower-tier Rank 1 unlocks (such as Match Heal, Grow Heart, Boosters, Scouts, and Formation Bonus) to hit 10 upgrades efficiently.", "icon": "/assets/match-shot-chimera/icons/ach-buy10IchorUpgrades.webp" },
     { "api_name": "winAsJeremy", "name": "Jeremy the Great", "description": "Win as Jeremy.", "category": "Characters & Runs", "global_percent": 2.2, "tip": "Hold Focus Fire (2x fire rate, 0.5x spread) during boss openings to melt exposed match blocks.", "icon": "/assets/match-shot-chimera/icons/ach-winAsJeremy.webp" },
     { "api_name": "winAsWally", "name": "Wally Was Here", "description": "Win as Wally.", "category": "Characters & Runs", "global_percent": 0.0, "tip": "Trigger your shield wall intentionally on heavy curtains instead of grazing random stray bullets.", "icon": "/assets/match-shot-chimera/icons/ach-winAsWally.webp" },
-    { "api_name": "winAsPerry", "name": "Reflector", "description": "Win as Perry.", "category": "Characters & Runs", "global_percent": 0.0, "tip": "Because Patch 1.0 set Perry to 2 base HP, buy Grow Heart in the Ichor Shop before pushing a full clear.", "icon": "/assets/match-shot-chimera/icons/ach-winAsPerry.webp" },
+    { "api_name": "winAsPerry", "name": "Reflector", "description": "Win as Perry.", "category": "Characters & Runs", "global_percent": 0.0, "tip": "Because Patch 1.0 sets Perry to {PERRY_HP} base HP, buy Grow Heart in the Ichor Shop before pushing a full clear.", "icon": "/assets/match-shot-chimera/icons/ach-winAsPerry.webp" },
     { "api_name": "winAs3", "name": "The Three", "description": "Win as three different characters.", "category": "Characters & Runs", "global_percent": 0.0, "tip": "Unlocks automatically once you record wins with Jeremy, Wally, and Perry.", "icon": "/assets/match-shot-chimera/icons/ach-winAs3.webp" },
     { "api_name": "lose50Hearts", "name": "Ouchies", "description": "Lose 50 hearts.", "category": "Characters & Runs", "global_percent": 2.2, "tip": "Cumulative damage tracker across all runs; pops naturally while learning Level 2–3 bosses.", "icon": "/assets/match-shot-chimera/icons/ach-lose50Hearts.webp" },
     { "api_name": "lose10", "name": "Learning", "description": "Lose 10 runs.", "category": "Characters & Runs", "global_percent": 4.4, "tip": "Every defeated run still awards Ichor for permanent upgrades.", "icon": "/assets/match-shot-chimera/icons/ach-lose10.webp" },
@@ -471,21 +478,21 @@
     {
       "platform": "Windows PC (Steam)",
       "status": "Confirmed (v1.0)",
-      "price": "$4.99 USD",
+      "price": "{PRICE_USD} USD",
       "min_spec": "Windows 10 64-bit · 2 GB RAM · DX10+ · 200 MB storage",
       "notes": "Full controller support (Xbox/DualShock/DualSense), keyboard, mouse buttons, Steam Cloud, 29 Achievements, Remote Play Together."
     },
     {
       "platform": "macOS (Steam)",
       "status": "Confirmed (v1.0)",
-      "price": "$4.99 USD (SteamPlay)",
+      "price": "{PRICE_USD} USD (SteamPlay)",
       "min_spec": "macOS Big Sur 11+ · Apple Silicon or Intel 64-bit · Metal · 2 GB RAM · 200 MB",
       "notes": "Native macOS build included with Steam purchase."
     },
     {
       "platform": "Linux & Steam Deck (SteamOS)",
       "status": "Confirmed SteamOS native build (Valve Deck badge: Unknown)",
-      "price": "$4.99 USD (SteamPlay)",
+      "price": "{PRICE_USD} USD (SteamPlay)",
       "min_spec": "Ubuntu 22.04+ or SteamOS · 64-bit · OpenGL 3.2+ / Vulkan · 2 GB RAM · 200 MB",
       "notes": "Developer explicitly improved UI scaling for Steam Deck in Alpha 0.6 and stated the game works well on Deck; formal Valve Deck Verified rating is not yet listed."
     },
@@ -534,8 +541,8 @@
     },
     {
       "issue": "Mouse-cursor ship movement request",
-      "status": "Open community request (not confirmed in 1.0)",
-      "detail": "Mouse left/middle/right clicks work as alternatives to Z/X/C action keys, but movement remains controller, arrow keys, or remapped keyboard keys."
+      "status": "Unconfirmed in available Patch 1.0 notes",
+      "detail": "Official itch.io notes confirm mouse left/middle/right clicks can substitute for Z/X/C action keys, and Patch 1.0 added control remapping plus cursor auto-hide on launch; mouse-cursor movement itself is not confirmed in available official materials."
     }
   ]
 }
