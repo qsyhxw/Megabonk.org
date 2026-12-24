@@ -1246,7 +1246,7 @@ def render_all(data: dict, email: str):
       <div class="filter-bar">
         <div class="filter-field">
           <label for="upg-search">Search upgrade, cost, or effect</label>
-          <input id="upg-search" type="search" placeholder="e.g. Formation, Scouts, 200, Match Burst" data-filter="search">
+          <input id="upg-search" type="search" placeholder="e.g. Formation, Scouts, {m['half_heart_coin']}, Match Burst" data-filter="search">
         </div>
         <div class="filter-field">
           <label for="upg-source">Upgrade Source</label>
@@ -2017,6 +2017,7 @@ def self_test():
         no_alt = re.sub(r'\balt="[^"]*"', "", html_s)
         must("$4.99" not in no_alt, f"hardcoded $4.99 leaked in {rel}")
         must("200-coin" not in no_alt and "200+ coins" not in no_alt, f"hardcoded 200-coin leaked in {rel}")
+    must(not re.search(r"\b200\b", re.sub(r'\balt="[^"]*"', "", mf_out[f"{GAME}/ichor-shop-and-upgrades/index.html"])), "hardcoded 200 leaked on economy page")
     must("4 HP" in mf_out[f"{GAME}/characters/index.html"] and "2 HP" not in mf_out[f"{GAME}/characters/index.html"] and "2 base HP" not in mf_out[f"{GAME}/characters/index.html"], "hardcoded Perry 2 HP leaked on characters page")
     must("$5.49 USD" in mf_out[f"{GAME}/coop-controls-and-platforms/index.html"], "mutated price_usd missing on platforms page")
     must("275-coin" in mf_out[f"{GAME}/ichor-shop-and-upgrades/index.html"] and "275+ coins" in mf_out[f"{GAME}/ichor-shop-and-upgrades/index.html"], "mutated Half Heart coin missing on economy page")
