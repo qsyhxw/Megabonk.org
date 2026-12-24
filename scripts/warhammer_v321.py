@@ -282,7 +282,10 @@ def apply():
             text = followers(text)  # anchors on markup left after tidy() drops the source line
         text = re.sub(r'<body(?=[\s>])', '<body data-v321="1"', text, count=1)
         text = theme(name, text)
-        write_html(path, text, encoding='utf8')
+        if name in ('co-op', 'secrets'):
+            path.write_text(text, encoding='utf8')
+        else:
+            write_html(path, text, encoding='utf8')
 
 
 if __name__ == '__main__':

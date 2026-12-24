@@ -7,6 +7,25 @@
   const table = document.getElementById('codes-table');
   if (!form || !table) return;
 
+  const isDe = (document.documentElement.lang || '').toLowerCase().startsWith('de');
+  const txt = isDe
+    ? {
+        empty: n => `0 von ${n} Inkantationen angezeigt. Filter zurücksetzen oder das andere Universum prüfen.`,
+        all: n => `Alle ${n} Inkantationen angezeigt.`,
+        some: (v, n) => `${v} von ${n} Inkantationen angezeigt.`,
+        copy: 'Kopieren',
+        copied: 'Kopiert',
+        manual: 'Manuell kopieren',
+      }
+    : {
+        empty: n => `Showing 0 of ${n} incantation codes. Clear filters or check the other universe.`,
+        all: n => `Showing all ${n} incantation codes.`,
+        some: (v, n) => `Showing ${v} of ${n} incantation codes.`,
+        copy: 'Copy',
+        copied: 'Copied',
+        manual: 'Copy manually',
+      };
+
   const tabs = [...form.querySelectorAll('.wh-codes-tab')];
   const rows = [...table.querySelectorAll('tbody tr[data-code]')];
   const emptyRow = document.getElementById('codes-empty-row');
@@ -50,11 +69,11 @@
     if (emptyRow) emptyRow.hidden = visible > 0;
     if (countEl) {
       if (visible === 0) {
-        countEl.textContent = `Showing 0 of ${rows.length} incantation codes. Clear filters or check the other universe.`;
+        countEl.textContent = txt.empty(rows.length);
       } else if (visible === rows.length) {
-        countEl.textContent = `Showing all ${rows.length} incantation codes.`;
+        countEl.textContent = txt.all(rows.length);
       } else {
-        countEl.textContent = `Showing ${visible} of ${rows.length} incantation codes.`;
+        countEl.textContent = txt.some(visible, rows.length);
       }
     }
   }
@@ -109,7 +128,7 @@
     if (state === 'manual') selectCodeText(codeEl);
     btn._timer = setTimeout(() => {
       delete btn.dataset.state;
-      btn.textContent = 'Copy';
+      btn.textContent = txt.copy;
     }, 2200);
   }
 
@@ -121,9 +140,9 @@
 
     const tryFallback = () => {
       if (fallbackExecCopy(code)) {
-        showCopyState(btn, 'copied', 'Copied', codeEl);
+        showCopyState(btn, 'copied', txt.copied, codeEl);
       } else {
-        showCopyState(btn, 'manual', 'Copy manually', codeEl);
+        showCopyState(btn, 'manual', txt.manual, codeEl);
       }
     };
 
@@ -132,7 +151,7 @@
         const p = navigator.clipboard.writeText(code);
         if (p && typeof p.then === 'function') {
           p.then(
-            () => showCopyState(btn, 'copied', 'Copied', codeEl),
+            () => showCopyState(btn, 'copied', txt.copied, codeEl),
             () => tryFallback()
           );
           return;

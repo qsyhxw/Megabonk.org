@@ -24,7 +24,7 @@ def build():
  title='Warhammer Survivors Co-op: Solo Status & Friends Options'
  desc='Warhammer Survivors launches as single-player. Separate squads from co-op and choose a workable survivors game for local, online or mobile friends.'
  html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="https://megabonk.org{ROUTE}"><meta property="og:type" content="article"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="https://megabonk.org{ROUTE}"><meta property="og:image" content="https://megabonk.org/assets/warhammer-survivors/squad-1280.webp"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/pokebonk/site.css"><link rel="stylesheet" href="/assets/guide-article-layout.css"><link rel="stylesheet" href="/assets/vampire-survivors/site.css">{NITRO_ADS}</head><body class="guide-layout vs-guide"><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap"><a class="brand" href="/"><span>Megabonk.org<small>Independent games &amp; guides</small></span></a><nav class="desktop-nav" aria-label="Warhammer Survivors navigation">{nav}</nav><details class="mobile-nav"><summary>Menu</summary><nav class="mobile-links" aria-label="Warhammer Survivors mobile navigation">{nav}</nav></details></div></header><main id="main" class="wrap"><header class="article-head" id="guide"><p>WARHAMMER SURVIVORS · PRE-RELEASE GUIDE</p><h1>Can you play Warhammer Survivors in co-op?</h1><div class="answer"><p><strong>No launch co-op has been announced: Warhammer Survivors is single-player.</strong> Its squad followers are not a multiplayer mode. If playing with friends is the deciding factor, compare the local and online alternatives below before buying extra copies.</p></div><p class="byline">Megabonk.org editors · Checked 7 November 2026 · Full release planned for 10 November · Source-based, not a gameplay test</p></header><nav class="toc" aria-label="On this page">{''.join(f'<a href="#{i}">{h}</a>'for i,h,_ in sections)}</nav><div class="article-layout"><article class="prose">{body}<p><a href="#guide">Back to top ↑</a></p></article></div></main><footer class="footer"><div class="wrap footer-grid"><div><strong>Independent player guides</strong><p>Not affiliated with Auroch Digital, Games Workshop or poncle. Game names and images belong to their owners.</p><a href="/#more-games">More games →</a></div><nav aria-label="Site information"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy">Privacy</a></nav></div></footer></body></html>'''
- p=ROOT/'warhammer-survivors/co-op/index.html';p.parent.mkdir(parents=True,exist_ok=True);write_html(p,html,encoding='utf8')
+ p=ROOT/'warhammer-survivors/co-op/index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(html,encoding='utf8')
  from warhammer_survivors_pages import build as build_tasks
  build_tasks()
  from warhammer_v321 import apply as v321
@@ -39,14 +39,27 @@ def build():
  build_buquan_r2()
  from warhammer_buquan_20261222 import build as build_buquan_1222
  build_buquan_1222()
- from warhammer_secrets_codes import build as build_secrets_codes
+ from warhammer_buquan_20261224 import build as build_buquan_1224
+ build_buquan_1224()
+ from warhammer_secrets_codes import build as build_secrets_codes, build_de as build_secrets_codes_de
  build_secrets_codes(as_of_updated=True)
+ build_secrets_codes_de(as_of_updated=True)
  from warhammer_trust import build as build_trust
  build_trust()
  # v3.24/v3.25: nav, breadcrumbs, related guides, footer and registries from data/warhammer-survivors-pages.json
  import subprocess,sys
  subprocess.run([sys.executable,str(Path(__file__).resolve().parent/'register_page.py'),str(ROOT),'warhammer-survivors'],check=True)
- for _rel in ('warhammer-survivors/secrets/index.html','warhammer-survivors/updates/index.html','warhammer-survivors/majoris-boss/index.html'):
+ for _rel in (
+  'warhammer-survivors/secrets/index.html',
+  'warhammer-survivors/updates/index.html',
+  'warhammer-survivors/majoris-boss/index.html',
+  'warhammer-survivors/co-op/index.html',
+  'warhammer-survivors/bosses/index.html',
+  'warhammer-survivors/legend-of-catachan/index.html',
+  'warhammer-survivors/ru/extremis-bosses/index.html',
+  'warhammer-survivors/de/geheimnisse/index.html',
+  'warhammer-survivors/de/legende-von-catachan/index.html',
+ ):
   _p=ROOT/_rel;write_html(_p,_p.read_text(encoding='utf8'),encoding='utf8')
  f=ROOT/'index.html';write_html(f,f.read_text(encoding='utf8'),encoding='utf8')
 if __name__=='__main__':build()
