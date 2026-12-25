@@ -1509,7 +1509,7 @@ def sync_integrations_tools_script():
         cfg["change_reference"] = "2026-12-23 mythic-survivors GAME_HUB (ROADMAP Mythic Survivors)"
     svcs = cfg.get("integrations", [])
     for sv in svcs:
-        if sv.get("id") == "adsense-1":
+        if sv.get("id") in ("nitropay-stub", "nitropay-loader", "nitropay-units"):
             sv["include"] = replace_in_place_list(sv.get("include", []), "mythic-survivors/", ordinary_pages)
     replaced = False
     for i, sv in enumerate(svcs):

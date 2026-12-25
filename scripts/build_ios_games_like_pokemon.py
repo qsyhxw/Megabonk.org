@@ -1374,7 +1374,7 @@ def sync_shared_registries(rendered_pages, data):
     js_ver = asset_hash(f"/assets/{GAME}/catalog.js")
     rules = integ["integrations"]
     for rule in rules:
-        if rule.get("id") == "adsense-1":
+        if rule.get("id") in ("nitropay-stub", "nitropay-loader", "nitropay-units"):
             rule["include"] = sync_in_place_list(
                 rule.get("include", []),
                 lambda p: p.startswith(f"{GAME}/"),
@@ -1477,7 +1477,7 @@ def build_manifest_dict(data, m):
             "games-like-pokemon-go",
             "pokemon-emulators",
         ],
-        "integrations": {"all": ["adsense-1"]},
+        "integrations": {"all": ["nitropay-stub", "nitropay-loader", "nitropay-units"]},
         "footer": {
             "tagline": "Live-verified US App Store catalogs of iOS monster-taming RPGs, free offline no-gacha picks, GPS walking games like Pokémon GO, and App Store emulators.",
             "disclaimer": "Unofficial buyer and player guide by Megabonk.org. Not affiliated with Nintendo, The Pokémon Company, Apple, or any listed game studio.",

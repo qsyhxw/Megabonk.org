@@ -292,8 +292,17 @@ def sync_registries(root, m, check, sync_dates=False):
         vid = m["integrations"].get("video")
         if vid:
             want.setdefault(vid, []).extend(file_of(root, m, p["slug"]).relative_to(root).as_posix() for p in pages if p.get("video"))
+        by_id = {i["id"]: i for i in d.get("integrations", []) if "id" in i}
+        for req_id in want:
+            rule = by_id.get(req_id)
+            if rule is None:
+                diffs.append(f"integration unknown in manifest: {req_id} not found in config/integrations.json")
+            elif rule.get("enabled") is False:
+                diffs.append(f"integration disabled in manifest: {req_id} has enabled=false in config/integrations.json")
         changed_integrations = False
         for i in d["integrations"]:
+            if i.get("enabled") is False:
+                continue
             for r in want.get(i["id"], []):
                 if r not in i["include"]:
                     diffs.append(f"integration {i['id']} missing {r}")
@@ -442,29 +451,53 @@ def self_test():
         if sim_seo != out_a:
             raise RuntimeError("Simulated check_game_seo render drift after register_page apply_page")
 
-        # 5. Guarded integration audit metadata sync (v3.110):
+        # 5. Manifest integration guard: reject disabled or unknown integration IDs, allow enabled IDs (v3.109)
+        (root / "config").mkdir()
+        ip = root / "config" / "integrations.json"
+        integ_seed = {
+            "integrations": [
+                {"id": "adsense-1", "enabled": False, "include": []},
+                {"id": "nitropay-stub", "enabled": True, "include": ["demo/index.html"]},
+            ]
+        }
+        ip.write_text(json.dumps(integ_seed, indent=2) + "\n", encoding="utf-8")
+        m_bad = dict(m, integrations={"all": ["adsense-1", "nonexistent-ad"]})
+        bad_diffs = sync_registries(root, m_bad, check=False)
+        if not any("integration disabled in manifest: adsense-1" in x for x in bad_diffs):
+            raise RuntimeError(f"Expected disabled integration error, got: {bad_diffs}")
+        if not any("integration unknown in manifest: nonexistent-ad" in x for x in bad_diffs):
+            raise RuntimeError(f"Expected unknown integration error, got: {bad_diffs}")
+        integ_after_bad = json.loads(ip.read_text(encoding="utf-8"))
+        if integ_after_bad["integrations"][0]["include"]:
+            raise RuntimeError("Disabled integration include list must not be mutated")
+        m_ok = dict(m, integrations={"all": ["nitropay-stub"]})
+        ok_diffs = sync_registries(root, m_ok, check=False)
+        if any("disabled" in x or "unknown" in x for x in ok_diffs):
+            raise RuntimeError(f"Unexpected error for enabled integration: {ok_diffs}")
+        integ_after_ok = json.loads(ip.read_text(encoding="utf-8"))
+        if "demo/guide-new/index.html" not in integ_after_ok["integrations"][1]["include"]:
+            raise RuntimeError("Enabled integration was not populated with missing ordinary page")
+
+        # 6. Guarded integration audit metadata sync (v3.110):
         #    - real include addition advances older review_date & change_reference (strict <)
         #    - same-day change_reference is preserved (never overwritten)
         #    - future review_date & change_reference never roll back
         #    - zero include additions leave review_date & change_reference untouched (byte-identical)
-        (root / "config").mkdir()
-        ip = root / "config" / "integrations.json"
-        m_ok = dict(m, integrations={"all": ["nitropay-stub"]})
 
-        # 5a. Older review_date / change_reference advance when a missing page is added
+        # 6a. Older review_date / change_reference advance when a missing page is added
         ip.write_text(json.dumps({
             "review_date": "2026-10-01",
             "change_reference": "2026-10-01 old-section update",
             "integrations": [{"id": "nitropay-stub", "enabled": True, "include": ["demo/index.html"]}],
         }, indent=2) + "\n", encoding="utf-8")
         sync_registries(root, m_ok, check=False)
-        obj_5a = json.loads(ip.read_text(encoding="utf-8"))
-        if obj_5a.get("review_date") != "2026-12-23":
-            raise RuntimeError(f"Expected review_date to advance to 2026-12-23, got: {obj_5a.get('review_date')}")
-        if not str(obj_5a.get("change_reference", "")).startswith("2026-12-23 demo "):
-            raise RuntimeError(f"Expected change_reference to advance for demo, got: {obj_5a.get('change_reference')}")
+        obj_6a = json.loads(ip.read_text(encoding="utf-8"))
+        if obj_6a.get("review_date") != "2026-12-23":
+            raise RuntimeError(f"Expected review_date to advance to 2026-12-23, got: {obj_6a.get('review_date')}")
+        if not str(obj_6a.get("change_reference", "")).startswith("2026-12-23 demo "):
+            raise RuntimeError(f"Expected change_reference to advance for demo, got: {obj_6a.get('change_reference')}")
 
-        # 5b. Same-day change_reference must be preserved (strict <, never overwrite same-day)
+        # 6b. Same-day change_reference must be preserved (strict <, never overwrite same-day)
         same_day_ref = "2026-12-23 other-game manual note"
         ip.write_text(json.dumps({
             "review_date": "2026-12-23",
@@ -472,11 +505,11 @@ def self_test():
             "integrations": [{"id": "nitropay-stub", "enabled": True, "include": ["demo/index.html"]}],
         }, indent=2) + "\n", encoding="utf-8")
         sync_registries(root, m_ok, check=False)
-        obj_5b = json.loads(ip.read_text(encoding="utf-8"))
-        if obj_5b.get("change_reference") != same_day_ref:
-            raise RuntimeError(f"Same-day change_reference was overwritten: {obj_5b.get('change_reference')}")
+        obj_6b = json.loads(ip.read_text(encoding="utf-8"))
+        if obj_6b.get("change_reference") != same_day_ref:
+            raise RuntimeError(f"Same-day change_reference was overwritten: {obj_6b.get('change_reference')}")
 
-        # 5c. Future review_date & change_reference must never roll back
+        # 6c. Future review_date & change_reference must never roll back
         future_ref = "2026-12-30 future-section note"
         ip.write_text(json.dumps({
             "review_date": "2026-12-30",
@@ -484,11 +517,11 @@ def self_test():
             "integrations": [{"id": "nitropay-stub", "enabled": True, "include": ["demo/index.html"]}],
         }, indent=2) + "\n", encoding="utf-8")
         sync_registries(root, m_ok, check=False)
-        obj_5c = json.loads(ip.read_text(encoding="utf-8"))
-        if obj_5c.get("review_date") != "2026-12-30" or obj_5c.get("change_reference") != future_ref:
-            raise RuntimeError(f"Future audit metadata rolled back: {obj_5c}")
+        obj_6c = json.loads(ip.read_text(encoding="utf-8"))
+        if obj_6c.get("review_date") != "2026-12-30" or obj_6c.get("change_reference") != future_ref:
+            raise RuntimeError(f"Future audit metadata rolled back: {obj_6c}")
 
-        # 5d. No include changes must leave older audit metadata byte-identical (prevents empty-change full CI fallback)
+        # 6d. No include changes must leave older audit metadata byte-identical (prevents empty-change full CI fallback)
         all_ordinary = [
             "demo/index.html",
             "demo/guide-a/index.html",
@@ -506,8 +539,7 @@ def self_test():
             raise RuntimeError(f"Expected 0 diffs on already-synced integrations, got: {noop_diffs}")
         if ip.read_text(encoding="utf-8") != noop_seed:
             raise RuntimeError("No-op integration sync must not touch review_date or change_reference")
-
-        # 6. Duplicate top-nav label detection & nav_label override (v3.111)
+        # 7. Duplicate top-nav label detection & nav_label override (v3.111)
         m_dup = dict(m, nav=["guide-a", "guide-b"])
         dup_probs = nav_problems(m_dup)
         if not any('duplicate top-nav label "Guides"' in x for x in dup_probs):
@@ -520,7 +552,7 @@ def self_test():
             raise RuntimeError(f"Unexpected nav_problems with nav_label override: {nav_problems(m_fixed)}")
         if ">Guide B<" not in nav_html(m_fixed, "guide-b"):
             raise RuntimeError("nav_label override not rendered in nav_html")
-    print("PASS: register_page.py --self-test (default isolation, --sync-dates monotonic forward sync, order/CRLF preservation, no rollback, JSON-LD order idempotency, guarded audit metadata sync, duplicate top-nav label guard)")
+    print("PASS: register_page.py --self-test (default isolation, --sync-dates monotonic forward sync, order/CRLF preservation, no rollback, JSON-LD order idempotency, disabled/unknown integration guard, guarded audit metadata sync, duplicate top-nav label guard)")
 
 
 def main():
@@ -560,7 +592,7 @@ def main():
         n = sum(1 for o, t in texts.items() if o != s and f'href="{url(m, s)}' in t)
         if n < 2:
             diffs.append(f"orphan risk: {url(m, s)} has {n} inbound links from the section")
-    warn = ("orphan", "page not", "manifest row", "footer:", "nav:")
+    warn = ("orphan", "page not", "manifest row", "footer:", "nav:", "integration disabled", "integration unknown")
     for d in diffs:
         print(("WARN  " if d.startswith(warn) else "DIFF  " if check else "FIXED ") + d)
     hard = [d for d in diffs if d.startswith(warn)]
