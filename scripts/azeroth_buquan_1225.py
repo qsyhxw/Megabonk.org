@@ -180,7 +180,109 @@ def apply_buquan_1225(pages):
                 saves_section,
             ]
 
-    expected = {'mobile/'}
+        elif slug == 'onyxia/':
+            seen.add(slug)
+            orig_answer_refs = _keep_refs(d['answer'])
+            d['answer'] = (
+                'Survive the 5-minute whelp prelude, hide behind a <strong>Lava Rock</strong> for <strong>Deep Breath</strong>, '
+                'and split onto separate towers for <strong>Broodmother’s Reckoning</strong> (5 players for <em>Five Is a Crowd</em>). '
+                'Onyxia’s Lair spans <strong>11 tiers</strong> paying <strong>100 to 500 Echoes of the Vanquished</strong> per clear (Normal through Heroic IX and zero-revive <strong>Oblivion</strong>); '
+                'your first Normal win awards the account-wide <strong>Shroud of the Fallen Broodmother</strong> (Rank 0), which takes <strong>51,700 total Echoes</strong> across Ranks 1–10 in Armory → Raid Reliquary.'
+                + orig_answer_refs
+            )
+            d['review_note'] = 'Updated 25 December 2026 · Patch 0.148.0'
+
+            mech_part = next(p for p in d['parts'] if p[0] == 'mechanics')
+            ach_part = next(p for p in d['parts'] if p[0] == 'achievements')
+            prep_part = next(p for p in d['parts'] if p[0] == 'prep')
+
+            diff_part = (
+                'difficulties',
+                'All 11 raid tiers: Normal, Heroic I–IX & Oblivion Echoes (Patch 0.148.0)',
+                para(
+                    'Unlike standard zones (which stop at Heroic V and unlock Hyper Mode), Onyxia’s Lair uses an 11-tier account-wide raid ladder with <strong>no Hyper Mode</strong>. '
+                    'Clearing any tier on any class unlocks the next tier for your whole account, and <strong>Onyxia’s warning timers never shorten</strong> across Heroic levels:'
+                ) + table(
+                    ['Raid tier', 'Echoes payout', 'Runs for 51,700 (Rank 10)', 'Brood, boss & revive rules (v0.148.0)'],
+                    [
+                        ['<strong style="white-space:nowrap">Normal</strong>', '100 Echoes', '517 runs', 'Base encounter; first clear awards Rank 0 Shroud of the Fallen Broodmother and unlocks Heroic I account-wide.'],
+                        ['<strong style="white-space:nowrap">Heroic I</strong>', '120 Echoes', '431 runs', 'Brood swarms grow thicker (+8% step) and hit harder; co-op requires all members unlocked.'],
+                        ['<strong style="white-space:nowrap">Heroic II</strong>', '135 Echoes', '383 runs', 'Higher swarm density and damage; Onyxia keeps standard telegraph timers.'],
+                        ['<strong style="white-space:nowrap">Heroic III</strong>', '155 Echoes', '334 runs', 'Unlocks <em>Alone Against the Brood</em> (solo) and <em>Many Whelps! Handle It!</em> (10,000 whelps).'],
+                        ['<strong style="white-space:nowrap">Heroic IV</strong>', '175 Echoes', '296 runs', 'Swarm scaling steps up (+16% tier); higher Echoes per clear.'],
+                        ['<strong style="white-space:nowrap">Heroic V</strong>', '200 Echoes', '259 runs', 'Best mid-progression Echoes farm (2× Normal payout); unlocks no-death party milestone.'],
+                        ['<strong style="white-space:nowrap">Heroic VI</strong>', '225 Echoes', '230 runs', 'Onyxia gains additional health/damage (+20% HP / +8% dmg tier) and thicker swarms (+24%).'],
+                        ['<strong style="white-space:nowrap">Heroic VII</strong>', '250 Echoes', '207 runs', 'Strong defensive races (Dwarf, Undead, Night Elf) start paying off heavily.'],
+                        ['<strong style="white-space:nowrap">Heroic VIII</strong>', '275 Echoes', '188 runs', 'High brood density (+32% with +25% enemy walk speed, never faster enemy attacks).'],
+                        ['<strong style="white-space:nowrap">Heroic IX</strong>', '300 Echoes', '173 runs', 'Highest Heroic tier (+40% Onyxia HP / +18% dmg tier); clearing unlocks <strong>Oblivion</strong> account-wide.'],
+                        ['<strong style="white-space:nowrap">Oblivion</strong>', '<strong>500 Echoes</strong>', '<strong>104 runs</strong>', 'Single-attempt 4-stage gauntlet: 5:00 whelps → <strong>Emberstrife</strong> → <strong>Judgment of the Black Flight</strong> → <strong>Onyxia</strong>. <strong>Zero revives</strong> and every telegraphed attack executes.'],
+                    ]
+                )
+            )
+
+            shroud_part = (
+                'shroud',
+                'Shroud of the Fallen Broodmother (Ranks 0–10) & exact Echoes costs',
+                para(
+                    'Spend <strong>Echoes of the Vanquished</strong> in <strong>Armory → Raid Reliquary</strong> between runs to upgrade your account-wide cloak across all 9 classes. '
+                    'Each rank’s stats replace the previous rank rather than stacking, and applying a cosmetic cloak illusion in the Reliquary keeps full Shroud stats:'
+                ) + table(
+                    ['Shroud rank', 'Upgrade cost', 'Cumulative Echoes', 'Milestone / passive unlocked (v0.148.0)'],
+                    [
+                        ['<strong>Rank 0</strong>', 'Free (Normal win)', '0', 'Awarded on your first Normal Onyxia clear; wear or unequip account-wide in Raid Reliquary.'],
+                        ['<strong>Rank 1</strong>', '500 Echoes', '500', 'First Echoes stat upgrade (5 Normal runs or 3 Heroic V runs).'],
+                        ['<strong>Rank 2</strong>', '800 Echoes', '1,300', '<em>Blackscale Binding</em> milestone; core early stat jump.'],
+                        ['<strong>Rank 3</strong>', '1,200 Echoes', '2,500', '<em>Broodfire Awakened</em>: unlocks <strong>Broodfire</strong> (critical hits splash fire damage onto nearby enemies).'],
+                        ['<strong>Rank 4</strong>', '1,800 Echoes', '4,300', 'Intermediate stat upgrade toward Blackscale Heart.'],
+                        ['<strong>Rank 5</strong>', '2,600 Echoes', '6,900', '<em>Heart of Blackscale</em>: unlocks <strong>Blackscale Heart</strong> (taking a hit ≥20% Max HP wraps you in a shield).'],
+                        ['<strong>Rank 6</strong>', '3,800 Echoes', '10,700', 'Mid-late stat jump (36 Heroic IX clears from Rank 0).'],
+                        ['<strong>Rank 7</strong>', '5,500 Echoes', '16,200', 'High-tier stat upgrade preparing for Tyrant’s Brand.'],
+                        ['<strong>Rank 8</strong>', '8,000 Echoes', '24,200', '<em>Marked by a Tyrant</em>: unlocks <strong>Tyrant’s Brand</strong> (brands enemies so they take increased damage from your attacks).'],
+                        ['<strong>Rank 9</strong>', '11,000 Echoes', '35,200', '<em>The Sovereign’s Mantle</em>: unlocks <strong>Sovereign of the Black Brood</strong> (sustained brands erupt for stored bonus damage).'],
+                        ['<strong>Rank 10</strong>', '<strong>16,500 Echoes</strong>', '<strong>51,700</strong>', '<em>The Broodmother Reborn</em>: maximum Shroud rank and final Raid Reliquary milestone.'],
+                    ]
+                ) + para(
+                    '<strong>Fastest upgrade breakpoints:</strong> farm <strong>Heroic V</strong> (200 Echoes/run) to reach <strong>Rank 3 Broodfire</strong> (13 runs) and <strong>Rank 5 Blackscale Heart</strong> (35 runs) safely, '
+                    'then move up to <strong>Heroic IX</strong> (300 Echoes/run) or <strong>Oblivion</strong> (500 Echoes/run) for Ranks 8–10. '
+                    'The Raid Reliquary also sells cosmetic mini-boss companions (<em>Mini Ragnaros, Mini Hakkar, Mini Kel’Thuzad, Mini Ouro, Mini Thaddius</em>) and cloak looks—note that Reliquary companions only follow you and <strong>do not fetch coins or XP wisps</strong> like Rewards companions (' + a('achievements-rewards/#companions', 'compare companion perks') + ').'
+                )
+            )
+
+            solo_builds_part = (
+                'solo-builds',
+                'Best solo & Oblivion class setups for Onyxia’s Lair',
+                para(
+                    'Because Onyxia’s Lair combines a 5-minute dense whelp prelude with heavy single-target boss phases—and <strong>Oblivion disables revives and executes on every telegraph</strong>—bring both reliable AoE clear and steady boss DPS while moving:'
+                ) + table(
+                    ['Class &amp; spec', 'Why it clears Onyxia solo / Oblivion', 'Key build link'],
+                    [
+                        ['<strong>Warlock (Affliction / Demonology 31-pt)</strong>', 'Continuous DoT pressure (Corruption + Drain/pet utility) keeps damage ticking while you dodge Deep Breath, Shattered Earth, and Double Extinction.', a('builds/warlock/', 'Open 31-pt setup')],
+                        ['<strong>Warrior (Fury)</strong>', 'Top sustained single-target boss scaling with strong armor/health cushion for Heroic VI–IX prelude swarms and fast Emberstrife/Onyxia phases.', a('builds/warrior/', 'Open Fury setup')],
+                        ['<strong>Paladin (Protection / Retribution)</strong>', 'Highest defensive margin for first Normal–Heroic V clears and Rank 0–5 Shroud farming thanks to shields, self-healing, and aura durability.', a('builds/paladin/', 'Open defensive setup')],
+                        ['<strong>Mage (Fire / Frost)</strong>', 'Rapid 5:00 prelude whelp clearing with strong burst windows during boss openings; pair with movement speed and defensive race traits on Oblivion.', a('builds/mage/', 'Open skill priorities')],
+                        ['<strong>Hunter (Marksmanship / Beast Mastery)</strong>', 'Safe ranged uptime lets you watch Lava Rock pillars, towers, and safe circles from max camera distance without melee positioning risk.', a('builds/hunter/', 'Open ranged setup')],
+                    ]
+                ) + para(
+                    'Need to compare all 9 classes before pushing Heroic IX or Oblivion? Check our ' + a('tier-list/', 'Patch 0.148.0 9-class Tier List') + ' and ' + a('build-planner/', '51-point Build Planner') + '.'
+                )
+            )
+
+            faq_part = (
+                'faq',
+                'FAQ',
+                '<div class="faq-list">'
+                '<details><summary>How many Echoes does Shroud of the Fallen Broodmother Rank 10 cost in total?</summary>'
+                '<p>Upgrading Shroud of the Fallen Broodmother from Rank 0 (free on your first Normal Onyxia clear) to Rank 10 costs 51,700 Echoes of the Vanquished in total: 500, 800, 1,200, 1,800, 2,600, 3,800, 5,500, 8,000, 11,000, and 16,500 Echoes across Ranks 1–10. That equals 173 Heroic IX clears (300 Echoes each) or 104 Oblivion clears (500 Echoes each).</p></details>'
+                '<details><summary>How do you unlock Oblivion difficulty in Azeroth Survivors?</summary>'
+                '<p>Beat Onyxia’s Lair on Heroic IX with any class to unlock Oblivion across your entire account. Oblivion runs a single-attempt four-stage gauntlet (5:00 whelp prelude, Emberstrife, Judgment of the Black Flight, and Onyxia) with revives disabled and lethal telegraphed attacks, paying 500 Echoes per clear.</p></details>'
+                '<details><summary>Which class is best for solo Onyxia’s Lair in Patch 0.148.0?</summary>'
+                '<p>For first Normal through Heroic V clears, Paladin offers the safest sustain and Warrior (Fury) brings top boss scaling. For Heroic IX and solo Oblivion runs where dodging telegraphs matters most, Warlock (Affliction or 31-point Demonology) and Hunter maintain steady damage while moving behind Lava Rocks and into safe circles.</p></details>'
+                '</div>'
+            )
+
+            d['parts'] = [mech_part, diff_part, shroud_part, solo_builds_part, ach_part, prep_part, faq_part]
+
+    expected = {'mobile/', 'onyxia/'}
     missing = expected - seen
     if missing:
         raise RuntimeError(f'azeroth_buquan_1225: missed target pages: {sorted(missing)}')
