@@ -1,7 +1,8 @@
-"""Build the Doomsday: Last Survivors game hub, 6 guide pages, trust pages, and 404 on Megabonk.org.
+"""Build the Doomsday: Last Survivors game hub, 10 guide pages, trust pages, and 404 on Megabonk.org.
 
 Single source of truth (zero third-party dependencies, Python stdlib only):
-- Heroes, squad pairings, beasts, chips, HQ 1-25, platforms: data/doomsday-last-survivors-data.json
+- Heroes, squad pairings, beasts, chips, equipment, alloy costs, events, Top Commander, VIP, HQ 1-25, platforms:
+  data/doomsday-last-survivors-data.json
 - Dual-clock gift codes: data/doomsday-last-survivors-codes.json
 - Page manifest: data/doomsday-last-survivors-pages.json (synced via scripts/register_page.py)
 - Public contact: config/site-contact.json
@@ -224,7 +225,7 @@ def discovery_summary(data, codes_state):
         code_part = "0 active gift codes on record"
     return (
         f"Version {patch} guide: {code_part}, {n_heroes} heroes, "
-        f"{n_pairs} squad pairs, {n_beasts} Beasts & Rank 0-5 Chips, and HQ 1-25 costs."
+        f"{n_pairs} squad pairs, {n_beasts} Beasts & Chips, Equipment costs, Events, HQ 1-25 & Migration."
     )
 
 
@@ -234,10 +235,13 @@ def build_home(data, codes_state):
     n_beasts = len(data["beasts"])
     n_chips = len(data["beast_chips"])
     n_hq = len(data["hq_levels"])
+    n_equip = len(data["commander_equipment"])
+    n_events = len(data["events"])
     n_active = len(codes_state["active"])
     n_disputed = codes_state.get("disputed_count", 0)
     patch = data["patch"]
     as_of = codes_state["as_of_date"]
+    guide_updated = data["updated"]
     tier_order = ("S", "A", "B", "C")
     tier_labels = "/".join(t for t in tier_order if any(h["tier"] == t for h in data["heroes"]))
 
@@ -295,7 +299,7 @@ def build_home(data, codes_state):
             f'and IGG web Exchange Center steps.'
         )
 
-    # Featured 2 + Tactical 4 asymmetric command deck
+    # Featured 2 + Tactical 8 symmetric 4x2 command deck
     featured_cards = [
         (
             f"{BASE}codes/",
@@ -317,15 +321,29 @@ def build_home(data, codes_state):
             f"{BASE}hero-combinations/",
             "/assets/doomsday-last-survivors/icons/heroes/felix.webp",
             f"Best Hero Pairs ({n_pairs} Duos)",
-            f"{n_pairs} Primary + Assistant marches with Red/Yellow/Blue talent routes for Field, Rally, Garrison, and F2P.",
+            f"{n_pairs} Primary + Assistant marches with Red/Yellow/Blue talent routes and Troop x Beast element matching.",
             "View pairings ->",
         ),
         (
             f"{BASE}beasts/",
             "/assets/doomsday-last-survivors/icons/beasts/biochemical-beasts-blaze-sabretooth.webp",
             f"Beasts & Chips ({n_beasts} Beasts)",
-            f"Fire/Water/Grass/Physical rankings across {n_beasts} beasts, 70% Support inheritance, and {n_chips}-row Rank 0-5 Beast Chips stats.",
+            f"Fire/Water/Grass/Physical rankings across {n_beasts} beasts, 70% Support inheritance, and {n_chips}-row Rank 0-5 Chips stats.",
             "Open beast DB ->",
+        ),
+        (
+            f"{BASE}equipment-and-armaments/",
+            "/assets/doomsday-last-survivors/icons/equipment/vanguard-helmet.webp",
+            f"Equipment & Armaments ({n_equip})",
+            "Commander Helmet 18-grade stats, Squad Equipment Enhanced Alloy Lv 1-20 costs (27,850 total), Secret Armory & Honing.",
+            "Check gear costs ->",
+        ),
+        (
+            f"{BASE}events/",
+            "/assets/doomsday-last-survivors/icons/events/top-commander.webp",
+            f"Events & Top Commander ({n_events})",
+            "All 9 Top Commander timed challenge point totals plus Archipelago Raid, Pompeii, Water War, and Antpede strategies.",
+            "Plan event points ->",
         ),
         (
             f"{BASE}hq-upgrade-requirements/",
@@ -335,10 +353,24 @@ def build_home(data, codes_state):
             "Plan HQ upgrades ->",
         ),
         (
+            f"{BASE}beginners-guide/",
+            "/assets/doomsday-last-survivors/icons/heroes/charlie.webp",
+            "Beginners, VIP 13 & Farms",
+            "First-week checklist, VIP 10-15 daily Legendary fragment thresholds, Alliance rules, Farm Accounts & Z-Virus tips.",
+            "Start efficiently ->",
+        ),
+        (
+            f"{BASE}migration/",
+            "/assets/doomsday-last-survivors/icons/ui/leader-talents.webp",
+            "Server Migration & Visas",
+            "In-game 9-rule Immigration checklist, Might visa tiers, 150-day region age rule, warehouse cap, and 30-day cooldown.",
+            "Check migration rules ->",
+        ),
+        (
             f"{BASE}download-and-mods/",
             "/assets/doomsday-last-survivors/icons/beasts/biochemical-beasts-tier-13-max.webp",
             "PC Download & Mod Safety",
-            "Steam vs Windows PC client vs mobile platform comparison plus why server-side checks make Mod APKs unsafe.",
+            "Steam vs Windows PC client vs mobile comparison, iPad/mobile crash fixes, and why Mod APKs are unsafe.",
             "Check platforms ->",
         ),
     ]
@@ -358,7 +390,6 @@ def build_home(data, codes_state):
     featured_html = "".join(render_card(c, featured=True) for c in featured_cards)
     tactical_html = "".join(render_card(c, featured=False) for c in tactical_cards)
 
-    # Top S-tier snapshot by troop
     def top_list(troop):
         picks = [h for h in data["heroes"] if h["troop"] == troop][:4]
         return "".join(
@@ -390,7 +421,7 @@ def build_home(data, codes_state):
         ),
         (
             "How do you change servers or regions in Doomsday: Last Survivors?",
-            "Server migration requires Immigration Visas and meeting target region power/age rules on the Region Map; new accounts can also start a fresh commander in a newly opened region via Settings -> Character Management.",
+            "Moving an existing shelter requires Immigration Orders based on your Might, idle queues, zero wounded hospital troops, leaving your alliance, and staying within Warehouse resource caps, followed by a 30-day cooldown; new players can also start fresh in a new region via Settings -> Character Management.",
         ),
     ]
 
@@ -400,9 +431,9 @@ def build_home(data, codes_state):
         f'<div class="dls-horizon-bg"><img src="/assets/doomsday-last-survivors/promo/hero-dls-1280.webp" width="{hero_w}" height="{hero_h}" loading="eager" alt="Doomsday: Last Survivors Dune Part 3 crossover key artwork showing survivors in a desert wasteland"></div>'
         f'<div class="dls-horizon-inner">'
         f'<div>'
-        f'<div class="dls-status-strip"><span class="dls-pill">Unofficial Guide</span><span>PC (Steam / Windows) · Android · iOS · Free</span><span>v{escape(patch)}</span><span class="dls-date">Updated {escape(as_of)}</span></div>'
+        f'<div class="dls-status-strip"><span class="dls-pill">Unofficial Guide</span><span>PC (Steam / Windows) · Android · iOS · Free</span><span>v{escape(patch)}</span><span class="dls-date">Updated {escape(guide_updated)}</span></div>'
         f'<h1>Doomsday: Last Survivors Guide &amp; Wiki</h1>'
-        f'<p class="dls-sub">Community-tracked December 2026 gift codes with web &amp; in-game redemption, {n_heroes}-hero tier list ({escape(tier_labels)}), {n_pairs} squad combinations, {n_beasts} Biochemical Beasts &amp; Rank 0-5 Chips, HQ 1-{n_hq} planner, and official PC &amp; Mod APK safety checks.</p>'
+        f'<p class="dls-sub">Community-tracked December 2026 gift codes, {n_heroes}-hero tier list ({escape(tier_labels)}), {n_pairs} squad pairs, {n_beasts} Biochemical Beasts &amp; Chips, Equipment &amp; Armaments costs, Top Commander &amp; War Events, HQ 1-{n_hq}, Beginners/VIP 13, and Migration rules.</p>'
         f'<div class="dls-cta-row">'
         f'<a class="dls-btn-primary" href="{BASE}codes/">{escape(cta_codes)}</a>'
         f'<a class="dls-btn-secondary" href="{BASE}tier-list/">Hero Tier List ({n_heroes})</a>'
@@ -436,15 +467,15 @@ def build_home(data, codes_state):
         f'<section id="updates" class="section-block">'
         f'<h2>Latest Guide Updates</h2>'
         f'<ul class="dls-updates-list">'
-        f'<li><span class="u-date">{escape(as_of)}</span><a href="{BASE}codes/">Gift Codes</a> — {codes_update_text}</li>'
-        f'<li><span class="u-date">{escape(as_of)}</span><a href="{BASE}tier-list/">Hero Tier List</a> — Cross-checked troop classes for all {n_heroes} ranked heroes ({escape(tier_labels)}) in v{escape(patch)} and {n_pairs} squad pairs.</li>'
-        f'<li><span class="u-date">{escape(as_of)}</span><a href="{BASE}beasts/">Beasts &amp; Chips</a> — Added {n_beasts} Biochemical Beasts, Fire-Grass-Water +5% additive loop, and full {n_chips}-row Rank 0-5 Beast Chips stats.</li>'
-        f'<li><span class="u-date">{escape(as_of)}</span><a href="{BASE}hq-upgrade-requirements/">HQ 1-{n_hq} &amp; T6</a> — Complete building prerequisite table, queue unlock milestones, and T6 Research Lab 25 checklist.</li>'
+        f'<li><span class="u-date">{escape(guide_updated)}</span><a href="{BASE}equipment-and-armaments/">Equipment &amp; Armaments</a> — Added 18-grade Commander Helmet table, Enhanced Alloy Lv 1-20 costs (27,850 total), and Honing strategy.</li>'
+        f'<li><span class="u-date">{escape(guide_updated)}</span><a href="{BASE}events/">Events &amp; Top Commander</a> — Added {n_events} core war/growth modes and all 9 timed Top Commander challenge point thresholds.</li>'
+        f'<li><span class="u-date">{escape(guide_updated)}</span><a href="{BASE}beginners-guide/">Beginners &amp; VIP 13</a> + <a href="{BASE}migration/">Migration</a> — Added first-week F2P roadmap, VIP 10-15 daily shards, Farm Accounts, and 9-rule Immigration checklist.</li>'
+        f'<li><span class="u-date">{escape(guide_updated)}</span><a href="{BASE}tier-list/">Hero Roster ({n_heroes})</a> &amp; <a href="{BASE}codes/">Gift Codes</a> — Expanded to {n_heroes} heroes and {n_pairs} pairs; {codes_update_text}</li>'
         f'</ul>'
         f'</section>'
         f'<section id="overview" class="section-block prose-narrow">'
         f'<h2>About Doomsday: Last Survivors</h2>'
-        f'<p>Developed and published by IGG SINGAPORE PTE. LTD., <strong>Doomsday: Last Survivors</strong> blends real-time squad tower defense, shelter base-building, and alliance-scale world map strategy. Players specialize in Infantry, Rider, or Ranged marches backed by Biochemical Beasts and commander equipment across Windows PC, Android, and iOS. Official downloads and live announcements are hosted on the {ext(data["official_links"]["site"], "official Doomsday: Last Survivors website")} and {ext(data["official_links"]["steam"], "Steam store page")}.</p>'
+        f'<p>Developed and published by IGG SINGAPORE PTE. LTD., <strong>Doomsday: Last Survivors</strong> blends real-time squad tower defense, shelter base-building, and alliance-scale world map strategy. Players specialize in Infantry, Rider, or Ranged marches backed by Biochemical Beasts, Commander Equipment, and Armaments across Windows PC, Android, and iOS. Official downloads and live announcements are hosted on the {ext(data["official_links"]["site"], "official Doomsday: Last Survivors website")} and {ext(data["official_links"]["steam"], "Steam store page")}.</p>'
         f'</section>'
         f'{faq_section(faq_items)}'
         f'</div></main>'
@@ -453,7 +484,7 @@ def build_home(data, codes_state):
         f"{n_active} tracked codes" + (f" ({n_disputed} disputed)" if n_disputed else "")
         if n_active else "0 active codes on record"
     )
-    desc = f"Doomsday: Last Survivors v{patch} guide: {code_desc_part}, {n_heroes}-hero tier list ({tier_labels}), {n_pairs} pairs, {n_beasts} Beasts & Chips, HQ 1-{n_hq}, and PC safety."
+    desc = f"Doomsday: Last Survivors v{patch} guide: {code_desc_part}, {n_heroes}-hero tier list ({tier_labels}), {n_pairs} pairs, {n_beasts} Beasts, Equipment, Events & HQ 1-{n_hq}."
     return shell(BASE, "Doomsday: Last Survivors Guide & Wiki: Codes & Tier List", desc, main_html, "/assets/doomsday-last-survivors/promo/hero-dls-800.webp", fmt="hub", home=True), faq_items
 
 
@@ -564,7 +595,7 @@ def build_codes(data, codes_state):
         f'</section>'
         f'<section id="new-codes" class="section-block prose-narrow">'
         f'<h2>Where New Codes Are Posted</h2>'
-        f'<p>IGG releases fresh gift codes during major IP collaborations (such as Dune: Part 3 and Fairy Tail), World Championship livestreams, holiday festivals, and major version milestones. Bookmark this page or check the official Discord announcements and the {ext(data["official_links"]["site"], "official Doomsday: Last Survivors portal")} when a new patch drops. Pair your free speedups with our <a href="{BASE}hq-upgrade-requirements/">HQ 1-25 upgrade planner</a> and <a href="{BASE}tier-list/">Hero Tier List</a> so you never spend resources on low-scaling heroes.</p>'
+        f'<p>IGG releases fresh gift codes during major IP collaborations (such as Dune: Part 3 and Fairy Tail), World Championship livestreams, holiday festivals, and major version milestones. Bookmark this page or check the official Discord announcements and the {ext(data["official_links"]["site"], "official Doomsday: Last Survivors portal")} when a new patch drops. Pair your free speedups with our <a href="{BASE}events/">Top Commander hoarding schedule</a>, <a href="{BASE}beginners-guide/">Beginners &amp; VIP 13 guide</a>, and <a href="{BASE}tier-list/">Hero Tier List</a>.</p>'
         f'</section>'
         f'{faq_section(faq_items)}'
         f'<section class="related-guides"></section>'
@@ -626,7 +657,7 @@ def build_tier_list(data):
     faq_items = [
         (
             "Who are the best S-tier heroes in Doomsday: Last Survivors v1.64.0?",
-            "Sophie, Charon, Julia, and Ethan headline Ranged squads; Eren Yeager, Felix, and Daryl dominate Rider open-field and rally fights; Cassius, Marco & Eri, and Sakura anchor Infantry marches, with Claude Le Blanc leading mixed-troop support.",
+            "Sophie, Charon, Julia, and Ethan headline Ranged squads; Eren Yeager, Felix, Chasey, and Daryl dominate Rider open-field and rally fights; Cassius, Marco & Eri, and Sakura anchor Infantry marches, with Claude Le Blanc leading mixed-troop support.",
         ),
         (
             "Why do some hero troop types here differ from older guides?",
@@ -634,10 +665,10 @@ def build_tier_list(data):
         ),
         (
             "Which heroes should F2P players build first?",
-            "Start with Charlie (Infantry Garrison/Field), Park Dong-wook and Catherine Calamity (Rider PvE/Field), and Louis (accessible Ranged Legendary). Save all universal Legendary fragments until you commit to one primary late-game troop type.",
+            "Start with Charlie (Infantry Garrison/Field), Park Dong-wook and Catherine Calamity (Rider PvE/Field), Peggy and Jaden (Z-Virus Adventure PvE), and Louis (accessible Ranged Legendary). Save all universal Legendary fragments until you commit to one primary late-game troop type.",
         ),
         (
-            "Should I invest in gathering heroes like Maxine Wincott or Alexander Sokolov?",
+            "Should I invest in gathering heroes like Maxine Wincott, Xia, or Alexander Sokolov?",
             "Level them using free EXP manuals and Elite badges to unlock gathering speed passives, but never spend universal Legendary combat fragments on gathering specialists.",
         ),
     ]
@@ -648,13 +679,13 @@ def build_tier_list(data):
         f'<div class="page-head"><h1>Doomsday: Last Survivors Hero Tier List (v{escape(patch)})</h1>'
         f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · Community-Reported Rankings</span><span>Ranked for Open-Field PvP, Rallies &amp; Garrison</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
         f'<div class="answer-box">'
-        f'<p><strong>v{escape(patch)} Meta Snapshot ({n_heroes} heroes):</strong> Focus universal Legendary fragments on <strong>one troop class</strong> first (Infantry, Rider, or Ranged). Tap any portrait below or filter the full table directly.</p>'
+        f'<p><strong>v{escape(patch)} Meta Snapshot ({n_heroes} heroes):</strong> Focus universal Legendary fragments on <strong>one troop class</strong> first (Infantry, Rider, or Ranged). Tap any portrait below or filter the full {n_heroes}-hero table directly.</p>'
         f'</div>'
         f'{tier_grid_html}'
         f'<section id="roster-table" class="section-block" data-filter-root="hero-table">'
         f'<h2>Searchable Hero Tier Database ({n_heroes} Heroes)</h2>'
         f'<div class="filter-bar">'
-        f'<div class="filter-field"><label for="hero-q">Search Hero or Talent</label><input id="hero-q" type="search" placeholder="e.g. Felix, Garrison, Skills..." data-filter-search></div>'
+        f'<div class="filter-field"><label for="hero-q">Search Hero or Talent</label><input id="hero-q" type="search" placeholder="e.g. Felix, Chasey, Garrison..." data-filter-search></div>'
         f'<div class="filter-field"><label for="hero-troop">Troop Type</label><select id="hero-troop" data-filter-key="troop"><option value="all">All Troops ({n_heroes})</option><option value="Infantry">Infantry</option><option value="Rider">Rider</option><option value="Ranged">Ranged</option><option value="Leader">Leader (Mixed)</option><option value="Overall">Overall / Gather</option></select></div>'
         f'<div class="filter-field"><label for="hero-tier">Tier</label><select id="hero-tier" data-filter-key="tier"><option value="all">All Tiers</option><option value="S">S Tier</option><option value="A">A Tier</option><option value="B">B Tier</option><option value="C">C Tier</option></select></div>'
         f'<div class="filter-field"><label for="hero-role">Combat Role</label><select id="hero-role" data-filter-key="role"><option value="all">All Roles</option><option value="Field">Open-Field</option><option value="Rally">Rally</option><option value="Garrison">Garrison</option><option value="Support">Support</option><option value="Zombie Hunter">Zombie Hunter</option><option value="Gathering">Gathering</option></select></div>'
@@ -668,15 +699,15 @@ def build_tier_list(data):
         f'<section id="goals" class="section-block">'
         f'<h2>Best Heroes by Goal</h2>'
         f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Player Goal</th><th>Best Picks</th><th>Why They Win</th><th>Trade-Off</th></tr></thead><tbody>'
-        f'<tr><td><strong>Open-Field PvP</strong></td><td>Felix, Eren Yeager, Sophie, Marco &amp; Eri</td><td>High sustained skill cycles and superior trade ratios in multi-march brawls.</td><td>High Legendary fragment cost; requires matching <a href="{BASE}beasts/">Biochemical Beasts</a>.</td></tr>'
+        f'<tr><td><strong>Open-Field PvP</strong></td><td>Felix, Chasey, Eren Yeager, Sophie, Marco &amp; Eri</td><td>High sustained skill cycles and superior trade ratios in multi-march brawls.</td><td>High Legendary fragment cost; requires matching <a href="{BASE}beasts/">Biochemical Beasts</a> and <a href="{BASE}equipment-and-armaments/">Armaments</a>.</td></tr>'
         f'<tr><td><strong>Alliance Rallies</strong></td><td>Julia + Bard, Sakura + Eddie, Eren + Rubina</td><td>Dedicated Siege/Skills scaling cracks fortified Garrison walls fast.</td><td>Rally leader must match 100% of joining alliance troop types.</td></tr>'
         f'<tr><td><strong>Shelter Garrison</strong></td><td>Cassius + Boyd Warden, Ethan + Nova, Victor Blackwood</td><td>Garrison talent mitigation and counterattack multipliers cut hospital losses.</td><td>Pure wall specialists underperform if sent out to open-field skirmishes.</td></tr>'
-        f'<tr><td><strong>F2P Early Progression</strong></td><td>Charlie, Park Dong-wook, Catherine Calamity, Louis</td><td>Fast awakening via Elite badges and accessible early Legendary events.</td><td>Eventually outscaled by newer late-game S-tier wheel/roulette Legendaries.</td></tr>'
+        f'<tr><td><strong>F2P &amp; Z-Virus PvE</strong></td><td>Charlie, Park Dong-wook, Peggy, Jaden, Louis</td><td>Fast awakening via Elite badges, campaign shards, and accessible early Legendaries.</td><td>Eventually outscaled by newer late-game S-tier wheel/roulette Legendaries; see our <a href="{BASE}beginners-guide/">Beginners &amp; VIP 13 guide</a>.</td></tr>'
         f'</tbody></table></div>'
         f'</section>'
         f'<section id="corrections" class="section-block prose-narrow">'
-        f'<h2>Key Troop-Class Cross-Checks (v{escape(patch)})</h2>'
-        f'<p>Several older English tier lists group heroes under outdated or mismatched troop headings. Before spending universal fragments or crafting commander gear, check each hero\'s Red talent tree: <strong>Ethan</strong>, <strong>Louis</strong>, and <strong>Jack Bronte</strong> lead <em>Ranged Squads</em>; <strong>Rubina</strong> and <strong>Park Dong-wook</strong> lead <em>Rider Squads</em>; <strong>Lee Seung-won</strong> and <strong>Victor Blackwood</strong> sit in the <em>Leader</em> tree; and <strong>Alexander Sokolov</strong> uses <em>Overall / Gather</em>. Note also that legacy hero <strong>Adut</strong> was replaced by <strong>Ammara</strong> and <strong>Edward</strong> by <strong>Gwon Hana</strong> in newer client builds. Once you pick a main class, build your two-hero march with our <a href="{BASE}hero-combinations/">Best Hero Combinations guide</a>.</p>'
+        f'<h2>Key Troop-Class Cross-Checks &amp; Roster Notes (v{escape(patch)})</h2>'
+        f'<p>Several older English tier lists group heroes under outdated or mismatched troop headings. Before spending universal fragments or crafting <a href="{BASE}equipment-and-armaments/">commander gear</a>, verify each hero\'s Red talent tree: <strong>Ethan</strong>, <strong>Louis</strong>, and <strong>Jack Bronte</strong> lead <em>Ranged Squads</em>; <strong>Rubina</strong>, <strong>Chasey</strong>, <strong>Mai Shiranui</strong>, and <strong>Park Dong-wook</strong> lead <em>Rider Squads</em>; <strong>Lee Seung-won</strong>, <strong>Hank Jannowitz</strong>, <strong>Peter Karelin</strong>, and <strong>Victor Blackwood</strong> sit in the <em>Leader</em> tree; and <strong>Alexander Sokolov</strong>, <strong>Peggy</strong>, <strong>Martin</strong>, and <strong>Xia</strong> use <em>Overall</em>. Note also that legacy hero <strong>Adut</strong> was replaced by <strong>Ammara</strong> (Infantry) and <strong>Edward</strong> by <strong>Gwon Hana</strong> (Infantry) in newer client builds, while early story Ranged hero <strong>Norah</strong> serves mainly as a starter bridge rather than a universal-fragment investment. Once you pick a main class, pair two commanders using our <a href="{BASE}hero-combinations/">Best Hero Combinations guide</a>.</p>'
         f'</section>'
         f'{faq_section(faq_items)}'
         f'<section class="related-guides"></section>'
@@ -697,6 +728,7 @@ def build_combinations(data):
         pw, ph = image_dims(c["primary_icon"])
         aw, ah = image_dims(c["assistant_icon"])
         b_tag = '<span class="tag-chip tag-f2p">F2P</span>' if c["budget"] == "F2P" else '<span class="tag-chip tag-leg">Meta</span>'
+        troop_comp = "Mixed / PvE Adventure Squad" if c["troop"] == "Leader" else f'100% {c["troop"]} Troops'
         cards.append(
             f'<article class="loadout" id="pair-{escape(c["id"])}" data-troop="{escape(c["troop"])}" data-mode="{escape(c["mode"])}" data-budget="{escape(c["budget"])}">'
             f'<div class="loadout-head"><h3>{escape(c["title"])}</h3><div><span class="tag-chip">{escape(c["troop"])}</span> <span class="tag-chip">{escape(c["mode"])}</span> {b_tag}</div></div>'
@@ -710,26 +742,26 @@ def build_combinations(data):
             f'<div><strong>Talent Tree Route</strong>{escape(c["talent_path"])}</div>'
             f'<div><strong>Alternative Assistant</strong>{escape(c["alt_assistant"])}</div>'
             f'<div><strong>Recommended Beasts</strong>{escape(c["beast_pair"])}</div>'
-            f'<div><strong>Troop Composition</strong>100% {escape(c["troop"])} Troops</div>'
+            f'<div><strong>Troop Composition</strong>{escape(troop_comp)}</div>'
             f'</div></article>'
         )
 
     faq_items = [
         (
             "Does the Assistant hero's talent tree work in Doomsday: Last Survivors?",
-            "No. Only the Primary (Leader) hero's talent tree and equipped commander armaments apply to the march. The Assistant contributes only their active and passive skills, so always put your highest-level, properly spec'd commander in the Primary slot.",
+            "No. Only the Primary (Leader) hero's talent tree and equipped Armaments apply to the march. The Assistant contributes only their active and passive skills, so always put your highest-level, properly spec'd commander in the Primary slot.",
         ),
         (
             "What is the best Rider pair in Doomsday: Last Survivors right now?",
-            "Felix (Primary) + Daryl (Assistant) is a premier sustained open-field Rider duo, while Eren Yeager + Rubina excels in high-burst rallies and quick strikes.",
+            "Felix (Primary) + Daryl or Chasey (Assistant) dominates open-field Rider skirmishes, while Eren Yeager + Rubina excels in high-burst rallies and quick strikes.",
         ),
         (
-            "What is the best Ranged rally pair?",
-            "Julia (Primary) + Bard (Assistant) remains a gold-standard Ranged rally duo for melting Infantry walls, while Sophie + Charon hits the highest pure open-field DPS ceiling.",
+            "Which Biochemical Beast element matches Infantry, Rider, and Ranged squads?",
+            "Infantry frontline marches pair best with Grass (Gaia Deer / Hurricane Draco) or Physical (Undead Bull / Hammer Pangolin); Riders pair best with Water (Pluto Jellyfish) or Fire (Blaze Sabretooth); Ranged DPS marches pair best with Fire (Blaze Sabretooth + Volcano Rhino).",
         ),
         (
             "Should I mix Infantry, Riders, and Ranged in the same march?",
-            "No. Mixing troop types dilutes your Primary hero's class-specific Red talent tree and passive bonuses. Run 100% pure Infantry, pure Rider, or pure Ranged troops matching your duo.",
+            "No. Mixing troop types dilutes your Primary hero's class-specific Red talent tree, Armament set, and passive bonuses. Run 100% pure Infantry, pure Rider, or pure Ranged troops matching your duo.",
         ),
     ]
 
@@ -740,10 +772,10 @@ def build_combinations(data):
         f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · Community-Reported</span><span>{n_combos} Primary + Assistant Duos</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
         f'<div class="answer-box">'
         f'<p class="lead-kicker">Core Pairing Rule</p>'
-        f'<p>Always place your <strong>highest-level hero with the right Red/Yellow/Blue talent tree in the Primary slot</strong> — the Assistant contributes skills only, not talents. Filter all <strong>{n_combos} meta and F2P pairings</strong> below by troop type, combat mode, or budget.</p>'
+        f'<p>Always place your <strong>highest-level hero with the right Red/Yellow/Blue talent tree in the Primary slot</strong> — the Assistant contributes skills only, not talents or Armaments. Filter all <strong>{n_combos} meta and F2P pairings</strong> below by troop type, combat mode, or budget.</p>'
         f'</div>'
         f'<div class="filter-bar" data-loadout-root>'
-        f'<div class="filter-field"><label for="pair-troop">Troop Type</label><select id="pair-troop" data-loadout-key="troop"><option value="all">All Troops ({n_combos})</option><option value="Infantry">Infantry</option><option value="Rider">Rider</option><option value="Ranged">Ranged</option></select></div>'
+        f'<div class="filter-field"><label for="pair-troop">Troop Type</label><select id="pair-troop" data-loadout-key="troop"><option value="all">All Troops ({n_combos})</option><option value="Infantry">Infantry</option><option value="Rider">Rider</option><option value="Ranged">Ranged</option><option value="Leader">Leader / PvE</option></select></div>'
         f'<div class="filter-field"><label for="pair-mode">Combat Mode</label><select id="pair-mode" data-loadout-key="mode"><option value="all">All Modes</option><option value="Field">Open-Field</option><option value="Rally">Rally</option><option value="Garrison">Garrison</option></select></div>'
         f'<div class="filter-field"><label for="pair-budget">Budget</label><select id="pair-budget" data-loadout-key="budget"><option value="all">Meta + F2P</option><option value="Meta">Meta Endgame</option><option value="F2P">F2P Starter</option></select></div>'
         f'<div class="filter-field"><label>Controls</label><button type="button" class="btn-reset" data-loadout-reset>Reset Filters</button></div>'
@@ -751,7 +783,16 @@ def build_combinations(data):
         f'</div>'
         f'<div class="loadout-grid">{"".join(cards)}</div>'
         f'<p id="loadout-empty" hidden>No pairings match that filter combination. Click Reset Filters to view all {n_combos} duos.</p>'
-        f'{toc_bar([("talent-order", "Talent Tree Rules"), ("stage-plan", "Early to Late Progression"), ("mistakes", "Common Pairing Mistakes"), ("faq", "FAQ")])}'
+        f'{toc_bar([("beast-matrix", "Troop x Beast Element Matrix"), ("talent-order", "Talent Tree Rules"), ("stage-plan", "Early to Late Progression"), ("mistakes", "Common Pairing Mistakes"), ("faq", "FAQ")])}'
+        f'<section id="beast-matrix" class="section-block">'
+        f'<h2>Troop Type x Biochemical Beast Element Quick Match</h2>'
+        f'<p class="prose-narrow">Matching your commander duo with the right <a href="{BASE}beasts/">Biochemical Beast element</a> (Fire, Water, Grass, or Physical) and <a href="{BASE}equipment-and-armaments/">troop-specific Armaments</a> multiplies field and rally trade efficiency:</p>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Commander Class</th><th>Best Beast Element</th><th>Top Leader + Support Beasts</th><th>Core Combat Scaling</th></tr></thead><tbody>'
+        f'<tr><td><strong>Infantry</strong> (Marco &amp; Eri, Cassius, Sakura)</td><td><strong>Grass</strong> or <strong>Physical</strong></td><td>Gaia Deer + Hurricane Draco (Field) / Undead Bull + Hammer Pangolin (Wall/Rally)</td><td>Shielding, Counter retaliation, and neutral-element Garrison stability.</td></tr>'
+        f'<tr><td><strong>Rider</strong> (Felix, Chasey, Daryl, Eren)</td><td><strong>Water</strong> or <strong>Fire</strong></td><td>Pluto Jellyfish + General Crab (Combo) / Blaze Sabretooth + Pluto Jellyfish (Burst)</td><td>Multi-hit Combo chains and CRIT burst during rapid flanking skirmishes.</td></tr>'
+        f'<tr><td><strong>Ranged</strong> (Sophie, Charon, Julia, Ethan)</td><td><strong>Fire</strong> (or <strong>Water</strong> for Wall)</td><td>Blaze Sabretooth + Volcano Rhino or Kirin (DPS) / Pluto Jellyfish + General Crab (Garrison)</td><td>Maximum CRIT &amp; CRIT DMG scaling behind allied Infantry frontlines.</td></tr>'
+        f'</tbody></table></div>'
+        f'</section>'
         f'<section id="talent-order" class="section-block">'
         f'<h2>Talent Tree Priority by Role (Red / Yellow / Blue)</h2>'
         f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Squad Role</th><th>Primary Tree</th><th>Secondary Tree</th><th>Key Nodes to Prioritize</th></tr></thead><tbody>'
@@ -765,9 +806,9 @@ def build_combinations(data):
         f'<section id="stage-plan" class="section-block">'
         f'<h2>Early, Mid, and Endgame Squad Transition</h2>'
         f'<div class="info-grid">'
-        f'<div class="info-card"><h3>1. Early Shelter (HQ 1-16)</h3><p>Awaken Elite heroes like <strong>Charlie</strong> and <strong>Park Dong-wook</strong> plus free Legendaries like <strong>Catherine Calamity</strong>. Save every universal Gold fragment rather than half-building five Legendaries.</p></div>'
-        f'<div class="info-card"><h3>2. Mid Game (HQ 17-24)</h3><p>Commit to one core troop type and finish your first S-tier Primary + Assistant pair (such as <strong>Felix + Daryl</strong> or <strong>Julia + Bard</strong>) alongside your first <a href="{BASE}beasts/">Legendary Biochemical Beast</a>.</p></div>'
-        f'<div class="info-card"><h3>3. Endgame (HQ 25 &amp; T6)</h3><p>Pair maxed T6 troops (<a href="{BASE}hq-upgrade-requirements/">HQ 25 &amp; Research Lab 25</a>) with specialized Field, Rally, and Garrison duos so your alliance has dedicated rally and wall captains.</p></div>'
+        f'<div class="info-card"><h3>1. Early Shelter (HQ 1-16)</h3><p>Awaken Elite heroes like <strong>Charlie</strong>, <strong>Peggy</strong>, and <strong>Park Dong-wook</strong> plus free Legendaries like <strong>Catherine Calamity</strong> and <strong>Jaden</strong>. Save every universal Gold fragment rather than half-building five Legendaries.</p></div>'
+        f'<div class="info-card"><h3>2. Mid Game (HQ 17-24)</h3><p>Commit to one core troop type and finish your first S-tier Primary + Assistant pair (such as <strong>Felix + Daryl/Chasey</strong> or <strong>Julia + Bard</strong>) alongside your first <a href="{BASE}beasts/">Legendary Biochemical Beast</a> and <a href="{BASE}equipment-and-armaments/">matching Equipment set</a>.</p></div>'
+        f'<div class="info-card"><h3>3. Endgame (HQ 25 &amp; T6)</h3><p>Pair maxed T6 troops (<a href="{BASE}hq-upgrade-requirements/">HQ 25 &amp; Research Lab 25</a>) with specialized Field, Rally, and Garrison duos for <a href="{BASE}events/">Archipelago Raid, Pompeii, and Genesis War</a>.</p></div>'
         f'</div>'
         f'</section>'
         f'<section id="mistakes" class="section-block prose-narrow">'
@@ -792,7 +833,7 @@ def build_beasts(data):
     chips = data["beast_chips"]
     n_beasts = len(beasts)
     patch = data["patch"]
-    updated = data["updated"]
+    updated = "2026-12-21"
 
     rows = []
     for b in beasts:
@@ -910,19 +951,425 @@ def build_beasts(data):
     return shell(f"{BASE}beasts/", "Doomsday: Last Survivors Beast Tier List & Chips Guide", desc, main_html, "/assets/doomsday-last-survivors/icons/beasts/biochemical-beasts-blaze-sabretooth.webp", fmt="database", tools=True), faq_items
 
 
+def build_equipment_armaments(data):
+    equip = data["commander_equipment"]
+    alloy = data["equipment_alloy_costs"]
+    n_equip = len(equip)
+    n_alloy = len(alloy)
+    total_alloy = sum(r["step_alloy"] for r in alloy)
+    if total_alloy != alloy[-1]["total_alloy"]:
+        raise RuntimeError(f"Alloy cumulative mismatch: {total_alloy} vs {alloy[-1]['total_alloy']}")
+    patch = data["patch"]
+    updated = data["updated"]
+
+    equip_rows = []
+    for eq in equip:
+        t_cls = "tag-leg" if eq["tier"] in ("Legendary", "Supreme") else ("tag-elite" if eq["tier"] == "Elite" else ("tag-f2p" if eq["tier"] == "Premium" else ""))
+        equip_rows.append(
+            f'<tr data-row data-rank="{eq["rank"]}" data-tier="{escape(eq["tier"])}">'
+            f'<td><span class="entity-cell">{icon_img(eq["icon"])}<span>{escape(eq["name"])}</span></span></td>'
+            f'<td><span class="tag-chip {t_cls}">{escape(eq["grade"])}</span></td>'
+            f'<td><strong>{escape(eq["hospital"])}</strong></td>'
+            f'<td><strong>{escape(eq["ranged_def"])}</strong></td>'
+            f'<td>{escape(eq["adv_def"])}</td>'
+            f'<td>{escape(eq["cost"])}</td></tr>'
+        )
+    equip_rows.append(f'<tr data-empty-row hidden><td colspan="6">No Commander Equipment grades match your filter. Click Reset Filters to see all {n_equip} grades.</td></tr>')
+
+    alloy_rows = []
+    for al in alloy:
+        ph_cls = "tag-f2p" if al["phase"] == "Early" else ("tag-leg" if al["phase"] == "Late" else "")
+        alloy_rows.append(
+            f'<tr data-row data-level="{al["level"]}" data-phase="{escape(al["phase"])}">'
+            f'<td><span class="entity-cell">{icon_img("/assets/doomsday-last-survivors/icons/ui/rss-steel.webp", "elem-icon")}<span>Level +{al["level"]}</span></span></td>'
+            f'<td><span class="tag-chip {ph_cls}">{escape(al["phase"])}</span></td>'
+            f'<td><strong>{al["step_alloy"]:,}</strong> Enhanced Alloy</td>'
+            f'<td><strong>{al["total_alloy"]:,}</strong> Enhanced Alloy</td></tr>'
+        )
+    alloy_rows.append(f'<tr data-empty-row hidden><td colspan="4">No enhancement levels match your filter. Click Reset Filters to see Levels +1 to +{n_alloy}.</td></tr>')
+
+    faq_items = [
+        (
+            "How much Enhanced Alloy does it take to reach Squad Equipment +20?",
+            f"Upgrading a single piece of Squad Equipment from +1 to +20 requires {total_alloy:,} Enhanced Alloy in total (6,850 Alloy through +10, and 21,000 additional Alloy from +11 to +20).",
+        ),
+        (
+            "Do Armaments work on the Assistant hero in Doomsday: Last Survivors?",
+            "No. Armaments only apply to your Primary (Leader) hero and matching troop class. Equipping an Infantry Armament on a Rider march or placing rare Armaments on an Assistant hero grants no combat benefit.",
+        ),
+        (
+            "When should I spend Honing Chips and Armament Trackers?",
+            "Hoard Honing Chips and Armament Trackers for Top Commander Phase V or dedicated Honing Challenge events. Spending 10 Armament Trackers awards 440,000 bonus Top Commander points and 30 Honing Chips awards 630,000 bonus points.",
+        ),
+        (
+            "What stats should F2P players prioritize when crafting Equipment and Armaments?",
+            "Commit to one main troop class (Infantry, Rider, or Ranged), smelt mismatched pieces, and roll permanent combat stats (Attack, Defense, Health, Lethality, Squad Damage) before niche rally-only or garrison-only bonuses.",
+        ),
+    ]
+
+    main_html = (
+        f'<main id="main" class="guide-main">'
+        f'<div class="breadcrumbs"><a href="{BASE}">Doomsday: Last Survivors</a> › <span>Equipment &amp; Armaments</span></div>'
+        f'<div class="page-head"><h1>Doomsday: Last Survivors Equipment &amp; Armaments Guide</h1>'
+        f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · Community-Reported Data</span><span>{n_equip} Helmet Grades · {n_alloy} Alloy Levels ({total_alloy:,} Total)</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
+        f'<div class="answer-box">'
+        f'<p class="lead-kicker">Core Gear &amp; Armament Priority</p>'
+        f'<p>Focus all <strong>Carbon Steel</strong>, <strong>Enhanced Alloy</strong> ({total_alloy:,} total for +1 to +20 per piece), and <strong>Honing Chips</strong> on <strong>one main troop class</strong> first. Armaments unlock in late shelter progression (around HQ 24), require 30 fragments per crafted piece, and apply strictly to your <strong>Primary (Leader) hero</strong>.</p>'
+        f'</div>'
+        f'<section id="commander-equipment" class="section-block" data-filter-root="equip-table">'
+        f'<h2>Commander Equipment Helmet Progression ({n_equip} Grades: Basic to Supreme)</h2>'
+        f'<div class="filter-bar">'
+        f'<div class="filter-field"><label for="eq-q">Search Helmet or Stat</label><input id="eq-q" type="search" placeholder="e.g. Vanguard, 24.0%, Carbon Steel..." data-filter-search></div>'
+        f'<div class="filter-field"><label for="eq-tier">Quality Tier</label><select id="eq-tier" data-filter-key="tier"><option value="all">All {n_equip} Grades</option><option value="Basic">Basic (Survivor)</option><option value="Common">Common (Survivor)</option><option value="Premium">Premium (Fighter)</option><option value="Elite">Elite (Mercenary)</option><option value="Legendary">Legendary (Commando)</option><option value="Supreme">Supreme (Vanguard)</option></select></div>'
+        f'<div class="filter-field"><label>Controls</label><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div>'
+        f'</div>'
+        f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {n_equip} of {n_equip} entries</span></div>'
+        f'<div class="table-wrap"><table id="equip-table" class="data-table"><thead><tr><th>Helmet Piece</th><th>Grade</th><th>Hospital Cap</th><th>Ranged Squad DEF</th><th>Adventure DEF</th><th>Upgrade Materials</th></tr></thead>'
+        f'<tbody>{"".join(equip_rows)}</tbody></table></div>'
+        f'</section>'
+        f'{toc_bar([("alloy-costs", "Enhanced Alloy +1 to +20"), ("armaments", "Armaments & Secret Armory"), ("honing", "Honing & Event Timing"), ("faq", "FAQ")])}'
+        f'<section id="alloy-costs" class="section-block" data-filter-root="alloy-table">'
+        f'<h2>Squad Equipment Enhanced Alloy Upgrade Cost (+1 to +{n_alloy})</h2>'
+        f'<p class="prose-narrow">Community-tracked Enhanced Alloy costs scale smoothly from 150 at +1 to 2,800 at +20, totaling <strong>{total_alloy:,} Enhanced Alloy</strong> per piece. Never sink Alloy into placeholder gear with mismatched troop affixes — smelt wrong-class pieces first.</p>'
+        f'<div class="filter-bar">'
+        f'<div class="filter-field"><label for="al-phase">Upgrade Stage</label><select id="al-phase" data-filter-key="phase"><option value="all">All Levels (+1 to +{n_alloy})</option><option value="Early">Early (+1 to +7)</option><option value="Mid">Mid (+8 to +14)</option><option value="Late">Late (+15 to +20)</option></select></div>'
+        f'<div class="filter-field"><label for="al-sort">Sort Order</label><select id="al-sort" data-sort-select><option value="level-asc">Level +1 -> +20</option><option value="level-desc">Level +20 -> +1</option></select></div>'
+        f'<div class="filter-field"><label>Controls</label><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div>'
+        f'</div>'
+        f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {n_alloy} of {n_alloy} entries</span></div>'
+        f'<div class="table-wrap"><table id="alloy-table" class="data-table"><thead><tr><th>Enhancement Level</th><th>Stage</th><th>Cost for Next Level</th><th>Cumulative Total Alloy</th></tr></thead>'
+        f'<tbody>{"".join(alloy_rows)}</tbody></table></div>'
+        f'</section>'
+        f'<section id="armaments" class="section-block">'
+        f'<h2>Armaments, Secret Armory &amp; Troop Sets</h2>'
+        f'<div class="info-grid">'
+        f'<div class="info-card"><h3>30 Fragments &amp; Star Merging</h3><p>Craft Elite or Legendary Armaments from 30 matching fragments in the Secret Armory. Always pick the same troop set from Choice Boxes so you can merge duplicate pieces to higher star ranks faster.</p></div>'
+        f'<div class="info-card"><h3>Leader-Only &amp; Strict Troop Match</h3><p>Infantry, Rider, and Ranged sets only activate when equipped on your <strong>Primary hero</strong> leading that exact troop type. Match your Armaments to your <a href="{BASE}hero-combinations/">core hero combinations</a>.</p></div>'
+        f'<div class="info-card"><h3>F2P Dismantle Strategy</h3><p>Free-to-play shelters progress fastest by choosing one combat class (for example, Ranged or Infantry) and dismantling off-class Armaments to feed upgrades and milestone Gold pieces.</p></div>'
+        f'</div>'
+        f'</section>'
+        f'<section id="honing" class="section-block">'
+        f'<h2>Honing Chips &amp; Top Commander Point Timing</h2>'
+        f'<div class="info-grid">'
+        f'<div class="info-card"><h3>{icon_img("/assets/doomsday-last-survivors/icons/events/tc-armament-pro.webp", "elem-icon")} Save Armament Trackers for Phase V</h3><p>Hold your Armament Trackers until <a href="{BASE}events/#top-commander-challenges">Top Commander Phase V</a>: using <strong>10 Armament Trackers</strong> clears the Armament Pro timed challenge for <strong>440,000 bonus points</strong>.</p></div>'
+        f'<div class="info-card"><h3>{icon_img("/assets/doomsday-last-survivors/icons/events/tc-armament-pro-2.webp", "elem-icon")} Save Honing Chips for Phase V &amp; VI</h3><p>Honing rerolls bonus sub-stats on Legendary/Elite Armaments. Prioritize permanent <strong>ATK / DEF / HP / Lethality</strong> lines and spend <strong>30 Honing Chips</strong> during Top Commander Phase V or VI for <strong>630,000 bonus points</strong>.</p></div>'
+        f'</div>'
+        f'</section>'
+        f'{faq_section(faq_items)}'
+        f'<section class="related-guides"></section>'
+        f'</main>'
+    )
+    desc = f"Doomsday: Last Survivors Equipment & Armaments (v{patch}): {n_equip}-grade Helmet table, Enhanced Alloy +1 to +20 ({total_alloy:,} total), Secret Armory & Honing."
+    return shell(f"{BASE}equipment-and-armaments/", "Doomsday: Last Survivors Equipment & Armaments Guide", desc, main_html, "/assets/doomsday-last-survivors/icons/equipment/vanguard-helmet.webp", fmt="database", tools=True), faq_items
+
+
+def build_events(data):
+    events = data["events"]
+    tc = data["top_commander_challenges"]
+    n_events = len(events)
+    n_tc = len(tc)
+    patch = data["patch"]
+    updated = data["updated"]
+
+    ev_rows = []
+    for ev in events:
+        cat_cls = "tag-warn" if ev["category"] == "Alliance War" else ("tag-leg" if ev["category"] == "Growth" else ("tag-f2p" if ev["category"] == "PvE Boss" else "tag-elite"))
+        ev_rows.append(
+            f'<tr id="row-{escape(ev["slug"])}" data-row data-rank="{ev["rank"]}" data-name="{escape(ev["name"].lower())}" data-category="{escape(ev["category"])}">'
+            f'<td><span class="entity-cell">{icon_img(ev["icon"])}<span>{escape(ev["name"])}</span></span></td>'
+            f'<td><span class="tag-chip {cat_cls}">{escape(ev["category"])}</span></td>'
+            f'<td>{escape(ev["cadence"])}</td>'
+            f'<td>{escape(ev["troop_loss"])}</td>'
+            f'<td>{escape(ev["key_rewards"])}</td>'
+            f'<td>{escape(ev["hoard_tip"])}</td></tr>'
+        )
+    ev_rows.append(f'<tr data-empty-row hidden><td colspan="6">No events match your current filter. Click Reset Filters to view all {n_events} modes.</td></tr>')
+
+    tc_rows = []
+    for ch in tc:
+        tc_rows.append(
+            f'<tr data-row data-rank="{ch["rank"]}" data-phase="{escape(ch["phases"])}">'
+            f'<td><span class="entity-cell">{icon_img(ch["icon"])}<span>{escape(ch["name"])}</span></span></td>'
+            f'<td><strong>Phase {escape(ch["phases"])}</strong></td>'
+            f'<td>{escape(ch["requirement"])}</td>'
+            f'<td><span class="entity-cell">{icon_img("/assets/doomsday-last-survivors/icons/events/tc-points.webp", "elem-icon")}<strong>{escape(ch["points_label"])}</strong></span></td></tr>'
+        )
+    tc_rows.append(f'<tr data-empty-row hidden><td colspan="4">No Top Commander challenges match your search. Click Reset Filters to see all {n_tc} challenges.</td></tr>')
+
+    faq_items = [
+        (
+            "What should I save for Top Commander in Doomsday: Last Survivors?",
+            "Hoard building and research speedups (Phase I & VI), Police Station Search Maps and Hero EXP (Phase II), troop training speedups (Phase III), Vehicle Workshop upgrades (Phase IV), and Armament Trackers plus Honing Chips (Phase V & VI). Always trigger big dumps during a Superstar +100% bonus window.",
+        ),
+        (
+            "Do troops permanently die in Recovery of Pompeii or Archipelago Raid?",
+            "In Recovery of Pompeii, troops do not permanently die — they only consume healing speedups. In Archipelago Raid (Island Raid), 70% to 85% of dead troops typically return after the event ends depending on seasonal rules.",
+        ),
+        (
+            "How does Alliance League eligibility work?",
+            "Alliances need at least 10 active members at Headquarters Level 8 or higher (offline 7+ days excluded) for the R5 Leader or R4 Officers to register. Mission attempts never reset, so R4/R5 should delete low-point missions to refresh them every 10 minutes.",
+        ),
+        (
+            "What is the best hero strategy for Antpede Hunt?",
+            "Swap tanky Garrison or wall commanders for pure single-target skill DPS squads and coordinate marches when your alliance activates damage buffs.",
+        ),
+    ]
+
+    main_html = (
+        f'<main id="main" class="guide-main">'
+        f'<div class="breadcrumbs"><a href="{BASE}">Doomsday: Last Survivors</a> › <span>Events &amp; Top Commander</span></div>'
+        f'<div class="page-head"><h1>Doomsday: Last Survivors Events &amp; Top Commander Guide</h1>'
+        f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · Community-Reported Data</span><span>{n_events} Core Modes · {n_tc} Timed Top Commander Challenges</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
+        f'<div class="answer-box">'
+        f'<p class="lead-kicker">Event Hoarding &amp; War Strategy</p>'
+        f'<p>Never burn speedups, Search Maps, or Honing Chips outside matching event days. Stack your bi-weekly resources for <strong>Top Commander</strong> (paired with <strong>Superstar +100%</strong> windows up to 3,000,000 bonus points) and stock heal speedups for <strong>Archipelago Raid</strong>, <strong>Recovery of Pompeii</strong>, <strong>Water War</strong>, and <strong>Genesis War</strong>.</p>'
+        f'</div>'
+        f'<section id="events-database" class="section-block" data-filter-root="events-table">'
+        f'<h2>Core Events &amp; War Modes Directory ({n_events} Modes)</h2>'
+        f'<div class="filter-bar">'
+        f'<div class="filter-field"><label for="ev-q">Search Event or Mechanic</label><input id="ev-q" type="search" placeholder="e.g. Pompeii, Antpede, Cement, Roulette..." data-filter-search></div>'
+        f'<div class="filter-field"><label for="ev-cat">Event Category</label><select id="ev-cat" data-filter-key="category"><option value="all">All {n_events} Modes</option><option value="Growth">Growth &amp; Hoarding</option><option value="Alliance War">Alliance War</option><option value="PvP Skirmish">PvP Skirmish</option><option value="PvE Boss">PvE Boss</option><option value="Alliance">Alliance Mission</option></select></div>'
+        f'<div class="filter-field"><label for="ev-sort">Sort By</label><select id="ev-sort" data-sort-select><option value="rank">Priority Order</option><option value="name">Name (A-Z)</option></select></div>'
+        f'<div class="filter-field"><label>Controls</label><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div>'
+        f'</div>'
+        f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {n_events} of {n_events} entries</span></div>'
+        f'<div class="table-wrap"><table id="events-table" class="data-table"><thead><tr><th>Event / Mode</th><th>Type</th><th>Schedule</th><th>Troop Loss Rule</th><th>Primary Rewards</th><th>Winning Strategy</th></tr></thead>'
+        f'<tbody>{"".join(ev_rows)}</tbody></table></div>'
+        f'</section>'
+        f'{toc_bar([("top-commander-challenges", "Top Commander 9 Challenges"), ("war-modes", "Archipelago, Pompeii & Water War"), ("pve-modes", "Antpede & Alliance League"), ("faq", "FAQ")])}'
+        f'<section id="top-commander-challenges" class="section-block" data-filter-root="tc-table">'
+        f'<h2>Top Commander Time-Limited Challenges ({n_tc} Point Thresholds)</h2>'
+        f'<p class="prose-narrow">Top Commander runs on a bi-weekly multi-phase cycle. Save your <a href="{BASE}equipment-and-armaments/#honing">Armament Trackers &amp; Honing Chips</a>, speedups, and hero upgrades until the matching Time-Limited Challenge activates so you double-dip on bonus points:</p>'
+        f'<div class="filter-bar">'
+        f'<div class="filter-field"><label for="tc-q">Search Challenge or Phase</label><input id="tc-q" type="search" placeholder="e.g. Phase V, 6,000, Honing, Superstar..." data-filter-search></div>'
+        f'<div class="filter-field"><label>Controls</label><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div>'
+        f'</div>'
+        f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {n_tc} of {n_tc} entries</span></div>'
+        f'<div class="table-wrap"><table id="tc-table" class="data-table"><thead><tr><th>Timed Challenge</th><th>Active Phases</th><th>Exact Task Requirement</th><th>Bonus Points</th></tr></thead>'
+        f'<tbody>{"".join(tc_rows)}</tbody></table></div>'
+        f'</section>'
+        f'<section id="war-modes" class="section-block">'
+        f'<h2>Archipelago Raid, Recovery of Pompeii, Water War &amp; Genesis War</h2>'
+        f'<div class="info-grid">'
+        f'<div class="info-card"><h3>Archipelago Raid (Island Raid)</h3><p>Multi-day island battleground fought in timed combat windows. Slay Scavenger and Pirate Zombies for <strong>Cement</strong> to build Alliance Towers, gather safely with fast T1 vehicles, and push hard on final days knowing <strong>70-85% of dead troops</strong> typically return after the raid.</p></div>'
+        f'<div class="info-card"><h3>Recovery of Pompeii</h3><p>Fast 1-hour alliance clash with <strong>zero permanent troop deaths</strong>. Keep healing speedups ready, control Helipads and strategic checkpoints, escort Capsules, and reinforce alliance rallies instead of skirmishing solo.</p></div>'
+        f'<div class="info-card"><h3>Water War &amp; Genesis War</h3><p>Water War rewards tight group rotations across water choke points rather than single-march trickling. Genesis War is endgame cross-server warfare — align shields between active sessions and fill dedicated rally leaders with 100% matching troop types.</p></div>'
+        f'</div>'
+        f'</section>'
+        f'<section id="pve-modes" class="section-block prose-narrow">'
+        f'<h2>Antpede Hunt, All-Star Night &amp; Alliance League Rules</h2>'
+        f'<ul>'
+        f'<li><strong>Antpede Hunt:</strong> Pure PvE single-target DPS race. Replace Garrison or shield commanders with high skill-damage duos from our <a href="{BASE}hero-combinations/">Hero Combinations guide</a> and attack during alliance buff windows.</li>'
+        f'<li><strong>All-Star Night &amp; Great Hunter:</strong> Combine Great Hunter Arrow spending (100 Arrows = 750,000 bonus points in Phases IV-VI) and Splendid Stele milestones with Top Commander days so every gem counts twice.</li>'
+        f'<li><strong>Alliance League:</strong> Open to alliances with 10+ active members at HQ Lv 8+ (excluding 7-day offline players). Abandoned quests are not refunded; R4/R5 officers should purge low-score quests every 10 minutes.</li>'
+        f'</ul>'
+        f'</section>'
+        f'{faq_section(faq_items)}'
+        f'<section class="related-guides"></section>'
+        f'</main>'
+    )
+    desc = f"Doomsday: Last Survivors events guide (v{patch}): {n_events} war & growth modes, {n_tc} Top Commander challenge point totals, Archipelago Raid, Pompeii & Antpede."
+    return shell(f"{BASE}events/", "Doomsday: Last Survivors Events & Top Commander Guide", desc, main_html, "/assets/doomsday-last-survivors/icons/events/top-commander.webp", fmt="database", tools=True), faq_items
+
+
+def build_beginners_guide(data):
+    vips = data["vip_milestones"]
+    patch = data["patch"]
+    updated = data["updated"]
+
+    vip_rows = "".join(
+        f'<tr><td><strong>{escape(v["vip"])}</strong></td><td>{escape(v["step_pts"])} pts</td><td><strong>{escape(v["daily_gold_frags"])}</strong></td><td>{escape(v["priority"])}</td></tr>'
+        for v in vips
+    )
+
+    starter_heroes = [
+        ("Charlie", "/assets/doomsday-last-survivors/icons/heroes/charlie.webp", "Elite Infantry", "Best early F2P frontline & shelter wall; awaken via Elite badges only."),
+        ("Park Dong-wook", "/assets/doomsday-last-survivors/icons/heroes/park-dong-wook.webp", "Elite Rider", "Fastest early Rider map skirmisher and zombie-hunting stamina saver."),
+        ("Peggy", "/assets/doomsday-last-survivors/icons/heroes/peggy.webp", "Elite Overall / PvE", "Top F2P Z-Virus Adventure sustain & daily zombie hunter via free shards."),
+        ("Jaden", "/assets/doomsday-last-survivors/icons/heroes/jaden.webp", "Free Legendary PvE", "Farmable in the Memory Trip shop; great early PvE without using Gold shards."),
+        ("Alexander Sokolov", "/assets/doomsday-last-survivors/icons/heroes/alexander-sokolov.webp", "Elite Gatherer", "Core early resource node gatherer; pair with Xia or Maxine Wincott."),
+        ("Maxine Wincott", "/assets/doomsday-last-survivors/icons/heroes/maxine-wincott.webp", "Legendary Gatherer", "Level with free EXP manuals for gathering passives; zero combat Gold shards."),
+    ]
+    starter_cards = "".join(
+        f'<div class="info-card"><div class="dls-entry-top">{icon_img(ic)}<div><strong>{escape(nm)}</strong><br><span class="tag-chip tag-f2p">{escape(role)}</span></div></div><p style="margin-top:8px">{escape(desc)}</p></div>'
+        for nm, ic, role, desc in starter_heroes
+    )
+
+    faq_items = [
+        (
+            "What VIP level should F2P players aim for in Doomsday: Last Survivors?",
+            "Push gems toward VIP 11 (2 Legendary Hero Fragments daily) and then straight to VIP 13 (3 Legendary Hero Fragments daily — roughly 90 Gold shards per month). VIP 13 is the daily fragment cap; VIP 12 stays at 2 fragments/day so treat it as a pass-through step.",
+        ),
+        (
+            "Why am I stuck in Memory Trip even with strong heroes?",
+            "Unlike Z-Virus Adventure (which relies on hero healing and AoE skills), Memory Trip scales heavily off your total troop count, military research, and troop tier (T3/T4+). Upgrade your HQ, Barracks, and Research Lab rather than swapping heroes.",
+        ),
+        (
+            "How does the Save Norah mini-game work?",
+            "Save Norah segments are physics and logic puzzle stages that ignore hero power and troop tiers. Solve the environmental sequence directly; as a combat hero, treat Norah as an early Ranged bridge and save universal Gold fragments for endgame S-tier pairs.",
+        ),
+        (
+            "Do I lose my Alliance Points if I change alliances?",
+            "No. Individual Alliance Points earned from Alliance Help, building, and gifts stay with your commander when you leave an alliance and can be spent in your next alliance's store.",
+        ),
+    ]
+
+    main_html = (
+        f'<main id="main" class="guide-main">'
+        f'<div class="breadcrumbs"><a href="{BASE}">Doomsday: Last Survivors</a> › <span>Beginners &amp; VIP Guide</span></div>'
+        f'<div class="page-head"><h1>Doomsday: Last Survivors Beginners Guide: F2P, VIP 13 &amp; Alliance</h1>'
+        f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · F2P Progression Roadmap</span><span>First-Week Order · VIP 10-15 · Farm Accounts</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
+        f'<div class="answer-box">'
+        f'<p class="lead-kicker">First 30 Minutes &amp; Week-One Priority Checklist</p>'
+        f'<ol>'
+        f'<li><strong>Claim active gift codes immediately:</strong> Redeem every tracked code on our <a href="{BASE}codes/">Codes page</a> for free speedups, gems, and battle manuals.</li>'
+        f'<li><strong>Rush Headquarters prerequisites only:</strong> Upgrade only the required buildings for your next <a href="{BASE}hq-upgrade-requirements/">HQ level</a> (rush HQ 10 for 3 queues, HQ 12 for Beasts, HQ 15 for 4 queues, and HQ 20 for 5 queues).</li>'
+        f'<li><strong>Join an active Top-10 Alliance on Day 1:</strong> Upgrade your Alliance Center early to maximize free Help clicks, daily Glory Chests, and Hivemind rally gifts.</li>'
+        f'<li><strong>Train troops nonstop &amp; gather with Vehicles:</strong> Automobiles/Vehicles carry the highest resource Load on world map nodes while Infantry, Riders, and Ranged handle combat.</li>'
+        f'<li><strong>Hoard every Universal Legendary Fragment:</strong> Awaken Elite starters (Charlie, Park Dong-wook, Peggy) and save Gold fragments for one endgame S-tier troop class.</li>'
+        f'<li><strong>Spend early gems on VIP 11 and VIP 13:</strong> Reaching VIP 13 unlocks the maximum <strong>3 Legendary Hero Fragments per day</strong> from your Daily VIP Chest.</li>'
+        f'<li><strong>Keep resource packs inside your bag:</strong> Only unpack Food, Wood, Steel, and Oil right before starting a build so raiders cannot loot resources above your Warehouse cap.</li>'
+        f'</ol>'
+        f'</div>'
+        f'{toc_bar([("vip-table", "VIP 10-15 Daily Shards"), ("early-heroes", "Early Heroes to Build vs Skip"), ("alliance-farm", "Alliance Rules & Farm Accounts"), ("pve-modes", "Z-Virus, Memory Trip & Save Norah"), ("faq", "FAQ")])}'
+        f'{fig("/assets/doomsday-last-survivors/promo/screen-2.webp", "Doomsday: Last Survivors squad combat battle scene showing survivor heroes fighting zombie waves")}'
+        f'<section id="vip-table" class="section-block">'
+        f'<h2>VIP 10-15 Points &amp; Daily Legendary Fragment Milestones</h2>'
+        f'<p class="prose-narrow">Community progression data highlights <strong>VIP 11</strong> and <strong>VIP 13</strong> as the highest-value long-term gem investments for F2P and low-spend accounts. Once you hit VIP 11, save gems straight through VIP 12 (which remains at 2 fragments/day) to lock in 3 Gold fragments/day at VIP 13:</p>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>VIP Level</th><th>Step Points Needed</th><th>Daily VIP Chest Gold Shards</th><th>F2P Investment Priority</th></tr></thead>'
+        f'<tbody>{vip_rows}</tbody></table></div>'
+        f'</section>'
+        f'<section id="early-heroes" class="section-block">'
+        f'<h2>Best Early F2P Heroes to Level (Zero Universal Gold Shards)</h2>'
+        f'<p class="prose-narrow">Hero level directly increases your march troop capacity, so focus EXP manuals on a tight core of easy-to-awaken Elite and gathering commanders before committing to late-game <a href="{BASE}tier-list/">S-tier Legendaries</a>:</p>'
+        f'<div class="info-grid">{starter_cards}</div>'
+        f'</section>'
+        f'<section id="alliance-farm" class="section-block">'
+        f'<h2>Alliance Mechanics, Contribution Ranks &amp; Farm Accounts</h2>'
+        f'<div class="info-grid">'
+        f'<div class="info-card"><h3>{icon_img("/assets/doomsday-last-survivors/icons/ui/leader-talents.webp", "elem-icon")} Alliance Points &amp; Glory Chests</h3><p>Creating an Alliance costs 200 Gems. Assign a Hero Support unit to earn 1,000 Alliance Points per assist (up to <strong>5,000/day</strong>). Donate to Alliance Tech for Daily (<strong>15,000</strong>) and Weekly (<strong>75,000</strong>) rankings, and claim Kill/Shop Gift Rewards before the 300-item cap.</p></div>'
+        f'<div class="info-card"><h3>{icon_img("/assets/doomsday-last-survivors/icons/ui/rss-food.webp", "elem-icon")} Building a Safe Farm Account</h3><p>Under <strong>Settings -&gt; Character Management</strong>, you can create a second shelter in the same Region dedicated to gathering Food, Wood, Steel, and Oil with Maxine, Sokolov, and Xia. Keep its Warehouse low so your main account can transfer resources via Trading Post or controlled raids during peacetime.</p></div>'
+        f'<div class="info-card"><h3>{icon_img("/assets/doomsday-last-survivors/icons/ui/gather-talents.webp", "elem-icon")} Stamina &amp; Event Discipline</h3><p>Spend natural stamina on Hivemind rallies and daily zombies for Battle Manuals and Beast Stims, but hoard stamina potions and speedups for <a href="{BASE}events/">Top Commander and Endless War</a> phases.</p></div>'
+        f'</div>'
+        f'</section>'
+        f'<section id="pve-modes" class="section-block prose-narrow">'
+        f'<h2>Z-Virus Adventure, Memory Trip &amp; Save Norah Tips</h2>'
+        f'<ul>'
+        f'<li><strong>Z-Virus Adventure:</strong> Side-scrolling wave defense where troop count does not apply — hero healing, AoE skills, and crowd control win stages. Run <strong>Peggy or Tom</strong> (sustain), <strong>Jaden or Catherine</strong> (AoE), and <strong>Charlie or Liam</strong> (frontline), or borrow an Alliance Hero Support unit.</li>'
+        f'<li><strong>Memory Trip:</strong> Governed by raw military Might and troop tier rather than individual hero tricks. When stuck, push your HQ and Military Research toward T3/T4 troops and buy Jaden fragments strictly from the Memory Trip shop.</li>'
+        f'<li><strong>Save Norah Puzzles:</strong> Logic and pin-pull rescue stages unaffected by combat power. Solve the obstacle order directly, and avoid spending universal Legendary fragments on early story heroes.</li>'
+        f'<li><strong>When to Migrate:</strong> If your starting region turns inactive or hostile, read our <a href="{BASE}migration/">Server Migration &amp; Immigration Orders guide</a> before using your free starting visas.</li>'
+        f'</ul>'
+        f'</section>'
+        f'{faq_section(faq_items)}'
+        f'<section class="related-guides"></section>'
+        f'</main>'
+    )
+    desc = f"Doomsday: Last Survivors beginners guide (v{patch}): week-one F2P checklist, VIP 10-15 daily Gold shards, Alliance rules, Farm Accounts & Z-Virus tips."
+    return shell(f"{BASE}beginners-guide/", "Doomsday: Last Survivors Beginners Guide: F2P & VIP 13", desc, main_html, "/assets/doomsday-last-survivors/promo/screen-2.webp", fmt="beginner", tools=False), faq_items
+
+
+def build_migration(data):
+    patch = data["patch"]
+    updated = data["updated"]
+
+    faq_items = [
+        (
+            "What happens to my resources when I migrate regions in Doomsday: Last Survivors?",
+            "Everything stored inside your Backpack (resource crates, speedups, gems, hero fragments, and items) moves with you safely. Loose Food, Wood, Steel, and Oil exceeding your Warehouse protection capacity must be spent or donated first because carrying excess loose resources blocks immigration.",
+        ),
+        (
+            "How long is the cooldown after migrating to another region?",
+            "Per the in-game Immigration rules, after immigrating you must wait 30 days before you can immigrate again, and some ongoing Event Points may be cleared upon transfer.",
+        ),
+        (
+            "Why does my target region block me for Might restrictions?",
+            "Younger regions enforce Might caps to protect developing servers. Per the in-game Immigration info panel, target Federations with a history of more than 150 days have no Might restrictions.",
+        ),
+        (
+            "How do I move to a brand-new server without Immigration Orders?",
+            "You cannot migrate an existing high-level shelter into a brand-new region under construction. To start in a newly opened server, open Avatar -> Settings -> Character Management and create a fresh commander directly in the newest open region.",
+        ),
+    ]
+
+    main_html = (
+        f'<main id="main" class="guide-main">'
+        f'<div class="breadcrumbs"><a href="{BASE}">Doomsday: Last Survivors</a> › <span>Server Migration</span></div>'
+        f'<div class="page-head"><h1>Doomsday: Last Survivors Migration &amp; Immigration Orders Guide</h1>'
+        f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · In-Game Rules Verified</span><span>9-Rule Checklist · Might Visa Tiers · 30-Day Cooldown</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
+        f'<div class="answer-box">'
+        f'<p class="lead-kicker">Direct Answer: Change Region vs Start Fresh</p>'
+        f'<p>Move an <strong>existing shelter</strong> via World Globe -&gt; target Federation using <strong>Immigration Orders</strong> (meet all 9 rules below). To start on a <strong>brand-new server</strong> free, use <strong>Settings -&gt; Character Management</strong>.</p>'
+        f'</div>'
+        f'<section id="checklist" class="section-block">'
+        f'<h2>All 9 In-Game Immigration Requirements (Verified Checklist)</h2>'
+        f'<p class="prose-narrow">Every condition listed in the in-game <strong>Migrate -&gt; Info</strong> panel must show green before the <strong>MIGRATE</strong> button unlocks:</p>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>In-Game Requirement</th><th>How to Clear It Fast</th></tr></thead><tbody>'
+        f'<tr><td><strong>1</strong></td><td>Enough <strong>Immigration Orders</strong> (scales with your Might)</td><td>Check exact Order cost on the target region\'s Migrate button before buying packs or alliance items.</td></tr>'
+        f'<tr><td><strong>2</strong></td><td>All deployment queues are idle</td><td>Recall every gathering, scouting, rally, and map march back to your Shelter.</td></tr>'
+        f'<tr><td><strong>3</strong></td><td>Shelter and Squads are not in battle</td><td>Wait until all active skirmishes, rallies, and wall defenses completely finish.</td></tr>'
+        f'<tr><td><strong>4</strong></td><td>You are <strong>not in any Alliance</strong></td><td>Transfer leadership if you are R5, then leave your current Alliance completely (your personal Alliance Points stay safe).</td></tr>'
+        f'<tr><td><strong>5</strong></td><td>Loose resources do not exceed <strong>Warehouse protection capacity</strong></td><td>Spend excess unpacked Food/Wood/Steel/Oil on buildings, research, or troop training — items in your Backpack stay 100% safe.</td></tr>'
+        f'<tr><td><strong>6</strong></td><td><strong>Zero wounded units</strong> in Hospital &amp; no dead Squads pending return</td><td>Heal every wounded troop in your Hospital and wait for event dead-troop returns (e.g., <a href="{BASE}events/">Archipelago Raid</a>) to finish first.</td></tr>'
+        f'<tr><td><strong>7</strong></td><td><strong>30-day immigration cooldown</strong> clear</td><td>After any successful migration, you must wait 30 full days before immigrating again.</td></tr>'
+        f'<tr><td><strong>8</strong></td><td>Target Federation Might &amp; age rules met</td><td>Regions with a <strong>Federation History &gt; 150 days</strong> have no Might restrictions; younger regions enforce regional Might caps and must be open.</td></tr>'
+        f'<tr><td><strong>9</strong></td><td>Ongoing Event Points acceptance</td><td>Claim finished milestones first — some active Event Points clear upon transfer, and the client restarts automatically.</td></tr>'
+        f'</tbody></table></div>'
+        f'{fig("/assets/doomsday-last-survivors/frames/migrate-rules-info.webp", "In-game Doomsday: Last Survivors Immigration Info dialog listing all 9 mandatory requirements and the Migrate button", eager=True)}'
+        f'</section>'
+        f'{toc_bar([("how-to-migrate", "Step-by-Step Guide"), ("visa-tiers", "Immigration Orders by Might"), ("mistakes", "Resource & Cooldown Pitfalls"), ("faq", "FAQ")])}'
+        f'<section id="how-to-migrate" class="section-block">'
+        f'<h2>How to Change Regions Step by Step</h2>'
+        f'<ol class="prose-narrow">'
+        f'<li>Zoom all the way out on the Region Map until the <strong>Globe / Region List</strong> icon appears in the bottom-right corner.</li>'
+        f'<li>Browse available Federations and check <strong>Federation History</strong> (days open), <strong>Battle Status</strong> (must be None), <strong>Construction Status</strong> (Open), and <strong>Immigrant Status</strong> (Requirements met).</li>'
+        f'<li>Select your destination Warzone (or <strong>Random Region</strong>) to inspect the exact Immigration Orders cost for your account Might.</li>'
+        f'<li>Confirm all 9 checklist items above, tap <strong>MIGRATE</strong>, and wait for the game to restart automatically.</li>'
+        f'<li>After landing on the outer border of your new region, join your target alliance and use a standard Relocator to jump into alliance territory.</li>'
+        f'</ol>'
+        f'{fig("/assets/doomsday-last-survivors/frames/migrate-region-select.webp", "In-game Doomsday: Last Survivors Migrate screen showing Federation History, Battle and Construction Status, and six Warzone destinations")}'
+        f'</section>'
+        f'<section id="visa-tiers" class="section-block">'
+        f'<h2>Immigration Orders Cost by Might &amp; Where to Get Visas</h2>'
+        f'<p class="prose-narrow">New shelters typically start with a small starter supply of Immigration Orders (commonly 3 in inventory). Additional Orders come from Alliance Shop replenishment, special events, or the Unobstructed Access shop bundle. Because IGG adjusts server brackets dynamically by region age and power rankings, treat the table below as a community reference and always verify your live number on the in-game Migrate button:</p>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Account Might Bracket (Community Reference)</th><th>Typical Immigration Orders</th><th>Planning Advice</th></tr></thead><tbody>'
+        f'<tr><td><strong>Under 10M Might</strong> (Early Shelter)</td><td>1 Order</td><td>Ideal window to migrate cheaply using free starter Orders before pushing <a href="{BASE}hq-upgrade-requirements/">HQ 20-25</a>.</td></tr>'
+        f'<tr><td><strong>10M – 20M Might</strong></td><td>~2 Orders</td><td>Finish current Top Commander milestones first so Event Points are not wasted.</td></tr>'
+        f'<tr><td><strong>20M – 50M Might</strong></td><td>3 – 5 Orders</td><td>Check Alliance Shop stock weekly in advance so you do not have to buy cash bundles last-minute.</td></tr>'
+        f'<tr><td><strong>50M – 100M+ Might</strong></td><td>6 – 20+ Orders</td><td>Verify target Federation History (&gt;150 days removes Might caps) and coordinate with destination R5/R4 leadership first.</td></tr>'
+        f'</tbody></table></div>'
+        f'</section>'
+        f'<section id="mistakes" class="section-block prose-narrow">'
+        f'<h2>Common Migration Mistakes to Avoid</h2>'
+        f'<ul>'
+        f'<li><strong>Opening resource boxes before moving:</strong> Unpacked resources above your Warehouse cap block migration or get discarded. Keep all Food/Wood/Steel/Oil crates sealed in your Backpack until after you arrive.</li>'
+        f'<li><strong>Leaving wounded troops in the Hospital:</strong> Even a single wounded unit or pending post-war dead squad return blocks the Migrate button.</li>'
+        f'<li><strong>Migrating mid-event:</strong> Certain competitive events (such as Arena of Doom or Top Commander) clear active points or apply temporary entry lockouts after moving. Check our <a href="{BASE}events/">Events guide</a> and move right after rewards mail out.</li>'
+        f'<li><strong>Switching devices at the same time:</strong> Bind your account via <strong>Settings -&gt; Account</strong> first; see our <a href="{BASE}download-and-mods/">PC &amp; Platform Sync guide</a>.</li>'
+        f'</ul>'
+        f'</section>'
+        f'{faq_section(faq_items)}'
+        f'<section class="related-guides"></section>'
+        f'</main>'
+    )
+    desc = f"Doomsday: Last Survivors migration guide (v{patch}): 9 in-game Immigration rules, Orders by Might, Warehouse cap, 150-day region rule & 30-day cooldown."
+    return shell(f"{BASE}migration/", "Doomsday: Last Survivors Migration & Immigration Guide", desc, main_html, "/assets/doomsday-last-survivors/frames/migrate-rules-info.webp", fmt="other", tools=False), faq_items
+
+
 def build_hq(data):
     levels = data["hq_levels"]
     n_lvl = len(levels)
     patch = data["patch"]
-    updated = data["updated"]
+    updated = "2026-12-21"
 
     rows = []
     for lv in levels:
         ph_cls = "tag-f2p" if lv["phase"] == "Early" else ("tag-leg" if lv["phase"] == "Late" else "")
+        hq_ic = "/assets/doomsday-last-survivors/icons/ui/rss-wood.webp" if lv["phase"] == "Early" else ("/assets/doomsday-last-survivors/icons/ui/rss-steel.webp" if lv["phase"] == "Mid" else "/assets/doomsday-last-survivors/icons/equipment/vanguard-helmet.webp")
         rows.append(
             f'<tr id="row-hq-{lv["level"]}" data-row data-level="{lv["level"]}" data-cap="{lv["cap"]}" '
             f'data-phase="{escape(lv["phase"])}" data-queues="{lv["queues"]}">'
-            f'<td><strong>HQ Lv {lv["level"]}</strong></td>'
+            f'<td><span class="entity-cell">{icon_img(hq_ic, "elem-icon")}<strong>HQ Lv {lv["level"]}</strong></span></td>'
             f'<td><span class="tag-chip {ph_cls}">{escape(lv["phase"])}</span></td>'
             f'<td>{escape(lv["req"])}</td>'
             f'<td>{escape(lv["prosperity"])}</td>'
@@ -986,8 +1433,8 @@ def build_hq(data):
         f'<section id="rush-tips" class="section-block">'
         f'<h2>How to Level Up Your HQ Fast Without Wasting Speedups</h2>'
         f'<div class="info-grid">'
-        f'<div class="info-card"><h3>Hoard Resource Crates in Bag</h3><p>Never open Food, Wood, Steel, or Oil boxes until you start the upgrade — unpacked resources above your Warehouse cap can be looted during raids.</p></div>'
-        f'<div class="info-card"><h3>Stack Alliance Helps &amp; Speed Buffs</h3><p>Wait for full Alliance Help clicks before burning universal speedups, and claim active <a href="{BASE}codes/">December 2026 gift codes</a> for extra speedup packs.</p></div>'
+        f'<div class="info-card"><h3>Hoard Resource Crates in Bag</h3><p>Never open Food, Wood, Steel, or Oil boxes until you start the upgrade — unpacked resources above your Warehouse cap can be looted during raids or block <a href="{BASE}migration/">server migration</a>.</p></div>'
+        f'<div class="info-card"><h3>Stack Alliance Helps &amp; Speed Buffs</h3><p>Wait for full Alliance Help clicks before burning universal speedups, and pair big finishes with <a href="{BASE}events/">Top Commander</a> and <a href="{BASE}codes/">December 2026 gift codes</a>.</p></div>'
         f'<div class="info-card"><h3>Pre-Build Rotating Barracks</h3><p>HQ 18-25 alternates strictly between Barracks, Garage, and Range alongside Barricade. Queue the next cycle\'s prerequisite building while your current HQ timer runs.</p></div>'
         f'</div>'
         f'</section>'
@@ -1019,12 +1466,12 @@ def build_download_mods(data):
             "You can install it free through Steam (AppID 2439510, tagged Cross-Platform Multiplayer) or download IGG's official Windows-only PC client directly from dls.igg.com. Community reports indicate shelters bound via Settings -> Account sync between mobile and PC.",
         ),
         (
-            "Does Doomsday: Last Survivors run natively on Mac or Nintendo Switch?",
-            "No. IGG's official PC client is Windows-only, and there is no native macOS Steam build or Nintendo Switch release as of December 2026.",
+            "Why does Doomsday: Last Survivors keep crashing on iPad or mobile?",
+            "Repeated crashes on iPad and older phones are usually caused by low RAM during large alliance wars, under 4 GB of free storage, or corrupted patch caches. Lower graphics and frame rate in Settings, close background apps, free up storage, and confirm your account is bound before reinstalling.",
         ),
         (
-            "What is the fastest legal way to get free gems and armaments?",
-            "Redeem active monthly gift codes, join an active alliance for daily gift chests and rally rewards, clear daily zombie/Hivemind events, and save speedups for high-milestone alliance events.",
+            "Does Doomsday: Last Survivors run natively on Mac or Nintendo Switch?",
+            "No. IGG's official PC client is Windows-only, and there is no native macOS Steam build or Nintendo Switch release as of December 2026.",
         ),
     ]
 
@@ -1039,7 +1486,7 @@ def build_download_mods(data):
         f'</div>'
         f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Platform</th><th>Availability</th><th>Price</th><th>Online Requirement</th><th>Crossplay Status</th><th>Details</th></tr></thead>'
         f'<tbody>{plat_rows}</tbody></table></div>'
-        f'{toc_bar([("pc-install", "Official PC Install"), ("mod-risks", "Why Mod APKs Fail"), ("legit-free", "Legal Free Gems & Armaments"), ("faq", "FAQ")])}'
+        f'{toc_bar([("pc-install", "Official PC Install"), ("mod-risks", "Why Mod APKs Fail"), ("troubleshooting", "iPad, Mobile & PC Crash Fixes"), ("legit-free", "Legal Free Gems & Armaments"), ("faq", "FAQ")])}'
         f'<section id="pc-install" class="section-block">'
         f'<h2>How to Download &amp; Sync on Windows PC (Steam vs IGG Client)</h2>'
         f'<ol class="prose-narrow">'
@@ -1057,13 +1504,22 @@ def build_download_mods(data):
         f'<div class="info-card warn-card"><h3>Malware &amp; Account Theft</h3><p>Third-party APK sites frequently repackage popular strategy games with adware, credential stealers, or fake "human verification" loops targeting your IGG and Google logins.</p></div>'
         f'</div>'
         f'</section>'
+        f'<section id="troubleshooting" class="section-block prose-narrow">'
+        f'<h2>How to Fix Crashing on iPad, Android &amp; Windows PC</h2>'
+        f'<ol>'
+        f'<li><strong>Lower Graphics &amp; Frame Rate Before Large Wars:</strong> Open in-game <strong>Settings -&gt; General/Graphics</strong> and drop quality to Low/Medium before entering Archipelago Raid or crowded world map rallies — iPads with 3-4 GB RAM crash most often during multi-march map zoom.</li>'
+        f'<li><strong>Free Up at Least 4 GB of Device Storage:</strong> Patch expansions unpack additional assets on launch; low free storage on iPadOS and Android causes startup freezes or sudden exits to home screen.</li>'
+        f'<li><strong>Force-Close Background Apps &amp; Disable Low Power Mode:</strong> Restart your iPad/phone to clear cached memory, then relaunch without heavy browser tabs or screen recorders running.</li>'
+        f'<li><strong>Verify Account Bind Before Clearing Cache / Reinstalling:</strong> Confirm your shelter is linked under <strong>Avatar -&gt; Settings -&gt; Account</strong>, then clear app cache (Android) or offload and reinstall (iPadOS/iOS). On Steam PC, right-click the game -&gt; <strong>Properties -&gt; Installed Files -&gt; Verify integrity of game files</strong>.</li>'
+        f'</ol>'
+        f'</section>'
         f'<section id="legit-free" class="section-block prose-narrow">'
         f'<h2>Best Legal Ways to Earn Free Gems, Heroes &amp; Armaments</h2>'
         f'<ul>'
         f'<li><strong>Redeem official gift codes:</strong> Claim every active community-tracked promo pack on our <a href="{BASE}codes/">Doomsday: Last Survivors Codes page</a> using the official web Exchange Center or in-game Gift Code menu.</li>'
-        f'<li><strong>Join a top active alliance early:</strong> Alliance gifts, tech buffs, and daily Hivemind rallies generate more free speedups and gems than solo farming ever can.</li>'
-        f'<li><strong>Earn Armaments safely:</strong> Unlock Armaments legitimately through Secret Armory rotations, seasonal collab tracks, and milestone events rather than risky third-party tools.</li>'
-        f'<li><strong>Optimize fragment spending:</strong> Follow our <a href="{BASE}tier-list/">Hero Tier List</a> and <a href="{BASE}hq-upgrade-requirements/">HQ 1-25 planner</a> so every free gem and manual goes toward one endgame troop type.</li>'
+        f'<li><strong>Push VIP 13 &amp; Active Alliance Gifts:</strong> Follow our <a href="{BASE}beginners-guide/">Beginners &amp; VIP 13 guide</a> to unlock 3 daily Legendary fragments and steady Alliance Glory Chests.</li>'
+        f'<li><strong>Earn Armaments safely:</strong> Unlock Armaments legitimately through Secret Armory rotations and <a href="{BASE}events/">Top Commander</a> milestones rather than risky third-party tools.</li>'
+        f'<li><strong>Optimize fragment spending:</strong> Follow our <a href="{BASE}tier-list/">Hero Tier List</a> and <a href="{BASE}equipment-and-armaments/">Equipment &amp; Armaments guide</a> so every free resource goes toward one endgame troop type.</li>'
         f'</ul>'
         f'</section>'
         f'{faq_section(faq_items)}'
@@ -1077,6 +1533,8 @@ def build_download_mods(data):
 def build_about(data):
     patch = data["patch"]
     updated = data["updated"]
+    n_heroes = len(data["heroes"])
+    n_pairs = len(data["combinations"])
     main_html = (
         f'<main id="main" class="guide-main prose-narrow">'
         f'<div class="breadcrumbs"><a href="{BASE}">Doomsday: Last Survivors</a> › <span>About</span></div>'
@@ -1089,14 +1547,14 @@ def build_about(data):
         f'<section class="section-block">'
         f'<h2>How We Verify Guide Data</h2>'
         f'<ul>'
-        f'<li><strong>Official Portals &amp; Storefronts:</strong> Platform availability, crossplay tags, PC download channels, and web Exchange Center mechanics are checked directly against Steam (AppID 2439510) and IGG\'s official website (<code>dls.igg.com</code>).</li>'
-        f'<li><strong>Multi-Source Cross-Checking:</strong> Hero troop classifications, talent tree paths, Biochemical Beast formulas, Beast Chips values, and Headquarters 1-25 prerequisites are cross-checked against community databases and active meta trackers for Version {escape(patch)}.</li>'
+        f'<li><strong>Official Portals &amp; Storefronts:</strong> Platform availability, crossplay tags, PC download channels, and web Exchange Center mechanics are checked directly against Steam (AppID 2439510), App Store (ID 1552206075), and IGG\'s official website (<code>dls.igg.com</code>).</li>'
+        f'<li><strong>Multi-Source Cross-Checking:</strong> Hero troop classifications, talent tree paths, Biochemical Beast formulas, Beast Chips values, Commander Equipment grades, Enhanced Alloy costs, Top Commander challenges, and Headquarters 1-25 prerequisites are cross-checked against community databases and live gameplay captures for Version {escape(patch)}.</li>'
         f'<li><strong>Transparent Code Tracking:</strong> Gift codes distinguish official published windows from community-tracked deadlines, with scheduled manual review dates rather than guessed timestamps.</li>'
         f'</ul>'
         f'</section>'
         f'<section class="section-block">'
         f'<h2>Covered Guide Modules</h2>'
-        f'<p>This hub covers <a href="{BASE}codes/">community-tracked gift codes</a>, a <a href="{BASE}tier-list/">cross-checked Hero Tier List</a>, <a href="{BASE}hero-combinations/">Primary + Assistant squad combinations</a>, <a href="{BASE}beasts/">Biochemical Beasts &amp; Rank 0-5 Chips</a>, <a href="{BASE}hq-upgrade-requirements/">HQ 1-25 &amp; T6 requirements</a>, and <a href="{BASE}download-and-mods/">official PC download &amp; Mod APK safety</a>. To report an expired code or patch change, visit our <a href="{BASE}contact/">Contact page</a>.</p>'
+        f'<p>This hub covers <a href="{BASE}codes/">community-tracked gift codes</a>, a <a href="{BASE}tier-list/">{n_heroes}-hero Tier List</a>, <a href="{BASE}hero-combinations/">{n_pairs} Primary + Assistant squad combinations</a>, <a href="{BASE}beasts/">Biochemical Beasts &amp; Rank 0-5 Chips</a>, <a href="{BASE}equipment-and-armaments/">Commander Equipment &amp; Armaments costs</a>, <a href="{BASE}events/">Events &amp; Top Commander schedules</a>, <a href="{BASE}hq-upgrade-requirements/">HQ 1-25 &amp; T6 requirements</a>, <a href="{BASE}beginners-guide/">Beginners &amp; VIP 13 progression</a>, <a href="{BASE}migration/">Server Migration &amp; Immigration Orders</a>, and <a href="{BASE}download-and-mods/">official PC download, crash fixes &amp; Mod APK safety</a>. To report an expired code or patch change, visit our <a href="{BASE}contact/">Contact page</a>.</p>'
         f'</section>'
         f'</main>'
     )
@@ -1105,7 +1563,7 @@ def build_about(data):
 
 def build_contact(data):
     email = load_contact_email()
-    updated = data["updated"]
+    updated = "2026-12-21"
     main_html = (
         f'<main id="main" class="guide-main prose-narrow">'
         f'<div class="breadcrumbs"><a href="{BASE}">Doomsday: Last Survivors</a> › <span>Contact</span></div>'
@@ -1120,7 +1578,7 @@ def build_contact(data):
         f'<ul>'
         f'<li>Flagging expired gift codes or newly announced IGG crossover codes.</li>'
         f'<li>Reporting hero troop-type adjustments, newly added Legendaries, or Biochemical Beast balance updates.</li>'
-        f'<li>Noting Headquarters upgrade cost changes, broken tables, or mobile layout issues.</li>'
+        f'<li>Noting Headquarters, Equipment, Event, or Migration rule changes, broken tables, or mobile layout issues.</li>'
         f'</ul>'
         f'<p>Please note that Megabonk.org is an unofficial fan site and cannot assist with IGG account recovery, billing refunds, or in-game bans — contact official IGG Customer Support via the in-game Help menu for account issues.</p>'
         f'</section>'
@@ -1140,7 +1598,7 @@ def build_404(data):
         f'<div class="info-card"><h3><a href="{BASE}">Doomsday: Last Survivors Hub</a></h3><p>Return to the main tactical overview and latest updates.</p></div>'
         f'<div class="info-card"><h3><a href="{BASE}codes/">Tracked Gift Codes</a></h3><p>View community-tracked December 2026 gift codes, status notes, and web Exchange Center steps.</p></div>'
         f'<div class="info-card"><h3><a href="{BASE}tier-list/">Hero Tier List</a></h3><p>Filter {len(data["heroes"])} cross-checked heroes across Infantry, Riders, and Ranged.</p></div>'
-        f'<div class="info-card"><h3><a href="{BASE}hero-combinations/">Best Hero Pairs</a></h3><p>Meta Primary + Assistant duos and talent tree routes.</p></div>'
+        f'<div class="info-card"><h3><a href="{BASE}events/">Events &amp; Top Commander</a></h3><p>Check all {len(data["events"])} war/growth modes and {len(data["top_commander_challenges"])} timed Top Commander point thresholds.</p></div>'
         f'</div>'
         f'</main>'
     )
@@ -1161,9 +1619,9 @@ def sync_privacy_policy():
     anchor = '<h2 id="doomsday-last-survivors">'
     block = (
         '<h2 id="doomsday-last-survivors">Doomsday: Last Survivors guides and local tools</h2>'
-        '<p>Updated 21 Dec 2026. The Doomsday: Last Survivors hero tier filter, squad pairing filter, Biochemical Beasts and HQ tables, and gift code copy buttons run locally in your browser in memory only. '
+        '<p>Updated 25 Dec 2026. The Doomsday: Last Survivors hero tier filter, squad pairing filter, Biochemical Beasts, Equipment/Armaments, Events, and HQ tables, and gift code copy buttons run locally in your browser in memory only. '
         'They do not store personal data, write browser storage, transmit form input, or connect to IGG, Steam, Google Play, or Apple accounts. '
-        'Ordinary Doomsday: Last Survivors guide pages inherit Megabonk.org\'s existing AdSense and site-wide Umami services described above; section About, Contact, and 404 pages carry no advertising. '
+        'Ordinary Doomsday: Last Survivors guide pages inherit Megabonk.org\'s existing advertising and site-wide analytics services described above; section About, Contact, and 404 pages carry no advertising. '
         'External links to dls.igg.com and Steam open third-party sites governed by their own policies.</p>'
     )
     if anchor in txt:
@@ -1179,7 +1637,6 @@ def sync_game_seo(faqs_by_rel, html_by_rel=None, apply_edit=True):
     obj = json.loads(p.read_text(encoding="utf-8"))
     pages_map = obj.get("pages")
     if isinstance(pages_map, dict):
-        # Remove any stale leading-slash keys
         for k in [k for k in list(pages_map.keys()) if k.startswith("/doomsday-last-survivors/")]:
             del pages_map[k]
         all_rel = [
@@ -1188,7 +1645,11 @@ def sync_game_seo(faqs_by_rel, html_by_rel=None, apply_edit=True):
             "doomsday-last-survivors/tier-list/index.html",
             "doomsday-last-survivors/hero-combinations/index.html",
             "doomsday-last-survivors/beasts/index.html",
+            "doomsday-last-survivors/equipment-and-armaments/index.html",
+            "doomsday-last-survivors/events/index.html",
             "doomsday-last-survivors/hq-upgrade-requirements/index.html",
+            "doomsday-last-survivors/beginners-guide/index.html",
+            "doomsday-last-survivors/migration/index.html",
             "doomsday-last-survivors/download-and-mods/index.html",
             "doomsday-last-survivors/about/index.html",
             "doomsday-last-survivors/contact/index.html",
@@ -1202,7 +1663,7 @@ def sync_game_seo(faqs_by_rel, html_by_rel=None, apply_edit=True):
                 "questions": qs,
                 "reviewed_candidates": cands,
                 "faq_review": (
-                    "Visible FAQ and FAQPage JSON-LD share one source in build_doomsday_last_survivors.py (2026-12-21)."
+                    "Visible FAQ and FAQPage JSON-LD share one source in build_doomsday_last_survivors.py (2026-12-25)."
                     if qs else "No FAQ block on trust or 404 page."
                 ),
                 "language_review": "No equivalent translated page.",
@@ -1245,7 +1706,11 @@ def sync_integrations():
         "doomsday-last-survivors/tier-list/index.html",
         "doomsday-last-survivors/hero-combinations/index.html",
         "doomsday-last-survivors/beasts/index.html",
+        "doomsday-last-survivors/equipment-and-armaments/index.html",
+        "doomsday-last-survivors/events/index.html",
         "doomsday-last-survivors/hq-upgrade-requirements/index.html",
+        "doomsday-last-survivors/beginners-guide/index.html",
+        "doomsday-last-survivors/migration/index.html",
         "doomsday-last-survivors/download-and-mods/index.html",
     ]
     tool_pages = [
@@ -1253,11 +1718,13 @@ def sync_integrations():
         "doomsday-last-survivors/tier-list/index.html",
         "doomsday-last-survivors/hero-combinations/index.html",
         "doomsday-last-survivors/beasts/index.html",
+        "doomsday-last-survivors/equipment-and-armaments/index.html",
+        "doomsday-last-survivors/events/index.html",
         "doomsday-last-survivors/hq-upgrade-requirements/index.html",
     ]
     tools_v = asset_hash("assets/doomsday-last-survivors/tools.js")
     for item in obj.get("integrations", []):
-        if item.get("id") == "adsense-1":
+        if item.get("id") in ("nitropay-stub", "nitropay-loader", "nitropay-units"):
             orig = item.get("include", [])
             first_idx = next((i for i, x in enumerate(orig) if x.startswith("doomsday-last-survivors/")), None)
             inc = [x for x in orig if not x.startswith("doomsday-last-survivors/")]
@@ -1266,13 +1733,12 @@ def sync_integrations():
             else:
                 inc[first_idx:first_idx] = ordinary_pages
             item["include"] = inc
-    # Add or update exact local tools script integration
     tool_id = "doomsday-last-survivors-tools"
     tool_entry = {
         "id": tool_id,
         "kind": "local-script",
         "enabled": True,
-        "authorization": "2026-12-21 DLS-EXEC user-authorized local in-memory filter and safe copy script for Doomsday: Last Survivors guide pages; zero network or storage.",
+        "authorization": "2026-12-25 DLS-BUQUAN user-authorized local in-memory filter and safe copy script for Doomsday: Last Survivors guide pages; zero network or storage.",
         "include": tool_pages,
         "exclude": [],
         "checks": [
@@ -1295,8 +1761,8 @@ def sync_integrations():
     if not replaced:
         ints.append(tool_entry)
     cur_rev = str(obj.get("review_date", ""))
-    if not cur_rev or cur_rev < "2026-12-21":
-        obj["review_date"] = "2026-12-21"
+    if not cur_rev or cur_rev < "2026-12-25":
+        obj["review_date"] = "2026-12-25"
     write_preserving_eol(p, json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
@@ -1311,7 +1777,11 @@ def sync_pages_list():
         "https://megabonk.org/doomsday-last-survivors/tier-list/",
         "https://megabonk.org/doomsday-last-survivors/hero-combinations/",
         "https://megabonk.org/doomsday-last-survivors/beasts/",
+        "https://megabonk.org/doomsday-last-survivors/equipment-and-armaments/",
+        "https://megabonk.org/doomsday-last-survivors/events/",
         "https://megabonk.org/doomsday-last-survivors/hq-upgrade-requirements/",
+        "https://megabonk.org/doomsday-last-survivors/beginners-guide/",
+        "https://megabonk.org/doomsday-last-survivors/migration/",
         "https://megabonk.org/doomsday-last-survivors/download-and-mods/",
         "https://megabonk.org/doomsday-last-survivors/about/",
         "https://megabonk.org/doomsday-last-survivors/contact/",
@@ -1361,7 +1831,11 @@ def render_all(as_of_dt):
     tier_html, tier_faq = build_tier_list(data)
     combos_html, combos_faq = build_combinations(data)
     beasts_html, beasts_faq = build_beasts(data)
+    equip_html, equip_faq = build_equipment_armaments(data)
+    events_html, events_faq = build_events(data)
     hq_html, hq_faq = build_hq(data)
+    beg_html, beg_faq = build_beginners_guide(data)
+    mig_html, mig_faq = build_migration(data)
     dl_html, dl_faq = build_download_mods(data)
     about_html = build_about(data)
     contact_html = build_contact(data)
@@ -1373,7 +1847,11 @@ def render_all(as_of_dt):
         "doomsday-last-survivors/tier-list/index.html": tier_html,
         "doomsday-last-survivors/hero-combinations/index.html": combos_html,
         "doomsday-last-survivors/beasts/index.html": beasts_html,
+        "doomsday-last-survivors/equipment-and-armaments/index.html": equip_html,
+        "doomsday-last-survivors/events/index.html": events_html,
         "doomsday-last-survivors/hq-upgrade-requirements/index.html": hq_html,
+        "doomsday-last-survivors/beginners-guide/index.html": beg_html,
+        "doomsday-last-survivors/migration/index.html": mig_html,
         "doomsday-last-survivors/download-and-mods/index.html": dl_html,
         "doomsday-last-survivors/about/index.html": about_html,
         "doomsday-last-survivors/contact/index.html": contact_html,
@@ -1385,7 +1863,11 @@ def render_all(as_of_dt):
         "doomsday-last-survivors/tier-list/index.html": tier_faq,
         "doomsday-last-survivors/hero-combinations/index.html": combos_faq,
         "doomsday-last-survivors/beasts/index.html": beasts_faq,
+        "doomsday-last-survivors/equipment-and-armaments/index.html": equip_faq,
+        "doomsday-last-survivors/events/index.html": events_faq,
         "doomsday-last-survivors/hq-upgrade-requirements/index.html": hq_faq,
+        "doomsday-last-survivors/beginners-guide/index.html": beg_faq,
+        "doomsday-last-survivors/migration/index.html": mig_faq,
         "doomsday-last-survivors/download-and-mods/index.html": dl_faq,
     }
     return outputs, faqs, codes_state
@@ -1407,7 +1889,6 @@ def main():
 
     outputs, faqs, codes_state = render_all(as_of_dt)
 
-    # Pre-sync game-seo.json from in-memory HTML so write_html()'s internal game_seo.edit sees updated FAQ keys immediately
     sync_game_seo(faqs, html_by_rel=outputs, apply_edit=False)
 
     for rel, html in outputs.items():
@@ -1420,8 +1901,7 @@ def main():
     sync_discovery(load_data(), codes_state)
     sync_pages_list()
 
-    # Sync nav, breadcrumbs, related guides, footer, sitemap, pages_list, content-dates
-    subprocess.run([sys.executable, str(ROOT / "scripts/register_page.py"), str(ROOT), "doomsday-last-survivors"], check=True)
+    subprocess.run([sys.executable, str(ROOT / "scripts/register_page.py"), str(ROOT), "doomsday-last-survivors", "--sync-dates"], check=True)
     sync_404_shell()
     sync_game_seo(faqs)
 

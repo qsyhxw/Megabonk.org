@@ -123,6 +123,38 @@ class TestDoomsdayCodesDualClock(unittest.TestCase):
         self.assertIn(f"({n_heroes} heroes)", outputs["doomsday-last-survivors/tier-list/index.html"])
         self.assertIn(f"{n_active} tracked gift codes ({n_disputed} disputed)", dls.discovery_summary(self.data, st))
 
+    def test_buquan_new_pages_and_single_source_math(self):
+        dt = dls.parse_as_of(self.payload["updated"], self.payload["updated"])
+        outputs, faqs, _ = dls.render_all(dt)
+        self.assertEqual(len(outputs), 14)
+        self.assertEqual(len(self.data["heroes"]), 60)
+        self.assertEqual(len(self.data["combinations"]), 12)
+        self.assertEqual(len(self.data["commander_equipment"]), 18)
+        self.assertEqual(len(self.data["equipment_alloy_costs"]), 20)
+        self.assertEqual(sum(r["step_alloy"] for r in self.data["equipment_alloy_costs"]), 27850)
+        self.assertEqual(self.data["equipment_alloy_costs"][-1]["total_alloy"], 27850)
+        self.assertEqual(len(self.data["events"]), 12)
+        self.assertEqual(len(self.data["top_commander_challenges"]), 9)
+
+        equip_html = outputs["doomsday-last-survivors/equipment-and-armaments/index.html"]
+        events_html = outputs["doomsday-last-survivors/events/index.html"]
+        beg_html = outputs["doomsday-last-survivors/beginners-guide/index.html"]
+        mig_html = outputs["doomsday-last-survivors/migration/index.html"]
+        combos_html = outputs["doomsday-last-survivors/hero-combinations/index.html"]
+        dl_html = outputs["doomsday-last-survivors/download-and-mods/index.html"]
+
+        self.assertIn("27,850", equip_html)
+        self.assertIn("Vanguard Helmet", equip_html)
+        self.assertIn("3,000,000", events_html)
+        self.assertIn("630,000", events_html)
+        self.assertIn("VIP 13", beg_html)
+        self.assertIn("3 Legendary Fragments / day", beg_html)
+        self.assertIn("Federation History &gt; 150 days", mig_html)
+        self.assertIn("30-day immigration cooldown", mig_html)
+        self.assertIn("Chasey", combos_html)
+        self.assertIn("Troop Type x Biochemical Beast Element", combos_html)
+        self.assertIn("How to Fix Crashing on iPad, Android &amp; Windows PC", dl_html)
+
     def test_latest_code_selects_newest_added_date_regardless_of_order(self):
         unsorted_payload = {
             "updated": "2026-12-21",
