@@ -534,14 +534,16 @@ def build_pokemon_db(d):
         )
     empty_tr = f'<tr data-empty-row hidden><td colspan="9">No Pokémon families match your filters. Click Reset filters to browse all {c["families"]} families.</td></tr>'
 
+    mainline_stages = sum(len(m['line_names']) for m in fams)
+    table_megas = sum(len(m['megas']) for m in fams)
     faq_items = [
         (
             'How many Pokémon are playable in PokéVersus v3.6?',
-            f'Client v{ver} includes {c["families"]} playable evolutionary families covering {c["species_dex"]} Pokédex stages, plus {c["forms_total"]} alternate forms ({c["mega_forms_core"]} core Mega Evolutions, {c["mega_forms_total"]} total Mega entries including event variants) and {c["abilities"]} abilities.',
+            f'Client v{ver} includes {c["families"]} playable families ({mainline_stages} mainline stages and {table_megas} core Mega entries listed in the table, plus branched evolutions like Eevee across {c["species_dex"]} total Pokédex entries and {c["mega_forms_total"]} Mega keys including event variants) and {c["abilities"]} abilities.',
         ),
         (
             'How many Pokémon Points does each rarity cost to unlock?',
-            'In client v3.6, direct roster unlocks spend Pokémon Points (purple stars): Common costs 1,000, Starter and Rare cost 2,000, and Epic costs 3,000. Legendary families cannot be purchased directly and must be obtained from Gachas, chests, Daily Capture, Challenge Tower or same-rarity Friend Trading.',
+            'In client v3.6, direct roster unlocks spend Pokémon Points (purple stars): Common costs 1,000, Starter and Rare cost 2,000, and Epic costs 3,000. Legendary families cannot be purchased directly or traded with friends; obtain them from Gachas, Poké Ball chests, Daily Legendary Capture or Challenge Tower.',
         ),
         (
             'Why are individual pixel sprites not embedded in every table row?',
@@ -553,8 +555,8 @@ def build_pokemon_db(d):
 <header class="pv-guide-head">
   <span class="tag">PokéVersus · Database · v{ver}</span>
   <h1>PokéVersus Pokémon Database: All {c["families"]} Families</h1>
-  <p class="pv-byline">Megabonk.org · Updated {UPDATED_EN} · Data: client v{ver} ({c["families"]} families, {c["species_dex"]} stages, {c["abilities"]} abilities)</p>
-  <p class="pv-lead">Search, filter and sort all {c["families"]} playable Pokémon families in PokéVersus v{ver} by role, type, rarity, Pokémon Point unlock cost, HP, speed, range, v3.5 abilities and Mega Evolutions. Need quick recommendations first? Check the <a href="/pokeversus/tier-list/">v{ver} Tier List</a> or <a href="/pokeversus/starters/">27 Starters guide</a>.</p>
+  <p class="pv-byline">Megabonk.org · Updated {UPDATED_EN} · Data: English client v{ver} ({c["families"]} main lines, {mainline_stages} stages shown / {c["species_dex"]} total DEX entries, {c["abilities"]} abilities)</p>
+  <p class="pv-lead">Search, filter and sort all {c["families"]} playable Pokémon families in PokéVersus v{ver} (English client stats; main evolution line shown per family, with alternate branches such as Eevee's 8 evolutions available in-game). Need quick recommendations first? Check the <a href="/pokeversus/tier-list/">v{ver} Tier List</a> or <a href="/pokeversus/starters/">27 Starters guide</a>.</p>
 </header>
 
 <section class="pv-guide-section" id="roster-table" data-pv-tool data-deep-param="pokemon" data-count-unit="families">
@@ -562,7 +564,7 @@ def build_pokemon_db(d):
   <div class="pv-filters">
     <div class="pv-filter-field">
       <label for="pk-search">Search Pokémon or ability</label>
-      <input id="pk-search" type="search" placeholder="e.g. Mewtwo, Swampert, Intimidate..." data-filter-search>
+      <input id="pk-search" type="search" placeholder="Search Pokémon..." data-filter-search>
     </div>
     <div class="pv-filter-field">
       <label for="pk-role">Role</label>
@@ -604,13 +606,13 @@ def build_pokemon_db(d):
     <div class="pv-filter-field">
       <label for="pk-sort">Sort by</label>
       <select id="pk-sort" data-sort-select>
-        <option value="dex:asc">Pokédex # (low to high)</option>
-        <option value="bst:desc">Final BST (high to low)</option>
-        <option value="hp:desc">HP (high to low)</option>
-        <option value="speed:desc">Speed (high to low)</option>
-        <option value="range:desc">Range (high to low)</option>
-        <option value="cost:desc">Unlock points (high to low)</option>
-        <option value="name:asc">Name (A to Z)</option>
+        <option value="dex:asc">Pokédex #</option>
+        <option value="bst:desc">Final BST</option>
+        <option value="hp:desc">HP (high–low)</option>
+        <option value="speed:desc">Speed (high–low)</option>
+        <option value="range:desc">Range (high–low)</option>
+        <option value="cost:desc">Unlock points</option>
+        <option value="name:asc">Name (A–Z)</option>
       </select>
     </div>
   </div>
@@ -639,7 +641,7 @@ def build_pokemon_db(d):
         <tr><td><strong>Common</strong></td><td>{c["rarities"]["common"]}</td><td>1,000 Pokémon Points</td><td>Fastest early roster fillers for reaching 500 trophies and Ranked play.</td></tr>
         <tr><td><strong>Rare</strong></td><td>{c["rarities"]["rare"]}</td><td>2,000 Pokémon Points</td><td>Largest pool; includes several Mega-capable families.</td></tr>
         <tr><td><strong>Epic</strong></td><td>{c["rarities"]["epic"]}</td><td>3,000 Pokémon Points</td><td>Pseudo-legendaries (Dragonite, Tyranitar, Metagross, Garchomp); guaranteed on 4-pull regional pity.</td></tr>
-        <tr><td><strong>Legendary</strong></td><td>{c["rarities"]["legendary"]}</td><td>Not directly buyable</td><td>Obtained via Poké Ball chests, Gachas, Daily Legendary Capture, Challenge Tower or same-rarity Friend Trading.</td></tr>
+        <tr><td><strong>Legendary</strong></td><td>{c["rarities"]["legendary"]}</td><td>Not directly buyable</td><td>Obtained via Poké Ball chests, Gachas, Daily Legendary Capture or Challenge Tower (excluded from Friend Trading).</td></tr>
       </tbody>
     </table>
   </div>
@@ -906,7 +908,7 @@ def build_modes(d):
         ),
         (
             'What are the rules for trading Pokémon with friends?',
-            f'Friend trades require matching rarity, the recipient must not already own the Pokémon, and the received Pokémon inherits the level of the one you give. You can complete up to {trd["max_per_day"]} trades per day and each offer expires after {trd["offer_ttl_hours"]} hours.',
+            f'Friend trades require matching non-Legendary rarity (Legendaries cannot be traded), the recipient must not already own the Pokémon, and the received Pokémon inherits the level of the one you give. You can complete up to {trd["max_per_day"]} trades per day and each offer expires after {trd["offer_ttl_hours"]} hours.',
         ),
     ]
 
@@ -969,7 +971,7 @@ def build_modes(d):
 <section class="pv-guide-section" id="capture-trade">
   <h2>Daily Legendary Capture, Friend Trading &amp; Gacha pity</h2>
   <h3>Daily Legendary Capture ({cap["daily_tries"]} tries/day, {cap["throws_per_try"]} throws)</h3>
-  <p>Weaken the wild legendary below {cap["low_hp_threshold_pct"]}% HP for a {cap["low_hp_bonus_mult"]}× catch-rate multiplier. Each failed throw adds +{cap["pity_step_pct"]}% pity (up to {cap["pity_max_stacks"]} stacks). Base capture rates per Poké Ball in v{ver}:</p>
+  <p>Weaken the wild legendary to <strong>{cap["throw_unlock_hp_pct"]}% HP or below</strong> to unlock Poké Ball throws, and drop it to <strong>{cap["low_hp_bonus_hp_pct"]}% HP or below</strong> on hit to trigger the <strong>{cap["low_hp_bonus_mult"]}×</strong> capture multiplier (for example, a standard Poké Ball stays at 15% at 20% HP and rises to 22.5% at 10% HP). Each <strong>failed hunt</strong> adds <strong>+{cap["pity_step_pct"]}%</strong> pity, and after <strong>{cap["pity_max_stacks"]} failed hunts</strong> the next landing throw is guaranteed. Client v{ver} defines {len(cap["balls"])} named Poké Balls below (unlisted ball types default to {cap["default_unlisted_ball_pct"]}%, and the free fallback ball when out of stock uses the {cap["free_fallback_ball_pct"]}% Poké Ball rate):</p>
   <div class="table-wrap" tabindex="0" role="region" aria-label="Daily Capture Poké Ball base rates">
     <table>
       <thead><tr><th>Poké Ball</th><th>Base capture rate</th></tr></thead>
@@ -978,7 +980,7 @@ def build_modes(d):
   </div>
   <h3>Friend Trading &amp; Gacha pity numbers</h3>
   <ul>
-    <li><strong>Friend Trading:</strong> server-transactional swaps between friends; same rarity only, target must not own the species yet, received Pokémon keeps the level of the one you give, max <strong>{trd["max_per_day"]} trades/day</strong>, offers expire after <strong>{trd["offer_ttl_hours"]} hours</strong>.</li>
+    <li><strong>Friend Trading:</strong> server-transactional swaps between friends; matching <strong>non-Legendary</strong> rarity only (Legendaries are blocked from trading), target must not own the species yet, received Pokémon keeps the level of the one you give, max <strong>{trd["max_per_day"]} trades/day</strong>, offers expire after <strong>{trd["offer_ttl_hours"]} hours</strong>.</li>
     <li><strong>Regional &amp; Chest Gacha pity:</strong> <strong>{gac["region_epic_pity"]} pulls</strong> without an Epic or Legendary guarantees an Epic; <strong>{gac["chest_new_pokemon_pity"]} Poké Ball chests</strong> in a row without a new Pokémon guarantees a new unlock.</li>
     <li><strong>Skin &amp; seasonal Gachas:</strong> direct Shiny skin unlock costs {gac["shiny_direct_cost_rainbow"]} Rainbow Coins; Lucky Shiny pull costs {gac["lucky_shiny_cost"]} Rainbow ({gac["lucky_shiny_chance_pct"]}% base, {gac["lucky_shiny_pity"]}-pull pity); Lucky Region pull costs {gac["lucky_region_cost"]} Rainbow ({gac["lucky_region_chance_pct"]}% base, {gac["lucky_region_pity"]}-pull pity). Christmas Gift ({gac["xmas_event_window"]}) costs {gac["xmas_cost_1"]} Rainbow per pull ({gac["xmas_cost_10"]} for ×10) with {gac["xmas_skin_chance_pct"]}% event skin rate ({gac["xmas_skin_pity"]}-pull pity).</li>
   </ul>
@@ -988,7 +990,7 @@ def build_modes(d):
 </article>'''
     return (
         f'PokéVersus Modes, Ranked & 34-Week Mega Raids (v{ver})',
-        f'All {len(modes)} PokéVersus v{ver} modes (active vs rotated), Ranked 6-tier LP rules, 34-week Mega Raid schedule, 17 Poké Ball capture rates, Trading and Gacha pity.',
+        f'All {len(modes)} PokéVersus v{ver} modes (active vs rotated), Ranked 6-tier LP rules, 34-week Mega Raid schedule, {len(cap["balls"])} Poké Ball capture rates, Trading and Gacha pity.',
         body,
         faq_items,
     )
@@ -1188,7 +1190,7 @@ def build_es_page(d):
         <tr><td><strong>Niebla tóxica (Solo / Dúo)</strong></td><td>10 jugadores (o 5 parejas): rompe cajas por Caramelos Raros mientras la niebla se cierra; gana el último en pie.</td></tr>
         <tr><td><strong>Clasificatoria (Ranked)</strong></td><td>Se desbloquea con {rk["unlock_trophies"]} copas. 6 rangos (Novato a Campeón) + Top {rk["legend_top"]} Leyenda, vetos en todos los rangos, racha de 3 victorias (+{rk["streak_bonus_lp"]} PL) y escudo de {rk["demotion_shield_losses"]} derrotas al ascender.</td></tr>
         <tr><td><strong>Incursiones de fin de semana</strong></td><td>3 jugadores contra un Mega jefe de 10 niveles (70.000 PS base). Calendario v{ver}: Mega-Mewtwo Y (26/12/2026) y Mega-Rayquaza (02/01/2027).</td></tr>
-        <tr><td><strong>Intercambios entre amigos</strong></td><td>Misma rareza, que el otro no lo tenga, conserva tu nivel, máximo 3 al día y ofertas válidas 48 horas.</td></tr>
+        <tr><td><strong>Intercambios entre amigos</strong></td><td>Misma rareza no legendaria (los legendarios no se intercambian), que el otro no lo tenga, conserva tu nivel, máximo 3 al día y ofertas válidas 48 horas.</td></tr>
       </tbody>
     </table>
   </div>

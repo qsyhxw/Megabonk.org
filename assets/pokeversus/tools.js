@@ -116,7 +116,17 @@
       applyFilter();
     }
 
-    function revealTarget(id) {
+    function safeDecodeFrag(raw) {
+      if (!raw) return '';
+      try {
+        return decodeURIComponent(raw);
+      } catch (e) {
+        return raw;
+      }
+    }
+
+    function revealTarget(rawId) {
+      var id = safeDecodeFrag(rawId);
       if (!id) return;
       var target = document.getElementById(id);
       if (!target || !tbody.contains(target)) return;
@@ -183,7 +193,7 @@
     document.addEventListener('click', function (ev) {
       var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
       if (!a) return;
-      var frag = (a.getAttribute('href') || '').slice(1);
+      var frag = safeDecodeFrag((a.getAttribute('href') || '').slice(1));
       if (frag) {
         var el = document.getElementById(frag);
         if (el && tbody.contains(el) && el.hidden) {
