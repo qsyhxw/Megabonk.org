@@ -217,7 +217,7 @@ def update_bosses():
         html, count=1, flags=re.S,
     )
     html = re.sub(r'Updated [0-9]+ [A-Za-z]+ 2026 · [^<]+', f'Updated {UPDATED} · {VERSION}', html, count=1)
-    write_html(path, html, encoding='utf8')
+    path.write_text(html, encoding='utf8')
 
 
 def update_items():
@@ -282,7 +282,7 @@ def update_evolutions():
         html, count=1, flags=re.S,
     )
     html = re.sub(r'Updated [0-9]+ [A-Za-z]+ 2026 · [^<]+', 'Updated 10 December 2026 · Free Update 1', html, count=1)
-    write_html(path, html, encoding='utf8')
+    path.write_text(html, encoding='utf8')
 
 
 def update_enhancements():

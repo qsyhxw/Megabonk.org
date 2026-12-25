@@ -321,7 +321,7 @@ def update_bosses_ru_link():
         '<a href="/warhammer-survivors/ru/extremis-bosses/">Русский: все 6 Экстремис-боссов и контр-эволюции →</a></p>'
     )
     html = must_replace(html, old, new, 'bosses: russian language link')
-    write_html(path, html, encoding='utf8')
+    path.write_text(html, encoding='utf8')
 
 
 def update_catachan_de_link():

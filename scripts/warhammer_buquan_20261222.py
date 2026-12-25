@@ -259,7 +259,7 @@ def update_evolutions():
     if '#recipe-query,#recipe-universe' not in html:
         html = html.replace('</head>', '<style>#recipe-query,#recipe-universe{border:1px solid #9e8858}</style></head>', 1)
     html = re.sub(r'Updated [0-9]+ [A-Za-z]+ 2026 · [^<]+', f'Updated {UPDATED} · {VERSION}', html, count=1)
-    write_html(path, html, encoding='utf8')
+    path.write_text(html, encoding='utf8')
 
 
 def update_characters():
@@ -371,7 +371,7 @@ def update_bosses():
         html, count=1, flags=re.S,
     )
     html = re.sub(r'Updated [0-9]+ [A-Za-z]+ 2026 · [^<]+', f'Updated {UPDATED} · {VERSION}', html, count=1)
-    write_html(path, html, encoding='utf8')
+    path.write_text(html, encoding='utf8')
 
 
 def update_tier_list():

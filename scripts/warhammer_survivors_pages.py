@@ -97,6 +97,10 @@ def build():
             # write_html at the end, so skip the SEO/FAQ editor here (it needs the final visible FAQ).
             file.write_text(document, encoding='utf8')
             continue
+        if route == BASE + 'evolutions/':
+            # Intermediate evolutions layer: warhammer_buquan_20261225 appends final visible FAQ and runs write_html.
+            file.write_text(document, encoding='utf8')
+            continue
         write_html(file, document, encoding='utf8')
     build_tasks((ROOT/'warhammer-survivors/co-op/index.html').read_text(encoding='utf8'))
     from warhammer_query_batch import build as build_query_batch

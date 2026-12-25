@@ -41,6 +41,8 @@ def build():
  build_buquan_1222()
  from warhammer_buquan_20261224 import build as build_buquan_1224
  build_buquan_1224()
+ from warhammer_buquan_20261225 import build as build_buquan_1225
+ build_buquan_1225()
  from warhammer_secrets_codes import build as build_secrets_codes, build_de as build_secrets_codes_de
  build_secrets_codes(as_of_updated=True)
  build_secrets_codes_de(as_of_updated=True)
@@ -55,8 +57,10 @@ def build():
   'warhammer-survivors/majoris-boss/index.html',
   'warhammer-survivors/co-op/index.html',
   'warhammer-survivors/bosses/index.html',
+  'warhammer-survivors/evolutions/index.html',
   'warhammer-survivors/legend-of-catachan/index.html',
   'warhammer-survivors/ru/extremis-bosses/index.html',
+  'warhammer-survivors/es/jefes-extremis/index.html',
   'warhammer-survivors/de/geheimnisse/index.html',
   'warhammer-survivors/de/legende-von-catachan/index.html',
  ):
