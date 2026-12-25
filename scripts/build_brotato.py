@@ -12,22 +12,28 @@ NAV=[('Start here',PREFIX),('Evolution',PREFIX+'evolution/'),('Co-op',PREFIX+'co
 
 def figure(key, loading='lazy'):
  m=MEDIA[key]
- return f'<figure class="game-image"><a href="{m["path"]}"><img src="{m["path"]}" width="{m["width"]}" height="{m["height"]}" alt="{escape(m["alt"],quote=True)}" loading="{loading}"></a><figcaption>{m["caption"]} {m["source_text"] if m.get("source_text") else link(m["source"],"Image source")}</figcaption></figure>'
+ cap='' if m.get('hide_caption') else f'<figcaption>{m["caption"]} {m["source_text"] if m.get("source_text") else link(m["source"],"Image source")}</figcaption>'
+ return f'<figure class="game-image"><a href="{m["path"]}"><img src="{m["path"]}" width="{m["width"]}" height="{m["height"]}" alt="{escape(m["alt"],quote=True)}" loading="{loading}"></a>{cap}</figure>'
 
-def shell(route,title,desc,body,image='steam-0',error=False,hub=False):
+def shell(route,title,desc,body,image='steam-0',error=False,hub=False,fmt=None):
  nav=''.join(f'<a href="{u}">{t}</a>'for t,u in NAV)
  hubcss='<link rel="stylesheet" href="/assets/brotato/hub.css">' if hub else ''
- return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc,quote=True)}"><link rel="canonical" href="https://megabonk.org{route}"><meta property="og:type" content="article"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(desc,quote=True)}"><meta property="og:url" content="https://megabonk.org{route}"><meta property="og:image" content="https://megabonk.org{MEDIA[image]['path']}">{'<meta name="robots" content="noindex,follow">'if error else AD}<link rel="icon" href="/assets/brotato/favicon.ico"><link rel="apple-touch-icon" href="/assets/brotato/icon-180.png"><link rel="stylesheet" href="/assets/guide-article-layout.css"><link rel="stylesheet" href="/assets/brotato/theme.css">{hubcss}</head><body class="guide-layout bt-theme {"bt-hub" if hub else "bt-guide"}"><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap"><a class="brand" href="/brotato/"><img src="/assets/brotato/logo.svg" width="44" height="44" alt=""><span>Brotato<small>Independent player guides</small></span></a><nav class="desktop-nav" aria-label="Brotato navigation">{nav}</nav><details class="mobile-nav"><summary>Menu</summary><nav class="mobile-links" aria-label="Brotato mobile navigation">{nav}</nav></details></div></header><main class="wrap" id="main">{body}</main><footer class="footer"></footer></body></html>'''
+ fmt_attr=f' data-format="{fmt}"' if fmt else ''
+ return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc,quote=True)}"><link rel="canonical" href="https://megabonk.org{route}"><meta property="og:type" content="article"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(desc,quote=True)}"><meta property="og:url" content="https://megabonk.org{route}"><meta property="og:image" content="https://megabonk.org{MEDIA[image]['path']}">{'<meta name="robots" content="noindex,follow">'if error else AD}<link rel="icon" href="/assets/brotato/favicon.ico"><link rel="apple-touch-icon" href="/assets/brotato/icon-180.png"><link rel="stylesheet" href="/assets/guide-article-layout.css"><link rel="stylesheet" href="/assets/brotato/theme.css">{hubcss}</head><body{fmt_attr} class="guide-layout bt-theme {"bt-hub" if hub else "bt-guide"}"><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap"><a class="brand" href="/brotato/"><img src="/assets/brotato/logo.svg" width="44" height="44" alt=""><span>Brotato<small>Independent player guides</small></span></a><nav class="desktop-nav" aria-label="Brotato navigation">{nav}</nav><details class="mobile-nav"><summary>Menu</summary><nav class="mobile-links" aria-label="Brotato mobile navigation">{nav}</nav></details></div></header><main class="wrap" id="main">{body}</main><footer class="footer"></footer></body></html>'''
 
 def article(slug,title,desc,answer,image,sections):
  toc='<nav class="toc" aria-label="On this page">'+''.join(f'<a href="#{i}">{h}</a>'for i,h,_ in sections)+'</nav>'
- review_date='24 December 2026' if slug in {'mods','updates'} else '23 December 2026' if slug in {'bosses','evolution','caveman','shop'} else '4 December 2026' if slug in {'veteran','co-op'} else ('26 November 2026' if slug in {'unlocks','platforms','saves'} else '9 November 2026')
- body=f'<header class="article-head" id="guide"><p class="eyebrow">BROTATO · FIELD GUIDE</p><h1>{title}</h1><div class="answer"><p>{answer}</p></div><p class="byline">Megabonk.org editors · Checked {review_date} · Source-based guidance, no gameplay test</p></header><div class="article-layout">'+toc+'<article class="prose">'
+ review_date='26 December 2026' if slug in {'steam-workshop-suspended','mods','updates'} else '23 December 2026' if slug in {'bosses','evolution','caveman','shop'} else '4 December 2026' if slug in {'veteran','co-op'} else ('26 November 2026' if slug in {'unlocks','platforms','saves'} else '9 November 2026')
+ h1='Brotato Steam Workshop Suspended — Malicious Mods Safety & Fix Guide' if slug=='steam-workshop-suspended' else title
+ answer_html=answer if answer.lstrip().startswith('<') else f'<p>{answer}</p>'
+ byline=f'Megabonk.org · Updated {review_date} · Default branch (22 Dec patch)' if slug=='steam-workshop-suspended' else f'Megabonk.org editors · Checked {review_date} · Source-based guidance, no gameplay test'
+ fmt='fix' if slug=='steam-workshop-suspended' else None
+ body=f'<header class="article-head" id="guide"><p class="eyebrow">BROTATO · FIELD GUIDE</p><h1>{h1}</h1><div class="answer">{answer_html}</div><p class="byline">{byline}</p></header><div class="article-layout">'+toc+'<article class="prose">'
  for n,(i,h,t) in enumerate(sections):
   body+=f'<section id="{i}"><h2>{h}</h2>{t}</section>'
-  if n==0:body+=figure(image)
+  if n==0:body+=figure(image,'eager' if slug=='steam-workshop-suspended' else 'lazy')
  body+='<p><a href="#guide">Back to top ↑</a></p></article></div>'
- return shell(PREFIX+slug+'/',title,desc,body,image)
+ return shell(PREFIX+slug+'/',title,desc,body,image,fmt=fmt)
 
 def home():
  from brotato_home import manifest,hero,blocks
