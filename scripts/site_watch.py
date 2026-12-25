@@ -342,6 +342,24 @@ def snapshot(src):
         rows = [{"id": str(i["gid"]), "title": i["title"], "url": i["url"],
                  "date": time.strftime("%Y-%m-%d", time.gmtime(i["date"]))} for i in items]
         return keep_matching(src, rows)
+    if t == "steam_achievements":
+        appid = int(src["appid"])
+        url = ("https://api.steampowered.com/ISteamUserStats/"
+               f"GetGlobalAchievementPercentagesForApp/v2/?gameid={appid}")
+        data = json.loads(http_get(url))
+        items = (data.get("achievementpercentages") or {}).get("achievements")
+        if not isinstance(items, list):
+            raise WatchError("steam_achievements missing achievements list")
+        names = sorted({
+            str(i.get("name", "")).strip()
+            for i in items
+            if isinstance(i, dict) and str(i.get("name", "")).strip()
+        })
+        min_count = int(src.get("min_count", 1))
+        if len(names) < min_count:
+            raise WatchError(f"steam_achievements returned too few items ({len(names)} < {min_count})")
+        h12 = hashlib.sha256("\n".join(names).encode()).hexdigest()[:12]
+        return f"{len(names)}:{h12}", {"count": len(names), "names": names}, []
     if t == "json":
         url = _cache_bust_url(src["url"]) if src.get("cache_bust") else src["url"]
         hdrs = {"Cache-Control": "no-cache", "Pragma": "no-cache"} if src.get("cache_bust") else None
@@ -455,6 +473,20 @@ def run_sentinel(cfg, issues):
                 old = set(prev.get("summary", {}).get("ids", []))
                 new_rows = [r for r in rows if r["id"] not in old] or rows[:1]
                 body += [f"- {r.get('date', '')} [{r['title']}]({r['url']})" for r in new_rows]
+            elif "names" in summary:
+                old_names = set(prev.get("summary", {}).get("names", []))
+                new_names = set(summary["names"])
+                added = sorted(new_names - old_names)
+                removed = sorted(old_names - new_names)
+                old_n = prev.get("summary", {}).get("count", len(old_names))
+                new_n = summary.get("count", len(new_names))
+                body.append(f"- 成就数量：`{old_n}` → `{new_n}`（指纹 `{prev.get('fp')}` → `{fp}`）")
+                if added:
+                    tail = f" …（共 {len(added)} 项）" if len(added) > 30 else ""
+                    body.append("- 新增成就 API 名：" + ", ".join(f"`{x}`" for x in added[:30]) + tail)
+                if removed:
+                    tail = f" …（共 {len(removed)} 项）" if len(removed) > 30 else ""
+                    body.append("- 移除成就 API 名：" + ", ".join(f"`{x}`" for x in removed[:30]) + tail)
             elif "values" in summary:
                 ov = prev.get("summary", {}).get("values", {})
                 body += [f"- `{k}`: `{ov.get(k)}` → `{v}`" for k, v in summary["values"].items() if ov.get(k) != v]

@@ -408,6 +408,89 @@ class SiteWatchTests(unittest.TestCase):
         self.assertFalse(site_watch.is_excluded_url("https://d2survivors.org/wiki/quivers", d2_pref, d2_re))
         self.assertIn("d2survivors.lol", d2.get("note", ""))
 
+    def test_steam_achievements_ignores_percent_drift_and_reports_added_removed(self):
+        src = {"id": "rs-ach", "name": "RS Achievements", "type": "steam_achievements", "appid": 4617500, "min_count": 2}
+        payload_a = json.dumps({
+            "achievementpercentages": {
+                "achievements": [
+                    {"name": "ACH_B", "percent": 12.3},
+                    {"name": "ACH_A", "percent": 80.1},
+                ]
+            }
+        }).encode("utf-8")
+        # Reordered and percent values drifted — fingerprint must remain identical
+        payload_b = json.dumps({
+            "achievementpercentages": {
+                "achievements": [
+                    {"name": "ACH_A", "percent": 81.9},
+                    {"name": "ACH_B", "percent": 11.4},
+                ]
+            }
+        }).encode("utf-8")
+        with mock.patch.object(site_watch, "http_get", return_value=payload_a):
+            fp1, sum1, rows1 = site_watch.snapshot(src)
+        with mock.patch.object(site_watch, "http_get", return_value=payload_b):
+            fp2, sum2, rows2 = site_watch.snapshot(src)
+        self.assertEqual(fp1, fp2)
+        self.assertEqual(sum1, {"count": 2, "names": ["ACH_A", "ACH_B"]})
+        self.assertEqual(rows1, [])
+        self.assertEqual(rows2, [])
+
+        # Adding ACH_C and removing ACH_B must open an issue listing exact API names
+        payload_c = json.dumps({
+            "achievementpercentages": {
+                "achievements": [
+                    {"name": "ACH_A", "percent": 82.0},
+                    {"name": "ACH_C", "percent": 0.5},
+                ]
+            }
+        }).encode("utf-8")
+        cfg = {"site": "megabonk.org", "sources": [dict(src, affected=["/revenant-survivors/achievements/"])]}
+        issues = DummyIssues({
+            "sentinel:rs-ach": ({"fp": fp1, "summary": sum1, "at": "2026-12-25T00:00Z"}, "https://example.test/issues/1")
+        })
+        out = io.StringIO()
+        with mock.patch.object(site_watch, "http_get", return_value=payload_c), redirect_stdout(out):
+            failures, warnings = site_watch.run_sentinel(cfg, issues)
+        self.assertEqual(failures, [])
+        self.assertEqual(warnings, [])
+        self.assertEqual(len(issues.created), 1)
+        body = issues.created_bodies[0]
+        self.assertIn("`ACH_C`", body)
+        self.assertIn("`ACH_B`", body)
+        self.assertIn("成就数量：`2` → `2`", body)
+
+    def test_steam_achievements_rejects_invalid_or_shrunk_payloads(self):
+        src = {"id": "rs-ach", "type": "steam_achievements", "appid": 4617500, "min_count": 50}
+        for bad in (
+            b"{}",
+            b'{"achievementpercentages": {"achievements": "not-a-list"}}',
+            b'{"achievementpercentages": {"achievements": [{"name": "ACH_ONLY_ONE", "percent": 50.0}]}}',
+        ):
+            with mock.patch.object(site_watch, "http_get", return_value=bad):
+                with self.assertRaises(site_watch.WatchError):
+                    site_watch.snapshot(src)
+
+    def test_sentinel_config_covers_revenant_survivors_expansion(self):
+        cfg = json.loads((Path(__file__).resolve().parents[1] / "config" / "sentinel.json").read_text(encoding="utf-8"))
+        by_id = {s["id"]: s for s in cfg["sources"]}
+        self.assertIn("revenant-survivors-steam", by_id)
+        self.assertIn("revenant-survivors-achievements", by_id)
+        steam_aff = by_id["revenant-survivors-steam"]["affected"]
+        for expected in (
+            "/revenant-survivors/beginners-guide/",
+            "/revenant-survivors/platforms-steam-deck/",
+            "/revenant-survivors/characters/",
+            "/revenant-survivors/worlds-bosses/",
+            "/revenant-survivors/achievements/",
+            "data/revenant-achievements.json",
+        ):
+            self.assertIn(expected, steam_aff)
+        ach_src = by_id["revenant-survivors-achievements"]
+        self.assertEqual(ach_src["type"], "steam_achievements")
+        self.assertEqual(ach_src["appid"], 4617500)
+        self.assertGreaterEqual(ach_src["min_count"], 50)
+
 
 if __name__ == "__main__":
     unittest.main()

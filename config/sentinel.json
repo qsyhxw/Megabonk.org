@@ -85,13 +85,37 @@
       "type": "steam_news",
       "appid": 4617500,
       "title_match": "^(?=.*\\b(patch|hotfix|balance|optimi[sz]\\w*|bugfix|roadmap|ports?|platform|update|content|nerf|buff|fix(?:es)?)\\b).*|^(?!.*(% off|\\bsale\\b|soundtrack|\\bost\\b|\\bvinyl\\b|\\bmerch\\b|wishlist|steam next fest|nominat|steam awards|labor of love)).*",
+      "note": "Check Patch 0.6.6+ / 1.0 launch, new characters, new worlds, Colosseum mode, Steam Deck verification or console announcements before updating pages.",
       "affected": [
-        "/revenant-survivors/",
-        "/revenant-survivors/stuck-after-run/",
+        "/revenant-survivors/ (hub status, updates & FAQ)",
+        "/revenant-survivors/beginners-guide/",
+        "/revenant-survivors/platforms-steam-deck/",
+        "/revenant-survivors/characters/",
+        "/revenant-survivors/worlds-bosses/",
+        "/revenant-survivors/achievements/",
         "/revenant-survivors/hard-mode/",
         "/revenant-survivors/permanent-progression/",
         "/revenant-survivors/demo-save-transfer/",
-        "/revenant-survivors/controller-auto-attack/"
+        "/revenant-survivors/controller-auto-attack/",
+        "/revenant-survivors/stuck-after-run/",
+        "/revenant-survivors/about/",
+        "data/revenant-achievements.json",
+        "data/revenant-survivors-pages.json"
+      ]
+    },
+    {
+      "id": "revenant-survivors-achievements",
+      "name": "Revenant Survivors Steam achievement schema (AppID 4617500)",
+      "type": "steam_achievements",
+      "appid": 4617500,
+      "min_count": 50,
+      "note": "Tracks sorted Steam achievement API names only (ignores daily unlock percentage drift) to detect newly added/renamed achievements and sync data/revenant-achievements.json.",
+      "affected": [
+        "/revenant-survivors/achievements/",
+        "/revenant-survivors/worlds-bosses/",
+        "/revenant-survivors/ (FAQ & hub counts)",
+        "/revenant-survivors/about/",
+        "data/revenant-achievements.json"
       ]
     },
     {
