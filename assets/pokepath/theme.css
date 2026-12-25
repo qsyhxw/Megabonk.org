@@ -177,8 +177,8 @@ body.pp-theme{margin:0;background:radial-gradient(900px 420px at 50% -140px,#3b1
 /* 任务页截图（沿用 task-image 标记），与首页配图同一画框 */
 .pp-theme .task-image{margin:18px 0;background:var(--stone);border:1px solid var(--edge);border-radius:4px;padding:8px}
 .pp-theme .task-image img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:0;image-rendering:auto}
-.pp-theme .task-image.pumpkaboo img,.pp-theme .task-image.excadrill img{max-width:260px;margin:0 auto;image-rendering:pixelated}
-.pp-theme .task-image.excadrill img{image-rendering:auto}
+.pp-theme .task-image.pumpkaboo img{max-width:128px;width:128px;height:128px;margin:0 auto;image-rendering:pixelated}
+.pp-theme .task-image.excadrill img{max-width:260px;margin:0 auto;image-rendering:auto}
 .pp-theme .task-image figcaption{color:var(--dim);font-size:13px;padding:8px 4px 0}
 .pp-theme .prose a[target=_blank]{overflow-wrap:anywhere}
 @media(max-width:600px){.pp-theme .task-image img{max-height:200px}.pp-theme .brand{font-size:17px}.pp-theme .brand small{font-size:8px}}
@@ -186,7 +186,7 @@ body.pp-theme{margin:0;background:radial-gradient(900px 420px at 50% -140px,#3b1
 /* F4 交互数据库与同类游戏筛选器（/pokepath/games-like-pokepath/） */
 .pp-theme .pp-sim-panel{background:var(--stone);border:1px solid var(--edge);border-radius:4px;padding:18px;margin:18px 0 26px}
 .pp-theme .pp-mode-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.pp-theme .pp-mode-tab{margin:0;padding:8px 13px;min-height:40px;font:700 13px/1.25 var(--body);background:var(--panel);color:var(--text);border:1px solid var(--rim);border-radius:3px;cursor:pointer;text-decoration:none}
+.pp-theme .pp-mode-tab{margin:0;padding:8px 13px;min-height:40px;font:700 13px/1.25 var(--body);background:var(--panel);color:var(--text);border:1px solid var(--edge);border-radius:3px;cursor:pointer;text-decoration:none}
 .pp-theme .pp-mode-tab:hover{border-color:var(--edge-hi);color:#ffffff}
 .pp-theme .pp-mode-tab.is-active{background:linear-gradient(var(--edge-hi),var(--edge));color:#10131a;border-color:#dfe7fb}
 .pp-theme .pp-filter-bar{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin:0 0 12px}
@@ -206,8 +206,14 @@ body.pp-theme{margin:0;background:radial-gradient(900px 420px at 50% -140px,#3b1
 .pp-theme .pp-tag-live{background:#1c4732;color:#b9f5d0;border:1px solid #3c8c61}
 .pp-theme .pp-tag-revival{background:#2d3b59;color:#cfe0ff;border:1px solid #6f82ab}
 .pp-theme .pp-tag-warn{background:#522020;color:#ffd0ce;border:1px solid #b3302b}
-.pp-theme .pp-sim-table tbody tr.is-highlight{background:#343c52;outline:2px solid var(--edge-hi);outline-offset:-2px}
-.pp-theme .pp-sim-table .empty-row td{text-align:center;color:var(--edge-hi);padding:22px 16px;font-weight:600}
+.pp-theme .pp-tag-mega{background:#3a2559;color:#e7d5ff;border:1px solid #8a64c2}
+.pp-theme .pp-tag-secret{background:#47341a;color:#ffe2a8;border:1px solid #b5883b}
+.pp-theme .pp-icon-contain{width:40px;height:40px;flex:0 0 40px;border-radius:4px;border:1px solid var(--rim);background:var(--night);object-fit:contain;padding:2px;display:block}
+.pp-theme .pp-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pp-theme .pp-db-table td.pp-desc-col{min-width:220px}
+.pp-theme .pp-db-table td.pp-stat-col{min-width:130px}
+.pp-theme .pp-sim-table tbody tr.is-highlight,.pp-theme .pp-db-table tbody tr.is-highlight{background:#343c52;outline:2px solid var(--edge-hi);outline-offset:-2px}
+.pp-theme .pp-sim-table .empty-row td,.pp-theme .pp-db-table .empty-row td{text-align:center;color:var(--edge-hi);padding:22px 16px;font-weight:600}
 .pp-theme .pp-pick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 8px}
 .pp-theme .pp-pick-card{background:var(--panel);border:1px solid var(--rim);border-top:3px solid var(--edge);border-radius:4px;padding:15px;display:flex;flex-direction:column;gap:8px}
 .pp-theme .pp-pick-head{display:flex;align-items:center;gap:10px}
