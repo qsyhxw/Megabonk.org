@@ -685,11 +685,17 @@
       "url": "https://pokeisaac.com/",
       "extract": "(window\\.PI_VERSION\\s*=\\s*\"[^\"]+\")(?=.*?window\\.PI_LANGS\\s*=\\s*\\[[^\\]]+\\])",
       "min_chars": 20,
-      "note": "Monitors the official PI_VERSION constant (while asserting PI_LANGS is present and ignoring PI_FILEV asset hashes). Re-check in-game chapter count, modes, languages and startup steps before updating /poke-isaac/.",
+      "note": "Monitors the official PI_VERSION constant (while asserting PI_LANGS is present and ignoring PI_FILEV asset hashes). Re-check in-game chapter count, modes, languages, type passives, XP/Luck formulas and secret room rules before updating /poke-isaac/ guides.",
       "affected": [
         "/poke-isaac/ (version note, #about, #start & #which-game)",
-        "scripts/build_pokeisaac.py",
-        "data/poke-isaac-pages.json"
+        "/poke-isaac/codes/ (redeem code status & Creator Code rules)",
+        "/poke-isaac/best-teams/ (18 type passives & team switching)",
+        "/poke-isaac/how-to-evolve/ (XP/scaleFloor & Everstone rules)",
+        "/poke-isaac/secret-rooms/ (Secret & Super Secret generator rules)",
+        "/poke-isaac/luck-guide/ (Luck & Item Tier unlock thresholds)",
+        "data/poke-isaac-data.json",
+        "data/poke-isaac-pages.json",
+        "scripts/build_pokeisaac.py"
       ]
     },
     {
@@ -699,10 +705,27 @@
       "url": "https://pokeisaac.com/legal-en.html",
       "extract": "(<section id=\"proyecto\">.*</section>)",
       "min_chars": 5000,
-      "note": "Check website-only distribution (no official APK), guest vs account saving, co-op direct-connection IP notice and service providers before updating /poke-isaac/ or /privacy-policy#poke-isaac.",
+      "note": "Check official distribution rules, CC BY-NC sprite/icon attribution, guest vs account saving, co-op direct-connection IP notice and service providers before updating /poke-isaac/ or /privacy-policy#poke-isaac.",
       "affected": [
         "/poke-isaac/ (#about, #save, #faq & #which-game)",
+        "/poke-isaac/download/ (distribution & platform rules)",
+        "/poke-isaac/about/ (non-official & CC BY-NC copyright boundary)",
         "/privacy-policy#poke-isaac",
+        "scripts/build_pokeisaac.py"
+      ]
+    },
+    {
+      "id": "poke-isaac-apps",
+      "name": "PokéIsaac official Windows/Android apps download gate",
+      "type": "page_hash",
+      "url": "https://pokeisaac.com/apps.html",
+      "extract": "(<div class=\"wrap\">.*</body>)",
+      "min_chars": 4000,
+      "note": "Notify only. Tracks the official Windows installer & Android APK page (tester/admin closed beta since 2026-11-06). If the tester gate opens to public downloads or platforms change, verify the live page before updating /poke-isaac/download/.",
+      "affected": [
+        "/poke-isaac/download/ (Windows installer, Android APK & closed-beta gate)",
+        "/poke-isaac/ (download status summary)",
+        "data/poke-isaac-data.json",
         "scripts/build_pokeisaac.py"
       ]
     },
