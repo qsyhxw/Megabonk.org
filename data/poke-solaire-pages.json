@@ -1,42 +1,50 @@
 {
-  "_note": "PokéSolaire 页面清单（SOP v3.24，02 §2.6 / §2.6.1 小型专区）。LIGHT_CONTENT 单页：页脚与信任页沿用站级（02 §5.1）。导航、首页任务卡、最新更新、FAQ 由 scripts/build_poke_solaire.py 读取本清单生成；register_page.py 校验导航与登记。",
+  "_note": "PokéSolaire 页面清单（SOP v3.24，02 §2.6）。LIGHT_CONTENT 6 页专区：页脚与信任页沿用站级（02 §5.1）。导航、面包屑、首页任务卡、最新更新、FAQ 与相关指南由 scripts/build_poke_solaire.py 与 register_page.py 从本清单与 data/poke-solaire-data.json 统一生成。",
   "game": "poke-solaire",
   "name": "PokéSolaire",
   "base": "/poke-solaire/",
   "site": "https://megabonk.org",
-  "sections": [{"id": "play", "label": "Play"}],
-  "nav": [],
-  "nav_extra": [
-    {"label": "Play", "href": "/poke-solaire/#play"},
-    {"label": "Start here", "href": "/poke-solaire/#start"},
-    {"label": "Saves", "href": "/poke-solaire/#saves"},
-    {"label": "Which game?", "href": "/poke-solaire/#which-game"},
-    {"label": "More games", "href": "/poke-solaire/#more-games"}
+  "sections": [
+    {"id": "play", "label": "Play"},
+    {"id": "runes", "label": "Runes"},
+    {"id": "bosses", "label": "Bosses"},
+    {"id": "pokemon", "label": "Pokémon & Eggs"},
+    {"id": "items", "label": "Blessings & Items"},
+    {"id": "controls", "label": "Controls & Mobile"}
   ],
-  "integrations": {"all": ["adsense-1"]},
+  "nav": ["", "runes", "bosses", "pokemon", "items", "controls"],
+  "nav_extra": [
+    {"label": "More games", "href": "/#more-games"}
+  ],
+  "integrations": {"all": ["nitropay-stub", "nitropay-loader", "nitropay-units"]},
   "cards": [
-    {"label": "Play the original", "href": "#play", "icon": "play", "blurb": "Click-loaded window, or the original in its own tab."},
-    {"label": "First session", "href": "#start", "icon": "steps", "blurb": "Click gate, guest prompt, first-run notice, starter egg and first room."},
-    {"label": "Switch to English", "href": "#language", "icon": "lang", "blurb": "Ajustes → Idioma → English; menus, combat and boss lines translate."},
-    {"label": "Controls", "href": "#controls", "icon": "pad", "blurb": "Keyboard, gamepad mapping, built-in Codex and Tab type switch."},
-    {"label": "Saves & accounts", "href": "#saves", "icon": "save", "blurb": "Guest saves stay in this browser profile; accounts sync in the cloud."},
-    {"label": "Right game name", "href": "#which-game", "icon": "ask", "blurb": "Not PokéSouls, PokéRogue or the French creator."}
+    {"label": "Play the original", "href": "#play", "icon": "play", "blurb": "Click-loaded pokesolaire.com window (v2.1.1), or open the original in its own tab."},
+    {"label": "All 24 Runes", "href": "/poke-solaire/runes/", "icon": "rune", "blurb": "Every unlock challenge, 3 to 6 slot milestones, 5-tier Ember costs and boss builds."},
+    {"label": "6 Legendary Bosses", "href": "/poke-solaire/bosses/", "icon": "boss", "blurb": "Mewtwo, Darkrai, Giratina, Rayquaza, Tyranitar & Garchomp tells, parry rings and weight classes."},
+    {"label": "151 Pokémon & Eggs", "href": "/poke-solaire/pokemon/", "icon": "egg", "blurb": "All 79 Gen-1 families, Estelar/Brillo/Cobre gacha odds, x10 pity and V-key evolutions."},
+    {"label": "Blessings & Items", "href": "/poke-solaire/items/", "icon": "item", "blurb": "All 38 in-run Blessings, 29 two-slot Held Items and 14 Bazar shop Orb prices."},
+    {"label": "Controls & Mobile", "href": "/poke-solaire/controls/", "icon": "pad", "blurb": "All 17 keyboard defaults, gamepad buttons, mobile touch, GPU lag fixes and Daily Ranking math."}
   ],
   "updates": [
-    {"date": "2026-12-18", "text": "Original host recovered (HTTP 200, no frame block): pokesolaire.com loads again in the embedded window and its own tab, running client v2.1.1 (redesigned 2.5D pixel-art menu, 24 Runes, built-in Codex and reworked bosses).", "label": "Play window", "href": "#play"},
-    {"date": "2026-11-22", "text": "Historical outage (now resolved): pokesolaire.com temporarily returned a Vercel HTTP 402 deployment-disabled error before recovering on 17 December 2026.", "label": "Play window", "href": "#play"},
-    {"date": "2026-11-05", "text": "Client v1.8 menus, language settings and the first labyrinth room checked as a guest.", "label": "First session", "href": "#start"},
-    {"date": "2026-11-01", "text": "Developer notes list v1.8: the game in English, Português and Français.", "label": "Language", "href": "#language"}
+    {"date": "2026-12-25", "text": "Full v2.1.1 data guides added: 24 Runes, 6 Legendary Bosses, 151 Gen-1 Pokémon & 3 egg banners, 38 Blessings + 29 Held Items + 14 Bazar items, and full 17-key Controls & Daily Ranking math.", "label": "Runes guide", "href": "/poke-solaire/runes/"},
+    {"date": "2026-12-18", "text": "Original host recovered (HTTP 200, no frame block): pokesolaire.com loads again in the embedded window and its own tab, running client v2.1.1.", "label": "Play window", "href": "#play"},
+    {"date": "2026-11-08", "text": "Client v2.1.1 (Chile time) shipped ranking-profile modal fixes on top of the v2.1 2.5D pixel-art campfire menu and v2.0 24 Runes and fixed-pattern bosses.", "label": "Bosses & tells", "href": "/poke-solaire/bosses/"},
+    {"date": "2026-11-01", "text": "Client v1.8 added English, Português and Français localization via Settings → Language.", "label": "Switch to English", "href": "#language"}
   ],
   "faq": [
-    {"q": "Is PokéSolaire free to play?", "a": "The in-game Legal panel calls it a non-profit fan game, free with no ads or purchases, and guest play needs no account. Ko-fi donations are voluntary.", "href": "#play"},
-    {"q": "Can I play PokéSolaire in English?", "a": "Yes (added in v1.8 and confirmed in client v2.1.1). Open Ajustes, then Idioma, and choose English (Português and Français sit beside it); menus, combat, blessings, items, types and boss lines translate.", "href": "#language"},
-    {"q": "Is the PokéSolaire site working right now?", "a": "Yes, as of 18 December 2026 pokesolaire.com recovered from its earlier HTTP 402 deployment-disabled outage and returns HTTP 200 with no frame-blocking headers, loading client v2.1.1 in both the window above and a separate tab.", "href": "#play"},
-    {"q": "Will my guest save move to another browser?", "a": "No. The guest entry prompt and first-run notice say guest progress saves only in this browser and does not appear on the global ranking. An in-game account keeps progress in the cloud.", "href": "#saves"},
-    {"q": "Is PokéSolaire the same game as PokéSouls?", "a": "No. PokéSouls: Episode Charmander is a different souls-like Pokémon fan game on itch.io, and the French creator named Pokesolaire is a person, not this browser game.", "href": "#which-game"},
-    {"q": "What are the PokéSolaire controls?", "a": "Ajustes has TECLADO and MANDO tabs, and the v2.0+ Códice includes a live Controls tab with your bound keys. On a gamepad, Roll is A or ✕ and Block is RB or R1; Tab switches your elemental type on keyboard.", "href": "#controls"}
+    {"q": "Is PokéSolaire free to play?", "a": "Yes. The in-game Legal panel states PokéSolaire is a non-profit fan game with no ads or purchases, and guest play needs no account. Ko-fi donations are voluntary and give no gameplay advantage.", "href": "#play"},
+    {"q": "Can I play PokéSolaire in English?", "a": "Yes. Open Settings (Ajustes), select Language (Idioma), and pick English (Português and Français sit beside it). Menus, combat prompts, blessings, items, types and boss lines translate.", "href": "#language"},
+    {"q": "Are there any PokéSolaire promo or redeem codes?", "a": "No. Client v2.1.1 has no promo or gift-code redemption system. Free eggs, Rare Candies and Solaire Embers come from clearing rooms, Daily Missions and permanent challenges instead.", "href": "/poke-solaire/pokemon/#missions"},
+    {"q": "How do you unlock more Rune slots in PokéSolaire?", "a": "You start with 3 Rune slots and expand up to 6 slots by clearing three milestones: beat your first boss (slot 4), beat the first boss in 5 runs (slot 5), and defeat 5 different Legendary bosses (slot 6).", "href": "/poke-solaire/runes/"},
+    {"q": "Will my guest save move to another browser?", "a": "No. Guest progress saves only in the current browser profile and does not enter the global ranking. Creating an in-game account stores progress in the cloud and grants a bonus Rare Egg.", "href": "#saves"},
+    {"q": "Is PokéSolaire the same game as PokéSouls?", "a": "No. PokéSouls: Episode Charmander is a different souls-like Pokémon fan game on itch.io, and the French creator named Pokesolaire is a Pokémon TCG YouTuber, not this browser game.", "href": "#which-game"}
   ],
   "pages": [
-    {"slug": "", "title": "PokéSolaire: Play the Original & Start Guide", "section": "play", "updated": "2026-12-18"}
+    {"slug": "", "title": "PokéSolaire: Play the Original & Start Guide", "section": "play", "updated": "2026-12-25"},
+    {"slug": "runes", "title": "All 24 Runes, unlocks & builds", "section": "runes", "card": 1, "blurb": "24 Runes, 3 to 6 slot milestones, 5-tier Ember costs and boss builds.", "related": ["bosses", "items", "pokemon"], "updated": "2026-12-25"},
+    {"slug": "bosses", "title": "6 Legendary Bosses, tells & parry", "section": "bosses", "card": 2, "blurb": "Mewtwo, Darkrai, Giratina, Rayquaza, Tyranitar & Garchomp stats, rings and weight classes.", "related": ["runes", "items", "controls"], "updated": "2026-12-25"},
+    {"slug": "pokemon", "title": "151 Pokémon, Eggs & Evolutions", "section": "pokemon", "card": 3, "blurb": "79 Gen-1 families, Estelar/Brillo/Cobre gacha odds, x10 pity and mid-run evolutions.", "related": ["runes", "items", "bosses"], "updated": "2026-12-25"},
+    {"slug": "items", "title": "Blessings, Held Items & Shop", "section": "items", "card": 4, "blurb": "38 Blessings, 29 Held Items (2 slots) and 14 Bazar shop items with Orb prices.", "related": ["runes", "bosses", "pokemon"], "updated": "2026-12-25"},
+    {"slug": "controls", "title": "Controls, Mobile & Daily Ranking", "section": "controls", "card": 5, "blurb": "17 keyboard binds, gamepad layout, mobile touch, GPU lag fixes and Daily Ranking math.", "related": ["bosses", "runes", "pokemon"], "updated": "2026-12-25"}
   ]
 }
