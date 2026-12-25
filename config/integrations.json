@@ -1303,6 +1303,13 @@
         "pokerogue/shiny-luck-eggs/index.html",
         "pokerogue/trash-to-treasure/index.html",
         "pokeversus/index.html",
+        "pokeversus/starters/index.html",
+        "pokeversus/tier-list/index.html",
+        "pokeversus/pokemon/index.html",
+        "pokeversus/held-items/index.html",
+        "pokeversus/modes/index.html",
+        "pokeversus/mobile-and-platforms/index.html",
+        "pokeversus/es/index.html",
         "revenant-survivors/controller-auto-attack/index.html",
         "revenant-survivors/demo-save-transfer/index.html",
         "revenant-survivors/hard-mode/index.html",
@@ -2128,6 +2135,13 @@
         "pokerogue/shiny-luck-eggs/index.html",
         "pokerogue/trash-to-treasure/index.html",
         "pokeversus/index.html",
+        "pokeversus/starters/index.html",
+        "pokeversus/tier-list/index.html",
+        "pokeversus/pokemon/index.html",
+        "pokeversus/held-items/index.html",
+        "pokeversus/modes/index.html",
+        "pokeversus/mobile-and-platforms/index.html",
+        "pokeversus/es/index.html",
         "revenant-survivors/controller-auto-attack/index.html",
         "revenant-survivors/demo-save-transfer/index.html",
         "revenant-survivors/hard-mode/index.html",
@@ -2955,6 +2969,13 @@
         "pokerogue/shiny-luck-eggs/index.html",
         "pokerogue/trash-to-treasure/index.html",
         "pokeversus/index.html",
+        "pokeversus/starters/index.html",
+        "pokeversus/tier-list/index.html",
+        "pokeversus/pokemon/index.html",
+        "pokeversus/held-items/index.html",
+        "pokeversus/modes/index.html",
+        "pokeversus/mobile-and-platforms/index.html",
+        "pokeversus/es/index.html",
         "revenant-survivors/controller-auto-attack/index.html",
         "revenant-survivors/demo-save-transfer/index.html",
         "revenant-survivors/hard-mode/index.html",
@@ -10383,7 +10404,8 @@
       "enabled": true,
       "authorization": "2026-11-05 PV-EXEC original-host click-load game; expand/hide/return preserve frame.",
       "include": [
-        "pokeversus/index.html"
+        "pokeversus/index.html",
+        "pokeversus/es/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -10391,6 +10413,32 @@
           "tag": "script",
           "attrs": {
             "src": "/assets/pokeversus/play.js"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "location": "head",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "pokeversus-tools",
+      "kind": "local-script",
+      "enabled": true,
+      "authorization": "2026-12-25 PV-BUQUAN-1225 local read-only filters, sorters, and deep-link anchor unlock for PokéVersus starters, tier-list, pokemon database and held-items; zero network or storage.",
+      "include": [
+        "pokeversus/starters/index.html",
+        "pokeversus/tier-list/index.html",
+        "pokeversus/pokemon/index.html",
+        "pokeversus/held-items/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "tag": "script",
+          "attrs": {
+            "src": "/assets/pokeversus/tools.js?v=71350a82"
           },
           "boolean_attrs": [
             "defer"
@@ -11440,7 +11488,7 @@
       ]
     }
   ],
-  "change_reference": "2026-12-25 SA-BUQUAN (+7 Survivor: Ace content pages inherit NitroPay once)",
+  "change_reference": "2026-12-25 PV-BUQUAN-1225 ROADMAP PokéVersus v3.6 7-page expansion, NitroPay Site 2373 inheritance, ES play frame & local tools",
   "protected_containers": {
     "pokebonk/play/index.html": [
       {
@@ -11541,6 +11589,21 @@
           "id": "game-frame",
           "title": "PokéSolaire original game hosted by pokesolaire.com",
           "data-src": "https://pokesolaire.com/",
+          "allow": "autoplay; fullscreen; gamepad",
+          "allowfullscreen": null,
+          "referrerpolicy": "strict-origin-when-cross-origin",
+          "hidden": null
+        },
+        "location": "body"
+      }
+    ],
+    "pokeversus/es/index.html": [
+      {
+        "tag": "iframe",
+        "attrs": {
+          "id": "game-frame",
+          "title": "PokéVersus juego original alojado en pokeversus.com",
+          "data-src": "https://pokeversus.com/",
           "allow": "autoplay; fullscreen; gamepad",
           "allowfullscreen": null,
           "referrerpolicy": "strict-origin-when-cross-origin",
