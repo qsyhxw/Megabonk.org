@@ -36,6 +36,8 @@ def _tier_grid_html(data):
     rows = []
     for t in data['tiers']:
         tid = t['id']
+        if not by_tier[tid]:
+            continue
         chips = []
         for c in by_tier[tid]:
             chips.append(
@@ -112,6 +114,7 @@ def render(shell, figure):
     ) + '</aside>'
 
     # 08 F3: Patch + ranking basis directly under H1; keep header compact so .tier-grid lands above the mobile fold (<844px) and before first H2
+    nec = next(c for c in data['classes'] if c['id'] == 'necromancer')
     head = (
         f'<header class="article-head" id="guide">'
         f'<span class="tag">Tier list · Patch {escape(patch)}</span>'
@@ -119,7 +122,7 @@ def render(shell, figure):
         f'<p class="meta">Megabonk.org · Updated {escape(updated)} · Patch {escape(patch)} · '
         f'Ladder &amp; Community Rankings</p>'
         f'<div class="answer"><p><strong>S-Tier ({escape(s_names)}):</strong> '
-        f'In D2 Survivors (<em>Diablo Survivors</em>), pick <strong>{escape(sc_top["name"])}</strong> (SC #{sc_top["sc_top1"]}) or <strong>Necromancer</strong> (SC #2020) for Softcore, '
+        f'In D2 Survivors (<em>Diablo Survivors</em>), pick <strong>{escape(sc_top["name"])}</strong> (SC #{sc_top["sc_top1"]}) or <strong>Necromancer</strong> (SC #{nec["sc_top1"]}) for Softcore, '
         f'<strong>{escape(hc_top["name"])}</strong> (HC #{hc_top["hc_top1"]}) for Hardcore, and <strong>Paladin</strong> to start.</p></div>'
         '</header>'
         f'<section class="tier-board" aria-label="Class tier rankings">'
@@ -163,6 +166,11 @@ def render(shell, figure):
         f'<td>{escape(c["unlock"])}</td></tr>'
         for c in sc_sorted
     )
+    hc_note = (
+        '<p class="meta">*Classes with fewer than 20 verified Hardcore entries show their lowest verified entry in the HC #20 column.</p>'
+        if any(c.get('hc_entries', 20) < 20 for c in data['classes'])
+        else '<p class="meta">Note (Patch 20261224.1): Online play and live leaderboards close December 31, 2026; copy online heroes offline via PLAY ONLINE through January 31, 2027.</p>'
+    )
     sec_ladder = (
         f'<section id="ladder-table"><h2>All {n_cls} classes: server-verified Terror tier ladder data</h2>'
         f'<p>Rankings combine {ls["sc_tier1_runs"]:,} Softcore Tier-1 runs ({ls["sc_tier1_players"]:,} players) and {ls["hc_tier1_runs"]:,} Hardcore Tier-1 runs ({ls["hc_tier1_players"]:,} players) '
@@ -172,16 +180,21 @@ def render(shell, figure):
         '<div class="table-wrap" tabindex="0"><table>'
         '<thead><tr><th>Class</th><th>Tier</th><th>SC #1</th><th>SC Top-5 Med</th><th>SC #20</th><th>HC #1</th><th>HC Top-5 Med</th><th>HC #20</th><th>Files needed</th></tr></thead>'
         f'<tbody>{ladder_rows}</tbody></table></div>'
-        '<p class="meta">*Warlock had 18 verified Hardcore entries at snapshot time (4 days after Patch 20261216.2 launch), so the HC floor column shows entry #18.</p>'
-        '</section>'
+        + hc_note
+        + '</section>'
     )
 
     # H2 #3: All 8 class breakdowns grouped by S / A / B + second real in-game screenshot
     breakdown_blocks = []
     for t in data['tiers']:
         tid = t['id']
+        members = [x for x in data['classes'] if x['tier'] == tid]
+        if not members:
+            continue
         cards = []
-        for c in [x for x in data['classes'] if x['tier'] == tid]:
+        for c in members:
+            detail_href = f'{P}warlock/' if c['id'] == 'warlock' else f'{P}builds/#{escape(c["id"])}'
+            detail_lbl = f'Complete {escape(c["name"])} guide (30 skills, evolutions & gear) →' if c['id'] == 'warlock' else f'Full {escape(c["name"])} skill routes &amp; stat table →'
             cards.append(
                 f'<div class="class-card" id="class-{escape(c["id"])}">'
                 f'<div class="class-card-head">'
@@ -196,7 +209,7 @@ def render(shell, figure):
                 f'<li><strong>#1 Mercenary picks:</strong> Softcore — {escape(c["sc_top_merc"])}; Hardcore — {escape(c["hc_top_merc"])}.</li>'
                 f'<li><strong>Watch out for:</strong> {escape(c["caution"])}</li>'
                 f'</ul>'
-                f'<p><a href="{P}builds/">Full {escape(c["name"])} skill routes &amp; stat table →</a></p>'
+                f'<p><a href="{detail_href}">{detail_lbl}</a></p>'
                 f'</div>'
             )
         breakdown_blocks.append(
@@ -241,8 +254,10 @@ def render(shell, figure):
     sec_patches = (
         '<section id="patch-shifts"><h2>Recent patch shifts affecting rankings</h2>'
         f'<ul>{patch_items}</ul>'
-        f'<p>Ready to optimize your picked hero? Check <a href="{P}runewords/">94+5 Runewords, 8×4 Charm Window &amp; Sunder Charms</a>, '
-        f'<a href="{P}forge/">Charsi’s Forge Temper &amp; Hellforge</a>, and <a href="{P}ubers/">Ubers, Keys &amp; Annihilus</a>.</p>'
+        f'<p>Ready to optimize your picked hero? Check the <a href="{P}warlock/">Warlock class guide</a>, '
+        f'<a href="{P}the-siege/">The Siege &amp; Terror Tiers endgame guide</a>, '
+        f'<a href="{P}runewords/">94+5 Runewords &amp; Sunder Charms</a>, '
+        f'<a href="{P}forge/">Charsi’s Forge</a>, and <a href="{P}ko/builds/" lang="ko">한국어 티어표·빌드 가이드</a>.</p>'
         '</section>'
     )
 
