@@ -396,6 +396,76 @@ class IntegrationsRegistryTests(unittest.TestCase):
         only_date = json.dumps({'version': 1, 'review_date': '2026-12-23', 'integrations': []})
         self.assertEqual(self.expand(old, only_date), ['config/integrations.json'])
 
+    def test_existing_local_script_version_bump_and_auth_stay_scoped(self):
+        import copy
+        import json
+
+        old_obj = {
+            'version': 1,
+            'change_reference': '2026-12-23 PokéPath TD (/buquan): initial tools.js',
+            'integrations': [
+                {'id': 'nitropay-loader', 'kind': 'nitropay', 'enabled': True,
+                 'include': ['pokepath/index.html'], 'exclude': [],
+                 'checks': [{'tag': 'script', 'attrs': {'src': 'https://s.nitropay.com/ads-2373.js'}, 'count': 1}]},
+                {'id': 'pokepath-tools', 'kind': 'functional', 'enabled': True,
+                 'authorization': '2026-12-23 local filter tool',
+                 'include': ['pokepath/games-like-pokepath/index.html'], 'exclude': [],
+                 'checks': [{'tag': 'script', 'attrs': {'src': '/assets/pokepath/tools.js?v=9da0a08e'}, 'count': 1}]},
+            ],
+        }
+        new_obj = {
+            'version': 1,
+            'change_reference': '2026-12-25 PokéPath TD (/buquan): add items/evolutions/challenges & update tools.js',
+            'integrations': [
+                {'id': 'nitropay-loader', 'kind': 'nitropay', 'enabled': True,
+                 'include': ['pokepath/index.html', 'pokepath/items/index.html'], 'exclude': [],
+                 'checks': [{'tag': 'script', 'attrs': {'src': 'https://s.nitropay.com/ads-2373.js'}, 'count': 1}]},
+                {'id': 'pokepath-tools', 'kind': 'functional', 'enabled': True,
+                 'authorization': '2026-12-25 local filter tool for 6 PokéPath pages',
+                 'include': ['pokepath/games-like-pokepath/index.html', 'pokepath/items/index.html'], 'exclude': [],
+                 'checks': [{'tag': 'script', 'attrs': {'src': '/assets/pokepath/tools.js?v=dba19f2e'}, 'count': 1}]},
+            ],
+        }
+        dump = lambda obj: json.dumps(obj, ensure_ascii=False)
+        old = dump(old_obj)
+        new = dump(new_obj)
+        out = self.expand(old, new)
+        self.assertEqual(S.touched_games(out), {'pokepath'})
+
+        # 仅改 change_reference 无任何条目变动必须回退全量
+        only_ref = copy.deepcopy(old_obj)
+        only_ref['change_reference'] = '2026-12-25 metadata only'
+        self.assertEqual(self.expand(old, dump(only_ref)), ['config/integrations.json'])
+
+        # authorization 置空必须回退全量
+        bad_empty_auth = copy.deepcopy(new_obj)
+        bad_empty_auth['integrations'][1]['authorization'] = '   '
+        self.assertEqual(self.expand(old, dump(bad_empty_auth)), ['config/integrations.json'])
+
+        # 关闭既有本地规则 enabled=False 必须回退全量
+        bad_disabled = copy.deepcopy(new_obj)
+        bad_disabled['integrations'][1]['enabled'] = False
+        self.assertEqual(self.expand(old, dump(bad_disabled)), ['config/integrations.json'])
+
+        # 既有本地规则改为外域脚本或含路径穿越必须回退全量
+        bad_ext = copy.deepcopy(new_obj)
+        bad_ext['integrations'][1]['checks'][0]['attrs']['src'] = 'https://evil.example/tools.js'
+        self.assertEqual(self.expand(old, dump(bad_ext)), ['config/integrations.json'])
+
+        bad_traversal = copy.deepcopy(new_obj)
+        bad_traversal['integrations'][1]['checks'][0]['attrs']['src'] = '/assets/pokepath/../shared/tools.js'
+        self.assertEqual(self.expand(old, dump(bad_traversal)), ['config/integrations.json'])
+
+        # 修改非本地规则（nitropay-loader）checks 必须回退全量
+        bad_ad_chk = copy.deepcopy(new_obj)
+        bad_ad_chk['integrations'][0]['checks'][0]['attrs']['src'] = 'https://s.nitropay.com/ads-9999.js'
+        self.assertEqual(self.expand(old, dump(bad_ad_chk)), ['config/integrations.json'])
+
+        # 既有本地规则把脚本指向跨专区脚本时必须暴露跨专区而非仅归属单专区
+        cross_script = copy.deepcopy(new_obj)
+        cross_script['integrations'][1]['checks'][0]['attrs']['src'] = '/assets/brotato/tools.js?v=dba19f2e'
+        self.assertEqual(S.touched_games(self.expand(old, dump(cross_script))), {'pokepath', 'brotato'})
+
     def test_game_seo_single_game_hreflang_group_stays_scoped(self):
         import json
         old = json.dumps({'pages': {'poke-survivor/codes/index.html': {'q': 1}}, 'groups': []})

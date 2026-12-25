@@ -566,6 +566,35 @@ def _privacy_policy_entries(old, new):
     return entries
 
 
+def _local_script_rule_entries(rule, require_enabled=True):
+    """校验单条纯本地 functional/local-script 规则，返回其全部页面与本地脚本路径；不合规返回 None。"""
+    if not isinstance(rule, dict) or rule.get('kind') not in ('functional', 'local-script'):
+        return None
+    if require_enabled and rule.get('enabled') is not True:
+        return None
+    inc = rule.get('include')
+    checks = rule.get('checks')
+    if not isinstance(inc, list) or not inc or not isinstance(checks, list) or not checks:
+        return None
+    exc = rule.get('exclude')
+    if exc is not None and not isinstance(exc, list):
+        return None
+    out = set()
+    for p in inc + list(exc or []):
+        if not isinstance(p, str) or not p.strip() or '..' in p:
+            return None
+        out.add(_rel(p))
+    for chk in checks:
+        if not isinstance(chk, dict) or chk.get('tag') != 'script' or 'text_sha256' in chk:
+            return None
+        attrs = chk.get('attrs')
+        src = attrs.get('src') if isinstance(attrs, dict) else None
+        if not isinstance(src, str) or not src.startswith('/assets/') or '://' in src or '..' in src:
+            return None
+        out.add(src.lstrip('/').split('?', 1)[0])
+    return out
+
+
 def registry_entries(path, old, new, games=None):
     """返回该登记文件中变化的条目（相对站点根的路径）；无法证明时返回 None。"""
     if old is None or new is None:
@@ -632,10 +661,12 @@ def registry_entries(path, old, new, games=None):
         if path == '.github/workflows/validate-integrations.yml':
             return _workflow_entries(old, new, gmap)
         if path == 'config/integrations.json':
-            # 单专区变更常见三类安全修改：
+            # 单专区变更常见四类安全修改：
             # 1) 顶层仅 review_date / change_reference 审计备注更新（须为合法格式/非空串；baseline_revision/protected_containers 等其他顶层字段变化仍强制全量）；
-            # 2) 已有规则仅 include/exclude 列表增删页面路径（脚本哈希/数量/授权/启用状态变化仍强制全量）；
-            # 3) 新增或删除纯本地专区 functional / local-script 脚本规则（include 非空，checks 全为站内 /assets/ 脚本）。
+            # 2) 已有规则仅 include/exclude 列表增删页面路径；
+            # 3) 已有纯本地 functional / local-script 脚本规则刷新 ?v=<hash>、include/exclude 或非空 authorization
+            #    （不得关闭 enabled、不得改 kind、不得引入外域脚本、路径穿越或内联 text_sha256）；
+            # 4) 新增或删除纯本地专区 functional / local-script 脚本规则（include 非空，checks 全为站内 /assets/ 脚本）。
             # 所有涉及的页面路径与本地脚本路径均提取参与 owner_of() 归属判定；任何无法证明之处（或仅改审计备注无条目变动）一律返回 None 强制全量。
             o, n = json.loads(old), json.loads(new)
             top_o = {k: v for k, v in o.items() if k not in ('integrations', 'review_date', 'change_reference')}
@@ -654,32 +685,33 @@ def registry_entries(path, old, new, games=None):
             ni = {it['id']: it for it in n.get('integrations', [])}
             entries = set()
             for ident in set(oi) & set(ni):
-                o_rest = {k: v for k, v in oi[ident].items() if k not in ('include', 'exclude')}
-                n_rest = {k: v for k, v in ni[ident].items() if k not in ('include', 'exclude')}
-                if o_rest != n_rest:
+                orule, nrule = oi[ident], ni[ident]
+                o_rest = {k: v for k, v in orule.items() if k not in ('include', 'exclude')}
+                n_rest = {k: v for k, v in nrule.items() if k not in ('include', 'exclude')}
+                if o_rest == n_rest:
+                    for key in ('include', 'exclude'):
+                        entries |= {_rel(x) for x in (set(orule.get(key, [])) ^ set(nrule.get(key, [])))}
+                    continue
+                # 仅放行既有纯本地 functional/local-script 规则的 checks(?v=)/authorization/include/exclude 更新
+                o_fixed = {k: v for k, v in orule.items() if k not in ('include', 'exclude', 'checks', 'authorization')}
+                n_fixed = {k: v for k, v in nrule.items() if k not in ('include', 'exclude', 'checks', 'authorization')}
+                if o_fixed != n_fixed:
                     return None
-                for key in ('include', 'exclude'):
-                    entries |= {_rel(x) for x in (set(oi[ident].get(key, [])) ^ set(ni[ident].get(key, [])))}
+                if orule.get('authorization') != nrule.get('authorization'):
+                    auth = nrule.get('authorization')
+                    if not isinstance(auth, str) or not auth.strip():
+                        return None
+                o_ent = _local_script_rule_entries(orule, require_enabled=True)
+                n_ent = _local_script_rule_entries(nrule, require_enabled=True)
+                if o_ent is None or n_ent is None:
+                    return None
+                entries |= o_ent | n_ent
             for ident in set(oi) ^ set(ni):
                 rule = ni.get(ident) or oi.get(ident)
-                if not isinstance(rule, dict) or rule.get('kind') not in ('functional', 'local-script'):
+                r_ent = _local_script_rule_entries(rule, require_enabled=ident in ni)
+                if r_ent is None:
                     return None
-                inc = rule.get('include')
-                checks = rule.get('checks')
-                if not isinstance(inc, list) or not inc or not isinstance(checks, list) or not checks:
-                    return None
-                for p in inc + list(rule.get('exclude') or []):
-                    if not isinstance(p, str) or not p.strip():
-                        return None
-                    entries.add(_rel(p))
-                for chk in checks:
-                    if not isinstance(chk, dict) or chk.get('tag') != 'script' or 'text_sha256' in chk:
-                        return None
-                    attrs = chk.get('attrs')
-                    src = attrs.get('src') if isinstance(attrs, dict) else None
-                    if not isinstance(src, str) or not src.startswith('/assets/') or '://' in src:
-                        return None
-                    entries.add(src.lstrip('/').split('?', 1)[0])
+                entries |= r_ent
             # 仅改了 review_date / change_reference 而无任何条目变动时按共享处理，避免空变更绕过全量
             if not entries and (
                 o.get('review_date') != n.get('review_date')
