@@ -170,7 +170,13 @@ def apply_page(text, m, slug):
         vis, ld = crumbs_html(m, slug)
         text = re.sub(r'(<header class="article-head"[^>]*>)', lambda x: vis + x[1], text, count=1)
         if ld not in text:
-            text = text.replace("</head>", ld + "</head>", 1)
+            # Place BreadcrumbList before any existing game-faq JSON-LD so subsequent
+            # game_seo.edit() / check_game_seo.py stays byte-identical regardless of run order (v3.72).
+            m_faq = re.search(r'\n?<script id="game-faq" type="application/ld\+json">', text)
+            if m_faq:
+                text = text[:m_faq.start()] + ld + text[m_faq.start():]
+            else:
+                text = text.replace("</head>", ld + "</head>", 1)
         rel = related_html(m, slug)
         if '<p><a href="#guide">Back to top' in text:
             text = text.replace('<p><a href="#guide">Back to top', rel + '<p><a href="#guide">Back to top', 1)
@@ -266,12 +272,23 @@ def sync_registries(root, m, check, sync_dates=False):
         vid = m["integrations"].get("video")
         if vid:
             want.setdefault(vid, []).extend(file_of(root, m, p["slug"]).relative_to(root).as_posix() for p in pages if p.get("video"))
+        changed_integrations = False
         for i in d["integrations"]:
             for r in want.get(i["id"], []):
                 if r not in i["include"]:
                     diffs.append(f"integration {i['id']} missing {r}")
                     i["include"].append(r)
-        if not check:
+                    changed_integrations = True
+        if not check and changed_integrations:
+            latest_upd = max((p.get("updated", "") for p in pages if _is_iso_date(p.get("updated", ""))), default="")
+            if _is_iso_date(latest_upd):
+                cur_review = str(d.get("review_date", ""))
+                if not _is_iso_date(cur_review) or cur_review < latest_upd:
+                    d["review_date"] = latest_upd
+                cur_ref = str(d.get("change_reference", ""))
+                if not _is_iso_date(cur_ref[:10]) or cur_ref[:10] < latest_upd:
+                    sec_id = m.get("game") or m["base"].strip("/")
+                    d["change_reference"] = f"{latest_upd} {sec_id} register_page integration sync"
             write_json_if_changed(ip, d)
     return diffs
 
@@ -384,7 +401,92 @@ def self_test():
         sync_registries(root, m, check=False, sync_dates=True)
         if (root / "sitemap.xml").read_bytes() != sm_after or (root / "data" / "content-dates.json").read_bytes() != cd_after:
             raise RuntimeError("Second apply run was not byte-identical")
-    print("PASS: register_page.py --self-test (default isolation, --sync-dates monotonic forward sync, order/CRLF preservation, no rollback, idempotent)")
+
+        # 4. BreadcrumbList JSON-LD must precede existing game-faq JSON-LD for order-independent idempotency
+        faq_script = '\n<script id="game-faq" type="application/ld+json">{"@type":"FAQPage"}</script>'
+        base_inner = (
+            '<!doctype html><html><head><title>A</title></head>'
+            '<body><nav class="desktop-nav"></nav><main><header class="article-head"><h1>A</h1></header>'
+            '<article class="prose"><p>Body</p></article></main></body></html>'
+        )
+        pre_faq = base_inner.replace("</head>", faq_script + "</head>", 1)
+        out_a = apply_page(pre_faq, m, "guide-a")
+        out_b_mid = apply_page(base_inner, m, "guide-a")
+        out_b = out_b_mid.replace("</head>", faq_script + "</head>", 1)
+        if out_a != out_b:
+            raise RuntimeError("BreadcrumbList + game-faq order drift between run orders")
+        if out_a.index('data-reg="crumbs"') >= out_a.index('id="game-faq"'):
+            raise RuntimeError("BreadcrumbList JSON-LD must precede game-faq JSON-LD")
+        sim_seo = re.sub(r'\n?<script id="game-faq" type="application/ld\+json">.*?</script>', "", out_a, flags=re.S)
+        sim_seo = sim_seo.replace("</head>", faq_script + "</head>", 1)
+        if sim_seo != out_a:
+            raise RuntimeError("Simulated check_game_seo render drift after register_page apply_page")
+
+        # 5. Guarded integration audit metadata sync (v3.110):
+        #    - real include addition advances older review_date & change_reference (strict <)
+        #    - same-day change_reference is preserved (never overwritten)
+        #    - future review_date & change_reference never roll back
+        #    - zero include additions leave review_date & change_reference untouched (byte-identical)
+        (root / "config").mkdir()
+        ip = root / "config" / "integrations.json"
+        m_ok = dict(m, integrations={"all": ["nitropay-stub"]})
+
+        # 5a. Older review_date / change_reference advance when a missing page is added
+        ip.write_text(json.dumps({
+            "review_date": "2026-10-01",
+            "change_reference": "2026-10-01 old-section update",
+            "integrations": [{"id": "nitropay-stub", "enabled": True, "include": ["demo/index.html"]}],
+        }, indent=2) + "\n", encoding="utf-8")
+        sync_registries(root, m_ok, check=False)
+        obj_5a = json.loads(ip.read_text(encoding="utf-8"))
+        if obj_5a.get("review_date") != "2026-12-23":
+            raise RuntimeError(f"Expected review_date to advance to 2026-12-23, got: {obj_5a.get('review_date')}")
+        if not str(obj_5a.get("change_reference", "")).startswith("2026-12-23 demo "):
+            raise RuntimeError(f"Expected change_reference to advance for demo, got: {obj_5a.get('change_reference')}")
+
+        # 5b. Same-day change_reference must be preserved (strict <, never overwrite same-day)
+        same_day_ref = "2026-12-23 other-game manual note"
+        ip.write_text(json.dumps({
+            "review_date": "2026-12-23",
+            "change_reference": same_day_ref,
+            "integrations": [{"id": "nitropay-stub", "enabled": True, "include": ["demo/index.html"]}],
+        }, indent=2) + "\n", encoding="utf-8")
+        sync_registries(root, m_ok, check=False)
+        obj_5b = json.loads(ip.read_text(encoding="utf-8"))
+        if obj_5b.get("change_reference") != same_day_ref:
+            raise RuntimeError(f"Same-day change_reference was overwritten: {obj_5b.get('change_reference')}")
+
+        # 5c. Future review_date & change_reference must never roll back
+        future_ref = "2026-12-30 future-section note"
+        ip.write_text(json.dumps({
+            "review_date": "2026-12-30",
+            "change_reference": future_ref,
+            "integrations": [{"id": "nitropay-stub", "enabled": True, "include": ["demo/index.html"]}],
+        }, indent=2) + "\n", encoding="utf-8")
+        sync_registries(root, m_ok, check=False)
+        obj_5c = json.loads(ip.read_text(encoding="utf-8"))
+        if obj_5c.get("review_date") != "2026-12-30" or obj_5c.get("change_reference") != future_ref:
+            raise RuntimeError(f"Future audit metadata rolled back: {obj_5c}")
+
+        # 5d. No include changes must leave older audit metadata byte-identical (prevents empty-change full CI fallback)
+        all_ordinary = [
+            "demo/index.html",
+            "demo/guide-a/index.html",
+            "demo/guide-b/index.html",
+            "demo/guide-new/index.html",
+        ]
+        noop_seed = json.dumps({
+            "review_date": "2026-10-01",
+            "change_reference": "2026-10-01 old-section unchanged",
+            "integrations": [{"id": "nitropay-stub", "enabled": True, "include": all_ordinary}],
+        }, indent=2) + "\n"
+        ip.write_text(noop_seed, encoding="utf-8")
+        noop_diffs = sync_registries(root, m_ok, check=False)
+        if noop_diffs:
+            raise RuntimeError(f"Expected 0 diffs on already-synced integrations, got: {noop_diffs}")
+        if ip.read_text(encoding="utf-8") != noop_seed:
+            raise RuntimeError("No-op integration sync must not touch review_date or change_reference")
+    print("PASS: register_page.py --self-test (default isolation, --sync-dates monotonic forward sync, order/CRLF preservation, no rollback, JSON-LD order idempotency, guarded audit metadata sync)")
 
 
 def main():
