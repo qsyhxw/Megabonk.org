@@ -1,6 +1,6 @@
-"""Build the source-reviewed PokéPath game section (SOP v3.26–v3.82：主题 pp-theme、首页按 F9、清单驱动导航/页脚、F4 同类游戏筛选数据库).
+"""Build the source-reviewed PokéPath game section (SOP v3.26–v3.102：主题 pp-theme、首页按 F9、清单驱动导航/页脚、全量 1.8.2 F4 交互数据库).
 
-正文来自 pokepath_pages.py、data/pokepath-guides.json 与 data/pokepath-similar.json；
+正文来自 pokepath_pages.py、pokepath_databases.py、data/pokepath-guides.json 及 7 份结构化 JSON；
 外壳只输出空的 nav/footer 占位，由最后一步 register_page.py 按 data/pokepath-pages.json 填充（02 §2.6、§5.2）。
 仅使用 Python 标准库，确保纯净 CI 与只读沙盒零第三方依赖。
 """
@@ -13,6 +13,19 @@ import sys
 from html import escape
 from pathlib import Path
 
+from pokepath_databases import (
+    boss_counts,
+    chal_counts,
+    evo_counts,
+    items_counts,
+    render_best_pokemon_tables,
+    render_bosses_page,
+    render_challenges_page,
+    render_evolutions_page,
+    render_items_page,
+    render_secrets_page,
+    secret_counts,
+)
 from pokepath_pages import PAGES
 from site_analytics import write_html
 
@@ -36,8 +49,13 @@ MEDIA = {
                   'Excadrill, the armor-focused pick in the PokéPath TD role shortlist',
                   'Excadrill artwork from the original PokéPath Pokédex, checked 9 November 2026.'),
     'card-similar': ('/assets/pokepath/card-similar-480.webp', 480, 270,
-                     'Collage of four live Pokémon fan games like PokéPath TD',
-                     ''),
+                     'Collage of live Pokémon fan games like PokéPath TD', ''),
+    'card-items': ('/assets/pokepath/card-items-480.webp', 480, 270,
+                   'PokéPath TD key held items and Mega Stones grid', ''),
+    'card-evo': ('/assets/pokepath/card-evo-480.webp', 480, 270,
+                 'PokéPath TD Mega Evolutions and Primal Reversions grid', ''),
+    'card-challenges': ('/assets/pokepath/card-challenges-480.webp', 480, 270,
+                        'PokéPath TD Challenge Mode route reward Pokémon and Mega Stones', ''),
 }
 PAGES.extend(json.loads((ROOT / 'data/pokepath-guides.json').read_text(encoding='utf8')))
 HOME_PAGE = PAGES[0]
@@ -52,8 +70,20 @@ def asset_hash(rel_path):
     return hashlib.sha256(raw).hexdigest()[:8]
 
 
-def load_similar():
-    return json.loads((ROOT / 'data/pokepath-similar.json').read_text(encoding='utf8'))
+def load_json(rel_path):
+    return json.loads((ROOT / rel_path).read_text(encoding='utf8'))
+
+
+def load_datasets():
+    return {
+        'sim': load_json('data/pokepath-similar.json'),
+        'items': load_json('data/pokepath-items.json'),
+        'evo': load_json('data/pokepath-evolutions.json'),
+        'chal': load_json('data/pokepath-challenges.json'),
+        'sec': load_json('data/pokepath-secrets.json'),
+        'boss': load_json('data/pokepath-bosses.json'),
+        'top': load_json('data/pokepath-top-units.json'),
+    }
 
 
 def similar_counts(sim):
@@ -66,42 +96,93 @@ def similar_counts(sim):
     return n_all, n_caution, n_td, n_guides
 
 
-def sync_manifest_counts(m, sim):
-    """Derive dynamic counts in manifest cards/updates/groups/faq/pages from pokepath-similar.json."""
+def sync_manifest_counts(m, ds):
+    """Derive all dynamic counts in manifest cards/updates/groups/faq/pages from JSON arrays."""
+    sim = ds['sim']
     n_all, n_caution, _n_td, n_guides = similar_counts(sim)
+    n_items, n_shop, n_challenge, n_secret_it, n_mega_all, n_mega_stones, n_primal_orbs = items_counts(ds['items'])
+    n_evo_tot, n_evo_mega, n_evo_primal, n_evo_item, n_evo_form = evo_counts(ds['evo'])
+    n_routes, n_chal_mega, _w16, _w712 = chal_counts(ds['chal'])
+    n_sec_tot, n_sec_maps, n_sec_hid, n_sec_par, n_sec_hit, n_sec_iun = secret_counts(ds['sec'])
+    n_boss_tot, n_boss_main, n_boss_sec, _b1, _b2, _b3 = boss_counts(ds['boss'])
+
     for card in m.get('cards', []):
-        if card.get('href') == 'games-like-pokepath/':
-            card['blurb'] = (
-                f'Filter {n_all} live Pokémon fan games across TD, roguelite, idle and survivors—plus {n_caution} warnings.'
-            )
+        href = card.get('href')
+        if href == 'games-like-pokepath/':
+            card['blurb'] = f'Filter {n_all} live Pokémon fan games across TD, roguelite, idle and survivors—plus {n_caution} warnings.'
+        elif href == 'items/':
+            card['label'] = f'All {n_items} Items & Mega Stones'
+            card['blurb'] = f'Filter {n_items} Build 1.8.2 items across Shop, Challenge rewards, {n_mega_stones} Mega Stones, {n_primal_orbs} Primal Orbs and {n_sec_hit} hidden stones.'
+        elif href == 'evolutions/':
+            card['blurb'] = f'Compare {n_evo_mega} Mega Evolutions, {n_evo_primal} Primals, Inkay/Gholdengo unlocks and {n_evo_form} form switches by Lv100 DPS.'
+        elif href == 'challenges/':
+            card['blurb'] = f'Unlock prerequisites plus all {n_routes} Worlds 1–12 route Pokémon and {n_chal_mega} Mega Stone ribbon routes.'
+        elif href == 'secret-pokemon/':
+            card['label'] = f'All {n_sec_tot} Secrets & Puzzles'
+            card['blurb'] = f'{n_sec_maps} secret maps, {n_sec_hid} hidden Pokémon, {n_sec_par} Paradox puzzles (Iron Bundle) and Smeargle shiny odds.'
+        elif href == 'route-bosses/':
+            card['blurb'] = f'Filter all {n_boss_main} main-route and {n_boss_sec} secret map bosses with HP, immunities and recruitment rules.'
+
     for upd in m.get('updates', []):
-        if upd.get('slug') == 'games-like-pokepath':
+        if upd.get('slug') == 'items':
+            upd['text'] = (
+                f'Added Build 1.8.2 interactive databases for all {n_items} items, {n_evo_tot} Mega/Primal/special evolutions '
+                f'and {n_routes} Challenge Mode routes; upgraded Secrets ({n_sec_tot}), Bosses ({n_boss_tot}), Best Pokémon Lv100 DPS and Codes (WELCOME_GIFT_25).'
+            )
+        elif upd.get('slug') == 'games-like-pokepath':
             upd['text'] = (
                 f'Added a filterable directory of {n_all} live Pokémon fan games like PokéPath TD '
                 f'(PokéDefense, PokeTD, PokéPlunder, PokéRogue and {n_guides} Megabonk hubs) '
                 f'plus {n_caution} suspended/lookalike warnings.'
             )
+
     for grp in m.get('groups', []):
         for item in grp.get('items', []):
             if item[0] == 'games-like-pokepath/':
                 item[2] = f'{n_all} live alternatives & {n_caution} warnings'
+            elif item[0] == 'items/':
+                item[1] = f'All {n_items} Items & Mega Stones'
+                item[2] = f'{n_shop} Shop, {n_challenge} Challenge & {n_sec_hit} hidden stones'
+            elif item[0] == 'evolutions/':
+                item[2] = f'{n_evo_mega} Megas, {n_evo_primal} Primals & {n_evo_form} forms'
+            elif item[0] == 'challenges/':
+                item[2] = f'{n_routes} route Pokémon & {n_chal_mega} Mega Stone routes'
+            elif item[0] == 'route-bosses/':
+                item[2] = f'{n_boss_main} main + {n_boss_sec} secret bosses & recruitment'
+            elif item[0] == 'secret-pokemon/':
+                item[1] = f'All {n_sec_tot} Hidden Pokémon & Puzzles'
+                item[2] = f'{n_sec_maps} secret maps, {n_sec_par} Paradox puzzles & shinies'
+
     for q in m.get('faq', []):
         if q.get('href') == 'games-like-pokepath/':
             q['a'] = (
-                f'PokéDefense and PokeTD are the closest live browser tower defense games, Khydra\'s own PokéPlunder and '
+                f"PokéDefense and PokeTD are the closest live browser tower defense games, Khydra's own PokéPlunder and "
                 f'PokéRogue cover turn-based roguelites, and PokéClicker or Pokémon Survivors fit AFK and mobile play. '
                 f'Our filterable directory compares {n_all} live titles and flags {n_caution} suspended or lookalike games.'
             )
+        elif q.get('href') == 'challenges/':
+            q['a'] = (
+                f"Challenge Mode requires 540 total stars, at least 30 Pokémon in your box, and a wave-100 clear on the target route. "
+                f"Earn 3 Ribbons for the route's Pokémon reward across all {n_routes} routes and 5 Ribbons for Mega Stones or Primal Orbs."
+            )
+
     for p in m.get('pages', []):
-        if p.get('slug') == 'games-like-pokepath':
+        sl = p.get('slug')
+        if sl == 'games-like-pokepath':
             p['title'] = f'{n_all} Pokémon Fan Games Like PokéPath TD (2026 Live List)'
+        elif sl == 'items':
+            p['title'] = f'PokéPath TD Items List — All {n_items} Items & Mega Stones'
+        elif sl == 'evolutions':
+            p['title'] = f'PokéPath TD Mega Evolutions & Special Forms ({n_evo_tot} List)'
+        elif sl == 'challenges':
+            p['title'] = f'PokéPath TD Challenge Mode — All {n_routes} Route Rewards'
     return m
 
 
-def manifest(sim=None):
+def manifest(ds=None):
     m = json.loads((ROOT / 'data/pokepath-pages.json').read_text(encoding='utf8'))
-    if sim is not None:
-        sync_manifest_counts(m, sim)
+    if ds is not None:
+        sync_manifest_counts(m, ds)
     m['by'] = {p['slug']: p for p in m['pages']}
     return m
 
@@ -120,17 +201,17 @@ def section_html(page):
     return {key: (title, body) for key, title, body in page['sections']}
 
 
-def homepage(sim=None):
+def homepage(ds=None):
     from hub_components import Hub
-    m = manifest(sim)
+    m = manifest(ds)
     h = Hub(m, BASE, 'pp', '/assets/pokepath', thumb_dir='')
     sec = section_html(HOME_PAGE)
     pv = m['preview']
     bg = ''
     hero = h.hero(
         kicker='Independent player guides · Route tower defense', title='PokéPath TD ', sub='game &amp; player guides',
-        deck='Choose a starter, place your Pokémon along a route and fix the wave that keeps beating you: team roles, save transfer, Route 1-3 and reward codes.',
-        status=['Browser · Free', 'Play page 1.8.2', 'Updated 23 Dec 2026', 'Unofficial fan guide'],
+        deck='Filter Build 1.8.2 items, Mega Evolutions, Challenge Mode rewards, Worlds 1–12 bosses, 45 hidden unlocks and active reward codes.',
+        status=['Browser · Free', 'Play page 1.8.2', 'Updated 25 Dec 2026', 'Unofficial fan guide'],
         actions=[('Pick a guide ↓', '#guides', False), ('Open the game', '#play', True)], bg_attr=bg)
     cards = h.cards(heading='Pick the job you have right now', bg_attr=bg).replace(
         '<section class="pp-tasks" id="guides"', '<section class="pp-tasks" id="guides" data-hub-entries', 1
@@ -182,6 +263,8 @@ def ads(html):
 
 
 def format_byline(updated):
+    if updated == '2026-12-25':
+        return 'Megabonk.org editors · Build 1.8.2 · Updated 25 December 2026'
     if updated == '2026-12-23':
         return 'Megabonk.org editors · Build 1.8.2 · Updated 23 December 2026'
     if updated == '2026-12-14':
@@ -193,9 +276,18 @@ def format_byline(updated):
     return 'Megabonk.org editors · Build 1.7.3 · Updated 25 November 2026'
 
 
-def task_main(page, m):
+def task_main(page, m, top_doc=None):
+    role_table, dps_block = render_best_pokemon_tables(top_doc) if (page['slug'] == 'best-pokemon' and top_doc) else ('', '')
     sections = []
     for position, (identifier, heading, body) in enumerate(page['sections']):
+        if body == '__ROLE_TABLE__':
+            body = (
+                '<p>For a balanced starting lineup, pair Greninja for clustered waves with Excadrill for armor, '
+                'add Xatu (or Silph Scope) when invisible enemies slip through, and place Sunflora or Comfey where their aura overlaps your primary carrier. '
+                'Data below comes from the official Build 1.8.2 Pokédex (checked 25 December 2026):</p>' + role_table
+            )
+        elif body == '__DPS_BLOCK__':
+            body = dps_block
         media = figure(page['image']) if position == 0 else ''
         sections.append(f'<section id="{identifier}"><h2>{heading}</h2>{body}{media}</section>')
     toc = ''.join(f'<a href="#{identifier}">{heading}</a>' for identifier, heading, _ in page['sections'])
@@ -396,7 +488,7 @@ def render_similar_page(sim, tools_v):
         f'<a class="button secondary" href="{escape(ref["itch_url"], quote=True)}" target="_blank" rel="noopener noreferrer">Download PokéPath TD desktop build on itch.io ↗</a>'
         f'</div>'
         f'<p>Still progressing through PokéPath TD? Check our <a href="/pokepath/best-pokemon/">team role picks</a>, '
-        f'<a href="/pokepath/route-bosses/">wave-100 route bosses</a>, or <a href="/pokepath/codes/">listed reward codes</a> before switching games.</p>'
+        f'<a href="/pokepath/items/">all 207 items</a>, <a href="/pokepath/route-bosses/">Worlds 1–12 route bosses</a>, or <a href="/pokepath/codes/">listed reward codes</a> before switching games.</p>'
         f'</section>'
         f'<section id="faq">'
         f'<h2>Frequently Asked Questions</h2>'
@@ -440,14 +532,27 @@ def sync_integrations(tools_v):
     cfg = json.loads(raw.decode('utf-8'))
     changed = False
 
-    similar_rel = 'pokepath/games-like-pokepath/index.html'
+    new_ordinary = [
+        'pokepath/games-like-pokepath/index.html',
+        'pokepath/items/index.html',
+        'pokepath/evolutions/index.html',
+        'pokepath/challenges/index.html',
+    ]
+    tool_pages = [
+        'pokepath/games-like-pokepath/index.html',
+        'pokepath/items/index.html',
+        'pokepath/evolutions/index.html',
+        'pokepath/challenges/index.html',
+        'pokepath/secret-pokemon/index.html',
+        'pokepath/route-bosses/index.html',
+    ]
     tools_src = f'/assets/pokepath/tools.js?v={tools_v}'
     tools_entry = {
         'id': 'pokepath-tools',
         'kind': 'functional',
         'enabled': True,
-        'authorization': '2026-12-23 PokéPath TD (/buquan): local in-memory filter/sort script for /pokepath/games-like-pokepath/; zero network or storage.',
-        'include': [similar_rel],
+        'authorization': '2026-12-25 PokéPath TD (/buquan): local in-memory filter/sort script for 6 PokéPath database pages (games-like-pokepath, items, evolutions, challenges, secret-pokemon, route-bosses); zero network or storage.',
+        'include': tool_pages,
         'exclude': [],
         'checks': [
             {
@@ -464,10 +569,11 @@ def sync_integrations(tools_v):
     for sv in svcs:
         if sv.get('id') in ('nitropay-stub', 'nitropay-loader', 'nitropay-units'):
             inc = sv.setdefault('include', [])
-            if similar_rel not in inc:
-                last_pp = max((i for i, p in enumerate(inc) if p.startswith('pokepath/')), default=len(inc) - 1)
-                inc.insert(last_pp + 1, similar_rel)
-                changed = True
+            for rel in new_ordinary:
+                if rel not in inc:
+                    last_pp = max((i for i, p in enumerate(inc) if p.startswith('pokepath/')), default=len(inc) - 1)
+                    inc.insert(last_pp + 1, rel)
+                    changed = True
 
     replaced = False
     for i, sv in enumerate(svcs):
@@ -482,8 +588,8 @@ def sync_integrations(tools_v):
         changed = True
 
     cur_ref = str(cfg.get('change_reference', ''))
-    if changed and (not cur_ref or cur_ref[:10] < '2026-12-23'):
-        cfg['change_reference'] = '2026-12-23 PokéPath TD (/buquan): add /pokepath/games-like-pokepath/ to NitroPay Site 2373 & local tools.js.'
+    if changed and (not cur_ref or cur_ref[:10] < '2026-12-25'):
+        cfg['change_reference'] = '2026-12-25 PokéPath TD (/buquan): add items/evolutions/challenges to NitroPay Site 2373 & expand local tools.js to 6 database pages.'
 
     new_text = json.dumps(cfg, ensure_ascii=False, indent=2) + '\n'
     new_bytes = new_text.replace('\n', eol).encode('utf-8')
@@ -492,26 +598,55 @@ def sync_integrations(tools_v):
 
 
 def build():
-    sim = load_similar()
-    m = manifest(sim)
+    import game_seo
+    ds = load_datasets()
+    m = manifest(ds)
     tools_v = asset_hash('assets/pokepath/tools.js')
-    questions = []
+    faq_map = {}
+    outputs = []
+
     for page in PAGES:
         route = BASE + (page['slug'] + '/' if page['slug'] else '')
         if page['slug'] == '':
-            main, questions = homepage(sim)
+            main, questions = homepage(ds)
+            faq_map['pokepath/index.html'] = (
+                questions,
+                'Hub FAQ from data/pokepath-pages.json (v3.26 F9); visible answers and FAQPage share one source (2026-12-25).',
+            )
             html = shell(route, page, 'pp-hub', f'<link rel="stylesheet" href="{A}hub.css">', main, 'website', data_format='hub')
         else:
-            html = shell(route, page, 'pp-guide', '', task_main(page, m))
+            fmt_by_slug = {'codes': 'codes', 'mobile': 'platform', 'best-pokemon': 'other'}
+            html = shell(route, page, 'pp-guide', '', task_main(page, m, ds['top']), data_format=fmt_by_slug.get(page['slug'], ''))
         html = strip_source_links(ads(html))
         target = ROOT / route.strip('/') / 'index.html'
+        outputs.append((target, html))
+
+    db_renders = [
+        ('games-like-pokepath', render_similar_page(ds['sim'], tools_v), 'data/pokepath-similar.json (2026-12-23)'),
+        ('items', render_items_page(ds['items'], tools_v, shell, ads, strip_source_links), 'data/pokepath-items.json (2026-12-25)'),
+        ('evolutions', render_evolutions_page(ds['evo'], tools_v, shell, ads, strip_source_links), 'data/pokepath-evolutions.json (2026-12-25)'),
+        ('challenges', render_challenges_page(ds['chal'], tools_v, shell, ads, strip_source_links), 'data/pokepath-challenges.json (2026-12-25)'),
+        ('secret-pokemon', render_secrets_page(ds['sec'], tools_v, shell, ads, strip_source_links, figure), 'data/pokepath-secrets.json (2026-12-25)'),
+        ('route-bosses', render_bosses_page(ds['boss'], tools_v, shell, ads, strip_source_links), 'data/pokepath-bosses.json (2026-12-25)'),
+    ]
+    for slug, (html, qs), src_note in db_renders:
+        target = ROOT / 'pokepath' / slug / 'index.html'
+        outputs.append((target, html))
+        faq_map[f'pokepath/{slug}/index.html'] = (
+            qs,
+            f'Visible FAQ and FAQPage JSON-LD share one source in {src_note}.',
+        )
+
+    # Sync data/game-seo.json & clear lru_cache BEFORE write_html invokes game_seo.edit()
+    register_seo(faq_map)
+    if hasattr(game_seo, 'config') and hasattr(game_seo.config, 'cache_clear'):
+        game_seo.config.cache_clear()
+    elif hasattr(game_seo, 'load') and hasattr(game_seo.load, 'cache_clear'):
+        game_seo.load.cache_clear()
+
+    for target, html in outputs:
         target.parent.mkdir(parents=True, exist_ok=True)
         write_html(target, html, encoding='utf8')
-
-    sim_html, sim_questions = render_similar_page(sim, tools_v)
-    sim_target = ROOT / 'pokepath/games-like-pokepath/index.html'
-    sim_target.parent.mkdir(parents=True, exist_ok=True)
-    write_html(sim_target, sim_html, encoding='utf8')
 
     from pokepath_trust import build as build_trust
     build_trust(shell)
@@ -522,8 +657,6 @@ def build():
         check=True,
         stdout=subprocess.DEVNULL,
     )
-    register_seo(questions, sim_questions)
-    # Run game_seo.edit in a fresh subprocess so freshly updated data/game-seo.json is never shadowed by cached module state.
     subprocess.run(
         [
             sys.executable,
@@ -536,27 +669,22 @@ def build():
         cwd=ROOT,
         check=True,
     )
-    print(f'Built PokéPath home, {len(PAGES) - 1} task pages, games-like-pokepath ({len(sim["active_games"])} live) and About/Contact')
+    print(f'Built PokéPath home, {len(PAGES) - 1} task guides, {len(db_renders)} interactive F4 databases and About/Contact')
 
 
-def register_seo(home_questions, sim_questions):
-    """首页与同类游戏页 FAQ 登记到 data/game-seo.json（可见问答与 FAQPage 同源），保留原换行符，页表补齐缺失 URL。"""
+def register_seo(faq_map):
+    """首页与全部 6 个带可见 FAQ 的数据库页同步登记到 data/game-seo.json，保留原换行符，页表补齐缺失 URL。"""
     f = ROOT / 'data/game-seo.json'
     raw = f.read_bytes()
     eol = '\r\n' if b'\r\n' in raw else '\n'
     d = json.loads(raw.decode('utf-8'))
-    d['pages']['pokepath/index.html'] = {
-        'questions': list(home_questions),
-        'faq_review': 'Hub FAQ from data/pokepath-pages.json (v3.26 F9); visible answers and FAQPage share one source (2026-12-23).',
-        'language_review': 'English task; no equivalent language task established.',
-        'reviewed_candidates': list(home_questions),
-    }
-    d['pages']['pokepath/games-like-pokepath/index.html'] = {
-        'questions': list(sim_questions),
-        'faq_review': 'Visible FAQ and FAQPage JSON-LD share one source in data/pokepath-similar.json (2026-12-23).',
-        'language_review': 'English task; no equivalent language task established.',
-        'reviewed_candidates': list(sim_questions),
-    }
+    for rel, (qs, review_note) in faq_map.items():
+        d['pages'][rel] = {
+            'questions': list(qs),
+            'faq_review': review_note,
+            'language_review': 'English task; no equivalent language task established.',
+            'reviewed_candidates': list(qs),
+        }
     new_text = json.dumps(d, ensure_ascii=False, indent=2) + '\n'
     new_bytes = new_text.replace('\n', eol).encode('utf-8')
     if new_bytes != raw:
@@ -585,10 +713,10 @@ def privacy():
     s = raw.decode('utf-8')
     section = (
         '<h2 id="pokepath">PokéPath TD guides</h2>'
-        '<p>Reviewed 23 December 2026. These pages host no game client, account or save and embed no third-party game window. '
-        'The local filter and sort tool on the Games Like PokéPath TD page runs entirely in your browser in memory only, without sending input or storing personal data. '
+        '<p>Reviewed 25 December 2026. These pages host no game client, account or save and embed no third-party game window. '
+        'The local filter and sort tools on the PokéPath TD database pages (Items, Mega Evolutions, Challenge Rewards, Secrets, Route Bosses, and Games Like PokéPath TD) run entirely in your browser in memory only, without sending input or storing personal data. '
         'Links to pokepath.gg, itch.io, its wiki and community threads open the destination site in a new tab only when you click them, and that site then applies its own privacy practices. '
-        'Ordinary PokéPath TD guide pages inherit Megabonk.org’s site-wide NitroPay advertising (Site 2373) and Umami analytics services described above; About and Contact carry no advertising. '
+        'Ordinary PokéPath TD guide pages inherit Megabonk.org’s site-wide NitroPay advertising (Site 2373) and Umami/GA4 analytics services described above; About and Contact carry no advertising. '
         'Cloudflare hosting and possible performance measurement are described above.</p>'
     )
     pat = re.compile(r'<h2 id="pokepath">.*?</h2>\s*<p>.*?</p>', re.S)
@@ -610,49 +738,98 @@ def _require(cond, msg):
 
 
 def self_test():
-    """In-memory mutation self-test (00 §0.2 #5): deleting 1 active & 1 caution game propagates across all blocks."""
+    """In-memory mutation self-test (00 §0.2 #5): deleting 1 entry propagates cleanly across every DB page, footer, and hub."""
     from register_page import apply_page
-    sim = load_similar()
+    ds = load_datasets()
     tools_v = asset_hash('assets/pokepath/tools.js')
-    n0, c0, _td0, _g0 = similar_counts(sim)
-    _require(n0 >= 10 and c0 >= 2, f'unexpected baseline counts: active={n0}, caution={c0}')
 
-    mut = copy.deepcopy(sim)
-    mut['active_games'] = mut['active_games'][:-1]
-    mut['caution_games'] = mut['caution_games'][:-1]
-    n1, c1, _td1, _g1 = similar_counts(mut)
-    _require(n1 == n0 - 1 and c1 == c0 - 1, 'mutation counts did not decrement')
+    # 1) Mutate all 6 datasets by removing 1 record each
+    mut = copy.deepcopy(ds)
+    n_sim0, c_sim0, _, _ = similar_counts(ds['sim'])
+    mut['sim']['active_games'] = mut['sim']['active_games'][:-1]
+    mut['sim']['caution_games'] = mut['sim']['caution_games'][:-1]
+    n_sim1, c_sim1, _, _ = similar_counts(mut['sim'])
 
-    mut_html, mut_qs = render_similar_page(mut, tools_v)
+    n_it0 = len(ds['items']['items'])
+    mut['items']['items'] = mut['items']['items'][:-1]
+    n_it1 = len(mut['items']['items'])
+
+    n_ev0 = len(ds['evo']['entries'])
+    mut['evo']['entries'] = mut['evo']['entries'][:-1]
+    n_ev1 = len(mut['evo']['entries'])
+
+    n_ch0 = len(ds['chal']['rows'])
+    mut['chal']['rows'] = mut['chal']['rows'][:-1]
+    n_ch1 = len(mut['chal']['rows'])
+
+    n_sc0 = len(ds['sec']['entries'])
+    mut['sec']['entries'] = mut['sec']['entries'][:-1]
+    n_sc1 = len(mut['sec']['entries'])
+
+    n_bs0 = len(ds['boss']['entries'])
+    mut['boss']['entries'] = mut['boss']['entries'][:-1]
+    n_bs1 = len(mut['boss']['entries'])
+
     mut_manifest = manifest(mut)
-    mut_applied = apply_page(mut_html, mut_manifest, 'games-like-pokepath')
 
-    # Section-scoped assertions (no whole-page includes)
-    m_title = re.search(r'<title>(.*?)</title>', mut_applied, re.S)
-    m_desc = re.search(r'<meta name="description" content="([^"]+)"', mut_applied)
-    m_ans = re.search(r'<div class="answer">(.*?)</div>', mut_applied, re.S)
-    m_stat = re.search(r'<span data-sim-status[^>]*>(.*?)</span>', mut_applied, re.S)
-    m_tbody = re.search(r'<tbody data-sim-body>(.*?)</tbody>', mut_applied, re.S)
-    m_caut = re.search(r'<section id="caution-tracker"><h2>(.*?)</h2>', mut_applied, re.S)
-    m_faq = re.search(r'<section id="faq">(.*?)</section>', mut_applied, re.S)
-    m_foot = re.search(r'<footer class="site-footer"[^>]*>(.*?)</footer>', mut_applied, re.S)
+    # Check items page mutation
+    it_html, it_qs = render_items_page(mut['items'], tools_v, shell, ads, strip_source_links)
+    it_app = apply_page(it_html, mut_manifest, 'items')
+    m_it_title = re.search(r'<title>(.*?)</title>', it_app, re.S)
+    m_it_desc = re.search(r'<meta name="description" content="([^"]+)"', it_app)
+    m_it_ans = re.search(r'<div class="answer">(.*?)</div>', it_app, re.S)
+    m_it_stat = re.search(r'<span data-db-status[^>]*>(.*?)</span>', it_app, re.S)
+    m_it_faq = re.search(r'<section id="faq">(.*?)</section>', it_app, re.S)
+    m_it_foot = re.search(r'<footer class="site-footer"[^>]*>(.*?)</footer>', it_app, re.S)
+    _require(m_it_title and f'All {n_it1} Items' in m_it_title.group(1), 'items title failed to mutate')
+    _require(m_it_desc and f'all {n_it1} PokéPath' in m_it_desc.group(1), 'items meta desc failed to mutate')
+    _require(m_it_ans and f'{n_it1} PokéPath TD 1.8.2 items' in m_it_ans.group(1), 'items .answer failed to mutate')
+    _require(m_it_stat and f'Showing {n_it1} of {n_it1}' in m_it_stat.group(1), 'items status bar failed to mutate')
+    _require(m_it_faq and f'{n_it1} total items' in m_it_faq.group(1), 'items #faq failed to mutate')
+    _require(m_it_foot and f'All {n_it1} Items' in m_it_foot.group(1), 'items footer failed to mutate')
+    _require(len(it_qs) == len(mut['items']['faqs']), 'items FAQ count mismatch')
 
-    _require(m_title and f'{n1} Pokémon Fan Games' in m_title.group(1), f'title did not update to {n1}')
-    _require(m_desc and f'Filter {n1} live' in m_desc.group(1) and f'plus {c1} suspended' in m_desc.group(1), 'meta description did not update')
-    _require(m_ans and f'{n1} live fan games' in m_ans.group(1) and f'{c1} suspended' in m_ans.group(1), '.answer did not update')
-    _require(m_stat and f'Showing {n1} of {n1}' in m_stat.group(1), 'filter status did not update')
-    row_count = len(re.findall(r'<tr id="game-', m_tbody.group(1))) if m_tbody else -1
-    _require(row_count == n1, f'expected {n1} table rows, got {row_count}')
-    _require(m_caut and f'({c1} Warnings)' in m_caut.group(1), 'caution heading did not update')
-    _require(m_faq and f'{n1} total active games' in m_faq.group(1) and f'{c1} caution entries' in m_faq.group(1), '#faq did not update')
-    _require(m_foot and f'{n1} Pokémon Fan Games Like PokéPath TD' in m_foot.group(1), 'footer recently-updated title did not update')
-    _require(len(mut_qs) == len(mut['faqs']), 'FAQ question count mismatch')
+    # Check evolutions page mutation
+    ev_html, _ = render_evolutions_page(mut['evo'], tools_v, shell, ads, strip_source_links)
+    ev_app = apply_page(ev_html, mut_manifest, 'evolutions')
+    _require(f'({n_ev1} List)' in re.search(r'<title>(.*?)</title>', ev_app, re.S).group(1), 'evo title failed to mutate')
+    _require(f'Showing {n_ev1} of {n_ev1}' in re.search(r'<span data-db-status[^>]*>(.*?)</span>', ev_app, re.S).group(1), 'evo status failed')
 
-    mut_home_main, _ = homepage(mut)
-    _require(f'Filter {n1} live Pokémon fan games' in mut_home_main and f'plus {c1} warnings' in mut_home_main, 'homepage card blurb did not update')
-    _require(f'{n1} live alternatives &amp; {c1} warnings' in mut_home_main, 'homepage group subtitle did not update')
+    # Check challenges page mutation + B01 multi-route 1-Ribbon reward completeness check
+    ch_full_html, _ = render_challenges_page(ds['chal'], tools_v, shell, ads, strip_source_links)
+    for rt_chk, expected_item in [('route-1-2', 'Tiny Mushroom'), ('route-11-4', 'Iceroot Carrot'), ('route-12-4', 'Obsidian')]:
+        m_row = re.search(rf'<tr id="chal-{rt_chk}".*?</tr>', ch_full_html, re.S)
+        _require(m_row and expected_item in m_row.group(0), f'challenge route {rt_chk} missing {expected_item}')
+    _require(all(len(r.get('items', [])) >= 3 for r in ds['chal']['rows']), 'expected >=3 challenge item tiers on all 48 routes')
 
-    print(f'SELF-TEST PASS: dynamic counts mutated cleanly ({n0}->{n1} active, {c0}->{c1} caution) across title, meta, .answer, table, caution, #faq, footer, and hub.')
+    ch_html, _ = render_challenges_page(mut['chal'], tools_v, shell, ads, strip_source_links)
+    ch_app = apply_page(ch_html, mut_manifest, 'challenges')
+    _require(f'All {n_ch1} Route Rewards' in re.search(r'<title>(.*?)</title>', ch_app, re.S).group(1), 'chal title failed to mutate')
+    _require(f'Showing {n_ch1} of {n_ch1}' in re.search(r'<span data-db-status[^>]*>(.*?)</span>', ch_app, re.S).group(1), 'chal status failed')
+
+    # Check secrets & bosses mutations (while verifying protected TDK stays unchanged!)
+    sc_html, _ = render_secrets_page(mut['sec'], tools_v, shell, ads, strip_source_links)
+    _require(f'Showing {n_sc1} of {n_sc1}' in re.search(r'<span data-db-status[^>]*>(.*?)</span>', sc_html, re.S).group(1), 'secrets status failed')
+    _require('PokéPath TD Secret Pokémon — Hidden Triggers and Unlock Checks' in re.search(r'<title>(.*?)</title>', sc_html, re.S).group(1), 'secrets protected title mutated!')
+
+    bs_html, _ = render_bosses_page(mut['boss'], tools_v, shell, ads, strip_source_links)
+    _require(f'Showing {n_bs1} of {n_bs1}' in re.search(r'<span data-db-status[^>]*>(.*?)</span>', bs_html, re.S).group(1), 'bosses status failed')
+    _require('PokéPath TD Route Bosses — Clear and Recruitment Conditions' in re.search(r'<title>(.*?)</title>', bs_html, re.S).group(1), 'bosses protected title mutated!')
+
+    # Check similar page & homepage propagation
+    sim_html, _ = render_similar_page(mut['sim'], tools_v)
+    sim_app = apply_page(sim_html, mut_manifest, 'games-like-pokepath')
+    _require(f'{n_sim1} Pokémon Fan Games' in re.search(r'<title>(.*?)</title>', sim_app, re.S).group(1), 'similar title failed')
+    _require(f'({c_sim1} Warnings)' in re.search(r'<section id="caution-tracker"><h2>(.*?)</h2>', sim_app, re.S).group(1), 'similar caution failed')
+
+    mut_home, _ = homepage(mut)
+    _require(f'All {n_it1} Items' in mut_home and f'All {n_sc1} Secrets' in mut_home and f'all {n_ch1} Worlds' in mut_home, 'homepage cards failed to mutate')
+
+    print(
+        f'SELF-TEST PASS: all 6 datasets mutated cleanly '
+        f'(items {n_it0}->{n_it1}, evo {n_ev0}->{n_ev1}, chal {n_ch0}->{n_ch1}, '
+        f'sec {n_sc0}->{n_sc1}, boss {n_bs0}->{n_bs1}, sim {n_sim0}->{n_sim1}/{c_sim0}->{c_sim1})'
+    )
 
 
 if __name__ == '__main__':

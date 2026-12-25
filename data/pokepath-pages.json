@@ -1,5 +1,5 @@
 {
- "_note": "PokéPath TD page manifest (SOP v3.24-3.26, 02 §2.6, §5.1-5.2). Nav, breadcrumbs, related guides, footer, hub cards, updates, groups, FAQ, sitemap and registries come from here; scripts/build_pokepath.py renders the pages and runs prompts/v3/模板/register_page.py last.",
+ "_note": "PokéPath TD page manifest (SOP v3.24-3.102, 02 §2.6, §5.1-5.2). Nav, breadcrumbs, related guides, footer, hub cards, updates, groups, FAQ, sitemap and registries come from here; scripts/build_pokepath.py renders the pages and runs scripts/register_page.py last.",
  "game": "pokepath",
  "name": "PokéPath TD",
  "base": "/pokepath/",
@@ -50,9 +50,9 @@
  },
  "footer": {
   "name": "PokéPath TD guides",
-  "tagline": "Pick a team role, move a browser save and get past Route 1-3 in Khydra’s Pokémon tower defense game.",
+  "tagline": "Filter Build 1.8.2 items, Mega Evolutions, Challenge rewards, Worlds 1–12 bosses and 45 hidden unlocks in Khydra’s Pokémon tower defense game.",
   "disclaimer": "Unofficial fan guide. Not affiliated with Khydra, Nox or Nintendo; Pokémon names and artwork belong to their rights holders.",
-  "version": "Play page 1.8.2 · checked 14 Dec 2026",
+  "version": "Play page 1.8.2 · checked 25 Dec 2026",
   "columns": [
    {
     "label": "Start",
@@ -78,12 +78,7 @@
      "teams",
      "route"
     ],
-    "links": [
-     {
-      "label": "Pick by the job you need",
-      "href": "/pokepath/best-pokemon/#roles"
-     }
-    ]
+    "links": []
    },
    {
     "label": "Saves & rewards",
@@ -95,10 +90,6 @@
      {
       "label": "Export and import a save",
       "href": "/pokepath/mobile/#transfer"
-     },
-     {
-      "label": "Which code field to use",
-      "href": "/pokepath/codes/#redeem"
      }
     ]
    }
@@ -138,49 +129,49 @@
  },
  "cards": [
   {
-   "label": "Open the original game",
-   "href": "#play",
-   "thumb": "start",
-   "blurb": "Where the browser client lives and what the profile screen offers."
+   "label": "All 207 Items & Mega Stones",
+   "href": "items/",
+   "thumb": "card-items",
+   "blurb": "Filter 207 Build 1.8.2 items across Shop, Challenge rewards, 44 Mega Stones and 2 hidden stones."
   },
   {
-   "label": "First session checklist",
-   "href": "#start",
+   "label": "Mega Evolutions & Forms",
+   "href": "evolutions/",
+   "thumb": "card-evo",
+   "blurb": "Compare 42 Mega Evolutions, 2 Primals, Inkay/Gholdengo unlocks and 20 form switches by Lv100 DPS."
+  },
+  {
+   "label": "Challenge Mode Rewards",
+   "href": "challenges/",
+   "thumb": "card-challenges",
+   "blurb": "Unlock prerequisites plus all 48 Worlds 1–12 route Pokémon and Mega Stone ribbon rewards."
+  },
+  {
+   "label": "All 45 Secrets & Puzzles",
+   "href": "secret-pokemon/",
    "thumb": "card-start",
-   "blurb": "Starter, placement, the next wave and a backup before you switch devices."
+   "blurb": "8 secret maps, 25 hidden Pokémon, 4 Paradox puzzles (Iron Bundle) and Smeargle shiny odds."
   },
   {
-   "label": "Best Pokémon by job",
-   "href": "best-pokemon/",
-   "thumb": "card-team",
-   "blurb": "Armor, groups, invisible enemies and support, with placement checks."
-  },
-  {
-   "label": "Look up a route boss",
+   "label": "Worlds 1–12 Route Bosses",
    "href": "route-bosses/",
    "thumb": "card-route",
-   "blurb": "Match the defense and the recruitment condition before wave 100."
+   "blurb": "Filter all 48 main-route and 8 secret map bosses with HP, immunities and recruitment rules."
   },
   {
-   "label": "Route 1-3 & Lunala",
-   "href": "route-1-3/",
-   "thumb": "card-route",
-   "blurb": "The four-second shield cycle and a failure-to-fix table."
+   "label": "Best Pokémon & Lv100 DPS",
+   "href": "best-pokemon/",
+   "thumb": "card-team",
+   "blurb": "Role picks, top Build 1.8.2 Lv100 DPS units, gold farming and 1.8.1 balance shifts."
   },
   {
-   "label": "Mobile & save transfer",
-   "href": "mobile/",
-   "thumb": "card-mobile",
-   "blurb": "Phone limits, and export/import in the right order."
-  },
-  {
-   "label": "Codes & rewards",
+   "label": "Codes & Rewards",
    "href": "codes/",
    "thumb": "card-codes",
-   "blurb": "Redeem code, Player code and what the original guide lists."
+   "blurb": "WELCOME_GIFT_25, CHRISTMAS_2026, BOOPKABOO, HALLOWEEN_2026 and MissingNo. terminal steps."
   },
   {
-   "label": "Games like PokéPath TD",
+   "label": "Games Like PokéPath TD",
    "href": "games-like-pokepath/",
    "thumb": "card-similar",
    "blurb": "Filter 18 live Pokémon fan games across TD, roguelite, idle and survivors—plus 4 warnings."
@@ -188,11 +179,11 @@
  ],
  "preview": {
   "title": "Pick by the job your team is missing",
-  "intro": "From the original Pokédex, checked 9 November 2026. The <a href=\"/pokepath/best-pokemon/#roles\">team guide</a> adds the placement checks.",
+  "intro": "From the Build 1.8.2 official Pokédex (checked 25 December 2026). The <a href=\"/pokepath/best-pokemon/#roles\">team &amp; Lv100 DPS guide</a> adds top damage cores.",
   "rows": [
    [
     "Armored enemies survive",
-    "<strong>Excadrill</strong>: Armor Break doubles damage to armored enemies."
+    "<strong>Excadrill</strong>: Armor Break doubles damage to armored enemies on field and mountain tiles."
    ],
    [
     "Groups move through together",
@@ -200,15 +191,22 @@
    ],
    [
     "Invisible enemies pass your damage",
-    "<strong>Xatu</strong>: can hit invisible enemies; a mountain tile adds 100% range."
+    "<strong>Xatu</strong> (or <a href=\"/pokepath/items/?item=silph-scope\">Silph Scope</a>): hits invisible enemies; mountain tiles add 100% range."
    ],
    [
-    "A good attacker needs more power",
-    "<strong>Sunflora</strong>: nearby towers gain 20% power."
+    "Need gold for late upgrades &amp; Bicycle",
+    "<strong>Persian</strong> + <a href=\"/pokepath/items/?item=amulet-coin\">Amulet Coin</a>: Greed earns 10% of target gold per hit on repeatable waves."
    ]
   ]
  },
  "updates": [
+  {
+   "slug": "items",
+   "date": "2026-12-25",
+   "text": "Added Build 1.8.2 interactive databases for all 207 items, 70 Mega/Primal/special evolutions and 48 Challenge Mode routes; upgraded Secrets (45), Bosses (56), Best Pokémon Lv100 DPS and Codes (WELCOME_GIFT_25).",
+   "label": "1.8.2 Databases",
+   "href": "items/"
+  },
   {
    "slug": "games-like-pokepath",
    "date": "2026-12-23",
@@ -236,47 +234,12 @@
    "text": "Synced patch 1.8.0: Christmas 2026 map code, Routes 11–12, all bosses obtainable and item/filter fixes.",
    "label": "Patch 1.8.0",
    "href": "codes/"
-  },
-  {
-   "slug": "secret-pokemon",
-   "date": "2026-11-25",
-   "text": "Added hidden unlocks and wave-100 guides for Routes 1-1, 3-3 and 5-1.",
-   "label": "Hidden unlocks",
-   "href": "secret-pokemon/"
-  },
-  {
-   "slug": "",
-   "date": "2026-11-22",
-   "text": "Home reorganised around task cards, a role preview, grouped guides and quick answers; guide content unchanged.",
-   "label": "Guide home",
-   "href": ""
-  },
-  {
-   "slug": "route-1-3",
-   "date": "2026-11-09",
-   "text": "Lunala’s four-second shield cycle and a failure-to-fix table.",
-   "label": "Route 1-3",
-   "href": "route-1-3/"
-  },
-  {
-   "slug": "best-pokemon",
-   "date": "2026-11-09",
-   "text": "Role shortlist checked against the 1.7.2 patch notes.",
-   "label": "Best Pokémon",
-   "href": "best-pokemon/"
-  },
-  {
-   "slug": "codes",
-   "date": "2026-11-09",
-   "text": "Source-listed strings and the separate redeem and Player code fields.",
-   "label": "Codes",
-   "href": "codes/"
   }
  ],
  "groups": [
   {
    "label": "Start & saves",
-   "text": "Open the game and keep your progress safe.",
+   "text": "Open the game, transfer saves, or try live alternatives.",
    "items": [
     [
      "#play",
@@ -291,12 +254,7 @@
     [
      "mobile/",
      "Mobile & save transfer",
-     "Phone limits, export, import"
-    ],
-    [
-     "mobile/#transfer",
-     "Export and import steps",
-     "Settings → Data"
+     "Phone limits, .txt export, Retry vs Restart"
     ],
     [
      "games-like-pokepath/",
@@ -306,54 +264,49 @@
    ]
   },
   {
-   "label": "Build a team",
-   "text": "Choose and upgrade for the job that is missing.",
+   "label": "Teams, items & Megas",
+   "text": "Build high-DPS teams and equip the right gear.",
    "items": [
     [
      "best-pokemon/",
-     "Best Pokémon by job",
-     "Role shortlist"
+     "Best Pokémon & Lv100 DPS",
+     "Roles, top DPS & 1.8.1 changes"
     ],
     [
-     "best-pokemon/#roles",
-     "Pick by the job you need",
-     "Armor, groups, stealth"
+     "items/",
+     "All 207 Items & Mega Stones",
+     "Shop, Challenge & 2 hidden stones"
     ],
     [
-     "best-pokemon/#spending",
-     "Next upgrade",
-     "Where to spend"
-    ],
-    [
-     "best-pokemon/#tiers",
-     "Reading a tier list",
-     "Check the version"
+     "evolutions/",
+     "Mega Evolutions & Special Forms",
+     "42 Megas, 2 Primals, Inkay & forms"
     ]
    ]
   },
   {
-   "label": "Beat a route",
-   "text": "Fix the wave that keeps beating you.",
+   "label": "Routes, bosses & challenges",
+   "text": "Clear Worlds 1–12 bosses and claim every Challenge Ribbon reward.",
    "items": [
     [
-     "route-1-3/",
-     "Route 1-3 & Lunala",
-     "Shield cycle"
+     "route-bosses/",
+     "Worlds 1–12 Route Bosses",
+     "48 main + 8 secret bosses & recruitment"
     ],
     [
-     "route-1-3/#boss",
-     "The four-second cycle",
-     "Detection and armor"
-    ],
-    [
-     "route-1-3/#diagnose",
-     "Failure-to-fix table",
-     "Change one thing"
+     "challenges/",
+     "Challenge Mode Rewards",
+     "48 route Pokémon & 39 Mega Stone routes"
     ],
     [
      "route-1-1/",
      "Route 1-1: how to beat Shaymin",
      "Shaymin and the Bicycle"
+    ],
+    [
+     "route-1-3/",
+     "Route 1-3 & Lunala",
+     "Four-second shield cycle"
     ],
     [
      "route-3-3/",
@@ -364,45 +317,55 @@
      "route-5-1/",
      "Route 5-1: how to beat Tapu Koko",
      "Stun windows and recruitment"
-    ],
-    [
-     "route-bosses/",
-     "Compare route bosses",
-     "First clear and recruitment conditions"
     ]
    ]
   },
   {
-   "label": "Rewards & builds",
-   "text": "Codes, fields and version checks.",
+   "label": "Codes & secrets",
+   "text": "Active codes, Paradox puzzles, hidden maps and build notes.",
    "items": [
     [
      "codes/",
      "Codes & rewards",
-     "Redeem and Player code"
+     "WELCOME_GIFT_25, CHRISTMAS_2026 & MissingNo."
     ],
     [
-     "codes/#listed",
-     "Codes the original lists",
-     "BOOPKABOO, Halloween, Christmas"
+     "secret-pokemon/",
+     "All 45 Hidden Pokémon & Puzzles",
+     "8 secret maps, 4 Paradox puzzles & shinies"
     ],
     [
      "#version",
      "Match a guide to your build",
      "1.8.2, 1.8.1 & 1.8.0 changes"
-    ],
-    [
-     "secret-pokemon/",
-     "Where to find hidden Pokémon in PokéPath TD",
-     "Scenery, settings and caves"
     ]
    ]
   }
  ],
  "faq": [
   {
+   "q": "Where do I enter a PokéPath TD code and what are the active codes?",
+   "a": "Open Menu → Data, paste the code into Paste redeem code and choose Redeem. Official Build 1.8.2 strings include WELCOME_GIFT_25 (25,000 gold), CHRISTMAS_2026 (Christmas 2026 map / Glastrier), BOOPKABOO (Pumpkaboo), and HALLOWEEN_2026 (Halloween 2026 map / Spectrier).",
+   "href": "codes/#listed"
+  },
+  {
+   "q": "How do I unlock Challenge Mode and earn route Mega Stones?",
+   "a": "Challenge Mode requires 540 total stars, at least 30 Pokémon in your box, and a wave-100 clear on the target route. Earn 3 Ribbons for the route's Pokémon reward across all 48 routes and 5 Ribbons for Mega Stones or Primal Orbs.",
+   "href": "challenges/"
+  },
+  {
+   "q": "How do I evolve Inkay or switch forms like Lycanroc and Aegislash?",
+   "a": "Buy the Shop Inverter and equip it to Inkay at level 30+ to evolve into Malamar. For form switches (Lycanroc, Aegislash, Armarouge/Ceruledge, Flapple/Appletun), open Unit Data while the Pokémon is not deployed or Mega-Evolved and click the bottom-right form sprite.",
+   "href": "evolutions/"
+  },
+  {
+   "q": "Where are the hidden Mega Stones (Beedrillite and Gengarite)?",
+   "a": "Outside Challenge mode between waves, click the small stone in the leftmost hay trough at the top of Route 9-2 for Beedrillite, and the small purple object just left of the red railway sign near the upper-right tunnel on Route 3-1 for Gengarite.",
+   "href": "items/#hidden-stones"
+  },
+  {
    "q": "Why is the Wave Manager missing after buying the Bicycle?",
-   "a": "Defeat the wave-100 boss on that map first. On a cleared map, look at the lower left beside your team.",
+   "a": "Defeat the wave-100 boss on that map first. On a cleared map, look at the lower left beside your team for the Wave Manager and R repeat toggle.",
    "href": "route-1-1/#bike"
   },
   {
@@ -411,29 +374,9 @@
    "href": "mobile/#transfer"
   },
   {
-   "q": "Does PokéPath TD work on a phone?",
-   "a": "The original FAQ calls mobile support limited and recommends PC. It reports Android working fairly well and Safari failing to load on iOS. Phone performance depends on the browser and device.",
-   "href": "mobile/#devices"
-  },
-  {
-   "q": "Which Pokémon helps against armored enemies?",
-   "a": "Excadrill is the armor pick in the original Pokédex: Armor Break doubles damage to armored enemies, and it can use field and mountain tiles.",
-   "href": "best-pokemon/#roles"
-  },
-  {
-   "q": "Why does my team lose to Lunala on Route 1-3?",
-   "a": "Check invisibility coverage before adding damage. Lunala regains invisibility and its shield four seconds after losing invisibility, and it resists Stun and Poison.",
-   "href": "route-1-3/#boss"
-  },
-  {
-   "q": "Where do I enter a PokéPath TD code?",
-   "a": "Open Menu → Data, paste the string into Paste redeem code and choose Redeem. Listed strings include BOOPKABOO, Halloween 2026 (HALLOWEEN_2026) and the 1.8.0 Christmas Map code Christmas 2026; confirm current redemption in the game.",
-   "href": "codes/#redeem"
-  },
-  {
-   "q": "Is PokéPath TD the same game as PokeBonk or PokéRogue?",
-   "a": "No. PokéPath is a route tower defense game with its own progression. PokeBonk, PokéSurvivor, PokéRogue and PokéClicker are separate projects.",
-   "href": "#version"
+   "q": "Why does dying in Auto Mode send me back to Wave 1?",
+   "a": "Make sure you reached a checkpoint (25, 50, 75, or 100), then open Settings and set Auto Reset to Retry instead of Restart.",
+   "href": "mobile/#problems"
   },
   {
    "q": "What are the best Pokémon fan games like PokéPath TD right now?",
@@ -446,26 +389,65 @@
    "slug": "",
    "title": "PokéPath TD Guide — Original Game, Teams & Route Help",
    "section": "start",
-   "updated": "2026-12-23"
+   "updated": "2026-12-25"
   },
   {
    "slug": "best-pokemon",
    "title": "PokéPath TD Best Pokémon — Team Roles & Upgrade Choices",
    "section": "teams",
-   "updated": "2026-12-10",
+   "updated": "2026-12-25",
    "footer": true,
    "related": [
-    "route-1-3",
+    "items",
+    "evolutions",
     "route-bosses",
-    "games-like-pokepath",
-    "mobile"
+    "challenges"
+   ]
+  },
+  {
+   "slug": "items",
+   "title": "PokéPath TD Items List — All 207 Items & Mega Stones",
+   "section": "teams",
+   "updated": "2026-12-25",
+   "footer": true,
+   "related": [
+    "evolutions",
+    "challenges",
+    "best-pokemon",
+    "secret-pokemon"
+   ]
+  },
+  {
+   "slug": "evolutions",
+   "title": "PokéPath TD Mega Evolutions & Special Forms (70 List)",
+   "section": "teams",
+   "updated": "2026-12-25",
+   "footer": true,
+   "related": [
+    "items",
+    "best-pokemon",
+    "challenges",
+    "secret-pokemon"
+   ]
+  },
+  {
+   "slug": "challenges",
+   "title": "PokéPath TD Challenge Mode — All 48 Route Rewards",
+   "section": "route",
+   "updated": "2026-12-25",
+   "footer": true,
+   "related": [
+    "route-bosses",
+    "items",
+    "evolutions",
+    "route-1-3"
    ]
   },
   {
    "slug": "mobile",
    "title": "PokéPath TD Mobile — Android, iPhone & Save Transfer",
    "section": "saves",
-   "updated": "2026-11-25",
+   "updated": "2026-12-25",
    "footer": true,
    "related": [
     "games-like-pokepath",
@@ -484,14 +466,19 @@
    "slug": "codes",
    "title": "PokéPath TD Codes — Redemption, Player Codes & Rewards",
    "section": "codes",
-   "updated": "2026-12-10",
-   "footer": true
+   "updated": "2026-12-25",
+   "footer": true,
+   "related": [
+    "secret-pokemon",
+    "items",
+    "mobile"
+   ]
   },
   {
    "slug": "about",
    "title": "About the PokéPath TD guide",
    "section": "about",
-   "updated": "2026-12-10",
+   "updated": "2026-12-25",
    "plain": true
   },
   {
@@ -506,34 +493,47 @@
    "title": "PokéPath TD Route 1-1 Guide — Shaymin at Wave 100",
    "section": "route",
    "updated": "2026-11-25",
-   "footer": true
+   "footer": false
   },
   {
    "slug": "route-3-3",
    "title": "PokéPath TD Route 3-3 Guide — Regigigas at Wave 100",
    "section": "route",
    "updated": "2026-11-25",
-   "footer": true
+   "footer": false
   },
   {
    "slug": "route-5-1",
    "title": "PokéPath TD Route 5-1 Guide — Tapu Koko at Wave 100",
    "section": "route",
    "updated": "2026-11-25",
-   "footer": true
+   "footer": false
   },
   {
    "slug": "secret-pokemon",
    "title": "PokéPath TD Secret Pokémon — Hidden Triggers and Unlock Checks",
    "section": "codes",
-   "updated": "2026-12-08",
-   "footer": true
+   "updated": "2026-12-25",
+   "footer": true,
+   "related": [
+    "codes",
+    "items",
+    "evolutions",
+    "route-bosses"
+   ]
   },
   {
    "slug": "route-bosses",
    "title": "PokéPath TD Route Bosses — Clear and Recruitment Conditions",
    "section": "route",
-   "updated": "2026-12-08"
+   "updated": "2026-12-25",
+   "footer": true,
+   "related": [
+    "challenges",
+    "route-1-1",
+    "route-1-3",
+    "best-pokemon"
+   ]
   },
   {
    "slug": "games-like-pokepath",
@@ -544,7 +544,7 @@
    "related": [
     "best-pokemon",
     "mobile",
-    "codes",
+    "items",
     "route-bosses"
    ]
   }
