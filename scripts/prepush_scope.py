@@ -22,6 +22,8 @@ import re
 GAMES = {
     'pokebonk': {'dirs': ['pokebonk/'], 'files': ['data/pokebonk-', 'scripts/pokebonk_'],
                  'scripts': ['derive_pokebonk_evolution.py', 'pokebonk_loadouts.py', 'build_pokebonk.py']},
+    'pokedive': {'dirs': ['pokedive/', 'assets/pokedive/'], 'files': ['data/pokedive-', 'scripts/pokedive_'],
+                 'scripts': ['pokedive_theme.py']},
     'poke-survivor': {'dirs': ['poke-survivor/', 'assets/poke-survivor/'], 'files': ['data/poke-survivor-abilities.json', 'data/poke-survivor-codes.json', 'data/poke-survivor-items.json', 'data/poke-survivor-moves.json', 'data/poke-survivor-pages.json', 'data/poke-survivor-pokedex.json', 'data/poke-survivor-rules.json', 'scripts/poke_survivor_'],
                       'scripts': ['build_poke_survivor.py']},
     'survivor-ace': {'dirs': ['survivor-ace/', 'assets/survivor-ace/'], 'files': ['data/survivor-ace-', 'scripts/survivor_ace_'],
