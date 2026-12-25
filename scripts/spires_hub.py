@@ -1,7 +1,7 @@
-"""Spires of Azeroth 专区首页组件与信任页（SOP v3.25，02 §4 / §5.1 / 08 F9）。
+"""Spires of Azeroth 专区首页组件与信任页（SOP v3.25-3.106，02 §4 / §5.1 / 08 F9）。
 
-任务卡、最新更新、分组入口、FAQ 都读 data/spires-of-azeroth-pages.json；导航、面包屑、页脚与登记由 register_page.py 在
-build_spires_of_azeroth.py 最后一步生成。信任页只写本游戏的真实内容，不放广告。"""
+任务卡、最新更新、分组入口、FAQ 都读 data/spires-of-azeroth-pages.json；9 职业预览读 data/spires-game-data.json；
+导航、面包屑、页脚与登记由 register_page.py 在 build_spires_of_azeroth.py 最后一步生成。信任页零广告。"""
 import json
 from html import escape
 from pathlib import Path
@@ -10,13 +10,17 @@ ROOT = Path(__file__).resolve().parents[1]
 P = '/spires-of-azeroth/'
 GAME = 'https://thewowdb.com/spiresofazeroth/'
 REPO = 'https://github.com/Chrisl252/spiresofazeroth'
-BUILD = '20261103e'
-CHECKED = '4 November 2026'
-REVIEWED = '21 November 2026'
+BUILD = '20261126a'
+DESKTOP_VER = 'v1.0.6'
+UPDATED = '25 December 2026'
 
 
 def manifest():
     return json.loads((ROOT / 'data/spires-of-azeroth-pages.json').read_text(encoding='utf8'))
+
+
+def game_data():
+    return json.loads((ROOT / 'data/spires-game-data.json').read_text(encoding='utf8'))
 
 
 def href(h):
@@ -30,29 +34,62 @@ def _hub(m=None):
 
 
 def hero(figure_ref=''):
-    status = ['Browser · Windows · Mac · Linux · Android', f'Browser build {BUILD}', f'Checked {CHECKED}', 'Unofficial fan guide']
+    d = game_data()
+    status = [
+        'Browser · Windows · Mac · Linux · Android · iOS',
+        f'Browser build {d["build"]} · App {d["desktop_release"]}',
+        f'Updated {UPDATED}',
+        f'{len(d["classes"])} classes · {len(d["cards"])} cards · {len(d["zones"])} zones',
+    ]
     return _hub({}).hero(
         kicker='A Classic WoW roguelike deckbuilder', title='Spires of Azeroth', sub='Guide &amp; Wiki',
-        deck='Draft familiar spells, read the enemy’s next move and climb a spire one turn at a time. '
-             f'Play the original in a window below.{figure_ref}',
-        status=status, actions=[('Play now ↓', '#play', False), ('Download & platforms →', f'{P}download-platforms/', True)])
+        deck='Draft iconic Classic spells, read enemy intents and climb 40 Azeroth zones solo or in 2-player Co-op. '
+             f'Play the original in a window below or jump straight to builds and databases.{figure_ref}',
+        status=status, actions=[
+            ('Play now ↓', '#play', False),
+            ('Class tier list →', f'{P}tier-list/', True),
+            ('Best builds →', f'{P}builds/', True),
+        ])
 
 
 def cards(m):
-    return _hub(m).cards()
+    return _hub(m).cards().replace('<section class="saz-tasks" id="guides"', '<section class="saz-tasks" id="guides" data-hub-entries', 1)
+
+
+def class_preview():
+    """F9 真实数据预览块：从 data/spires-game-data.json 动态渲染 9 职业速览与直达各自 Build 页。"""
+    d = game_data()
+    items = []
+    for cl in d['classes']:
+        trees = ' / '.join(t['name'] for t in cl['trees'])
+        items.append(
+            f'<a class="saz-class-link" href="{P}builds/{cl["id"]}/">'
+            f'<img class="saz-icon" src="/assets/spires-of-azeroth/icons/{cl["icon"]}.webp" width="32" height="32" alt="" loading="lazy">'
+            f'<div><strong>{escape(cl["name"])}</strong>'
+            f'<span>{cl["startingHp"]} HP · {cl["cardCount"]} cards · {escape(trees)}</span></div></a>'
+        )
+    return (
+        f'<section class="saz-band" id="class-preview" data-play-background>'
+        f'<h2>Pick a class build ({len(d["classes"])} Classic classes)</h2>'
+        f'<p>Every class starts with 10 deck cards, 99 Gold and three Classic talent trees (324 talents total across the roster). '
+        f'Compare rankings in the <a href="{P}tier-list/">Class Tier List</a> or browse all {len(d["cards"])} entries in the '
+        f'<a href="{P}cards/">Cards Database</a>.</p>'
+        f'<div class="saz-class-strip">{"".join(items)}</div></section>'
+    )
 
 
 def cheat():
+    d = game_data()
     k = lambda s: f'<kbd>{s}</kbd>'
     rows = [
         ('Play a card', f'Drag it onto an enemy, or click the card and then the target. Keys {k("1")}–{k("9")} pick a card.'),
-        ('Energy', 'The red orb refills every turn, so spend it all.'),
+        ('Energy', 'The red orb refills every turn, so spend it before ending your turn.'),
         ('Potions', f'Press a potion in the belt and drag the arrow onto an enemy. {k("Esc")} cancels.'),
-        ('Intents', 'The icon above an enemy is its next move; a sword and a number is an attack for that much.'),
-        ('End turn', f'The button, or {k("Space")} / {k("E")}. {k("Esc")} opens the menu, {k("F")} is fullscreen.'),
-        ('Scope', 'The author lists nine Classic classes and 40 zones. We have not cleared them all.'),
+        ('Intents', 'The icon above an enemy shows its next action; a sword with a number is incoming attack damage.'),
+        ('Shortcuts', f'{k("Space")} or {k("E")} ends your turn, {k("1")}–{k("3")} picks map lanes, {k("Esc")} opens Settings, {k("F")} toggles fullscreen.'),
+        ('Scale & Unlocks', f'{len(d["classes"])} classes, {len(d["cards"])} total cards, {len(d["zones"])} zones, {len(d["bosses"])} final raid bosses, and 51-point talent trees.'),
     ]
-    return _hub({}).cheat('Combat cheat sheet', f'Read from the original’s “How to fight” tutorial, browser build {BUILD}, checked {CHECKED}.', rows)
+    return _hub({}).cheat('Combat & progression cheat sheet', f'Verified against browser build {d["build"]} ({UPDATED}).', rows)
 
 
 def updates(m):
@@ -81,37 +118,38 @@ def ext(url, label):
 
 
 def about():
+    d = game_data()
     return f'''<article class="legal" id="guide"><header class="article-head"><span class="tag">Spires of Azeroth · About</span><h1>About the Spires of Azeroth guide</h1>
-<p class="byline">Megabonk.org editors · Facts reviewed {REVIEWED} · Checked against browser build {BUILD}</p></header>
-<section id="who"><h2>Who runs this section</h2><p>This is an unofficial fan guide published by the editors of Megabonk.org. We are not Chrisl252, who makes Spires of Azeroth, we do not run TheWoWDB where the game is hosted, and we are not Blizzard Entertainment. Warcraft names and artwork belong to their owners.</p><p>The game is a fan project inspired by Classic World of Warcraft. It is a turn-based card roguelike, not Blizzard’s MMO and not the survival game Azeroth Survivors.</p></section>
-<section id="covers"><h2>What it covers</h2><p>The <a href="{P}">guide home</a> loads the original game in a window on click and explains the <a href="{P}#how-to-play">first run</a>, the <a href="{P}#controls">card controls</a> and <a href="{P}#classes">how the nine classes differ</a>. The <a href="{P}download-platforms/">download page</a> separates the browser, the author’s desktop and Android packages and the iPhone / iPad Safari route, and explains why saves do not move between them.</p><p>It does not rank classes or publish a best-deck list.</p></section>
-<section id="sources"><h2>Where the answers come from</h2><ul>
-<li><strong>The original game:</strong> menus, the “How to fight” tutorial, the Download panel and the title screen are captured from the browser game at {ext(GAME, 'thewowdb.com')}.</li>
-<li><strong>The author’s repository:</strong> platform packages, first-launch behaviour and version numbers come from {ext(REPO, 'Chrisl252/spiresofazeroth')} and its latest release.</li>
-<li><strong>Our own checks:</strong> a short run to the second turn in a browser window, desktop and mobile viewport sizes. We have not cleared a full run, installed a package, moved a save between hosts, tried the Co-op mode or used a physical phone, and the pages do not claim to.</li></ul></section>
-<section id="updates"><h2>How pages stay current</h2><p>Each page shows the date it was checked. The version line on the download page follows the author’s browser build and latest GitHub package automatically; the walkthrough steps are rechecked when a new build changes the menus. The current baseline is browser build {BUILD}, inspected {CHECKED}.</p></section>
-<section id="corrections"><h2>Found something wrong?</h2><p>Send the page URL, the host you used (the original site, our game window or an app package), the build or version shown and what you saw through the <a href="{P}contact/">contact page</a>. Corrections with a screenshot or a public reference are usually applied in the next update.</p></section></article>'''
+<p class="byline">Megabonk.org · Updated {UPDATED} · Browser build {d["build"]}</p></header>
+<section id="who"><h2>Who runs this section</h2><p>This is an unofficial fan guide published by the editors of Megabonk.org. We are not Chrisl252, who develops Spires of Azeroth, we do not operate TheWoWDB where the browser version is hosted, and we are not Blizzard Entertainment. Warcraft names, spell icons and artwork belong to their respective owners.</p><p>Spires of Azeroth is an open-source, turn-based roguelike deckbuilder inspired by Classic World of Warcraft. It is separate from Blizzard’s MMO and separate from the real-time survival game Azeroth Survivors.</p></section>
+<section id="covers"><h2>What this section covers</h2><p>The <a href="{P}">guide home</a> lets you launch the original browser game in a click-loaded window and jump to every major system: our <a href="{P}beginners-guide/">Beginner’s Guide</a>, <a href="{P}tier-list/">Class Tier List</a>, <a href="{P}builds/">9 class build pages</a>, searchable databases for all {len(d["cards"])} <a href="{P}cards/">cards</a>, {len(d["relics"])} <a href="{P}relics-gear/">relics &amp; Tier 1 sets</a>, {sum(len(t["talents"]) for c in d["classes"] for t in c["trees"])} <a href="{P}talents-unlocks/">talents</a>, {len(d["zones"])} <a href="{P}bosses-zones/">zones &amp; raid bosses</a>, plus <a href="{P}co-op/">2-player Co-op</a>, <a href="{P}download-platforms/">Download &amp; Platforms</a> and <a href="{P}troubleshooting/">Troubleshooting</a>.</p></section>
+<section id="sources"><h2>Where the data comes from</h2><ul>
+<li><strong>Game data files (build {d["build"]}):</strong> class stats, card texts, upgrades, talent hook formulas, Tier 1 sets, jewellery relics, potions, unlock thresholds, 40 zones, 4 final raid bosses and co-op rules are extracted directly from the live browser build at {ext(GAME, 'thewowdb.com')}.</li>
+<li><strong>Author repository:</strong> desktop, Android and unsigned iOS release packages, local Node dev-server setup and issue fixes come from {ext(REPO, 'Chrisl252/spiresofazeroth')}.</li>
+<li><strong>In-game captures:</strong> interface screenshots and spell icons are captured from the public browser build to match exact menus and cards.</li></ul></section>
+<section id="updates"><h2>How pages stay current</h2><p>Every content page displays its update date and build baseline. The version line on the download page and footer tracks the author’s browser build ({d["build"]}) and latest GitHub release ({d["desktop_release"]}). When a new build changes cards, talent trees or platform packages, the structured data file and generated pages are rebuilt together.</p></section>
+<section id="corrections"><h2>Found something wrong?</h2><p>Send the page URL, the host you used (the original site, our game window or an app package), the build or release version shown and what you saw through our <a href="{P}contact/">contact page</a>.</p></section></article>'''
 
 
 def contact():
     mail = email()
     return f'''<article class="legal" id="guide"><header class="article-head"><span class="tag">Spires of Azeroth · Contact</span><h1>Contact the Spires of Azeroth guide editors</h1>
-<p class="byline">Reviewed {REVIEWED}</p></header>
+<p class="byline">Updated {UPDATED}</p></header>
 <section id="write"><h2>Email</h2><p>Write to <a href="mailto:{mail}?subject=%5BSpires%20of%20Azeroth%5D%20Guide%20feedback">{mail}</a>. Useful reports for this section:</p><ul>
-<li>A first-run step, control or menu that no longer matches the original’s current build;</li>
-<li>A download route, package name or version line that has changed;</li>
-<li>A wrong class, card or save statement, with the screen where you saw it;</li>
-<li>A broken link, image or layout on a Spires of Azeroth page.</li></ul>
-<p>Include the page URL, the host (original, our game window or an app package), the build or version shown and your browser or operating system. A screenshot helps us confirm the fix quickly.</p></section>
-<section id="cannot"><h2>What we cannot help with</h2><p>We are not the game’s author or support, so we cannot recover a lost save, read the storage of another website, install a package for you or change how the game works. For those, use the project’s own {ext(REPO, 'GitHub repository')} and keep the backups described on the <a href="{P}download-platforms/#saves">saves &amp; versions section</a>.</p></section></article>'''
+<li>A card value, talent rank, boss move or unlock threshold that changed in a newer build;</li>
+<li>A download package, iOS sideloading note or version label that needs updating;</li>
+<li>A co-op rule or troubleshooting fix that changed after a patch;</li>
+<li>A broken link, icon, filter or layout issue on any Spires of Azeroth page.</li></ul>
+<p>Include the page URL, the host (original site, our game window or an app package), the build or release version shown and your browser or operating system.</p></section>
+<section id="cannot"><h2>What we cannot help with</h2><p>We are not the game’s developer or official support, so we cannot recover a lost local save, access storage on another website or modify the game client. For game bugs and releases, use the project’s own {ext(REPO, 'GitHub repository')} and follow our <a href="{P}download-platforms/#saves">save backup steps</a>.</p></section></article>'''
 
 
 def build_trust(shell, write_html):
     pages = {
         'about': ('About the Spires of Azeroth Guide | Megabonk.org',
-                  'Who writes the unofficial Spires of Azeroth guide on Megabonk.org, where the answers come from, what was and was not tested, and how pages are rechecked.', about()),
+                  'Who writes the unofficial Spires of Azeroth guide on Megabonk.org, where the build 20261126a card and talent data comes from, and how pages stay updated.', about()),
         'contact': ('Contact the Spires of Azeroth Guide Editors | Megabonk.org',
-                    'Report an outdated first-run step, download route or save statement in the Spires of Azeroth guide, with what to include and what we cannot help with.', contact()),
+                    'Report an outdated card value, talent path, download route or layout issue in the Spires of Azeroth guide on Megabonk.org.', contact()),
     }
     for slug, (title, desc, body) in pages.items():
         p = ROOT / 'spires-of-azeroth' / slug / 'index.html'

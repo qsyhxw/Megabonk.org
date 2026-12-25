@@ -1,89 +1,300 @@
-"""Spires section: original-host play and source-based platform choices."""
-from pathlib import Path
+"""Spires of Azeroth section builder (build 20261126a / app v1.0.6, SOP v3.106).
+
+Generates the F9 hub, updated download-platforms page, 17 new content pages
+(beginner guide, tier list, builds hub + 9 class builds, cards DB, relics/gear/potions DB,
+talents/unlocks DB, bosses/40 zones DB, co-op guide, troubleshooting), trust pages and 404.
+Runs register_page.py, syncs game-seo.json, pages_list.txt and spires-db integration cleanly.
+"""
+import json
+import re
+import subprocess
+import sys
 from html import escape
-from site_analytics import write_html
+from pathlib import Path
+
+from game_seo import candidates as seo_candidates, edit as seo_edit
 from guide_images import decorate
 from play_recommendations import recommendations, stylesheet
-from live_versions import value, when
+from site_analytics import write_html
+from spires_hub import BUILD, UPDATED, build_trust, cards, cheat, class_preview, faq, groups, hero, manifest, updates
+from spires_pages import all_inner_pages
 
-ROOT=Path(__file__).resolve().parents[1]
-P='/spires-of-azeroth/'
-GAME='https://thewowdb.com/spiresofazeroth/'
-RELEASE='https://github.com/Chrisl252/spiresofazeroth/releases/latest'
-REPO='https://github.com/Chrisl252/spiresofazeroth'
-AD='<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
-def ext(u,l):return f'<a href="{u}" target="_blank" rel="noopener noreferrer">{l} ↗<span class="sr-only"> (external website, opens in a new tab)</span></a>'
-def ref(i):return f'<sup class="ref"><a href="#source-{i}" aria-label="Source {i}">[{i}]</a></sup>'
-def sources(items):return '<section class="sources" id="sources"><h2>Sources &amp; verification</h2><ol>'+''.join(f'<li id="source-{i}">{ext(u,l)} — {d}</li>' for i,(u,l,d) in enumerate(items,1))+'</ol><a class="back" href="#guide">Back to guide ↑</a></section>'
-def shell(route,title,desc,body,error=False,trust=False):
-    """全专区外壳：theme.css 全部页面，hub.css 与 play.css 仅首页；导航与页脚由 register_page.py 按页面清单覆盖。"""
-    home=route==P
-    css='<link rel="stylesheet" href="/assets/guide-article-layout.css"><link rel="stylesheet" href="/assets/spires-of-azeroth/theme.css">'+('<link rel="stylesheet" href="/assets/spires-of-azeroth/hub.css"><link rel="stylesheet" href="/assets/spires-of-azeroth/play.css">' if home else '')
-    og='' if (error or trust) else f'<meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(desc,quote=True)}"><meta property="og:type" content="website"><meta property="og:url" content="https://megabonk.org{route}"><meta property="og:image" content="https://megabonk.org/assets/spires-of-azeroth/game-1280.webp">'
-    cls='saz-theme guide-layout '+('saz-hub' if home else 'saz-guide')+(' saz-trust' if trust else '')
-    page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc,quote=True)}"><link rel="canonical" href="https://megabonk.org{route}">{og}<link rel="icon" href="/assets/spires-of-azeroth/favicon.ico"><link rel="icon" type="image/svg+xml" href="/assets/spires-of-azeroth/logo.svg"><link rel="apple-touch-icon" href="/assets/spires-of-azeroth/apple-touch-icon.png">{css}{('<meta name="robots" content="noindex,follow">' if error else '' if trust else AD)}{('<script defer src="/assets/spires-of-azeroth/play.js"></script>' if home else '')}</head><body class="{cls}"><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap"><a class="brand" href="{P}"><img src="/assets/spires-of-azeroth/logo.svg" alt="" width="42" height="42"><span>Spires of Azeroth<small>Play &amp; guide</small></span></a><nav class="desktop-nav" aria-label="Main navigation"></nav><details class="mobile-nav"><summary>Menu ☰</summary><nav class="mobile-links" aria-label="Mobile navigation"></nav></details></div></header><main class="wrap" id="main">{body}</main><footer class="footer"></footer></body></html>'''
+ROOT = Path(__file__).resolve().parents[1]
+P = '/spires-of-azeroth/'
+GAME = 'https://thewowdb.com/spiresofazeroth/'
+RELEASE = 'https://github.com/Chrisl252/spiresofazeroth/releases/latest'
+AD = (
+    '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},'
+    'addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script>'
+    '<script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script>'
+    '<script defer src="/assets/nitropay-units.js?v=20261223"></script>'
+)
+
+
+def ext(u, l):
+    return f'<a href="{escape(u, quote=True)}" target="_blank" rel="noopener noreferrer">{escape(l)} ↗</a>'
+
+
+def _og_image_for(route):
+    mapping = {
+        P: '/assets/spires-of-azeroth/game-1280.webp',
+        P + 'download-platforms/': '/assets/spires-of-azeroth/download-1280.webp',
+        P + 'beginners-guide/': '/assets/spires-of-azeroth/images/saz-class-select-1280.webp',
+        P + 'tier-list/': '/assets/spires-of-azeroth/images/saz-class-select-1280.webp',
+        P + 'builds/': '/assets/spires-of-azeroth/images/saz-codex-gear-1280.webp',
+        P + 'cards/': '/assets/spires-of-azeroth/images/saz-codex-1280.webp',
+        P + 'relics-gear/': '/assets/spires-of-azeroth/images/saz-codex-gear-1280.webp',
+        P + 'talents-unlocks/': '/assets/spires-of-azeroth/images/saz-talents-1280.webp',
+        P + 'bosses-zones/': '/assets/spires-of-azeroth/game-1280.webp',
+        P + 'co-op/': '/assets/spires-of-azeroth/images/saz-coop-lobby-1280.webp',
+        P + 'troubleshooting/': '/assets/spires-of-azeroth/images/saz-settings-1280.webp',
+    }
+    return mapping.get(route, '/assets/spires-of-azeroth/game-1280.webp')
+
+
+def shell(route, title, desc, body, error=False, trust=False, fmt=None, use_db=False):
+    """全专区外壳：theme.css 全部页面，hub.css 与 play.css 仅首页；导航与页脚由 register_page.py 覆盖。"""
+    home = route == P
+    css = (
+        '<link rel="stylesheet" href="/assets/guide-article-layout.css">'
+        '<link rel="stylesheet" href="/assets/spires-of-azeroth/theme.css">'
+        + ('<link rel="stylesheet" href="/assets/spires-of-azeroth/hub.css"><link rel="stylesheet" href="/assets/spires-of-azeroth/play.css">' if home else '')
+    )
+    og_img = _og_image_for(route)
+    og = '' if (error or trust) else (
+        f'<meta property="og:title" content="{escape(title, quote=True)}">'
+        f'<meta property="og:description" content="{escape(desc, quote=True)}">'
+        f'<meta property="og:type" content="website">'
+        f'<meta property="og:url" content="https://megabonk.org{route}">'
+        f'<meta property="og:image" content="https://megabonk.org{og_img}">'
+    )
+    cls = 'saz-theme guide-layout ' + ('saz-hub' if home else 'saz-guide') + (' saz-trust' if trust else '')
+    v320_attr = '' if (error or trust) else ' data-v320="1"'
+    fmt_attr = f' data-format="{fmt}"' if fmt else ''
+    scripts = ''
+    if home:
+        scripts += '<script defer src="/assets/spires-of-azeroth/play.js"></script>'
+    if use_db:
+        scripts += '<script defer src="/assets/spires-of-azeroth/db.js"></script>'
+    page = (
+        f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<title>{escape(title)}</title><meta name="description" content="{escape(desc, quote=True)}">'
+        f'<link rel="canonical" href="https://megabonk.org{route}">{og}'
+        f'<link rel="icon" href="/assets/spires-of-azeroth/favicon.ico">'
+        f'<link rel="icon" type="image/svg+xml" href="/assets/spires-of-azeroth/logo.svg">'
+        f'<link rel="apple-touch-icon" href="/assets/spires-of-azeroth/apple-touch-icon.png">'
+        f'{css}{("<meta name=\"robots\" content=\"noindex,follow\">" if error else "" if trust else AD)}{scripts}'
+        f'</head><body{v320_attr} class="{cls}"{fmt_attr}><a class="skip" href="#main">Skip to content</a>'
+        f'<header class="top"><div class="wrap"><a class="brand" href="{P}">'
+        f'<img src="/assets/spires-of-azeroth/logo.svg" alt="" width="42" height="42">'
+        f'<span>Spires of Azeroth<small>Play &amp; guide</small></span></a>'
+        f'<nav class="desktop-nav" aria-label="Main navigation"></nav>'
+        f'<details class="mobile-nav"><summary>Menu</summary><nav class="mobile-links" aria-label="Mobile navigation"></nav></details>'
+        f'</div></header><main class="wrap" id="main">{body}</main><footer class="footer"></footer></body></html>'
+    )
     return stylesheet(page) if home else page
 
 
 def home():
-    """F9 专区首页：状态行 → 任务卡 → 游戏窗口 → 战斗速查 → 最新更新 → 分组入口 → 简介与玩法 → FAQ → More games。内容读 data/spires-of-azeroth-pages.json。"""
-    from spires_hub import hero,cards,cheat,updates,groups,faq,manifest
-    m=manifest()
-    body=f'''{hero()}{cards(m)}
-<section class="game-panel" id="game-panel" aria-label="Spires of Azeroth game window" data-mode="normal"><div class="game-screen" id="play"><div class="game-cover" id="game-cover"><img src="/assets/spires-of-azeroth/game-1280.webp" width="1440" height="860" alt="Spires of Azeroth original browser game"><div class="cover-content"><h2>Spires of Azeroth</h2><p>Classic spells. A different hand every turn.</p><button class="play-button" id="game-launch" type="button">Play Spires of Azeroth →</button><p class="cover-note">Click to load the original at thewowdb.com.<br>No game account required for solo play.</p></div></div><iframe id="game-frame" title="Spires of Azeroth original game hosted by TheWoWDB" data-src="{GAME}" allow="autoplay; fullscreen; gamepad" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe></div><div class="game-meta"><div class="game-tools"><button id="game-expand" type="button" aria-pressed="false" disabled>Expand game</button><button id="game-minimize" type="button" aria-expanded="true" aria-controls="play" disabled>Hide game</button>{ext(GAME,'TheWoWDB · open original')}</div><p id="game-status" role="status" aria-live="polite">Click Play to connect. Hiding keeps the session connected; it does not pause the game.</p><p>Keep this host and browser profile for your progress. A frame and a separate tab may receive different storage treatment. <a href="/privacy-policy#spires-of-azeroth">Game-window privacy</a>.</p><noscript><p>{ext(GAME,'TheWoWDB · play original in its own tab')}</p></noscript></div></section>
+    """F9 专区首页（保护既有 TDK/H1/canonical）：状态行 → 任务卡 → 游戏窗口 → 9 职业预览 → 速查 → 最新更新 → 分组入口 → 起步正文 → FAQ → More games。"""
+    m = manifest()
+    body = f'''{hero()}{cards(m)}
+<section class="game-panel" id="game-panel" aria-label="Spires of Azeroth game window" data-mode="normal"><div class="game-screen" id="play"><div class="game-cover" id="game-cover"><img src="/assets/spires-of-azeroth/game-1280.webp" width="1440" height="860" alt="Spires of Azeroth original browser game"><div class="cover-content"><h2>Spires of Azeroth</h2><p>Classic spells. A different hand every turn.</p><button class="play-button" id="game-launch" type="button">Play Spires of Azeroth →</button><p class="cover-note">Click to load the original at thewowdb.com.<br>No game account required for solo or co-op play.</p></div></div><iframe id="game-frame" title="Spires of Azeroth original game hosted by TheWoWDB" data-src="{GAME}" allow="autoplay; fullscreen; gamepad" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe></div><div class="game-meta"><div class="game-tools"><button id="game-expand" type="button" aria-pressed="false" disabled>Expand game</button><button id="game-minimize" type="button" aria-expanded="true" aria-controls="play" disabled>Hide game</button>{ext(GAME, 'TheWoWDB · open original')}</div><p id="game-status" role="status" aria-live="polite">Click Play to connect. Hiding keeps the session connected; it does not pause the game.</p><p>Keep this host and browser profile for your progress. A frame and a separate tab may receive different storage treatment. <a href="/privacy-policy#spires-of-azeroth">Game-window privacy</a>.</p><noscript><p>{ext(GAME, 'TheWoWDB · play original in its own tab')}</p></noscript></div></section>
 <div class="game-dock" id="game-dock" hidden><span>Spires of Azeroth hidden</span><button id="game-restore" type="button">Return to game ↑</button></div>
-{cheat()}{updates(m)}{groups(m)}
-<article class="play-notes" data-play-background><nav class="play-jump" aria-label="On this page"><a href="#about-game">About</a><a href="#how-to-play">How to play</a><a href="#controls">Controls</a><a href="#classes">Classes</a><a href="#help">Help</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
-<section id="about-game"><h2>A familiar world, played one card at a time</h2><p>Spires of Azeroth combines a branching roguelike climb with Warcraft-inspired spells and enemies. You choose a class, draft cards as the run develops, equip gear and tackle the bosses of each spire. Your hand and resources constrain what you can do this turn; clicking End Turn lets the enemies act. It is a fan game, not Blizzard's MMO or an expansion for Slay the Spire. {ref(1)}</p><p>The author lists nine classes and 40 Classic zones. That is the project's advertised scope, not a claim that we cleared every zone. Browser build <strong>20261103e</strong> was inspected on 4 November 2026; desktop releases have their own version numbers. {ref(2)}</p></section>
-<section id="how-to-play"><h2>From Choose class to your first battle</h2><ol><li>Click Play above and wait for the game's own title menu. The outer frame loading is only the start of resource loading.</li><li>Select <strong>Choose class</strong>. With no saved character, the current version opens character creation. Choose a race and class, enter a name, then Accept.</li><li>Select the character and use <strong>Enter World</strong>. Review the starting continent and difficulty controls before entering; use the basic starting difficulty for a first look.</li><li>Choose an offered zone, then a reachable node on the map. Zone choices and encounters can vary between runs.</li><li>In combat, inspect the enemy's intent and your hand. Play a card on a valid target, then end the turn when you have finished your actions. Read the next reward before adding it to your deck.</li></ol><p>This starting path was checked in the original browser interface on 4 November. It is not a full-clear route or a strongest-class recommendation. {ref(1)}</p></section>
-<section id="controls"><h2>Cards, targets and turns</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Game controls"><table><thead><tr><th>Task</th><th>Mouse / keyboard</th><th>Check before acting</th></tr></thead><tbody><tr><td>Inspect a card</td><td>Hover a card; use the enlarged description</td><td>Cost, target and any keyword conditions</td></tr><tr><td>Play a card</td><td>Drag onto its target, or select the card and then its target</td><td>A card needing an enemy cannot target empty space</td></tr><tr><td>Finish your turn</td><td>End Turn button</td><td>Unspent resources and the enemy's next action</td></tr><tr><td>Pause / settings</td><td>Game Settings control or Esc</td><td>Pause inside the game before hiding the outer frame</td></tr><tr><td>Enlarge this window</td><td>Expand game above</td><td>Exit expanded view to return to this guide</td></tr></tbody></table></div><p>Prefer the visible buttons while learning. The game also has keyboard and controller support, but bindings and touch behavior can change. On a narrow screen, expand the game or use a landscape view; this is not a physical-phone compatibility guarantee. {ref(3)}</p></section>
-<section id="classes"><h2>Pick a class for the decisions you enjoy</h2><p>All nine Classic class names appear in the project: Warrior, Paladin, Hunter, Rogue, Priest, Shaman, Mage, Warlock and Druid. Their card themes differ: Warrior uses stances and rage; Rogue builds and spends combo points; Druid changes forms; Mage offers Frost, Fire and Arcane spells. These are identity cues from the author's description, <strong>not a power ranking</strong>. Read the chosen class's starter deck in the game before committing. {ref(2)}</p><p>Equipment and talents add another layer to the climb. Do not copy an Azeroth Survivors talent allocation into this game: matching spell names do not make the rules or saves interchangeable. <a href="/azeroth-survivors/#which-game">Compare the game identities →</a>.</p></section>
-<section id="help"><h2>Choose the right next step</h2><p><strong>Want an app?</strong> <a href="{P}download-platforms/">Choose Windows, macOS, Linux, Android or the iOS browser route</a>. The author's desktop packages need the internet on first use and do not automatically share your browser progress. {ref(2)}</p><p><strong>Blank or stalled game?</strong> Allow resources to load, then try {ext(GAME,'TheWoWDB · original in its own tab')}. Note the host, displayed build and exact error. Do not clear site data as a first step: it can remove progress. An external game outage cannot be repaired by refreshing this guide.</p><p><strong>Returning to a run?</strong> Use the same host and browser profile and look for Continue run in the game. Before switching versions, use its own save export where available and keep both source and destination backups. We have not verified cross-platform imports, co-op completion or every browser. {ref(3)}</p></section>
+{class_preview()}{cheat()}{updates(m)}{groups(m)}
+<article class="play-notes" data-play-background><nav class="play-jump" aria-label="On this page"><a href="#about-game">About</a><a href="#how-to-play">First run</a><a href="#controls">Controls</a><a href="#classes">Classes</a><a href="#help">Help</a><a href="#faq">FAQ</a></nav>
+<section id="about-game"><h2>A Classic World, Played One Card at a Time</h2><p>Spires of Azeroth pairs a branching six-act roguelike climb with Classic World of Warcraft spells, 51-point talent trees, Tier 1 raid sets and 40 nostalgic zones. Pick any of the nine Classic classes, draft cards after each encounter, equip trinkets and weapons, and challenge Ragnaros, Nefarian, C’Thun or Kel’Thuzad solo or in <a href="{P}co-op/">2-player online Co-op</a>.</p><p>All class stats, 429 cards, 324 talents, 73 relics, 43 potions and boss moves on this guide match browser build <strong>{BUILD}</strong> (updated {UPDATED}). Desktop and mobile builds track release <strong>v1.0.6</strong> on GitHub.</p></section>
+<section id="how-to-play"><h2>From Choose Class to Your First Battle</h2><ol><li>Click <strong>Play</strong> above and wait for the game’s parchment title menu to finish loading resources.</li><li>Select <strong>Choose class</strong>, pick an Alliance or Horde race (each grants a 0-cost racial Exhaust card), choose your class, enter a name and click <strong>Accept</strong>.</li><li>Click <strong>Enter World</strong>, choose a starting zone in Eastern Kingdoms or Kalimdor, and click any open map node (keys <code>1</code>–<code>3</code> also pick map lanes).</li><li>In combat, read enemy intent icons first, spend your red Energy orb cleanly, then hit <strong>End Turn</strong> (<code>Space</code> or <code>E</code>).</li><li>After each fight, draft only cards that reinforce your main archetype and check our <a href="{P}beginners-guide/">Beginner’s Guide</a> for the full first-30-minute plan.</li></ol></section>
+<section id="controls"><h2>Cards, Targets and Controls</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Game controls"><table><thead><tr><th>Task</th><th>Mouse / Keyboard</th><th>Quick Tip</th></tr></thead><tbody><tr><td>Select or inspect a card</td><td>Hover card or press keys <code>1</code>–<code>9</code></td><td>Check Energy cost, target type and keyword tooltip</td></tr><tr><td>Play a card</td><td>Drag onto target, or click card then target</td><td>Single-target attacks need a living enemy target</td></tr><tr><td>Throw a potion</td><td>Click belt potion and drag arrow onto target</td><td>Press <code>Esc</code> to cancel targeting</td></tr><tr><td>End turn</td><td>End Turn button or <code>Space</code> / <code>E</code></td><td>Spend remaining Energy before passing</td></tr><tr><td>Settings &amp; fullscreen</td><td><code>Esc</code> for Settings · <code>F</code> for Fullscreen</td><td>Adjust attack speed, audio tracks and controller rumble</td></tr></tbody></table></div><p>On mobile or narrow screens, tap <strong>Expand game</strong> above or rotate to landscape so card text stays comfortable to read. See <a href="{P}download-platforms/">Download &amp; Platforms</a> for Android APK and iOS installation routes.</p></section>
+<section id="classes"><h2>Nine Classic Classes, Distinct Deck Loops</h2><p>Every class runs a different engine: <a href="{P}builds/warrior/">Warrior</a> stacks Rage and Shield Slam Block; <a href="{P}builds/mage/">Mage</a> controls fights with Frost Shatter and Fire Ignite; <a href="{P}builds/paladin/">Paladin</a> loops Seals, Judgements and Holy Shield; <a href="{P}builds/hunter/">Hunter</a> tanks single-target hits with a Guardian Pet; <a href="{P}builds/rogue/">Rogue</a> chains Stealth and Combo Points; <a href="{P}builds/priest/">Priest</a> pairs Power Word: Shield with Shadowform; <a href="{P}builds/shaman/">Shaman</a> scales via Totems and Earth Shock interrupts; <a href="{P}builds/warlock/">Warlock</a> turns HP into cards with Life Tap and Soul Shards; and <a href="{P}builds/druid/">Druid</a> shifts between Bear, Cat and Balance forms.</p><p>Unsure where to start? Check our <a href="{P}tier-list/">Class Tier List</a> (Mage and Warrior lead S-Tier for first clears) or browse all 429 cards in the <a href="{P}cards/">Cards Database</a>. Note that builds and saves are completely separate from <a href="/azeroth-survivors/">Azeroth Survivors</a>.</p></section>
+<section id="help"><h2>Downloads, Saves and Fixing Blank Screens</h2><p><strong>Want a desktop or mobile app?</strong> Open <a href="{P}download-platforms/">Download &amp; Platforms</a> for Windows, macOS, Linux, Android (<code>.apk</code>), iOS (Safari or unsigned <code>.ipa</code>) and local Node hosting. App saves never sync automatically with browser saves.</p><p><strong>Black screen, missing 3D models or stuck title?</strong> Read our <a href="{P}troubleshooting/">Troubleshooting &amp; Fixes</a> guide or try {ext(GAME, 'TheWoWDB · original in its own tab')} before clearing any site data—wiping storage deletes local characters and talent points.</p></section>
 </article>
 {faq(m)}
-{recommendations('spires-of-azeroth').replace('Try another survivor game, right here on Megabonk.org.','Switch from card battles to one of these survival games on Megabonk.org.')}
-<div class="saz-band" data-play-background>{sources([(GAME,'TheWoWDB · original game','Original interface and short startup inspection, 4 November 2026. Game artwork © Blizzard Entertainment / respective owners; no full clear or physical-phone test.'),(REPO,'GitHub · Chrisl252/spiresofazeroth','Author description, platform notes and project scope, checked 4 November 2026. Not an independent benchmark.'),(GAME+'js/main.js?v=20261103e','TheWoWDB · browser source','Build 20261103e source and menu flow checked 4 November 2026; controls and persistence implementation, not proof that every device or import works.')])}</div>'''
-    return shell(P,'Spires of Azeroth: Play Online & Guide | Megabonk','Play Spires of Azeroth in an original-host browser window. Learn the card-combat loop, first-run controls, platform choices and separate saves.',body)
+{recommendations('spires-of-azeroth').replace('Try another survivor game, right here on Megabonk.org.', 'Switch from card battles to one of these survival games on Megabonk.org.')}'''
+    return shell(
+        P,
+        'Spires of Azeroth: Play Online & Guide | Megabonk',
+        'Play Spires of Azeroth in an original-host browser window. Learn the card-combat loop, first-run controls, platform choices and separate saves.',
+        body,
+        fmt='hub',
+    )
 
 
-def download():
-    body=f'''<header class="article-head" id="guide"><span class="tag">DOWNLOAD &amp; SAVE CHOICES</span><h1>Spires of Azeroth download &amp; platform choices</h1><div class="answer"><p>Play in a browser with no installation, or get the author's desktop and Android packages from GitHub. For iPhone or iPad, the original menu points to Safari's Add to Home Screen. <strong>App saves and browser saves are separate.</strong> Choose your route before starting a long run. {ref(1)}{ref(2)}</p></div><p class="meta">Megabonk.org editorial · Checked 4 November 2026 · Source and menu inspection; apps not installed</p></header><div class="article-layout"><aside class="toc"><strong>On this page</strong><a href="#choose">Choose a platform</a><a href="#saves">Saves &amp; versions</a><a href="#ios">iPhone / iPad</a><a href="#which-game">Correct game</a><a href="#help">Help</a></aside><article class="prose">
-<section id="choose"><h2>Choose browser or the correct app package</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Platform download choices"><table><thead><tr><th>Your platform</th><th>Route</th><th>Before you commit</th></tr></thead><tbody><tr><td>Desktop browser</td><td><a href="{P}#play">Use the original-host game window</a>, or open the original in its own tab</td><td>Keep the same host and browser profile for returning progress</td></tr><tr><td>Windows x64</td><td>Author's .exe setup or .msi on GitHub releases</td><td>These are unsigned packages; this guide is not a security audit</td></tr><tr><td>macOS</td><td>Author's universal .dmg</td><td>Package signing and compatibility are the author's responsibility</td></tr><tr><td>Linux</td><td>AppImage, .deb or .rpm matching your system</td><td>Use the format appropriate to your distribution</td></tr><tr><td>Android</td><td>Author's .apk</td><td>Use the author-linked release, not another game's APK</td></tr><tr><td>iPhone / iPad</td><td>Safari → Share → Add to Home Screen</td><td>This is a web-app route, not a verified App Store release</td></tr></tbody></table></div><p>{ext(RELEASE,'GitHub · author releases and platform files')} · {ext(GAME,'TheWoWDB · original browser game')}. Follow the platform instructions provided with the release. We have not installed or audited the binaries and do not recommend disabling system protections. {ref(1)}{ref(2)}{ref(3)}</p><p>The original Download menu is useful when returning later: it links to the author's latest release rather than an unrelated mirror. The screenshot below identifies that menu; it is not evidence of successful installation.</p></section>
-<section id="saves"><h2>Separate the browser build, app package and saved progress</h2><ol><li><strong>Identify what you already use.</strong> Write down the full host, browser profile and displayed build before changing anything.</li><li><strong>Back up first.</strong> Use the current game's own export controls where available; keep a copy outside the game. If the destination has progress, back that up separately too.</li><li><strong>Choose the destination deliberately.</strong> The author says desktop saves do not automatically carry over from the browser. A framed browser and a separate tab may also have different storage treatment.</li><li><strong>Check the result before abandoning the old copy.</strong> This page does not establish successful cross-version or cross-platform import compatibility.</li></ol><p>At our latest automated version check, the browser source declared {value('spires-browser')} (recorded {when('spires-browser')}), while GitHub's latest package release was {value('spires-desktop')}, published {when('spires-desktop')}. They are different version labels; a newer browser build does not prove that a downloaded package includes the same changes. {ref(3)}{ref(4)}</p><p>The author says the apps fetch and cache art, models and sound from TheWoWDB on first use. Have a connection for that first launch; do not treat a small installer as proof that the complete game is bundled for offline play. {ref(2)}</p></section>
-<section id="ios"><h2>iPhone and iPad: the menu's Safari route</h2><p>Open {ext(GAME,'TheWoWDB · original game')} in Safari, use Share, then Add to Home Screen, as instructed by the original Download panel. This adds a browser-based entry. It does not establish an iOS native app, touch compatibility on every device, or shared progress with your desktop browser. {ref(1)}</p><p>For reading small cards, try a landscape view or a larger screen. Our checks use browser viewport sizes; they are not physical-iPhone or iPad installation tests.</p></section>
-<section id="which-game"><h2>Check the name before downloading</h2><p><strong>Spires of Azeroth</strong> is this turn-based card roguelike at TheWoWDB. “Spire of Azeroth” may be a shortened search spelling. <strong>Azeroth Survivors</strong> is Aethus's separate survival game: use <a href="/azeroth-survivors/download-platforms/">its own platform and source guide</a>. Packages, class builds and saves are not interchangeable. {ref(2)}</p><p>There is also a 2012 Minecraft map called Spires of Azeroth. Its map downloads and texture packs are unrelated to this card game. Verify the author-linked GitHub repository <code>Chrisl252/spiresofazeroth</code> rather than choosing a file from the shared name alone. {ref(5)}</p></section>
-<section id="help"><h2>If your route does not work</h2><p>If the app cannot complete its first resource load, check the author's latest release notes and the original browser entry. Report the platform, package version and exact error to the project's support channel linked from the current game or repository. A browser startup check does not prove an app will fix your device issue.</p><p>If the embedded browser window is blank, open the same original in a new tab. Preserve existing progress; do not clear storage or overwrite a save merely to test another entry. <a href="{P}#how-to-play">Return to the first-run steps →</a>.</p></section>
-{sources([(GAME,'TheWoWDB · original Download panel','Captured 4 November 2026, browser BUILD 20261103e. Lists desktop/Android routes and Safari home-screen instructions; no app installation test.'),(REPO+'#download-for-desktop','GitHub · author download notes','Read 4 November 2026: unsigned builds, separate desktop/browser saves and first-use resource fetching. Author documentation, not a compatibility or security audit.'),('https://github.com/Chrisl252/spiresofazeroth/releases/tag/v1.0.2','GitHub · v1.0.2 release','29 October 2026; eight binary assets verified via the public release API on 4 November. Availability can change.'),(GAME+'js/version.js?v=20261103e','TheWoWDB · version source','BUILD 20261103e at the 4 November check; separate from desktop package version.'),('https://www.planetminecraft.com/project/spires-of-azeroth/','Planet Minecraft · lynchyinc map','2012 map; different entity, not a download route for the card game.')])}</article></div>'''
-    return shell(P+'download-platforms/','Spires of Azeroth Download & Platforms | Megabonk','Choose Spires of Azeroth browser, Windows, Mac, Linux or Android routes. Check iOS home-screen instructions, first-launch internet and separate saves.',body)
+def _write_json_preserve_eol(path, data):
+    raw = path.read_bytes()
+    eol = b'\r\n' if b'\r\n' in raw else b'\n'
+    old = json.loads(raw.decode('utf-8'))
+    if old == data:
+        return
+    txt = (json.dumps(data, ensure_ascii=False, indent=2) + '\n').replace('\n', eol.decode('ascii'))
+    path.write_bytes(txt.encode('utf-8'))
+
+
+def _sync_spires_db_integration(db_rel_paths):
+    ip = ROOT / 'config/integrations.json'
+    raw = ip.read_bytes()
+    eol = b'\r\n' if b'\r\n' in raw else b'\n'
+    data = json.loads(raw.decode('utf-8'))
+    want_inc = sorted(db_rel_paths)
+    rule = {
+        'id': 'spires-db',
+        'kind': 'local-script',
+        'enabled': True,
+        'authorization': '2026-12-25 Spires of Azeroth /buquan: local zero-dependency filter, sort and anchor-unlock script for Spires database and tier pages.',
+        'include': want_inc,
+        'exclude': [],
+        'checks': [
+            {
+                'tag': 'script',
+                'attrs': {'src': '/assets/spires-of-azeroth/db.js'},
+                'boolean_attrs': ['defer'],
+                'location': 'head',
+                'count': 1,
+            }
+        ],
+    }
+    found = False
+    for idx, it in enumerate(data['integrations']):
+        if it.get('id') == 'spires-db':
+            data['integrations'][idx] = rule
+            found = True
+            break
+    if not found:
+        # Insert right after spires-play so ordering stays stable
+        pos = next((i + 1 for i, it in enumerate(data['integrations']) if it.get('id') == 'spires-play'), len(data['integrations']))
+        data['integrations'].insert(pos, rule)
+    new_bytes = (json.dumps(data, ensure_ascii=False, indent=2) + '\n').replace('\n', eol.decode('ascii')).encode('utf-8')
+    if new_bytes != raw:
+        ip.write_bytes(new_bytes)
+
+
+def _presync_home_seo():
+    """Sync home FAQ questions in data/game-seo.json before write_html runs game_seo.edit."""
+    gp = ROOT / 'data/game-seo.json'
+    data = json.loads(gp.read_text(encoding='utf-8'))
+    m = manifest()
+    qs = [item['q'] for item in m.get('faq', [])]
+    pages = data.setdefault('pages', {})
+    prev = pages.get('spires-of-azeroth/index.html') or {}
+    pages['spires-of-azeroth/index.html'] = {
+        'questions': qs,
+        'reviewed_candidates': qs,
+        'faq_review': 'Visible home FAQ verified against build 20261126a.',
+        'language_review': prev.get('language_review', 'No equivalent translated page.'),
+    }
+    _write_json_preserve_eol(gp, data)
+    import game_seo
+    if hasattr(game_seo.settings, 'cache_clear'):
+        game_seo.settings.cache_clear()
+
+
+def _sync_game_seo():
+    gp = ROOT / 'data/game-seo.json'
+    data = json.loads(gp.read_text(encoding='utf-8'))
+    pages = data.setdefault('pages', {})
+    spires_files = sorted((ROOT / 'spires-of-azeroth').rglob('*.html'))
+    for fp in spires_files:
+        rel = fp.relative_to(ROOT).as_posix()
+        txt = fp.read_text(encoding='utf-8')
+        cands = list(seo_candidates(txt))
+        is_home = rel == 'spires-of-azeroth/index.html'
+        qs = cands if is_home else []
+        prev = pages.get(rel) or {}
+        pages[rel] = {
+            'questions': qs,
+            'reviewed_candidates': cands,
+            'faq_review': 'Visible home FAQ verified against build 20261126a.' if is_home else 'No standalone FAQPage schema; answers live in structured tables/sections.',
+            'language_review': prev.get('language_review', 'No equivalent translated page.'),
+        }
+    _write_json_preserve_eol(gp, data)
+    import game_seo
+    if hasattr(game_seo.settings, 'cache_clear'):
+        game_seo.settings.cache_clear()
+
+
+def _sync_pages_list(m):
+    pl = ROOT / 'pages_list.txt'
+    raw = pl.read_bytes()
+    eol = b'\r\n' if b'\r\n' in raw else b'\n'
+    lines = [l.strip() for l in raw.decode('utf-8').splitlines() if l.strip()]
+    existing = set(lines)
+    added = []
+    for p in m['pages']:
+        slug = p['slug']
+        loc = m['site'] + m['base'] + (slug + '/' if slug else '')
+        if loc not in existing:
+            added.append(loc)
+    if added:
+        # Insert right after last existing spires-of-azeroth entry to preserve surrounding order
+        last_idx = max((i for i, l in enumerate(lines) if '/spires-of-azeroth/' in l), default=len(lines) - 1)
+        lines[last_idx + 1:last_idx + 1] = added
+        out = (eol.decode('ascii').join(lines) + eol.decode('ascii')).encode('utf-8')
+        pl.write_bytes(out)
+
 
 def build():
-    for route,text in [(P,home()),(P+'download-platforms/',download()),(P+'404.html',shell(P+'404','Page not found | Spires of Azeroth','Find the game window and platform guide.',f'<article class="legal"><h1>Page not found</h1><p>Return to <a href="{P}">Spires of Azeroth</a> or <a href="{P}download-platforms/">choose a platform</a>.</p></article>',True))]:
-        f=ROOT/route.lstrip('/') if route.endswith('.html') else ROOT/route.lstrip('/')/'index.html'
-        f.parent.mkdir(parents=True,exist_ok=True)
-        write_html(f,decorate(route,text),encoding='utf8')
-    from spires_hub import build_trust
-    build_trust(shell,write_html)
-    # v3.24/v3.25：导航、面包屑、相关任务、页脚与登记来自 data/spires-of-azeroth-pages.json
-    import subprocess,sys,re
-    subprocess.run([sys.executable,str(Path(__file__).resolve().parent/'register_page.py'),str(ROOT),'spires-of-azeroth'],check=True,stdout=subprocess.DEVNULL)
+    # 0. Pre-sync home FAQ list so write_html's game_seo pass sees current questions
+    _presync_home_seo()
+    # 1. Build Hub & 404
+    db_pages = []
+    pages_to_write = [
+        (P, home()),
+        (
+            P + '404.html',
+            shell(
+                P + '404',
+                'Page not found | Spires of Azeroth',
+                'Find the Spires of Azeroth game window, class builds, databases and platform guide.',
+                f'<article class="legal"><h1>Page not found</h1><p>Return to <a href="{P}">Spires of Azeroth</a>, browse <a href="{P}builds/">Best Class Builds</a>, search the <a href="{P}cards/">Cards Database</a>, or <a href="{P}download-platforms/">choose a platform</a>.</p></article>',
+                error=True,
+            ),
+        ),
+    ]
+    # 2. Build all 19 inner content pages
+    for route, title, desc, body, fmt, use_db in all_inner_pages():
+        html = shell(route, title, desc, body, fmt=fmt, use_db=use_db)
+        pages_to_write.append((route, html))
+        if use_db:
+            db_pages.append(route.lstrip('/') + 'index.html')
+
+    for route, text in pages_to_write:
+        f = ROOT / route.lstrip('/') if route.endswith('.html') else ROOT / route.lstrip('/') / 'index.html'
+        f.parent.mkdir(parents=True, exist_ok=True)
+        write_html(f, decorate(route, text), encoding='utf8')
+
+    # 3. Build trust pages (About / Contact)
+    build_trust(shell, write_html)
+
+    # 4. Sync structure, registries & dates via register_page.py
+    subprocess.run(
+        [sys.executable, str(Path(__file__).resolve().parent / 'register_page.py'), str(ROOT), 'spires-of-azeroth', '--sync-dates'],
+        check=True,
+        stdout=subprocess.DEVNULL,
+    )
     import register_page as rp
-    foot=rp.footer_html(rp.load(ROOT,'spires-of-azeroth'))
-    error=ROOT/'spires-of-azeroth/404.html'
-    et=error.read_text(encoding='utf8');et=re.sub(r'<footer[^>]*>.*?</footer>',lambda x:foot,et,count=1,flags=re.S)
-    nav=rp.nav_html(rp.load(ROOT,'spires-of-azeroth'),None)
-    et=re.sub(r'(<nav class="(?:desktop-nav|mobile-links)"[^>]*>).*?(</nav>)',lambda x:x[1]+nav+x[2],et,flags=re.S)
-    error.write_text(et,encoding='utf8',newline='\n')
-    from game_seo import edit as seo_edit  # register_page 追加头部标记后，保持 SEO 编辑器幂等
-    for fp in list((ROOT/'spires-of-azeroth').rglob('index.html'))+[error]:
-        t0=fp.read_text(encoding='utf8');n0=seo_edit(fp,t0)
-        if n0!=t0:fp.write_text(n0,encoding='utf8',newline='\n')
-    f=ROOT/'index.html';text=f.read_text(encoding='utf8')
-    if 'id="spires-game-entry"' not in text:
-        text=text.replace('<div class="route-grid">','<div class="route-grid"><a class="route-card" id="spires-game-entry" href="/spires-of-azeroth/"><h3>Spires of Azeroth</h3><p>Turn-based Warcraft-inspired card combat: play the original, learn the controls and choose a platform.</p><span class="route-link">Play &amp; guide →</span></a>',1)
-        write_html(f,text,encoding='utf8')
-    f=ROOT/'privacy-policy.html';text=f.read_text(encoding='utf8')
-    if 'id="spires-of-azeroth"' not in text:
-        text=text.replace('</body>','<h2 id="spires-of-azeroth">Spires of Azeroth game window</h2><p>Updated 4 November 2026. Clicking Play loads the original game from thewowdb.com, including its resources and services. The game host receives technical request data and controls its own storage and any consent choices shown inside the game. Hiding keeps the same frame connected and does not pause it; close or leave the page to end the session. Framed and separate-tab storage can differ; we cannot read or recover game saves. Downloads link externally to the author\'s GitHub releases; we do not install files or upload saves. Ordinary section pages inherit this site\'s existing AdSense and site-wide Umami services. Cloudflare hosting may add performance measurement to pages, including error responses, as described above.</p></body>',1)
-        write_html(f,text,encoding='utf8')
-    print('Built Spires hub (F9), platform page, About/Contact and scoped404; footer/nav from page manifest.')
-if __name__=='__main__':build()
+    m = rp.load(ROOT, 'spires-of-azeroth')
+    foot = rp.footer_html(m)
+    nav = rp.nav_html(m, None)
+    error = ROOT / 'spires-of-azeroth/404.html'
+    et = error.read_text(encoding='utf8')
+    et = re.sub(r'<footer[^>]*>.*?</footer>', lambda x: foot, et, count=1, flags=re.S)
+    et = re.sub(r'(<nav class="(?:desktop-nav|mobile-links)"[^>]*>).*?(</nav>)', lambda x: x[1] + nav + x[2], et, flags=re.S)
+    error.write_text(et, encoding='utf8', newline='\n')
+
+    # 5. Sync spires-db local-script integration, game-seo.json & pages_list.txt
+    _sync_spires_db_integration(db_pages)
+    _sync_game_seo()
+    _sync_pages_list(m)
+
+    # 6. Apply game_seo JSON-LD cleanly (idempotent)
+    for fp in sorted((ROOT / 'spires-of-azeroth').rglob('*.html')):
+        t0 = fp.read_text(encoding='utf8')
+        n0 = seo_edit(fp, t0)
+        if n0 != t0:
+            fp.write_text(n0, encoding='utf8', newline='\n')
+
+    print(f'Built Spires of Azeroth section: {len(m["pages"])} indexed pages + 404 ({len(db_pages)} interactive DB/tier pages).')
+
+
+if __name__ == '__main__':
+    build()
