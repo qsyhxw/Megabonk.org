@@ -54,7 +54,7 @@ def ko_mobile_faq():
     return [
         (
             'D2 서바이버(D2 Survivors)는 안드로이드 APK나 아이폰 공식 앱이 있나요?',
-            '아니요. 빌드 20261224.1 기준 공식 Android APK나 iOS App Store 앱은 없으며 Windows 10/11(x64), macOS 13+(Apple Silicon·Intel), 64비트 Linux(스팀 덱 포함) 전용 데스크톱 앱만 배포됩니다. 검색 결과에 뜨는 비공식 APK 설치 파일은 악성코드 위험이 있으므로 받지 마세요.'
+            '아니요. 빌드 20261224.1 기준 공식 Android APK나 iOS App Store 앱은 없으며 Windows 10/11(x64), Apple Silicon macOS(arm64), 64비트 Linux(스팀 덱 포함) 전용 데스크톱 앱만 배포됩니다. 검색 결과에 뜨는 비공식 APK 설치 파일은 악성코드 위험이 있으므로 받지 마세요.'
         ),
         (
             '스마트폰에서 최신 D2 서바이버(악마술사 포함)를 플레이하는 가장 좋은 방법은 무엇인가요?',
@@ -97,7 +97,7 @@ def render_ko_mobile(shell, figure):
         '<div class="table-wrap" tabindex="0"><table>'
         '<thead><tr><th>기기 / 환경</th><th>최신 빌드 (20261224.1)</th><th>필요 조건</th><th>추천 용도</th></tr></thead>'
         '<tbody>'
-        '<tr><td><strong>Windows 10/11 (x64) · macOS 13+</strong></td><td>공식 지원 (데스크톱 앱)</td><td>디아블로 II 1.14 또는 레저렉션(Steam 포함) + 1.5 GB 여유 공간</td><td>메인 플레이 · 원격 호스트</td></tr>'
+        '<tr><td><strong>Windows 10/11 (x64) · Apple Silicon macOS</strong></td><td>공식 지원 (데스크톱 앱)</td><td>디아블로 II 1.14 또는 레저렉션(Steam 포함) + 1.5 GB 여유 공간</td><td>메인 플레이 · 원격 호스트</td></tr>'
         '<tr><td><strong>스팀 덱 / Linux (x64 AppImage)</strong></td><td>공식 지원 (베타)</td><td>AppImage 실행 권한 + Wine/Proton 내 D2/D2R 경로 지정</td><td>PC 없이 휴대 네이티브 플레이</td></tr>'
         '<tr><td><strong>안드로이드 / 아이폰·아이패드 (원격)</strong></td><td>스팀 링크·문라이트로 최신 지원</td><td>PC 데스크톱 앱 실행 + 스팀 링크/문라이트 + 가상/블루투스 패드</td><td>폰에서 최신 8직업·공성전 플레이</td></tr>'
         '<tr><td><strong>모바일 웹 브라우저 (구버전 웹 창)</strong></td><td>구버전만 가능 (20261019.1)</td><td>제3자 웹 창(play.d2survivors.org) · 별도 세이브</td><td>설치 없이 짧은 체험 (악마술사·8×4 부적·공성전 없음)</td></tr>'
