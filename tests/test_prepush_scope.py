@@ -747,7 +747,7 @@ class NewGameSectionScopedTests(unittest.TestCase):
         self.assertIn(anchor, wf_old)
         new_step = (
             '      - name: Rebuild Nova Quest guides\n'
-            '        id: s29w\n'
+            '        id: s29_test_fixture\n'
             '        if: always()\n'
             '        run: |\n'
             '          python scripts/build_nova_quest.py --self-test\n'
@@ -769,7 +769,7 @@ class NewGameSectionScopedTests(unittest.TestCase):
         self.assertEqual(S.touched_games(out, games=gmap), {'nova-quest'})
 
         # 重复 id（s29v 已存在）必须回退全量
-        wf_dup_id = wf_new_ok.replace('id: s29w', 'id: s29v', 1)
+        wf_dup_id = wf_new_ok.replace('id: s29_test_fixture', 'id: s29v', 1)
         self.assertEqual(
             S.expand_registry(['.github/workflows/validate-integrations.yml'],
                               lambda p: wf_old, lambda p: wf_dup_id, games=gmap),
