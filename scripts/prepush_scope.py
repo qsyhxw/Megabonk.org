@@ -205,6 +205,7 @@ REGISTRY_FILES = (
     'data/content-dates.json',
     'data/game-seo.json',
     'data/game-sections.json',
+    'data/guide-images.json',
     'config/integrations.json',
     'index.html',
     'privacy-policy.html',
@@ -454,6 +455,71 @@ def _workflow_entries(old, new, gmap):
     return entries if entries else None
 
 
+def _guide_images_entries(old, new, gmap):
+    """校验 data/guide-images.json 仅改动明确专区归属的 pages/media 条目（可选同步 reviewed 日期）。"""
+    o, n = json.loads(old), json.loads(new)
+    if not isinstance(o, dict) or not isinstance(n, dict):
+        return None
+    top_o = {k: v for k, v in o.items() if k not in ('media', 'pages', 'reviewed')}
+    top_n = {k: v for k, v in n.items() if k not in ('media', 'pages', 'reviewed')}
+    if top_o != top_n:
+        return None
+    if o.get('reviewed') != n.get('reviewed'):
+        rv = n.get('reviewed')
+        if not isinstance(rv, str) or not re.match(r'^\d{4}-\d{2}-\d{2}$', rv):
+            return None
+    om, nm = o.get('media'), n.get('media')
+    op, np_ = o.get('pages'), n.get('pages')
+    if not all(isinstance(x, dict) for x in (om, nm, op, np_)):
+        return None
+
+    def stem_rel(item):
+        if not isinstance(item, dict):
+            return None
+        stem = item.get('stem')
+        if not isinstance(stem, str) or not stem.startswith('/assets/') or '://' in stem or '..' in stem:
+            return None
+        return stem.lstrip('/')
+
+    entries = set()
+    for mk in _changed_keys(om, nm):
+        for item in (om.get(mk), nm.get(mk)):
+            if item is None:
+                continue
+            sr = stem_rel(item)
+            if sr is None:
+                return None
+            entries.add(sr)
+
+    for pk in _changed_keys(op, np_):
+        if not isinstance(pk, str) or not pk.startswith('/') or '://' in pk or '..' in pk:
+            return None
+        rel_p = pk.lstrip('/')
+        if not rel_p:
+            return None
+        entries.add(rel_p)
+        for val, media_src in ((op.get(pk), om), (np_.get(pk), nm)):
+            if val is None:
+                continue
+            items = val if isinstance(val, list) else [val]
+            if not items:
+                return None
+            for entry in items:
+                if not isinstance(entry, dict):
+                    return None
+                img_id = entry.get('image')
+                if not isinstance(img_id, str) or img_id not in media_src:
+                    return None
+                sr = stem_rel(media_src[img_id])
+                if sr is None:
+                    return None
+                entries.add(sr)
+
+    if not entries and o.get('reviewed') != n.get('reviewed'):
+        return None
+    return entries
+
+
 def _game_sections_entries(old, new, gmap):
     """校验 data/game-sections.json 仅增删/修改归属明确专区的发现卡片条目。"""
     o, n = json.loads(old), json.loads(new)
@@ -653,6 +719,8 @@ def registry_entries(path, old, new, games=None):
             return entries
         if path == 'data/game-sections.json':
             return _game_sections_entries(old, new, gmap)
+        if path == 'data/guide-images.json':
+            return _guide_images_entries(old, new, gmap)
         if path == 'index.html':
             return _index_discovery_entries(old, new, gmap)
         if path == 'privacy-policy.html':

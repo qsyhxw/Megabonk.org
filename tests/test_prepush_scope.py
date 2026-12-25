@@ -813,5 +813,73 @@ class NewGameSectionScopedTests(unittest.TestCase):
         )
 
 
+class GuideImagesRegistryTests(unittest.TestCase):
+    """data/guide-images.json 按专区条目归属，单专区补图缩范围且保留图片终检。"""
+
+    @staticmethod
+    def gi(media, pages, reviewed='2026-12-24', extra=None):
+        import json
+        obj = {'reviewed': reviewed, 'media': media, 'pages': pages}
+        if extra:
+            obj.update(extra)
+        return json.dumps(obj, ensure_ascii=False)
+
+    def expand(self, old, new):
+        return S.expand_registry(['data/guide-images.json'], lambda p: old, lambda p: new)
+
+    def test_single_game_page_and_media_stays_scoped_and_keeps_image_check(self):
+        base_m = {
+            'hoa-combat': {'stem': '/assets/hordes-of-azeroth/combat', 'width': 1280, 'height': 720},
+            'ball-0': {'stem': '/assets/ball-x-pit/images/ball-0', 'width': 1280, 'height': 720},
+        }
+        base_p = {'/hordes-of-azeroth/': {'image': 'hoa-combat', 'anchor': 'install'}}
+        old = self.gi(base_m, base_p)
+        new_m = dict(base_m, **{'hoa-hogger': {'stem': '/assets/hordes-of-azeroth/hogger', 'width': 1280, 'height': 720}})
+        new_p = dict(base_p, **{'/hordes-of-azeroth/tier-list/': {'image': 'hoa-hogger', 'anchor': 'goals'}})
+        new = self.gi(new_m, new_p, reviewed='2026-12-25')
+        out = self.expand(old, new)
+        self.assertEqual(S.touched_games(out), {'hordes-of-azeroth'})
+        steps = fake_steps() + [
+            step('Rebuild Hordes of Azeroth guides', 'python scripts/build_hordes_of_azeroth.py'),
+        ]
+        kept, note = S.select_steps(out, steps)
+        self.assertIn('Rebuild Hordes of Azeroth guides', names(kept))
+        self.assertIn('Verify page-specific game images', names(kept))
+        self.assertNotIn('Rebuild PokeBonk from versioned source', names(kept))
+        self.assertIn('hordes-of-azeroth', note)
+
+    def test_cross_game_media_borrow_includes_both_games(self):
+        base_m = {
+            'hoa-combat': {'stem': '/assets/hordes-of-azeroth/combat'},
+            'ball-0': {'stem': '/assets/ball-x-pit/images/ball-0'},
+        }
+        old = self.gi(base_m, {})
+        new = self.gi(base_m, {'/hordes-of-azeroth/tier-list/': {'image': 'ball-0'}})
+        out = self.expand(old, new)
+        self.assertEqual(S.touched_games(out), {'hordes-of-azeroth', 'ball-x-pit'})
+
+    def test_invalid_or_shared_guide_images_edits_force_full(self):
+        base_m = {'hoa-combat': {'stem': '/assets/hordes-of-azeroth/combat'}}
+        base_p = {'/hordes-of-azeroth/': {'image': 'hoa-combat'}}
+        old = self.gi(base_m, base_p)
+        # 仅改 reviewed 无条目变更 → 全量
+        self.assertEqual(self.expand(old, self.gi(base_m, base_p, reviewed='2026-12-25')), ['data/guide-images.json'])
+        # 非法 reviewed 格式 → 全量
+        new_p = dict(base_p, **{'/hordes-of-azeroth/tier-list/': {'image': 'hoa-combat'}})
+        self.assertEqual(self.expand(old, self.gi(base_m, new_p, reviewed='not-a-date')), ['data/guide-images.json'])
+        # 新增未知顶层字段 → 全量
+        self.assertEqual(self.expand(old, self.gi(base_m, new_p, extra={'schema': 2})), ['data/guide-images.json'])
+        # 引用不存在的 media id → 全量
+        bad_ref = dict(base_p, **{'/hordes-of-azeroth/tier-list/': {'image': 'missing-id'}})
+        self.assertEqual(self.expand(old, self.gi(base_m, bad_ref)), ['data/guide-images.json'])
+        # 外域或路径穿越 stem → 全量
+        for bad_stem in ('https://evil.example/a', '/assets/../etc/passwd', '/images/x'):
+            bad_m = dict(base_m, **{'hoa-x': {'stem': bad_stem}})
+            self.assertEqual(self.expand(old, self.gi(bad_m, base_p)), ['data/guide-images.json'], bad_stem)
+        # 非专区路由（如主站 /guides/） → 归属 None → 全量
+        main_p = dict(base_p, **{'/guides/builds/': {'image': 'hoa-combat'}})
+        self.assertIsNone(S.touched_games(self.expand(old, self.gi(base_m, main_p))))
+
+
 if __name__ == '__main__':
     unittest.main()
