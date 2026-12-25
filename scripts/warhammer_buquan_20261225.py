@@ -284,7 +284,7 @@ def update_coop():
 def update_ru_extremis():
     path = ROOT / 'warhammer-survivors/ru/extremis-bosses/index.html'
     html = path.read_text(encoding='utf8')
-    if '/warhammer-survivors/es/jefes-extremis/' in html:
+    if 'Español: Jefes Extremis' in html:
         return
 
     html = must_replace(
