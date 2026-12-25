@@ -168,3 +168,24 @@ body.rv-theme{margin:0;background:radial-gradient(900px 420px at 50% -140px,#4a1
  .rv-theme.guide-layout figure.game-image img{max-height:150px}
  .rv-theme.guide-layout figure.game-image{margin:4px auto 12px}
 }
+
+/* F4 数据库筛选栏与图标单元格（08 F4 / 移动端防溢出） */
+.rv-theme .rv-first-steps{margin:12px 0 0;padding-left:1.35rem}
+.rv-theme .rv-first-steps li{padding:3px 0}
+.rv-theme .rv-filter-bar{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end;padding:16px 18px;margin:18px 0 12px;background:var(--stone);border:1px solid var(--gold);border-radius:4px}
+.rv-theme .rv-filter-field{min-width:0;display:flex;flex-direction:column;gap:6px}
+.rv-theme .rv-filter-field label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-hi)}
+.rv-theme .rv-filter-field input,.rv-theme .rv-filter-field select{width:100%;min-width:0;max-width:100%;min-height:44px;margin-top:0;padding:10px 12px;background:var(--panel);color:var(--text);border:1px solid var(--gold);border-radius:3px;font:inherit;font-size:15px}
+.rv-theme .rv-filter-field input::placeholder{color:var(--dim)}
+.rv-theme .rv-filter-bar button{margin:0;white-space:nowrap}
+.rv-theme .rv-filter-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:6px 0 12px;font-size:14px;color:var(--dim)}
+.rv-theme .rv-ach-cell{display:flex;align-items:flex-start;gap:10px;min-width:180px}
+.rv-theme .rv-ach-icon{width:40px;height:40px;flex:none;border:1px solid var(--gold);border-radius:3px;background:#0a0808;object-fit:contain}
+.rv-theme .rv-badge{display:inline-block;padding:2px 7px;margin-left:6px;border-radius:3px;font:700 11px/1.4 var(--body);letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
+.rv-theme .rv-badge-hidden{background:#4a1512;border:1px solid var(--blood-hi);color:#ffe4d8}
+.rv-theme .rv-badge-cat{background:var(--panel-hi);border:1px solid var(--rim);color:var(--gold-hi);margin-left:0}
+.rv-theme .rv-compact-fig{max-width:440px;margin-inline:auto}
+.rv-theme .rv-compact-fig img{width:auto;max-width:100%;margin-inline:auto;display:block}
+.rv-theme figure.game-image img{max-height:min(70vh,560px);object-fit:contain}
+@media(max-width:900px){.rv-theme .rv-filter-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.rv-theme .rv-filter-bar button{grid-column:1/-1}}
+@media(max-width:600px){.rv-theme .rv-filter-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;margin:10px 0 8px}.rv-theme .rv-filter-field:first-child{grid-column:1/-1}.rv-theme .rv-filter-field{gap:3px}.rv-theme .rv-filter-field label{font-size:11px}.rv-theme .rv-filter-field input,.rv-theme .rv-filter-field select{min-height:44px;padding:6px 9px;font-size:14px}.rv-theme .rv-filter-bar button{grid-column:auto;align-self:end;padding:8px 12px}.rv-theme .rv-filter-meta{margin:4px 0 6px;font-size:12px}.rv-theme .rv-ach-icon{width:34px;height:34px}.rv-theme .rv-ach-cell{min-width:140px}}

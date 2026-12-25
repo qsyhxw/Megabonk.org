@@ -1,0 +1,711 @@
+{
+  "updated": "2026-12-25",
+  "patch": "0.6.5",
+  "source": "Steam Web API GetGlobalAchievementPercentagesForApp & Steam Community achievements SSR (app 4617500)",
+  "categories": [
+    {
+      "id": "worlds",
+      "label": "Worlds & Hard Mode"
+    },
+    {
+      "id": "bosses",
+      "label": "Bosses & Mini-Bosses"
+    },
+    {
+      "id": "characters",
+      "label": "Characters"
+    },
+    {
+      "id": "progression",
+      "label": "Forge, Gear & Trees"
+    },
+    {
+      "id": "combat",
+      "label": "Combat & Challenges"
+    }
+  ],
+  "items": [
+    {
+      "slug": "ach_first_clear",
+      "api_name": "ACH_FIRST_CLEAR",
+      "name": "At Faith's End",
+      "description": "Clear the Land of Forgotten Faith for the first time.",
+      "category": "worlds",
+      "hidden": false,
+      "percent": 84.2,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_first_clear.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_clear_ashfield",
+      "api_name": "ACH_CLEAR_ASHFIELD",
+      "name": "Through the Ashes",
+      "description": "Clear the Ashen Battlefield for the first time.",
+      "category": "worlds",
+      "hidden": false,
+      "percent": 70.2,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_ashfield.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_clear_tier2",
+      "api_name": "ACH_CLEAR_TIER2",
+      "name": "Deeper Dark",
+      "description": "Clear on Difficulty 2 or higher.",
+      "category": "worlds",
+      "hidden": false,
+      "percent": 71.4,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_tier2.webp",
+      "note": "Update 0.6.4 converted Tier-based clears to world progression; clearing later worlds unlocks this."
+    },
+    {
+      "slug": "ach_clear_tier3",
+      "api_name": "ACH_CLEAR_TIER3",
+      "name": "Beyond the Trial",
+      "description": "Clear on Difficulty 3 or higher.",
+      "category": "worlds",
+      "hidden": false,
+      "percent": 61.2,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_tier3.webp",
+      "note": "Update 0.6.4 converted Tier-based clears to world progression; clear through mid-game worlds."
+    },
+    {
+      "slug": "ach_clear_tier4",
+      "api_name": "ACH_CLEAR_TIER4",
+      "name": "Conqueror of Despair",
+      "description": "Clear on Difficulty 4.",
+      "category": "worlds",
+      "hidden": false,
+      "percent": 50.4,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_tier4.webp",
+      "note": "Update 0.6.4 converted Tier-based clears to world progression; clear higher worlds in order."
+    },
+    {
+      "slug": "ach_clear_hard",
+      "api_name": "ACH_CLEAR_HARD",
+      "name": "The Usurper",
+      "description": "Clear on Hard Mode.",
+      "category": "worlds",
+      "hidden": false,
+      "percent": 37.3,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_hard.webp",
+      "note": "Clear World 7 first to unlock Hard 0 in every world (update 0.6.4)."
+    },
+    {
+      "slug": "ach_clear_hard_max_threat",
+      "api_name": "ACH_CLEAR_HARD_MAX_THREAT",
+      "name": "Endless Threat",
+      "description": "On Hard Mode, reach the highest Threat Level and then clear.",
+      "category": "worlds",
+      "hidden": false,
+      "percent": 37.3,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_hard_max_threat.webp",
+      "note": "Play on Hard Mode, let Threat climb to maximum, then defeat the final boss."
+    },
+    {
+      "slug": "ach_clear_both_worlds_t4",
+      "api_name": "ACH_CLEAR_BOTH_WORLDS_T4",
+      "name": "Lord of Two Lands",
+      "description": "Clear both the Land of Forgotten Faith and the Ashen Battlefield on Difficulty 4.",
+      "category": "worlds",
+      "hidden": false,
+      "percent": 23.2,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_both_worlds_t4.webp",
+      "note": "Update 0.6.5 aligned the description with the world-clear condition for Worlds 1 and 2."
+    },
+    {
+      "slug": "ach_first_death",
+      "api_name": "ACH_FIRST_DEATH",
+      "name": "Rise Again",
+      "description": "Fall in battle for the first time.",
+      "category": "combat",
+      "hidden": true,
+      "percent": 76.5,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_first_death.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_boss_darkknight",
+      "api_name": "ACH_BOSS_DARKKNIGHT",
+      "name": "Fall of Negrion",
+      "description": "Defeat Negrion.",
+      "category": "bosses",
+      "hidden": false,
+      "percent": 83.3,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_boss_darkknight.webp",
+      "note": "World 1 (Land of Forgotten Faith) final boss."
+    },
+    {
+      "slug": "ach_boss_ruin_angel",
+      "api_name": "ACH_BOSS_RUIN_ANGEL",
+      "name": "Broken Wings",
+      "description": "Defeat Seraphiel.",
+      "category": "bosses",
+      "hidden": false,
+      "percent": 70.2,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_boss_ruin_angel.webp",
+      "note": "World 2 (Ashen Battlefield) final boss."
+    },
+    {
+      "slug": "ach_miniboss_first",
+      "api_name": "ACH_MINIBOSS_FIRST",
+      "name": "A Worthy Foe",
+      "description": "Defeat a Mini-Boss for the first time.",
+      "category": "bosses",
+      "hidden": false,
+      "percent": 92.6,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_miniboss_first.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_miniboss_run_6",
+      "api_name": "ACH_MINIBOSS_RUN_6",
+      "name": "Order Disbanded",
+      "description": "Defeat 6 Mini-Bosses in a single run.",
+      "category": "bosses",
+      "hidden": false,
+      "percent": 73.3,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_miniboss_run_6.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_miniboss_fast",
+      "api_name": "ACH_MINIBOSS_FAST",
+      "name": "One Swift Stroke",
+      "description": "Defeat a Mini-Boss within 45 seconds of engaging it.",
+      "category": "bosses",
+      "hidden": false,
+      "percent": 90.2,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_miniboss_fast.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_clear_darkknight",
+      "api_name": "ACH_CLEAR_DARKKNIGHT",
+      "name": "Oath of the Black Blade",
+      "description": "Clear as the Dark Knight.",
+      "category": "characters",
+      "hidden": false,
+      "percent": 84.1,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_darkknight.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_clear_banshee",
+      "api_name": "ACH_CLEAR_BANSHEE",
+      "name": "Song of Lament",
+      "description": "Clear as the Banshee.",
+      "category": "characters",
+      "hidden": true,
+      "percent": 41.4,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_banshee.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_kill_run_1000",
+      "api_name": "ACH_KILL_RUN_1000",
+      "name": "Slaughterer",
+      "description": "Defeat 1,000 enemies in a single run.",
+      "category": "combat",
+      "hidden": false,
+      "percent": 91.5,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_kill_run_1000.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_kill_run_5000",
+      "api_name": "ACH_KILL_RUN_5000",
+      "name": "Parting the Flood",
+      "description": "Defeat 5,000 enemies in a single run.",
+      "category": "combat",
+      "hidden": false,
+      "percent": 41.0,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_kill_run_5000.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_kill_total_10k",
+      "api_name": "ACH_KILL_TOTAL_10K",
+      "name": "Mountain of the Dead",
+      "description": "Defeat 10,000 enemies in total.",
+      "category": "combat",
+      "hidden": false,
+      "percent": 68.5,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_kill_total_10k.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_kill_total_100k",
+      "api_name": "ACH_KILL_TOTAL_100K",
+      "name": "Endless War",
+      "description": "Defeat 100,000 enemies in total.",
+      "category": "combat",
+      "hidden": false,
+      "percent": 18.8,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_kill_total_100k.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_level_run_50",
+      "api_name": "ACH_LEVEL_RUN_50",
+      "name": "The Apex",
+      "description": "Reach level 50 in a single run.",
+      "category": "combat",
+      "hidden": false,
+      "percent": 88.5,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_level_run_50.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_low_hp_clear",
+      "api_name": "ACH_LOW_HP_CLEAR",
+      "name": "By a Hair",
+      "description": "Clear with 10% Health or less.",
+      "category": "combat",
+      "hidden": false,
+      "percent": 11.0,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_low_hp_clear.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_no_equip_clear",
+      "api_name": "ACH_NO_EQUIP_CLEAR",
+      "name": "Unarmored",
+      "description": "Clear without any equipment equipped.",
+      "category": "combat",
+      "hidden": false,
+      "percent": 5.9,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_no_equip_clear.webp",
+      "note": "Unequip every Bag slot in town, then clear World 1 Normal."
+    },
+    {
+      "slug": "ach_dodge_500",
+      "api_name": "ACH_DODGE_500",
+      "name": "Shadow Step",
+      "description": "Trigger Evasion 500 times in total.",
+      "category": "combat",
+      "hidden": false,
+      "percent": 1.3,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_dodge_500.webp",
+      "note": "Stack Evasion on gear, Skill Trees, or Soul Engraving; tracked cumulatively across runs."
+    },
+    {
+      "slug": "ach_strike_2000",
+      "api_name": "ACH_STRIKE_2000",
+      "name": "Shattered",
+      "description": "Use Strike 2,000 times in total.",
+      "category": "combat",
+      "hidden": false,
+      "percent": 18.5,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_strike_2000.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_elite_kill_300",
+      "api_name": "ACH_ELITE_KILL_300",
+      "name": "Executioner",
+      "description": "Defeat 300 Elites in total.",
+      "category": "combat",
+      "hidden": false,
+      "percent": 24.2,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_elite_kill_300.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_crit_10k",
+      "api_name": "ACH_CRIT_10K",
+      "name": "Fatal Blow",
+      "description": "Land 10,000 critical hits in total.",
+      "category": "combat",
+      "hidden": false,
+      "percent": 68.7,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_crit_10k.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_miniboss_no_hit",
+      "api_name": "ACH_MINIBOSS_NO_HIT",
+      "name": "Flawless Hunt",
+      "description": "Defeat a Mini-Boss without taking any damage after engaging it.",
+      "category": "bosses",
+      "hidden": false,
+      "percent": 67.3,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_miniboss_no_hit.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_dominion_evolve",
+      "api_name": "ACH_DOMINION_EVOLVE",
+      "name": "Awakened Dominion",
+      "description": "Evolve a Dominion for the first time.",
+      "category": "progression",
+      "hidden": false,
+      "percent": 67.2,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_dominion_evolve.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_dominion_enhance",
+      "api_name": "ACH_DOMINION_ENHANCE",
+      "name": "Honed Dominion",
+      "description": "Enhance a Dominion at a Dominion Enhancement Altar for the first time.",
+      "category": "progression",
+      "hidden": false,
+      "percent": 79.7,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_dominion_enhance.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_relic_first",
+      "api_name": "ACH_RELIC_FIRST",
+      "name": "Relic's Call",
+      "description": "Obtain a Relic for the first time.",
+      "category": "progression",
+      "hidden": false,
+      "percent": 92.5,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_relic_first.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_legendary_card",
+      "api_name": "ACH_LEGENDARY_CARD",
+      "name": "Legendary Pick",
+      "description": "Pick a Legendary Choice for the first time.",
+      "category": "progression",
+      "hidden": false,
+      "percent": 90.1,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_legendary_card.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_legendary_equip",
+      "api_name": "ACH_LEGENDARY_EQUIP",
+      "name": "Legendary Find",
+      "description": "Obtain Legendary equipment for the first time.",
+      "category": "progression",
+      "hidden": false,
+      "percent": 52.6,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_legendary_equip.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_full_legendary_gear",
+      "api_name": "ACH_FULL_LEGENDARY_GEAR",
+      "name": "Clad in Legend",
+      "description": "Equip Legendary equipment in every slot except Pet.",
+      "category": "progression",
+      "hidden": false,
+      "percent": 26.3,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_full_legendary_gear.webp",
+      "note": "Equip Legendary (or higher) gear in all character equipment slots except Pet."
+    },
+    {
+      "slug": "ach_altar_10",
+      "api_name": "ACH_ALTAR_10",
+      "name": "Altar Pilgrim",
+      "description": "Use Altars 10 times in total.",
+      "category": "progression",
+      "hidden": false,
+      "percent": 59.2,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_altar_10.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_chest_100",
+      "api_name": "ACH_CHEST_100",
+      "name": "Treasure Hunter",
+      "description": "Open 100 chests in total.",
+      "category": "progression",
+      "hidden": false,
+      "percent": 12.1,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_chest_100.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_forge_first",
+      "api_name": "ACH_FORGE_FIRST",
+      "name": "Smith's Touch",
+      "description": "Enhance equipment at the Forge for the first time.",
+      "category": "progression",
+      "hidden": false,
+      "percent": 51.6,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_forge_first.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_forge_max",
+      "api_name": "ACH_FORGE_MAX",
+      "name": "Masterwork",
+      "description": "Enhance a piece of equipment to the maximum level (5) at the Forge.",
+      "category": "progression",
+      "hidden": false,
+      "percent": 39.7,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_forge_max.webp",
+      "note": "Upgrade any retained item to +5 at the Forge."
+    },
+    {
+      "slug": "ach_player_tree_full",
+      "api_name": "ACH_PLAYER_TREE_FULL",
+      "name": "The Complete",
+      "description": "Acquire every node in the Player Skill Tree.",
+      "category": "progression",
+      "hidden": false,
+      "percent": 35.3,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_player_tree_full.webp",
+      "note": "Acquire all 25 nodes in the shared Player Skill Tree."
+    },
+    {
+      "slug": "ach_char_track_full",
+      "api_name": "ACH_CHAR_TRACK_FULL",
+      "name": "One True Path",
+      "description": "Max out every node in one Specialization line of a Character Skill Tree.",
+      "category": "characters",
+      "hidden": false,
+      "percent": 16.3,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_char_track_full.webp",
+      "note": "Invest into all 14 nodes of one Specialization track inside a Character Skill Tree."
+    },
+    {
+      "slug": "ach_char_level_25",
+      "api_name": "ACH_CHAR_LEVEL_25",
+      "name": "Seasoned Warrior",
+      "description": "Reach character level 25.",
+      "category": "characters",
+      "hidden": false,
+      "percent": 45.1,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_char_level_25.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_char_level_50",
+      "api_name": "ACH_CHAR_LEVEL_50",
+      "name": "Legendary Mastery",
+      "description": "Reach character level 50.",
+      "category": "characters",
+      "hidden": false,
+      "percent": 10.8,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_char_level_50.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_armory_unlock",
+      "api_name": "ACH_ARMORY_UNLOCK",
+      "name": "Key to the Armory",
+      "description": "Unlock a locked item in the Armory for the first time.",
+      "category": "progression",
+      "hidden": false,
+      "percent": 67.8,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_armory_unlock.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_soul_engraving_first",
+      "api_name": "ACH_SOUL_ENGRAVING_FIRST",
+      "name": "Soul Engraving",
+      "description": "Exchange souls for an Engraving Stone in Soul Engraving for the first time.",
+      "category": "progression",
+      "hidden": false,
+      "percent": 38.4,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_soul_engraving_first.webp",
+      "note": "Exchange 10 Seraphim's Souls for 1 Engraving Stone at Soul Engraving in town."
+    },
+    {
+      "slug": "ach_gold_spent_100k",
+      "api_name": "ACH_GOLD_SPENT_100K",
+      "name": "No Expense Spared",
+      "description": "Spend 100,000 Gold in total.",
+      "category": "progression",
+      "hidden": false,
+      "percent": 64.8,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_gold_spent_100k.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_soul_1000",
+      "api_name": "ACH_SOUL_1000",
+      "name": "Soul Collector",
+      "description": "Obtain 1,000 souls of any kind in total.",
+      "category": "progression",
+      "hidden": false,
+      "percent": 32.6,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_soul_1000.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_h_curse_all",
+      "api_name": "ACH_H_CURSE_ALL",
+      "name": "Curse Collector",
+      "description": "Experience all 9 curses on Hard Mode.",
+      "category": "combat",
+      "hidden": true,
+      "percent": 23.9,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_h_curse_all.webp",
+      "note": "Requires encountering all 9 Hard Mode curses across Hard runs (0.6.3 added 8 Hard-only curses)."
+    },
+    {
+      "slug": "ach_h_summon_blocked",
+      "api_name": "ACH_H_SUMMON_BLOCKED",
+      "name": "Overreach",
+      "description": "Touch a Seal again while a Mini-Boss is still alive.",
+      "category": "bosses",
+      "hidden": true,
+      "percent": 27.2,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_h_summon_blocked.webp",
+      "note": "Activate a second Mini-Boss summoning Seal before killing the active Mini-Boss."
+    },
+    {
+      "slug": "ach_h_last_breath",
+      "api_name": "ACH_H_LAST_BREATH",
+      "name": "Last Breath",
+      "description": "Defeat a Boss while at 5% Health or less.",
+      "category": "combat",
+      "hidden": true,
+      "percent": 11.0,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_h_last_breath.webp",
+      "note": "Finish off the final boss while your HP sits at 5% or lower."
+    },
+    {
+      "slug": "ach_h_first_minute",
+      "api_name": "ACH_H_FIRST_MINUTE",
+      "name": "Quiet Start",
+      "description": "Take no damage during the first minute of a run.",
+      "category": "combat",
+      "hidden": true,
+      "percent": 79.9,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_h_first_minute.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_clear_fortress",
+      "api_name": "ACH_CLEAR_FORTRESS",
+      "name": "Breaking Eternity",
+      "description": "Clear the Prison of Eternity for the first time.",
+      "category": "worlds",
+      "hidden": true,
+      "percent": 60.1,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_fortress.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_clear_maze",
+      "api_name": "ACH_CLEAR_MAZE",
+      "name": "Past the Discord",
+      "description": "Clear the Corridor of Discord for the first time.",
+      "category": "worlds",
+      "hidden": true,
+      "percent": 49.7,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_maze.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_clear_swamp",
+      "api_name": "ACH_CLEAR_SWAMP",
+      "name": "Across the Corruption",
+      "description": "Clear the Swamp of Corruption for the first time.",
+      "category": "worlds",
+      "hidden": true,
+      "percent": 42.9,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_swamp.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_clear_prison",
+      "api_name": "ACH_CLEAR_PRISON",
+      "name": "Enduring the Bitter Cold",
+      "description": "Clear the Fortress of Bitter Cold for the first time.",
+      "category": "worlds",
+      "hidden": true,
+      "percent": 34.6,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_prison.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_clear_sanctum",
+      "api_name": "ACH_CLEAR_SANCTUM",
+      "name": "At the End of the End",
+      "description": "Clear the Sanctum of the End for the first time.",
+      "category": "worlds",
+      "hidden": true,
+      "percent": 29.7,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_sanctum.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_clear_all_worlds_7",
+      "api_name": "ACH_CLEAR_ALL_WORLDS_7",
+      "name": "Lord of Seven Lands",
+      "description": "Clear all seven worlds.",
+      "category": "worlds",
+      "hidden": true,
+      "percent": 29.5,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_all_worlds_7.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_boss_banshee",
+      "api_name": "ACH_BOSS_BANSHEE",
+      "name": "Fall of Nemera",
+      "description": "Defeat Nemera.",
+      "category": "bosses",
+      "hidden": true,
+      "percent": 60.0,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_boss_banshee.webp",
+      "note": "Defeat Nemera during world progression to claim the Banshee encounter."
+    },
+    {
+      "slug": "ach_boss_witch",
+      "api_name": "ACH_BOSS_WITCH",
+      "name": "Fall of Kalibra",
+      "description": "Defeat Kalibra.",
+      "category": "bosses",
+      "hidden": true,
+      "percent": 42.9,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_boss_witch.webp",
+      "note": "Defeat Kalibra during world progression to claim the Witch encounter."
+    },
+    {
+      "slug": "ach_clear_witch",
+      "api_name": "ACH_CLEAR_WITCH",
+      "name": "The Witch's Banquet",
+      "description": "Clear as the Witch.",
+      "category": "characters",
+      "hidden": true,
+      "percent": 28.3,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_witch.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_clear_hard_darkknight",
+      "api_name": "ACH_CLEAR_HARD_DARKKNIGHT",
+      "name": "Usurpation of the Black Blade",
+      "description": "Clear on Hard Mode as the Dark Knight.",
+      "category": "characters",
+      "hidden": false,
+      "percent": 23.4,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_hard_darkknight.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_clear_hard_banshee",
+      "api_name": "ACH_CLEAR_HARD_BANSHEE",
+      "name": "Unceasing Wail",
+      "description": "Clear on Hard Mode as the Banshee.",
+      "category": "characters",
+      "hidden": true,
+      "percent": 22.2,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_hard_banshee.webp",
+      "note": ""
+    },
+    {
+      "slug": "ach_clear_hard_witch",
+      "api_name": "ACH_CLEAR_HARD_WITCH",
+      "name": "Banquet of the Black Moon",
+      "description": "Clear on Hard Mode as the Witch.",
+      "category": "characters",
+      "hidden": true,
+      "percent": 22.0,
+      "icon": "/assets/revenant-survivors/icons/ach/ach_clear_hard_witch.webp",
+      "note": ""
+    }
+  ]
+}
