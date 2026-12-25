@@ -175,9 +175,9 @@ NEW_PAGES = [
     dict(
         slug='quests',
         fmt='entry',
-        updated='2026-12-18',
-        patch='20261217.2',
-        tag='Quests & secrets · Patch 20261217.2',
+        updated='2026-12-25',
+        patch='20261224.1',
+        tag='Quests & secrets · Patch 20261224.1',
         title='D2 Survivors Quests, Cow Level & The Shattered Light (10 Shards)',
         h1='D2 Survivors Quests & The Shattered Light',
         desc='Complete guide to all 24 Deckard Cain quests, permanent rewards, Search for Cain, Secret Cow Level, and all 10 Worldstone Shards for The Shattered Light.',
@@ -256,9 +256,10 @@ NEW_PAGES = [
 </tbody>
 </table></div>
 <ul>
-<li><strong>How to spot a shard:</strong> Each shard spawns between 0:25 and 3:20 of the act (seeded per run, so CONTINUE preserves it). It has <strong>no automap icon</strong>, but emits a faint hum within 1 screen and a silver beam + twinkling star once on-screen.</li>
+<li><strong>How to spot a shard:</strong> Each shard spawns between 0:25 and 3:20 of the act (seeded per run, so CONTINUE preserves it). It has <strong>no automap icon</strong> and no glint off-screen, but emits a faint hum within 1 screen (getting louder as you approach) and a silver beam + twinkling star once on-screen.</li>
 <li><strong>Where shards never spawn:</strong> Secret Cow Level, Cow Tier, and Tristram.</li>
-<li><strong>Claiming Tyrael’s Wings:</strong> With 10/10 shards, defeat Baal in Act V (any difficulty or Act V Terror tier—Patch 20261205.3 fixed Tyrael waiting after Baal in Terror tiers too). Tyrael appears by Baal’s portal with a yellow “!”—walk up or click him to unlock <strong>Tyrael’s Wings</strong> (cosmetic toggle beside your body armor on the character screen; no stats, hidden in Druid wereforms).</li>
+<li><strong>Claiming Tyrael’s Wings (and if you left without speaking to him):</strong> With 10/10 shards, defeat Baal in Act V on any difficulty or an Act V Terror tier (the Cow Tier’s Cow King does not count). Tyrael appears beside Baal’s portal with a yellow “!”—walk up or click him to unlock <strong>Tyrael’s Wings</strong> (cosmetic toggle beside your body armor on the character screen; no stats, hidden in Druid wereforms). <strong>If you stepped through Baal’s portal without speaking to Tyrael, you did not miss the wings permanently:</strong> defeat Baal again on any Act V difficulty or Act V Terror tier and Tyrael will wait beside his portal again until claimed.</li>
+<li><strong>When you cannot find the next shard:</strong> One “screen” is fixed to the original <strong>800×600 view</strong> regardless of monitor resolution, so explore 3–5 screens away from where you stood between 0:25 and 3:20. Only the <em>next</em> shard in sequence spawns (at most one per act or tier), Shards 6–10 spawn a champion guard pack only before the act boss dies, and runs using test URL settings (<code>?god</code>, <code>?t</code>) or automated browsers never count toward shards or quests.</li>
 </ul>
 '''),
             ('christmas', 'Christmas: the Stolen Presents (Krampus, Horns & Daily Gifts)', '''
@@ -291,59 +292,103 @@ NEW_PAGES = [
 <li><strong>Next step:</strong> Once your class beats Hell Baal and clears early Terror tiers, start farming keys for <a href="/d2-survivors/ubers/">Ubers &amp; Hellfire Torch</a>.</li>
 </ul>
 '''),
+            ('faq', 'FAQ', '''
+<div class="d2-faq">
+<details class="d2-faq-item"><summary>What if I left Baal’s portal without speaking to Tyrael after collecting all 10 Worldstone Shards?</summary><p>You do not lose Tyrael’s Wings. Defeat Baal again in Act V on any difficulty (Normal, Nightmare, Hell) or an Act V Terror tier, and Tyrael will stand beside Baal’s portal with a yellow exclamation mark until you walk up to or click him.</p></details>
+<details class="d2-faq-item"><summary>Why can I not find a Worldstone Shard in D2 Survivors?</summary><p>Only the next shard in order spawns (at most one per act or Terror tier) between 0:25 and 3:20 at 1.3–1.7 screens (Shard 1) or 3–5 screens (Shards 2–10) from your position, where one screen is fixed at 800×600. Shards have no automap icon, never spawn in Tristram or the Cow Level/Cow Tier, and never drop in test-flag runs.</p></details>
+<details class="d2-faq-item"><summary>How do you open the Secret Cow Level in D2 Survivors?</summary><p>Do not cube Wirt’s Leg. Kill Griswold in Act I (Normal, Nightmare, or Hell—never Terror tiers) to pick up Wirt’s Leg into your inventory, then keep it in your inventory on a later Act I run and kill Griswold again to open the red portal. In The Siege, carrying Wirt’s Leg guarantees one of the three post-boss red portals rolls The Cow Tier.</p></details>
+</div>
+'''),
         ],
     ),
     dict(
         slug='ubers',
         fmt='entry',
-        updated='2026-12-23',
-        patch='20261222.1',
-        tag='Endgame & Ubers · Patch 20261222.1',
+        updated='2026-12-25',
+        patch='20261224.1',
+        tag='Endgame & Ubers · Patch 20261224.1',
         title='D2 Survivors Ubers & Keys Guide: Torch, Organs & Annihilus',
         h1='D2 Survivors Ubers, Keys & Annihilus Guide',
         desc='How to farm and use Key of Terror, Hate, and Destruction in D2 Survivors, open Pandemonium levels for organs, clear Uber Tristram for Hellfire Torch, and spawn Diablo Clone for Annihilus.',
         image='druid-card',
         alt='D2 Survivors skill choice screen during a run',
-        answer='Keys drop only in Terror tiers and The Siege from The Countess (Key of Terror), The Summoner (Key of Hate), and Nihlathak (Key of Destruction). You do not cube keys manually: once you hold 1 of each key, the camp waypoint automatically converts a Terror offer into a Pandemonium level. Clear all 3 Pandemonium bosses for organs to auto-unlock Uber Tristram (Hellfire Torch + Standard of Heroes), or sell 1 Stone of Jordan to any merchant with Terror tiers open to spawn Diablo Clone (Annihilus).',
+        answer='Keys drop only in Terror tiers and The Siege from The Countess (Act I, Wave 8/9 → Key of Terror), The Summoner (Act II, Wave 8/9 → Key of Hate), and Nihlathak (Act V, Wave 4/9 → Key of Destruction), scaling from 10%–13% at Tier 1 up to 29%–38% at Tier 100 (1.5× in The Infernal Siege). You do not cube keys: holding 1 of each adds a Pandemonium level beside your Terror offers for organs, and 3 organs open Uber Tristram (Hellfire Torch + Standard of Heroes). To spawn Diablo Clone for Annihilus, sell 1 Stone of Jordan to any merchant with Terror tiers unlocked.',
         sections=[
-            ('key-loop', 'How to use Keys: the 5-step Uber Tristram loop', '''
+            ('key-loop', 'How to use Keys & exact key drop rates by Terror tier', '''
 <p>Keys and organs are shared across all heroes on your save (Softcore and Hardcore separate), take no inventory slots, appear in red on the floor, and fly to you automatically when an act portal opens. Check your counts beside your gold in the inventory or on the waypoint’s Terror rows.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Step</th><th>Where</th><th>What you do</th><th>Reward</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>Any Terror tier or The Siege</td><td>Slay The Countess, The Summoner, and Nihlathak (marked with yellow crowned skulls)</td><td>Key of Terror, Key of Hate, Key of Destruction</td></tr>
-<tr><td>2</td><td>Camp Waypoint</td><td>While holding 1 of each key, select the Terror offer that turned into a Pandemonium level</td><td>Enters Matron’s Den, Forgotten Sands, or Furnace of Pain</td></tr>
+<tr><td>1</td><td>Act I, II, or V Terror tier / The Siege</td><td>Stay until the key holder spawns: <strong>The Countess</strong> (Act I, Wave 8/9), <strong>The Summoner</strong> (Act II, Wave 8/9), <strong>Nihlathak</strong> (Act V, Wave 4/9)</td><td>Key of Terror, Key of Hate, Key of Destruction</td></tr>
+<tr><td>2</td><td>Camp Waypoint</td><td>While holding 1 of each key, select the Pandemonium offer added beside your 3 Terror offers</td><td>Enters Matron’s Den, Forgotten Sands, or Furnace of Pain</td></tr>
 <tr><td>3</td><td>Pandemonium Level</td><td>Clear 9 waves and slay the mini-uber (capped at Terror 100 difficulty max)</td><td>Diablo’s Horn (Lilith), Baal’s Eye (Duriel), Mephisto’s Brain (Izual)</td></tr>
-<tr><td>4</td><td>Camp Waypoint</td><td>While holding all 3 organs, select the Uber Tristram offer</td><td>Enters Uber Tristram</td></tr>
-<tr><td>5</td><td>Uber Tristram</td><td>Slay Uber Mephisto, Uber Diablo, and Uber Baal</td><td><strong>Hellfire Torch</strong> + <strong>Standard of Heroes</strong></td></tr>
+<tr><td>4</td><td>Camp Waypoint (Act I tab)</td><td>While holding all 3 organs, select the Uber Tristram offer</td><td>Enters Uber Tristram (no waves)</td></tr>
+<tr><td>5</td><td>Uber Tristram</td><td>Slay Uber Mephisto, Uber Diablo, and Uber Baal within 10:00</td><td><strong>Hellfire Torch</strong> + <strong>Standard of Heroes</strong></td></tr>
 </tbody>
 </table></div>
-<p><strong>Important save warning:</strong> Starting a different waypoint run while you have a saved Pandemonium or Uber Tristram run abandons it and forfeits the spent keys or organs. From Patch 20261204.1, a Pandemonium level only counts as done once its uber dies, so dying there no longer locks out future key sets.</p>
+<h3>Official key drop rates by Terror tier (Patch 20261224.1)</h3>
+<p>Key drop odds scale with your tier’s item pay. Whenever a kill drops a key, it drops 1 key normally, <strong>2 keys 16% of the time</strong>, and <strong>3 keys 4% of the time</strong>. <strong>The Infernal Siege</strong> multiplies every rate below by <strong>1.5×</strong> (overflowing past 100% into a chance at an extra key). Leaving an act before the holder’s wave gives zero chance:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Terror tier</th><th>The Countess (Act I · Wave 8/9)</th><th>The Summoner (Act II · Wave 8/9)</th><th>Nihlathak (Act V · Wave 4/9)</th></tr></thead>
+<tbody>
+<tr><td><strong>Tier 1</strong></td><td>10%</td><td>13%</td><td>12%</td></tr>
+<tr><td><strong>Tier 10</strong></td><td>12%</td><td>15%</td><td>14%</td></tr>
+<tr><td><strong>Tier 30</strong></td><td>16%</td><td>20%</td><td>18%</td></tr>
+<tr><td><strong>Tier 60</strong></td><td>22%</td><td>28%</td><td>25%</td></tr>
+<tr><td><strong>Tier 100</strong></td><td>29%</td><td>38%</td><td>34%</td></tr>
+</tbody>
+</table></div>
+<p><strong>Important save warning:</strong> Entering a Pandemonium level or Uber Tristram spends the keys or organs immediately. Leaving via Save &amp; Exit preserves it for Continue, but starting any other waypoint run abandons it and forfeits the spent keys or organs. A Pandemonium level only counts as completed once its uber dies, so failing it lets the next key set reopen that same boss.</p>
 '''),
-            ('diablo-clone', 'Diablo Clone & Annihilus (Stone of Jordan)', '''
-<p>The Diablo Clone is completely separate from Pandemonium keys:</p>
+            ('pandemonium-ubers', 'Pandemonium levels & Uber Tristram: HP, immunities & kill order', '''
+<p>Both Pandemonium levels and Uber Tristram run at your open Terror tier up to a <strong>Terror 100 cap</strong> (minimum monster level 110; ubers never weaken with time). In Pandemonium levels, any monster kind that neither you, your mercenary, nor your summons can damage stops spawning once you strike anything—so single-element heroes are never hard-locked out of organs:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Encounter</th><th>Waypoint tab</th><th>Boss &amp; life multiplier</th><th>Immunities &amp; priority note</th></tr></thead>
+<tbody>
+<tr><td><strong>Matron’s Den</strong></td><td>Act I</td><td><strong>Lilith</strong> (5.5× Andariel)</td><td>Drops <strong>Diablo’s Horn</strong>; watch dense succubi, witches, and corrupt rogues.</td></tr>
+<tr><td><strong>Forgotten Sands</strong></td><td>Act II</td><td><strong>Uber Duriel</strong> (5.1× Duriel)</td><td>Drops <strong>Baal’s Eye</strong>; swarms, sand maggots, spiders, and beetles.</td></tr>
+<tr><td><strong>Furnace of Pain</strong></td><td>Act IV</td><td><strong>Uber Izual</strong> (4.2× Diablo)</td><td>Drops <strong>Mephisto’s Brain</strong>; cap Fire Resist for Pit Lords’ Inferno (immune to fire only, unlike classic D2).</td></tr>
+<tr><td><strong>Uber Tristram</strong></td><td>Act I</td><td><strong>Uber Mephisto</strong> (4.5× Mephisto)</td><td><strong>Lightning &amp; Poison immune.</strong> Kill him <strong>first</strong>—he spawns far more skeletons right on top of you if left alone.</td></tr>
+<tr><td><strong>Uber Tristram</strong></td><td>Act I</td><td><strong>Uber Diablo</strong> (4.2× Diablo)</td><td><strong>Fire immune.</strong> Opens demon holes spawning Pit Lords (no drops).</td></tr>
+<tr><td><strong>Uber Tristram</strong></td><td>Act I</td><td><strong>Uber Baal</strong> (1.0× Baal)</td><td><strong>Cold immune.</strong> Summons wraiths and vampires at his feet. Bring a second element, physical damage, or a Sunder Charm.</td></tr>
+</tbody>
+</table></div>
+<p><strong>Leaderboard note:</strong> Pandemonium and Uber Tristram clears never post to leaderboards themselves, though you keep every reward and drop (and online ranked runs replay the runs your Annihilus or Torch came from; online play closes December 31, 2026—copy heroes offline by January 31, 2027).</p>
+'''),
+            ('diablo-clone', 'Diablo Clone & Annihilus (Stone of Jordan & troubleshooting)', '''
+<p>The Diablo Clone is completely separate from Pandemonium keys and guarantees an <strong>Annihilus</strong> small charm on every kill:</p>
 <ol>
-<li>Ensure your hero has <strong>Terror tiers unlocked</strong> (beat Hell Baal first).</li>
-<li>Sell <strong>1 Stone of Jordan</strong> to any merchant (Charsi, Gheed, an act smith, or via Auto Sell). You will see <em>“1 Stones of Jordan Sold to Merchants”</em> and <em>“Diablo Walks the Earth”</em>.</li>
-<li>Enter your hero’s next ordinary <strong>Terror tier</strong>. The first super unique to spawn becomes Diablo Clone (4.1× Diablo’s life, minimum monster level 110, never weakens with time).</li>
+<li>Ensure the hero selling the ring has <strong>Terror tiers unlocked</strong> (beat Hell Baal first).</li>
+<li>Sell <strong>1 Stone of Jordan</strong> to any merchant (Charsi, Gheed, an act smith, or via Auto Sell). When you close the vendor window, you see <em>“1 Stones of Jordan Sold to Merchants”</em> and <em>“Diablo Walks the Earth”</em>.</li>
+<li>Enter that hero’s next ordinary <strong>Terror tier</strong>. The first super unique to spawn becomes Diablo Clone (4.1× Diablo’s life, minimum monster level 110, casts Armageddon, never weakens with time).</li>
 <li>Defeat him for a guaranteed <strong>Annihilus</strong> charm drop.</li>
 </ol>
+<h3>Sold a Stone of Jordan but Diablo Clone did not appear?</h3>
 <ul>
-<li><strong>Where he does NOT spawn:</strong> Secret Cow Level, Pandemonium levels, Uber Tristram, The Siege, or Tools of the Trade—he waits until your next ordinary Terror tier.</li>
-<li><strong>If you die or fail (or sell too early):</strong> Diablo Clone stays queued for that hero’s next Terror tier until you slay him, with no second Stone of Jordan required. As of Patch 20261207.1, a Stone of Jordan sold with Terror tiers open is consumed outright and no longer appears in Charsi’s Buy Back tab; from Patch 20261219.1, selling a Stone of Jordan when no Terror tier is open explicitly warns that it counts for nothing toward Diablo Clone and explains why.</li>
-<li><strong>Christmas event SoJ chance (6 Dec – 1 Jan):</strong> Clicking the camp Christmas Tree once per UTC day has a <strong>5% chance</strong> to roll a free Stone of Jordan—see <a href="/d2-survivors/quests/#christmas">Christmas daily presents</a>.</li>
+<li><strong>Terror tiers were not open on that hero:</strong> Selling an SoJ without Terror tiers unlocked counts for nothing (the game warns you explicitly) and stays in Charsi’s <strong>Buy Back</strong> tab so you can recover it. Once Terror tiers are open, a counted SoJ is consumed outright and cannot be bought back.</li>
+<li><strong>Wrong game mode:</strong> Diablo Clone <strong>never</strong> spawns in the Secret Cow Level, Cow Tier, Pandemonium levels, Uber Tristram, The Siege, or Tools of the Trade—he waits until your next ordinary Terror tier.</li>
+<li><strong>Wrong class hero:</strong> Each class’s hero tracks its own queued Diablo Clone separately—enter a Terror tier with the exact hero who sold the ring.</li>
+<li><strong>One Clone queued at a time:</strong> Selling a second SoJ while a Clone is already waiting does not queue two Clones.</li>
+<li><strong>Too strong right now?</strong> Diablo Clone blocks neither waves nor the tier boss. You can clear the tier past him, die, or Save &amp; Exit and he will wait in your next ordinary Terror tier with no second SoJ required.</li>
+<li><strong>Fastest ways to farm a Stone of Jordan:</strong> Farm <strong>The Cow Tier</strong> in <a href="/d2-survivors/the-siege/">The Siege</a> (rolls SoJ <strong>4× as often</strong> among uniques with +100% MF), click the camp Christmas Tree once per UTC day during Dec 6–Jan 1 (<strong>5% SoJ chance</strong>), or pick SoJ from the 48-present <em>Write to Diablo</em> reward (<a href="/d2-survivors/quests/#christmas">Christmas event details</a>).</li>
 </ul>
 '''),
-            ('standard-of-heroes', 'Key drop scaling & Standard of Heroes', '''
+            ('standard-of-heroes', 'Hellfire Torch, Annihilus & Standard of Heroes rules', '''
 <ul>
-<li><strong>Faster key farming:</strong> Deeper Terror tiers raise key drop rates, and <strong>The Infernal Siege</strong> drops keys 1.5× as often at every depth (overflowing past 100% into a chance at a second key).</li>
-<li><strong>Acts III and IV bonus:</strong> Because Acts III and IV do not have key droppers, their Terror tier bosses drop an extra <strong>Burning Essence of Terror</strong> for <a href="/d2-survivors/forge/">Charsi’s Forge</a> instead.</li>
-<li><strong>Amazon in Terror:</strong> Check Dodge, Avoid and Evade in the character panel. The 11 December display fix shows the higher Terror values (82.5% or 87.5%). The old 65% and 75% readings understated them.</li>
-<li><strong>Terror tier &amp; Ladder notes (Patch 20261207.1–20261219.1):</strong> Crushing Blow removes less life past Terror tier 266 the deeper you push; clearing a Terror tier opens a named red portal for each waypoint offer (Acts IV and V included). From Patch 20261214.1, fear, blindness, and confusion in a Terror tier’s final wave no longer stop champions and uniques from walking up to your hero, online leaderboard clears no longer remain stuck pending while an earlier gear run waits for verification, and all active auras, shrines, warcries, and debuffs display above your life globe with timers. From <strong>Patch 20261219.1</strong>, the monster bar shows post-curse/Lower Resist elemental resistance numbers under immunities, the camp Ladder adds a <strong>Warlock</strong> tab when your game has him, gear-granted <strong>Evade</strong> (such as Hysteria’s +6) works while moving on every class, and if a Terror clear stops counting for the Ladder (for instance when the game runs slower than real time), the game notifies you immediately with the reason.</li>
-<li><strong>Warlock Hellfire Torch, Bind Demon &amp; Uber crowd-control immunities (Patch 20261217.1–20261222.1):</strong> When running with Diablo II: Resurrected game files, Hellfire Torch can now roll <strong>+3 to Warlock Skill Levels</strong> as well. Warlock’s <em>Bind Demon</em> skill cannot bind Uber Tristram’s Prime Evils or the Diablo Clone, and as of <strong>Patch 20261222.1</strong>, <strong>Terror, Dim Vision, Confuse, and Howl</strong> no longer affect Uber Tristram’s Prime Evils or the Diablo Clone (matching original Diablo II).</li>
-<li><strong>What does Standard of Heroes do?</strong> Dropped alongside Hellfire Torch in Uber Tristram, Standard of Heroes is a trophy item with no combat stat; it can be stored in shared stash or sold to Charsi at a unique’s gold value.</li>
+<li><strong>Equipping Annihilus &amp; Hellfire Torch (Key: H):</strong> Annihilus (1×1 small charm) and Hellfire Torch (1×2 large charm) only grant stats inside your <strong>8×4 Charm Window</strong> (press <strong>H</strong>). Like Gheed’s Fortune, you can equip at most <strong>one Annihilus and one Hellfire Torch</strong> at a time—drop a better roll directly onto the worn charm to swap them.</li>
+<li><strong>Class roll &amp; Firestorm proc:</strong> Hellfire Torch rolls <strong>+3 to one class’s skills</strong> on drop (including <strong>+3 to Warlock Skill Levels</strong> when running with Diablo II: Resurrected files). A Torch for another class shows its +3 in red—move it into shared stash for that hero. Its 5% chance to cast Level 10 Firestorm fires Diablo’s flame trail scaled by your fire power.</li>
+<li><strong>Acts III and IV key alternative:</strong> Because Acts III and IV have no key holders, their Terror tier bosses drop an extra <strong>Burning Essence of Terror</strong> for <a href="/d2-survivors/forge/">Charsi’s Forge</a> instead.</li>
+<li><strong>Uber crowd-control immunities &amp; Terror notes (Patch 20261217.1–20261224.1):</strong> Warlock’s <em>Bind Demon</em> cannot bind Uber Tristram’s Prime Evils or Diablo Clone, and <strong>Terror, Dim Vision, Confuse, and Howl</strong> never affect them. Crushing Blow removes less life past Terror tier 266; gear-granted <strong>Evade</strong> (such as Hysteria’s +6) works while moving on every class; and the monster bar shows post-curse elemental resistance values under immunities.</li>
+<li><strong>What does Standard of Heroes do?</strong> Dropped alongside Hellfire Torch in Uber Tristram, Standard of Heroes is a trophy item with no combat stat; store one in the Uniques tab or sell extras to Charsi at a unique’s gold value.</li>
 </ul>
-<p>Before taking on Uber Tristram, make sure your build caps resistances and Damage Reduced (up to 75% in Terror tiers)—see <a href="/d2-survivors/builds/">Best Builds &amp; Classes</a> and <a href="/d2-survivors/runewords/">Runewords &amp; Loot Filter</a>.</p>
+<p>Before entering Uber Tristram, cap your resistances and Damage Reduced (up to 75% in Terror tiers)—see <a href="/d2-survivors/builds/">Best Builds &amp; Classes</a> and <a href="/d2-survivors/runewords/">Runewords &amp; Loot Filter</a>.</p>
+'''),
+            ('faq', 'FAQ', '''
+<div class="d2-faq">
+<details class="d2-faq-item"><summary>What are the Uber Key drop rates in D2 Survivors?</summary><p>In ordinary Terror tiers, The Countess (Act I, Wave 8/9) scales from 10% at Tier 1 to 29% at Tier 100, The Summoner (Act II, Wave 8/9) scales from 13% to 38%, and Nihlathak (Act V, Wave 4/9) scales from 12% to 34%. Any key drop has a 16% chance to drop 2 keys and a 4% chance to drop 3, and The Infernal Siege multiplies all rates by 1.5×.</p></details>
+<details class="d2-faq-item"><summary>Why did Diablo Clone not spawn after I sold a Stone of Jordan?</summary><p>Check three conditions: the hero who sold the ring must already have Terror tiers unlocked (otherwise the SoJ does not count and can be bought back at Charsi), you must enter an ordinary Terror tier with that same hero (he never spawns in Cow Level, Pandemonium, Uber Tristram, The Siege, or Tools of the Trade), and only one Clone can queue per hero at a time.</p></details>
+<details class="d2-faq-item"><summary>Can you equip more than one Hellfire Torch or Annihilus?</summary><p>No. Both charms only grant bonuses inside the 8×4 Charm Window (press H), and you can hold at most one Annihilus and one Hellfire Torch at a time. Drop a better roll onto your equipped charm to swap them, and store off-class Torches in your shared stash.</p></details>
+</div>
 '''),
         ],
     ),
@@ -499,6 +544,7 @@ NEW_PAGES = [
 <li><strong>3 Gear Sets (stones 1, 2, 3):</strong> Left of <em>Collect</em> in the camp stash, click an empty stone to save your hero’s full worn gear, swap weapon set, and Charm Window; click it again to equip the set from anywhere in your stash or other heroes (right-click to overwrite).</li>
 <li><strong>Per-item Keep / Sell flags (Patch 20261214.1):</strong> On any kept card in the Uniques tab, click the corner <em>Filter</em> badge to toggle <strong>Keep</strong> (always pick up extra copies to temper) or <strong>right-click for red Sell</strong> (automatically sells every future duplicate on pickup—including Ethereal copies—overriding broader filter lines; disabled on Annihilus, Torch, and Gheed’s Fortune).</li>
 <li><strong>Magic Find diminishing returns:</strong> Magic Find counts 100% for Magic items, but diminishes on Rare (k=600), Set (k=500), and Unique/Runeword (k=250) rolls—for example, <strong>200% MF</strong> gives +150% Rare / +142% Set / +111% Unique, <strong>300% MF</strong> gives +200% / +187% / +136%, and <strong>500% MF</strong> gives +272% / +250% / +166%. Remember that Terror tiers and The Siege automatically add +3% MF per tier up to T40 (+1% per tier after), and a level-99 Experience Shrine grants +200% MF.</li>
+<li id="quivers"><strong>Quivers (Arrows &amp; Bolts, official Patch 20261224.1 rules):</strong> About <strong>1 in 42</strong> drops is an Arrow (bow off-hand) or Bolt (crossbow off-hand) quiver worn in the shield slot. Unlike classic Diablo II’s plain quivers, D2 Survivors quivers roll <strong>Magic and Rare</strong> with bow or crossbow affixes (including <strong>+Bow and Crossbow Skills</strong>) and never run out of ammo. Anyone can equip one (and the <strong>Rogue Scout</strong> mercenary equips Arrows); Charsi sells none, Gheed’s gamble offers them to Amazons, and <a href="/d2-survivors/the-siege/#tools-of-trade">Tools of the Trade</a> can craft custom orange quivers. Quivers cannot block, cannot be socketed, have no elite Upgrade base, and there are no Unique quivers in the official desktop app.</li>
 </ul>
 '''),
             ('loot-filter', 'Loot Filter, How to Sell or Drop Items & “Not in your collection”', '''
