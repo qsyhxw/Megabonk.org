@@ -6,8 +6,8 @@
  --cobalt:#1f3fae;--cobalt-dk:#14286f;--cyan:#35d6e8;--yellow:#ffd21c;--yellow-dk:#e0a800;--orange:#f58a1f;--red:#e5483b;
  --charcoal:#242424;--navy:#16264a;--sky:#e8f3ff;--card:#ffffff;
  --display:Bangers,"Arial Rounded MT Bold","Hiragino Maru Gothic ProN","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
- --cjk:"Hiragino Sans","Noto Sans JP","Noto Sans TC","Microsoft JhengHei","Yu Gothic",system-ui,sans-serif;
- --body:system-ui,-apple-system,"Segoe UI","Noto Sans JP","Noto Sans TC","Microsoft JhengHei",sans-serif;
+ --cjk:"Hiragino Sans","Noto Sans JP","Noto Sans TC","Noto Sans KR","Microsoft JhengHei","Malgun Gothic","Yu Gothic",system-ui,sans-serif;
+ --body:system-ui,-apple-system,"Segoe UI","Noto Sans JP","Noto Sans TC","Noto Sans KR","Microsoft JhengHei","Malgun Gothic",sans-serif;
  /* 共享骨架读取的变量 */
  --paper:var(--sky);--white:var(--card);--ink:var(--navy);--muted:#46557a;--line:#b9cbe8;--pale:#dbe9fb;--green:#1537a8;--gold:var(--yellow)
 }
@@ -19,7 +19,7 @@ body.sa-theme{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 v
 .sa-theme a:focus-visible,.sa-theme summary:focus-visible,.sa-theme button:focus-visible,.sa-theme [tabindex]:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
 .sa-theme img{max-width:100%;height:auto;display:block}
 .sa-theme h1,.sa-theme h2,.sa-theme h3,.sa-theme .brand,.sa-theme .button{font-family:var(--display);font-weight:400;letter-spacing:.02em;line-height:1.12;color:var(--navy)}
-html[lang=ja] .sa-theme h1,html[lang=ja] .sa-theme h2,html[lang=ja] .sa-theme h3,html[lang=zh-Hant] .sa-theme h1,html[lang=zh-Hant] .sa-theme h2,html[lang=zh-Hant] .sa-theme h3{font-family:var(--cjk);font-weight:800;letter-spacing:0;line-height:1.3}
+html[lang=ja] .sa-theme h1,html[lang=ja] .sa-theme h2,html[lang=ja] .sa-theme h3,html[lang=zh-Hant] .sa-theme h1,html[lang=zh-Hant] .sa-theme h2,html[lang=zh-Hant] .sa-theme h3,html[lang=ko] .sa-theme h1,html[lang=ko] .sa-theme h2,html[lang=ko] .sa-theme h3{font-family:var(--cjk);font-weight:800;letter-spacing:0;line-height:1.3}
 .sa-theme .wrap{width:min(1180px,calc(100% - 64px));margin:auto}
 .sa-theme .skip{position:absolute;top:-90px;left:12px;background:var(--yellow);color:var(--navy);padding:10px 14px;z-index:40;font-weight:700}
 .sa-theme .skip:focus{top:10px}
@@ -72,7 +72,7 @@ html[lang=ja] .sa-theme h1,html[lang=ja] .sa-theme h2,html[lang=ja] .sa-theme h3
 .sa-theme .toc a{background:var(--sky);border:2px solid var(--line);border-radius:999px;color:var(--cobalt-dk);text-decoration:none;font-weight:700}
 .sa-theme .toc a:hover{background:var(--yellow);border-color:var(--navy);color:var(--navy)}
 .sa-theme .prose>section h2,.sa-theme .legal h2{font-size:1.9rem;margin:2.2rem 0 .7rem;padding-left:16px;border-left:10px solid var(--yellow)}
-html[lang=ja] .sa-theme .prose>section h2,html[lang=zh-Hant] .sa-theme .prose>section h2{font-size:1.5rem}
+html[lang=ja] .sa-theme .prose>section h2,html[lang=zh-Hant] .sa-theme .prose>section h2,html[lang=ko] .sa-theme .prose>section h2{font-size:1.5rem}
 .sa-theme .prose h3{font-size:1.25rem}
 .sa-theme .prose li{padding:3px 0}
 .sa-theme .prose li::marker{color:var(--cobalt);font-weight:800}
@@ -106,7 +106,7 @@ html[lang=ja] .sa-theme .prose>section h2,html[lang=zh-Hant] .sa-theme .prose>se
 .sa-theme .site-footer .footer-col a{display:block;color:#fff;text-decoration:none;padding:5px 0;line-height:1.45}
 .sa-theme .site-footer .footer-col a:hover,.sa-theme .footer-info a:hover{color:var(--yellow);text-decoration:underline}
 .sa-theme .site-footer .footer-brand strong{font:400 26px/1.1 var(--display);color:var(--yellow);letter-spacing:.05em;text-shadow:2px 2px 0 #000}
-.sa-theme .site-footer .footer-brand a{text-decoration:none}
+.sa-theme .site-footer .footer-brand a{color:var(--yellow);text-decoration:none}
 .sa-theme .site-footer .footer-brand p{margin:10px 0 0;line-height:1.6;max-width:36ch}
 .sa-theme .site-footer .footer-version{margin:10px 0 0;font-size:12px;color:#aab4cc;border-top:1px solid #444;padding-top:8px}
 .sa-theme .footer-info{border-top:1px solid #444;margin-top:30px;padding:16px 0 22px}
@@ -125,7 +125,7 @@ html[lang=ja] .sa-theme .prose>section h2,html[lang=zh-Hant] .sa-theme .prose>se
  .sa-theme .crumbs>*{display:none}.sa-theme .crumbs>a:nth-last-of-type(1){display:inline}.sa-theme .crumbs>a:nth-last-of-type(1)::before{content:"‹ "}
  .sa-theme .article-head{padding-top:6px}
  .sa-theme .article-head h1{font-size:2.2rem}
- html[lang=ja] .sa-theme .article-head h1,html[lang=zh-Hant] .sa-theme .article-head h1{font-size:1.7rem}
+ html[lang=ja] .sa-theme .article-head h1,html[lang=zh-Hant] .sa-theme .article-head h1,html[lang=ko] .sa-theme .article-head h1{font-size:1.7rem}
  .sa-theme .article-head .answer{padding:14px 16px;font-size:1rem;border-left-width:8px}
  .sa-theme .prose>section h2{font-size:1.55rem}
  .sa-theme th,.sa-theme td{padding:9px 10px}
@@ -134,7 +134,7 @@ html[lang=ja] .sa-theme .prose>section h2,html[lang=zh-Hant] .sa-theme .prose>se
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
-html[lang=ja] body.sa-theme :is(h1,h2,h3),html[lang=zh-Hant] body.sa-theme :is(h1,h2,h3){letter-spacing:0;word-spacing:0}
+html[lang=ja] body.sa-theme :is(h1,h2,h3),html[lang=zh-Hant] body.sa-theme :is(h1,h2,h3),html[lang=ko] body.sa-theme :is(h1,h2,h3){letter-spacing:0;word-spacing:0}
 /* 截图取景：竖图不超过视口 70% 高（00 §3），居中 */
 .sa-theme figure.game-image img{width:auto;max-width:100%;max-height:min(70vh,560px);margin-inline:auto}
 .sa-theme figure.game-image.portrait{max-width:420px}
@@ -158,3 +158,11 @@ html[lang=ja] body.sa-theme :is(h1,h2,h3),html[lang=zh-Hant] body.sa-theme :is(h
 }
 @media(max-width:600px){.sa-guide .prose>*{min-width:0;max-width:100%}.sa-guide .prose>figure.game-image{align-self:center}}
 @media(max-width:600px){.sa-guide .prose>section,.sa-guide .prose>aside{width:100%;overflow-x:clip}.sa-guide .prose .table-wrap{max-width:100%}}
+/* 2026-12-25 补全打磨：头部内链去常态下划线 & 手机宽表格舒展横滑防挤压 */
+.sa-theme .article-head a{text-decoration:none;font-weight:700}
+.sa-theme .article-head a:hover{text-decoration:underline}
+@media(max-width:600px){
+ .sa-theme .preview-grid>*,.sa-theme .hub-sections,.sa-theme .table-wrap{min-width:0;max-width:100%}
+ .sa-theme .table-wrap table{min-width:480px}
+ .sa-theme .table-wrap td{min-width:110px}
+}
