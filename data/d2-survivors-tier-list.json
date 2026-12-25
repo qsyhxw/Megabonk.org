@@ -1,31 +1,31 @@
 {
-  "_note": "Single source of truth for /d2-survivors/tier-list/ (Patch 20261219.1). Ladder figures come from api.d2survivors.lol/v1/lb/top, /top?mode=hc, /tiers, /tiers?mode=hc, and /runs/{id} captured 2026-12-21T05:20:02Z.",
-  "updated": "2026-12-21",
-  "patch": "20261219.1",
-  "ladder_computed": "2026-12-21T05:20:02Z",
+  "_note": "Single source of truth for /d2-survivors/tier-list/ and /d2-survivors/ko/builds/ (Patch 20261224.1). Ladder figures come from api.d2survivors.lol/v1/lb/top, /top?mode=hc, /tiers, /tiers?mode=hc, and /runs/{id} captured 2026-12-25T04:00:00.118Z.",
+  "updated": "2026-12-25",
+  "patch": "20261224.1",
+  "ladder_computed": "2026-12-25T04:00:00.118Z",
   "ladder_summary": {
-    "sc_highest_tier": 2107,
-    "sc_tier1_runs": 30917,
-    "sc_tier1_players": 5156,
-    "hc_highest_tier": 1240,
-    "hc_tier1_runs": 6937,
-    "hc_tier1_players": 386
+    "sc_highest_tier": 2112,
+    "sc_tier1_runs": 31558,
+    "sc_tier1_players": 5247,
+    "hc_highest_tier": 1285,
+    "hc_tier1_runs": 7119,
+    "hc_tier1_players": 399
   },
   "tiers": [
     {
       "id": "S",
       "label": "S Tier",
-      "summary": "Dominant Softcore ceiling (2000+ Terror tiers) or unmatched Hardcore survivability and Top-20 consistency."
+      "summary": "Dominant Softcore ceiling (2000+ Terror tiers) or unmatched Hardcore survivability (1000–1285+) and Top-20 consistency."
     },
     {
       "id": "A",
       "label": "A Tier",
-      "summary": "Reliable endgame climbers and top beginner/Hardcore specialists with strong Terror tier floors."
+      "summary": "High-end Terror climbers (SC 1650–1890+), Hardcore 1000+ specialists, and the easiest Normal-to-Hell starters."
     },
     {
       "id": "B",
       "label": "B Tier",
-      "summary": "High-ceiling newcomer still maturing on the Hardcore ladder and requiring Diablo II: Resurrected files."
+      "summary": "Reserved for underperforming classes; all 8 classes currently clear SC Tier 1650+ and hold S or A Tier in Patch 20261224.1."
     }
   ],
   "goals": [
@@ -33,91 +33,95 @@
       "goal": "Easiest first clear (Normal → Hell)",
       "picks": "Paladin, Sorceress, Assassin",
       "why": "Paladin runs every drafted aura at once with minimal positioning pressure; Sorceress stacks Warmth + FCR to cut spell cooldowns; Trapsin clears off-screen while you kite.",
-      "tradeoff": "Paladin drops off sharply in unoptimized mid-Terror runs (SC #20 at Tier 709) compared to Druid and Assassin."
+      "tradeoff": "Paladin drops off sharply in unoptimized mid-Terror runs (SC #20 at Tier 722) compared to Druid, Assassin, and Warlock."
     },
     {
       "goal": "Deepest Softcore Terror pushing",
-      "picks": "Druid, Necromancer, Assassin",
-      "why": "Druid (SC #1 Tier 2107, #20 at 1686) and Necromancer (SC #1 Tier 2020) are the only two classes past Tier 2000 on the server-verified ladder; Assassin holds the second-highest #20 floor (1650).",
-      "tradeoff": "Endgame Druid and Martial Arts Assassin demand specific evolutions, charms, and tempered gear before peaking."
+      "picks": "Druid, Necromancer, Paladin, Sorceress",
+      "why": "Druid (SC #1 Tier 2112, #20 at 1710) and Necromancer (SC #1 Tier 2023, #20 at 1581) are the only two classes past Tier 2000; Paladin (1890), Sorceress (1831), and Warlock (1810) round out the top 5 peaks.",
+      "tradeoff": "Endgame Druid, Necromancer, and Warlock demand forged Tools of the Trade gear, 8×4 charms, and Sunder piercing before peaking."
     },
     {
       "goal": "Hardcore survival (one life)",
       "picks": "Sorceress, Amazon, Necromancer",
-      "why": "Sorceress leads Hardcore by over 300 tiers (HC #1 Tier 1240, #20 at 301) using Energy Shield + ranged AoE; Amazon ranks second (HC #1 Tier 922) via Dodge/Avoid/Evade + Valkyrie.",
+      "why": "Three classes now surpass Hardcore Tier 1000: Sorceress leads (HC #1 Tier 1285, #20 at 304) via Energy Shield + ranged AoE, followed by Amazon (HC #1 Tier 1033) and Necromancer (HC #1 Tier 1027).",
       "tradeoff": "Sorceress starts with lower base life (80) before Energy Shield, Vitality, and Charm Window resistances come online."
     },
     {
       "goal": "Fastest farming & Boss / Uber safety",
-      "picks": "Barbarian, Paladin, Sorceress",
-      "why": "Barbarian gets +8 life per Vitality and scales Throw/Lacerator or Berserk cleanly (SC #20 at 1545, HC #1 at 603); Sorceress melts bosses with Static Field + triple Masteries.",
-      "tradeoff": "Pure melee setups need capped resistances and Damage Reduced (up to 75% in Terror tiers) before entering Uber Tristram."
+      "picks": "Barbarian, Warlock, Sorceress",
+      "why": "Barbarian gets +8 life per Vitality (SC #20 at 1530, HC #1 at 603); Warlock surged to SC #1 Tier 1810 in a 431s clear with Beast/Phoenix; Sorceress melts bosses with Static Field + triple Masteries.",
+      "tradeoff": "Warlock requires Diablo II: Resurrected files (now auto-selected on dual installs in Patch 20261224.1); pure melee setups need 75% Damage Reduced for Ubers."
     }
   ],
   "classes": [
     {
       "id": "druid",
       "name": "Druid",
+      "ko_name": "드루이드",
       "tier": "S",
       "icon": "/assets/d2-survivors/icons/druid.webp",
       "unlock": "Classic LoD 1.14 or D2R",
-      "sc_top1": 2107,
-      "sc_top5_med": 2100,
-      "sc_rank20": 1686,
+      "sc_top1": 2112,
+      "sc_top5_med": 2107,
+      "sc_rank20": 1710,
       "hc_top1": 451,
       "hc_top5_med": 315,
       "hc_rank20": 36,
       "hc_entries": 20,
-      "sc_top_build": "Shock Wave + Summon Grizzly + Fury + Hurricane / Tornado",
+      "sc_top_build": "Shock Wave + Summon Grizzly + Fury + Hurricane / Tornado + Solar Creeper",
       "sc_top_merc": "Desert Mercenary (Might)",
       "hc_top_merc": "Frost Grump (Maul + Shock Wave)",
-      "role": "Softcore #1 ceiling & highest Top-20 floor",
-      "verdict": "Holds the highest verified Softcore clear in the game (Tier 2107) and the strongest Top-20 floor (Tier 1686). Blending Summon Grizzly, Shock Wave crowd control, and physical/elemental Hurricane-Tornado scaling keeps dense packs locked down.",
-      "caution": "Lower life per Vitality (+4/VIT) makes early Hardcore mistakes less forgiving than Sorceress or Amazon."
+      "role": "Softcore #1 ceiling (2112) & highest Top-20 floor (1710)",
+      "verdict": "Holds the highest verified Softcore clear in the game (Tier 2112) and the strongest Top-20 floor (Tier 1710). Blending Summon Grizzly, Shock Wave crowd control, Heart of Wolverine, and physical/elemental Hurricane-Tornado scaling keeps dense packs locked down.",
+      "caution": "Lower life per Vitality (+4/VIT) makes early Hardcore mistakes less forgiving than Sorceress, Amazon, or Necromancer."
     },
     {
       "id": "necromancer",
       "name": "Necromancer",
+      "ko_name": "강령술사",
       "tier": "S",
       "icon": "/assets/d2-survivors/icons/necromancer.webp",
       "unlock": "Classic LoD 1.14 or D2R",
-      "sc_top1": 2020,
-      "sc_top5_med": 1902,
-      "sc_rank20": 1457,
-      "hc_top1": 711,
-      "hc_top5_med": 555,
-      "hc_rank20": 98,
+      "sc_top1": 2023,
+      "sc_top5_med": 2000,
+      "sc_rank20": 1581,
+      "hc_top1": 1027,
+      "hc_top5_med": 569,
+      "hc_rank20": 100,
       "hc_entries": 20,
-      "sc_top_build": "Bone Spirit + Bone Spear + Revive + Iron Golem + Amplify Damage",
-      "sc_top_merc": "Frost Grump (Heart of Wolverine)",
-      "hc_top_merc": "Desert Mercenary (Defiance)",
-      "role": "2000+ Softcore pusher & top-3 Hardcore climber",
-      "verdict": "Ranks #2 in Softcore (Tier 2020) and #3 in Hardcore (Tier 711). Highest Energy spell scaling (+1.5% per point), Bone Wall/Lower Resist +20% per-level multipliers, and full-value post-Sunder curse piercing from Patch 20261219.1 make Necromancer elite in both modes.",
+      "sc_top_build": "Bone Spear + Bone Prison + Revive + Iron Golem + Amplify Damage / Life Tap",
+      "sc_top_merc": "Frost Grump (Maul + Heart of Wolverine)",
+      "hc_top_merc": "Frost Grump (Heart of Wolverine + Shock Wave)",
+      "role": "2000+ Softcore pusher & 1000+ Hardcore climber",
+      "verdict": "The only class past both Softcore Tier 2000 (Tier 2023, #20 at 1581) and Hardcore Tier 1000 (surged to Tier 1027 on Patch 20261224.1). Highest Energy spell scaling (+1.5% per point), Bone Wall/Lower Resist +20% per-level multipliers, and full-value post-Sunder curse piercing drive both modes.",
       "caution": "Turn down the SUMMONS fade slider in Video Options so revived packs do not hide incoming elite projectiles."
     },
     {
       "id": "sorceress",
       "name": "Sorceress",
+      "ko_name": "원소술사",
       "tier": "S",
       "icon": "/assets/d2-survivors/icons/sorceress.webp",
       "unlock": "Classic LoD 1.14 or D2R",
-      "sc_top1": 1761,
-      "sc_top5_med": 1654,
-      "sc_rank20": 1249,
-      "hc_top1": 1240,
-      "hc_top5_med": 1082,
-      "hc_rank20": 301,
+      "sc_top1": 1831,
+      "sc_top5_med": 1737,
+      "sc_rank20": 1260,
+      "hc_top1": 1285,
+      "hc_top5_med": 1114,
+      "hc_rank20": 304,
       "hc_entries": 20,
-      "sc_top_build": "Chain Lightning + Meteor + Static Field + Nova + Energy Shield",
+      "sc_top_build": "Chain Lightning + Meteor + Static Field + Frost Nova + Energy Shield",
       "sc_top_merc": "Rogue Scout (Inner Sight + Exploding Arrow)",
-      "hc_top_merc": "Rogue Scout (Inner Sight + Exploding Arrow)",
-      "role": "Hardcore #1 by 300+ tiers & top all-rounder",
-      "verdict": "Dominates Hardcore (Tier 1240, with #20 at Tier 301) while staying strong in Softcore (Tier 1761). Unlike classic D2, Sorceress gains +6 life/VIT, stacks Energy Shield with Warmth/FCR cooldown cuts down to 40%, and benefits from multiplicative Cold/Lightning Masteries.",
-      "caution": "Avoid greedy close-range Nova positioning before Energy Shield and resistances are online."
+      "hc_top_merc": "Rogue Scout (Exploding Arrow + Inner Sight)",
+      "role": "Hardcore #1 overall (1285) & #4 Softcore peak (1831)",
+      "verdict": "Dominates Hardcore by 250+ tiers (Tier 1285, Top-5 median 1114, #20 at 304) while climbing to Softcore Tier 1831. Gains +6 life/VIT, stacks Energy Shield with Warmth/FCR cooldown cuts, and benefits from multiplicative Cold/Lightning/Fire Masteries.",
+      "caution": "Avoid greedy close-range Nova positioning before Energy Shield, mana recovery, and Charm Window resistances are online."
     },
     {
       "id": "assassin",
       "name": "Assassin",
+      "ko_name": "암살자",
       "tier": "S",
       "icon": "/assets/d2-survivors/icons/assassin.webp",
       "unlock": "Classic LoD 1.14 or D2R",
@@ -128,129 +132,138 @@
       "hc_top5_med": 307,
       "hc_rank20": 144,
       "hc_entries": 20,
-      "sc_top_build": "Phoenix Strike + Claws of Thunder + Blades of Ice + Dragon Flight (or Trapsin)",
+      "sc_top_build": "Phoenix Strike + Claws of Thunder + Blades of Ice + Dragon Flight (Mosaic) or Trapsin",
       "sc_top_merc": "Desert Mercenary (Might)",
       "hc_top_merc": "Desert Mercenary (Might)",
       "role": "Second-highest Softcore Top-20 consistency (1650)",
-      "verdict": "Holds the #2 Softcore Top-20 floor (Tier 1650) and top-4 ceiling (Tier 1806). Leveling with Lightning/Death Sentry Trapsin is effortless, while Martial Arts with Mosaic, Cloak of Shadows, Mind Blast, and Weapon Block scales cleanly into high Terror tiers.",
-      "caution": "Patch 20261214.1 fixed Thunderclap double-scaling on kept finisher charges, making Mosaic Martial Arts slightly more gear-dependent than before."
+      "verdict": "Holds the #2 Softcore Top-20 floor (Tier 1650) and Top-5 median of 1789. Leveling with Lightning/Death Sentry Trapsin is effortless, while Martial Arts with Mosaic, Cloak of Shadows, Mind Blast, and Weapon Block scales cleanly into high Terror tiers.",
+      "caution": "Patch 20261214.1 fixed Thunderclap double-scaling on kept finisher charges, making Mosaic Martial Arts more gear-dependent than Trapsin early on."
     },
     {
       "id": "amazon",
       "name": "Amazon",
+      "ko_name": "아마존",
       "tier": "A",
       "icon": "/assets/d2-survivors/icons/amazon.webp",
       "unlock": "Classic LoD 1.14 or D2R",
       "sc_top1": 1653,
-      "sc_top5_med": 1601,
-      "sc_rank20": 1384,
-      "hc_top1": 922,
-      "hc_top5_med": 815,
+      "sc_top5_med": 1609,
+      "sc_rank20": 1401,
+      "hc_top1": 1033,
+      "hc_top5_med": 836,
       "hc_rank20": 187,
       "hc_entries": 20,
       "sc_top_build": "Immolation Arrow + Strafe + Freezing Arrow + Valkyrie (or Lightning Fury)",
       "sc_top_merc": "Iron Wolf (Static Field + Enchant)",
-      "hc_top_merc": "Iron Wolf (Static Field + Enchant)",
-      "role": "Hardcore #2 specialist & safe ranged clearer",
-      "verdict": "Ranks #2 on the Hardcore ladder (Tier 922, Top-5 median 815) thanks to layered Dodge, Avoid, Evade, Decoy, and Valkyrie protection. Top ladder clears pair multi-element Bow skills (Strafe, Immolation, Freezing Arrow) with an Iron Wolf for Static Field and Enchant.",
-      "caution": "Softcore ceiling (Tier 1653) trails Druid and Necromancer, though its consistency across both modes is rock-solid."
-    },
-    {
-      "id": "barbarian",
-      "name": "Barbarian",
-      "tier": "A",
-      "icon": "/assets/d2-survivors/icons/barbarian.webp",
-      "unlock": "Classic LoD 1.14 or D2R",
-      "sc_top1": 1722,
-      "sc_top5_med": 1658,
-      "sc_rank20": 1545,
-      "hc_top1": 603,
-      "hc_top5_med": 520,
-      "hc_rank20": 159,
-      "hc_entries": 20,
-      "sc_top_build": "Lacerator + Double Throw + Berserk + Concentrate + Grim Ward",
-      "sc_top_merc": "Desert Mercenary (Might)",
-      "hc_top_merc": "Desert Mercenary (Might)",
-      "role": "Highest HP scaling (+8/VIT) & #3 Softcore floor",
-      "verdict": "Boasts the highest Vitality return (+8 life/pt), Iron Skin, and Natural Resistance, placing #3 in Softcore Top-20 floor (Tier 1545) and #4 in Hardcore (Tier 603). Lacerator Double Throw paired with Berserk handles both dense waves and high-HP act bosses.",
-      "caution": "Gear-reliant on elite throwing weapons or Grief/Fortitude tempers to match caster clear speed in mid-game."
-    },
-    {
-      "id": "paladin",
-      "name": "Paladin",
-      "tier": "A",
-      "icon": "/assets/d2-survivors/icons/paladin.webp",
-      "unlock": "Classic LoD 1.14 or D2R",
-      "sc_top1": 1861,
-      "sc_top5_med": 1563,
-      "sc_rank20": 709,
-      "hc_top1": 193,
-      "hc_top5_med": 167,
-      "hc_rank20": 43,
-      "hc_entries": 20,
-      "sc_top_build": "Zeal + Blessed Hammer + Exile + Herald of Zakarum + 10 Stacked Auras",
-      "sc_top_merc": "Rogue Scout (Inner Sight + Fire Arrow)",
-      "hc_top_merc": "Rogue Scout (Inner Sight + Fire Arrow)",
-      "role": "Best beginner auto-aura climber & #3 Softcore peak",
-      "verdict": "Every drafted Offensive and Defensive Aura runs simultaneously, making Paladin the easiest class for Normal, Nightmare, and Hell progression—and top-end builds still reach SC Tier 1861 (#3 overall).",
-      "caution": "Large drop-off between #1 (1861) and #20 (709), plus lower Hardcore depth (HC #1 at 193), shows that deep Terror pushing requires a tightly rolled aura and gear suite."
+      "hc_top_merc": "Frost Grump (Hurricane + Heart of Wolverine)",
+      "role": "Hardcore #2 overall (1033) & safe ranged clearer",
+      "verdict": "Broke past Hardcore Tier 1000 (HC #1 Tier 1033, Top-5 median 836) thanks to layered Dodge, Avoid, Evade, Decoy, and Valkyrie protection. Multi-element Bow builds (Immolation, Freezing Arrow, Strafe) pair with Iron Wolf in Softcore or Frost Grump in Hardcore.",
+      "caution": "Softcore ceiling (Tier 1653) trails Druid, Necromancer, and Warlock, though its Hardcore survivability is second only to Sorceress."
     },
     {
       "id": "warlock",
       "name": "Warlock",
-      "tier": "B",
+      "ko_name": "악마술사",
+      "tier": "A",
       "icon": "/assets/d2-survivors/icons/warlock.webp",
       "unlock": "D2R install (incl. Steam) required",
-      "sc_top1": 1618,
-      "sc_top5_med": 1562,
-      "sc_rank20": 1174,
+      "sc_top1": 1810,
+      "sc_top5_med": 1760,
+      "sc_rank20": 1453,
       "hc_top1": 181,
-      "hc_top5_med": 103,
-      "hc_rank20": 4,
-      "hc_entries": 18,
-      "sc_top_build": "Eldritch Blast + Mirrored Blades + Abyss + Bind Demon + Blade Warp",
+      "hc_top5_med": 116,
+      "hc_rank20": 10,
+      "hc_entries": 20,
+      "sc_top_build": "Mirrored Blades + Eldritch Blast + Blade Warp + Sigil: Death + Abyss + Blood Boil",
       "sc_top_merc": "Desert Mercenary (Might)",
-      "hc_top_merc": "Frost Grump (Shock Wave + Heart of Wolverine)",
-      "role": "8th class (Patch 20261216.2+); rapid Softcore climber",
-      "verdict": "Added in Patch 20261216.2, Warlock already reached SC Tier 1618 within days using Eldritch/Chaos hybrids, off-hand Grimoires (15 bases), and 5 Warlock runewords. Ranked B overall for now only because Hardcore depth is still developing (18 verified entries) and classic LoD 1.14 players cannot unlock it without D2R files.",
-      "caution": "Bind Demon cannot bind Uber Prime Evils, Diablo Clone, or Tools of the Trade smiths; starting an online run with Warlock files permanently binds that online account to D2R files."
+      "hc_top_merc": "Desert Mercenary (Might)",
+      "role": "Promoted to A Tier: SC #1 surged to 1810 (#20 at 1453)",
+      "verdict": "Promoted from B to A Tier on Patch 20261224.1 after jumping nearly 200 tiers to Softcore #1 Tier 1810 (Top-5 median 1760, surpassing Assassin, Barbarian, and Amazon ceilings) and filling all 20 Hardcore slots. Hybrid Eldritch/Chaos setups with Beast, Phoenix, and Wraithstep clear fast and scale cleanly.",
+      "caution": "Requires Diablo II: Resurrected files (Patch 20261224.1 now auto-selects D2R on dual installs); Bind Demon cannot bind Uber Prime Evils, Diablo Clone, or Tools of the Trade smiths."
+    },
+    {
+      "id": "paladin",
+      "name": "Paladin",
+      "ko_name": "성기사",
+      "tier": "A",
+      "icon": "/assets/d2-survivors/icons/paladin.webp",
+      "unlock": "Classic LoD 1.14 or D2R",
+      "sc_top1": 1890,
+      "sc_top5_med": 1563,
+      "sc_rank20": 722,
+      "hc_top1": 193,
+      "hc_top5_med": 167,
+      "hc_rank20": 45,
+      "hc_entries": 20,
+      "sc_top_build": "Rusthandle + Passion + Exile + Alma Negra + Blessed Hammer + 8 Stacked Auras",
+      "sc_top_merc": "Rogue Scout (Exploding Arrow + Inner Sight)",
+      "hc_top_merc": "Rogue Scout (Inner Sight + Fire Arrow)",
+      "role": "Best beginner auto-aura climber & #3 Softcore peak (1890)",
+      "verdict": "Every drafted Offensive and Defensive Aura runs simultaneously, making Paladin the easiest class from Normal through Hell—and top-end builds reached Softcore Tier 1890 (#3 overall) on Patch 20261224.1.",
+      "caution": "Large gap between #1 (1890) and #20 (722), plus lower Hardcore depth (HC #1 at 193), shows that deep Terror pushing requires a tightly rolled aura and forged gear suite."
+    },
+    {
+      "id": "barbarian",
+      "name": "Barbarian",
+      "ko_name": "야만용사",
+      "tier": "A",
+      "icon": "/assets/d2-survivors/icons/barbarian.webp",
+      "unlock": "Classic LoD 1.14 or D2R",
+      "sc_top1": 1727,
+      "sc_top5_med": 1660,
+      "sc_rank20": 1530,
+      "hc_top1": 603,
+      "hc_top5_med": 520,
+      "hc_rank20": 159,
+      "hc_entries": 20,
+      "sc_top_build": "Lacerator + Berserk + Concentrate + Frenzy + Grim Ward",
+      "sc_top_merc": "Desert Mercenary (Might)",
+      "hc_top_merc": "Desert Mercenary (Might)",
+      "role": "Highest HP scaling (+8/VIT) & #4 Softcore Top-20 floor (1530)",
+      "verdict": "Boasts the highest Vitality return (+8 life/pt), Iron Skin, and Natural Resistance, placing #4 in both Softcore Top-20 floor (Tier 1530) and Hardcore peak (Tier 603). Lacerator Throw paired with Berserk and Dream/forged weapons handles both dense waves and act bosses.",
+      "caution": "Gear-reliant on elite weapons or crafted Tools of the Trade gear to match caster clear speed in mid-game."
     }
   ],
   "mercenaries": [
     {
       "name": "Desert Mercenary (Act II)",
+      "ko_name": "사막 용병 (2막)",
       "tier": "S",
       "top1_picks": 7,
       "top1_total": 16,
-      "best_for": "Druid (SC), Assassin (SC/HC), Barbarian (SC/HC), Warlock (SC), Necromancer (HC)",
+      "best_for": "Druid (SC), Assassin (SC/HC), Barbarian (SC/HC), Warlock (SC/HC)",
       "why": "Picked by 7 of 16 class #1 runs across Softcore and Hardcore; permanent Might or Defiance auras plus 4,060 Lv-90 life make him the safest all-purpose partner."
     },
     {
       "name": "Rogue Scout (Act I)",
+      "ko_name": "도적 정찰병 (1막)",
       "tier": "S",
       "top1_picks": 4,
       "top1_total": 16,
       "best_for": "Sorceress (SC/HC), Paladin (SC/HC)",
-      "why": "Picked by 4 of 16 class #1 runs including the #1 overall Hardcore Sorceress (Tier 1240). Patch 20261214.1 gave her a left-hand Arrows quiver and move-and-shoot AI alongside full-strength Inner Sight."
+      "why": "Picked by 4 of 16 class #1 runs including the #1 overall Hardcore Sorceress (Tier 1285). Her left-hand Arrows quiver and move-and-shoot AI pair cleanly with full-strength Inner Sight."
     },
     {
       "name": "Frost Grump (Christmas Event)",
-      "tier": "A",
-      "top1_picks": 3,
+      "ko_name": "서리 투덜이 (크리스마스 한정)",
+      "tier": "S",
+      "top1_picks": 4,
       "top1_total": 16,
-      "best_for": "Necromancer (SC #2020), Druid (HC), Warlock (HC)",
-      "why": "Hire once for 100g from 6 Dec – 1 Jan to keep permanently; dual-wields 1H axes/maces/clubs and runs Heart of Wolverine (+181% physical/summon damage at Lv 78) plus freezing Maul/Shock Wave."
+      "best_for": "Necromancer (SC #2023 & HC #1027), Amazon (HC #1033), Druid (HC #451)",
+      "why": "Climbed to 4 of 16 #1 runs—powering two of the three 1000+ Hardcore clears (Amazon 1033 & Necromancer 1027) and SC #2 Necromancer (2023). Hire once for 100g before 1 Jan to keep permanently; dual-wields 1H axes/maces/clubs with Heart of Wolverine (+181% damage at Lv 78) and freezing Maul/Shock Wave."
     },
     {
       "name": "Iron Wolf (Act III)",
+      "ko_name": "강철 늑대단 (3막)",
       "tier": "A",
-      "top1_picks": 2,
+      "top1_picks": 1,
       "top1_total": 16,
-      "best_for": "Amazon (SC #1653 & HC #922)",
-      "why": "Both #1 Softcore and #1 Hardcore Amazons run Iron Wolf for Static Field boss chunking (stops at 50% in Hell/Terror) and 100% Enchant scaling while shooting on the move."
+      "best_for": "Amazon (SC #1653)",
+      "why": "Powers the #1 Softcore Amazon (Tier 1653) with Static Field boss chunking (stops at 50% in Hell/Terror) and 100% Enchant scaling while shooting on the move."
     },
     {
       "name": "Barbarian (Act V)",
+      "ko_name": "야만용사 (5막)",
       "tier": "B",
       "top1_picks": 0,
       "top1_total": 16,
@@ -260,16 +273,16 @@
   ],
   "patch_changes": [
     {
+      "patch": "20261224.1",
+      "summary": "Online play and live leaderboards close December 31, 2026 (copy online Softcore and Hardcore heroes to offline play through January 31, 2027); dual LoD 1.14 + D2R installs now auto-select D2R for Warlock support; fixed fast item-pickup and deep-Terror gold false rejections on online runs; Warlock climbed to SC #1 Tier 1810 (promoted to A Tier) while Amazon (1033) and Necromancer (1027) broke HC Tier 1000."
+    },
+    {
+      "patch": "20261222.1",
+      "summary": "Terror, Dim Vision, Confuse, and Howl no longer affect Uber Tristram’s Prime Evils or the Diablo Clone (matching original Diablo II), keeping boss fights focused on raw damage and survivability; Forge Undo/Confirm/Temper rapid clicks fixed."
+    },
+    {
       "patch": "20261219.1",
-      "summary": "Sunder Charms now let Amplify Damage, Decrepify, and -% Enemy Resistance apply at full value after breaking immunity (major lift for Necromancer and elemental casters); gear-granted Evade works while moving on every class; monster bar shows post-curse elemental resistance numbers; camp Ladder adds a dedicated Warlock tab."
-    },
-    {
-      "patch": "20261216.2 – 20261217.2",
-      "summary": "Added the 8th class Warlock (D2R files incl. Steam), expanded the Charm Window from 5×4 to 8×4 (three extra Grand Charms), added all 6 Sunder Charms (ilvl 75), and restricted Bind Demon from binding Ubers or Diablo Clone."
-    },
-    {
-      "patch": "20261214.1",
-      "summary": "Rogue Scout gained a left-hand Arrows quiver and move-and-shoot AI with Iron Wolf (boosting Sorceress, Paladin, and Amazon ladder clears); fixed Claws of Thunder / Thunderclap double-scaling on kept Assassin charges; buffed Fire Blast and Wake traps by +20%."
+      "summary": "Sunder Charms now let Amplify Damage, Decrepify, and -% Enemy Resistance apply at full value after breaking immunity (major lift for Necromancer and elemental casters); gear-granted Evade works while moving on every class; camp Ladder adds a dedicated Warlock tab."
     }
   ]
 }
