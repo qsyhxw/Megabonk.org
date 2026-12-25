@@ -89,8 +89,77 @@ html:has(body.psol-theme) { scroll-padding-top: 1rem; background: var(--ps-night
 .psol-theme .sources h2::before { display: none; }
 .psol-theme .sources li { margin-bottom: 10px; font-size: 12px; }
 .psol-theme .sources .back { display: inline-block; margin-top: 8px; }
-.psol-theme figure.game-image { max-width: 760px; margin: 22px auto; padding: 8px; background: var(--ps-night); border: 2px solid var(--ps-ink); box-shadow: 4px 4px 0 var(--ps-ink); }
-.psol-theme figure.game-image img { display: block; width: 100%; max-height: min(70vh, 600px); object-fit: contain; }
+.psol-theme figure.game-image { max-width: 780px; margin: 22px auto; padding: 8px; background: var(--ps-night); border: 2px solid var(--ps-ink); box-shadow: 4px 4px 0 var(--ps-ink); }
+.psol-theme figure.game-image img { display: block; width: 100%; height: auto; max-height: min(70vh, 600px); object-fit: contain; }
+
+/* ---------- 内页共用（面包屑、页首首答、短目录、筛选表、配装卡、内页 FAQ、相关任务） ---------- */
+.psol-theme .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 14px 0 6px; font-size: 13.5px; color: var(--ps-dim); }
+.psol-theme .crumbs a { color: var(--ps-ember-dk); text-decoration: none; font-weight: 700; }
+.psol-theme .crumbs a:hover { color: var(--ps-ink); }
+.psol-theme .article-head { padding: 10px 0 18px; border-bottom: 3px solid var(--ps-ink); margin-bottom: 22px; }
+.psol-theme .article-head h1 { font-size: clamp(1.9rem, 4.2vw, 2.85rem); margin: .25em 0 .45em; }
+.psol-theme .article-head .byline { font-size: 13px; color: var(--ps-dim); margin: 12px 0 0; }
+.psol-theme .answer { background: var(--ps-parch-hi); border: 2px solid var(--ps-ink); border-left: 6px solid var(--ps-ember); box-shadow: 4px 4px 0 var(--ps-ink); padding: 15px 18px; margin: 12px 0 0; }
+.psol-theme .answer p { margin: 0; font-size: 16px; line-height: 1.65; }
+.psol-theme .answer p + p { margin-top: 8px; }
+.psol-theme .toc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 0 16px; margin: 0 0 18px; border-bottom: 2px dashed var(--ps-line); font-size: 13.5px; }
+.psol-theme .toc strong { font-family: var(--ps-display); text-transform: uppercase; letter-spacing: .06em; color: var(--ps-ink); margin-right: 4px; }
+.psol-theme .toc a { background: var(--ps-parch-lo); border: 1px solid var(--ps-ink); color: var(--ps-ink); text-decoration: none; padding: 5px 12px; font-weight: 700; min-height: 36px; display: inline-flex; align-items: center; }
+.psol-theme .toc a:hover { background: var(--ps-gold); }
+.psol-theme .prose { max-width: 100%; }
+.psol-theme .prose > section { margin: 30px 0; padding-top: 8px; scroll-margin-top: 16px; }
+.psol-theme .prose > section > p, .psol-theme .prose > section > ul, .psol-theme .prose > section > ol { max-width: 74ch; }
+.psol-theme .prose h2::before { content: ""; display: inline-block; width: .48em; height: .48em; margin: 0 .5em .12em 0; vertical-align: middle; background: var(--ps-ember); transform: rotate(45deg); box-shadow: 0 0 0 2px var(--ps-ink); }
+.psol-theme .filter-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 14px 16px; background: var(--ps-parch-hi); border: 2px solid var(--ps-ink); box-shadow: 4px 4px 0 var(--ps-ink); margin: 16px 0 12px; }
+.psol-theme .filter-field { flex: 1 1 170px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.psol-theme .filter-field label { font: 700 12px/1.2 var(--ps-display); letter-spacing: .05em; text-transform: uppercase; color: var(--ps-ink); }
+.psol-theme .filter-field input, .psol-theme .filter-field select { width: 100%; min-width: 0; max-width: 100%; min-height: 44px; padding: 8px 10px; font: 15px/1.3 var(--ps-body); color: var(--ps-ink); background: #fff; border: 2px solid var(--ps-ink); border-radius: 0; }
+.psol-theme .filter-reset { min-height: 44px; padding: 8px 16px; font: 700 14px/1.2 var(--ps-display); background: var(--ps-night); color: var(--ps-gold); border: 2px solid var(--ps-ink); cursor: pointer; }
+.psol-theme .filter-reset:hover { background: var(--ps-gold); color: var(--ps-night); }
+.psol-theme .filter-count { font-size: 13.5px; font-weight: 700; color: var(--ps-dim); margin: 6px 0 10px; }
+.psol-theme tr.is-highlighted td { background: #fff3cf !important; outline: 2px solid var(--ps-ember); }
+.psol-theme .rune-glyph { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 8px; background: var(--ps-night); color: var(--ps-gold); border: 1px solid var(--ps-ink); font-weight: 700; font-size: 16px; vertical-align: middle; }
+.psol-theme .pill { display: inline-block; padding: 2px 8px; font: 700 12px/1.4 var(--ps-display); letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--ps-ink); background: var(--ps-parch-lo); color: var(--ps-ink); }
+.psol-theme .pill-leg { background: #f9d876; color: var(--ps-night); }
+.psol-theme .pill-epic { background: #dfd1f8; color: var(--ps-night); }
+.psol-theme .pill-rare { background: #cde5fb; color: var(--ps-night); }
+.psol-theme .pill-com { background: #e8e2d3; color: var(--ps-ink); }
+.psol-theme .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0; }
+.psol-theme .info-card { background: var(--ps-parch-hi); border: 2px solid var(--ps-ink); box-shadow: 4px 4px 0 var(--ps-ink); padding: 16px 18px; }
+.psol-theme .info-card h3 { margin: 0 0 8px; color: var(--ps-ink); }
+.psol-theme .info-card p { margin: 6px 0; font-size: 15px; line-height: 1.6; }
+.psol-theme .info-card ul { margin: 8px 0 0; padding-left: 20px; font-size: 14.5px; line-height: 1.6; }
+.psol-theme .info-card a { font-weight: 700; }
+.psol-theme .boss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin: 18px 0; }
+.psol-theme .boss-card { background: var(--ps-parch-hi); border: 2px solid var(--ps-ink); box-shadow: 4px 4px 0 var(--ps-ink); padding: 16px 18px; }
+.psol-theme .boss-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border-bottom: 2px solid var(--ps-line); padding-bottom: 8px; margin-bottom: 10px; }
+.psol-theme .boss-card-head h3 { margin: 0; font-size: 1.25rem; }
+.psol-theme .boss-stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; font-size: 13px; }
+.psol-theme .boss-stats span { background: var(--ps-night); color: var(--ps-menu); padding: 3px 8px; font-weight: 700; }
+.psol-theme .ring-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0; }
+.psol-theme .ring-card { background: var(--ps-parch-hi); border: 2px solid var(--ps-ink); border-top: 6px solid var(--ps-ink); padding: 14px 16px; }
+.psol-theme .ring-card.ring-red { border-top-color: #c8362b; }
+.psol-theme .ring-card.ring-mag { border-top-color: #b4238c; }
+.psol-theme .ring-card.ring-blue { border-top-color: #1d6fc2; }
+.psol-theme .ring-card.ring-gold { border-top-color: #c98a12; }
+.psol-theme .ring-card.ring-white { border-top-color: #6b6778; }
+.psol-theme .ring-card.ring-green { border-top-color: #21825b; }
+.psol-theme .psol-faq { max-width: 850px; margin: 28px 0 32px; }
+.psol-theme .psol-faq details { background: var(--ps-parch-hi); border: 2px solid var(--ps-ink); margin: 0 0 10px; }
+.psol-theme .psol-faq summary { cursor: pointer; padding: 13px 18px; min-height: 48px; font: 700 1.02rem/1.35 var(--ps-display); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.psol-theme .psol-faq summary::-webkit-details-marker { display: none; }
+.psol-theme .psol-faq summary::after { content: "+"; font-size: 1.4rem; color: var(--ps-ember-dk); }
+.psol-theme .psol-faq details[open] summary::after { content: "−"; }
+.psol-theme .psol-faq details[open] summary { background: var(--ps-gold); }
+.psol-theme .psol-faq details p { margin: 0; padding: 12px 18px 14px; font-size: 15.5px; line-height: 1.7; }
+.psol-theme .psol-faq details a.more { display: inline-block; padding: 0 18px 14px; font-weight: 700; font-size: 14px; text-decoration: none; }
+.psol-theme .related-tasks { margin: 34px 0 42px; padding-top: 18px; border-top: 3px solid var(--ps-ink); }
+.psol-theme .related-tasks h2::before { display: none; }
+.psol-theme .related-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+.psol-theme .related-links a { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 13px 15px; min-height: 48px; background: var(--ps-parch-hi); border: 2px solid var(--ps-ink); box-shadow: 3px 3px 0 var(--ps-ink); color: var(--ps-ink); text-decoration: none; font: 700 15px/1.3 var(--ps-display); }
+.psol-theme .related-links a:hover { background: var(--ps-gold); }
+.psol-theme .footer a { text-decoration: none; }
+.psol-theme .footer a:hover { text-decoration: underline; }
 
 /* ---------- 推荐模块（共享，只改色） ---------- */
 .psol-theme .play-recommendations { max-width: 1120px; margin: 10px auto 48px; padding: 0 24px; }
@@ -116,6 +185,18 @@ html:has(body.psol-theme) { scroll-padding-top: 1rem; background: var(--ps-night
   .psol-theme .wrap { width: calc(100% - 28px); }
   .psol-theme .brand { font-size: 1.3rem; }
   .psol-theme .brand small { display: none; }
+  .psol-theme .crumbs { padding: 8px 0 4px; font-size: 12.5px; }
+  .psol-theme .article-head { padding: 4px 0 12px; margin-bottom: 10px; }
+  .psol-theme .article-head h1 { font-size: 1.65rem; margin: .15em 0 .3em; }
+  .psol-theme .answer { padding: 10px 13px; margin-top: 8px; }
+  .psol-theme .answer p { font-size: 15px; line-height: 1.55; }
+  .psol-theme .article-head .byline { margin-top: 8px; font-size: 12px; }
+  .psol-theme .toc { flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 8px 18px 10px 0; margin: 0 0 10px; background: linear-gradient(90deg, transparent calc(100% - 22px), var(--ps-parch-lo) 100%); }
+  .psol-theme .toc strong { width: auto; margin: 0 4px 0 0; white-space: nowrap; flex: 0 0 auto; }
+  .psol-theme .toc a { white-space: nowrap; flex: 0 0 auto; }
+  .psol-theme th, .psol-theme td { padding: 8px 10px; font-size: 13.5px; line-height: 1.45; }
+  .psol-theme .table-wrap { box-shadow: inset -12px 0 10px -10px #241c3333; }
+  .psol-theme .prose > section { margin: 16px 0; padding-top: 4px; }
   .psol-theme .play-notes { padding: 0 14px 40px; }
   .psol-theme .play-notes ol > li { padding-left: 42px; }
   .psol-theme .footer-grid { display: grid; }

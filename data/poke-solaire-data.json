@@ -1,0 +1,2794 @@
+{
+  "meta": {
+    "game": "PokéSolaire",
+    "client_version": "v2.1.1",
+    "client_release_date": "8 November 2026 (Chile time)",
+    "checked_date": "25 December 2026",
+    "host_url": "https://pokesolaire.com/",
+    "promo_codes_supported": false
+  },
+  "counts": {
+    "runes": 24,
+    "rune_slots_start": 3,
+    "rune_slots_max": 6,
+    "bosses": 6,
+    "catalog_non_boss_enemies": 159,
+    "catalog_total": 165,
+    "pokemon_species": 151,
+    "pokemon_families": 79,
+    "pokemon_legendaries": 5,
+    "pokemon_epics": 9,
+    "pokemon_rares": 32,
+    "pokemon_commons": 33,
+    "gacha_banners": 3,
+    "blessings": 38,
+    "held_items": 29,
+    "held_items_general": 12,
+    "held_items_type": 17,
+    "shop_items": 14,
+    "keyboard_defaults": 17
+  },
+  "runes": {
+    "tiers": [
+      {
+        "tier": 1,
+        "name": "Common",
+        "multiplier": 1,
+        "extra_slot_cost": 0
+      },
+      {
+        "tier": 2,
+        "name": "Uncommon",
+        "multiplier": 1.35,
+        "extra_slot_cost": 0
+      },
+      {
+        "tier": 3,
+        "name": "Rare",
+        "multiplier": 1.7,
+        "extra_slot_cost": 0
+      },
+      {
+        "tier": 4,
+        "name": "Epic",
+        "multiplier": 2.1,
+        "extra_slot_cost": 0
+      },
+      {
+        "tier": 5,
+        "name": "Legendary",
+        "multiplier": 2.6,
+        "extra_slot_cost": 1
+      }
+    ],
+    "base_upgrade_costs": [
+      120,
+      300,
+      650,
+      1300
+    ],
+    "weight_cost_multipliers": [
+      1,
+      2.5,
+      5
+    ],
+    "slot_milestones": [
+      {
+        "slot": 4,
+        "unlock": "Beat your first boss (1 victory)"
+      },
+      {
+        "slot": 5,
+        "unlock": "Beat the first boss in 5 runs"
+      },
+      {
+        "slot": 6,
+        "unlock": "Defeat 5 different Legendary bosses"
+      }
+    ],
+    "items": [
+      {
+        "id": "ur",
+        "glyph": "ᚢ",
+        "name": "Ur",
+        "meaning": "Aurochs",
+        "category": "Survival",
+        "base_weight": 1,
+        "legendary_weight": 2,
+        "stat_key": "psMax",
+        "base_value": 0.08,
+        "common_effect": "+8% Max HP",
+        "legendary_effect": "+21% Max HP",
+        "upgrade_costs": [
+          120,
+          300,
+          650,
+          1300
+        ],
+        "total_upgrade_embers": 2370,
+        "starts_unlocked": true,
+        "unlock_challenge": "Unlocked from the start"
+      },
+      {
+        "id": "ken",
+        "glyph": "ᚳ",
+        "name": "Cen",
+        "meaning": "Torch",
+        "category": "Offense",
+        "base_weight": 1,
+        "legendary_weight": 2,
+        "stat_key": "danio",
+        "base_value": 0.06,
+        "common_effect": "+6% all damage",
+        "legendary_effect": "+16% all damage",
+        "upgrade_costs": [
+          120,
+          300,
+          650,
+          1300
+        ],
+        "total_upgrade_embers": 2370,
+        "starts_unlocked": true,
+        "unlock_challenge": "Unlocked from the start"
+      },
+      {
+        "id": "feoh",
+        "glyph": "ᚠ",
+        "name": "Feoh",
+        "meaning": "Wealth",
+        "category": "Economy",
+        "base_weight": 1,
+        "legendary_weight": 2,
+        "stat_key": "orbesInicio",
+        "base_value": 40,
+        "common_effect": "Start with 40 Orbs",
+        "legendary_effect": "Start with 104 Orbs",
+        "upgrade_costs": [
+          120,
+          300,
+          650,
+          1300
+        ],
+        "total_upgrade_embers": 2370,
+        "starts_unlocked": false,
+        "unlock_challenge": "Defeat 300 enemies (total)"
+      },
+      {
+        "id": "thorn",
+        "glyph": "ᚦ",
+        "name": "Thorn",
+        "meaning": "Thorn",
+        "category": "Survival",
+        "base_weight": 1,
+        "legendary_weight": 2,
+        "stat_key": "danioRecibido",
+        "base_value": 0.06,
+        "common_effect": "-6% damage taken",
+        "legendary_effect": "-16% damage taken",
+        "upgrade_costs": [
+          120,
+          300,
+          650,
+          1300
+        ],
+        "total_upgrade_embers": 2370,
+        "starts_unlocked": false,
+        "unlock_challenge": "Play 10 runs"
+      },
+      {
+        "id": "os",
+        "glyph": "ᚩ",
+        "name": "Os",
+        "meaning": "Mouth",
+        "category": "Survival",
+        "base_weight": 1,
+        "legendary_weight": 2,
+        "stat_key": "bayas",
+        "base_value": 1,
+        "common_effect": "+1 starting Sitrus Berry",
+        "legendary_effect": "+3 starting Sitrus Berry",
+        "upgrade_costs": [
+          120,
+          300,
+          650,
+          1300
+        ],
+        "total_upgrade_embers": 2370,
+        "starts_unlocked": false,
+        "unlock_challenge": "Reach Room 8"
+      },
+      {
+        "id": "rad",
+        "glyph": "ᚱ",
+        "name": "Rad",
+        "meaning": "Ride",
+        "category": "Mobility",
+        "base_weight": 1,
+        "legendary_weight": 2,
+        "stat_key": "velocidad",
+        "base_value": 0.05,
+        "common_effect": "+5% walk speed",
+        "legendary_effect": "+13% walk speed",
+        "upgrade_costs": [
+          120,
+          300,
+          650,
+          1300
+        ],
+        "total_upgrade_embers": 2370,
+        "starts_unlocked": false,
+        "unlock_challenge": "Land 15 perfect dodges in a single run"
+      },
+      {
+        "id": "gyfu",
+        "glyph": "ᚷ",
+        "name": "Gyfu",
+        "meaning": "Gift",
+        "category": "Survival",
+        "base_weight": 1,
+        "legendary_weight": 2,
+        "stat_key": "curaKill",
+        "base_value": 2,
+        "common_effect": "Restore 2 HP per kill",
+        "legendary_effect": "Restore 5 HP per kill",
+        "upgrade_costs": [
+          120,
+          300,
+          650,
+          1300
+        ],
+        "total_upgrade_embers": 2370,
+        "starts_unlocked": false,
+        "unlock_challenge": "Defeat 1,000 enemies (total)"
+      },
+      {
+        "id": "wynn",
+        "glyph": "ᚹ",
+        "name": "Wynn",
+        "meaning": "Joy",
+        "category": "Parry",
+        "base_weight": 1,
+        "legendary_weight": 2,
+        "stat_key": "parryEnergia",
+        "base_value": 6,
+        "common_effect": "+6 Ultimate energy per perfect parry",
+        "legendary_effect": "+16 Ultimate energy per perfect parry",
+        "upgrade_costs": [
+          120,
+          300,
+          650,
+          1300
+        ],
+        "total_upgrade_embers": 2370,
+        "starts_unlocked": false,
+        "unlock_challenge": "Reach Room 20"
+      },
+      {
+        "id": "haegl",
+        "glyph": "ᚻ",
+        "name": "Haegl",
+        "meaning": "Hail",
+        "category": "Parry",
+        "base_weight": 2,
+        "legendary_weight": 3,
+        "stat_key": "parryInvul",
+        "base_value": 0.5,
+        "common_effect": "0.5s invulnerability after a perfect parry",
+        "legendary_effect": "1.3s invulnerability after a perfect parry",
+        "upgrade_costs": [
+          300,
+          750,
+          1625,
+          3250
+        ],
+        "total_upgrade_embers": 5925,
+        "starts_unlocked": false,
+        "unlock_challenge": "Land 30 perfect parries in a single run"
+      },
+      {
+        "id": "nyd",
+        "glyph": "ᚾ",
+        "name": "Nyd",
+        "meaning": "Need",
+        "category": "Offense",
+        "base_weight": 2,
+        "legendary_weight": 3,
+        "stat_key": "danioBaja",
+        "base_value": 0.12,
+        "common_effect": "+12% damage below 40% HP",
+        "legendary_effect": "+31% damage below 40% HP",
+        "upgrade_costs": [
+          300,
+          750,
+          1625,
+          3250
+        ],
+        "total_upgrade_embers": 5925,
+        "starts_unlocked": false,
+        "unlock_challenge": "Beat the first boss without eating any berry"
+      },
+      {
+        "id": "is",
+        "glyph": "ᛁ",
+        "name": "Is",
+        "meaning": "Ice",
+        "category": "Mobility",
+        "base_weight": 1,
+        "legendary_weight": 2,
+        "stat_key": "esquiva",
+        "base_value": 0.08,
+        "common_effect": "-8% dodge stamina cost",
+        "legendary_effect": "-21% dodge stamina cost",
+        "upgrade_costs": [
+          120,
+          300,
+          650,
+          1300
+        ],
+        "total_upgrade_embers": 2370,
+        "starts_unlocked": false,
+        "unlock_challenge": "Land 150 perfect parries (total)"
+      },
+      {
+        "id": "ger",
+        "glyph": "ᛄ",
+        "name": "Ger",
+        "meaning": "Year",
+        "category": "Offense",
+        "base_weight": 1,
+        "legendary_weight": 2,
+        "stat_key": "evoKill",
+        "base_value": 0.15,
+        "common_effect": "+15% faster evolution bar charge",
+        "legendary_effect": "+39% faster evolution bar charge",
+        "upgrade_costs": [
+          120,
+          300,
+          650,
+          1300
+        ],
+        "total_upgrade_embers": 2370,
+        "starts_unlocked": false,
+        "unlock_challenge": "Beat the first boss (1 run)"
+      },
+      {
+        "id": "eoh",
+        "glyph": "ᛇ",
+        "name": "Eoh",
+        "meaning": "Yew",
+        "category": "Mobility",
+        "base_weight": 1,
+        "legendary_weight": 2,
+        "stat_key": "resistencia",
+        "base_value": 8,
+        "common_effect": "+8 Max Stamina",
+        "legendary_effect": "+21 Max Stamina",
+        "upgrade_costs": [
+          120,
+          300,
+          650,
+          1300
+        ],
+        "total_upgrade_embers": 2370,
+        "starts_unlocked": false,
+        "unlock_challenge": "Reach Room 14"
+      },
+      {
+        "id": "peorth",
+        "glyph": "ᛈ",
+        "name": "Peorth",
+        "meaning": "Dice Lot",
+        "category": "Survival",
+        "base_weight": 2,
+        "legendary_weight": 3,
+        "stat_key": "esquivarGolpe",
+        "base_value": 0.06,
+        "common_effect": "6% chance to avoid a hit completely",
+        "legendary_effect": "16% chance to avoid a hit completely",
+        "upgrade_costs": [
+          300,
+          750,
+          1625,
+          3250
+        ],
+        "total_upgrade_embers": 5925,
+        "starts_unlocked": false,
+        "unlock_challenge": "Land 30 perfect dodges in a single run"
+      },
+      {
+        "id": "eolh",
+        "glyph": "ᛉ",
+        "name": "Eolh",
+        "meaning": "Elk",
+        "category": "Parry",
+        "base_weight": 1,
+        "legendary_weight": 2,
+        "stat_key": "parryEstamina",
+        "base_value": 10,
+        "common_effect": "+10 stamina restored on parry",
+        "legendary_effect": "+26 stamina restored on parry",
+        "upgrade_costs": [
+          120,
+          300,
+          650,
+          1300
+        ],
+        "total_upgrade_embers": 2370,
+        "starts_unlocked": false,
+        "unlock_challenge": "Defeat 3 different Legendary bosses"
+      },
+      {
+        "id": "sigel",
+        "glyph": "ᛋ",
+        "name": "Sigel",
+        "meaning": "Sun",
+        "category": "Offense",
+        "base_weight": 2,
+        "legendary_weight": 3,
+        "stat_key": "danio",
+        "base_value": 0.1,
+        "common_effect": "+10% all damage",
+        "legendary_effect": "+26% all damage",
+        "upgrade_costs": [
+          300,
+          750,
+          1625,
+          3250
+        ],
+        "total_upgrade_embers": 5925,
+        "starts_unlocked": false,
+        "unlock_challenge": "Beat the first boss in 10 runs"
+      },
+      {
+        "id": "tyr",
+        "glyph": "ᛏ",
+        "name": "Tyr",
+        "meaning": "Valor",
+        "category": "Parry",
+        "base_weight": 2,
+        "legendary_weight": 3,
+        "stat_key": "parryContra",
+        "base_value": 0.25,
+        "common_effect": "+0.3s counter-attack window after parry",
+        "legendary_effect": "+0.7s counter-attack window after parry",
+        "upgrade_costs": [
+          300,
+          750,
+          1625,
+          3250
+        ],
+        "total_upgrade_embers": 5925,
+        "starts_unlocked": false,
+        "unlock_challenge": "Land 500 perfect parries (total)"
+      },
+      {
+        "id": "beorc",
+        "glyph": "ᛒ",
+        "name": "Beorc",
+        "meaning": "Birch",
+        "category": "Survival",
+        "base_weight": 1,
+        "legendary_weight": 2,
+        "stat_key": "curaSala",
+        "base_value": 5,
+        "common_effect": "Restore 5 HP on entering each room",
+        "legendary_effect": "Restore 13 HP on entering each room",
+        "upgrade_costs": [
+          120,
+          300,
+          650,
+          1300
+        ],
+        "total_upgrade_embers": 2370,
+        "starts_unlocked": false,
+        "unlock_challenge": "Defeat 60 enemies in a single run"
+      },
+      {
+        "id": "eh",
+        "glyph": "ᛖ",
+        "name": "Eh",
+        "meaning": "Horse",
+        "category": "Mobility",
+        "base_weight": 1,
+        "legendary_weight": 2,
+        "stat_key": "correr",
+        "base_value": 0.06,
+        "common_effect": "+6% sprint speed",
+        "legendary_effect": "+16% sprint speed",
+        "upgrade_costs": [
+          120,
+          300,
+          650,
+          1300
+        ],
+        "total_upgrade_embers": 2370,
+        "starts_unlocked": false,
+        "unlock_challenge": "Beat the first boss in 3 runs"
+      },
+      {
+        "id": "man",
+        "glyph": "ᛗ",
+        "name": "Man",
+        "meaning": "Human",
+        "category": "Offense",
+        "base_weight": 1,
+        "legendary_weight": 2,
+        "stat_key": "energiaInicio",
+        "base_value": 25,
+        "common_effect": "Start with 25 Ultimate energy",
+        "legendary_effect": "Start with 65 Ultimate energy",
+        "upgrade_costs": [
+          120,
+          300,
+          650,
+          1300
+        ],
+        "total_upgrade_embers": 2370,
+        "starts_unlocked": false,
+        "unlock_challenge": "Beat the first boss with 3 different Pokémon"
+      },
+      {
+        "id": "lagu",
+        "glyph": "ᛚ",
+        "name": "Lagu",
+        "meaning": "Lake",
+        "category": "Survival",
+        "base_weight": 1,
+        "legendary_weight": 2,
+        "stat_key": "knockback",
+        "base_value": 0.15,
+        "common_effect": "-15% knockback received",
+        "legendary_effect": "-39% knockback received",
+        "upgrade_costs": [
+          120,
+          300,
+          650,
+          1300
+        ],
+        "total_upgrade_embers": 2370,
+        "starts_unlocked": false,
+        "unlock_challenge": "Complete a Daily Run goal"
+      },
+      {
+        "id": "ing",
+        "glyph": "ᛝ",
+        "name": "Ing",
+        "meaning": "Hero",
+        "category": "Survival",
+        "base_weight": 3,
+        "legendary_weight": 4,
+        "stat_key": "banda",
+        "base_value": 1,
+        "common_effect": "Survive 1 lethal hit per room at 1 HP",
+        "legendary_effect": "Survive 1 lethal hit per room at 1 HP (fixed)",
+        "upgrade_costs": [
+          600,
+          1500,
+          3250,
+          6500
+        ],
+        "total_upgrade_embers": 11850,
+        "starts_unlocked": false,
+        "unlock_challenge": "Beat the first boss without eating any berry 3 times"
+      },
+      {
+        "id": "ethel",
+        "glyph": "ᛟ",
+        "name": "Ethel",
+        "meaning": "Heritage",
+        "category": "Economy",
+        "base_weight": 2,
+        "legendary_weight": 3,
+        "stat_key": "brasas",
+        "base_value": 0.08,
+        "common_effect": "+8% Solaire Embers per run",
+        "legendary_effect": "+21% Solaire Embers per run",
+        "upgrade_costs": [
+          300,
+          750,
+          1625,
+          3250
+        ],
+        "total_upgrade_embers": 5925,
+        "starts_unlocked": false,
+        "unlock_challenge": "Beat the first boss in under 12 minutes"
+      },
+      {
+        "id": "daeg",
+        "glyph": "ᛞ",
+        "name": "Daeg",
+        "meaning": "Day",
+        "category": "Survival",
+        "base_weight": 2,
+        "legendary_weight": 3,
+        "stat_key": "escudoSala",
+        "base_value": 2,
+        "common_effect": "2s invulnerability on entering each room",
+        "legendary_effect": "5.2s invulnerability on entering each room",
+        "upgrade_costs": [
+          300,
+          750,
+          1625,
+          3250
+        ],
+        "total_upgrade_embers": 5925,
+        "starts_unlocked": false,
+        "unlock_challenge": "Defeat 7 different Legendary bosses (note: v2.1.1 ships 6 Legendary bosses in Bestiary)"
+      }
+    ]
+  },
+  "bosses": {
+    "legendaries": [
+      {
+        "id": "mewtwo",
+        "dex": "0150",
+        "name": "Mewtwo",
+        "types": [
+          "Psychic",
+          "Ancient"
+        ],
+        "arena": "Psychic Throne Chamber (Throne)",
+        "hp_mult": 1,
+        "dmg_mult": 1,
+        "speed": 5,
+        "scale": 1,
+        "heavy_poise": false,
+        "levitates": true,
+        "sandstorm": false,
+        "total_combos": 12,
+        "phase2_combos": 5,
+        "feint_combos": 3,
+        "ultimate": "Absolute Mind (Mente Absoluta)",
+        "counter_tip": "Punish after Teleport → Shadow Ball barrages; watch for Phase 2 feint chains (Mente Rota / Cerco Mental / Furia Anómala) and dodge out of Barrier → Psychic Nova."
+      },
+      {
+        "id": "darkrai",
+        "dex": "0491",
+        "name": "Darkrai",
+        "types": [
+          "Dark"
+        ],
+        "arena": "Bed of Nightmares (Ossuary)",
+        "hp_mult": 0.95,
+        "dmg_mult": 1,
+        "speed": 5.4,
+        "scale": 1,
+        "heavy_poise": false,
+        "levitates": true,
+        "sandstorm": false,
+        "total_combos": 10,
+        "phase2_combos": 5,
+        "feint_combos": 3,
+        "ultimate": "Eternal Nightmare (Pesadilla Eterna)",
+        "counter_tip": "Lowest HP (0.95×) but fast (5.4 speed). Respect the wide 8.5-unit Dark Void nova and Phase 2 Blackout + Abyss Hands setups; parry Night Slash openers for stagger windows."
+      },
+      {
+        "id": "giratina",
+        "dex": "0487",
+        "name": "Giratina",
+        "types": [
+          "Ghost",
+          "Dragon"
+        ],
+        "arena": "The Distortion World (Cathedral)",
+        "hp_mult": 1.15,
+        "dmg_mult": 1.05,
+        "speed": 4.6,
+        "scale": 1.15,
+        "heavy_poise": false,
+        "levitates": true,
+        "sandstorm": false,
+        "total_combos": 13,
+        "phase2_combos": 6,
+        "feint_combos": 3,
+        "ultimate": "Reverse World (Reverso)",
+        "counter_tip": "High HP (1.15×) and 4-arm Shadow Ball spirals plus 6-meteor Distortion barrages. Stay at mid-range to bait Shadow Claw sweeps and save stamina for Reverse World pits."
+      },
+      {
+        "id": "rayquaza",
+        "dex": "0384",
+        "name": "Rayquaza",
+        "types": [
+          "Dragon",
+          "Flying"
+        ],
+        "arena": "Sky Pillar (Cathedral)",
+        "hp_mult": 1.1,
+        "dmg_mult": 1.05,
+        "speed": 6,
+        "scale": 1.6,
+        "heavy_poise": false,
+        "levitates": true,
+        "sandstorm": false,
+        "total_combos": 11,
+        "phase2_combos": 5,
+        "feint_combos": 3,
+        "ultimate": "Dragon Ascent (Ascenso Draco)",
+        "counter_tip": "Fast aerial rushes (speed 6.0, charge 24) and 7-meteor Dragon Meteors. Bait the Phase 2 Outrage triple-rush (exhausts Rayquaza for 2s after the third dash) for your biggest punish window."
+      },
+      {
+        "id": "tyranitar",
+        "dex": "0248",
+        "name": "Tyranitar",
+        "types": [
+          "Rock",
+          "Dark"
+        ],
+        "arena": "Tyrant Quarry (Executioner)",
+        "hp_mult": 1.3,
+        "dmg_mult": 1.15,
+        "speed": 3.8,
+        "scale": 1.9,
+        "heavy_poise": true,
+        "levitates": false,
+        "sandstorm": true,
+        "total_combos": 15,
+        "phase2_combos": 4,
+        "feint_combos": 3,
+        "ultimate": "Total Collapse (Derrumbe Total)",
+        "counter_tip": "Highest HP (1.30×), highest damage (1.15×), Heavy poise and arena Sandstorm, but slowest speed (3.8). Avoid trading with its 9.5-unit Earthquake nova; sidestep Rock Slide and punish tail sweeps."
+      },
+      {
+        "id": "garchomp",
+        "dex": "0445",
+        "name": "Garchomp",
+        "types": [
+          "Dragon",
+          "Ground"
+        ],
+        "arena": "Sea of Sand (Crypt)",
+        "hp_mult": 1.05,
+        "dmg_mult": 1.1,
+        "speed": 6.2,
+        "scale": 1.5,
+        "heavy_poise": false,
+        "levitates": false,
+        "sandstorm": false,
+        "total_combos": 11,
+        "phase2_combos": 2,
+        "feint_combos": 2,
+        "ultimate": "Shark Frenzy (Frenesí del Tiburón)",
+        "counter_tip": "Fastest boss (speed 6.2) with underground Dig ambushes. Listen and watch for the ground ring before Dig surfaces, then counter-attack immediately after Sand Blade."
+      }
+    ],
+    "enemy_catalog": {
+      "total_non_boss": 159,
+      "minions": 147,
+      "elites": 2,
+      "rivals": 10,
+      "legendary_bosses": 6,
+      "catalog_total": 165
+    },
+    "weight_classes": [
+      {
+        "class": "Light",
+        "threshold": "≤ 15 kg",
+        "dodge_speed": "1.08×",
+        "dodge_stamina": "0.92×",
+        "dodge_iframes": "1.08×",
+        "perk": "Fastest, cheapest dodge roll with extended invulnerability frames."
+      },
+      {
+        "class": "Medium",
+        "threshold": "> 15 kg and ≤ 80 kg",
+        "dodge_speed": "1×",
+        "dodge_stamina": "1×",
+        "dodge_iframes": "1×",
+        "perk": "Balanced baseline speed, stamina cost and invulnerability window."
+      },
+      {
+        "class": "Heavy",
+        "threshold": "> 80 kg",
+        "dodge_speed": "0.92×",
+        "dodge_stamina": "1.1×",
+        "dodge_iframes": "0.94×",
+        "perk": "Slower roll, but gains an uninterruptible golden poise aura while charging Heavy attacks."
+      }
+    ],
+    "color_rings": [
+      {
+        "visual": "Flashing red ring (under enemy)",
+        "meaning": "Standard attack telegraph",
+        "response": "Dodge, block, or press Block/Parry right before impact for a perfect parry."
+      },
+      {
+        "visual": "Magenta & white ring + \"UNBLOCKABLE!\"",
+        "meaning": "Unblockable heavy or AoE strike",
+        "response": "Neither block nor parry works — roll out or sprint clear of the zone."
+      },
+      {
+        "visual": "Blue bubble (around your Pokémon)",
+        "meaning": "Active block stance",
+        "response": "Reduces incoming damage to 25% (75% mitigation) while spending stamina."
+      },
+      {
+        "visual": "Golden ring or bubble (around your Pokémon)",
+        "meaning": "Perfect parry window / Heavy poise",
+        "response": "Incoming attacks deflect and stun the attacker; Heavy-class Pokémon also flash gold while charging uninterruptible Heavy strikes."
+      },
+      {
+        "visual": "White ring (around your Pokémon)",
+        "meaning": "Dodge invulnerability frames",
+        "response": "Active during the opening frames of a roll; attacks passing through the white ring deal zero damage."
+      },
+      {
+        "visual": "Green ring (around your Pokémon)",
+        "meaning": "Eating a Sitrus Berry",
+        "response": "Heal animation in progress; getting hit while the green ring is active cancels the heal and loses the berry."
+      }
+    ],
+    "room_types": [
+      {
+        "room": "Wild Lair (Combat)",
+        "floor_themes": "Crypt / Ossuary / Cathedral",
+        "reward": "Blessing choice + Orbs + egg drop chance"
+      },
+      {
+        "room": "Executioner (Elite)",
+        "floor_themes": "Verdugo",
+        "reward": "Higher-tier Blessing + extra Orbs"
+      },
+      {
+        "room": "Sanctuary (Rest)",
+        "floor_themes": "Santuario",
+        "reward": "Restores HP and refills Sitrus Berries"
+      },
+      {
+        "room": "Bazar (Gimmighoul Shop)",
+        "floor_themes": "Bazar",
+        "reward": "Spend Orbs on up to 14 healing, belt, and stat items"
+      },
+      {
+        "room": "Throne (Boss)",
+        "floor_themes": "Trono",
+        "reward": "1 of 6 Legendary Bosses; clearing unlocks milestones & Embers"
+      }
+    ]
+  },
+  "pokemon": {
+    "gacha_banners": [
+      {
+        "id": "estelar",
+        "name": "ESTELAR",
+        "cost_1": 150,
+        "cost_10": 1350,
+        "common_pct": 60,
+        "rare_pct": 30,
+        "epic_pct": 8.5,
+        "legendary_pct": 1.5,
+        "shiny_pct": 0.5,
+        "note": "Only banner with Legendary odds (1.5%); x10 guarantees at least 1 Rare+."
+      },
+      {
+        "id": "brillo",
+        "name": "BRILLO",
+        "cost_1": 120,
+        "cost_10": 1080,
+        "common_pct": 70,
+        "rare_pct": 25,
+        "epic_pct": 5,
+        "legendary_pct": 0,
+        "shiny_pct": 8,
+        "note": "16× higher Shiny rate (8.0%), zero Legendaries; x10 guarantees 1 Rare+."
+      },
+      {
+        "id": "cobre",
+        "name": "COBRE",
+        "cost_1": 40,
+        "cost_10": 360,
+        "common_pct": 85,
+        "rare_pct": 15,
+        "epic_pct": 0,
+        "legendary_pct": 0,
+        "shiny_pct": 0.5,
+        "note": "Cheapest way to fill Common/Rare Pokédex slots and convert duplicates into Rare Candies."
+      }
+    ],
+    "hatch_timers": [
+      {
+        "rarity": "Common",
+        "minutes": 30,
+        "room_drop_pct": 10
+      },
+      {
+        "rarity": "Rare",
+        "minutes": 120,
+        "room_drop_pct": 6
+      },
+      {
+        "rarity": "Epic",
+        "minutes": 360,
+        "room_drop_pct": 1.2
+      },
+      {
+        "rarity": "Legendary",
+        "minutes": 720,
+        "room_drop_pct": 0
+      }
+    ],
+    "families": [
+      {
+        "dex": "0001",
+        "dex_num": 1,
+        "slug": "bulbasaur",
+        "base_name": "Bulbasaur",
+        "rarity": "Epic",
+        "species_count": 3,
+        "evo_stages": 3,
+        "evolution_chain": "Bulbasaur → Ivysaur → Venusaur",
+        "hatch_minutes": 360,
+        "room_drop_pct": 1.2,
+        "obtainable_via": "Room egg drop (1.2%), Estelar (8.5%) / Brillo (5%) Gacha, Missions"
+      },
+      {
+        "dex": "0004",
+        "dex_num": 4,
+        "slug": "charmander",
+        "base_name": "Charmander",
+        "rarity": "Epic",
+        "species_count": 3,
+        "evo_stages": 3,
+        "evolution_chain": "Charmander → Charmeleon → Charizard",
+        "hatch_minutes": 360,
+        "room_drop_pct": 1.2,
+        "obtainable_via": "Room egg drop (1.2%), Estelar (8.5%) / Brillo (5%) Gacha, Missions"
+      },
+      {
+        "dex": "0007",
+        "dex_num": 7,
+        "slug": "squirtle",
+        "base_name": "Squirtle",
+        "rarity": "Epic",
+        "species_count": 3,
+        "evo_stages": 3,
+        "evolution_chain": "Squirtle → Wartortle → Blastoise",
+        "hatch_minutes": 360,
+        "room_drop_pct": 1.2,
+        "obtainable_via": "Room egg drop (1.2%), Estelar (8.5%) / Brillo (5%) Gacha, Missions"
+      },
+      {
+        "dex": "0010",
+        "dex_num": 10,
+        "slug": "caterpie",
+        "base_name": "Caterpie",
+        "rarity": "Common",
+        "species_count": 3,
+        "evo_stages": 3,
+        "evolution_chain": "Caterpie → Metapod → Butterfree",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0013",
+        "dex_num": 13,
+        "slug": "weedle",
+        "base_name": "Weedle",
+        "rarity": "Common",
+        "species_count": 3,
+        "evo_stages": 3,
+        "evolution_chain": "Weedle → Kakuna → Beedrill",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0016",
+        "dex_num": 16,
+        "slug": "pidgey",
+        "base_name": "Pidgey",
+        "rarity": "Common",
+        "species_count": 3,
+        "evo_stages": 3,
+        "evolution_chain": "Pidgey → Pidgeotto → Pidgeot",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0019",
+        "dex_num": 19,
+        "slug": "rattata",
+        "base_name": "Rattata",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Rattata → Raticate",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0021",
+        "dex_num": 21,
+        "slug": "spearow",
+        "base_name": "Spearow",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Spearow → Fearow",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0023",
+        "dex_num": 23,
+        "slug": "ekans",
+        "base_name": "Ekans",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Ekans → Arbok",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0025",
+        "dex_num": 25,
+        "slug": "pikachu",
+        "base_name": "Pikachu",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Pikachu → Raichu",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Starter Pokémon + Common Eggs (30m) + all Gacha banners"
+      },
+      {
+        "dex": "0027",
+        "dex_num": 27,
+        "slug": "sandshrew",
+        "base_name": "Sandshrew",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Sandshrew → Sandslash",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0029",
+        "dex_num": 29,
+        "slug": "nidoran-f",
+        "base_name": "Nidoran♀",
+        "rarity": "Common",
+        "species_count": 3,
+        "evo_stages": 3,
+        "evolution_chain": "Nidoran♀ → Nidorina → Nidoqueen",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0032",
+        "dex_num": 32,
+        "slug": "nidoran-m",
+        "base_name": "Nidoran♂",
+        "rarity": "Common",
+        "species_count": 3,
+        "evo_stages": 3,
+        "evolution_chain": "Nidoran♂ → Nidorino → Nidoking",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0035",
+        "dex_num": 35,
+        "slug": "clefairy",
+        "base_name": "Clefairy",
+        "rarity": "Rare",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Clefairy → Clefable",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0037",
+        "dex_num": 37,
+        "slug": "vulpix",
+        "base_name": "Vulpix",
+        "rarity": "Rare",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Vulpix → Ninetales",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0039",
+        "dex_num": 39,
+        "slug": "jigglypuff",
+        "base_name": "Jigglypuff",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Jigglypuff → Wigglytuff",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0041",
+        "dex_num": 41,
+        "slug": "zubat",
+        "base_name": "Zubat",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Zubat → Golbat",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0043",
+        "dex_num": 43,
+        "slug": "oddish",
+        "base_name": "Oddish",
+        "rarity": "Common",
+        "species_count": 3,
+        "evo_stages": 3,
+        "evolution_chain": "Oddish → Gloom → Vileplume",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0046",
+        "dex_num": 46,
+        "slug": "paras",
+        "base_name": "Paras",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Paras → Parasect",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0048",
+        "dex_num": 48,
+        "slug": "venonat",
+        "base_name": "Venonat",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Venonat → Venomoth",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0050",
+        "dex_num": 50,
+        "slug": "diglett",
+        "base_name": "Diglett",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Diglett → Dugtrio",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0052",
+        "dex_num": 52,
+        "slug": "meowth",
+        "base_name": "Meowth",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Meowth → Persian",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0054",
+        "dex_num": 54,
+        "slug": "psyduck",
+        "base_name": "Psyduck",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Psyduck → Golduck",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0056",
+        "dex_num": 56,
+        "slug": "mankey",
+        "base_name": "Mankey",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Mankey → Primeape",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0058",
+        "dex_num": 58,
+        "slug": "growlithe",
+        "base_name": "Growlithe",
+        "rarity": "Rare",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Growlithe → Arcanine",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0060",
+        "dex_num": 60,
+        "slug": "poliwag",
+        "base_name": "Poliwag",
+        "rarity": "Common",
+        "species_count": 3,
+        "evo_stages": 3,
+        "evolution_chain": "Poliwag → Poliwhirl → Poliwrath",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0063",
+        "dex_num": 63,
+        "slug": "abra",
+        "base_name": "Abra",
+        "rarity": "Rare",
+        "species_count": 3,
+        "evo_stages": 3,
+        "evolution_chain": "Abra → Kadabra → Alakazam",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0066",
+        "dex_num": 66,
+        "slug": "machop",
+        "base_name": "Machop",
+        "rarity": "Rare",
+        "species_count": 3,
+        "evo_stages": 3,
+        "evolution_chain": "Machop → Machoke → Machamp",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0069",
+        "dex_num": 69,
+        "slug": "bellsprout",
+        "base_name": "Bellsprout",
+        "rarity": "Common",
+        "species_count": 3,
+        "evo_stages": 3,
+        "evolution_chain": "Bellsprout → Weepinbell → Victreebel",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0072",
+        "dex_num": 72,
+        "slug": "tentacool",
+        "base_name": "Tentacool",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Tentacool → Tentacruel",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0074",
+        "dex_num": 74,
+        "slug": "geodude",
+        "base_name": "Geodude",
+        "rarity": "Common",
+        "species_count": 3,
+        "evo_stages": 3,
+        "evolution_chain": "Geodude → Graveler → Golem",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0077",
+        "dex_num": 77,
+        "slug": "ponyta",
+        "base_name": "Ponyta",
+        "rarity": "Rare",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Ponyta → Rapidash",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0079",
+        "dex_num": 79,
+        "slug": "slowpoke",
+        "base_name": "Slowpoke",
+        "rarity": "Rare",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Slowpoke → Slowbro",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0081",
+        "dex_num": 81,
+        "slug": "magnemite",
+        "base_name": "Magnemite",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Magnemite → Magneton",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0083",
+        "dex_num": 83,
+        "slug": "farfetch-d",
+        "base_name": "Farfetch'd",
+        "rarity": "Rare",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Farfetch'd",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0084",
+        "dex_num": 84,
+        "slug": "doduo",
+        "base_name": "Doduo",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Doduo → Dodrio",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0086",
+        "dex_num": 86,
+        "slug": "seel",
+        "base_name": "Seel",
+        "rarity": "Rare",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Seel → Dewgong",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0088",
+        "dex_num": 88,
+        "slug": "grimer",
+        "base_name": "Grimer",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Grimer → Muk",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0090",
+        "dex_num": 90,
+        "slug": "shellder",
+        "base_name": "Shellder",
+        "rarity": "Rare",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Shellder → Cloyster",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0092",
+        "dex_num": 92,
+        "slug": "gastly",
+        "base_name": "Gastly",
+        "rarity": "Rare",
+        "species_count": 3,
+        "evo_stages": 3,
+        "evolution_chain": "Gastly → Haunter → Gengar",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0095",
+        "dex_num": 95,
+        "slug": "onix",
+        "base_name": "Onix",
+        "rarity": "Rare",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Onix",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0096",
+        "dex_num": 96,
+        "slug": "drowzee",
+        "base_name": "Drowzee",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Drowzee → Hypno",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0098",
+        "dex_num": 98,
+        "slug": "krabby",
+        "base_name": "Krabby",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Krabby → Kingler",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0100",
+        "dex_num": 100,
+        "slug": "voltorb",
+        "base_name": "Voltorb",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Voltorb → Electrode",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0102",
+        "dex_num": 102,
+        "slug": "exeggcute",
+        "base_name": "Exeggcute",
+        "rarity": "Rare",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Exeggcute → Exeggutor",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0104",
+        "dex_num": 104,
+        "slug": "cubone",
+        "base_name": "Cubone",
+        "rarity": "Rare",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Cubone → Marowak",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0106",
+        "dex_num": 106,
+        "slug": "hitmonlee",
+        "base_name": "Hitmonlee",
+        "rarity": "Rare",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Hitmonlee",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0107",
+        "dex_num": 107,
+        "slug": "hitmonchan",
+        "base_name": "Hitmonchan",
+        "rarity": "Rare",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Hitmonchan",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0108",
+        "dex_num": 108,
+        "slug": "lickitung",
+        "base_name": "Lickitung",
+        "rarity": "Rare",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Lickitung",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0109",
+        "dex_num": 109,
+        "slug": "koffing",
+        "base_name": "Koffing",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Koffing → Weezing",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0111",
+        "dex_num": 111,
+        "slug": "rhyhorn",
+        "base_name": "Rhyhorn",
+        "rarity": "Rare",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Rhyhorn → Rhydon",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0113",
+        "dex_num": 113,
+        "slug": "chansey",
+        "base_name": "Chansey",
+        "rarity": "Rare",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Chansey",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0114",
+        "dex_num": 114,
+        "slug": "tangela",
+        "base_name": "Tangela",
+        "rarity": "Common",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Tangela",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0115",
+        "dex_num": 115,
+        "slug": "kangaskhan",
+        "base_name": "Kangaskhan",
+        "rarity": "Rare",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Kangaskhan",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0116",
+        "dex_num": 116,
+        "slug": "horsea",
+        "base_name": "Horsea",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Horsea → Seadra",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0118",
+        "dex_num": 118,
+        "slug": "goldeen",
+        "base_name": "Goldeen",
+        "rarity": "Common",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Goldeen → Seaking",
+        "hatch_minutes": 30,
+        "room_drop_pct": 10,
+        "obtainable_via": "Room egg drop (10%), all 3 Gacha banners, Missions"
+      },
+      {
+        "dex": "0120",
+        "dex_num": 120,
+        "slug": "staryu",
+        "base_name": "Staryu",
+        "rarity": "Rare",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Staryu → Starmie",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0122",
+        "dex_num": 122,
+        "slug": "mr-mime",
+        "base_name": "Mr. Mime",
+        "rarity": "Rare",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Mr. Mime",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0123",
+        "dex_num": 123,
+        "slug": "scyther",
+        "base_name": "Scyther",
+        "rarity": "Epic",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Scyther",
+        "hatch_minutes": 360,
+        "room_drop_pct": 1.2,
+        "obtainable_via": "Room egg drop (1.2%), Estelar (8.5%) / Brillo (5%) Gacha, Missions"
+      },
+      {
+        "dex": "0124",
+        "dex_num": 124,
+        "slug": "jynx",
+        "base_name": "Jynx",
+        "rarity": "Rare",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Jynx",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0125",
+        "dex_num": 125,
+        "slug": "electabuzz",
+        "base_name": "Electabuzz",
+        "rarity": "Rare",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Electabuzz",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0126",
+        "dex_num": 126,
+        "slug": "magmar",
+        "base_name": "Magmar",
+        "rarity": "Rare",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Magmar",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0127",
+        "dex_num": 127,
+        "slug": "pinsir",
+        "base_name": "Pinsir",
+        "rarity": "Rare",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Pinsir",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0128",
+        "dex_num": 128,
+        "slug": "tauros",
+        "base_name": "Tauros",
+        "rarity": "Rare",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Tauros",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0129",
+        "dex_num": 129,
+        "slug": "magikarp",
+        "base_name": "Magikarp",
+        "rarity": "Rare",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Magikarp → Gyarados",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0131",
+        "dex_num": 131,
+        "slug": "lapras",
+        "base_name": "Lapras",
+        "rarity": "Epic",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Lapras",
+        "hatch_minutes": 360,
+        "room_drop_pct": 1.2,
+        "obtainable_via": "Room egg drop (1.2%), Estelar (8.5%) / Brillo (5%) Gacha, Missions"
+      },
+      {
+        "dex": "0132",
+        "dex_num": 132,
+        "slug": "ditto",
+        "base_name": "Ditto",
+        "rarity": "Rare",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Ditto",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0133",
+        "dex_num": 133,
+        "slug": "eevee",
+        "base_name": "Eevee",
+        "rarity": "Epic",
+        "species_count": 4,
+        "evo_stages": 2,
+        "evolution_chain": "Eevee → Vaporeon / Jolteon / Flareon",
+        "hatch_minutes": 360,
+        "room_drop_pct": 1.2,
+        "obtainable_via": "Room egg drop (1.2%), Estelar (8.5%) / Brillo (5%) Gacha, Missions"
+      },
+      {
+        "dex": "0137",
+        "dex_num": 137,
+        "slug": "porygon",
+        "base_name": "Porygon",
+        "rarity": "Rare",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Porygon",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0138",
+        "dex_num": 138,
+        "slug": "omanyte",
+        "base_name": "Omanyte",
+        "rarity": "Rare",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Omanyte → Omastar",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0140",
+        "dex_num": 140,
+        "slug": "kabuto",
+        "base_name": "Kabuto",
+        "rarity": "Rare",
+        "species_count": 2,
+        "evo_stages": 2,
+        "evolution_chain": "Kabuto → Kabutops",
+        "hatch_minutes": 120,
+        "room_drop_pct": 6,
+        "obtainable_via": "Room egg drop (6%), all 3 Gacha banners (x10 pity floor), Missions"
+      },
+      {
+        "dex": "0142",
+        "dex_num": 142,
+        "slug": "aerodactyl",
+        "base_name": "Aerodactyl",
+        "rarity": "Epic",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Aerodactyl",
+        "hatch_minutes": 360,
+        "room_drop_pct": 1.2,
+        "obtainable_via": "Room egg drop (1.2%), Estelar (8.5%) / Brillo (5%) Gacha, Missions"
+      },
+      {
+        "dex": "0143",
+        "dex_num": 143,
+        "slug": "snorlax",
+        "base_name": "Snorlax",
+        "rarity": "Epic",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Snorlax",
+        "hatch_minutes": 360,
+        "room_drop_pct": 1.2,
+        "obtainable_via": "Room egg drop (1.2%), Estelar (8.5%) / Brillo (5%) Gacha, Missions"
+      },
+      {
+        "dex": "0144",
+        "dex_num": 144,
+        "slug": "articuno",
+        "base_name": "Articuno",
+        "rarity": "Legendary",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Articuno",
+        "hatch_minutes": 720,
+        "room_drop_pct": 0,
+        "obtainable_via": "Estelar Gacha (1.5% rate; 0% room egg drop)"
+      },
+      {
+        "dex": "0145",
+        "dex_num": 145,
+        "slug": "zapdos",
+        "base_name": "Zapdos",
+        "rarity": "Legendary",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Zapdos",
+        "hatch_minutes": 720,
+        "room_drop_pct": 0,
+        "obtainable_via": "Estelar Gacha (1.5% rate; 0% room egg drop)"
+      },
+      {
+        "dex": "0146",
+        "dex_num": 146,
+        "slug": "moltres",
+        "base_name": "Moltres",
+        "rarity": "Legendary",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Moltres",
+        "hatch_minutes": 720,
+        "room_drop_pct": 0,
+        "obtainable_via": "Estelar Gacha (1.5% rate; 0% room egg drop)"
+      },
+      {
+        "dex": "0147",
+        "dex_num": 147,
+        "slug": "dratini",
+        "base_name": "Dratini",
+        "rarity": "Epic",
+        "species_count": 3,
+        "evo_stages": 3,
+        "evolution_chain": "Dratini → Dragonair → Dragonite",
+        "hatch_minutes": 360,
+        "room_drop_pct": 1.2,
+        "obtainable_via": "Room egg drop (1.2%), Estelar (8.5%) / Brillo (5%) Gacha, Missions"
+      },
+      {
+        "dex": "0150",
+        "dex_num": 150,
+        "slug": "mewtwo",
+        "base_name": "Mewtwo",
+        "rarity": "Legendary",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Mewtwo",
+        "hatch_minutes": 720,
+        "room_drop_pct": 0,
+        "obtainable_via": "Estelar Gacha (1.5% rate; 0% room egg drop)"
+      },
+      {
+        "dex": "0151",
+        "dex_num": 151,
+        "slug": "mew",
+        "base_name": "Mew",
+        "rarity": "Legendary",
+        "species_count": 1,
+        "evo_stages": 1,
+        "evolution_chain": "Mew",
+        "hatch_minutes": 720,
+        "room_drop_pct": 0,
+        "obtainable_via": "Estelar Gacha (1.5% rate; 0% room egg drop)"
+      }
+    ],
+    "permanent_challenges": [
+      {
+        "goal": "Clear 10 / 30 / 80 rooms",
+        "rewards": "Common Egg → Rare Egg + 1 Rare Candy → Epic Egg"
+      },
+      {
+        "goal": "Defeat 50 / 150 / 400 enemies",
+        "rewards": "1 Rare Candy + 60 Embers → Rare Egg → Epic Egg + 2 Rare Candies"
+      },
+      {
+        "goal": "Defeat 1 / 3 / 10 bosses",
+        "rewards": "Common Egg → Rare Egg → Epic Egg"
+      },
+      {
+        "goal": "Beat the first boss in 1 / 5 runs",
+        "rewards": "Epic Egg → Epic Egg + 3 Rare Candies"
+      },
+      {
+        "goal": "Defeat 30 / 120 enemies with Fire, Electric, Water, or Ghost Pokémon (4 tracks)",
+        "rewards": "Rare Egg → Epic Egg per elemental track"
+      }
+    ],
+    "daily_missions": [
+      {
+        "goal": "Clear 5 rooms",
+        "reward": "Eggs -30 min"
+      },
+      {
+        "goal": "Defeat 25 enemies",
+        "reward": "1 Rare Candy"
+      },
+      {
+        "goal": "Defeat 1 boss",
+        "reward": "80 Solaire Embers"
+      },
+      {
+        "goal": "Play 2 runs",
+        "reward": "50 Solaire Embers"
+      },
+      {
+        "goal": "Defeat 12 enemies with a Fire Pokémon",
+        "reward": "Eggs -30 min"
+      },
+      {
+        "goal": "Defeat 12 enemies with an Electric Pokémon",
+        "reward": "Eggs -30 min"
+      },
+      {
+        "goal": "Beat the first boss",
+        "reward": "1 Rare Egg"
+      },
+      {
+        "goal": "Clear 10 rooms",
+        "reward": "1 Common Egg"
+      }
+    ]
+  },
+  "items": {
+    "blessings": [
+      {
+        "id": "boon_vitality",
+        "name": "Titan Vigor",
+        "name_es": "Vigor de Titán",
+        "rarity": "Common",
+        "category": "Defense",
+        "unique": false,
+        "effect": "+40 Max HP and heal 40 HP (per level)."
+      },
+      {
+        "id": "boon_agility",
+        "name": "Tempest Feet",
+        "name_es": "Pies de Tempestad",
+        "rarity": "Common",
+        "category": "Utility",
+        "unique": false,
+        "effect": "Dodging costs 20% less stamina and you move 10% faster (per level)."
+      },
+      {
+        "id": "boon_remate",
+        "name": "Coup de Grâce",
+        "name_es": "Golpe de Gracia",
+        "rarity": "Common",
+        "category": "Offense",
+        "unique": false,
+        "effect": "Every 3rd consecutive light hit is a Finisher: +50% damage (+25% per extra level)."
+      },
+      {
+        "id": "boon_vampiric_strike",
+        "name": "Vampiric Strike",
+        "name_es": "Golpe Vampírico",
+        "rarity": "Common",
+        "category": "Defense",
+        "unique": false,
+        "effect": "Light attacks heal 3 HP (+1.5 HP per extra level)."
+      },
+      {
+        "id": "boon_stamina_surge",
+        "name": "Energy Flow",
+        "name_es": "Flujo de Energía",
+        "rarity": "Common",
+        "category": "Utility",
+        "unique": false,
+        "effect": "+20 Max Stamina and +20% faster stamina regeneration (per level)."
+      },
+      {
+        "id": "boon_iron_skin",
+        "name": "Stone Skin",
+        "name_es": "Piel Pétrea",
+        "rarity": "Common",
+        "category": "Defense",
+        "unique": false,
+        "effect": "Take 12% less damage (multiplicative per level)."
+      },
+      {
+        "id": "boon_momentum",
+        "name": "Kinetic Momentum",
+        "name_es": "Impulso Cinético",
+        "rarity": "Common",
+        "category": "Offense",
+        "unique": false,
+        "effect": "Moving charges your next hit for +20% damage (+10% per extra level)."
+      },
+      {
+        "id": "boon_guardia_solar",
+        "name": "Solar Guard",
+        "name_es": "Guardia Solar",
+        "rarity": "Common",
+        "category": "Defense",
+        "unique": false,
+        "effect": "Blocking costs 35% less stamina (-15% more per level, up to -70%)."
+      },
+      {
+        "id": "boon_codicia",
+        "name": "Gimmighoul's Greed",
+        "name_es": "Codicia de Gimmighoul",
+        "rarity": "Common",
+        "category": "Utility",
+        "unique": false,
+        "effect": "Enemies drop 50% more Orbs (+25% per extra level)."
+      },
+      {
+        "id": "boon_garra",
+        "name": "Razor Claw",
+        "name_es": "Garra Afilada",
+        "rarity": "Common",
+        "category": "Offense",
+        "unique": false,
+        "effect": "+8% to all damage (per level)."
+      },
+      {
+        "id": "boon_escama",
+        "name": "Hard Scale",
+        "name_es": "Escama Dura",
+        "rarity": "Common",
+        "category": "Defense",
+        "unique": false,
+        "effect": "+12 Defense and Special Defense (per level)."
+      },
+      {
+        "id": "boon_raiz",
+        "name": "Deep Root",
+        "name_es": "Raíz Profunda",
+        "rarity": "Common",
+        "category": "Defense",
+        "unique": false,
+        "effect": "Regenerate 0.6 HP per second (per level)."
+      },
+      {
+        "id": "boon_zancada",
+        "name": "Long Stride",
+        "name_es": "Zancada",
+        "rarity": "Common",
+        "category": "Utility",
+        "unique": false,
+        "effect": "Walk and sprint 8% faster (per level)."
+      },
+      {
+        "id": "boon_pulmones",
+        "name": "Iron Lungs",
+        "name_es": "Pulmón de Acero",
+        "rarity": "Common",
+        "category": "Utility",
+        "unique": false,
+        "effect": "Stamina regenerates 15% faster (per level)."
+      },
+      {
+        "id": "boon_cazador",
+        "name": "Hunter Instinct",
+        "name_es": "Instinto Cazador",
+        "rarity": "Common",
+        "category": "Offense",
+        "unique": false,
+        "effect": "+25% damage to enemies above 80% HP (+12% per extra level)."
+      },
+      {
+        "id": "boon_despensa",
+        "name": "Pantry",
+        "name_es": "Despensa",
+        "rarity": "Common",
+        "category": "Defense",
+        "unique": false,
+        "effect": "Each Sitrus Berry heals 8% more HP (per level)."
+      },
+      {
+        "id": "boon_shield_breaker",
+        "name": "Piercing Impact",
+        "name_es": "Impacto Perforador",
+        "rarity": "Rare",
+        "category": "Offense",
+        "unique": false,
+        "effect": "Heavy attacks deal +25 posture damage (+12 per extra level)."
+      },
+      {
+        "id": "boon_parry_nova",
+        "name": "Fulminating Parry",
+        "name_es": "Desvío Fulminante",
+        "rarity": "Rare",
+        "category": "Offense",
+        "unique": false,
+        "effect": "A perfect parry unleashes a 45-damage shockwave (+22 per extra level)."
+      },
+      {
+        "id": "boon_lightning_cleave",
+        "name": "Expanded Arc",
+        "name_es": "Arco Expandido",
+        "rarity": "Rare",
+        "category": "Offense",
+        "unique": false,
+        "effect": "Attacks sweep a 180° arc with +20% reach (+10% per extra level)."
+      },
+      {
+        "id": "boon_berry_mastery",
+        "name": "Sacred Harvest",
+        "name_es": "Cosecha Sagrada",
+        "rarity": "Rare",
+        "category": "Defense",
+        "unique": false,
+        "effect": "+1 Sitrus Berry capacity and +12% healing per berry (per level)."
+      },
+      {
+        "id": "boon_eco_voltaico",
+        "name": "Voltaic Echo",
+        "name_es": "Eco Voltaico",
+        "rarity": "Rare",
+        "category": "Offense",
+        "unique": false,
+        "effect": "Heavy attacks release a nearby 22-damage shockwave (+11 per extra level)."
+      },
+      {
+        "id": "boon_sombra_veloz",
+        "name": "Swift Shadow",
+        "name_es": "Sombra Veloz",
+        "rarity": "Rare",
+        "category": "Offense",
+        "unique": false,
+        "effect": "Last-second dodge grants +25% damage for 2s (+12% per extra level)."
+      },
+      {
+        "id": "boon_aguante",
+        "name": "Endurance",
+        "name_es": "Aguante",
+        "rarity": "Rare",
+        "category": "Defense",
+        "unique": false,
+        "effect": "+30 Max HP and -6% damage taken (per level)."
+      },
+      {
+        "id": "boon_cristal",
+        "name": "Glass Cannon",
+        "name_es": "Cañón de Cristal",
+        "rarity": "Rare",
+        "category": "Offense",
+        "unique": false,
+        "effect": "+18% damage dealt, but take +8% more damage (per level)."
+      },
+      {
+        "id": "boon_festin",
+        "name": "Feast",
+        "name_es": "Festín",
+        "rarity": "Rare",
+        "category": "Defense",
+        "unique": false,
+        "effect": "Restore 5 HP on defeating an enemy (+2.5 HP per extra level)."
+      },
+      {
+        "id": "boon_bloqueo_sanador",
+        "name": "Healing Block",
+        "name_es": "Bloqueo Sanador",
+        "rarity": "Rare",
+        "category": "Defense",
+        "unique": false,
+        "effect": "A perfect parry restores 8 HP (+4 HP per extra level)."
+      },
+      {
+        "id": "boon_filtro",
+        "name": "Filter",
+        "name_es": "Filtro",
+        "rarity": "Rare",
+        "category": "Defense",
+        "unique": false,
+        "effect": "Super-effective hits deal 25% less damage (+10% per level, never below neutral)."
+      },
+      {
+        "id": "boon_corazon",
+        "name": "Brave Heart",
+        "name_es": "Corazón Valiente",
+        "rarity": "Rare",
+        "category": "Defense",
+        "unique": false,
+        "effect": "+70 Max HP without healing (per level)."
+      },
+      {
+        "id": "boon_volt_hyper",
+        "name": "Hyper-Charged Volt",
+        "name_es": "Voltaje Hiper-Cargado",
+        "rarity": "Epic",
+        "category": "Offense",
+        "unique": false,
+        "effect": "Special attacks deal +30% damage and cost -10 stamina (+15% per extra level)."
+      },
+      {
+        "id": "boon_executioner",
+        "name": "Executioner Verdict",
+        "name_es": "Sentencia de Verdugo",
+        "rarity": "Epic",
+        "category": "Offense",
+        "unique": false,
+        "effect": "+35% damage to enemies below 40% HP (+17% per extra level)."
+      },
+      {
+        "id": "boon_iron_will",
+        "name": "Indomitable Will",
+        "name_es": "Voluntad Indomable",
+        "rarity": "Epic",
+        "category": "Defense",
+        "unique": false,
+        "effect": "A perfect parry grants 1.5s invulnerability (+0.5s per extra level)."
+      },
+      {
+        "id": "boon_segundo_aliento",
+        "name": "Second Wind",
+        "name_es": "Segundo Aliento",
+        "rarity": "Epic",
+        "category": "Defense",
+        "unique": false,
+        "effect": "Purifying a room restores 15% of your Max HP (+7% per extra level)."
+      },
+      {
+        "id": "boon_contragolpe",
+        "name": "Counterstrike",
+        "name_es": "Contragolpe",
+        "rarity": "Epic",
+        "category": "Offense",
+        "unique": false,
+        "effect": "A perfect parry activates Swift Shadow (+25% damage for 2s; scales with level)."
+      },
+      {
+        "id": "boon_berserk",
+        "name": "Fury Overload",
+        "name_es": "Sobrecarga de Furia",
+        "rarity": "Legendary",
+        "category": "Offense",
+        "unique": false,
+        "effect": "Below 40% HP (50% at Lv 2): +50% damage and +25% speed."
+      },
+      {
+        "id": "boon_celestial_wrath",
+        "name": "Zeus's Celestial Wrath",
+        "name_es": "Ira Celestial de Zeus",
+        "rarity": "Legendary",
+        "category": "Offense",
+        "unique": false,
+        "effect": "Attacks have a 15% chance (22% at Lv 2) to call a 80-damage lightning bolt."
+      },
+      {
+        "id": "boon_fenix",
+        "name": "Sacred Feather",
+        "name_es": "Pluma Sagrada",
+        "rarity": "Legendary",
+        "category": "Defense",
+        "unique": true,
+        "effect": "UNIQUE · Once per run, revive on death with 50% HP."
+      },
+      {
+        "id": "boon_pacto",
+        "name": "Blood Pact",
+        "name_es": "Pacto de Sangre",
+        "rarity": "Legendary",
+        "category": "Offense",
+        "unique": true,
+        "effect": "UNIQUE · +60% to all damage, but lose 30% of your Max HP."
+      },
+      {
+        "id": "boon_arceus",
+        "name": "Arceus's Blessing",
+        "name_es": "Bendición de Arceus",
+        "rarity": "Legendary",
+        "category": "Utility",
+        "unique": true,
+        "effect": "UNIQUE · All of your current blessings level up by +1."
+      }
+    ],
+    "held_items": [
+      {
+        "id": "cinta-elegida",
+        "name": "Choice Band",
+        "rarity": "Rare",
+        "group": "General Gear",
+        "effect": "+15% physical damage."
+      },
+      {
+        "id": "gafas-elegidas",
+        "name": "Choice Specs",
+        "rarity": "Rare",
+        "group": "General Gear",
+        "effect": "+15% special damage."
+      },
+      {
+        "id": "panuelo-elegido",
+        "name": "Choice Scarf",
+        "rarity": "Rare",
+        "group": "General Gear",
+        "effect": "+12% movement speed."
+      },
+      {
+        "id": "restos",
+        "name": "Leftovers",
+        "rarity": "Rare",
+        "group": "General Gear",
+        "effect": "You recover 1 HP per second while fighting."
+      },
+      {
+        "id": "vidasfera",
+        "name": "Life Orb",
+        "rarity": "Epic",
+        "group": "General Gear",
+        "effect": "+25% damage, but −15% max HP."
+      },
+      {
+        "id": "banda-focus",
+        "name": "Focus Sash",
+        "rarity": "Epic",
+        "group": "General Gear",
+        "effect": "Once per room, you survive a lethal hit with 1 HP."
+      },
+      {
+        "id": "periscopio",
+        "name": "Scope Lens",
+        "rarity": "Rare",
+        "group": "General Gear",
+        "effect": "+15% critical chance (×1.5 damage)."
+      },
+      {
+        "id": "campana-concha",
+        "name": "Shell Bell",
+        "rarity": "Rare",
+        "group": "General Gear",
+        "effect": "Heals you for 8% of the damage you deal."
+      },
+      {
+        "id": "chaleco-asalto",
+        "name": "Assault Vest",
+        "rarity": "Epic",
+        "group": "General Gear",
+        "effect": "−20% damage taken, but −8% speed."
+      },
+      {
+        "id": "cinturon-fuerte",
+        "name": "Strong Belt",
+        "rarity": "Common",
+        "group": "General Gear",
+        "effect": "+15% max HP."
+      },
+      {
+        "id": "hierba-blanca",
+        "name": "White Herb",
+        "rarity": "Common",
+        "group": "General Gear",
+        "effect": "+15 max stamina."
+      },
+      {
+        "id": "amuleto",
+        "name": "Amulet Coin",
+        "rarity": "Common",
+        "group": "General Gear",
+        "effect": "+30% orbs from enemies."
+      },
+      {
+        "id": "carbon",
+        "name": "Charcoal",
+        "rarity": "Common",
+        "group": "Type Booster (+20%)",
+        "effect": "+20% damage to your Fire-type moves."
+      },
+      {
+        "id": "agua-mistica",
+        "name": "Mystic Water",
+        "rarity": "Common",
+        "group": "Type Booster (+20%)",
+        "effect": "+20% damage to your Water-type moves."
+      },
+      {
+        "id": "iman",
+        "name": "Magnet",
+        "rarity": "Common",
+        "group": "Type Booster (+20%)",
+        "effect": "+20% damage to your Electric-type moves."
+      },
+      {
+        "id": "semilla-milagro",
+        "name": "Miracle Seed",
+        "rarity": "Common",
+        "group": "Type Booster (+20%)",
+        "effect": "+20% damage to your Grass-type moves."
+      },
+      {
+        "id": "hielo-perpetuo",
+        "name": "Never-Melt Ice",
+        "rarity": "Common",
+        "group": "Type Booster (+20%)",
+        "effect": "+20% damage to your Ice-type moves."
+      },
+      {
+        "id": "cinturon-negro",
+        "name": "Black Belt",
+        "rarity": "Common",
+        "group": "Type Booster (+20%)",
+        "effect": "+20% damage to your Fighting-type moves."
+      },
+      {
+        "id": "flecha-venenosa",
+        "name": "Poison Barb",
+        "rarity": "Common",
+        "group": "Type Booster (+20%)",
+        "effect": "+20% damage to your Poison-type moves."
+      },
+      {
+        "id": "arena-fina",
+        "name": "Soft Sand",
+        "rarity": "Common",
+        "group": "Type Booster (+20%)",
+        "effect": "+20% damage to your Ground-type moves."
+      },
+      {
+        "id": "pico-afilado",
+        "name": "Sharp Beak",
+        "rarity": "Common",
+        "group": "Type Booster (+20%)",
+        "effect": "+20% damage to your Flying-type moves."
+      },
+      {
+        "id": "cuchara-torcida",
+        "name": "Twisted Spoon",
+        "rarity": "Common",
+        "group": "Type Booster (+20%)",
+        "effect": "+20% damage to your Psychic-type moves."
+      },
+      {
+        "id": "polvo-plata",
+        "name": "Silver Powder",
+        "rarity": "Common",
+        "group": "Type Booster (+20%)",
+        "effect": "+20% damage to your Bug-type moves."
+      },
+      {
+        "id": "piedra-dura",
+        "name": "Hard Stone",
+        "rarity": "Common",
+        "group": "Type Booster (+20%)",
+        "effect": "+20% damage to your Rock-type moves."
+      },
+      {
+        "id": "hechizo",
+        "name": "Spell Tag",
+        "rarity": "Common",
+        "group": "Type Booster (+20%)",
+        "effect": "+20% damage to your Ghost-type moves."
+      },
+      {
+        "id": "colmillo-dragon",
+        "name": "Dragon Fang",
+        "rarity": "Common",
+        "group": "Type Booster (+20%)",
+        "effect": "+20% damage to your Dragon-type moves."
+      },
+      {
+        "id": "gafas-de-sol",
+        "name": "Black Glasses",
+        "rarity": "Common",
+        "group": "Type Booster (+20%)",
+        "effect": "+20% damage to your Dark-type moves."
+      },
+      {
+        "id": "revestimiento-metalico",
+        "name": "Metal Coat",
+        "rarity": "Common",
+        "group": "Type Booster (+20%)",
+        "effect": "+20% damage to your Steel-type moves."
+      },
+      {
+        "id": "panuelo-seda",
+        "name": "Silk Scarf",
+        "rarity": "Common",
+        "group": "Type Booster (+20%)",
+        "effect": "+20% damage to your Normal-type moves."
+      }
+    ],
+    "shop_items": [
+      {
+        "id": "sitrus-berry",
+        "name": "Sitrus Berry",
+        "category": "Healing",
+        "price_orbs": 55,
+        "stock": 1,
+        "effect": "+1 berry in your bag (you can carry up to 2 over the max)."
+      },
+      {
+        "id": "baya-dorada",
+        "name": "Golden Sitrus Berry",
+        "category": "Healing",
+        "price_orbs": 90,
+        "stock": 1,
+        "effect": "Permanent run upgrade: Sitrus Berries heal +5% more HP (stackable up to 3 times)."
+      },
+      {
+        "id": "oran-berry",
+        "name": "Oran Berry",
+        "category": "Healing",
+        "price_orbs": 40,
+        "stock": 1,
+        "effect": "Goes on your belt. Using it instantly restores 30% of your HP."
+      },
+      {
+        "id": "leppa-berry",
+        "name": "Leppa Berry (Zanama)",
+        "category": "Utility",
+        "price_orbs": 75,
+        "stock": 1,
+        "effect": "Goes on your belt. Using it fully charges your Ultimate."
+      },
+      {
+        "id": "x-attack",
+        "name": "X Attack",
+        "category": "Offense",
+        "price_orbs": 70,
+        "stock": 2,
+        "effect": "Goes on your belt. Using it gives +25% damage until you leave the room."
+      },
+      {
+        "id": "muscle-band",
+        "name": "Muscle Band",
+        "category": "Offense",
+        "price_orbs": 60,
+        "stock": 1,
+        "effect": "+10% damage and +10 max stamina."
+      },
+      {
+        "id": "x-defense",
+        "name": "X Defense",
+        "category": "Defense",
+        "price_orbs": 65,
+        "stock": 2,
+        "effect": "Goes on your belt. Using it reduces damage taken by 25% until you leave the room."
+      },
+      {
+        "id": "focus-sash",
+        "name": "Focus Sash",
+        "category": "Defense",
+        "price_orbs": 110,
+        "stock": 1,
+        "effect": "You survive one lethal hit with 1 HP. It breaks when used."
+      },
+      {
+        "id": "leftovers",
+        "name": "Leftovers",
+        "category": "Defense",
+        "price_orbs": 95,
+        "stock": 1,
+        "effect": "You regenerate 1 HP per second while fighting."
+      },
+      {
+        "id": "x-speed",
+        "name": "X Speed",
+        "category": "Utility",
+        "price_orbs": 55,
+        "stock": 2,
+        "effect": "Goes on your belt. Using it gives +20% speed until you leave the room."
+      },
+      {
+        "id": "quick-claw",
+        "name": "Quick Claw",
+        "category": "Utility",
+        "price_orbs": 60,
+        "stock": 1,
+        "effect": "Your stamina regenerates 25% faster."
+      },
+      {
+        "id": "ether",
+        "name": "Ether",
+        "category": "Utility",
+        "price_orbs": 50,
+        "stock": 1,
+        "effect": "+15 max stamina."
+      },
+      {
+        "id": "rare-candy",
+        "name": "Rare Candy",
+        "category": "Healing",
+        "price_orbs": 80,
+        "stock": 1,
+        "effect": "+25 max HP and restores 25 HP."
+      },
+      {
+        "id": "max-elixir",
+        "name": "Max Elixir",
+        "category": "Healing",
+        "price_orbs": 85,
+        "stock": 1,
+        "effect": "+1 berry bag capacity and gives you a berry."
+      }
+    ]
+  },
+  "controls": {
+    "keyboard_defaults": [
+      {
+        "action": "Move (Up / Down / Left / Right)",
+        "key": "W / S / A / D",
+        "code": "KeyW/KeyS/KeyA/KeyD"
+      },
+      {
+        "action": "Dodge roll",
+        "key": "Space",
+        "code": "Space"
+      },
+      {
+        "action": "Sprint (hold)",
+        "key": "Left Shift",
+        "code": "ShiftLeft"
+      },
+      {
+        "action": "Block / Perfect Parry",
+        "key": "F",
+        "code": "KeyF"
+      },
+      {
+        "action": "Light attack",
+        "key": "J",
+        "code": "KeyJ"
+      },
+      {
+        "action": "Heavy attack",
+        "key": "K",
+        "code": "KeyK"
+      },
+      {
+        "action": "Special / Ultimate",
+        "key": "E",
+        "code": "KeyE"
+      },
+      {
+        "action": "Use Sitrus Berry / belt item",
+        "key": "R",
+        "code": "KeyR"
+      },
+      {
+        "action": "Switch Light attack (2 equipped)",
+        "key": "Z",
+        "code": "KeyZ"
+      },
+      {
+        "action": "Switch Heavy attack (2 equipped)",
+        "key": "X",
+        "code": "KeyX"
+      },
+      {
+        "action": "Switch belt item",
+        "key": "C",
+        "code": "KeyC"
+      },
+      {
+        "action": "Switch active elemental type",
+        "key": "Tab",
+        "code": "Tab"
+      },
+      {
+        "action": "Lock on target",
+        "key": "Q",
+        "code": "KeyQ"
+      },
+      {
+        "action": "Pause menu",
+        "key": "Escape",
+        "code": "Escape"
+      }
+    ],
+    "gamepad_defaults": [
+      {
+        "action": "Move / Camera",
+        "button": "Left Stick / Right Stick"
+      },
+      {
+        "action": "Dodge roll / Interact",
+        "button": "A / ✕"
+      },
+      {
+        "action": "Sprint (hold)",
+        "button": "B / ○"
+      },
+      {
+        "action": "Block / Perfect Parry",
+        "button": "RB / R1"
+      },
+      {
+        "action": "Light attack",
+        "button": "X / □"
+      },
+      {
+        "action": "Heavy attack",
+        "button": "Y / △"
+      },
+      {
+        "action": "Special / Ultimate",
+        "button": "LB / L1"
+      },
+      {
+        "action": "Switch active elemental type",
+        "button": "View / Share"
+      },
+      {
+        "action": "Lock on target",
+        "button": "R3"
+      },
+      {
+        "action": "Pause menu",
+        "button": "Start / Options"
+      }
+    ],
+    "scoring": {
+      "room_cleared": 1000,
+      "perfect_parry": 25,
+      "max_parries_per_room": 15,
+      "perfect_dodge": 10,
+      "max_dodges_per_room": 25,
+      "clean_room_bonus": 150,
+      "bonus_pct_per_unlocked_factor": 5,
+      "max_rooms_counted": 2000,
+      "mimic_bonus_pct": 5,
+      "max_mimics_counted": 3,
+      "example_calc": "2 rooms + 20 perfect parries + 4 Mimics (capped at min(3, 2) = 2 → +10%) = floor((2,000 + 500) × 1.10) = 2,750 pts"
+    },
+    "fixed_evolution_key": {
+      "action": "Trigger mid-run Evolution (when bar is full)",
+      "key": "V",
+      "code": "KeyV (fixed, not remappable in Settings)"
+    }
+  }
+}
