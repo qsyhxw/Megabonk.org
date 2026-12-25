@@ -5,6 +5,18 @@
     return String(v || "").toLowerCase().trim();
   }
 
+  function setValidSelectOption(selectEl, rawVal) {
+    if (!selectEl || !rawVal) return false;
+    var target = norm(rawVal);
+    for (var i = 0; i < selectEl.options.length; i++) {
+      if (norm(selectEl.options[i].value) === target) {
+        selectEl.value = selectEl.options[i].value;
+        return true;
+      }
+    }
+    return false;
+  }
+
   function initFilterTables() {
     var sections = document.querySelectorAll("[data-filter-root]");
     sections.forEach(function (root) {
@@ -90,7 +102,7 @@
       function focusTargetById(id) {
         if (!id) return;
         var target = document.getElementById(id);
-        if (!target || target.tagName !== "TR") return;
+        if (!target || target.tagName !== "TR" || !root.contains(target)) return;
         if (target.classList.contains("is-hidden")) {
           resetAll();
         }
@@ -121,7 +133,7 @@
         btn.addEventListener("click", function () {
           var val = btn.getAttribute("data-chip-filter") || "all";
           activeSlug = "";
-          if (tierSelect) tierSelect.value = val;
+          if (tierSelect) setValidSelectOption(tierSelect, val);
           chips.forEach(function (other) {
             other.setAttribute("aria-pressed", other === btn ? "true" : "false");
           });
@@ -129,18 +141,26 @@
         });
       });
 
-      // Read URL query params (?tier=, ?role=, ?weapon=, ?hero=, ?set=)
+      // Read URL query params safely by iterating select.options (08 F4 v3.106)
       var params = new URLSearchParams(window.location.search);
       var qTier = norm(params.get("tier"));
       var qRole = norm(params.get("role"));
-      var qEntity = norm(params.get("weapon") || params.get("hero") || params.get("set") || params.get("entity"));
-      if (qTier && tierSelect) {
-        tierSelect.value = qTier;
+      var qEntity = norm(
+        params.get("weapon") ||
+        params.get("hero") ||
+        params.get("set") ||
+        params.get("pet") ||
+        params.get("combo") ||
+        params.get("entity")
+      );
+      if (qTier && tierSelect && setValidSelectOption(tierSelect, qTier)) {
         chips.forEach(function (btn) {
           btn.setAttribute("aria-pressed", norm(btn.getAttribute("data-chip-filter")) === qTier ? "true" : "false");
         });
       }
-      if (qRole && roleSelect) roleSelect.value = qRole;
+      if (qRole && roleSelect) {
+        setValidSelectOption(roleSelect, qRole);
+      }
       if (qEntity) {
         var matched = rows.some(function (r) { return r.getAttribute("data-slug") === qEntity; });
         if (matched) activeSlug = qEntity;
@@ -151,7 +171,8 @@
         var a = ev.target && ev.target.closest ? ev.target.closest("a[href^='#']") : null;
         if (!a) return;
         var hashId = (a.getAttribute("href") || "").slice(1);
-        if (document.getElementById(hashId) && document.getElementById(hashId).tagName === "TR") {
+        var el = document.getElementById(hashId);
+        if (el && el.tagName === "TR" && root.contains(el)) {
           focusTargetById(hashId);
         }
       });
@@ -250,7 +271,7 @@
         notes.push("Low boss DPS: slot Sword, Shotgun, or Sniper to break high-HP boss stages.");
       }
       if (sustainScore < 4) {
-        notes.push("Thin sustain: add Bat Gun (Life Steal), swap to Balancio/Rootsy, or mix Cursed Helmet for Dodge.");
+        notes.push("Thin sustain: add Bat Gun (Life Steal), Guardian (deflection), swap to Balancio/Rootsy, or mix Cursed Helmet for Dodge.");
       }
       if (pet.slug === "prospero") {
         notes.push("Pet effect (economy only): Prospero activates 50% in-run shop discounts at Legendary, accelerating weapon merges.");
@@ -286,6 +307,18 @@
       });
     }
 
+    function applyPreset(preset) {
+      if (!preset) return;
+      setValidSelectOption(heroSel, preset.hero);
+      setValidSelectOption(w1Sel, preset.weapons[0]);
+      setValidSelectOption(w2Sel, preset.weapons[1]);
+      setValidSelectOption(w3Sel, preset.weapons[2]);
+      setValidSelectOption(w4Sel, preset.weapons[3]);
+      setValidSelectOption(gearSel, preset.gear);
+      setValidSelectOption(petSel, preset.pet);
+      evaluate();
+    }
+
     [heroSel, w1Sel, w2Sel, w3Sel, w4Sel, gearSel, petSel].forEach(function (el) {
       if (el) el.addEventListener("change", evaluate);
     });
@@ -294,34 +327,26 @@
       btn.addEventListener("click", function () {
         var key = btn.getAttribute("data-preset");
         var preset = (db.presets || []).filter(function (p) { return p.id === key; })[0];
-        if (!preset) return;
-        heroSel.value = preset.hero;
-        w1Sel.value = preset.weapons[0];
-        w2Sel.value = preset.weapons[1];
-        w3Sel.value = preset.weapons[2];
-        w4Sel.value = preset.weapons[3];
-        gearSel.value = preset.gear;
-        petSel.value = preset.pet;
-        evaluate();
+        applyPreset(preset);
       });
     });
 
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
-        var def = db.presets[0];
-        if (!def) return;
-        heroSel.value = def.hero;
-        w1Sel.value = def.weapons[0];
-        w2Sel.value = def.weapons[1];
-        w3Sel.value = def.weapons[2];
-        w4Sel.value = def.weapons[3];
-        gearSel.value = def.gear;
-        petSel.value = def.pet;
-        evaluate();
+        applyPreset(db.presets[0]);
       });
     }
 
-    evaluate();
+    // Optional URL preset (?preset=balancio-f2p)
+    var params = new URLSearchParams(window.location.search);
+    var qPreset = norm(params.get("preset"));
+    if (qPreset) {
+      var found = (db.presets || []).filter(function (p) { return norm(p.id) === qPreset; })[0];
+      if (found) applyPreset(found);
+      else evaluate();
+    } else {
+      evaluate();
+    }
   }
 
   document.addEventListener("DOMContentLoaded", function () {

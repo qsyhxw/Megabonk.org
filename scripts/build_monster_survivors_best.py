@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = "monster-survivors-best"
 BASE = f"/{GAME}/"
 SITE = "https://megabonk.org"
-BUILD_DATE = "2026-12-24"
+BUILD_DATE = "2026-12-26"
 AD = (
     '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){'
     'return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},'
@@ -138,6 +138,11 @@ def latest_updates_list(data: dict, m: dict):
     return [
         {
             "date": data["updated"],
+            "text": f"Expanded VOODOO weapon rankings to {m['n_weapons']} weapons (added Fist, Guardian, Bow), launched the {m['n_combos']}-combo Weapon Combos Tier List, and upgraded Pets ({m['n_pets']} ranked + Dragon Egg check).",
+            "href": f"{BASE}weapon-combos-tier-list/",
+        },
+        {
+            "date": data["initial_updated"],
             "text": f"Launched Monster Survivors Best hub with Patch v{data['ios_version']} weapon tier list, 4-slot Loadout Synergy Checker, hero unlocks, 4+2 gear/pet tables, and crash fixes.",
             "href": BASE,
         },
@@ -163,6 +168,7 @@ def icon_or_badge(icon_path, monogram: str = "", alt: str = "", cls: str = "") -
 
 def compute_metrics(data: dict) -> dict:
     weapons = data["weapons"]
+    combos = data["weapon_combos"]
     heroes = data["heroes"]
     gear = data["gear_sets"]
     pets = data["pets"]
@@ -172,12 +178,19 @@ def compute_metrics(data: dict) -> dict:
     s_weapons = [w for w in weapons if w["tier"] == "S"]
     a_weapons = [w for w in weapons if w["tier"] == "A"]
     b_weapons = [w for w in weapons if w["tier"] == "B"]
+    s_combos = [c for c in combos if c["tier"] == "S"]
+    a_combos = [c for c in combos if c["tier"] == "A"]
+    b_combos = [c for c in combos if c["tier"] == "B"]
     s_heroes = [h for h in heroes if h["tier"] == "S"]
     return {
         "n_weapons": len(weapons),
         "n_s_weapons": len(s_weapons),
         "n_a_weapons": len(a_weapons),
         "n_b_weapons": len(b_weapons),
+        "n_combos": len(combos),
+        "n_s_combos": len(s_combos),
+        "n_a_combos": len(a_combos),
+        "n_b_combos": len(b_combos),
         "n_heroes": len(heroes),
         "n_s_heroes": len(s_heroes),
         "n_gear": len(gear),
@@ -186,11 +199,13 @@ def compute_metrics(data: dict) -> dict:
         "n_skills": len(skills),
         "n_fixes": len(fixes),
         "top_weapon": weapons[0]["name"] if weapons else "Plasma Beam",
+        "top_combo": combos[0]["short_name"] if combos else "Echo Endgame Quad",
         "top_hero": heroes[0]["name"] if heroes else "Echo",
         "top_gear": gear[0]["name"] if gear else "Striker Hybrid",
         "top_pet": pets[0]["name"] if pets else "Prospero",
         "ios_mb": fmt_mb(data["ios_file_size_bytes"]),
         "s_weapon_names": ", ".join(w["name"] for w in s_weapons),
+        "s_combo_names": ", ".join(c["short_name"] for c in s_combos),
         "s_hero_names": ", ".join(h["name"] for h in s_heroes),
     }
 
@@ -448,13 +463,13 @@ def build_hub(data: dict, m: dict):
         <p>First 30 minutes checklist, staggered dodging, iPhone/Android ad-freeze &amp; lag fixes, and official redeem code status.</p>
         <span class="msb-entry-cta">Fix crashes &amp; learn dodge →</span>
       </a>
-      <a class="msb-entry msb-entry-compact" href="{BASE}best-weapons/?role=crowd-clear#weapon-table">
+      <a class="msb-entry msb-entry-compact" href="{BASE}weapon-combos-tier-list/">
         <div class="msb-entry-top">
           {icon_img("/assets/monster-survivors-best/icons/shotgun.webp", alt="")}
-          <h3>Filter All {m["n_s_weapons"]} S-Tier Weapons</h3>
+          <h3>Weapon Combos Tier List ({m["n_combos"]} Ranked)</h3>
         </div>
-        <p>Jump straight into the pre-filtered crowd-clear and S-tier weapon table to match your current hero unlock.</p>
-        <span class="msb-entry-cta">Filter S-tier weapons →</span>
+        <p>Compare all {m["n_combos"]} S/A/B 4-slot weapon combos, duplicate Sword gold-merge setups, and no-Echo F2P survival pairings.</p>
+        <span class="msb-entry-cta">See weapon combos tier list →</span>
       </a>
     </div>
   </section>
@@ -490,7 +505,7 @@ def build_hub(data: dict, m: dict):
 </main>"""
 
     title = "Monster Survivors Best Guide: Weapons, Builds, Heroes & Gear"
-    desc = f"Monster Survivors best weapons ({m['n_weapons']} ranked), 4-slot build checker, hero unlock guide, 4+2 gear sets, pets, and crash fixes for Patch v{data['ios_version']}."
+    desc = f"Monster Survivors best weapons ({m['n_weapons']} ranked), {m['n_combos']} weapon combos, 4-slot build checker, heroes, {m['n_pets']} pets, and fixes (v{data['ios_version']})."
     html = shell(BASE, title, desc, main_html, f"/assets/{GAME}/promo/hero-arena-800.webp", data_format="hub", is_hub=True)
     return html, faqs
 
@@ -550,8 +565,8 @@ def build_weapons(data: dict, m: dict):
 </header>
 
 <div class="answer-box">
-  <span class="answer-kicker">Best Weapon Meta ({m["n_weapons"]} Ranked)</span>
-  <p><strong>Rankings combine community progression clears and weapon role coverage as of {escape(data["updated_label"])} (Patch v{escape(data["ios_version"])}).</strong> For late-game survival, prioritize our {m["n_s_weapons"]} S-tier picks: <strong>{escape(m["s_weapon_names"])}</strong>. Pair one screen-clear weapon (Plasma Beam or Chain Lightning) with Sword, Bat Gun for Life Steal, and Shotgun or Sniper for bosses.</p>
+  <span class="answer-kicker">VOODOO Mobile Weapon Meta ({m["n_weapons"]} Ranked)</span>
+  <p><strong>VOODOO's Monster Survivors (iOS v{escape(data["ios_version"])} / Android v{escape(data["android_version"])}) rankings as of {escape(data["updated_label"])}:</strong> For late-game survival, prioritize our {m["n_s_weapons"]} S-tier picks: <strong>{escape(m["s_weapon_names"])}</strong>. Pair one screen-clear weapon (Plasma Beam or Chain Lightning) with Sword (Energy Blade), Bat Gun for Life Steal, and Shotgun or Sniper for bosses—or jump to our <a href="{BASE}weapon-combos-tier-list/">full {m["n_combos"]}-setup Weapon Combos Tier List</a>.</p>
 </div>
 
 <div class="tier-grid" aria-label="Monster Survivors Weapon Tier List">
@@ -665,6 +680,7 @@ def build_weapons(data: dict, m: dict):
       <p><strong>Sword + Chain Lightning + Bat Gun + Water Gun (or Wand).</strong> Works smoothly on <a href="{BASE}best-heroes/#hero-balancio">Balancio</a> and <a href="{BASE}best-heroes/#hero-arcanix">Arcanix</a> while you save {fmt_int(data["echo_gem_cost"])} Gems for Echo.</p>
     </div>
   </div>
+  <p>Need duplicate Sword gold-merge setups, Guardian projectile-deflection walls, or Fist melee pairings? Compare all {m["n_combos"]} ranked setups in our <a href="{BASE}weapon-combos-tier-list/">Monster Survivors Weapon Combos Tier List ({m["n_combos"]} Ranked)</a>.</p>
 </section>
 
 <section id="upgrade-caps">
@@ -677,8 +693,215 @@ def build_weapons(data: dict, m: dict):
 </main>"""
 
     title = f"Monster Survivors Best Weapons & Tier List ({m['n_weapons']} Ranked)"
-    desc = f"Filter all {m['n_weapons']} Monster Survivors weapons by S/A/B tier and role. Includes Plasma Beam, Sword, Bat Gun, starter picks, and 4-slot combos (v{data['ios_version']})."
+    desc = f"Filter all {m['n_weapons']} VOODOO Monster Survivors weapons by S/A/B tier and role: Plasma Beam, Sword, Bat Gun, Fist, Guardian, Bow, and combos (v{data['ios_version']})."
     html = shell(f"{BASE}best-weapons/", title, desc, main_html, f"/assets/{GAME}/frames/weapons-upgrade-ui.webp", data_format="tier", has_tools=True)
+    return html, faqs
+
+
+def build_weapon_combos(data: dict, m: dict):
+    combos = data["weapon_combos"]
+    w_map = {w["slug"]: w for w in data["weapons"]}
+    by_tier = {"S": [], "A": [], "B": []}
+    for c in combos:
+        by_tier.setdefault(c["tier"], []).append(c)
+
+    sl = fmt_slots(data)
+
+    def chips_for(t):
+        return "".join(
+            f'<a class="tier-chip" href="#combo-{escape(c["slug"])}">'
+            f'{icon_img(c["lead_icon"], alt="")}<span>{escape(c["short_name"])}</span></a>'
+            for c in by_tier.get(t, [])
+        )
+
+    rows = []
+    for c in combos:
+        w_icons = "".join(
+            icon_or_badge(w_map[ws]["icon"], w_map[ws].get("monogram", ""), alt="")
+            for ws in c["weapons"] if ws in w_map
+        )
+        rows.append(
+            f'<tr id="combo-{escape(c["slug"])}" data-slug="{escape(c["slug"])}" data-name="{escape(c["short_name"])}" '
+            f'data-tier="{escape(c["tier"].lower())}" data-tier-order="{c["tier_order"]}" data-rank="{c["rank"]}" '
+            f'data-role-key="{escape(c["role_key"])}">'
+            f'<td><div class="entity-cell">{icon_img(c["lead_icon"], alt="")}<span><strong>{escape(c["short_name"])}</strong><br><small>{escape(c["name"])}</small></span></div></td>'
+            f'<td>{tier_badge(c["tier"])}</td>'
+            f'<td>{escape(c["role_label"])}</td>'
+            f'<td>{escape(c["hero_fit"])}</td>'
+            f'<td><div class="entity-cell">{w_icons}</div></td>'
+            f'<td>{escape(c["summary"])} <strong>Trade-off:</strong> {escape(fmt_unlock(c["tradeoff"], data))}</td>'
+            f'</tr>'
+        )
+    rows_html = "".join(rows)
+
+    faqs = [
+        (
+            "What is the #1 best weapon combo in Monster Survivors?",
+            "Plasma Beam + Sword (Energy Blade) + Bat Gun + Shotgun on Echo is the top late-game 4-slot weapon combo, combining piercing lane clear, melee knockback, Life Steal sustain, and boss burst."
+        ),
+        (
+            "What is the best Monster Survivors weapon combo without Echo?",
+            "Run Sword + Chain Lightning + Bat Gun + Water Gun on Balancio, Arcanix, or Miyu. Chain Lightning handles wide swarms while Sword, Bat Gun, and Water Gun lock down sustain and spacing."
+        ),
+        (
+            "Should you stack duplicate Swords to merge Gold or run 4 different weapons?",
+            "Grab duplicate Swords early whenever the shop feeds them so you can rush a Gold or Legendary Sword power spike fast, then round out your remaining slots with AoE clear (Plasma Beam or Chain Lightning) and Bat Gun Life Steal."
+        ),
+        (
+            "What weapon combo handles heavy ranged bullet waves best?",
+            "Pair Bat Gun + Sword + Guardian + Water Gun. Guardian's orbiting blades deflect incoming ranged projectiles while Bat Gun Life Steal and Water Gun pushback stabilize your dodge lanes."
+        ),
+    ]
+
+    main_html = f"""<main id="main" class="guide-main">
+<article id="guide">
+<header class="article-head">
+  <h1>Monster Survivors Weapon Combos Tier List</h1>
+  <p class="meta-line"><span class="meta-badge">Patch v{escape(data["ios_version"])}</span><span class="meta-date">Megabonk.org · Updated {escape(data["updated"])} · {m["n_combos"]} Ranked 4-Slot Combos</span></p>
+</header>
+
+<div class="answer-box">
+  <span class="answer-kicker">Best 4-Slot Weapon Combos ({m["n_combos"]} Ranked)</span>
+  <p><strong>VOODOO's Monster Survivors (iOS v{escape(data["ios_version"])} / Android v{escape(data["android_version"])}) rankings as of {escape(data["updated_label"])}:</strong> Our {m["n_s_combos"]} S-tier weapon combos are <strong>{escape(m["s_combo_names"])}</strong>. Every winning 4-slot loadout balances screen clear, melee knockback or boss burst, and Life Steal recovery once all slots open (Lvl {escape(sl["all_slash"])} in parkour captures).</p>
+</div>
+
+<div class="tier-grid" aria-label="Monster Survivors Weapon Combos Tier List">
+  <div class="tier-row tier-s">
+    <div class="tier-label">S<small>Top Meta</small></div>
+    <div class="tier-chips">{chips_for("S")}</div>
+  </div>
+  <div class="tier-row tier-a">
+    <div class="tier-label">A<small>Strong</small></div>
+    <div class="tier-chips">{chips_for("A")}</div>
+  </div>
+  <div class="tier-row tier-b">
+    <div class="tier-label">B<small>Starter</small></div>
+    <div class="tier-chips">{chips_for("B")}</div>
+  </div>
+</div>
+
+<section id="combo-table" data-filter-root data-noun="weapon combos">
+  <h2>All {m["n_combos"]} Weapon Combos Ranked &amp; Filterable Table</h2>
+  <nav class="toc-bar" aria-label="Page sections">
+    <a href="#combo-table">All {m["n_combos"]} Combos</a>
+    <a href="#merge-vs-mix">Gold Merge vs 4 Unique</a>
+    <a href="#combo-by-goal">Best by Goal</a>
+    <a href="#combo-tips">Synergy Rules</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="tool-panel">
+    <div class="chip-row" role="group" aria-label="Filter weapon combos by tier">
+      <button type="button" class="chip-btn" data-chip-filter="all" aria-pressed="true">All ({m["n_combos"]})</button>
+      <button type="button" class="chip-btn" data-chip-filter="s" aria-pressed="false">S-Tier ({m["n_s_combos"]})</button>
+      <button type="button" class="chip-btn" data-chip-filter="a" aria-pressed="false">A-Tier ({m["n_a_combos"]})</button>
+      <button type="button" class="chip-btn" data-chip-filter="b" aria-pressed="false">B-Tier ({m["n_b_combos"]})</button>
+    </div>
+    <div class="filter-bar">
+      <div class="filter-field">
+        <label for="cf-search">Search weapon or hero</label>
+        <input id="cf-search" type="search" data-filter="search" placeholder="e.g. Sword, Echo, Bat Gun, Guardian...">
+      </div>
+      <div class="filter-field">
+        <label for="cf-tier">Tier</label>
+        <select id="cf-tier" data-filter="tier">
+          <option value="all">All Tiers</option>
+          <option value="s">S-Tier</option>
+          <option value="a">A-Tier</option>
+          <option value="b">B-Tier</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="cf-role">Combo Focus</label>
+        <select id="cf-role" data-filter="role">
+          <option value="all">All Playstyles</option>
+          <option value="endgame-clear">Late-Game Clear</option>
+          <option value="f2p-sustain">F2P / Sustain</option>
+          <option value="boss-burst">Boss Burst</option>
+          <option value="early-game">Early Starter</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="cf-sort">Sort by</label>
+        <select id="cf-sort" data-filter="sort">
+          <option value="rank">Meta Rank</option>
+          <option value="tier">Tier (S → B)</option>
+          <option value="name">Name (A → Z)</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-ghost" data-filter="reset">Reset</button>
+    </div>
+    <p class="status-line" data-role="status" aria-live="polite">Showing {m["n_combos"]} of {m["n_combos"]} weapon combos</p>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table" data-filter-table>
+      <thead>
+        <tr><th>Weapon Combo</th><th>Tier</th><th>Focus</th><th>Best Hero</th><th>Core Slots</th><th>Why It Wins &amp; Trade-off</th></tr>
+      </thead>
+      <tbody>
+        {rows_html}
+        <tr class="empty-row is-hidden"><td colspan="6">No weapon combos match those filters. Clear search or click Reset.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="merge-vs-mix">
+  <h2>Duplicate Weapon Gold Merging vs 4 Unique Weapons</h2>
+  {shot_fig(f"/assets/{GAME}/frames/combat-4-slots-hud.webp", "Monster Survivors 4-slot weapon HUD showing four active weapon icons during a high-density wave")}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Strategy</th><th>Example 4-Slot Lineup</th><th>When to Pick It</th><th>Main Risk</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Duplicate Core Merge (Pure Melt)</strong></td><td>2x–3x Sword (merge to Gold/Legendary) + Plasma Beam or Wand</td><td>Shop offers multiple Swords early; rushing Gold Sword spikes wave and boss DPS immediately.</td><td>Lower utility coverage if you skip Bat Gun sustain too long.</td></tr>
+        <tr><td><strong>4-Unique-Role Coverage</strong></td><td>Plasma Beam (or Chain Lightning) + Sword + Bat Gun + Shotgun</td><td>Standard late-game chapters (50+ / World 75+) with mixed swarms, ranged orbs, and timed bosses.</td><td>Slower single-weapon Gold merge if shop rolls spread thin.</td></tr>
+        <tr><td><strong>Projectile-Control Hybrid</strong></td><td>Bat Gun + Sword + Guardian + Water Gun (or Bow)</td><td>Ranged-heavy arenas where bullet density kills glass-cannon setups before bosses spawn.</td><td>Requires Crit/Attack Speed upgrades on Sword to clear boss timers.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="combo-by-goal">
+  <h2>Pick Your Combo by Stage &amp; Hero Unlock</h2>
+  <div class="card-grid">
+    <div class="info-card">
+      <h3>{icon_img("/assets/monster-survivors-best/icons/plasma-beam.webp", alt="")}Have Echo Unlocked?</h3>
+      <p>Lock in <strong>Echo Endgame Quad</strong> (Plasma Beam + Sword + Bat Gun + Shotgun) and test gear swaps in the <a href="{BASE}best-builds/?preset=echo-endgame#loadout-checker">Echo Loadout Checker preset</a>.</p>
+    </div>
+    <div class="info-card">
+      <h3>{icon_img("/assets/monster-survivors-best/icons/sword.webp", alt="")}Playing F2P Before Echo?</h3>
+      <p>Run <strong>F2P Sustain &amp; Clear</strong> (Sword + Chain Lightning + Bat Gun + Water Gun) on Balancio or Arcanix—load the <a href="{BASE}best-builds/?preset=balancio-f2p#loadout-checker">Balancio F2P Checker preset</a>.</p>
+    </div>
+    <div class="info-card">
+      <h3>{icon_img("/assets/monster-survivors-best/icons/sniper.webp", alt="")}Stuck on a Boss Timer?</h3>
+      <p>Switch to <strong>Dual Boss Melter</strong> (Sword + Sniper + Shotgun + Chain Lightning) with <a href="{BASE}best-builds/?preset=miyu-boss-hunter#loadout-checker">Miyu Boss Hunter preset</a> and 4pc Striker gear.</p>
+    </div>
+    <div class="info-card">
+      <h3>{icon_img("/assets/monster-survivors-best/icons/crossbow.webp", alt="")}Need Single-Weapon Ranks?</h3>
+      <p>Check individual unlocks, augments, and all {m["n_weapons"]} weapon roles in our <a href="{BASE}best-weapons/">VOODOO Weapons Tier List ({m["n_weapons"]} Ranked)</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="combo-tips">
+  <h2>4 Rules to Make Any Weapon Combo Scale Past Wave 50</h2>
+  <ol class="step-list">
+    <li><strong>Always Pair AoE + Boss Burst:</strong> Never fill all four slots with pure crowd-clear picks (Plasma Beam, Chain Lightning, Wand, Shuriken); keep Sword, Shotgun, or Sniper for bosses.</li>
+    <li><strong>Prioritize Attack Speed &amp; Range Lv 3:</strong> Faster fire rate multiplies both damage and Bat Gun Life Steal ticks, while hitting Range Level 3 unlocks key long-range crit uptime.</li>
+    <li><strong>Merge Core Weapons Early:</strong> Combining duplicate Swords or Fists to Gold/Legendary outscales holding four unmerged Level 1 weapons.</li>
+    <li><strong>Match Your 4+2 Gear &amp; Pet:</strong> Pair aggressive combos with <a href="{BASE}best-gear-and-pets/">4-piece Striker + Cursed Helmet and Prospero</a> so 50% Legendary shop discounts accelerate mid-run weapon merges.</li>
+  </ol>
+</section>
+
+{faq_block(faqs)}
+</article>
+</main>"""
+
+    title = f"Monster Survivors Weapon Combos Tier List ({m['n_combos']} Ranked)"
+    desc = f"Rank all {m['n_combos']} Monster Survivors 4-slot weapon combos for Patch v{data['ios_version']}: Echo Plasma Beam, F2P Bat Gun sustain, Gold Sword merging, and boss setups."
+    html = shell(f"{BASE}weapon-combos-tier-list/", title, desc, main_html, f"/assets/{GAME}/frames/combat-4-slots-hud.webp", data_format="tier", has_tools=True)
     return html, faqs
 
 
@@ -719,6 +942,11 @@ def build_builds(data: dict, m: dict):
         f'<td>{escape(s["role"])}</td>'
         f'</tr>'
         for s in data["skill_cards"]
+    )
+
+    stat_rows = "".join(
+        f'<tr><td><strong>#{st["rank"]} {escape(st["stat"])}</strong></td><td>{escape(st["target"])}</td><td>{escape(st["why"].replace("{SLOTS_LATER}", sl["later_slash"]))}</td></tr>'
+        for st in data["stat_priorities"]
     )
 
     sub_rows = "".join(
@@ -774,7 +1002,7 @@ def build_builds(data: dict, m: dict):
   <nav class="toc-bar" aria-label="Page sections">
     <a href="#all-builds">All {m["n_builds"]} Builds</a>
     <a href="#loadout-checker">4-Slot Synergy Checker</a>
-    <a href="#slot-pacing">Wave &amp; Slot Pacing</a>
+    <a href="#slot-pacing">Wave &amp; Stat Order</a>
     <a href="#skill-cards">Skill Cards ({m["n_skills"]})</a>
     <a href="#alternatives">Substitutions</a>
     <a href="#faq">FAQ</a>
@@ -826,6 +1054,14 @@ def build_builds(data: dict, m: dict):
     <li><strong>Boss Phases (e.g., Burnt Baron):</strong> Keep moving in staggered arcs outside fire rings while Shotgun, Sniper, or Legendary Sword burns down the boss bar.</li>
   </ol>
   {shot_fig(f"/assets/{GAME}/frames/combat-4-slots-hud.webp", "Monster Survivors official combat preview showing four equipped weapon icons at the top HUD during a Level 7 horde wave")}
+  <h3>In-Run Stat Priority (Level 50+ / World 75+)</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Priority Stat</th><th>Target Window</th><th>Why It Matters</th></tr></thead>
+      <tbody>{stat_rows}</tbody>
+    </table>
+  </div>
+  <p>Looking strictly for 4-weapon pairings (including duplicate Sword merges and Guardian deflection)? See our <a href="{BASE}weapon-combos-tier-list/">Weapon Combos Tier List ({m["n_combos"]} Ranked)</a>.</p>
 </section>
 
 <section id="skill-cards">
@@ -926,8 +1162,8 @@ def build_heroes(data: dict, m: dict):
 </header>
 
 <div class="answer-box">
-  <span class="answer-kicker">Best Hero Verdict ({m["n_heroes"]} Heroes Ranked)</span>
-  <p><strong>Community-reported rankings as of {escape(data["updated_label"])} (Patch v{escape(data["ios_version"])}):</strong> <strong>Echo</strong> is #1 overall for late-game clears thanks to exclusive Plasma Beam access, while <strong>Balancio</strong> is #1 for early F2P progression through speed-to-damage scaling. Save {fmt_int(data["echo_gem_cost"])} Gems or Summon Shards for Echo first.</p>
+  <span class="answer-kicker">Best Hero &amp; Character Verdict ({m["n_heroes"]} Ranked)</span>
+  <p><strong>VOODOO Monster Survivors heroes &amp; characters tier list as of {escape(data["updated_label"])} (Patch v{escape(data["ios_version"])}):</strong> <strong>Echo</strong> is #1 overall for late-game clears thanks to exclusive Plasma Beam access, while <strong>Balancio</strong> is #1 for early F2P progression through speed-to-damage scaling. Save {fmt_int(data["echo_gem_cost"])} Gems, Blue Crowns, or Summon Shards for Echo first.</p>
 </div>
 
 <div class="tier-grid" aria-label="Monster Survivors Hero Tier List">
@@ -987,8 +1223,8 @@ def build_heroes(data: dict, m: dict):
   <ol class="step-list">
     <li><strong>Start with Balancio or Arcanix:</strong> Push opening chapters cleanly using <a href="{BASE}best-weapons/#weapon-sword">Sword</a> and <a href="{BASE}best-weapons/#weapon-chain-lightning">Chain Lightning</a> without spending Gems on random shop refreshes.</li>
     <li><strong>Save {fmt_int(data["echo_gem_cost"])} Gems for Echo First:</strong> Echo unlocks the exclusive <a href="{BASE}best-weapons/#weapon-plasma-beam">Plasma Beam</a> and Overdrive speed scaling, creating the biggest single power jump on an account.</li>
-    <li><strong>Use 5x Multi-Pulls for Shards:</strong> If unlocking via Summons, save currencies for 5x multi-pulls rather than single rolls, and collect Battlepass and event Gems steadily.</li>
-    <li><strong>Why Passives Beat Base Stats at Level 40:</strong> Maxed Legendary heroes converge to similar base HP and ATK numbers, so late-game chapters are decided by Echo's Plasma Beam, Balancio's speed-to-damage loop, and your <a href="{BASE}best-gear-and-pets/">4+2 gear set</a>.</li>
+    <li><strong>Use 5x Multi-Pulls &amp; Blue Crowns for Shards:</strong> If unlocking via Summons, save currencies for 5x multi-pulls rather than single rolls, and collect Gems plus <strong>Blue Crowns</strong> from Journey milestones, Battlepass tracks, and seasonal events to unlock Miyu and Rootsy F2P.</li>
+    <li><strong>Why Passives Beat Base Stats at Level 40:</strong> Maxed Legendary characters converge to similar base HP and ATK scaling (for example, maxed Echo and Arcanix share the same Legendary scaling framework), so late-game chapters are decided by Echo's Plasma Beam, Balancio's speed-to-damage loop, your <a href="{BASE}weapon-combos-tier-list/">4-slot weapon combo</a>, and your <a href="{BASE}best-gear-and-pets/">4+2 gear set</a>.</li>
   </ol>
 </section>
 
@@ -1002,7 +1238,7 @@ def build_heroes(data: dict, m: dict):
 </main>"""
 
     title = f"Monster Survivors Best Heroes & Unlocks ({m['n_heroes']} Ranked)"
-    desc = f"Rank all {m['n_heroes']} Monster Survivors heroes (Echo, Balancio, Arcanix, Miyu, Rootsy), learn the {fmt_int(data['echo_gem_cost'])}-gem unlock order, and pair top hero perks (v{data['ios_version']})."
+    desc = f"Monster Survivors heroes & characters tier list ({m['n_heroes']} ranked): Echo, Balancio, Arcanix, Miyu, and Rootsy perks, {fmt_int(data['echo_gem_cost'])}-gem unlock order (v{data['ios_version']})."
     html = shell(f"{BASE}best-heroes/", title, desc, main_html, f"/assets/{GAME}/frames/hero-gear-6slots.webp", data_format="tier", has_tools=True)
     return html, faqs
 
@@ -1020,6 +1256,17 @@ def build_gear_pets(data: dict, m: dict):
         f'</tr>'
         for g in data["gear_sets"]
     )
+
+    pet_by_tier = {"S": [], "A": [], "B": []}
+    for p in data["pets"]:
+        pet_by_tier.setdefault(p["tier"], []).append(p)
+
+    def pet_chips(t):
+        return "".join(
+            f'<a class="tier-chip" href="#pet-{escape(p["slug"])}">'
+            f'{icon_or_badge(p["icon"], p.get("monogram", ""), alt="")}<span>{escape(p["name"].split(" (")[0])}</span></a>'
+            for p in pet_by_tier.get(t, [])
+        )
 
     pet_rows = "".join(
         f'<tr id="pet-{escape(p["slug"])}" data-slug="{escape(p["slug"])}" data-name="{escape(p["name"])}" '
@@ -1041,7 +1288,11 @@ def build_gear_pets(data: dict, m: dict):
         ),
         (
             "What is the best pet in Monster Survivors?",
-            "Prospero (the Clover pet) is S-tier for clearing hard stages because its Legendary perk gives a 50% discount on a random in-run shop item. Swap to Shimmerling (A-tier) when grinding gold for permanent upgrades."
+            "Prospero (the Clover pet) is S-tier for clearing hard stages because its Legendary perk gives a 50% discount on a random in-run shop item. Swap to Shimmerling (A-tier) when grinding gold for permanent upgrades; combat pets like Chillwhisper, Explosis, and Boingwisp fall off in late waves."
+        ),
+        (
+            "Is the Dragon Egg a permanent pet slot item in Monster Survivors?",
+            "No. The Dragon Egg appears as a Season Pass milestone or an in-run legendary shop item on later waves and requires a roughly 180-second mid-run hatch countdown. Its hatched companion deals minimal late-game damage, so keep Prospero in your permanent pet slot and save shop coins for weapon merges."
         ),
         (
             "How do you get Gilded Cores past weapon Level 30?",
@@ -1069,7 +1320,8 @@ def build_gear_pets(data: dict, m: dict):
   <h2>All {m["n_gear"]} Gear Sets &amp; 4+2 Hybrid Database</h2>
   <nav class="toc-bar" aria-label="Page sections">
     <a href="#gear-table">Gear Sets ({m["n_gear"]})</a>
-    <a href="#pet-table">Pet Tier List ({m["n_pets"]})</a>
+    <a href="#pet-table">Pets Tier List ({m["n_pets"]})</a>
+    <a href="#dragon-egg">Dragon Egg Check</a>
     <a href="#gilded-cores">Gilded Cores &amp; Merging</a>
     <a href="#pandora-box">Pandora's Box Verdict</a>
     <a href="#faq">FAQ</a>
@@ -1118,18 +1370,64 @@ def build_gear_pets(data: dict, m: dict):
 </section>
 
 <section id="pet-table" data-filter-root data-noun="pets">
-  <h2>All {m["n_pets"]} Pets Ranked (Progression vs Farming)</h2>
+  <h2>Monster Survivors Pets Tier List ({m["n_pets"]} Pets Ranked)</h2>
+  <p>Utility and economy pets dominate late-game progression because pet combat damage scales poorly next to evolved 4-slot weapons. Merge matching duplicate pets of the same rarity toward Epic and Legendary tiers, prioritizing <strong>Prospero</strong> first.</p>
+  <div class="tier-grid" aria-label="Monster Survivors Pets Tier List">
+    <div class="tier-row tier-s"><div class="tier-label">S<small>Meta Push</small></div><div class="tier-chips">{pet_chips("S")}</div></div>
+    <div class="tier-row tier-a"><div class="tier-label">A<small>Farming</small></div><div class="tier-chips">{pet_chips("A")}</div></div>
+    <div class="tier-row tier-b"><div class="tier-label">B<small>Early Only</small></div><div class="tier-chips">{pet_chips("B")}</div></div>
+  </div>
   {shot_fig(f"/assets/{GAME}/frames/hero-gear-6slots.webp", "Monster Survivors 6-slot hero equipment layout showing helmet, armor, boots, gloves, ring, amulet, and active companion pet")}
+  <div class="tool-panel">
+    <div class="filter-bar">
+      <div class="filter-field">
+        <label for="pf-search">Search pet or perk</label>
+        <input id="pf-search" type="search" data-filter="search" placeholder="e.g. Prospero, Luck, Coin, Freeze...">
+      </div>
+      <div class="filter-field">
+        <label for="pf-tier">Tier</label>
+        <select id="pf-tier" data-filter="tier">
+          <option value="all">All Tiers</option>
+          <option value="s">S-Tier</option>
+          <option value="a">A-Tier</option>
+          <option value="b">B-Tier</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="pf-role">Category</label>
+        <select id="pf-role" data-filter="role">
+          <option value="all">All Categories</option>
+          <option value="progression">Progression / Luck</option>
+          <option value="farming">Gold Farming</option>
+          <option value="combat">Combat / CC</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="pf-sort">Sort by</label>
+        <select id="pf-sort" data-filter="sort">
+          <option value="rank">Meta Rank</option>
+          <option value="name">Name (A → Z)</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-ghost" data-filter="reset">Reset</button>
+    </div>
+    <p class="status-line" data-role="status" aria-live="polite">Showing {m["n_pets"]} of {m["n_pets"]} pets</p>
+  </div>
   <div class="table-wrap">
     <table class="data-table" data-filter-table>
       <thead><tr><th>Pet</th><th>Tier</th><th>Category</th><th>Key Passive / Legendary Perk</th><th>Best Use Case</th></tr></thead>
       <tbody>
         {pet_rows}
-        <tr class="empty-row is-hidden"><td colspan="5">No pets match that filter.</td></tr>
+        <tr class="empty-row is-hidden"><td colspan="5">No pets match that filter. Click Reset to show all {m["n_pets"]} pets.</td></tr>
       </tbody>
     </table>
   </div>
-  <p><strong>Pro Tip for Prospero:</strong> Lock a high-value weapon merge in the in-run shop at the end of a wave so Prospero's 50% Legendary discount can roll onto your next purchase.</p>
+  <p><strong>Pro Tip for Prospero:</strong> Lock a high-value weapon merge in the in-run shop at the end of a wave so Prospero's 50% Legendary discount can roll onto your next purchase—crucial when chasing <a href="{BASE}weapon-combos-tier-list/">top S-tier weapon combos</a>.</p>
+</section>
+
+<section id="dragon-egg">
+  <h2>Dragon Egg: Permanent Pet or In-Run Shop Item?</h2>
+  <p>Many players mistake the <strong>Dragon Egg</strong> for a permanent companion slot upgrade. In VOODOO's Monster Survivors, the Dragon Egg is obtained via Season Pass milestones or bought during later/odd-numbered waves in the in-run shop, where it counts down roughly <strong>180 seconds</strong> before hatching into a temporary run helper. Because it hatches slowly and deals minimal late-wave damage compared to upgraded weapons, treat Dragon Egg as a low-priority novelty rather than a replacement for Prospero or Shimmerling.</p>
 </section>
 
 <section id="gilded-cores">
@@ -1147,7 +1445,7 @@ def build_gear_pets(data: dict, m: dict):
 </main>"""
 
     title = f"Monster Survivors Best Gear Sets & Pets ({m['n_gear']} Sets)"
-    desc = f"Compare all {m['n_gear']} Monster Survivors gear sets (Striker, Cursed, Seeker, Guardian) and {m['n_pets']} pets (Prospero, Shimmerling), plus Level 30+ Gilded Core priority."
+    desc = f"Compare all {m['n_gear']} Monster Survivors gear sets (Striker, Cursed, Seeker, Guardian), full {m['n_pets']}-pet tier list (Prospero, Shimmerling, Boingwisp), and Dragon Egg."
     html = shell(f"{BASE}best-gear-and-pets/", title, desc, main_html, f"/assets/{GAME}/frames/hero-gear-6slots.webp", data_format="database", has_tools=True)
     return html, faqs
 
@@ -1178,7 +1476,7 @@ def build_tips_fixes(data: dict, m: dict):
 <article id="guide">
 <header class="article-head">
   <h1>Monster Survivors Beginner Tips, Dodge Guide &amp; Crash Fixes</h1>
-  <p class="meta-line"><span class="meta-badge">Patch v{escape(data["ios_version"])}</span><span class="meta-date">Megabonk.org · Updated {escape(data["updated"])} · First 30 Min + {m["n_fixes"]} Crash Fixes</span></p>
+  <p class="meta-line"><span class="meta-badge">Patch v{escape(data["ios_version"])}</span><span class="meta-date">Megabonk.org · Updated {escape(data["initial_updated"])} · First 30 Min + {m["n_fixes"]} Crash Fixes</span></p>
 </header>
 
 <div class="answer-box">
@@ -1256,13 +1554,13 @@ def build_about(data: dict, m: dict, email: str):
   <h2>How Information Is Checked</h2>
   <ul>
     <li><strong>Official Storefronts ({escape(data["updated"])}):</strong> Current app versions (iOS v{escape(data["ios_version"])} released {escape(data["ios_release_date"])}, {escape(m["ios_mb"])}, {fmt_int(data["ios_ratings_count"])} US ratings at {data["ios_rating_score"]:.2f}/5; Android v{escape(data["android_version"])} updated {escape(data["android_release_date"])}, {escape(data["android_reviews_label"])} reviews at {data["android_rating_score"]:.1f}/5) and UI captures are verified directly from the Apple iTunes API and Google Play.</li>
-    <li><strong>Structured Meta Tables:</strong> Rankings covering {m["n_weapons"]} weapons, {m["n_heroes"]} heroes, {m["n_builds"]} builds, {m["n_gear"]} gear layouts, {m["n_pets"]} pets, {m["n_skills"]} skill cards, and {m["n_fixes"]} crash fixes synthesize recurring player progression reports and official UI mechanics.</li>
+    <li><strong>Structured Meta Tables:</strong> Rankings covering {m["n_weapons"]} weapons, {m["n_combos"]} weapon combos, {m["n_heroes"]} heroes, {m["n_builds"]} builds, {m["n_gear"]} gear layouts, {m["n_pets"]} pets, {m["n_skills"]} skill cards, and {m["n_fixes"]} crash fixes synthesize recurring player progression reports and official UI mechanics.</li>
     <li><strong>Version Clarity:</strong> All pages focus on VOODOO / Rivvy Games' iOS and Android mobile app. QubicGames publishes official VOODOO-licensed console ports for Nintendo Switch and PlayStation with separate patch cadence and trophies, while <em>Monster Survivors: Hunting Wilds</em> (Kanuni Games) is an unrelated console title.</li>
   </ul>
 </section>
 <section>
   <h2>Section Coverage &amp; Corrections</h2>
-  <p>Explore our <a href="{BASE}best-weapons/">Weapon Tier List ({m["n_weapons"]})</a>, <a href="{BASE}best-builds/">Builds &amp; 4-Slot Checker ({m["n_builds"]})</a>, <a href="{BASE}best-heroes/">Heroes Guide ({m["n_heroes"]})</a>, <a href="{BASE}best-gear-and-pets/">Gear Sets &amp; Pets</a>, and <a href="{BASE}beginner-tips-and-fixes/">Beginner Tips &amp; Crash Fixes</a>. Send corrections via our <a href="{BASE}contact/">Contact page</a> or email <a href="mailto:{escape(email, quote=True)}">{escape(email)}</a>.</p>
+  <p>Explore our <a href="{BASE}best-weapons/">Weapon Tier List ({m["n_weapons"]})</a>, <a href="{BASE}weapon-combos-tier-list/">Weapon Combos Tier List ({m["n_combos"]})</a>, <a href="{BASE}best-builds/">Builds &amp; 4-Slot Checker ({m["n_builds"]})</a>, <a href="{BASE}best-heroes/">Heroes Guide ({m["n_heroes"]})</a>, <a href="{BASE}best-gear-and-pets/">Gear Sets &amp; Pets ({m["n_pets"]})</a>, and <a href="{BASE}beginner-tips-and-fixes/">Beginner Tips &amp; Crash Fixes</a>. Send corrections via our <a href="{BASE}contact/">Contact page</a> or email <a href="mailto:{escape(email, quote=True)}">{escape(email)}</a>.</p>
 </section>
 </main>"""
     return shell(
@@ -1280,7 +1578,7 @@ def build_contact(data: dict, email: str):
     main_html = f"""<main id="main" class="guide-main prose-narrow">
 <header class="article-head">
   <h1>Contact &amp; Corrections — Monster Survivors Best</h1>
-  <p class="meta-line"><span class="meta-badge">Editorial Corrections</span><span class="meta-date">Megabonk.org · Updated {escape(data["updated"])}</span></p>
+  <p class="meta-line"><span class="meta-badge">Editorial Corrections</span><span class="meta-date">Megabonk.org · Updated {escape(data["initial_updated"])}</span></p>
 </header>
 <section>
   <h2>Report Patch Changes or Data Updates</h2>
@@ -1319,7 +1617,8 @@ def build_404(data: dict, m: dict):
 <h2>Active Monster Survivors Best Guides</h2>
 <div class="card-grid">
   <div class="info-card"><h3><a href="{BASE}">Monster Survivors Best Hub</a></h3><p>Overview, top meta snapshot, and latest patch updates.</p></div>
-  <div class="info-card"><h3><a href="{BASE}best-weapons/">Best Weapons ({m["n_weapons"]} Ranked)</a></h3><p>Filter S/A/B tier weapons and 4-slot weapon combos.</p></div>
+  <div class="info-card"><h3><a href="{BASE}best-weapons/">Best Weapons ({m["n_weapons"]} Ranked)</a></h3><p>Filter S/A/B tier weapons and check VOODOO mobile roles.</p></div>
+  <div class="info-card"><h3><a href="{BASE}weapon-combos-tier-list/">Weapon Combos ({m["n_combos"]} Ranked)</a></h3><p>Compare 4-slot S/A/B weapon pairings and Gold Sword merges.</p></div>
   <div class="info-card"><h3><a href="{BASE}best-builds/">Best Builds ({m["n_builds"]} Setups)</a></h3><p>Copy meta builds or test synergies in the 4-slot checker.</p></div>
   <div class="info-card"><h3><a href="{BASE}best-heroes/">Best Heroes ({m["n_heroes"]} Ranked)</a></h3><p>Compare Echo, Balancio, Arcanix, Miyu, and Rootsy unlocks.</p></div>
 </div>
@@ -1337,6 +1636,7 @@ def build_404(data: dict, m: dict):
 
 def build_manifest_dict(data: dict, m: dict) -> dict:
     upd = data["updated"]
+    init_upd = data.get("initial_updated", upd)
     return {
         "_note": "Monster Survivors Best game-section page manifest (SOP v3.24-v3.85). Derived from data/monster-survivors-best-data.json and synced via scripts/register_page.py.",
         "game": GAME,
@@ -1360,7 +1660,7 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
             "beginner-tips-and-fixes",
         ],
         "footer": {
-            "tagline": f"Patch v{data['ios_version']} weapon tier list, 4-slot build checker, hero unlocks, 4+2 gear sets, pets, and crash fixes for VOODOO's Monster Survivors.",
+            "tagline": f"Patch v{data['ios_version']} weapon tier list, {m['n_combos']} weapon combos, 4-slot build checker, hero unlocks, 4+2 gear sets, pets, and crash fixes for VOODOO's Monster Survivors.",
             "disclaimer": "Unofficial fan guide by Megabonk.org. Not affiliated with VOODOO or Rivvy Games.",
             "version": f"iOS v{data['ios_version']} · Android v{data['android_version']}",
             "columns": [
@@ -1369,6 +1669,7 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
                     "sections": [],
                     "links": [
                         {"label": f"Best Weapons Tier List ({m['n_weapons']} Ranked)", "href": f"{BASE}best-weapons/"},
+                        {"label": f"Weapon Combos Tier List ({m['n_combos']} Ranked)", "href": f"{BASE}weapon-combos-tier-list/"},
                         {"label": f"Best Builds & Loadout Checker ({m['n_builds']})", "href": f"{BASE}best-builds/"},
                         {"label": f"Best Heroes & Unlocks ({m['n_heroes']} Ranked)", "href": f"{BASE}best-heroes/"},
                         {"label": f"Best Gear Sets ({m['n_gear']}) & Pets ({m['n_pets']})", "href": f"{BASE}best-gear-and-pets/"},
@@ -1381,6 +1682,7 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
                         {"label": "Beginner Tips & Dodge Guide", "href": f"{BASE}beginner-tips-and-fixes/"},
                         {"label": f"iPhone & Android Crash Fixes ({m['n_fixes']})", "href": f"{BASE}beginner-tips-and-fixes/#crash-fixes"},
                         {"label": "Level 30+ Gilded Cores Priority", "href": f"{BASE}best-gear-and-pets/#gilded-cores"},
+                        {"label": "Dragon Egg vs Permanent Pets", "href": f"{BASE}best-gear-and-pets/#dragon-egg"},
                         {"label": "Redeem Codes Truth Check", "href": f"{BASE}beginner-tips-and-fixes/#codes-status"},
                     ],
                 },
@@ -1398,20 +1700,21 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
         },
         "pages": [
             {"slug": "", "title": "Monster Survivors Best Guide & Meta Hub", "section": "home", "updated": upd},
-            {"slug": "best-weapons", "title": f"Best Weapons & Tier List ({m['n_weapons']} Ranked)", "section": "weapons", "footer": True, "updated": upd, "related": ["best-builds", "best-heroes", "best-gear-and-pets"]},
-            {"slug": "best-builds", "title": f"Best Builds & 4-Slot Checker ({m['n_builds']} Setups)", "section": "builds", "footer": True, "updated": upd, "related": ["best-weapons", "best-heroes", "best-gear-and-pets"]},
-            {"slug": "best-heroes", "title": f"Best Heroes & Unlock Guide ({m['n_heroes']} Ranked)", "section": "heroes", "footer": True, "updated": upd, "related": ["best-builds", "best-weapons", "beginner-tips-and-fixes"]},
-            {"slug": "best-gear-and-pets", "title": f"Best Gear Sets ({m['n_gear']}) & Pets ({m['n_pets']})", "section": "gear", "footer": True, "updated": upd, "related": ["best-builds", "best-weapons", "beginner-tips-and-fixes"]},
-            {"slug": "beginner-tips-and-fixes", "title": "Beginner Tips, Dodge & Crash Fixes", "section": "tips", "footer": True, "updated": upd, "related": ["best-weapons", "best-builds", "best-heroes"]},
+            {"slug": "best-weapons", "title": f"Best Weapons & Tier List ({m['n_weapons']} Ranked)", "section": "weapons", "footer": True, "updated": upd, "related": ["weapon-combos-tier-list", "best-builds", "best-heroes", "best-gear-and-pets"]},
+            {"slug": "weapon-combos-tier-list", "title": f"Weapon Combos Tier List ({m['n_combos']} Ranked)", "section": "weapons", "footer": True, "updated": upd, "related": ["best-weapons", "best-builds", "best-heroes", "best-gear-and-pets"]},
+            {"slug": "best-builds", "title": f"Best Builds & 4-Slot Checker ({m['n_builds']} Setups)", "section": "builds", "footer": True, "updated": upd, "related": ["weapon-combos-tier-list", "best-weapons", "best-heroes", "best-gear-and-pets"]},
+            {"slug": "best-heroes", "title": f"Best Heroes & Unlock Guide ({m['n_heroes']} Ranked)", "section": "heroes", "footer": True, "updated": upd, "related": ["weapon-combos-tier-list", "best-builds", "best-weapons", "beginner-tips-and-fixes"]},
+            {"slug": "best-gear-and-pets", "title": f"Best Gear Sets ({m['n_gear']}) & Pets ({m['n_pets']})", "section": "gear", "footer": True, "updated": upd, "related": ["weapon-combos-tier-list", "best-builds", "best-weapons", "beginner-tips-and-fixes"]},
+            {"slug": "beginner-tips-and-fixes", "title": "Beginner Tips, Dodge & Crash Fixes", "section": "tips", "footer": True, "updated": init_upd, "related": ["best-weapons", "weapon-combos-tier-list", "best-builds", "best-heroes"]},
             {"slug": "about", "title": "About Monster Survivors Best Guide", "section": "about", "plain": True, "updated": upd},
-            {"slug": "contact", "title": "Contact & Corrections — Monster Survivors Best", "section": "about", "plain": True, "updated": upd},
+            {"slug": "contact", "title": "Contact & Corrections — Monster Survivors Best", "section": "about", "plain": True, "updated": init_upd},
         ],
     }
 
 
 def discovery_summary(data: dict, m: dict) -> str:
     return (
-        f"Patch v{data['ios_version']} rankings for {m['n_weapons']} weapons, {m['n_heroes']} heroes, "
+        f"Patch v{data['ios_version']} rankings for {m['n_weapons']} weapons, {m['n_combos']} weapon combos, {m['n_heroes']} heroes, "
         f"{m['n_builds']} 4-slot builds with synergy checker, {m['n_gear']} gear sets, {m['n_pets']} pets, and crash fixes."
     )
 
@@ -1420,6 +1723,7 @@ def render_all(data: dict, email: str):
     m = compute_metrics(data)
     home_html, home_faq = build_hub(data, m)
     w_html, w_faq = build_weapons(data, m)
+    c_html, c_faq = build_weapon_combos(data, m)
     b_html, b_faq = build_builds(data, m)
     h_html, h_faq = build_heroes(data, m)
     g_html, g_faq = build_gear_pets(data, m)
@@ -1431,6 +1735,7 @@ def render_all(data: dict, email: str):
     outputs = {
         f"{GAME}/index.html": home_html,
         f"{GAME}/best-weapons/index.html": w_html,
+        f"{GAME}/weapon-combos-tier-list/index.html": c_html,
         f"{GAME}/best-builds/index.html": b_html,
         f"{GAME}/best-heroes/index.html": h_html,
         f"{GAME}/best-gear-and-pets/index.html": g_html,
@@ -1442,6 +1747,7 @@ def render_all(data: dict, email: str):
     faqs = {
         f"{GAME}/index.html": home_faq,
         f"{GAME}/best-weapons/index.html": w_faq,
+        f"{GAME}/weapon-combos-tier-list/index.html": c_faq,
         f"{GAME}/best-builds/index.html": b_faq,
         f"{GAME}/best-heroes/index.html": h_faq,
         f"{GAME}/best-gear-and-pets/index.html": g_faq,
@@ -1473,6 +1779,7 @@ def sync_integrations():
     ordinary_pages = [
         f"{GAME}/index.html",
         f"{GAME}/best-weapons/index.html",
+        f"{GAME}/weapon-combos-tier-list/index.html",
         f"{GAME}/best-builds/index.html",
         f"{GAME}/best-heroes/index.html",
         f"{GAME}/best-gear-and-pets/index.html",
@@ -1480,6 +1787,7 @@ def sync_integrations():
     ]
     tool_pages = [
         f"{GAME}/best-weapons/index.html",
+        f"{GAME}/weapon-combos-tier-list/index.html",
         f"{GAME}/best-builds/index.html",
         f"{GAME}/best-heroes/index.html",
         f"{GAME}/best-gear-and-pets/index.html",
@@ -1527,7 +1835,7 @@ def sync_integrations():
     cur_ref = str(obj.get("change_reference", ""))
     cur_ref_date = cur_ref[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", cur_ref) else ""
     if not cur_ref_date or cur_ref_date < BUILD_DATE:
-        obj["change_reference"] = f"{BUILD_DATE} MSB-EXEC: add Monster Survivors Best GAME_HUB (6 ordinary NitroPay Site 2373 + 4 local tools.js; About/Contact/404 0 ads)."
+        obj["change_reference"] = f"{BUILD_DATE} MSB-BUQUAN: add weapon-combos-tier-list (7 ordinary NitroPay Site 2373 + 5 local tools.js; About/Contact/404 0 ads)."
     write_preserving_eol(p, json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
@@ -1537,8 +1845,8 @@ def sync_privacy_policy():
     anchor = f'<h2 id="{GAME}">'
     block = (
         f'<h2 id="{GAME}">Monster Survivors Best tools and local filters</h2>'
-        '<p>Updated 24 Dec 2026. The Monster Survivors Best weapon, hero, gear, and pet filters as well as the 4-slot Loadout Synergy Checker run locally in your browser in memory only. '
-        'Optional URL parameters such as ?tier=, ?role=, or ?weapon= pre-select local table rows without storing personal data, writing browser storage, or connecting to VOODOO, Apple, or Google accounts. '
+        '<p>Updated 26 Dec 2026. The Monster Survivors Best weapon, combo, hero, gear, and pet filters as well as the 4-slot Loadout Synergy Checker run locally in your browser in memory only. '
+        'Optional URL parameters such as ?tier=, ?role=, ?weapon=, or ?preset= pre-select local table rows or presets without storing personal data, writing browser storage, or connecting to VOODOO, Apple, or Google accounts. '
         'Ordinary Monster Survivors Best guide pages inherit Megabonk.org\'s site-wide NitroPay advertising (Site 2373) and Umami analytics services described above; section About, Contact, and 404 pages carry no advertising. '
         'External links to apps.apple.com and play.google.com open third-party storefronts governed by their own policies.</p>'
     )
@@ -1562,6 +1870,7 @@ def sync_pages_list():
     new_urls = [
         f"{SITE}{BASE}",
         f"{SITE}{BASE}best-weapons/",
+        f"{SITE}{BASE}weapon-combos-tier-list/",
         f"{SITE}{BASE}best-builds/",
         f"{SITE}{BASE}best-heroes/",
         f"{SITE}{BASE}best-gear-and-pets/",
@@ -1613,6 +1922,7 @@ def sync_game_seo(faqs_by_rel: dict, html_by_rel=None, apply_edit: bool = True):
         all_rel = [
             f"{GAME}/index.html",
             f"{GAME}/best-weapons/index.html",
+            f"{GAME}/weapon-combos-tier-list/index.html",
             f"{GAME}/best-builds/index.html",
             f"{GAME}/best-heroes/index.html",
             f"{GAME}/best-gear-and-pets/index.html",
@@ -1724,26 +2034,33 @@ def self_test():
         for frag in re.findall(r'href="#([^"]+)"', html_s):
             must(frag in ids, f"broken in-page anchor #{frag} in {rel}")
 
-    # 2. In-memory minus-1 mutation across weapons, heroes, gear_sets, pets, builds, fixes
+    # 2. In-memory minus-1 mutation across weapons, combos, heroes, gear_sets, pets, builds, fixes
     mut = copy.deepcopy(data)
-    mut["weapons"] = [w for w in mut["weapons"] if w["slug"] != "drone-tech"]
+    mut["weapons"] = [w for w in mut["weapons"] if w["slug"] != "bow"]
+    mut["weapon_combos"] = [c for c in mut["weapon_combos"] if c["slug"] != "starter-early-chapters"]
     mut["heroes"] = [h for h in mut["heroes"] if h["slug"] != "rootsy"]
     mut["gear_sets"] = [g for g in mut["gear_sets"] if g["slug"] != "guardian-set"]
-    mut["pets"] = [p for p in mut["pets"] if p["slug"] != "explosis"]
+    mut["pets"] = [p for p in mut["pets"] if p["slug"] != "boingwisp"]
     mut["builds"] = mut["builds"][:-1]
     mut["fixes"] = mut["fixes"][:-1]
     mut_out, _, m1 = render_all(mut, email)
 
     must(m1["n_weapons"] == m0["n_weapons"] - 1, "weapon count mutation setup")
+    must(m1["n_combos"] == m0["n_combos"] - 1, "combo count mutation setup")
     must(f"{m1['n_weapons']} ranked" in get_meta(mut_out[f"{GAME}/index.html"]).lower(), "hub meta description hardcoded weapon count")
+    must(f"{m1['n_combos']} weapon combos" in get_meta(mut_out[f"{GAME}/index.html"]).lower(), "hub meta description hardcoded combo count")
     must(f"Showing {m1['n_weapons']} of {m1['n_weapons']} weapons" in get_block(mut_out[f"{GAME}/best-weapons/index.html"], r'data-role="status"[^>]*>.*?</p>', "weapon status"), "weapon status hardcoded")
     must(f"All ({m1['n_weapons']})" in mut_out[f"{GAME}/best-weapons/index.html"], "weapon chip hardcoded")
+    must(f"Showing {m1['n_combos']} of {m1['n_combos']} weapon combos" in get_block(mut_out[f"{GAME}/weapon-combos-tier-list/index.html"], r'data-role="status"[^>]*>.*?</p>', "combo status"), "combo status hardcoded")
+    must(f"All ({m1['n_combos']})" in mut_out[f"{GAME}/weapon-combos-tier-list/index.html"], "combo chip hardcoded")
     must(f"Showing {m1['n_heroes']} of {m1['n_heroes']} heroes" in get_block(mut_out[f"{GAME}/best-heroes/index.html"], r'data-role="status"[^>]*>.*?</p>', "hero status"), "hero status hardcoded")
     must(f"Showing {m1['n_gear']} of {m1['n_gear']} gear sets" in get_block(mut_out[f"{GAME}/best-gear-and-pets/index.html"], r'data-role="status"[^>]*>.*?</p>', "gear status"), "gear status hardcoded")
+    must(f"Showing {m1['n_pets']} of {m1['n_pets']} pets" in mut_out[f"{GAME}/best-gear-and-pets/index.html"], "pet status hardcoded")
     must(f"{m1['n_builds']} setups" in get_block(mut_out[f"{GAME}/best-builds/index.html"], r'<div class="answer-box">.*?</div>', "builds answer").lower(), "builds answer hardcoded")
     must(f"{m1['n_fixes']} iPhone/Android" in get_meta(mut_out[f"{GAME}/beginner-tips-and-fixes/index.html"]), "tips meta hardcoded fix count")
     must(f"Best Weapons ({m1['n_weapons']} Ranked)" in mut_out[f"{GAME}/404.html"], "404 hardcoded weapon count")
-    must(f"{m1['n_weapons']} weapons, {m1['n_heroes']} heroes" in discovery_summary(mut, m1), "discovery summary hardcoded")
+    must(f"Weapon Combos ({m1['n_combos']} Ranked)" in mut_out[f"{GAME}/404.html"], "404 hardcoded combo count")
+    must(f"{m1['n_weapons']} weapons, {m1['n_combos']} weapon combos, {m1['n_heroes']} heroes" in discovery_summary(mut, m1), "discovery summary hardcoded")
 
     # 3. Verify post-register_page.apply_page footer/crumbs + 404 shell sync under mutation
     import register_page
@@ -1751,8 +2068,10 @@ def self_test():
     mut_manifest["by"] = {p["slug"]: p for p in mut_manifest["pages"]}
     reg_hub = register_page.apply_page(mut_out[f"{GAME}/index.html"], mut_manifest, "")
     reg_w = register_page.apply_page(mut_out[f"{GAME}/best-weapons/index.html"], mut_manifest, "best-weapons")
+    reg_c = register_page.apply_page(mut_out[f"{GAME}/weapon-combos-tier-list/index.html"], mut_manifest, "weapon-combos-tier-list")
     reg_404 = sync_404_shell_html(reg_hub, mut_out[f"{GAME}/404.html"])
     must(f"Best Weapons Tier List ({m1['n_weapons']} Ranked)" in reg_w, "post-register footer weapon count failed")
+    must(f"Weapon Combos Tier List ({m1['n_combos']} Ranked)" in reg_c, "post-register footer combo count failed")
     must(f"Best Heroes &amp; Unlocks ({m1['n_heroes']} Ranked)" in reg_404, "404 inherited footer hero count failed")
     must('aria-current="page"' not in reg_404, "404 nav leaked aria-current=page")
 
