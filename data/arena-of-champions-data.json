@@ -1,0 +1,1709 @@
+{
+  "updated": "2026-12-25",
+  "roster_version": "0.37",
+  "snapshot_version": "0.23",
+  "counts": {
+    "classes": 10,
+    "specs": 27,
+    "three_spec_classes": 7,
+    "two_spec_classes": 3,
+    "healer_classes": 4,
+    "utilities": 5,
+    "live_arenas": 5,
+    "action_bar_slots": 8,
+    "utility_slots": 2,
+    "talent_rows": 5,
+    "talents_per_row": 3
+  },
+  "utilities": [
+    {
+      "id": "medallion",
+      "name": "Gladiator's Medallion",
+      "cooldown": "120 sec",
+      "gcd": "Off GCD",
+      "effect": "Breaks Stun, Incapacitate, and Fear effects immediately.",
+      "restrictions": "Default Slot 1 (T). Leaving it out risks dying inside a single stun chain.",
+      "best_for": "Mandatory on nearly every class and bracket."
+    },
+    {
+      "id": "bandage",
+      "name": "Bandage",
+      "cooldown": "60 sec lockout",
+      "gcd": "8 sec channel",
+      "effect": "Heals an ally (up to 15 m) for 275 HP per tick across 8 ticks (2,200 total HP).",
+      "restrictions": "Default Slot 2 (V since v0.25; formerly G). Damage or movement cancels the channel; applies 60 sec Recently Bandaged lockout.",
+      "best_for": "Rogue (after Blind/Gouge), Mage (after Polymorph), Hunter (after Freezing Trap), and 1v1 duels."
+    },
+    {
+      "id": "infuse",
+      "name": "Infuse",
+      "cooldown": "Once per match (1200 sec)",
+      "gcd": "8 sec channel",
+      "effect": "Restores 375 Mana per tick across 8 ticks (3,000 total Mana).",
+      "restrictions": "Mana classes only. Must be out of combat; damage or movement breaks the channel.",
+      "best_for": "Healers (Discipline Priest, Holy Paladin, Resto Druid, Resto Shaman) and casters in long 2v2/3v3 matches."
+    },
+    {
+      "id": "hustle",
+      "name": "Hustle",
+      "cooldown": "90 sec",
+      "gcd": "Off GCD",
+      "effect": "Increases movement speed by 45% for 4 seconds.",
+      "restrictions": "Usable in combat without breaking actions.",
+      "best_for": "Melee classes chasing kiters (Ret Paladin, Warrior, Death Knight) or casters escaping melee behind pillars."
+    },
+    {
+      "id": "healing_tonic",
+      "name": "Healing Tonic",
+      "cooldown": "Once per match (1200 sec)",
+      "gcd": "Off GCD",
+      "effect": "Instantly restores 900 HP, usable while in combat.",
+      "restrictions": "Cannot crit; single use per arena match.",
+      "best_for": "Fast 1v1 duels and double-DPS 2v2 games where you never get an 8-second window to Bandage."
+    }
+  ],
+  "arenas": [
+    {
+      "id": "nagrand",
+      "name": "Nagrand Ring",
+      "added": "v0.1",
+      "layout": "Open packed-dirt ring with four large stone pillars and opposite starting gates; spectator stands line the wall.",
+      "tactics": "Rotate around a pillar between cooldowns to break caster bolts and AOE spells (pillars block AOE since v0.12). Healers should stay on the far side of a pillar from enemy interrupts."
+    },
+    {
+      "id": "lordaeron",
+      "name": "Ruins of Lordaeron",
+      "added": "v0.4",
+      "layout": "Graveyard courtyard centered on a single large tomb with poison pools and perimeter spectator stands.",
+      "tactics": "The central tomb is the only major line-of-sight block. Melee cleaves thrive when forcing fights in the open corners, while casters kite tight circles around the tomb."
+    },
+    {
+      "id": "blades-edge",
+      "name": "Blade's Edge",
+      "added": "v0.15",
+      "layout": "Raised log bridge spanning a canyon pit with two ramps and vertical height separation; there is no fall damage.",
+      "tactics": "Bridge geometry blocks line of sight from below and stops melee swings from the pit. Knockbacks like Shaman Thunderstorm or Druid Typhoon gain massive value on the bridge."
+    },
+    {
+      "id": "dalaran-sewers",
+      "name": "Dalaran Sewers",
+      "added": "v0.24",
+      "layout": "Sewer arena added 1 November 2026 into the live random map rotation.",
+      "tactics": "Use central cover to reset between burst windows and avoid lining up teammates for splash crowd control."
+    },
+    {
+      "id": "ashamanes-fall",
+      "name": "Ashamane's Fall",
+      "added": "v0.30",
+      "layout": "Fifth live arena added 4 November 2026 into the random match pool.",
+      "tactics": "Track your healer's pillar angle before committing gap closers; matches pick randomly from all 5 live maps (Proving Grounds is a non-rotation test map)."
+    }
+  ],
+  "keybinds": [
+    {
+      "key": "1 – 8",
+      "action": "Main Action Bar (8 fixed slots)",
+      "tip": "Drag unlocked spec/talent spells from Spells & Talents (N) into these 8 slots; enable Lock Action Bar and use Shift-drag to rearrange safely."
+    },
+    {
+      "key": "T / V",
+      "action": "Utility Slot 1 and Slot 2",
+      "tip": "Slot 2 moved from G to V in v0.25 (under Key Bindings → Beside the Bar). Click the gold arrow above either slot in town or before gates open to swap utilities."
+    },
+    {
+      "key": "Hold G",
+      "action": "Ping wheel (in matches, v0.25+)",
+      "tip": "Hold G during a match to call Danger, Attack, or Assist me pings for your team."
+    },
+    {
+      "key": "N",
+      "action": "Open Spells & Talents panel",
+      "tip": "Switch specializations, pick one talent in each of the 5 rows, and inspect spell tooltips."
+    },
+    {
+      "key": "F1",
+      "action": "Target yourself",
+      "tip": "Essential for instant self-heals, shields, or dispels without clicking your portrait."
+    },
+    {
+      "key": "F2 / F3",
+      "action": "Target teammate 1 / 2",
+      "tip": "Follows party frame order; rebind under Targeting in Key Bindings if laptop Fn keys interfere."
+    },
+    {
+      "key": "Shift + F1–F3",
+      "action": "Target arena enemy 1–3",
+      "tip": "Faster than clicking moving models for quick interrupts (Pummel, Kick, Counterspell, Wind Shear)."
+    },
+    {
+      "key": "Mouse Wheel",
+      "action": "Bindable with Shift / Ctrl / Alt",
+      "tip": "Appears as MwU / MwD on the bar; binding the wheel moves camera zoom to the replaced key."
+    },
+    {
+      "key": "Tab",
+      "action": "Cycle target / Follow fighter in stands",
+      "tip": "In spectator mode, walk the stands with movement keys and press Tab to lock onto a fighter."
+    }
+  ],
+  "comps": [
+    {
+      "bracket": "2v2",
+      "archetype": "Healer + Melee",
+      "examples": "Discipline Priest / Holy Paladin / Resto Druid + Arms Warrior / Sub Rogue / Ret Paladin / Feral Druid",
+      "win_condition": "Wear down the enemy healer through Mortal Strike or bleeds as 2-minute Dampening (5% initial, +1% every 10 sec) progressively cuts healing and shields."
+    },
+    {
+      "bracket": "2v2",
+      "archetype": "Healer + Caster",
+      "examples": "Discipline Priest / Resto Shaman + Fire or Frost Mage / Affliction Warlock / Marksmanship Hunter",
+      "win_condition": "Chain crowd control (Polymorph, Fear, Freezing Trap) onto the healer while forcing defensives from the DPS."
+    },
+    {
+      "bracket": "2v2",
+      "archetype": "Double DPS",
+      "examples": "Subtlety Rogue + Fire/Frost Mage; Feral Druid + Ret Paladin; Shadow Priest + Frost Mage",
+      "win_condition": "Win in the first 1–2 cooldown cycles using Sap/Blind/Polymorph resets and Bandage or Healing Tonic—avoid long dampening games."
+    },
+    {
+      "bracket": "3v3",
+      "archetype": "Healer + Melee + Caster",
+      "examples": "Discipline Priest / Resto Shaman + Rogue or Warrior + Mage or Warlock",
+      "win_condition": "Balances a short-range melee kick, ranged cast pressure, and reliable cross-CC setups so both enemy DPS cannot free-cast."
+    },
+    {
+      "bracket": "3v3",
+      "archetype": "Melee Cleave / Double Caster",
+      "examples": "Warrior + Ret Paladin or Death Knight + Holy Paladin; Mage + Warlock + Resto Druid",
+      "win_condition": "Overwhelm one target's defensives or force the enemy healer into the open around pillars."
+    }
+  ],
+  "classes": [
+    {
+      "slug": "warrior",
+      "name": "Warrior",
+      "icon": "/assets/arena-of-champions/icons/warrior.webp",
+      "added_version": "0.1",
+      "roles": [
+        "Melee DPS"
+      ],
+      "resource": "Rage",
+      "health_v023": 5250,
+      "difficulty": "Beginner-friendly",
+      "summary": "High-health melee bruiser that builds Rage through uptime, pressures healers with Mortal Strike, and disrupts casters with Pummel and Spell Reflection.",
+      "base_spells": [
+        "Charge",
+        "Slam",
+        "Hamstring",
+        "Pummel",
+        "Thunder Clap",
+        "Storm Bolt",
+        "Intimidating Shout",
+        "Execute",
+        "Shield Wall",
+        "Spell Reflection",
+        "Berserker Rage"
+      ],
+      "specs": [
+        {
+          "id": "arms",
+          "name": "Arms",
+          "role": "Melee DPS",
+          "added": "0.1",
+          "spec_spells": [
+            "Mortal Strike",
+            "Rend",
+            "Overpower",
+            "Bladestorm"
+          ],
+          "talent_rows": [
+            [
+              "Deep Wounds",
+              "Sweeping Strikes",
+              "Improved Slam"
+            ],
+            [
+              "Double Time",
+              "Relentless",
+              "Bounding Stride"
+            ],
+            [
+              "Riposte",
+              "Second Wind",
+              "Unbreakable"
+            ],
+            [
+              "Crippling Blows",
+              "Storm Bolts",
+              "Bloodstorm"
+            ],
+            [
+              "Avatar",
+              "Colossus Smash",
+              "Die by the Sword"
+            ]
+          ],
+          "data_scope": "v0.23"
+        },
+        {
+          "id": "fury",
+          "name": "Fury",
+          "role": "Melee DPS",
+          "added": "0.1",
+          "spec_spells": [
+            "Bloodthirst",
+            "Whirlwind",
+            "Enraged Regeneration"
+          ],
+          "talent_rows": [
+            [
+              "Furious Charge",
+              "Seething Rage",
+              "Endless Rage"
+            ],
+            [
+              "Frenzy",
+              "Bloodcraze",
+              "Reckless Abandon"
+            ],
+            [
+              "Raging Blow",
+              "Meat Cleaver",
+              "Crushing Blows"
+            ],
+            [
+              "Die Hard",
+              "Unbridled Regeneration",
+              "Unyielding"
+            ],
+            [
+              "Recklessness",
+              "Rampage",
+              "Battle Cry"
+            ]
+          ],
+          "data_scope": "v0.23"
+        }
+      ],
+      "starter_spec": "Arms",
+      "starter_utilities": [
+        "Gladiator's Medallion",
+        "Bandage"
+      ],
+      "starter_alt_utility": "Swap Bandage for Hustle against heavy kiting (Frost Mage or Marksmanship Hunter).",
+      "starter_talents": {
+        "Arms": [
+          {
+            "row": 1,
+            "pick": "Deep Wounds",
+            "alt": "Sweeping Strikes (in 2v2/3v3 melee cleaves)"
+          },
+          {
+            "row": 2,
+            "pick": "Double Time",
+            "alt": "Bounding Stride (for bridge/pillar kiting)"
+          },
+          {
+            "row": 3,
+            "pick": "Second Wind",
+            "alt": "Riposte (into Rogue or Retribution Paladin)"
+          },
+          {
+            "row": 4,
+            "pick": "Storm Bolts",
+            "alt": "Crippling Blows (versus heavy healing comps)"
+          },
+          {
+            "row": 5,
+            "pick": "Avatar",
+            "alt": "Die by the Sword (when trained by double melee)"
+          }
+        ]
+      },
+      "gameplan": "Open with Charge + Hamstring, keep Mortal Strike and Rend rolling, and save Pummel for casted heals or Polymorph. Use Spell Reflection reactively into Mage or Warlock burst.",
+      "mistake": "Burning both Charge charges into a root before a Mage blinks or a Hunter disengages."
+    },
+    {
+      "slug": "mage",
+      "name": "Mage",
+      "icon": "/assets/arena-of-champions/icons/mage.webp",
+      "added_version": "0.1",
+      "roles": [
+        "Ranged DPS"
+      ],
+      "resource": "Mana",
+      "health_v023": 4200,
+      "difficulty": "Medium",
+      "summary": "High-control ranged caster built around Polymorph setups, Blink repositioning, Counterspell interrupts, and Ice Block resets.",
+      "base_spells": [
+        "Frostbolt",
+        "Fireball",
+        "Fire Blast",
+        "Polymorph",
+        "Frost Nova",
+        "Cone of Cold",
+        "Counterspell",
+        "Blink",
+        "Ice Block",
+        "Ice Barrier",
+        "Arcane Explosion",
+        "Mana Shield"
+      ],
+      "specs": [
+        {
+          "id": "fire",
+          "name": "Fire",
+          "role": "Ranged DPS",
+          "added": "0.1",
+          "spec_spells": [
+            "Pyroblast",
+            "Combustion"
+          ],
+          "talent_rows": [
+            [
+              "Ignite",
+              "Hot Streak",
+              "Flame On"
+            ],
+            [
+              "Scorching Feet",
+              "Blazing Speed",
+              "Shimmer"
+            ],
+            [
+              "Cauterize",
+              "Blazing Barrier",
+              "Flame Ward"
+            ],
+            [
+              "Kindling",
+              "Mass Polymorph",
+              "Spell Burn"
+            ],
+            [
+              "Living Bomb",
+              "Greater Invisibility",
+              "Phoenix Flames"
+            ]
+          ],
+          "data_scope": "v0.23"
+        },
+        {
+          "id": "frost",
+          "name": "Frost",
+          "role": "Ranged DPS",
+          "added": "0.1",
+          "spec_spells": [
+            "Ice Lance",
+            "Deep Freeze"
+          ],
+          "talent_rows": [
+            [
+              "Shatter",
+              "Brain Freeze",
+              "Splitting Ice"
+            ],
+            [
+              "Ice Floes",
+              "Frost Step",
+              "Glacial Pace"
+            ],
+            [
+              "Cold Snap",
+              "Chilling Barrier",
+              "Ice Cold"
+            ],
+            [
+              "Winter's Chill",
+              "Frostbite",
+              "Frozen Silence"
+            ],
+            [
+              "Icy Veins",
+              "Ray of Frost",
+              "Water Elemental"
+            ]
+          ],
+          "data_scope": "v0.23"
+        },
+        {
+          "id": "arcane",
+          "name": "Arcane",
+          "role": "Ranged DPS",
+          "added": "0.28",
+          "spec_spells": [],
+          "talent_rows": [],
+          "data_scope": "v0.28+"
+        }
+      ],
+      "starter_spec": "Fire",
+      "starter_utilities": [
+        "Gladiator's Medallion",
+        "Bandage"
+      ],
+      "starter_alt_utility": "Take Infuse over Bandage in drawn-out 2v2 healer matches when mana runs dry.",
+      "starter_talents": {
+        "Fire": [
+          {
+            "row": 1,
+            "pick": "Hot Streak",
+            "alt": "Flame On (for steadier Fire Blast charges)"
+          },
+          {
+            "row": 2,
+            "pick": "Shimmer",
+            "alt": "Blazing Speed (if you prefer raw sprint kiting)"
+          },
+          {
+            "row": 3,
+            "pick": "Blazing Barrier",
+            "alt": "Cauterize (against double-DPS opener burst)"
+          },
+          {
+            "row": 4,
+            "pick": "Kindling",
+            "alt": "Mass Polymorph (in 3v3 setup comps)"
+          },
+          {
+            "row": 5,
+            "pick": "Living Bomb",
+            "alt": "Greater Invisibility (for safer resets)"
+          }
+        ],
+        "Frost": [
+          {
+            "row": 1,
+            "pick": "Shatter",
+            "alt": "Brain Freeze"
+          },
+          {
+            "row": 2,
+            "pick": "Ice Floes",
+            "alt": "Frost Step"
+          },
+          {
+            "row": 3,
+            "pick": "Cold Snap",
+            "alt": "Chilling Barrier"
+          },
+          {
+            "row": 4,
+            "pick": "Winter's Chill",
+            "alt": "Frozen Silence"
+          },
+          {
+            "row": 5,
+            "pick": "Icy Veins",
+            "alt": "Water Elemental"
+          }
+        ]
+      },
+      "gameplan": "Keep Ice Barrier up before trading, fish for Fire Blast crits into Combustion and Pyroblast, and only overlap Polymorph after checking single-target CC rules. Frost trades explosive Fire burst for Frost Nova + Deep Freeze + Ice Lance shatter windows.",
+      "mistake": "Overlapping Counterspell into an instant spell or breaking your own Polymorph with Living Bomb splash."
+    },
+    {
+      "slug": "priest",
+      "name": "Priest",
+      "icon": "/assets/arena-of-champions/icons/priest.webp",
+      "added_version": "0.1",
+      "roles": [
+        "Healer",
+        "Ranged DPS"
+      ],
+      "resource": "Mana",
+      "health_v023": 3950,
+      "difficulty": "Medium",
+      "summary": "Two-spec caster featuring Discipline (shields, Penance, Pain Suppression and offensive dispels) and Shadow (multi-DoT pressure, Silence and Dispersion); Priest has no Holy spec in this game.",
+      "base_spells": [
+        "Flash Heal",
+        "Heal",
+        "Renew",
+        "Power Word: Shield",
+        "Dispel Magic",
+        "Psychic Scream",
+        "Smite",
+        "Shadow Word: Pain",
+        "Fear Ward",
+        "Mana Burn",
+        "Mind Blast",
+        "Shadow Word: Death"
+      ],
+      "specs": [
+        {
+          "id": "discipline",
+          "name": "Discipline",
+          "role": "Healer",
+          "added": "0.1",
+          "spec_spells": [
+            "Penance",
+            "Pain Suppression"
+          ],
+          "talent_rows": [
+            [
+              "Divine Aegis",
+              "Atonement",
+              "Borrowed Time"
+            ],
+            [
+              "Body and Soul",
+              "Phantasm",
+              "Castigation"
+            ],
+            [
+              "Pain Transformation",
+              "Angelic Bulwark",
+              "Inner Strength"
+            ],
+            [
+              "Penitence",
+              "Inquisition",
+              "Psychic Voice"
+            ],
+            [
+              "Power Infusion",
+              "Leap of Faith",
+              "Life Swap"
+            ]
+          ],
+          "data_scope": "v0.23"
+        },
+        {
+          "id": "shadow",
+          "name": "Shadow",
+          "role": "Ranged DPS",
+          "added": "0.1",
+          "spec_spells": [
+            "Mind Flay",
+            "Vampiric Touch",
+            "Silence",
+            "Dispersion",
+            "Shadowform"
+          ],
+          "talent_rows": [
+            [
+              "Shadow Weaving",
+              "Unstable Pain",
+              "Shadowy Insight"
+            ],
+            [
+              "Body and Soul",
+              "Angelic Feather",
+              "Phantasm"
+            ],
+            [
+              "Intangibility",
+              "Vampiric Embrace",
+              "Angelic Bulwark"
+            ],
+            [
+              "Misery",
+              "Mind Trauma",
+              "Last Word"
+            ],
+            [
+              "Shadow Crash",
+              "Mindgames",
+              "Psychic Horror"
+            ]
+          ],
+          "data_scope": "v0.23"
+        }
+      ],
+      "starter_spec": "Discipline",
+      "starter_utilities": [
+        "Gladiator's Medallion",
+        "Infuse"
+      ],
+      "starter_alt_utility": "Swap Infuse for Healing Tonic in fast 1v1 or double-DPS 2v2 games.",
+      "starter_talents": {
+        "Discipline": [
+          {
+            "row": 1,
+            "pick": "Divine Aegis",
+            "alt": "Borrowed Time (for faster casted heals)"
+          },
+          {
+            "row": 2,
+            "pick": "Body and Soul",
+            "alt": "Phantasm (into Frost Mage or Hunter slows)"
+          },
+          {
+            "row": 3,
+            "pick": "Angelic Bulwark",
+            "alt": "Pain Transformation (when teammate is the kill target)"
+          },
+          {
+            "row": 4,
+            "pick": "Psychic Voice",
+            "alt": "Penitence (for heavier single-target healing)"
+          },
+          {
+            "row": 5,
+            "pick": "Power Infusion",
+            "alt": "Life Swap (emergency teammate save)"
+          }
+        ]
+      },
+      "gameplan": "Pre-shield incoming burst with Power Word: Shield, hug a pillar to avoid kicks, and weave Dispel Magic and Psychic Scream when enemies overextend. Save Pain Suppression for the first major enemy cooldown rather than at 10% health.",
+      "mistake": "Standing in the open with 3,950 base HP and getting kicked on Flash Heal while shields are down."
+    },
+    {
+      "slug": "rogue",
+      "name": "Rogue",
+      "icon": "/assets/arena-of-champions/icons/rogue.webp",
+      "added_version": "0.1",
+      "roles": [
+        "Melee DPS"
+      ],
+      "resource": "Energy",
+      "health_v023": 4600,
+      "difficulty": "High",
+      "summary": "Stealth opener and stun-lock specialist using Cheap Shot, Kidney Shot, Sap, Blind, Vanish, and Cloak of Shadows to control kills and force enemy trinkets.",
+      "base_spells": [
+        "Sinister Strike",
+        "Eviscerate",
+        "Kidney Shot",
+        "Cheap Shot",
+        "Kick",
+        "Gouge",
+        "Sprint",
+        "Vanish",
+        "Sap",
+        "Blind",
+        "Evasion",
+        "Cloak of Shadows",
+        "Deadly Throw"
+      ],
+      "specs": [
+        {
+          "id": "assassination",
+          "name": "Assassination",
+          "role": "Melee DPS",
+          "added": "0.1",
+          "spec_spells": [
+            "Mutilate",
+            "Envenom"
+          ],
+          "talent_rows": [
+            [
+              "Deadly Poison",
+              "Wound Poison",
+              "Crippling Poison"
+            ],
+            [
+              "Seal Fate",
+              "Relentless Strikes",
+              "Garrote"
+            ],
+            [
+              "Cheat Death",
+              "Leeching Poison",
+              "Feint"
+            ],
+            [
+              "Internal Bleeding",
+              "Dirty Tricks",
+              "Improved Kick"
+            ],
+            [
+              "Vendetta",
+              "Marked for Death",
+              "Envenomed Blades"
+            ]
+          ],
+          "data_scope": "v0.23"
+        },
+        {
+          "id": "subtlety",
+          "name": "Subtlety",
+          "role": "Melee DPS",
+          "added": "0.1",
+          "spec_spells": [
+            "Shadowstep",
+            "Shadow Dance",
+            "Ambush"
+          ],
+          "talent_rows": [
+            [
+              "Ambusher",
+              "Fleet Footed",
+              "Opportunist"
+            ],
+            [
+              "Find Weakness",
+              "Shadow Focus",
+              "Waylay"
+            ],
+            [
+              "Cheat Death",
+              "Elusiveness",
+              "Evasive Dance"
+            ],
+            [
+              "Dirty Tricks",
+              "Night Terrors",
+              "Prey on the Weak"
+            ],
+            [
+              "Symbols of Death",
+              "Premeditation",
+              "Preparation"
+            ]
+          ],
+          "data_scope": "v0.23"
+        },
+        {
+          "id": "combat",
+          "name": "Combat",
+          "role": "Melee DPS",
+          "added": "0.25",
+          "spec_spells": [],
+          "talent_rows": [],
+          "data_scope": "v0.25+"
+        }
+      ],
+      "starter_spec": "Subtlety",
+      "starter_utilities": [
+        "Gladiator's Medallion",
+        "Bandage"
+      ],
+      "starter_alt_utility": "Bandage pairs directly with Blind or Gouge behind a pillar; swap to Healing Tonic in pure melee 1v1 trades.",
+      "starter_talents": {
+        "Subtlety": [
+          {
+            "row": 1,
+            "pick": "Ambusher",
+            "alt": "Fleet Footed (for sticking to kiting casters)"
+          },
+          {
+            "row": 2,
+            "pick": "Find Weakness",
+            "alt": "Shadow Focus (smoother Energy pacing)"
+          },
+          {
+            "row": 3,
+            "pick": "Cheat Death",
+            "alt": "Elusiveness (when trading into sustained melee)"
+          },
+          {
+            "row": 4,
+            "pick": "Prey on the Weak",
+            "alt": "Dirty Tricks (cleaner Blind/Gouge resets)"
+          },
+          {
+            "row": 5,
+            "pick": "Symbols of Death",
+            "alt": "Preparation (for double Vanish/Sprint control)"
+          }
+        ]
+      },
+      "gameplan": "Open from Stealth with Sap on the off-target and Cheap Shot into Kidney Shot on the kill target. Once your opener finishes, peel behind a pillar to recover Energy or Bandage during Blind rather than trading face-to-face with plate classes.",
+      "mistake": "Dumping Cloak of Shadows and Vanish together, leaving zero reset tools for the second burst window."
+    },
+    {
+      "slug": "hunter",
+      "name": "Hunter",
+      "icon": "/assets/arena-of-champions/icons/hunter.webp",
+      "added_version": "0.1",
+      "roles": [
+        "Ranged DPS"
+      ],
+      "resource": "Focus",
+      "health_v023": 4750,
+      "difficulty": "Medium",
+      "summary": "Mobile ranged kiter with Scatter Shot into Freezing Trap chains, Disengage spacing, Counter Shot interrupts, and optional pet pressure.",
+      "base_spells": [
+        "Arcane Shot",
+        "Steady Shot",
+        "Concussive Shot",
+        "Counter Shot",
+        "Scatter Shot",
+        "Freezing Trap",
+        "Disengage",
+        "Aspect of the Turtle",
+        "Tar Trap",
+        "Aspect of the Cheetah",
+        "Feign Death",
+        "Exhilaration"
+      ],
+      "specs": [
+        {
+          "id": "marksmanship",
+          "name": "Marksmanship",
+          "role": "Ranged DPS",
+          "added": "0.1",
+          "spec_spells": [
+            "Aimed Shot",
+            "Rapid Fire"
+          ],
+          "talent_rows": [
+            [
+              "Lone Wolf",
+              "Precise Shots",
+              "Lock and Load"
+            ],
+            [
+              "Posthaste",
+              "Moving Target",
+              "Cheetah's Vigor"
+            ],
+            [
+              "Survival Tactics",
+              "Deterrence",
+              "Born to Survive"
+            ],
+            [
+              "Entrapment",
+              "Silencing Shot",
+              "Tranquilizing Shots"
+            ],
+            [
+              "Trueshot",
+              "Wailing Arrow",
+              "Explosive Shot"
+            ]
+          ],
+          "data_scope": "v0.23"
+        },
+        {
+          "id": "beast_mastery",
+          "name": "Beast Mastery",
+          "role": "Ranged DPS",
+          "added": "0.1",
+          "spec_spells": [
+            "Kill Command",
+            "Barbed Shot",
+            "Bestial Wrath"
+          ],
+          "talent_rows": [
+            [
+              "Dire Wolf",
+              "Grizzly Bear",
+              "Spirit Beast"
+            ],
+            [
+              "Posthaste",
+              "Master's Call",
+              "Improved Disengage"
+            ],
+            [
+              "Survival of the Fittest",
+              "Spirit Bond",
+              "Shell Shield"
+            ],
+            [
+              "Beast Cleave",
+              "Barbed Wire",
+              "Tranquilizing Shots"
+            ],
+            [
+              "Intimidation",
+              "Bloodshed",
+              "Roar of Sacrifice"
+            ]
+          ],
+          "data_scope": "v0.23"
+        },
+        {
+          "id": "survival",
+          "name": "Survival",
+          "role": "Ranged DPS",
+          "added": "0.32",
+          "spec_spells": [],
+          "talent_rows": [],
+          "data_scope": "v0.32+"
+        }
+      ],
+      "starter_spec": "Marksmanship",
+      "starter_utilities": [
+        "Gladiator's Medallion",
+        "Bandage"
+      ],
+      "starter_alt_utility": "Take Hustle alongside Disengage against Warrior/Rogue double-gap-closer pressure.",
+      "starter_talents": {
+        "Marksmanship": [
+          {
+            "row": 1,
+            "pick": "Precise Shots",
+            "alt": "Lone Wolf (for higher solo Aimed Shot burst)"
+          },
+          {
+            "row": 2,
+            "pick": "Posthaste",
+            "alt": "Cheetah's Vigor"
+          },
+          {
+            "row": 3,
+            "pick": "Deterrence",
+            "alt": "Born to Survive (for 1v1 sustain)"
+          },
+          {
+            "row": 4,
+            "pick": "Silencing Shot",
+            "alt": "Entrapment (into double melee)"
+          },
+          {
+            "row": 5,
+            "pick": "Trueshot",
+            "alt": "Explosive Shot (for instant burst windows)"
+          }
+        ]
+      },
+      "gameplan": "Keep Concussive Shot up on melee, use Scatter Shot to land guaranteed Freezing Traps on healers, and save Disengage for after the enemy uses Charge or Shadowstep.",
+      "mistake": "Throwing Freezing Trap raw without Scatter Shot or Tar Trap slow, letting the healer sidestep it."
+    },
+    {
+      "slug": "paladin",
+      "name": "Paladin",
+      "icon": "/assets/arena-of-champions/icons/paladin.webp",
+      "added_version": "0.1",
+      "roles": [
+        "Healer",
+        "Melee DPS"
+      ],
+      "resource": "Mana",
+      "health_v023": 5000,
+      "difficulty": "Beginner-friendly",
+      "summary": "Durable plate hybrid with 5,000 base HP, Hammer of Justice stuns, Cleanse, and emergency immunities (Divine Shield) balanced by Forbearance.",
+      "base_spells": [
+        "Judgment",
+        "Flash of Light",
+        "Hammer of Justice",
+        "Rebuke",
+        "Cleanse",
+        "Divine Shield",
+        "Blessing of Freedom",
+        "Holy Light",
+        "Hammer of Wrath",
+        "Lay on Hands",
+        "Blessing of Protection"
+      ],
+      "specs": [
+        {
+          "id": "holy",
+          "name": "Holy",
+          "role": "Healer",
+          "added": "0.1",
+          "spec_spells": [
+            "Holy Shock",
+            "Beacon of Light",
+            "Light of Dawn"
+          ],
+          "talent_rows": [
+            [
+              "Illumination",
+              "Infusion of Light",
+              "Judgements of the Wise"
+            ],
+            [
+              "Pursuit of Justice",
+              "Guiding Light",
+              "Blessed Hands"
+            ],
+            [
+              "Sacred Shield",
+              "Improved Lay on Hands",
+              "Ardent Defender"
+            ],
+            [
+              "Burden of Guilt",
+              "Fist of Justice",
+              "Judgement of Light"
+            ],
+            [
+              "Aura Mastery",
+              "Blessing of Sacrifice",
+              "Divine Favor"
+            ]
+          ],
+          "data_scope": "v0.23"
+        },
+        {
+          "id": "retribution",
+          "name": "Retribution",
+          "role": "Melee DPS",
+          "added": "0.1",
+          "spec_spells": [
+            "Crusader Strike",
+            "Templar's Verdict",
+            "Divine Storm",
+            "Avenging Wrath",
+            "Repentance"
+          ],
+          "talent_rows": [
+            [
+              "Art of War",
+              "Divine Purpose",
+              "Vengeance"
+            ],
+            [
+              "Pursuit of Justice",
+              "Long Arm of the Law",
+              "Blessed Hands"
+            ],
+            [
+              "Selfless Healer",
+              "Eye for an Eye",
+              "Improved Lay on Hands"
+            ],
+            [
+              "Heart of the Crusader",
+              "Final Verdict",
+              "Burden of Guilt"
+            ],
+            [
+              "Divine Steed",
+              "Execution Sentence",
+              "Blinding Light"
+            ]
+          ],
+          "data_scope": "v0.23"
+        }
+      ],
+      "starter_spec": "Retribution",
+      "starter_utilities": [
+        "Gladiator's Medallion",
+        "Hustle"
+      ],
+      "starter_alt_utility": "Holy Paladins pair Gladiator's Medallion with Infuse for long 2v2/3v3 dampening games.",
+      "starter_talents": {
+        "Retribution": [
+          {
+            "row": 1,
+            "pick": "Art of War",
+            "alt": "Divine Purpose"
+          },
+          {
+            "row": 2,
+            "pick": "Long Arm of the Law",
+            "alt": "Blessed Hands (for extra teammate utility)"
+          },
+          {
+            "row": 3,
+            "pick": "Selfless Healer",
+            "alt": "Eye for an Eye (into Warrior/Rogue)"
+          },
+          {
+            "row": 4,
+            "pick": "Final Verdict",
+            "alt": "Burden of Guilt (if getting kited)"
+          },
+          {
+            "row": 5,
+            "pick": "Divine Steed",
+            "alt": "Execution Sentence (for bigger kill windows)"
+          }
+        ]
+      },
+      "gameplan": "Use Hammer of Justice and Repentance to force trinkets, line up Avenging Wrath with Templar's Verdict, and weave instant off-heals or Cleanse for your partner. Track Forbearance before relying on Divine Shield.",
+      "mistake": "Pressing Divine Shield too late or trying to chase a Frost Mage without Hustle/Divine Steed/Cleanse."
+    },
+    {
+      "slug": "warlock",
+      "name": "Warlock",
+      "icon": "/assets/arena-of-champions/icons/warlock.webp",
+      "added_version": "0.1",
+      "roles": [
+        "Ranged DPS"
+      ],
+      "resource": "Mana",
+      "health_v023": 4450,
+      "difficulty": "Medium",
+      "summary": "Durable caster with Fear and Howl of Terror control, Death Coil peels, Healthstone self-sustain, and three distinct damage styles across Affliction, Demonology, and Destruction.",
+      "base_spells": [
+        "Shadow Bolt",
+        "Immolate",
+        "Corruption",
+        "Drain Life",
+        "Fear",
+        "Howl of Terror",
+        "Death Coil",
+        "Healthstone",
+        "Shadowflame",
+        "Life Tap"
+      ],
+      "specs": [
+        {
+          "id": "affliction",
+          "name": "Affliction",
+          "role": "Ranged DPS",
+          "added": "0.1",
+          "spec_spells": [
+            "Unstable Affliction",
+            "Curse of Agony",
+            "Drain Mana"
+          ],
+          "talent_rows": [
+            [
+              "Nightfall",
+              "Eradication",
+              "Everlasting Affliction"
+            ],
+            [
+              "Malediction",
+              "Improved Death Coil",
+              "Fel Concentration"
+            ],
+            [
+              "Fel Armor",
+              "Improved Healthstone",
+              "Death's Embrace"
+            ],
+            [
+              "Improved Drain Mana",
+              "Improved Fear",
+              "Shadow Embrace"
+            ],
+            [
+              "Haunt",
+              "Curse of Tongues",
+              "Siphon Life"
+            ]
+          ],
+          "data_scope": "v0.23"
+        },
+        {
+          "id": "demonology",
+          "name": "Demonology",
+          "role": "Ranged DPS",
+          "added": "0.1",
+          "spec_spells": [
+            "Hand of Gul'dan",
+            "Call Dreadstalkers",
+            "Demonic Empowerment",
+            "Intercept"
+          ],
+          "talent_rows": [
+            [
+              "Felguard",
+              "Felhunter",
+              "Succubus"
+            ],
+            [
+              "Fel Domination",
+              "Master Summoner",
+              "Mana Feed"
+            ],
+            [
+              "Soul Link",
+              "Fel Synergy",
+              "Demon Armor"
+            ],
+            [
+              "Backlash",
+              "Demonic Pact",
+              "Master Demonologist"
+            ],
+            [
+              "Summon Infernal",
+              "Summon Doomguard",
+              "Dark Pact"
+            ]
+          ],
+          "data_scope": "v0.23"
+        },
+        {
+          "id": "destruction",
+          "name": "Destruction",
+          "role": "Ranged DPS",
+          "added": "0.1",
+          "spec_spells": [
+            "Chaos Bolt",
+            "Conflagrate",
+            "Incinerate"
+          ],
+          "talent_rows": [
+            [
+              "Fire and Ash",
+              "Conflagration of Chaos",
+              "Demon Skin"
+            ],
+            [
+              "Soulwell",
+              "Ruin",
+              "Dark Bargain"
+            ],
+            [
+              "Nether Protection",
+              "Shadow Ward",
+              "Soulstone"
+            ],
+            [
+              "Soulshatter",
+              "Doom",
+              "Bane"
+            ],
+            [
+              "Shadowfury",
+              "Soul Swap",
+              "Shadowburn"
+            ]
+          ],
+          "data_scope": "v0.23"
+        }
+      ],
+      "starter_spec": "Affliction",
+      "starter_utilities": [
+        "Gladiator's Medallion",
+        "Healing Tonic"
+      ],
+      "starter_alt_utility": "Swap Healing Tonic for Hustle to kite melee around pillars while DoTs tick.",
+      "starter_talents": {
+        "Affliction": [
+          {
+            "row": 1,
+            "pick": "Nightfall",
+            "alt": "Everlasting Affliction"
+          },
+          {
+            "row": 2,
+            "pick": "Improved Death Coil",
+            "alt": "Fel Concentration (if melee interrupts every cast)"
+          },
+          {
+            "row": 3,
+            "pick": "Fel Armor",
+            "alt": "Improved Healthstone"
+          },
+          {
+            "row": 4,
+            "pick": "Improved Fear",
+            "alt": "Shadow Embrace"
+          },
+          {
+            "row": 5,
+            "pick": "Haunt",
+            "alt": "Curse of Tongues (into caster mirrors)"
+          }
+        ]
+      },
+      "gameplan": "Spread Corruption, Curse of Agony, and Unstable Affliction to punish dispels, peel melee with Death Coil into Fear, and convert extra health with Life Tap only while safe behind a pillar.",
+      "mistake": "Tapping down to half health in line of sight of a Rogue or Marksmanship Hunter."
+    },
+    {
+      "slug": "druid",
+      "name": "Druid",
+      "icon": "/assets/arena-of-champions/icons/druid.webp",
+      "added_version": "0.1",
+      "roles": [
+        "Healer",
+        "Melee DPS",
+        "Ranged DPS"
+      ],
+      "resource": "Mana",
+      "health_v023": 4600,
+      "difficulty": "High",
+      "summary": "Versatile three-spec shapeshifter offering Restoration HoT healing, Feral Cat/Bear bleed pressure, and Balance caster burst alongside Cyclone and Entangling Roots.",
+      "base_spells": [
+        "Rejuvenation",
+        "Regrowth",
+        "Healing Touch",
+        "Wrath",
+        "Moonfire",
+        "Entangling Roots",
+        "Cyclone",
+        "Barkskin",
+        "Faerie Fire",
+        "Bash"
+      ],
+      "specs": [
+        {
+          "id": "restoration",
+          "name": "Restoration",
+          "role": "Healer",
+          "added": "0.1",
+          "spec_spells": [
+            "Lifebloom",
+            "Swiftmend",
+            "Nature's Cure",
+            "Innervate"
+          ],
+          "talent_rows": [
+            [
+              "Omen of Clarity",
+              "Living Seed",
+              "Empowered Touch"
+            ],
+            [
+              "Natural Shapeshifter",
+              "Nature's Grace",
+              "Nature's Focus"
+            ],
+            [
+              "Natural Perfection",
+              "Survival of the Fittest",
+              "Nature's Ward"
+            ],
+            [
+              "Nature's Grasp",
+              "Brambles",
+              "Improved Faerie Fire"
+            ],
+            [
+              "Tree of Life",
+              "Wild Growth",
+              "Nature's Swiftness"
+            ]
+          ],
+          "data_scope": "v0.23"
+        },
+        {
+          "id": "feral",
+          "name": "Feral",
+          "role": "Melee DPS",
+          "added": "0.1",
+          "spec_spells": [
+            "Pounce",
+            "Mangle",
+            "Shred",
+            "Rip",
+            "Ferocious Bite",
+            "Maim",
+            "Tiger's Fury"
+          ],
+          "talent_rows": [
+            [
+              "Primal Fury",
+              "Ravage",
+              "Soul of the Forest"
+            ],
+            [
+              "Feral Swiftness",
+              "Stampede",
+              "Lunar Inspiration"
+            ],
+            [
+              "Predatory Strikes",
+              "Survival of the Fittest",
+              "Well-Honed Instincts"
+            ],
+            [
+              "Infected Wounds",
+              "Nature's Grasp",
+              "Shadow Prowl"
+            ],
+            [
+              "Berserk",
+              "Bloodtalons",
+              "Leader of the Pack"
+            ]
+          ],
+          "data_scope": "v0.23"
+        },
+        {
+          "id": "balance",
+          "name": "Balance",
+          "role": "Ranged DPS",
+          "added": "0.1",
+          "spec_spells": [
+            "Starfire",
+            "Insect Swarm",
+            "Typhoon"
+          ],
+          "talent_rows": [
+            [
+              "Eclipse",
+              "Sunfire",
+              "Lunar Guidance"
+            ],
+            [
+              "Nature's Grace",
+              "Ironbark",
+              "Displacer Beast"
+            ],
+            [
+              "Owlkin Frenzy",
+              "Nurturing Instinct",
+              "Ysera's Gift"
+            ],
+            [
+              "Earth and Moon",
+              "Thorned Roots",
+              "Faerie Flame"
+            ],
+            [
+              "Starfall",
+              "Incarnation: Chosen of Elune",
+              "Hush of Elune"
+            ]
+          ],
+          "data_scope": "v0.23"
+        }
+      ],
+      "starter_spec": "Feral",
+      "starter_utilities": [
+        "Gladiator's Medallion",
+        "Bandage"
+      ],
+      "starter_alt_utility": "Restoration Druids swap Bandage for Infuse to outlast mana burns and dampening.",
+      "starter_talents": {
+        "Feral": [
+          {
+            "row": 1,
+            "pick": "Primal Fury",
+            "alt": "Soul of the Forest"
+          },
+          {
+            "row": 2,
+            "pick": "Feral Swiftness",
+            "alt": "Stampede"
+          },
+          {
+            "row": 3,
+            "pick": "Predatory Strikes",
+            "alt": "Survival of the Fittest"
+          },
+          {
+            "row": 4,
+            "pick": "Infected Wounds",
+            "alt": "Shadow Prowl"
+          },
+          {
+            "row": 5,
+            "pick": "Berserk",
+            "alt": "Leader of the Pack (for 2v2/3v3 melee teams)"
+          }
+        ]
+      },
+      "gameplan": "Keep Rejuvenation rolling before shifting into danger, stack Rip bleeds and Maim stuns on kill targets, and use Cyclone to pause an enemy's defensives or healer while your team resets.",
+      "mistake": "Getting caught out of Bear/Barkskin in caster form during a stun."
+    },
+    {
+      "slug": "shaman",
+      "name": "Shaman",
+      "icon": "/assets/arena-of-champions/icons/shaman.webp",
+      "added_version": "0.1",
+      "roles": [
+        "Healer",
+        "Melee DPS",
+        "Ranged DPS"
+      ],
+      "resource": "Mana",
+      "health_v023": 4750,
+      "difficulty": "Medium",
+      "summary": "Disruptive hybrid with Wind Shear short-cooldown interrupts, Purge, Hex, Ghost Wolf mobility, and one active totem per element plus elemental shields.",
+      "base_spells": [
+        "Lesser Healing Wave",
+        "Healing Wave",
+        "Lightning Bolt",
+        "Earth Shock",
+        "Flame Shock",
+        "Frost Shock",
+        "Wind Shear",
+        "Lightning Shield",
+        "Ghost Wolf",
+        "Purge",
+        "Hex"
+      ],
+      "specs": [
+        {
+          "id": "restoration",
+          "name": "Restoration",
+          "role": "Healer",
+          "added": "0.1",
+          "spec_spells": [
+            "Riptide",
+            "Cleanse Spirit",
+            "Healing Stream Totem"
+          ],
+          "talent_rows": [
+            [
+              "Tidal Waves",
+              "Earthliving Weapon",
+              "Ancestral Awakening"
+            ],
+            [
+              "Improved Ghost Wolf",
+              "Frozen Power",
+              "Healing Focus"
+            ],
+            [
+              "Tremor Totem",
+              "Grounding Totem",
+              "Nature's Guardian"
+            ],
+            [
+              "Earth Shield",
+              "Water Shield",
+              "Improved Shields"
+            ],
+            [
+              "Tidal Force",
+              "Spirit Link",
+              "Spiritwalker's Grace"
+            ]
+          ],
+          "data_scope": "v0.23"
+        },
+        {
+          "id": "enhancement",
+          "name": "Enhancement",
+          "role": "Melee DPS",
+          "added": "0.1",
+          "spec_spells": [
+            "Strength of Earth Totem",
+            "Stormstrike",
+            "Shamanistic Rage"
+          ],
+          "talent_rows": [
+            [
+              "Windfury Weapon",
+              "Flametongue Weapon",
+              "Rockbiter Weapon"
+            ],
+            [
+              "Improved Ghost Wolf",
+              "Frozen Power",
+              "Spirit Walk"
+            ],
+            [
+              "Maelstrom Weapon",
+              "Nature's Guardian",
+              "Improved Shields"
+            ],
+            [
+              "Cleansing Totem",
+              "Windwalk Totem",
+              "Static Shock"
+            ],
+            [
+              "Feral Spirit",
+              "Unleash Elements",
+              "Bloodlust"
+            ]
+          ],
+          "data_scope": "v0.23"
+        },
+        {
+          "id": "elemental",
+          "name": "Elemental",
+          "role": "Ranged DPS",
+          "added": "0.1",
+          "spec_spells": [
+            "Searing Totem",
+            "Lava Burst",
+            "Chain Lightning",
+            "Thunderstorm"
+          ],
+          "talent_rows": [
+            [
+              "Lightning Overload",
+              "Liquid Magma",
+              "Fulmination"
+            ],
+            [
+              "Improved Ghost Wolf",
+              "Lava Flows",
+              "Ancestral Current"
+            ],
+            [
+              "Echo of the Elements",
+              "Storm Shield",
+              "Astral Shift"
+            ],
+            [
+              "Earthgrab Totem",
+              "Cleansing Totem",
+              "Searing Flames"
+            ],
+            [
+              "Elemental Mastery",
+              "Earthquake",
+              "Lightning Lasso"
+            ]
+          ],
+          "data_scope": "v0.23"
+        }
+      ],
+      "starter_spec": "Elemental",
+      "starter_utilities": [
+        "Gladiator's Medallion",
+        "Healing Tonic"
+      ],
+      "starter_alt_utility": "Restoration Shamans take Infuse alongside Medallion; Enhancement takes Bandage or Hustle.",
+      "starter_talents": {
+        "Elemental": [
+          {
+            "row": 1,
+            "pick": "Lightning Overload",
+            "alt": "Fulmination"
+          },
+          {
+            "row": 2,
+            "pick": "Improved Ghost Wolf",
+            "alt": "Lava Flows"
+          },
+          {
+            "row": 3,
+            "pick": "Astral Shift",
+            "alt": "Echo of the Elements"
+          },
+          {
+            "row": 4,
+            "pick": "Earthgrab Totem",
+            "alt": "Cleansing Totem"
+          },
+          {
+            "row": 5,
+            "pick": "Elemental Mastery",
+            "alt": "Lightning Lasso (for kill setups)"
+          }
+        ]
+      },
+      "gameplan": "Keep Flame Shock active to guarantee Lava Burst pressure, disrupt enemy casts with Wind Shear on cooldown, use Thunderstorm to knock melee off Blade's Edge bridge or away from pillars, and Purge enemy shields.",
+      "mistake": "Forgetting that only one totem per element stays active at a time and accidentally overwriting Grounding or Tremor Totem."
+    },
+    {
+      "slug": "death-knight",
+      "name": "Death Knight",
+      "icon": null,
+      "added_version": "0.34",
+      "roles": [
+        "Melee DPS"
+      ],
+      "resource": "Runes",
+      "health_v023": null,
+      "difficulty": "Medium",
+      "summary": "Tenth playable class added in patch v0.34 with Unholy, Frost, and Blood specializations. Exact base health and individual talent-row names are not included in the v0.23 client snapshot; check the in-game Spells & Talents (N) panel for current patch tooltips.",
+      "base_spells": [],
+      "specs": [
+        {
+          "id": "unholy",
+          "name": "Unholy",
+          "role": "Melee DPS",
+          "added": "0.34",
+          "spec_spells": [],
+          "talent_rows": [],
+          "data_scope": "v0.34+"
+        },
+        {
+          "id": "frost",
+          "name": "Frost",
+          "role": "Melee DPS",
+          "added": "0.34",
+          "spec_spells": [],
+          "talent_rows": [],
+          "data_scope": "v0.34+"
+        },
+        {
+          "id": "blood",
+          "name": "Blood",
+          "role": "Melee DPS",
+          "added": "0.34",
+          "spec_spells": [],
+          "talent_rows": [],
+          "data_scope": "v0.34+"
+        }
+      ],
+      "starter_spec": "Unholy or Frost",
+      "starter_utilities": [
+        "Gladiator's Medallion",
+        "Hustle"
+      ],
+      "starter_alt_utility": "Swap Hustle for Healing Tonic or Bandage if you want an extra self-heal in 1v1 duels.",
+      "starter_talents": {},
+      "gameplan": "Pair Gladiator's Medallion with Hustle to close gaps when facing ranged casters, and open the in-game Spells & Talents (N) panel to verify current v0.34+ row tooltips and leaderboard picks.",
+      "mistake": "Assuming older v0.23 guide rosters still cap at 9 classes—check the in-game leaderboard class filter to see current Death Knight ladder builds."
+    }
+  ]
+}

@@ -11,8 +11,10 @@
   --line: #2c3646;
   --pale: #151c27;
   --white: #121822;
-  --muted: #aeb8c8;
+  --muted: #b8c2d2;
   --gold: #e0b26a;
+  --crimson: #b8322f;
+  --steel: #4a78b0;
   --heading: "Cinzel Arena", Georgia, serif;
   --body: system-ui, sans-serif;
   margin: 0;
@@ -26,9 +28,9 @@
 .arena-of-champions-theme .wrap { width: min(calc(100% - 32px), 1200px); margin-inline: auto; }
 .arena-of-champions-theme a { color: var(--gold); text-underline-offset: .2em; }
 .arena-of-champions-theme :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-.arena-of-champions-theme h1, .arena-of-champions-theme h2 { font-family: var(--heading); line-height: 1.16; }
-.arena-of-champions-theme h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
-.arena-of-champions-theme .skip { position: absolute; inset: 8px auto auto 12px; z-index: 5; padding: 8px 16px; background: var(--paper); }
+.arena-of-champions-theme h1, .arena-of-champions-theme h2, .arena-of-champions-theme h3 { font-family: var(--heading); line-height: 1.18; }
+.arena-of-champions-theme h2 { font-size: clamp(1.38rem, 3vw, 1.95rem); }
+.arena-of-champions-theme .skip { position: absolute; inset: 8px auto auto 12px; z-index: 5; padding: 8px 16px; background: var(--paper); text-decoration: none; }
 .arena-of-champions-theme .skip:not(:focus) { clip-path: inset(50%); }
 
 .arena-of-champions-theme .top {
@@ -49,7 +51,7 @@
   color: var(--gold);
   background: #1d1416;
 }
-.arena-of-champions-theme .desktop-nav { display: flex; gap: 26px; }
+.arena-of-champions-theme .desktop-nav { display: flex; gap: 22px; flex-wrap: wrap; }
 .arena-of-champions-theme .top nav a, .arena-of-champions-theme .footer nav a {
   display: inline-flex;
   align-items: center;
@@ -58,13 +60,15 @@
   text-decoration: none;
   font-weight: 650;
 }
+.arena-of-champions-theme .top nav a[aria-current="page"] { color: var(--gold); border-bottom: 2px solid var(--gold); }
 .arena-of-champions-theme .top nav a:hover, .arena-of-champions-theme .footer nav a:hover { color: var(--gold); text-decoration: underline; }
 .arena-of-champions-theme .mobile-nav { display: none; }
 .arena-of-champions-theme .mobile-nav summary {
   min-height: 44px;
-  padding: 9px 12px;
-  border: 1px solid var(--line);
+  padding: 9px 14px;
+  border: 1px solid #6b7d96;
   background: var(--pale);
+  color: var(--ink);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -79,20 +83,164 @@
 }
 .arena-of-champions-theme .mobile-links a { display: flex; }
 
+/* Inner page header, breadcrumbs, TOC */
+.arena-of-champions-theme .page-wrap { padding-block: 24px 44px; }
+.arena-of-champions-theme .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 14px; font-size: .88rem; color: var(--muted); }
+.arena-of-champions-theme .crumbs a { color: var(--gold); text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
+.arena-of-champions-theme .crumbs a:hover { text-decoration: underline; }
+.arena-of-champions-theme .article-head { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 22px; }
+.arena-of-champions-theme .article-head h1 { margin: 0 0 10px; font-size: clamp(1.75rem, 4vw, 2.75rem); color: var(--ink); }
+.arena-of-champions-theme .meta-line { margin: 0 0 12px; color: var(--gold); font-size: .86rem; font-weight: 650; letter-spacing: .02em; }
+.arena-of-champions-theme .answer-lead { max-width: 72ch; margin: 0; color: #dbe2ee; font-size: 1.04rem; }
+
+.arena-of-champions-theme .toc-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 24px; padding: 12px 14px; border: 1px solid var(--line); background: var(--pale); }
+.arena-of-champions-theme .toc-strip a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; border: 1px solid #3c4b62; background: #0d131c; color: var(--ink); text-decoration: none; font-size: .9rem; font-weight: 600; }
+.arena-of-champions-theme .toc-strip a:hover { border-color: var(--gold); color: var(--gold); }
+
+/* Prose & shared content components */
+.arena-of-champions-theme .guide-content > section { padding-block: 20px; border-top: 1px solid var(--line); scroll-margin-block-start: 16px; }
+.arena-of-champions-theme .guide-content > section:first-of-type { border-top: 0; padding-top: 6px; }
+.arena-of-champions-theme .guide-content h2 { margin: 0 0 12px; color: var(--ink); }
+.arena-of-champions-theme .guide-content h2::before { content: ""; display: block; width: 34px; height: 3px; margin-bottom: 9px; background: var(--crimson); }
+.arena-of-champions-theme .guide-content h3 { margin: 20px 0 8px; font-size: 1.12rem; color: var(--ink); }
+.arena-of-champions-theme .guide-content p { max-width: 72ch; margin: 0 0 12px; color: var(--muted); }
+.arena-of-champions-theme .guide-content strong, .arena-of-champions-theme .guide-content b { color: var(--ink); }
+.arena-of-champions-theme .guide-content a { color: #8cb6e8; }
+.arena-of-champions-theme .guide-content ul, .arena-of-champions-theme .guide-content ol { max-width: 72ch; color: var(--muted); padding-left: 22px; }
+.arena-of-champions-theme .guide-content li { margin-bottom: 8px; }
+.arena-of-champions-theme .guide-content kbd { display: inline-block; padding: 1px 6px; border: 1px solid #596c87; background: #0a0e14; color: var(--ink); font: 600 .84rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+/* Ordered starter checklist */
+.arena-of-champions-theme .start-steps { counter-reset: s; display: grid; gap: 10px; list-style: none; margin: 16px 0 20px; padding: 0; max-width: 74ch; color: var(--muted); }
+.arena-of-champions-theme .start-steps li { counter-increment: s; position: relative; margin: 0; padding: 14px 16px 14px 62px; border: 1px solid var(--line); background: var(--pale); }
+.arena-of-champions-theme .start-steps li::before { content: counter(s); position: absolute; left: 14px; top: 12px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #b8884a; color: var(--gold); background: #1d1416; font: 800 1.08rem/1 var(--heading); }
+
+/* Interactive filter bar (08 F4) */
+.arena-of-champions-theme .filter-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; align-items: end; margin: 18px 0 12px; padding: 14px; border: 1px solid #3c4b62; background: var(--pale); }
+.arena-of-champions-theme .filter-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.arena-of-champions-theme .filter-field label { font-size: .82rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: .04em; }
+.arena-of-champions-theme .filter-field input,
+.arena-of-champions-theme .filter-field select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #6b7d96;
+  background: #0a0e14;
+  color: var(--ink);
+  font: inherit;
+  font-size: .94rem;
+}
+.arena-of-champions-theme .filter-actions { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.arena-of-champions-theme .filter-reset {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #b8884a;
+  background: #1d1416;
+  color: var(--gold);
+  font: 700 .9rem/1 var(--body);
+  cursor: pointer;
+}
+.arena-of-champions-theme .filter-reset:hover { background: #2c1d20; }
+.arena-of-champions-theme .filter-status { margin: 0 0 12px; font-size: .9rem; color: var(--gold); font-weight: 650; }
+
+/* Tables */
+.arena-of-champions-theme .arena-table-wrap { margin: 14px 0 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); background: var(--pale); }
+.arena-of-champions-theme .arena-table { width: 100%; border-collapse: collapse; font-size: .93rem; text-align: left; }
+.arena-of-champions-theme .arena-table th, .arena-of-champions-theme .arena-table td { padding: 10px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.arena-of-champions-theme .arena-table tr:last-child td { border-bottom: 0; }
+.arena-of-champions-theme .arena-table thead th { background: #0a0e14; color: var(--gold); font-family: var(--heading); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.arena-of-champions-theme .arena-table td { color: var(--muted); }
+.arena-of-champions-theme .arena-table td:first-child { color: var(--ink); font-weight: 650; }
+.arena-of-champions-theme .arena-table.wide-table { min-width: 680px; }
+.arena-of-champions-theme .arena-table .class-cell { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.arena-of-champions-theme .arena-table .class-cell img { width: 36px; height: 36px; flex: 0 0 36px; border: 1px solid #6b7d96; display: block; }
+.arena-of-champions-theme .arena-table .class-cell a { color: var(--gold); text-decoration: none; font-weight: 700; }
+.arena-of-champions-theme .arena-table .class-cell a:hover { text-decoration: underline; }
+.arena-of-champions-theme .dk-badge { display: inline-grid; place-items: center; width: 36px; height: 36px; flex: 0 0 36px; border: 1px solid #b45a56; background: #2c1418; color: #ffd4d0; font: 800 .78rem/1 var(--heading); }
+.arena-of-champions-theme .empty-row td { text-align: center; padding: 18px; color: var(--gold); }
+
+/* Loadout & class detail cards */
+.arena-of-champions-theme .loadout,
+.arena-of-champions-theme .class-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin: 16px 0 22px; }
+.arena-of-champions-theme .loadout-card,
+.arena-of-champions-theme .class-card { padding: 16px; border: 1px solid var(--line); border-top: 3px solid var(--steel); background: var(--pale); }
+.arena-of-champions-theme .loadout-card:nth-child(3n+2),
+.arena-of-champions-theme .class-card:nth-child(3n+2) { border-top-color: #b8884a; }
+.arena-of-champions-theme .loadout-card:nth-child(3n),
+.arena-of-champions-theme .class-card:nth-child(3n) { border-top-color: var(--crimson); }
+.arena-of-champions-theme .card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.arena-of-champions-theme .card-head img { width: 40px; height: 40px; flex: 0 0 40px; border: 1px solid #b8884a; display: block; }
+.arena-of-champions-theme .card-head h3 { margin: 0; font-size: 1.08rem; color: var(--ink); }
+.arena-of-champions-theme .card-sub { margin: 2px 0 0; font-size: .84rem; color: var(--gold); }
+.arena-of-champions-theme .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+.arena-of-champions-theme .pill { display: inline-block; padding: 2px 8px; border: 1px solid #4a5a73; background: #0a0e14; color: #dbe2ee; font-size: .8rem; font-weight: 600; }
+.arena-of-champions-theme .talent-rows { margin: 10px 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: .9rem; color: var(--muted); }
+.arena-of-champions-theme .talent-rows li { margin: 0; padding: 6px 10px; background: #0d131c; border-left: 2px solid #b8884a; }
+.arena-of-champions-theme .card-cta { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); text-decoration: none; font-weight: 700; font-size: .9rem; }
+.arena-of-champions-theme .card-cta:hover { text-decoration: underline; }
+
+/* Images */
+.arena-of-champions-theme .game-image { margin: 18px 0; padding: 6px; background: #0a0e14; border: 1px solid #4a5a73; max-width: 100%; }
+.arena-of-champions-theme .game-image a { display: block; text-decoration: none; }
+.arena-of-champions-theme .game-image img { display: block; width: auto !important; margin-inline: auto; max-width: 100%; height: auto; max-height: min(62vh, 520px); object-fit: contain; }
+.arena-of-champions-theme .prose figure img { width: auto !important; max-height: min(62vh, 520px); object-fit: contain; }
+
+/* FAQ & related tasks */
+.arena-of-champions-theme .faq-list { display: grid; gap: 10px; max-width: 74ch; }
+.arena-of-champions-theme .faq-item { padding: 14px 16px; border: 1px solid var(--line); background: var(--pale); }
+.arena-of-champions-theme .faq-item h3 { margin: 0 0 6px; font-size: 1.02rem; color: var(--ink); }
+.arena-of-champions-theme .faq-item p { margin: 0; }
+
+.arena-of-champions-theme .related-tasks { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+.arena-of-champions-theme .related-tasks h2 { margin: 0 0 12px; font-size: 1.35rem; }
+.arena-of-champions-theme .related-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.arena-of-champions-theme .related-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  background: var(--pale);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 650;
+}
+.arena-of-champions-theme .related-links a:hover { background: #1c2636; color: var(--gold); }
+.arena-of-champions-theme .back-top { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; color: var(--gold); text-decoration: none; font-weight: 650; }
+.arena-of-champions-theme .back-top:hover { text-decoration: underline; }
+
 .arena-of-champions-theme .footer { border-top: 1px solid var(--line); background: #0a0e14; padding-block: 24px; }
 .arena-of-champions-theme .footer-grid { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 30px; }
 .arena-of-champions-theme .footer strong { font-family: var(--heading); }
 .arena-of-champions-theme .footer p { margin: 3px 0 0; color: var(--muted); }
 .arena-of-champions-theme .footer nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
-.arena-of-champions-theme .prose figure img { max-height: min(70vh, 640px); object-fit: contain; }
 
 @media (max-width: 900px) {
   .arena-of-champions-theme .desktop-nav { display: none; }
   .arena-of-champions-theme .mobile-nav { display: block; }
 }
 
+@media (max-width: 640px) {
+  .arena-of-champions-theme .arena-table.stack-table thead { display: none; }
+  .arena-of-champions-theme .arena-table.stack-table,
+  .arena-of-champions-theme .arena-table.stack-table tbody,
+  .arena-of-champions-theme .arena-table.stack-table tr,
+  .arena-of-champions-theme .arena-table.stack-table td { display: block; width: 100%; }
+  .arena-of-champions-theme .arena-table.stack-table tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .arena-of-champions-theme .arena-table.stack-table tr:last-child { border-bottom: 0; }
+  .arena-of-champions-theme .arena-table.stack-table td { padding: 3px 0; border: 0; }
+  .arena-of-champions-theme .arena-table.stack-table td:first-child { color: var(--gold); font-family: var(--heading); font-size: .96rem; margin-bottom: 4px; }
+}
+
 @media (max-width: 600px) {
   .arena-of-champions-theme .top > .wrap { min-height: 63px; }
   .arena-of-champions-theme .brand { gap: 9px; font-size: .93rem; }
   .arena-of-champions-theme .footer-grid { gap: 7px; }
+  .arena-of-champions-theme .start-steps li { padding-left: 56px; }
+  .arena-of-champions-theme .crumbs span { display: none; }
 }

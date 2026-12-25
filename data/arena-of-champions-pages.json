@@ -2,20 +2,77 @@
   "site": "https://megabonk.org",
   "name": "Arena of Champions",
   "base": "/arena-of-champions/",
-  "nav": [],
+  "nav": ["classes", "builds", "beginners-guide"],
   "nav_extra": [
-    {"label": "Play", "href": "#play"},
-    {"label": "Start here", "href": "#start"},
-    {"label": "Connection help", "href": "#help"}
+    {"label": "Play", "href": "/arena-of-champions/"}
   ],
-  "sections": [],
+  "sections": [
+    {"id": "classes", "label": "Classes"},
+    {"id": "builds", "label": "Builds"},
+    {"id": "guides", "label": "How to Play"}
+  ],
+  "integrations": {
+    "all": ["nitropay-stub", "nitropay-loader", "nitropay-units"]
+  },
   "pages": [
-    {"slug": "", "title": "Play Arena of Champions online", "updated": "2026-12-04"}
+    {
+      "slug": "",
+      "title": "Play Arena of Champions online",
+      "updated": "2026-12-25"
+    },
+    {
+      "slug": "classes",
+      "title": "Arena of Champions Classes & Specs",
+      "section": "classes",
+      "updated": "2026-12-25",
+      "related": ["builds", "beginners-guide"]
+    },
+    {
+      "slug": "builds",
+      "title": "Arena of Champions Builds & Utilities",
+      "section": "builds",
+      "updated": "2026-12-25",
+      "related": ["classes", "beginners-guide"]
+    },
+    {
+      "slug": "beginners-guide",
+      "title": "How to Play Arena of Champions",
+      "section": "guides",
+      "updated": "2026-12-25",
+      "related": ["classes", "builds"]
+    }
   ],
   "tasks": [
-    {"id": "start", "label": "Guest play & controls", "summary": "Key bindings, utility slots, modes and classes."},
-    {"id": "desktop", "label": "Windows & saves", "summary": "Official PC client, SmartScreen and guest progress."},
-    {"id": "help", "label": "Connection & lag", "summary": "Fix loading stalls, server errors and browser ping."}
+    {
+      "href": "/arena-of-champions/classes/",
+      "label": "All {classes} classes & {specs} specs",
+      "summary": "Interactive filter by role, resource, base HP and core spells."
+    },
+    {
+      "href": "/arena-of-champions/builds/",
+      "label": "Builds, talents & utilities",
+      "summary": "Starter loadouts, {utilities} utility stats, {talent_rows}-row talents and 2v2/3v3 comps."
+    },
+    {
+      "href": "/arena-of-champions/beginners-guide/",
+      "label": "How to play & {live_arenas} arenas",
+      "summary": "Keybinds, {action_bar_slots}-slot action bar, dampening, duels and map LoS tips."
+    },
+    {
+      "href": "#desktop",
+      "label": "Windows & saves",
+      "summary": "Official PC client, SmartScreen/Chrome notice and guest progress."
+    },
+    {
+      "href": "#help",
+      "label": "Connection & lag",
+      "summary": "Fix Cloudflare checks, loading stalls, server full and browser ping."
+    },
+    {
+      "href": "#faq",
+      "label": "FAQ & similar games",
+      "summary": "Discord, leaderboards, action bars and Azeroth Survivors differences."
+    }
   ],
   "trust_links": [
     {"label": "About", "href": "/about/"},

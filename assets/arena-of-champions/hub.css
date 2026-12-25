@@ -2,10 +2,10 @@
 
 /* 全宽首屏：截图作背景，左侧渐变压暗承载文字 */
 .arena-of-champions-hub .arena-hero { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--line); }
-.arena-of-champions-hub .arena-backdrop { position: absolute; inset: 0; z-index: -2; margin: 0; }
+.arena-of-champions-hub .arena-backdrop { position: absolute; inset: 0; z-index: -1; margin: 0; }
+.arena-of-champions-hub .arena-backdrop::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, #0d1117 10%, #0d1117e6 48%, #0d111773 80%, #0d111733), linear-gradient(180deg, #0d1117cc, transparent 34%), linear-gradient(0deg, #0d1117, transparent 38%); }
 .arena-of-champions-hub .arena-backdrop img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 88%; filter: brightness(.85) saturate(.9); }
-.arena-of-champions-hub .arena-backdrop figcaption { position: absolute; right: 14px; bottom: 14px; padding: 2px 8px; background: #0d1117b3; color: #b9c3d3; font-size: .72rem; line-height: 1.5; }
-.arena-of-champions-hub .arena-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #0d1117 10%, #0d1117e6 48%, #0d111773 80%, #0d111733), linear-gradient(180deg, #0d1117cc, transparent 34%), linear-gradient(0deg, #0d1117, transparent 38%); }
+.arena-of-champions-hub .arena-backdrop figcaption { position: absolute; right: 14px; bottom: 14px; z-index: 2; padding: 3px 9px; background: #0d1117eb; border: 1px solid #3c4b62; color: #dbe2ee; font-size: .74rem; line-height: 1.5; }
 .arena-of-champions-hub .arena-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, #2f6fb3 0 50%, #b8322f 50% 100%); }
 .arena-of-champions-hub .arena-hero-in { padding-block: 38px 46px; }
 .arena-of-champions-hub .arena-intro { max-width: 600px; }
@@ -13,7 +13,7 @@
 .arena-of-champions-hub .arena-platform span { margin-inline: 4px; }
 .arena-of-champions-hub h1 { font-size: clamp(2.2rem, 5.2vw, 4.3rem); font-weight: 800; margin: 0; text-wrap: balance; text-shadow: 0 2px 18px #000a; }
 .arena-of-champions-hub .arena-lead { max-width: 46ch; color: #d3dae6; margin: 14px 0 16px; font-size: 1.05rem; }
-.arena-of-champions-hub .bracket-chips { display: flex; gap: 8px; list-style: none; margin: 0 0 22px; padding: 0; }
+.arena-of-champions-hub .bracket-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 22px; padding: 0; }
 .arena-of-champions-hub .bracket-chips li { padding: 3px 14px; border: 1px solid #5d7ba3; background: #16233699; color: #dbe6f5; font: 800 .9rem/1.5 var(--heading); letter-spacing: .06em; }
 .arena-of-champions-hub .bracket-chips li:nth-child(3) { border-color: #b45a56; background: #3a161899; color: #ffe0dd; }
 .arena-of-champions-hub .arena-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
@@ -21,11 +21,14 @@
 .arena-of-champions-hub .primary:hover { background: #cf4039; }
 .arena-of-champions-hub .arena-destination { margin: 0; max-width: 30ch; color: #b9c3d3; font-size: .8rem; line-height: 1.4; }
 
-/* 任务入口：三张带色条的快捷卡 */
+/* 任务入口：核心专题页与页内快捷卡 */
 .arena-of-champions-hub .task-grid { display: grid; gap: 8px; padding-block: 18px 6px; }
-.arena-of-champions-hub .task-grid a { display: block; padding: 11px 16px; border: 1px solid var(--line); border-left: 3px solid #2f6fb3; background: var(--pale); text-decoration: none; }
-.arena-of-champions-hub .task-grid a:nth-child(2) { border-left-color: #8d6a3a; }
+.arena-of-champions-hub .task-grid a { display: block; padding: 12px 16px; border: 1px solid var(--line); border-left: 3px solid #2f6fb3; background: var(--pale); text-decoration: none; }
+.arena-of-champions-hub .task-grid a:nth-child(2) { border-left-color: #b8884a; }
 .arena-of-champions-hub .task-grid a:nth-child(3) { border-left-color: #b8322f; }
+.arena-of-champions-hub .task-grid a:nth-child(4) { border-left-color: #5b8a72; }
+.arena-of-champions-hub .task-grid a:nth-child(5) { border-left-color: #7c67a8; }
+.arena-of-champions-hub .task-grid a:nth-child(6) { border-left-color: #4f88a8; }
 .arena-of-champions-hub .task-grid a:hover { background: #1c2636; }
 .arena-of-champions-hub .task-grid strong { display: flex; justify-content: space-between; gap: 8px; color: var(--ink); }
 .arena-of-champions-hub .task-grid a > span { display: block; color: var(--muted); font-size: .88rem; }
@@ -38,44 +41,17 @@
 .arena-of-champions-hub .arena-notes strong, .arena-of-champions-hub .arena-notes b { color: var(--ink); }
 .arena-of-champions-hub .arena-notes a { color: #8cb6e8; }
 
-/* 三步做成编号卡片 */
-.arena-of-champions-hub .start-steps { counter-reset: s; display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; color: var(--muted); }
-.arena-of-champions-hub .start-steps li { counter-increment: s; position: relative; padding: 14px 16px 14px 64px; border: 1px solid var(--line); background: var(--pale); }
-.arena-of-champions-hub .start-steps li::before { content: counter(s); position: absolute; left: 14px; top: 10px; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #b8884a; color: var(--gold); background: #1d1416; font: 800 1.15rem/1 var(--heading); }
 .arena-of-champions-hub .arena-notes .arena-check { border-left: 3px solid #b8322f; background: var(--pale); padding: 12px 16px; }
 .arena-of-champions-hub .arena-notes .game-image { margin-block: 20px 0; padding: 4px; background: #0a0e14; border: 1px solid #4a5a73; border-radius: 0; }
 .arena-of-champions-hub .arena-notes .game-image img { border-radius: 0; }
 .arena-of-champions-hub .arena-notes kbd { display: inline-block; padding: 1px 6px; border: 1px solid #4a5a73; background: #0a0e14; color: var(--ink); font: 600 .84rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; }
 .arena-of-champions-hub .arena-notes h3 { margin: 22px 0 10px; font-family: var(--heading); font-size: 1.12rem; color: var(--ink); }
-.arena-of-champions-hub .arena-table-wrap { margin: 14px 0 16px; overflow-x: auto; border: 1px solid var(--line); background: var(--pale); }
-.arena-of-champions-hub .arena-table { width: 100%; border-collapse: collapse; font-size: .92rem; text-align: left; }
-.arena-of-champions-hub .arena-table th, .arena-of-champions-hub .arena-table td { padding: 10px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.arena-of-champions-hub .arena-table tr:last-child td { border-bottom: 0; }
-.arena-of-champions-hub .arena-table thead th { background: #0a0e14; color: var(--gold); font-family: var(--heading); font-size: .84rem; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
-.arena-of-champions-hub .arena-table td { color: var(--muted); }
-.arena-of-champions-hub .arena-table td:first-child { color: var(--ink); font-weight: 650; }
-.arena-of-champions-hub .faq-list { display: grid; gap: 10px; }
-.arena-of-champions-hub .faq-item { padding: 14px 16px; border: 1px solid var(--line); background: var(--pale); }
-.arena-of-champions-hub .faq-item h3 { margin: 0 0 6px; font-family: var(--heading); font-size: 1.02rem; color: var(--ink); }
-.arena-of-champions-hub .faq-item p { margin: 0; }
-
-@media (max-width: 640px) {
-  .arena-of-champions-hub .arena-table thead { display: none; }
-  .arena-of-champions-hub .arena-table,
-  .arena-of-champions-hub .arena-table tbody,
-  .arena-of-champions-hub .arena-table tr,
-  .arena-of-champions-hub .arena-table td { display: block; width: 100%; }
-  .arena-of-champions-hub .arena-table tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
-  .arena-of-champions-hub .arena-table tr:last-child { border-bottom: 0; }
-  .arena-of-champions-hub .arena-table td { padding: 3px 0; border: 0; }
-  .arena-of-champions-hub .arena-table td:first-child { color: var(--gold); font-family: var(--heading); font-size: .96rem; margin-bottom: 4px; }
-}
 
 .arena-of-champions-hub .play-recommendations { max-width: none; margin: 30px 0 46px; padding-top: 26px; border-top: 1px solid var(--line); }
 .arena-of-champions-hub .play-rec-heading > p { display: none; }
 .arena-of-champions-hub .play-rec-grid { gap: 10px; }
 .arena-of-champions-hub .play-rec-card { border: 1px solid var(--line); background: var(--pale); border-radius: 0; box-shadow: none; }
-.arena-of-champions-hub .play-rec-link { display: grid; grid-template-columns: minmax(92px, 29%) 1fr; align-items: center; height: 100%; color: var(--ink); }
+.arena-of-champions-hub .play-rec-link { display: grid; grid-template-columns: minmax(92px, 29%) 1fr; align-items: center; height: 100%; color: var(--ink); text-decoration: none; }
 .arena-of-champions-hub .play-rec-link img { border: 0; object-fit: cover; aspect-ratio: 4 / 3; }
 .arena-of-champions-hub .play-rec-link > div { min-width: 0; padding: 12px; }
 .arena-of-champions-hub .play-rec-link h3 { margin: 0 0 4px; font-size: 1.02rem; }
@@ -84,13 +60,17 @@
 .arena-of-champions-hub .play-rec-link:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
 
 @media (max-width: 720px) {
-  .arena-of-champions-hub .arena-hero-in { padding-block: 26px 30px; }
-  .arena-of-champions-hub .arena-hero::before { background: linear-gradient(0deg, #0d1117 6%, #0d1117f2 60%, #0d1117cc); }
+  .arena-of-champions-hub .arena-hero-in { padding-block: 16px 18px; }
+  .arena-of-champions-hub .arena-platform { margin-bottom: 6px; }
+  .arena-of-champions-hub .arena-lead { margin: 8px 0 10px; font-size: .96rem; }
+  .arena-of-champions-hub .bracket-chips { margin: 0 0 12px; }
+  .arena-of-champions-hub .arena-backdrop::after { background: linear-gradient(0deg, #0d1117 6%, #0d1117f2 60%, #0d1117cc); }
+  .arena-of-champions-hub .task-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding-block: 12px 4px; }
   .arena-of-champions-hub .task-grid a > span { display: none; }
-  .arena-of-champions-hub .task-grid a { min-height: 44px; }
+  .arena-of-champions-hub .task-grid a { min-height: 44px; padding: 9px 11px; font-size: .9rem; }
   .arena-of-champions-hub .start-steps li { padding-left: 58px; }
 }
 @media (min-width: 721px) {
-  .arena-of-champions-hub .arena-hero-in { padding-block: 78px 84px; }
-  .arena-of-champions-hub .task-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-block: 26px 10px; }
+  .arena-of-champions-hub .arena-hero-in { padding-block: 74px 80px; }
+  .arena-of-champions-hub .task-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-block: 24px 10px; }
 }
