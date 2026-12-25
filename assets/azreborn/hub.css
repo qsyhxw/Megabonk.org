@@ -1,0 +1,364 @@
+/* Azeroth Survivors Reborn (AzReborn) Hub layout — edge-to-edge Icecrown hero,
+   straddling 3-Hero-Class unlock strip, asymmetric 2-wide + 4-compact command board,
+   and live 200-run Mythic leaderboard distribution bars. */
+
+body.azr-hub main,
+body.azr-hub.guide-layout main { max-width: none; width: 100%; padding: 0; }
+
+/* ---------- Full-bleed Citadel Hero ---------- */
+.azr-hero {
+  position: relative;
+  background:
+    radial-gradient(1100px 420px at 78% 18%, rgba(56, 189, 248, .22), transparent 64%),
+    linear-gradient(125deg, #081322 0%, #0f243d 55%, #163354 100%);
+  color: #f4f9ff;
+  padding: 30px 0 46px;
+  border-bottom: 3px solid #2b557f;
+}
+.azr-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr);
+  gap: 28px;
+  align-items: center;
+}
+.azr-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  border: 1px solid rgba(125, 211, 252, .45);
+  background: rgba(11, 24, 41, .75);
+  color: #bae6fd;
+  font: 700 11.5px/1.3 var(--azr-body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.azr-hero h1 {
+  color: #ffffff;
+  font-size: clamp(1.95rem, 4.1vw, 3.05rem);
+  margin: 10px 0 8px;
+}
+.azr-hero-sub {
+  color: #dbe9f7;
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0 0 12px;
+  max-width: 58ch;
+}
+.azr-status-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 13px;
+  color: #b8d3eb;
+  margin: 0 0 16px;
+}
+.azr-status-line span { white-space: nowrap; }
+.azr-status-line strong { color: var(--azr-gold); }
+.azr-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.azr-hero .btn-primary-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 4px;
+  background: var(--azr-gold);
+  color: #0b1829;
+  border: 1.5px solid #fde68a;
+  font: 700 14.5px/1.2 var(--azr-body);
+  text-decoration: none;
+}
+.azr-hero .btn-primary-gold:hover { background: #fde68a; color: #081322; }
+.azr-hero .btn-outline-ice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 4px;
+  background: rgba(11, 24, 41, .55);
+  color: #f0f8ff;
+  border: 1.5px solid #7dd3fc;
+  font: 700 14.5px/1.2 var(--azr-body);
+  text-decoration: none;
+}
+.azr-hero .btn-outline-ice:hover { background: rgba(125, 211, 252, .18); color: #ffffff; }
+
+.azr-hero-media {
+  position: relative;
+  border: 1px solid rgba(125, 211, 252, .38);
+  border-radius: 5px;
+  overflow: hidden;
+  background: #081322;
+  box-shadow: 0 16px 36px rgba(3, 10, 20, .55);
+}
+.azr-hero-media img {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+}
+.azr-hero-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: rgba(8, 19, 34, .92);
+  color: #cbe0f5;
+  font-size: 12.5px;
+  border-top: 1px solid rgba(125, 211, 252, .25);
+}
+
+/* ---------- Straddling 3-Hero-Class Unlock Strip ---------- */
+.azr-unlock-strip-wrap {
+  margin-top: -26px;
+  position: relative;
+  z-index: 10;
+}
+.azr-unlock-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.azr-unlock-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--azr-surface);
+  border: 1px solid var(--azr-line);
+  border-top: 3px solid var(--azr-accent);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--azr-ink);
+  box-shadow: 0 8px 20px rgba(11, 24, 41, .1);
+  min-width: 0;
+}
+.azr-unlock-card:hover {
+  border-color: var(--azr-accent);
+  transform: translateY(-1px);
+}
+.azr-unlock-card img {
+  width: 42px;
+  height: 42px;
+  border-radius: 4px;
+  border: 1px solid #2b4e73;
+  background: #0b1829;
+  flex: none;
+}
+.azr-unlock-card strong {
+  display: block;
+  font-family: var(--azr-display);
+  font-size: 1rem;
+  color: var(--azr-citadel);
+}
+.azr-unlock-card span {
+  display: block;
+  font-size: 13px;
+  color: var(--azr-muted);
+  line-height: 1.35;
+}
+
+/* ---------- Asymmetric Command Board (2-wide + 4-compact) ---------- */
+.azr-section { padding: 28px 0 4px; }
+.azr-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.azr-section-head h2 { margin: 0; border: 0; padding: 0; }
+.azr-section-head p { margin: 0; font-size: 14px; color: var(--azr-muted); }
+
+.azr-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.azr-task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px 16px;
+  background: var(--azr-surface);
+  border: 1px solid var(--azr-line);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--azr-ink);
+  min-width: 0;
+  transition: border-color .15s ease;
+}
+.azr-task-card.is-wide {
+  grid-column: span 2;
+  background: linear-gradient(135deg, #ffffff 0%, #eaf3fa 100%);
+  border-left: 4px solid var(--azr-accent);
+}
+.azr-task-card:hover {
+  border-color: var(--azr-accent);
+  color: var(--azr-ink);
+}
+.azr-task-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.azr-task-top img {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  border: 1px solid #355270;
+  background: #0b1829;
+  flex: none;
+}
+.azr-task-top h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--azr-citadel);
+}
+.azr-task-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--azr-muted);
+  line-height: 1.48;
+}
+.azr-task-cta {
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--azr-accent);
+}
+
+/* ---------- Live Mythic Leaderboard Preview + Patch Notes Split ---------- */
+.azr-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .95fr);
+  gap: 16px;
+}
+.azr-panel {
+  background: var(--azr-surface);
+  border: 1px solid var(--azr-line);
+  border-radius: 4px;
+  padding: 16px 18px;
+  min-width: 0;
+}
+.azr-panel h2, .azr-panel h3 { margin-top: 0; }
+.azr-bar-list { display: grid; gap: 9px; margin: 12px 0; }
+.azr-bar-row {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr) 74px;
+  gap: 10px;
+  align-items: center;
+  font-size: 13.5px;
+}
+.azr-bar-class {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: var(--azr-citadel);
+  text-decoration: none;
+  min-width: 0;
+}
+.azr-bar-class:hover { color: var(--azr-accent); }
+.azr-bar-class img { width: 24px; height: 24px; border-radius: 3px; border: 1px solid #355270; flex: none; }
+.azr-bar-track {
+  height: 12px;
+  background: var(--azr-surface-alt);
+  border: 1px solid var(--azr-line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.azr-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #145580, #0284c7);
+}
+.azr-bar-val {
+  text-align: right;
+  font-weight: 700;
+  color: var(--azr-citadel);
+  white-space: nowrap;
+}
+
+.azr-update-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: grid;
+  gap: 10px;
+}
+.azr-update-list li {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dde7f0;
+  font-size: 14px;
+}
+.azr-update-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.azr-update-date {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--azr-accent);
+  margin-right: 6px;
+}
+
+/* ---------- Quick Class Roster Strip ---------- */
+.azr-roster-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.azr-roster-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  min-height: 44px;
+  background: var(--azr-surface);
+  border: 1px solid var(--azr-line);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--azr-citadel);
+  font: 700 13px/1.2 var(--azr-body);
+  min-width: 0;
+}
+.azr-roster-pill:hover { border-color: var(--azr-accent); background: #e3eff9; }
+.azr-roster-pill img { width: 26px; height: 26px; border-radius: 3px; border: 1px solid #355270; flex: none; }
+
+@media (max-width: 960px) {
+  .azr-hero-grid,
+  .azr-split { grid-template-columns: 1fr; }
+  .azr-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .azr-roster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .azr-hero { padding: 14px 0 24px; overflow-x: clip; }
+  .azr-hero-grid { gap: 14px; }
+  .azr-hero h1 { font-size: 1.55rem; margin: 6px 0 6px; }
+  .azr-hero-sub { font-size: 14.5px; margin: 0 0 8px; }
+  .azr-status-line { gap: 4px 10px; font-size: 12px; margin: 0 0 10px; }
+  .azr-status-line span { white-space: normal; }
+  .azr-hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .azr-hero .btn-primary-gold,
+  .azr-hero .btn-outline-ice { padding: 8px 10px; font-size: 13px; text-align: center; }
+  .azr-hero-media img { max-height: 150px; }
+  .azr-hero-caption { font-size: 11.5px; padding: 6px 10px; }
+  .azr-unlock-strip-wrap { margin-top: -12px; }
+  .azr-unlock-strip { grid-template-columns: 1fr; gap: 8px; }
+  .azr-unlock-card { padding: 9px 11px; gap: 10px; }
+  .azr-unlock-card img { width: 34px; height: 34px; }
+  .azr-unlock-card strong { font-size: .92rem; }
+  .azr-unlock-card span { font-size: 12px; }
+  .azr-section { padding: 18px 0 4px; }
+  .azr-board { grid-template-columns: 1fr; }
+  .azr-task-card.is-wide { grid-column: span 1; }
+  .azr-roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .azr-bar-row { grid-template-columns: 96px minmax(0, 1fr) 70px; gap: 6px; font-size: 12.5px; }
+}
