@@ -384,6 +384,16 @@ jobs:
           python scripts/register_page.py . lexicon-virus --check
           python scripts/content_gate.py --theme . lexicon-virus
           python scripts/content_gate.py . lexicon-virus/index.html lexicon-virus/tags/index.html lexicon-virus/builds/index.html lexicon-virus/mods-and-relics/index.html lexicon-virus/bosses/index.html lexicon-virus/puzzles/index.html lexicon-virus/beginners-guide/index.html lexicon-virus/zh-hant/beginners-guide/index.html
+      - name: Rebuild Azeroth Survivors Reborn guides
+        id: s29_azreborn
+        if: always()
+        run: |
+          python scripts/build_azreborn.py --self-test
+          python scripts/build_azreborn.py
+          git diff --ignore-cr-at-eol --exit-code -- azreborn/ data/azreborn-data.json data/azreborn-pages.json data/game-sections.json data/games-index-groups.json games/index.html data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . azreborn --check
+          python scripts/content_gate.py --theme . azreborn
+          python scripts/content_gate.py . azreborn/index.html azreborn/tier-list/index.html azreborn/builds/index.html azreborn/unlock-classes/index.html azreborn/items-and-sets/index.html azreborn/zones-and-bosses/index.html azreborn/download-mods-and-saves/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()
