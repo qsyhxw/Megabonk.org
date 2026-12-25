@@ -1,3 +1,4 @@
+from datetime import date
 import re
 import unittest
 from pathlib import Path
@@ -53,17 +54,37 @@ class CharacterBuildSignalPageTests(unittest.TestCase):
                 )
                 self.assertLess(source.index("<h1"), source.index("data-character-build-signals="))
                 self.assertLess(source.index("entity-catalog.js"), source.index("character-build-signals.js"))
-                self.assertIn(
-                    '<meta property="article:modified_time" content="2026-07-29T00:00:00+08:00">',
+                modified_match = re.search(
+                    r'<meta property="article:modified_time" content="(\d{4}-\d{2}-\d{2})T00:00:00\+08:00">',
                     source,
                 )
-                self.assertIn('data-editorial-reviewed="July 29, 2026"', source)
+                self.assertIsNotNone(modified_match)
+                modified_date = modified_match.group(1)
+                parsed_date = date.fromisoformat(modified_date)
+                self.assertGreaterEqual(parsed_date, date(2026, 7, 29))
+                months = (
+                    "",
+                    "January",
+                    "February",
+                    "March",
+                    "April",
+                    "May",
+                    "June",
+                    "July",
+                    "August",
+                    "September",
+                    "October",
+                    "November",
+                    "December",
+                )
+                reviewed_label = f"{months[parsed_date.month]} {parsed_date.day}, {parsed_date.year}"
+                self.assertIn(f'data-editorial-reviewed="{reviewed_label}"', source)
                 canonical = re.search(
                     r'<link rel="canonical" href="([^"]+)"\s*/?>', source
                 ).group(1)
                 self.assertRegex(
                     SITEMAP,
-                    rf'<loc>{re.escape(canonical)}</loc>\s*<lastmod>2026-07-29</lastmod>',
+                    rf'<loc>{re.escape(canonical)}</loc>\s*<lastmod>{re.escape(modified_date)}</lastmod>',
                 )
 
     def test_signal_renderer_resolves_source_character_aliases(self):

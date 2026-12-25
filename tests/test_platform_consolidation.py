@@ -1,3 +1,4 @@
+from datetime import date
 import json
 import re
 import unittest
@@ -49,9 +50,35 @@ class PlatformConsolidationTests(unittest.TestCase):
             "iOS / iPadOS",
         ):
             self.assertIn(platform, self.platforms)
-        self.assertIn("Last verified: September 21, 2026", self.platforms)
-        self.assertGreaterEqual(self.platforms.count('datetime="2026-09-21"'), 10)
-        self.assertIn('"dateModified": "2026-09-21"', self.platforms)
+        modified_match = re.search(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})"', self.platforms)
+        self.assertIsNotNone(modified_match)
+        modified_date = modified_match.group(1)
+        parsed_date = date.fromisoformat(modified_date)
+        self.assertGreaterEqual(parsed_date, date(2026, 9, 21))
+        months = (
+            "",
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December",
+        )
+        verified_label = f"{months[parsed_date.month]} {parsed_date.day}, {parsed_date.year}"
+        self.assertRegex(
+            self.platforms,
+            rf"(?:Last verified:|Updated)\s+{re.escape(verified_label)}",
+        )
+        self.assertGreaterEqual(
+            self.platforms.count(f'datetime="{modified_date}"'),
+            10,
+        )
 
     def test_page_uses_current_factual_status_without_predictions(self):
         self.assertIn("Steam Deck Verified", self.platforms)
