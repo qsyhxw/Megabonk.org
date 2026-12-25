@@ -13,6 +13,7 @@ Generates:
 """
 import copy
 import hashlib
+import re
 import subprocess
 import sys
 from html import escape
@@ -209,18 +210,26 @@ def build(sync_dates=False):
         if n0 != t0:
             fp.write_text(n0, encoding='utf-8', newline='\n')
 
-    # 6. Keep privacy-policy #pokeversus anchor current (NitroPay Site 2373, no legacy AdSense claim)
+    # 6. Keep privacy-policy #pokeversus anchor current (strictly scoped to #pokeversus only)
     priv = ROOT / 'privacy-policy.html'
     if priv.is_file():
         raw_b = priv.read_bytes()
         nl = '\r\n' if b'\r\n' in raw_b else '\n'
         ptxt = raw_b.decode('utf-8')
-        old_ad = 'Ordinary page integrations inherit this site\'s existing AdSense and site-wide Umami services described above.'
-        new_ad = 'Ordinary page integrations inherit this site\'s existing NitroPay Site 2373 and site-wide analytics services described above; local filter tools on PokéVersus database pages make zero network requests and store nothing.'
-        if old_ad in ptxt:
-            ptxt = ptxt.replace(old_ad, new_ad, 1)
-            ptxt = ptxt.replace('<h2 id="pokeversus">PokéVersus game window</h2><p>Updated 5 November 2026.', '<h2 id="pokeversus">PokéVersus game window</h2><p>Updated 25 December 2026.', 1)
-            priv.write_bytes(ptxt.replace('\r\n', '\n').replace('\n', nl).encode('utf-8'))
+        old_ad = "Ordinary page integrations inherit this site's existing AdSense and site-wide Umami services described above."
+        new_ad = "Ordinary page integrations inherit this site's existing NitroPay Site 2373 and site-wide analytics services described above; local filter tools on PokéVersus database pages make zero network requests and store nothing."
+        sec_re = re.compile(r'(<h2 id="pokeversus">.*?)(?=<h2\b|<section\b|</main|$)', re.S)
+        m_sec = sec_re.search(ptxt)
+        if m_sec:
+            sec_old = m_sec.group(1)
+            sec_new = sec_old.replace(old_ad, new_ad, 1).replace(
+                '<h2 id="pokeversus">PokéVersus game window</h2><p>Updated 5 November 2026.',
+                '<h2 id="pokeversus">PokéVersus game window</h2><p>Updated 25 December 2026.',
+                1,
+            )
+            if sec_new != sec_old:
+                ptxt_new = ptxt[:m_sec.start(1)] + sec_new + ptxt[m_sec.end(1):]
+                priv.write_bytes(ptxt_new.replace('\r\n', '\n').replace('\n', nl).encode('utf-8'))
 
     print(f'Built PokéVersus v{d["_meta"]["client_version"]} hub + {len(specs)} guides + 2 trust pages.')
 
