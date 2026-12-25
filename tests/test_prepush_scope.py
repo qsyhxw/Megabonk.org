@@ -466,6 +466,105 @@ class IntegrationsRegistryTests(unittest.TestCase):
         cross_script['integrations'][1]['checks'][0]['attrs']['src'] = '/assets/brotato/tools.js?v=dba19f2e'
         self.assertEqual(S.touched_games(self.expand(old, dump(cross_script))), {'pokepath', 'brotato'})
 
+    def test_new_and_updated_local_functional_and_local_ui_rules_stay_scoped(self):
+        import copy
+        import json
+
+        old_obj = {
+            'version': 1,
+            'review_date': '2026-12-24',
+            'change_reference': '2026-12-24 prev',
+            'integrations': [
+                {'id': 'nitropay-loader', 'kind': 'ad-network', 'enabled': True,
+                 'include': ['poke-solaire/index.html'], 'exclude': [],
+                 'checks': [{'tag': 'script', 'attrs': {'src': 'https://s.nitropay.com/ads-2373.js'}, 'count': 1}]},
+                {'id': 'azeroth-guide-local-tools', 'kind': 'local-ui', 'enabled': True,
+                 'authorization': '2026-12-20 azeroth tools',
+                 'include': ['azeroth-survivors/index.html'], 'exclude': [],
+                 'checks': [{'tag': 'script', 'attrs': {'src': '/assets/azeroth-survivors/tools.js'}, 'count': 1}]},
+            ],
+        }
+        new_add = copy.deepcopy(old_obj)
+        new_add['review_date'] = '2026-12-25'
+        new_add['change_reference'] = '2026-12-25 PSOL-BUQUAN (+5 pages & local-functional tools.js)'
+        new_add['integrations'][0]['include'].extend([
+            'poke-solaire/bosses/index.html',
+            'poke-solaire/runes/index.html',
+        ])
+        new_add['integrations'].append({
+            'id': 'poke-solaire-tools',
+            'kind': 'local-functional',
+            'enabled': True,
+            'authorization': '2026-12-25 PSOL-BUQUAN local database filter script',
+            'include': ['poke-solaire/bosses/index.html', 'poke-solaire/runes/index.html'],
+            'exclude': [],
+            'checks': [{
+                'tag': 'script',
+                'attrs': {'src': '/assets/poke-solaire/tools.js'},
+                'boolean_attrs': ['defer'],
+                'count': 1,
+            }],
+        })
+        dump = lambda obj: json.dumps(obj, ensure_ascii=False)
+        old = dump(old_obj)
+        out = self.expand(old, dump(new_add))
+        self.assertEqual(S.touched_games(out), {'poke-solaire'})
+        steps = fake_steps() + [
+            step('Rebuild PokeSolaire guides', 'python scripts/build_poke_solaire.py'),
+            step('Verify published integrations', 'python scripts/verify_integrations.py'),
+            step('Compare integration expectations with previous Git revision', 'python scripts/ci_integrations.py'),
+        ]
+        kept, note = S.select_steps(out, steps)
+        self.assertIn('Rebuild PokeSolaire guides', names(kept))
+        self.assertIn('Verify published integrations', names(kept))
+        self.assertIn('Compare integration expectations with previous Git revision', names(kept))
+        self.assertNotIn('Rebuild PokeBonk from versioned source', names(kept))
+        self.assertIn('poke-solaire', note)
+
+        # 修改既有 local-ui 规则（刷新 ?v=、authorization 与 include）仅归属对应专区
+        upd_ui = copy.deepcopy(old_obj)
+        upd_ui['integrations'][1]['authorization'] = '2026-12-25 azeroth tools refresh'
+        upd_ui['integrations'][1]['include'].append('azeroth-survivors/builds/index.html')
+        upd_ui['integrations'][1]['checks'][0]['attrs']['src'] = '/assets/azeroth-survivors/tools.js?v=20261225'
+        self.assertEqual(S.touched_games(self.expand(old, dump(upd_ui))), {'azeroth-survivors'})
+
+        # 负向：新增 local-functional 但 enabled=False → 回退全量
+        bad_disabled = copy.deepcopy(new_add)
+        bad_disabled['integrations'][-1]['enabled'] = False
+        self.assertEqual(self.expand(old, dump(bad_disabled)), ['config/integrations.json'])
+
+        # 负向：新增 local-functional 含内联 text_sha256 / 外域脚本 / 路径穿越 → 回退全量
+        bad_inline = copy.deepcopy(new_add)
+        bad_inline['integrations'][-1]['checks'][0]['text_sha256'] = 'deadbeef'
+        self.assertEqual(self.expand(old, dump(bad_inline)), ['config/integrations.json'])
+
+        bad_ext = copy.deepcopy(new_add)
+        bad_ext['integrations'][-1]['checks'][0]['attrs']['src'] = 'https://cdn.example/tools.js'
+        self.assertEqual(self.expand(old, dump(bad_ext)), ['config/integrations.json'])
+
+        bad_trav = copy.deepcopy(new_add)
+        bad_trav['integrations'][-1]['checks'][0]['attrs']['src'] = '/assets/poke-solaire/../shared.js'
+        self.assertEqual(self.expand(old, dump(bad_trav)), ['config/integrations.json'])
+
+        # 负向：local-functional 引用共享脚本或主站页面 → touched_games 为 None → 回退全量
+        bad_shared_js = copy.deepcopy(new_add)
+        bad_shared_js['integrations'][-1]['checks'][0]['attrs']['src'] = '/assets/yt-embed.js'
+        self.assertIsNone(S.touched_games(self.expand(old, dump(bad_shared_js))))
+
+        bad_main_page = copy.deepcopy(new_add)
+        bad_main_page['integrations'][-1]['include'].append('guides/builds/index.html')
+        self.assertIsNone(S.touched_games(self.expand(old, dump(bad_main_page))))
+
+        # 负向：local-functional 跨专区引用其他专区脚本 → 同时纳入两个专区
+        cross_game = copy.deepcopy(new_add)
+        cross_game['integrations'][-1]['checks'][0]['attrs']['src'] = '/assets/brotato/tools.js'
+        self.assertEqual(S.touched_games(self.expand(old, dump(cross_game))), {'poke-solaire', 'brotato'})
+
+        # 负向：把既有 local-ui 规则 kind 改为 ad-network → 回退全量
+        bad_kind = copy.deepcopy(upd_ui)
+        bad_kind['integrations'][1]['kind'] = 'ad-network'
+        self.assertEqual(self.expand(old, dump(bad_kind)), ['config/integrations.json'])
+
     def test_game_seo_single_game_hreflang_group_stays_scoped(self):
         import json
         old = json.dumps({'pages': {'poke-survivor/codes/index.html': {'q': 1}}, 'groups': []})

@@ -634,9 +634,12 @@ def _privacy_policy_entries(old, new):
     return entries
 
 
+_LOCAL_SCRIPT_KINDS = frozenset({'functional', 'local-script', 'local-functional', 'local-ui'})
+
+
 def _local_script_rule_entries(rule, require_enabled=True):
-    """校验单条纯本地 functional/local-script 规则，返回其全部页面与本地脚本路径；不合规返回 None。"""
-    if not isinstance(rule, dict) or rule.get('kind') not in ('functional', 'local-script'):
+    """校验单条纯本地 functional/local-script/local-functional/local-ui 规则，返回其全部页面与本地脚本路径；不合规返回 None。"""
+    if not isinstance(rule, dict) or rule.get('kind') not in _LOCAL_SCRIPT_KINDS:
         return None
     if require_enabled and rule.get('enabled') is not True:
         return None
@@ -734,9 +737,9 @@ def registry_entries(path, old, new, games=None):
             # 单专区变更常见四类安全修改：
             # 1) 顶层仅 review_date / change_reference 审计备注更新（须为合法格式/非空串；baseline_revision/protected_containers 等其他顶层字段变化仍强制全量）；
             # 2) 已有规则仅 include/exclude 列表增删页面路径；
-            # 3) 已有纯本地 functional / local-script 脚本规则刷新 ?v=<hash>、include/exclude 或非空 authorization
+            # 3) 已有纯本地 functional / local-script / local-functional / local-ui 脚本规则刷新 ?v=<hash>、include/exclude 或非空 authorization
             #    （不得关闭 enabled、不得改 kind、不得引入外域脚本、路径穿越或内联 text_sha256）；
-            # 4) 新增或删除纯本地专区 functional / local-script 脚本规则（include 非空，checks 全为站内 /assets/ 脚本）。
+            # 4) 新增或删除纯本地专区 functional / local-script / local-functional / local-ui 脚本规则（include 非空，checks 全为站内 /assets/ 脚本）。
             # 所有涉及的页面路径与本地脚本路径均提取参与 owner_of() 归属判定；任何无法证明之处（或仅改审计备注无条目变动）一律返回 None 强制全量。
             o, n = json.loads(old), json.loads(new)
             top_o = {k: v for k, v in o.items() if k not in ('integrations', 'review_date', 'change_reference')}
@@ -762,7 +765,7 @@ def registry_entries(path, old, new, games=None):
                     for key in ('include', 'exclude'):
                         entries |= {_rel(x) for x in (set(orule.get(key, [])) ^ set(nrule.get(key, [])))}
                     continue
-                # 仅放行既有纯本地 functional/local-script 规则的 checks(?v=)/authorization/include/exclude 更新
+                # 仅放行既有纯本地 functional/local-script/local-functional/local-ui 规则的 checks(?v=)/authorization/include/exclude 更新
                 o_fixed = {k: v for k, v in orule.items() if k not in ('include', 'exclude', 'checks', 'authorization')}
                 n_fixed = {k: v for k, v in nrule.items() if k not in ('include', 'exclude', 'checks', 'authorization')}
                 if o_fixed != n_fixed:
