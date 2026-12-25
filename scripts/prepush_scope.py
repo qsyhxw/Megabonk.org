@@ -100,7 +100,7 @@ _FORBIDDEN_DIRS = frozenset({
 _FORBIDDEN_FILE_PREFIXES = frozenset({
     '', '/', 'assets/', 'data/', 'scripts/', 'tests/', 'config/', '.github/', '.githooks/',
     'data/content-dates', 'data/game-seo', 'data/game-sections', 'data/guide-images',
-    'data/play-games', 'data/live-versions',
+    'data/game-image-captions', 'data/play-games', 'data/live-versions',
 })
 _CORE_SHARED_SCRIPTS = frozenset({
     'register_page.py', 'prepush_scope.py', 'prepush_ci.py', 'verify_integrations.py',
@@ -206,6 +206,7 @@ REGISTRY_FILES = (
     'data/game-seo.json',
     'data/game-sections.json',
     'data/guide-images.json',
+    'data/game-image-captions.json',
     'config/integrations.json',
     'index.html',
     'privacy-policy.html',
@@ -520,6 +521,38 @@ def _guide_images_entries(old, new, gmap):
     return entries
 
 
+def _game_image_captions_entries(old, new, gmap):
+    """校验 data/game-image-captions.json 仅改动明确专区归属的页面键与站内图片路径。"""
+    o, n = json.loads(old), json.loads(new)
+    if not isinstance(o, dict) or not isinstance(n, dict):
+        return None
+    entries = set()
+    for pk in _changed_keys(o, n):
+        if (
+            not isinstance(pk, str)
+            or not pk
+            or pk.startswith('/')
+            or '://' in pk
+            or '..' in pk
+            or not pk.endswith('.html')
+        ):
+            return None
+        entries.add(pk)
+        for val in (o.get(pk), n.get(pk)):
+            if val is None:
+                continue
+            if not isinstance(val, list) or not val:
+                return None
+            for item in val:
+                if not isinstance(item, dict):
+                    return None
+                img = item.get('image')
+                if not isinstance(img, str) or not img.startswith('/assets/') or '://' in img or '..' in img:
+                    return None
+                entries.add(img.lstrip('/'))
+    return entries
+
+
 def _game_sections_entries(old, new, gmap):
     """校验 data/game-sections.json 仅增删/修改归属明确专区的发现卡片条目。"""
     o, n = json.loads(old), json.loads(new)
@@ -791,6 +824,8 @@ def registry_entries(path, old, new, games=None):
             return _game_sections_entries(old, new, gmap)
         if path == 'data/guide-images.json':
             return _guide_images_entries(old, new, gmap)
+        if path == 'data/game-image-captions.json':
+            return _game_image_captions_entries(old, new, gmap)
         if path == 'index.html':
             return _index_discovery_entries(old, new, gmap)
         if path == 'privacy-policy.html':

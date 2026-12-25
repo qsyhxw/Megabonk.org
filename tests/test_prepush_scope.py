@@ -1080,5 +1080,98 @@ class GuideImagesRegistryTests(unittest.TestCase):
         self.assertIsNone(S.touched_games(self.expand(old, self.gi(base_m, main_p))))
 
 
+class GameImageCaptionsRegistryTests(unittest.TestCase):
+    """data/game-image-captions.json 按专区页面键与图片路径归属，老专区清图注走单专区预跑并保留图片校验。"""
+
+    @staticmethod
+    def dump(obj):
+        import json
+        return json.dumps(obj, ensure_ascii=False)
+
+    def expand(self, old, new):
+        return S.expand_registry(['data/game-image-captions.json'], lambda p: old, lambda p: new)
+
+    def test_single_game_caption_removal_and_update_stays_scoped(self):
+        base = {
+            'pokebonk/builds/index.html': [
+                {'image': '/assets/pokebonk/forest-1280.webp', 'original_html': 'Art.', 'caption': 'Art.'}
+            ],
+            'revenant-survivors/hard-mode/index.html': [
+                {'image': '/assets/revenant-survivors/boss-960.webp', 'original_html': 'Boss.', 'caption': 'Boss.'}
+            ],
+            'revenant-survivors/index.html': [
+                {'image': '/assets/revenant-survivors/boss-960.webp', 'original_html': 'Boss.', 'caption': 'Boss.'}
+            ],
+        }
+        # 模拟 Revenant Survivors 清理全部旧图注条目
+        after_remove = {'pokebonk/builds/index.html': base['pokebonk/builds/index.html']}
+        out = self.expand(self.dump(base), self.dump(after_remove))
+        self.assertEqual(S.touched_games(out), {'revenant-survivors'})
+        steps = fake_steps() + [
+            step('Rebuild reviewed Revenant Survivors tasks', 'python scripts/build_revenant_survivors.py'),
+        ]
+        kept, note = S.select_steps(out, steps)
+        self.assertIn('Rebuild reviewed Revenant Survivors tasks', names(kept))
+        self.assertIn('Verify page-specific game images', names(kept))
+        self.assertNotIn('Rebuild PokeBonk from versioned source', names(kept))
+        self.assertIn('revenant-survivors', note)
+
+        # 单专区新增/修改图注同样仅落在本专区
+        after_update = dict(base)
+        after_update['revenant-survivors/hard-mode/index.html'] = [
+            {'image': '/assets/revenant-survivors/boss-960.webp', 'original_html': 'Boss.', 'caption': 'Boss fight.'}
+        ]
+        out_upd = self.expand(self.dump(base), self.dump(after_update))
+        self.assertEqual(S.touched_games(out_upd), {'revenant-survivors'})
+
+    def test_cross_game_image_reference_includes_both_games(self):
+        old = self.dump({})
+        new = self.dump({
+            'revenant-survivors/hard-mode/index.html': [
+                {'image': '/assets/ball-x-pit/boss.webp', 'original_html': 'x', 'caption': 'x'}
+            ]
+        })
+        out = self.expand(old, new)
+        self.assertEqual(S.touched_games(out), {'revenant-survivors', 'ball-x-pit'})
+
+    def test_invalid_or_shared_caption_edits_force_full(self):
+        base = {
+            'revenant-survivors/hard-mode/index.html': [
+                {'image': '/assets/revenant-survivors/boss-960.webp', 'original_html': 'Boss.', 'caption': 'Boss.'}
+            ]
+        }
+        old = self.dump(base)
+        # 顶层非 dict → 全量
+        self.assertEqual(self.expand(old, '[]'), ['data/game-image-captions.json'])
+        # 损坏 JSON → 全量
+        self.assertEqual(self.expand(old, '{broken'), ['data/game-image-captions.json'])
+        # 空规则列表 → 全量
+        self.assertEqual(
+            self.expand(old, self.dump({'revenant-survivors/hard-mode/index.html': []})),
+            ['data/game-image-captions.json'],
+        )
+        # 规则元素非 dict → 全量
+        self.assertEqual(
+            self.expand(old, self.dump({'revenant-survivors/hard-mode/index.html': ['bad']})),
+            ['data/game-image-captions.json'],
+        )
+        # 非法 image 路径（外域 / 穿越 / 非 /assets/） → 全量
+        for bad_img in ('https://evil.example/a.webp', '/assets/../etc/passwd', '/images/boss.webp', ''):
+            bad_obj = {'revenant-survivors/hard-mode/index.html': [{'image': bad_img}]}
+            self.assertEqual(self.expand(old, self.dump(bad_obj)), ['data/game-image-captions.json'], bad_img)
+        # 非法页面 key（前导斜杠 / 穿越 / 非 .html） → 全量
+        for bad_key in ('/revenant-survivors/index.html', '../revenant-survivors/index.html', 'revenant-survivors/data.json'):
+            bad_obj = dict(base, **{bad_key: [{'image': '/assets/revenant-survivors/boss-960.webp'}]})
+            self.assertEqual(self.expand(old, self.dump(bad_obj)), ['data/game-image-captions.json'], bad_key)
+        # 非专区主站路由 → 归属 None → 全量
+        main_obj = dict(base, **{'guides/builds/index.html': [{'image': '/assets/revenant-survivors/boss-960.webp'}]})
+        self.assertIsNone(S.touched_games(self.expand(old, self.dump(main_obj))))
+        # 共享图片路径（不属于任何专区） → 归属 None → 全量
+        shared_img_obj = {
+            'revenant-survivors/hard-mode/index.html': [{'image': '/assets/shared-banner.webp'}]
+        }
+        self.assertIsNone(S.touched_games(self.expand(old, self.dump(shared_img_obj))))
+
+
 if __name__ == '__main__':
     unittest.main()
