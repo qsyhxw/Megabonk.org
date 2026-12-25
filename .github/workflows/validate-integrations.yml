@@ -187,10 +187,10 @@ jobs:
         if: always()
         run: |
           python scripts/build_korridor.py
-          git diff --ignore-cr-at-eol --exit-code -- korridor/ data/korridor-data.json data/korridor-pages.json data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html
+          git diff --ignore-cr-at-eol --exit-code -- korridor/ data/korridor-data.json data/korridor-items.json data/korridor-achievements.json data/korridor-pages.json data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
           python scripts/register_page.py . korridor --check
           python scripts/content_gate.py --theme . korridor
-          python scripts/content_gate.py . korridor/index.html korridor/builds/index.html korridor/runes-tier-list/index.html korridor/catacombs-map/index.html korridor/bosses-scrolls-ending/index.html
+          python scripts/content_gate.py . korridor/index.html korridor/builds/index.html korridor/runes-tier-list/index.html korridor/items/index.html korridor/catacombs-map/index.html korridor/bosses-scrolls-ending/index.html korridor/achievements/index.html
       - name: Rebuild Pokémon GO guides
         id: s29c
         if: always()
