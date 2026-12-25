@@ -537,6 +537,8 @@
       "note": "Check changes to the 9 routes, floor 25/50/75/100 guardians, Deep Layers or biome pools before updating guides.",
       "affected": [
         "/pokedive/routes/",
+        "/pokedive/raids-multiplayer/",
+        "/pokedive/best-pokemon/",
         "/pokedive/"
       ]
     },
@@ -550,7 +552,8 @@
       "note": "Check changes to Haven buildings Lv 1-4, worker types, Smeargle HMs, Café dishes or Chansey Day Care timers/IVs.",
       "affected": [
         "/pokedive/haven/",
-        "/pokedive/shinies/"
+        "/pokedive/shinies/",
+        "/pokedive/"
       ]
     },
     {
@@ -562,6 +565,7 @@
       "min_chars": 5000,
       "note": "Check changes to Deep Items, Escape Ropes, held items or Gleam Incense shiny bonus.",
       "affected": [
+        "/pokedive/haven/",
         "/pokedive/routes/",
         "/pokedive/shinies/"
       ]
@@ -576,6 +580,8 @@
       "note": "Check changes to 65/35 Attack/Sp. Atk split, natures/mints, IVs or combat stat formulas.",
       "affected": [
         "/pokedive/haven/",
+        "/pokedive/moves/",
+        "/pokedive/best-pokemon/",
         "/pokedive/"
       ]
     },
@@ -590,7 +596,71 @@
       "affected": [
         "/pokedive/",
         "/pokedive/mobile/",
-        "/pokedive/shinies/"
+        "/pokedive/shinies/",
+        "/pokedive/raids-multiplayer/"
+      ]
+    },
+    {
+      "id": "pokedive-client-build",
+      "name": "PokéDive live client bundle (raids, Coliseum, co-op, codes & events)",
+      "type": "page_hash",
+      "url": "https://pokedive.com/en/",
+      "extract": "(/assets/main-[A-Za-z0-9_-]+\\.js)",
+      "min_chars": 18,
+      "note": "Notify only. Tracks main client bundle hash changes (new raids, Coliseum leagues, Mailbox gift-code notices, co-op caps, Haunted Mansion/seasonal events or PWA save-transfer updates). Inspect live client strings before updating /pokedive/.",
+      "affected": [
+        "/pokedive/ (#codes, #friends, #updates & FAQ)",
+        "/pokedive/raids-multiplayer/",
+        "/pokedive/mobile/",
+        "data/pokedive-endgame.json",
+        "scripts/pokedive_theme.py"
+      ]
+    },
+    {
+      "id": "pokedive-client-data",
+      "name": "PokéDive live client data module (Plates, Deoxys Formes, Poké Balls & IV Forge)",
+      "type": "page_hash",
+      "url": "https://pokedive.com/en/",
+      "extract": "(/assets/dist-[A-Za-z0-9_-]+\\.js)",
+      "min_chars": 18,
+      "note": "Notify only. Tracks core data chunk hash changes (Arceus 9 Plates, Deoxys 4 Formes stats, Coliseum 4-league scaling/rewards, Great/Premier/Ultra Ball odds & IV Forge floor/charge rules). Re-verify data/pokedive-endgame.json before rebuilding.",
+      "affected": [
+        "/pokedive/raids-multiplayer/",
+        "/pokedive/shinies/",
+        "/pokedive/haven/",
+        "/pokedive/routes/",
+        "data/pokedive-endgame.json",
+        "scripts/pokedive_theme.py"
+      ]
+    },
+    {
+      "id": "pokedive-wiki-moves",
+      "name": "PokéDive official Wiki: attacks, 72 mastery chains & 18 ultimates",
+      "type": "page_hash",
+      "url": "https://pokedive.com/en/wiki/moves/",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 100000,
+      "note": "Notify only. Check new/reworked basic attacks, +/Mastered move evolutions, status effects or type ultimates and re-sync data/pokedive-moves.json.",
+      "affected": [
+        "/pokedive/moves/",
+        "/pokedive/ (#status & FAQ)",
+        "data/pokedive-moves.json",
+        "scripts/pokedive_theme.py"
+      ]
+    },
+    {
+      "id": "pokedive-wiki-pokemon",
+      "name": "PokéDive official Wiki: Pokédex (971 Pokémon, 63 Apex & 27 starters)",
+      "type": "page_hash",
+      "url": "https://pokedive.com/en/wiki/pokemon/",
+      "extract": "<main[^>]*>(.*?)</main>",
+      "min_chars": 100000,
+      "note": "Notify only. Check roster total, Apex rarity changes, starter finals or new spawn routes and re-sync data/pokedive-apex.json.",
+      "affected": [
+        "/pokedive/best-pokemon/",
+        "/pokedive/ (#status)",
+        "data/pokedive-apex.json",
+        "scripts/pokedive_theme.py"
       ]
     },
     {
