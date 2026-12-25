@@ -1,5 +1,5 @@
 {
- "_note": "Spires of Azeroth 页面清单（SOP v3.24-3.25，02 §2.6、§5.1-5.2）。导航、面包屑、首页任务卡/更新/分组/FAQ、页脚、sitemap、SEO 与集成登记都从这里生成；scripts/build_spires_of_azeroth.py 最后运行 register_page.py。首页任务多为同页锚点，卡片在 cards 字段按锚点登记；pages 只放真实文件。",
+ "_note": "Spires of Azeroth 页面清单（SOP v3.24-3.106，02 §2.6、§5.1-5.2）。导航、面包屑、首页任务卡/更新/分组/FAQ、页脚、sitemap、SEO 与集成登记都从这里生成；scripts/build_spires_of_azeroth.py 最后运行 register_page.py。",
  "game": "spires-of-azeroth",
  "name": "Spires of Azeroth",
  "base": "/spires-of-azeroth/",
@@ -7,7 +7,19 @@
  "sections": [
   {
    "id": "play",
-   "label": "Play"
+   "label": "Beginner"
+  },
+  {
+   "id": "tier",
+   "label": "Tier List"
+  },
+  {
+   "id": "builds",
+   "label": "Builds"
+  },
+  {
+   "id": "database",
+   "label": "Cards"
   },
   {
    "id": "download",
@@ -18,87 +30,91 @@
    "label": "About"
   }
  ],
- "nav": [],
+ "nav": [
+  "beginners-guide",
+  "tier-list",
+  "builds",
+  "cards",
+  "download-platforms"
+ ],
  "nav_extra": [
   {
-   "label": "Play",
-   "href": "/spires-of-azeroth/#play"
-  },
-  {
-   "label": "First run",
-   "href": "/spires-of-azeroth/#how-to-play"
-  },
-  {
-   "label": "Controls",
-   "href": "/spires-of-azeroth/#controls"
-  },
-  {
-   "label": "Download",
-   "href": "/spires-of-azeroth/download-platforms/",
-   "slug": "download-platforms"
-  },
-  {
-   "label": "More games",
-   "href": "/spires-of-azeroth/#more-games"
+   "label": "Co-op",
+   "href": "/spires-of-azeroth/co-op/",
+   "slug": "co-op"
   }
  ],
  "integrations": {
   "all": [
-   "adsense-1"
+   "nitropay-stub",
+   "nitropay-loader",
+   "nitropay-units"
   ]
  },
  "footer": {
   "name": "Spires of Azeroth guide",
-  "tagline": "Play the card roguelike in a game window, learn the first run and choose a platform before you move a save.",
+  "tagline": "Play the Classic WoW roguelike deckbuilder, compare all 9 classes and builds, and look up every card, talent, relic and raid boss.",
   "disclaimer": "Unofficial fan guide. Not affiliated with Chrisl252 / TheWoWDB, the author, or Blizzard Entertainment.",
-  "version": "Checked against browser build 20261103e",
+  "version_from": {
+   "file": "data/live-versions.json",
+   "path": [
+    "spires-browser",
+    "value"
+   ],
+   "format": "Browser build {}"
+  },
   "columns": [
    {
-    "label": "Play",
+    "label": "Guides & Builds",
     "links": [
      {
       "label": "Play in a game window",
       "href": "/spires-of-azeroth/#play"
      },
      {
-      "label": "First run",
-      "href": "/spires-of-azeroth/#how-to-play"
+      "label": "Beginner's guide",
+      "href": "/spires-of-azeroth/beginners-guide/"
      },
      {
-      "label": "Cards & controls",
-      "href": "/spires-of-azeroth/#controls"
+      "label": "Class tier list",
+      "href": "/spires-of-azeroth/tier-list/"
      },
      {
-      "label": "Classes",
-      "href": "/spires-of-azeroth/#classes"
+      "label": "Best class builds",
+      "href": "/spires-of-azeroth/builds/"
      },
      {
-      "label": "Stuck or blank game",
-      "href": "/spires-of-azeroth/#help"
+      "label": "Co-op multiplayer",
+      "href": "/spires-of-azeroth/co-op/"
      }
     ]
    },
    {
-    "label": "Download & saves",
-    "sections": [
-     "download"
-    ],
+    "label": "Databases & Help",
     "links": [
      {
-      "label": "Choose a platform",
-      "href": "/spires-of-azeroth/download-platforms/#choose"
+      "label": "Cards & keywords",
+      "href": "/spires-of-azeroth/cards/"
      },
      {
-      "label": "Saves & versions",
-      "href": "/spires-of-azeroth/download-platforms/#saves"
+      "label": "Relics, gear & potions",
+      "href": "/spires-of-azeroth/relics-gear/"
      },
      {
-      "label": "iPhone / iPad",
-      "href": "/spires-of-azeroth/download-platforms/#ios"
+      "label": "Talents & unlocks",
+      "href": "/spires-of-azeroth/talents-unlocks/"
      },
      {
-      "label": "Check the game name",
-      "href": "/spires-of-azeroth/download-platforms/#which-game"
+      "label": "Bosses & 40 zones",
+      "href": "/spires-of-azeroth/bosses-zones/"
+     },
+     {
+      "label": "Download & platforms",
+      "href": "/spires-of-azeroth/download-platforms/"
+     },
+     {
+      "label": "Fixes & black screen",
+      "href": "/spires-of-azeroth/troubleshooting/"
      }
     ]
    }
@@ -137,78 +153,78 @@
    "label": "Play now",
    "href": "#play",
    "thumb": "play",
-   "blurb": "Load the original game in a window on this page."
+   "blurb": "Load the original browser game in a window right here."
   },
   {
-   "label": "First run",
-   "href": "#how-to-play",
+   "label": "Beginner's guide",
+   "href": "beginners-guide/",
    "thumb": "first-run",
-   "blurb": "Choose class, Enter World, pick a zone, win turn one."
+   "blurb": "First 30 minutes, 10 racial cards, combat loop and starter tips."
   },
   {
-   "label": "Cards & controls",
-   "href": "#controls",
-   "thumb": "controls",
-   "blurb": "Drag or click, energy, intents and End Turn."
-  },
-  {
-   "label": "Classes",
-   "href": "#classes",
+   "label": "Class tier list",
+   "href": "tier-list/",
    "thumb": "classes",
-   "blurb": "Nine Classic classes and how they play differently."
+   "blurb": "All 9 Classic classes ranked for first clear, burst and co-op."
   },
   {
-   "label": "Download",
-   "href": "download-platforms/#choose",
+   "label": "Best builds",
+   "href": "builds/",
+   "thumb": "controls",
+   "blurb": "Complete decks, 51-point talent paths and T1 gear for all 9 classes."
+  },
+  {
+   "label": "Cards database",
+   "href": "cards/",
+   "thumb": "saz-codex",
+   "blurb": "Filter all 429 class, neutral, racial and status cards plus 56 keywords."
+  },
+  {
+   "label": "Co-op guide",
+   "href": "co-op/",
+   "thumb": "saz-coop-lobby",
+   "blurb": "6-letter room codes, turn order, revive rules and shared-seed resumes."
+  },
+  {
+   "label": "Download & saves",
+   "href": "download-platforms/",
    "thumb": "download",
-   "blurb": "Windows, Mac, Linux, Android or Safari on iOS."
+   "blurb": "Windows, Mac, Linux, Android APK, iOS IPA sideloading and separate saves."
   },
   {
-   "label": "Saves & versions",
-   "href": "download-platforms/#saves",
-   "thumb": "saves",
-   "blurb": "Browser and app progress are kept apart."
-  },
-  {
-   "label": "Blank or stuck",
-   "href": "#help",
+   "label": "Fixes & black screen",
+   "href": "troubleshooting/",
    "thumb": "help",
-   "blurb": "What to try before clearing any site data."
-  },
-  {
-   "label": "Right game name",
-   "href": "download-platforms/#which-game",
-   "thumb": "which-game",
-   "blurb": "Not Azeroth Survivors, not the Minecraft map."
+   "blurb": "Fix Android black screen, missing 3D models, unsigned warnings and saves."
   }
  ],
  "updates": [
   {
    "slug": "",
-   "date": "2026-11-21",
-   "text": "Home reorganised: task cards, a combat cheat sheet from the original tutorial, grouped entries and an FAQ. The Co-op button on the original title menu is now noted.",
-   "label": "Guide home",
-   "href": ""
+   "date": "2026-12-25",
+   "text": "Full BUILD 20261126a expansion: added Beginner's Guide, Class Tier List, all 9 class build pages, searchable Cards, Relics & Gear, Talents & Unlocks, 40 Zones & Raid Bosses, Co-op and Troubleshooting.",
+   "label": "Class tier list",
+   "href": "tier-list/"
   },
   {
    "slug": "download-platforms",
-   "date": "2026-11-13",
-   "text": "Version line follows the author's browser build and latest GitHub package automatically.",
+   "date": "2026-12-25",
+   "text": "Updated for release v1.0.6: added iOS unsigned .ipa sideloading (AltStore, Sideloadly, TrollStore), macOS xattr fix and local Node dev-server setup.",
    "label": "Download & platforms",
    "href": "download-platforms/"
   },
   {
-   "slug": "",
-   "date": "2026-11-04",
-   "text": "Play window, first-run path and controls checked against browser build 20261103e.",
-   "label": "First run",
-   "href": "#how-to-play"
+   "slug": "co-op",
+   "date": "2026-12-25",
+   "text": "Documented 2-player online Co-op rules, 6-letter lobby codes, downed revive mechanics and resuming a shared run with the same seed.",
+   "label": "Co-op guide",
+   "href": "co-op/"
   }
  ],
  "groups": [
   {
-   "label": "Play",
-   "text": "Start the game and learn one turn.",
+   "label": "Start & Strategy",
+   "text": "Learn the combat loop, pick a strong starter class and set up 2-player runs.",
    "items": [
     [
      "#play",
@@ -216,67 +232,127 @@
      "Click to load the original"
     ],
     [
-     "#how-to-play",
-     "First run",
-     "Class, zone, map, combat"
+     "beginners-guide/",
+     "Beginner's guide",
+     "First 30 min & 10 racial cards"
     ],
     [
-     "#controls",
-     "Cards & controls",
-     "Targets, energy, End Turn"
+     "tier-list/",
+     "Class tier list",
+     "S/A/B rankings for 9 classes"
     ],
     [
-     "#classes",
-     "Classes",
-     "Identity, not a ranking"
+     "co-op/",
+     "Co-op multiplayer",
+     "6-letter codes, turns & resumes"
     ]
    ]
   },
   {
-   "label": "Get an app",
-   "text": "Pick the route before you start a long run.",
+   "label": "Class Builds",
+   "text": "Deck lists, talent priorities and Tier 1 gear for every Classic class.",
    "items": [
     [
-     "download-platforms/#choose",
-     "Choose a platform",
-     "Desktop, Android, iOS"
+     "builds/",
+     "All 9 class builds",
+     "Overview & archetypes"
     ],
     [
-     "download-platforms/#ios",
-     "iPhone / iPad",
-     "Safari home-screen route"
+     "builds/warrior/",
+     "Warrior build",
+     "Stances, Rage & Shield Slam"
+    ],
+    [
+     "builds/mage/",
+     "Mage build",
+     "Frost Shatter & Fire Burn"
+    ],
+    [
+     "builds/paladin/",
+     "Paladin build",
+     "Seals, Judgements & Block"
+    ],
+    [
+     "builds/hunter/",
+     "Hunter build",
+     "Guardian Pet & Marksmanship"
+    ],
+    [
+     "builds/rogue/",
+     "Rogue build",
+     "Stealth, Combo Points & Poison"
+    ],
+    [
+     "builds/priest/",
+     "Priest build",
+     "Shadowform & Discipline Shield"
+    ],
+    [
+     "builds/shaman/",
+     "Shaman build",
+     "Totems & Chain Lightning"
+    ],
+    [
+     "builds/warlock/",
+     "Warlock build",
+     "Life Tap, Shards & Curses"
+    ],
+    [
+     "builds/druid/",
+     "Druid build",
+     "Bear/Cat Forms & Balance"
     ]
    ]
   },
   {
-   "label": "Keep progress",
-   "text": "Saves do not move on their own.",
+   "label": "Game Databases",
+   "text": "Searchable tables pulled directly from browser build 20261126a.",
    "items": [
+    [
+     "cards/",
+     "Cards & keywords",
+     "429 cards + 56 keywords"
+    ],
+    [
+     "relics-gear/",
+     "Relics, gear & potions",
+     "73 relics, 9 T1 sets & 43 potions"
+    ],
+    [
+     "talents-unlocks/",
+     "Talents & unlocks",
+     "324 talents & 81 unlock cards"
+    ],
+    [
+     "bosses-zones/",
+     "Bosses & 40 zones",
+     "4 Raid Bosses & 2 continents"
+    ]
+   ]
+  },
+  {
+   "label": "Download & Fixes",
+   "text": "Install desktop or mobile apps, protect saves and resolve startup bugs.",
+   "items": [
+    [
+     "download-platforms/",
+     "Download & platforms",
+     "Windows, Mac, Linux, Android, iOS"
+    ],
     [
      "download-platforms/#saves",
      "Saves & versions",
-     "Back up first"
+     "Browser vs app storage"
     ],
     [
-     "#help",
-     "Returning to a run",
-     "Same host, same profile"
-    ]
-   ]
-  },
-  {
-   "label": "Check the name",
-   "text": "Several games share these words.",
-   "items": [
-    [
-     "download-platforms/#which-game",
-     "Right game name",
-     "Card roguelike vs survivors"
+     "troubleshooting/",
+     "Troubleshooting & fixes",
+     "Black screen, 3D models & startup"
     ],
     [
-     "/azeroth-survivors/#which-game",
+     "/azeroth-survivors/",
      "Azeroth Survivors",
-     "The separate survival game"
+     "Separate survival game"
     ]
    ]
   }
@@ -284,38 +360,38 @@
  "faq": [
   {
    "q": "Is Spires of Azeroth free to play?",
-   "a": "The author describes it as a free browser game with free desktop and Android versions. Solo play needed no game account when we checked on 4 November 2026.",
+   "a": "Yes. Spires of Azeroth is a free, open-source browser game with free Windows, macOS, Linux, Android (.apk) and unsigned iOS (.ipa) builds on GitHub, with zero ads or logins required for solo play.",
    "href": "#play"
   },
   {
-   "q": "Is it the same game as Azeroth Survivors?",
-   "a": "No. Spires of Azeroth is turn-based card combat on a climbing map; Azeroth Survivors is a separate automatic-spell survival game by another author. Saves and builds do not carry over.",
-   "href": "/azeroth-survivors/#which-game"
+   "q": "What is the best class for beginners in Spires of Azeroth?",
+   "a": "Mage and Warrior are the most forgiving starter picks in build 20261126a: Mage starts at 82 HP (+26 novice HP bonus and 0.60x enemy HP scaling), while Warrior starts at 80 HP (+20 novice HP, 0.65x enemy HP) with four Shield Block cards for safe turns.",
+   "href": "tier-list/"
   },
   {
-   "q": "Can I play Spires of Azeroth on my phone?",
-   "a": "The game window loads in a mobile browser, and the original menu gives a Safari Add to Home Screen route for iPhone and iPad. We tested browser sizes only, not a physical phone, so a landscape view or a larger screen is safer for reading small cards.",
-   "href": "download-platforms/#ios"
+   "q": "Does Spires of Azeroth have co-op multiplayer?",
+   "a": "Yes. Two players connect online using a 6-letter room code from the Co-op menu. Each player keeps their own class, deck, gear and shop choices while sharing combat turns; dropping to 0 HP downs you until your partner wins the fight.",
+   "href": "co-op/"
   },
   {
-   "q": "Does Spires of Azeroth have co-op?",
-   "a": "The original title menu shows a Co-op button (seen 21 November 2026). No co-op session has been run for this guide, so it does not describe how co-op works.",
-   "href": "#play"
+   "q": "How do you unlock more cards and talent points?",
+   "a": "You earn 1 talent point per 5 floors cleared, +1 per act cleared and +5 for beating the final raid boss (capped at 51 points per class). Class XP unlocks three new cards at Level 2 (30 XP), Level 3 (80 XP) and Level 4 (160 XP).",
+   "href": "talents-unlocks/"
   },
   {
-   "q": "Will my saved run move between the browser and the app?",
-   "a": "Not automatically. The author says desktop saves are separate from the browser, and a framed game and a separate tab can store progress differently. Back up first and keep the same host and browser profile.",
+   "q": "Can I play Spires of Azeroth on Android or iPhone?",
+   "a": "Yes. Android users can install the official v1.0.6 APK from GitHub releases, while iPhone and iPad players can either add thewowdb.com to the Home Screen via Safari or sideload the official unsigned .ipa with AltStore, Sideloadly or TrollStore.",
+   "href": "download-platforms/"
+  },
+  {
+   "q": "Will my saved run move between the browser and the desktop app?",
+   "a": "No. Desktop and mobile app saves are stored separately from browser storage, and an embedded frame can isolate storage from a direct tab. Keep using the same host and browser profile or back up before switching.",
    "href": "download-platforms/#saves"
   },
   {
-   "q": "What should I pick first as a new player?",
-   "a": "Any class can start a first run. The guide gives class identity cues, not a power ranking: choose the card style you enjoy and read the starter deck in the game before you commit.",
-   "href": "#classes"
-  },
-  {
-   "q": "The game window is blank. What do I do?",
-   "a": "Wait for resources to finish loading, then open the original in its own tab. Note the host and build shown, and do not clear site data first because it can remove progress.",
-   "href": "#help"
+   "q": "Is Spires of Azeroth the same game as Azeroth Survivors?",
+   "a": "No. Spires of Azeroth is a turn-based Slay the Spire-style card roguelike by Chrisl252, while Azeroth Survivors is a separate real-time automatic-spell survival game by Aethus. Builds and saves do not carry over.",
+   "href": "/azeroth-survivors/"
   }
  ],
  "pages": [
@@ -323,26 +399,264 @@
    "slug": "",
    "title": "Spires of Azeroth Guide & Wiki",
    "section": "",
-   "updated": "2026-11-21"
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "beginners-guide",
+   "title": "Beginner's Guide",
+   "section": "play",
+   "blurb": "First 30 minutes, combat rules, 10 racial cards and starter mistakes.",
+   "related": [
+    "tier-list",
+    "builds",
+    "cards",
+    "talents-unlocks"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "tier-list",
+   "title": "Class Tier List",
+   "section": "tier",
+   "blurb": "All 9 Classic classes ranked for first clear, burst scaling and co-op.",
+   "related": [
+    "builds",
+    "beginners-guide",
+    "builds/mage",
+    "builds/warrior"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "co-op",
+   "title": "Co-op Guide",
+   "section": "play",
+   "blurb": "Host or join with a 6-letter code, share combat turns and resume saved runs.",
+   "related": [
+    "tier-list",
+    "builds",
+    "bosses-zones",
+    "troubleshooting"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "builds",
+   "title": "Best Builds",
+   "section": "builds",
+   "blurb": "All 9 Classic class builds, core cards, 51-point talent paths and T1 sets.",
+   "related": [
+    "tier-list",
+    "cards",
+    "talents-unlocks",
+    "relics-gear"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "builds/warrior",
+   "title": "Warrior Build",
+   "section": "builds",
+   "blurb": "Warrior best deck, Rage/Stance synergies, Arms & Fury talents and T1 Might gear.",
+   "related": [
+    "builds",
+    "tier-list",
+    "cards",
+    "talents-unlocks"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "builds/paladin",
+   "title": "Paladin Build",
+   "section": "builds",
+   "blurb": "Paladin best deck, Seal/Judgement combos, Protection & Retribution talents and Lawbringer gear.",
+   "related": [
+    "builds",
+    "tier-list",
+    "cards",
+    "talents-unlocks"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "builds/hunter",
+   "title": "Hunter Build",
+   "section": "builds",
+   "blurb": "Hunter best deck, Guardian Pet tanking, Marksmanship talents and Giantstalker gear.",
+   "related": [
+    "builds",
+    "tier-list",
+    "cards",
+    "talents-unlocks"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "builds/rogue",
+   "title": "Rogue Build",
+   "section": "builds",
+   "blurb": "Rogue best deck, Stealth openers, Combo Points, Combat & Assassination talents and Nightslayer gear.",
+   "related": [
+    "builds",
+    "tier-list",
+    "cards",
+    "talents-unlocks"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "builds/priest",
+   "title": "Priest Build",
+   "section": "builds",
+   "blurb": "Priest best deck, Shadowform burst, Power Word: Shield scaling and Prophecy gear.",
+   "related": [
+    "builds",
+    "tier-list",
+    "cards",
+    "talents-unlocks"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "builds/shaman",
+   "title": "Shaman Build",
+   "section": "builds",
+   "blurb": "Shaman best deck, Windfury/Mana Tide totems, Elemental talents and Earthfury gear.",
+   "related": [
+    "builds",
+    "tier-list",
+    "cards",
+    "talents-unlocks"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "builds/mage",
+   "title": "Mage Build",
+   "section": "builds",
+   "blurb": "Mage best deck, Frost Shatter crits, Fire Ignite burn and Arcanist Regalia gear.",
+   "related": [
+    "builds",
+    "tier-list",
+    "cards",
+    "talents-unlocks"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "builds/warlock",
+   "title": "Warlock Build",
+   "section": "builds",
+   "blurb": "Warlock best deck, Life Tap energy engine, Soul Shards, Affliction/Destruction talents and Felheart gear.",
+   "related": [
+    "builds",
+    "tier-list",
+    "cards",
+    "talents-unlocks"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "builds/druid",
+   "title": "Druid Build",
+   "section": "builds",
+   "blurb": "Druid best deck, Bear/Cat Shapeshift combos, Balance spells and Cenarion Raiment gear.",
+   "related": [
+    "builds",
+    "tier-list",
+    "cards",
+    "talents-unlocks"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "cards",
+   "title": "Cards & Keywords",
+   "section": "database",
+   "blurb": "Search all 429 class, neutral, racial and status cards plus 56 combat keywords.",
+   "related": [
+    "builds",
+    "relics-gear",
+    "talents-unlocks",
+    "beginners-guide"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "relics-gear",
+   "title": "Relics, Gear & Potions",
+   "section": "database",
+   "blurb": "Filter all 73 jewellery relics, 9 Tier 1 armor sets, iconic weapons and 43 potions.",
+   "related": [
+    "cards",
+    "builds",
+    "bosses-zones",
+    "talents-unlocks"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "talents-unlocks",
+   "title": "Talents & Unlocks",
+   "section": "database",
+   "blurb": "All 324 class talents across 27 Classic trees, mid-run Hardened Foes rules and 81 unlock cards.",
+   "related": [
+    "builds",
+    "cards",
+    "tier-list",
+    "beginners-guide"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "bosses-zones",
+   "title": "Bosses & 40 Zones",
+   "section": "database",
+   "blurb": "All 40 Classic zones by Act plus Ragnaros, Nefarian, C'Thun and Kel'Thuzad raid mechanics.",
+   "related": [
+    "builds",
+    "relics-gear",
+    "co-op",
+    "tier-list"
+   ],
+   "updated": "2026-12-25"
   },
   {
    "slug": "download-platforms",
-   "title": "Download & platforms",
+   "title": "Download & Platforms",
    "section": "download",
-   "blurb": "Choose browser, Windows, Mac, Linux, Android or the iOS Safari route.",
-   "updated": "2026-11-13"
+   "blurb": "Choose browser, Windows, Mac, Linux, Android APK, iOS IPA or Safari route.",
+   "related": [
+    "troubleshooting",
+    "co-op",
+    "beginners-guide"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "troubleshooting",
+   "title": "Troubleshooting & Fixes",
+   "section": "download",
+   "blurb": "Fix Android black screen, missing 3D models, unsigned OS warnings and save problems.",
+   "related": [
+    "download-platforms",
+    "co-op",
+    "beginners-guide"
+   ],
+   "updated": "2026-12-25"
   },
   {
    "slug": "about",
    "title": "About this guide",
    "plain": true,
-   "updated": "2026-11-21"
+   "updated": "2026-12-25"
   },
   {
    "slug": "contact",
    "title": "Contact",
    "plain": true,
-   "updated": "2026-11-21"
+   "updated": "2026-12-25"
   }
  ]
 }
