@@ -68,18 +68,38 @@ def file_of(root, m, slug):
     return root / m["base"].strip("/") / (slug + "/" if slug else "") / "index.html"
 
 
-def nav_html(m, slug):
-    out = []
+def nav_items(m):
+    """Return ordered (href, label, slug_or_None) tuples for the section top nav."""
+    items = []
     for s in m["nav"]:
         p = m["by"][s]
-        cur = ' aria-current="page"' if s == slug else ""
-        label = next((x["label"] for x in m["sections"] if x["id"] == p.get("section")), p["title"])
-        out.append(f'<a href="{url(m, s)}"{cur}>{html.escape(label)}</a>')
+        label = p.get("nav_label") or next((x["label"] for x in m["sections"] if x["id"] == p.get("section")), p["title"])
+        items.append((url(m, s), label, s))
     # nav_extra rows may carry "slug" so a real page that is not in "nav" (e.g. a hub whose first entries are anchors) is still marked current
     for x in m.get("nav_extra", []):
-        cur = ' aria-current="page"' if slug and x.get("slug") == slug else ""
-        out.append(f'<a href="{x["href"]}"{cur}>{html.escape(x["label"])}</a>')
+        items.append((x["href"], x["label"], x.get("slug") or None))
+    return items
+
+
+def nav_html(m, slug):
+    out = []
+    for href, label, item_slug in nav_items(m):
+        cur = ' aria-current="page"' if (item_slug is not None and item_slug == slug) else ""
+        out.append(f'<a href="{href}"{cur}>{html.escape(label)}</a>')
     return "".join(out)
+
+
+def nav_problems(m):
+    """Detect duplicate visible top-nav labels (e.g. two nav pages sharing one section label)."""
+    out = []
+    seen = {}
+    for href, label, _ in nav_items(m):
+        key = label.strip().lower()
+        if key in seen:
+            out.append(f'duplicate top-nav label "{label}" shared by {seen[key]} and {href} (split section or set nav_label)')
+        else:
+            seen[key] = href
+    return out
 
 
 def crumbs_html(m, slug):
@@ -486,7 +506,21 @@ def self_test():
             raise RuntimeError(f"Expected 0 diffs on already-synced integrations, got: {noop_diffs}")
         if ip.read_text(encoding="utf-8") != noop_seed:
             raise RuntimeError("No-op integration sync must not touch review_date or change_reference")
-    print("PASS: register_page.py --self-test (default isolation, --sync-dates monotonic forward sync, order/CRLF preservation, no rollback, JSON-LD order idempotency, guarded audit metadata sync)")
+
+        # 6. Duplicate top-nav label detection & nav_label override (v3.111)
+        m_dup = dict(m, nav=["guide-a", "guide-b"])
+        dup_probs = nav_problems(m_dup)
+        if not any('duplicate top-nav label "Guides"' in x for x in dup_probs):
+            raise RuntimeError(f"Expected duplicate top-nav label error, got: {dup_probs}")
+        m_fixed = dict(m, nav=["guide-a", "guide-b"], by={
+            **m["by"],
+            "guide-b": {**m["by"]["guide-b"], "nav_label": "Guide B"},
+        })
+        if nav_problems(m_fixed):
+            raise RuntimeError(f"Unexpected nav_problems with nav_label override: {nav_problems(m_fixed)}")
+        if ">Guide B<" not in nav_html(m_fixed, "guide-b"):
+            raise RuntimeError("nav_label override not rendered in nav_html")
+    print("PASS: register_page.py --self-test (default isolation, --sync-dates monotonic forward sync, order/CRLF preservation, no rollback, JSON-LD order idempotency, guarded audit metadata sync, duplicate top-nav label guard)")
 
 
 def main():
@@ -516,6 +550,7 @@ def main():
             if not check:
                 f.write_text(new, encoding="utf-8", newline="\n")
     diffs += sync_registries(root, m, check, sync_dates=sync_dates)
+    diffs += ["nav: " + x for x in nav_problems(m)]
     diffs += ["footer: " + x for x in footer_problems(m)]
     # orphans: inbound links from other section pages
     texts = {p["slug"]: file_of(root, m, p["slug"]).read_text(encoding="utf-8") for p in m["pages"] if file_of(root, m, p["slug"]).exists()}
@@ -525,7 +560,7 @@ def main():
         n = sum(1 for o, t in texts.items() if o != s and f'href="{url(m, s)}' in t)
         if n < 2:
             diffs.append(f"orphan risk: {url(m, s)} has {n} inbound links from the section")
-    warn = ("orphan", "page not", "manifest row", "footer:")
+    warn = ("orphan", "page not", "manifest row", "footer:", "nav:")
     for d in diffs:
         print(("WARN  " if d.startswith(warn) else "DIFF  " if check else "FIXED ") + d)
     hard = [d for d in diffs if d.startswith(warn)]
