@@ -39,7 +39,7 @@ HOME_FAQ = [
     ('How does PokéLit multiplayer and PokéLit Plaza work?', 'Online co-op supports up to 4 players: add friends by nickname, invite them into a room, share experience, and revive fallen teammates by standing next to them. The Hub button opens PokéLit Plaza, a live social square with chat, emotes, trainer wardrobe, and direct run portals.'),
     ('How do cloud saves and account recovery work?', 'A free account (username and password, or Google sign-in) saves your progress in the cloud so you can continue on any device. If you created a username and password, link your Gmail in account settings so you can recover access with Google sign-in.'),
     ('What are the shiny odds in PokéLit?', 'Wild spawns have a 1 in 4096 shiny chance—defeat the sparkling Pokémon to add it to your collection. Gacha pulls have a 1 in 100 shiny chance, and duplicate shinies award triple PokéCoins.'),
-    ('What is the only official PokéLit website?', 'The only official site is pokelit.0d4y.cc. It is unrelated to pokelit.com (card service), Acebeam Pokelit AA flashlights, PokeBonk, or PokéSurvivor.'),
+    ('What is the only official PokéLit website?', 'The only official PokéLit (PokéLit Survivors) website is pokelit.0d4y.cc. Players sometimes spell it Pokelite or Pokelight, but PokéLit is unrelated to pokelite.app (a separate turn-based Pokémon roguelike), Pokelight (a 2.5D Poketibia fan MMORPG), pokelit.com (card service), Acebeam Pokelit AA flashlights, PokeBonk, or PokéSurvivor.'),
 ]
 
 TIER_FAQ = [
@@ -199,7 +199,7 @@ def build_home():
 
     sections = [
         ('play', 'Open the original PokéLit game', (
-            f'<p>Use <strong>pokelit.0d4y.cc</strong>, the only official PokéLit survivor website. Select <strong>Press to start</strong> to reach the account screen, then choose Log in, Sign up, or Sign in with Google. A free account is required to play and keeps your cloud saves synced across devices.</p>'
+            f'<p>Use <strong>pokelit.0d4y.cc</strong>, the only official PokéLit website (also searched as <strong>PokéLit Survivors</strong>, or spelled <strong>Pokelite</strong> / <strong>Pokelight</strong>). Select <strong>Press to start</strong> to reach the account screen, then choose Log in, Sign up, or Sign in with Google. A free account is required to play and keeps your cloud saves synced across devices.</p>'
             f'<figure><a href="/assets/pokelit/title-original.png"><img src="/assets/pokelit/title-800.webp" srcset="/assets/pokelit/title-800.webp 800w, /assets/pokelit/title-1280.webp 1280w" sizes="(max-width:800px) calc(100vw - 40px),800px" width="1360" height="900" alt="PokéLit title screen with Meowth and the Press to start button"></a>'
             f'<figcaption>SpriteCollab · CC BY-NC 4.0. Pokémon © Nintendo/Creatures/GAME FREAK.</figcaption></figure>'
         )),
@@ -224,10 +224,12 @@ def build_home():
             '<p>In co-op, if the room host switches browser tabs, the run pauses for everyone until the host returns. Enable Auto-rift in settings if you want the game to pull you automatically into every rift, including Titan Rifts.</p>'
         )),
         ('identity', 'Distinguish PokéLit from similar names', (
-            f'<p><strong>PokéLit</strong> (at pokelit.0d4y.cc) is a browser survivor game built on PokéSurvivor by JPTER78, with its own accounts, {DEX_COUNT}-Pokémon roster, PokéLit Plaza, and 18 type rift arenas. It does not share saves with other survivor fan projects.</p>'
+            f'<p><strong>PokéLit</strong> (also called <strong>PokéLit Survivors</strong>, and sometimes spelled <strong>Pokelite</strong> or <strong>Pokelight</strong>) at pokelit.0d4y.cc is a real-time browser horde-survival game built on PokéSurvivor by JPTER78, with its own accounts, {DEX_COUNT}-Pokémon roster, PokéLit Plaza, and 18 type rift arenas. It does not share saves with any other fan project.</p>'
             '<ul>'
             '<li><a href="/poke-survivor/">PokéSurvivor</a> — separate project with its own progression and guides.</li>'
             '<li><a href="/pokebonk/">PokeBonk</a> — separate 3D browser survivor with its own partner kits and Lab upgrades.</li>'
+            '<li><strong>Pokelite (pokelite.app)</strong> — a separate browser turn-based Pokémon roguelike (Story runs, Nuzlocke, Battle Tower, and Soul Link), unrelated to PokéLit or the iOS PokeLite card scanner app.</li>'
+            '<li><strong>Pokelight</strong> — a separate 2.5D Poketibia-style fan MMORPG server, not the PokéLit browser survivor game.</li>'
             '<li><strong>Acebeam Pokelit AA / 2AA</strong> — an LED flashlight brand, unrelated to the game.</li>'
             '<li><strong>pokelit.com</strong> — a Pokémon card collection service, not the survival game.</li>'
             '</ul>'
