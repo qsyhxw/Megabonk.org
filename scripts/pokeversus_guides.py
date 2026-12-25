@@ -539,7 +539,7 @@ def build_pokemon_db(d):
     faq_items = [
         (
             'How many Pokémon are playable in PokéVersus v3.6?',
-            f'Client v{ver} includes {c["families"]} playable families ({mainline_stages} mainline stages and {table_megas} core Mega entries listed in the table, plus branched evolutions like Eevee across {c["species_dex"]} total Pokédex entries and {c["mega_forms_total"]} Mega keys including event variants) and {c["abilities"]} abilities.',
+            f'Client v{ver} includes {c["families"]} playable families ({mainline_stages} mainline stages and {table_megas} Mega entries listed in the table, plus branched evolutions like Eevee across {c["species_dex"]} total Pokédex entries and {c["mega_forms_total"]} Mega keys including event variants) and {c["abilities"]} abilities.',
         ),
         (
             'How many Pokémon Points does each rarity cost to unlock?',
