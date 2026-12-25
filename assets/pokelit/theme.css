@@ -18,6 +18,7 @@ body.pokelit-theme{
 .pokelit-theme .article-head>p:first-child{color:var(--ember);font-weight:800;letter-spacing:.16em;font-size:.78rem}
 .pokelit-theme .article-head .answer{background:#181c38;border:1px solid var(--line);border-left:4px solid var(--ember);border-radius:10px;padding:16px 18px;color:var(--ink)}
 .pokelit-theme .article-head .answer p{margin:0 0 12px}
+.pokelit-theme .article-head .answer a{text-decoration:none}
 .pokelit-theme .article-head .answer>a{display:inline-block;background:linear-gradient(#ffd45a,#ff9b2f);color:#2a1604;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:999px;box-shadow:0 4px 18px #ff8a3d55}
 .pokelit-theme .prose p.answer a{display:inline-block;background:linear-gradient(#ffd45a,#ff9b2f);color:#2a1604;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px}
 .pokelit-theme .article-layout>.toc{background:#151933;border-color:var(--line)}
@@ -87,6 +88,19 @@ body.pokelit-theme{
 .pokelit-theme .related-tasks ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .pokelit-theme .related-tasks li a{display:block;background:#151933;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:#ffd980;font-weight:700}
 .pokelit-theme .related-tasks li a:hover{border-color:var(--gold)}
+.pokelit-theme .tier-grid{display:grid;gap:10px;margin:16px 0 18px}
+.pokelit-theme .tier-row{display:grid;grid-template-columns:68px minmax(0,1fr);background:#151933;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pokelit-theme .tier-badge{display:flex;align-items:center;justify-content:center;font-family:var(--heading);font-size:1.25rem;font-weight:800;padding:10px 6px;letter-spacing:.03em}
+.pokelit-theme .tier-splus .tier-badge{background:#ff5c8a;color:#1b0612}
+.pokelit-theme .tier-s .tier-badge{background:#ffc94a;color:#1e1204}
+.pokelit-theme .tier-a .tier-badge{background:#5fe08a;color:#062111}
+.pokelit-theme .tier-chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;align-items:center}
+.pokelit-theme .tier-chip{display:inline-flex;align-items:center;gap:7px;background:#0f1224;border:1px solid var(--line);border-radius:9px;padding:5px 10px 5px 6px;text-decoration:none;color:var(--ink);font-size:.86rem;font-weight:700;min-height:44px}
+.pokelit-theme .tier-chip:hover{border-color:var(--gold);color:#ffc94a;text-decoration:none}
+.pokelit-theme .tier-meta{font-size:.84rem;color:var(--muted);margin:0 0 10px}
+.pokelit-theme .dex-sub{display:block;font-size:.78rem;color:#ffd980;font-weight:600;margin-top:2px}
+.pokelit-theme .filter-bar button{min-height:44px;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer}
+.pokelit-theme .filter-bar button:hover:not(:disabled){border-color:var(--gold);color:#ffc94a}
 .pokelit-theme .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media(max-width:860px){.pokelit-theme .task-grid{grid-template-columns:1fr}.pokelit-theme .item-grid{grid-template-columns:1fr}}
-@media(max-width:600px){.pokelit-theme .top .wrap{min-height:54px}.pokelit-theme .crumbs{margin:0 0 6px;font-size:.82rem}.pokelit-theme .article-head{padding:8px 0 6px}.pokelit-theme .article-head>p:first-child{margin:0 0 4px}.pokelit-theme h1{font-size:1.52rem;line-height:1.14;margin:0 0 8px}.pokelit-theme .article-head .answer{padding:10px 12px;font-size:.92rem}.pokelit-theme .article-head .answer p{margin:0 0 8px;line-height:1.42}.pokelit-theme .article-head .answer>a{padding:8px 14px;font-size:.9rem}.pokelit-theme .byline{margin:6px 0 0;font-size:.82rem}.pokelit-theme .toc{flex-wrap:nowrap;overflow-x:auto;padding:8px 0;gap:6px;-webkit-overflow-scrolling:touch}.pokelit-theme .toc a{white-space:nowrap;padding:6px 10px;font-size:.84rem}.pokelit-theme .prose h2{font-size:1.28rem}.pokelit-theme .mon-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pokelit-theme .mon-card{padding:7px 8px;gap:7px}.pokelit-theme .poke-icon{width:40px;height:40px;min-width:40px;max-width:40px}.pokelit-theme .filter-bar input,.pokelit-theme .filter-bar select{width:100%;flex:1 1 100%}.pokelit-theme .filter-count{margin-left:0}}
+@media(max-width:600px){.pokelit-theme .top .wrap{min-height:54px}.pokelit-theme .crumbs{margin:0 0 6px;font-size:.82rem}.pokelit-theme .article-head{padding:8px 0 6px}.pokelit-theme .article-head>p:first-child{margin:0 0 4px}.pokelit-theme h1{font-size:1.52rem;line-height:1.14;margin:0 0 8px}.pokelit-theme .article-head .answer{padding:10px 12px;font-size:.92rem}.pokelit-theme .article-head .answer p{margin:0 0 8px;line-height:1.42}.pokelit-theme .article-head .answer>a{padding:8px 14px;font-size:.9rem}.pokelit-theme .byline{margin:6px 0 0;font-size:.82rem}.pokelit-theme .toc{flex-wrap:nowrap;overflow-x:auto;padding:8px 0;gap:6px;-webkit-overflow-scrolling:touch}.pokelit-theme .toc a{white-space:nowrap;padding:6px 10px;font-size:.84rem}.pokelit-theme .prose h2{font-size:1.28rem}.pokelit-theme .mon-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pokelit-theme .mon-card{padding:7px 8px;gap:7px}.pokelit-theme .poke-icon{width:40px;height:40px;min-width:40px;max-width:40px}.pokelit-theme .tier-row{grid-template-columns:1fr}.pokelit-theme .tier-badge{justify-content:flex-start;padding:6px 12px;font-size:1.05rem}.pokelit-theme .tier-chips{padding:8px 10px;gap:6px}.pokelit-theme .tier-chip{font-size:.82rem;padding:4px 8px 4px 5px}.pokelit-theme .filter-bar input,.pokelit-theme .filter-bar select{width:100%;min-width:0;max-width:100%;flex:1 1 100%}.pokelit-theme .filter-count{margin-left:0}}
