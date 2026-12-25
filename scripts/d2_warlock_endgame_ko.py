@@ -338,6 +338,12 @@ def render_the_siege(shell, figure):
         '<div class="table-wrap" tabindex="0"><table>'
         '<thead><tr><th>Card tier</th><th>Stat roll</th><th>At 0% MF</th><th>At 300% MF</th><th>At 1,000% MF</th></tr></thead>'
         f'<tbody>{mf_rows}</tbody></table></div>'
+        '<h3>Why All Resistances stops appearing &amp; how a craft is lost</h3>'
+        '<ul>'
+        '<li><strong>Blocked lines (missing All Resistances or Unique FCR):</strong> The pick screen lists lines that can no longer roll directly underneath your item. Taking any single resistance immediately locks <strong>All Resistances</strong> out of the remaining pool, and taking a regular Faster Cast Rate affix locks the Unique FCR line—always pick <strong>All Resistances</strong> before any single-element resist if you want it on the item.</li>'
+        '<li><strong>How a craft is lost:</strong> Dying during Tools of the Trade—or leaving the run before defeating The Smith—destroys the unfinished item and forfeits every Charged and Festering Essence spent on it (in Hardcore, death also loses the hero).</li>'
+        '<li><strong>Forge upgrade note:</strong> Crafted weapons and armor can be upgraded from Exceptional to Elite for 6 Burning Essences of Terror at <a href="/d2-survivors/forge/">Charsi’s Forge</a> while keeping every line, but Rings, Amulets, and Quivers have no higher base tier.</li>'
+        '</ul>'
         + figure('character', 'D2 Survivors character panel displaying endgame stats, resistances, and equipped gear', '', 1)
         + '</section>'
     )
@@ -517,6 +523,7 @@ def render_ko_builds(shell, figure):
         '<li><strong>스킬 초기화 &amp; 직업 변경:</strong> 바알을 처음 처치하면 아카라(Akara)에게서 스킬 재선택(Re-draft)·능력치 초기화를 할 수 있습니다. 다른 직업으로 바꾸려면 모닥불 주변 영웅을 클릭하기만 하면 되며, 보관함·골드·찰시 등급은 모두 공유됩니다.</li>'
         '<li><strong>8×4 부적 창(H) &amp; 파괴 부적(Sunder):</strong> 부적은 일반 인벤토리가 아니라 <strong>H</strong>로 여는 8×4 부적 창에 넣어야만 적용됩니다. 지옥·공포 단계에서 드랍되는 6종 파괴 부적으로 면역을 95%로 깬 뒤, 피해 증폭·노화·적 저항 감소가 온전히 적용됩니다.</li>'
         f'<li><strong>엔드게임 파밍:</strong> 지옥 바알 처치 후 공포 영역(Terror 100 장인의 도구·Terror 300 지옥의 공성전)과 <a href="{P}the-siege/">공성전(The Siege)</a>, <a href="{P}ubers/">우버(애니참·횃불)</a>, <a href="{P}quests/">퀘스트 24종·카우방</a>으로 이어집니다.</li>'
+        f'<li><strong>우버(지옥불 횃불 열쇠 &amp; 디아블로 클론):</strong> 열쇠는 공포 영역·공성전에서 백작(I막 8웨이브, 10%→29%)·소환사(II막 8웨이브, 13%→38%)·니흘라탁(V막 4웨이브, 12%→34%)이 드랍하며 지옥의 공성전은 1.5배입니다. 요르단의 반지 1개를 공포 영역이 열린 영웅으로 상인에게 팔면 다음 일반 공포 단계에서 디아블로 클론(어나이얼러스 확정 드랍)이 등장합니다 (<a href="{P}ubers/">열쇠 드롭률·우버 공략 →</a>).</li>'
         f'<li><strong>설치·세이브·렉 해결:</strong> <a href="{P}ko/">한국어 설치·세이브·오프라인 복사 메인 가이드 →</a></li>'
         '</ul></section>'
     )
