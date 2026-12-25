@@ -31,7 +31,7 @@ def home(shell, ext, figure):
         f'<img src="/assets/d2-survivors/{p["thumb"]}" width="320" height="225" alt="" loading="eager">'
         f'<span class="d2-card-body"><span class="d2-number">{p["card"]:02d}</span><strong>{escape(p["title"])}</strong>'
         f'<span class="d2-card-text">{escape(p["blurb"])}</span></span></a>' for p in cards)
-    status = ['Desktop app + hosted web', 'Original build 20261224.1', 'Updated 2026-12-25', 'Unofficial fan guide']
+    status = ['Desktop app + hosted web', 'Original build 20261224.1', 'Updated 2026-12-26', 'Unofficial fan guide']
     hero = (
         '<header class="d2-hero" id="guide"><p class="d2-kicker">Guide &amp; wiki · Framara’s Diablo II-inspired survivors game</p>'
         '<h1>D2 Survivors</h1>'
