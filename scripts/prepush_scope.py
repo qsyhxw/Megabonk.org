@@ -96,7 +96,12 @@ _SCRIPT_NAME_RE = re.compile(r'^[A-Za-z0-9_]+\.py$')
 _FORBIDDEN_DIRS = frozenset({
     '', '/', 'assets/', 'data/', 'scripts/', 'tests/', 'config/', '.github/', '.githooks/',
     'guides/', 'functions/', 'about/', 'contact/', 'games/', 'play/',
+    'faq/', 'database/', 'download/', 'tier-lists/',
 })
+# 主站纯静态内容目录（无任何第三方游戏专区生成器写入；guides/ 与 mods/ 含 build_longtail_main 产物不在此列）。
+# 仅改动这些目录下的静态页面（.html/.htm 或登记文件展开的 clean URL 路径）时，可安全跳过无关第三方游戏专区的 Rebuild，
+# 仍完整保留全部全局校验（integration/contact/captions/url/sitemap/discovery）与主站长尾重建。
+MAIN_STATIC_DIRS = frozenset({'faq/', 'database/', 'download/', 'tier-lists/'})
 _FORBIDDEN_FILE_PREFIXES = frozenset({
     '', '/', 'assets/', 'data/', 'scripts/', 'tests/', 'config/', '.github/', '.githooks/',
     'data/content-dates', 'data/game-seo', 'data/game-sections', 'data/guide-images',
@@ -137,6 +142,15 @@ def owner_of(path, games=None):
         # 本专区自己的生成脚本只产出本专区页面（写根目录共享文件的部分由保留的重建步骤和发现页覆盖）
         if path.startswith('scripts/') and path[len('scripts/'):] in spec['scripts']:
             return game
+    # 主站纯静态页面目录：仅放行 HTML 文件或登记文件展开的 clean URL 路径（无非 HTML 扩展名、无路径穿越）
+    if '..' not in path:
+        for d in MAIN_STATIC_DIRS:
+            if path.startswith(d):
+                tail = path[len(d):].rstrip('/')
+                last_seg = tail.rsplit('/', 1)[-1] if tail else ''
+                if not last_seg or '.' not in last_seg or last_seg.lower().endswith(('.html', '.htm')):
+                    return d.rstrip('/')
+                return None
     return None
 
 

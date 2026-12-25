@@ -1173,5 +1173,77 @@ class GameImageCaptionsRegistryTests(unittest.TestCase):
         self.assertIsNone(S.touched_games(self.expand(old, self.dump(shared_img_obj))))
 
 
+class MainStaticDirScopeTests(unittest.TestCase):
+    """主站纯静态目录（faq/database/download/tier-lists）单页更新跳过无关专区重建并保留全部全局校验（2026-12-26）。"""
+
+    def test_main_static_html_and_registry_entries_stay_scoped(self):
+        for rel, expected in [
+            ('faq/megabonk-platforms.html', 'faq'),
+            ('faq/megabonk-platforms', 'faq'),
+            ('faq/megabonk-cheats-trainers/', 'faq'),
+            ('database/tomes/cursed-tome.html', 'database'),
+            ('download/megabonk.html', 'download'),
+            ('tier-lists/index.html', 'tier-lists'),
+        ]:
+            self.assertEqual(S.owner_of(rel), expected, rel)
+
+        # 与单专区同批更新（如 faq + pokebonk + sitemap/content-dates）应仅保留 pokebonk 重建 + 全部全局校验
+        changed = [
+            'faq/megabonk-platforms.html',
+            'pokebonk/megabonk-vs-pokebonk/index.html',
+            'scripts/build_pokebonk.py',
+            'data/content-dates.json',
+            'sitemap.xml',
+        ]
+        old_cd = '{"https://megabonk.org/faq/megabonk-platforms": "2026-12-25", "https://megabonk.org/pokebonk/megabonk-vs-pokebonk/": "2026-12-24"}'
+        new_cd = '{"https://megabonk.org/faq/megabonk-platforms": "2026-12-26", "https://megabonk.org/pokebonk/megabonk-vs-pokebonk/": "2026-12-26"}'
+        old_sm = (
+            '<urlset>\n'
+            '<url><loc>https://megabonk.org/faq/megabonk-platforms</loc><lastmod>2026-12-25</lastmod></url>\n'
+            '<url><loc>https://megabonk.org/pokebonk/megabonk-vs-pokebonk/</loc><lastmod>2026-12-24</lastmod></url>\n'
+            '</urlset>'
+        )
+        new_sm = old_sm.replace('2026-12-25', '2026-12-26').replace('2026-12-24', '2026-12-26')
+
+        def read_old(p):
+            return old_cd if p == 'data/content-dates.json' else (old_sm if p == 'sitemap.xml' else None)
+
+        def read_new(p):
+            return new_cd if p == 'data/content-dates.json' else (new_sm if p == 'sitemap.xml' else None)
+
+        scoped = S.expand_registry(changed, read_old, read_new)
+        self.assertEqual(S.touched_games(scoped), {'faq', 'pokebonk'})
+        kept, note = S.select_steps(scoped, fake_steps())
+        n = names(kept)
+        self.assertIn('Rebuild PokeBonk from versioned source', n)
+        self.assertIn('Rebuild main-site longtail guides', n)
+        self.assertIn('Build and verify game-scoped discovery', n)
+        self.assertIn('Verify page-specific game images', n)
+        self.assertIn('Verify clean URLs and matching sitemap and page inventories', n)
+        self.assertNotIn('Rebuild PokeRogue decision guides', n)
+        self.assertNotIn('Rebuild Risk of Rain 2 lightweight tasks', n)
+        self.assertIn('faq', note)
+        self.assertIn('pokebonk', note)
+
+    def test_main_static_non_html_or_guides_still_force_full(self):
+        # 非 HTML 文件（如 js/css/json）或含路径穿越一律不放行，保守全量
+        for bad in (
+            'faq/custom.js',
+            'database/data.json',
+            'faq/../index.html',
+            'guides/builds/cl4nk-best-build.html',
+            'mods/multiplayer/index.html',
+        ):
+            self.assertIsNone(S.owner_of(bad), bad)
+
+    def test_main_static_scope_passes_check_scope_file_in_scope(self):
+        import check_scope as C
+        g = S.touched_games(['faq/megabonk-platforms.html'])
+        self.assertEqual(g, {'faq'})
+        self.assertTrue(C.file_in_scope('faq/megabonk-platforms.html', g))
+        self.assertTrue(C.file_in_scope('index.html', g))
+        self.assertFalse(C.file_in_scope('pokebonk/index.html', g))
+
+
 if __name__ == '__main__':
     unittest.main()
