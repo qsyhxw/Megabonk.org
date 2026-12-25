@@ -1,5 +1,5 @@
 {
- "_note": "PokéVersus page manifest (SOP v3.24-3.26, 02 §2.6 / §5.1-5.2). Single playable page + zone About/Contact. Cards, updates and FAQ feed scripts/pokeversus_hub.py; nav, footer and registries come from register_page.py as the last step of scripts/build_pokeversus.py.",
+ "_note": "PokéVersus page manifest (SOP v3.24-3.107, 02 §2.6 / §5.1-5.2). Playable hub + 7 v3.6 data/task guides + zone About/Contact. Nav, breadcrumbs, related links, footer and registries are synced by register_page.py as the last step of scripts/build_pokeversus.py.",
  "game": "pokeversus",
  "name": "PokéVersus",
  "base": "/pokeversus/",
@@ -10,87 +10,95 @@
    "label": "Play"
   },
   {
+   "id": "tier",
+   "label": "Tier List"
+  },
+  {
+   "id": "starters",
+   "label": "Starters"
+  },
+  {
+   "id": "roster",
+   "label": "Pokémon"
+  },
+  {
+   "id": "items",
+   "label": "Items"
+  },
+  {
+   "id": "modes",
+   "label": "Modes"
+  },
+  {
+   "id": "access",
+   "label": "Mobile & PS4"
+  },
+  {
+   "id": "es",
+   "label": "Español"
+  },
+  {
    "id": "about",
    "label": "About"
   }
  ],
- "nav": [],
+ "nav": [
+  "tier-list",
+  "starters",
+  "pokemon",
+  "held-items",
+  "modes"
+ ],
  "nav_extra": [
   {
    "label": "Play",
    "href": "/pokeversus/#play"
-  },
-  {
-   "label": "First match",
-   "href": "/pokeversus/#start"
-  },
-  {
-   "label": "Modes",
-   "href": "/pokeversus/#modes"
-  },
-  {
-   "label": "Saves",
-   "href": "/pokeversus/#account"
-  },
-  {
-   "label": "Which game?",
-   "href": "/pokeversus/#which-game"
-  },
-  {
-   "label": "More games",
-   "href": "/pokeversus/#more-games"
   }
  ],
  "integrations": {
   "all": [
-   "adsense-1"
+   "nitropay-stub",
+   "nitropay-loader",
+   "nitropay-units"
   ]
  },
  "footer": {
   "name": "PokéVersus guide",
-  "tagline": "Play the 3v3 browser brawler in a click-loaded window, get through the first match and check which game a name belongs to.",
+  "tagline": "Play the 3v3 Pokémon browser brawler, compare all 510 families, 27 starters, 16 held items, Ranked rules and 34-week Mega Raids.",
   "disclaimer": "Unofficial fan guide. Not affiliated with Fl3xix / Chacoon Studio, Nintendo, Creatures Inc., GAME FREAK or The Pokémon Company.",
-  "version": "Checked against original client v2.37",
+  "version_from": {
+   "file": "data/pokeversus-v36.json",
+   "path": [
+    "_meta",
+    "client_version"
+   ],
+   "format": "Checked against original client v{}"
+  },
   "columns": [
    {
-    "label": "Play",
+    "label": "Guides",
+    "sections": [
+     "starters",
+     "tier",
+     "roster",
+     "items",
+     "modes"
+    ]
+   },
+   {
+    "label": "Play & access",
     "links": [
      {
       "label": "Play in a game window",
       "href": "/pokeversus/#play"
      },
      {
-      "label": "First match",
-      "href": "/pokeversus/#start"
+      "label": "Mobile, Android & PS4 guide",
+      "href": "/pokeversus/mobile-and-platforms/"
      },
      {
-      "label": "Game modes",
-      "href": "/pokeversus/#modes"
-     },
-     {
-      "label": "Starter choices",
-      "href": "/pokeversus/#start"
-     },
-     {
-      "label": "Saves & accounts",
-      "href": "/pokeversus/#account"
-     }
-    ]
-   },
-   {
-    "label": "Check & compare",
-    "links": [
-     {
-      "label": "Which game is this?",
-      "href": "/pokeversus/#which-game"
-     },
-     {
-      "label": "Pokeverse and other same-name games",
-      "href": "/pokeversus/#which-game"
-     },
-     {
-      "label": "Sources & verification",
-      "href": "/pokeversus/#sources"
+      "label": "Guía en Español",
+      "href": "/pokeversus/es/"
      },
      {
       "label": "Quick answers",
@@ -129,21 +137,105 @@
    "slug": "",
    "title": "PokéVersus guide",
    "section": "play",
-   "updated": "2026-11-22"
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "starters",
+   "title": "Best Starters (All 27 Picks)",
+   "section": "starters",
+   "footer": true,
+   "related": [
+    "tier-list",
+    "held-items",
+    "pokemon",
+    "modes"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "tier-list",
+   "title": "Tier List & Best Pokémon",
+   "section": "tier",
+   "footer": true,
+   "related": [
+    "pokemon",
+    "held-items",
+    "starters",
+    "modes"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "pokemon",
+   "title": "Pokémon Database (510 Families)",
+   "section": "roster",
+   "footer": true,
+   "related": [
+    "tier-list",
+    "held-items",
+    "starters",
+    "modes"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "held-items",
+   "title": "Held Items & Upgrade Costs",
+   "section": "items",
+   "footer": true,
+   "related": [
+    "tier-list",
+    "starters",
+    "pokemon",
+    "modes"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "modes",
+   "title": "Modes, Ranked & Mega Raids",
+   "section": "modes",
+   "footer": true,
+   "related": [
+    "tier-list",
+    "held-items",
+    "starters",
+    "mobile-and-platforms"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "mobile-and-platforms",
+   "title": "Mobile, Android, PC & PS4 Guide",
+   "section": "access",
+   "related": [
+    "starters",
+    "modes",
+    "es",
+    "tier-list"
+   ],
+   "updated": "2026-12-25"
+  },
+  {
+   "slug": "es",
+   "title": "Guía de PokéVersus en Español",
+   "section": "es",
+   "plain": true,
+   "updated": "2026-12-25"
   },
   {
    "slug": "about",
    "title": "About the PokéVersus guide",
    "section": "about",
    "plain": true,
-   "updated": "2026-11-22"
+   "updated": "2026-12-25"
   },
   {
    "slug": "contact",
    "title": "Contact the PokéVersus guide editors",
    "section": "about",
    "plain": true,
-   "updated": "2026-11-22"
+   "updated": "2026-12-25"
   }
  ],
  "cards": [
@@ -151,86 +243,109 @@
    "label": "Play now",
    "href": "#play",
    "thumb": "play",
-   "blurb": "Load the original game in a window on this page."
+   "blurb": "Load the original v3.6 client in a click-loaded window."
   },
   {
-   "label": "First match",
-   "href": "#start",
+   "label": "Best starters",
+   "href": "/pokeversus/starters/",
    "thumb": "first-session",
-   "blurb": "Login, trainer name, three starters, then PLAY."
+   "blurb": "Compare all 27 Grass, Fire and Water picks with roles and Megas."
   },
   {
-   "label": "Game modes",
-   "href": "#modes",
+   "label": "Tier list",
+   "href": "/pokeversus/tier-list/",
    "thumb": "modes",
-   "blurb": "Every mode in the client list and what wins it."
+   "blurb": "v3.6 role rankings for 3v3 Ranked, Toxic Fog and Mega Raids."
   },
   {
-   "label": "Saves & accounts",
-   "href": "#account",
-   "thumb": "saves",
-   "blurb": "Guest progress stays in one browser; accounts sync."
-  },
-  {
-   "label": "Which game?",
-   "href": "#which-game",
+   "label": "Pokémon database",
+   "href": "/pokeversus/pokemon/",
    "thumb": "which-game",
-   "blurb": "PokéVersus is not Pokeverse or the forum vote."
+   "blurb": "Search all 510 families, 271 abilities, 118 Mega forms and costs."
+  },
+  {
+   "label": "Held items",
+   "href": "/pokeversus/held-items/",
+   "thumb": "saves",
+   "blurb": "All 16 items from Lv 1 to Lv 5 with drawbacks and upgrade costs."
+  },
+  {
+   "label": "Modes & Ranked",
+   "href": "/pokeversus/modes/",
+   "thumb": "modes",
+   "blurb": "Active vs rotated modes, Ranked LP, Trading and 34-week Raids."
+  },
+  {
+   "label": "Mobile & PS4",
+   "href": "/pokeversus/mobile-and-platforms/",
+   "thumb": "play",
+   "blurb": "Android/iOS PWA setup, gamepad, no PS4 or APK and .space safety."
+  },
+  {
+   "label": "Guía en Español",
+   "href": "/pokeversus/es/",
+   "thumb": "first-session",
+   "blurb": "Juega online en español con guía rápida v3.6, modos y FAQ."
   }
  ],
  "updates": [
   {
    "slug": "",
-   "date": "2026-11-22",
-   "text": "Guide reorganised: task cards, a quick mode sheet from the original client, and an FAQ above the full first-match notes.",
-   "label": "Guide home",
-   "href": "#start"
+   "date": "2026-12-25",
+   "text": "Synced with client v3.6 (23 Dec 2026): added 510-family Pokémon database, v3.6 Tier List, 27 Starters comparison, 16 Held Items, Ranked & 34-week Mega Raid guide, Mobile/PS4 safety guide and Spanish hub.",
+   "label": "Pokémon database",
+   "href": "/pokeversus/pokemon/"
   },
   {
-   "slug": "",
-   "date": "2026-11-05",
-   "text": "Login window, starter selection, hub and mode list checked in original client v2.37; Toxic Fog and weekend Gigantamax Raid noted.",
-   "label": "Mode list",
-   "href": "#modes"
+   "slug": "held-items",
+   "date": "2026-12-25",
+   "text": "Added all 8 new held items from v2.98 (16 total) with Lv 1–5 scaling and Common vs Rare upgrade totals.",
+   "label": "Held items",
+   "href": "/pokeversus/held-items/"
   },
   {
-   "slug": "",
-   "date": "2026-11-05",
-   "text": "Same-name table added for Pokeverse, the PokéCommunity vote and the “Pokémon Brawl Stars” search phrase.",
-   "label": "Which game?",
-   "href": "#which-game"
+   "slug": "modes",
+   "date": "2026-12-25",
+   "text": "Updated active vs rotated modes (Catch the Balls, Hoops, Snowball Fight and Save Christmas rotated out in v3.6), Ranked tiers and the 34-week Mega Raid calendar.",
+   "label": "Modes & Ranked",
+   "href": "/pokeversus/modes/"
   }
  ],
  "faq": [
   {
    "q": "Is PokéVersus free to play?",
-   "a": "Yes. It is a free fan-made browser brawler by Fl3xix, and guest play needs no account. This site loads the original from pokeversus.com when you click Play.",
+   "a": "Yes. PokéVersus is a free, non-profit fan-made browser brawler by Fl3xix (Chacoon Studio), and guest play needs no account. Optional donations only grant cosmetic donor skins with zero combat stats.",
    "href": "#play"
   },
   {
-   "q": "Do I need an account to play PokéVersus?",
-   "a": "No. The login window offers Play as guest. A guest keeps progress only in that browser; a Google or email account stores progress in the cloud for use on any device.",
+   "q": "Does PokéVersus have promo codes or gift codes?",
+   "a": "No. Client v3.6 has no coupon or promo code redemption box. In-game codes are only Friend Codes (for adding friends and tracking voluntary donor skins) and Party Room Codes for private lobbies.",
    "href": "#account"
   },
   {
-   "q": "Which starter Pokémon can I pick in PokéVersus?",
-   "a": "Three, one of each type. Grass, Fire and Water offer nine starters each, 27 in total, from Bulbasaur, Charmander and Squirtle to Sprigatito, Fuecoco and Quaxly. All three evolve during matches.",
-   "href": "#start"
+   "q": "Do I need an account to play PokéVersus?",
+   "a": "No. Play as guest works immediately and saves progress in that browser only. Signing in with Google or email stores your roster, trophies, Ranked progress, Club and Friends in the cloud across devices.",
+   "href": "#account"
+  },
+  {
+   "q": "Which starter Pokémon should I pick in PokéVersus?",
+   "a": "Pick one Grass, one Fire and one Water starter out of 27 total. A balanced v3.6 opening trio is Treecko (Sniper with Mega Sceptile), Fuecoco (high-HP Tank) or Scorbunny (fast Assassin), and Mudkip (Tank with Mega Swampert).",
+   "href": "/pokeversus/starters/"
   },
   {
    "q": "What is Toxic Fog in PokéVersus?",
-   "a": "A free-for-all for 10 players, Solo or Duo. You break crates for Rare Candies while the toxic fog closes in, and the last one standing wins.",
-   "href": "#modes"
+   "a": "Toxic Fog is a 10-player battle royale available in Solo or Duo (5 teams of 2). Break crates for Rare Candies to scale stats while the fog closes in; the last player or duo standing wins.",
+   "href": "/pokeversus/modes/"
   },
   {
-   "q": "Is PokéVersus the same game as Pokeverse?",
-   "a": "No. Pokeverse at pokeverse.quest advertises a separate Pokémon MMORPG with its own clients, and the PokéCommunity “PokeVersus!” thread is an unrelated forum vote.",
+   "q": "Can I play PokéVersus on Android, iPhone or PS4?",
+   "a": "Yes on Android and iPhone via mobile browser in landscape mode (use Add to Home Screen for a full-screen shortcut). There is no official APK, Google Play app, App Store app or PS4/console version.",
+   "href": "/pokeversus/mobile-and-platforms/"
+  },
+  {
+   "q": "Is PokéVersus the same as Pokeverse, pokeversus.space or pokeversus btw?",
+   "a": "No. The official browser game runs at pokeversus.com (and chacoon.itch.io). Pokeverse (pokeverse.quest) is a separate MMORPG, PokéCommunity's thread is a forum vote, and unofficial mirrors like pokeversus.space should not be given your account login.",
    "href": "#which-game"
-  },
-  {
-   "q": "Can I play PokéVersus on a phone?",
-   "a": "The client shows touch controls with a landscape prompt on phones. The menus were checked at phone width in a desktop browser, not on a physical phone.",
-   "href": "#play"
   }
  ]
 }

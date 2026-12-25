@@ -1,7 +1,7 @@
-"""PokéVersus 专区首页组件与信任页（SOP v3.25，02 §4 / §5.1 / 08 F9）。
+"""PokéVersus 专区首页组件与信任页（SOP v3.25-v3.107，02 §4 / §5.1 / 08 F9）。
 
-任务卡、最新更新、FAQ 读 data/pokeversus-pages.json；导航、页脚与登记由 register_page.py 在
-build_pokeversus.py 最后一步生成。信任页只写本游戏的真实内容，不放广告。"""
+任务卡、最新更新、FAQ 读 data/pokeversus-pages.json；客户端版本与实统计数读 data/pokeversus-v36.json；
+导航、页脚与登记由 register_page.py 在 build_pokeversus.py 最后一步生成。信任页只写本游戏的真实内容，不放广告。"""
 import json
 from html import escape
 from pathlib import Path
@@ -10,13 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 P = '/pokeversus/'
 GAME = 'https://pokeversus.com/'
 NEWS = GAME + 'js/news.js'
-VERSION = '2.37'
-CHECKED = '5 November 2026'
-REVIEWED = '22 November 2026'
 
 
 def manifest():
     return json.loads((ROOT / 'data/pokeversus-pages.json').read_text(encoding='utf8'))
+
+
+def v36_data():
+    return json.loads((ROOT / 'data/pokeversus-v36.json').read_text(encoding='utf8'))
 
 
 def _hub(m=None):
@@ -24,32 +25,50 @@ def _hub(m=None):
     return Hub(m or {}, P, 'pv', '/assets/pokeversus/')
 
 
-def hero(ref_html=''):
-    status = ['Free in your browser', '3v3 brawler · 10-player Toxic Fog', f'Original client v{VERSION}', f'Checked {CHECKED}', 'Unofficial fan guide']
+def hero():
+    d = v36_data()
+    ver = d['_meta']['client_version']
+    c = d['counts']
+    status = [
+        'Free in your browser',
+        f'{c["families"]} Pokémon families · {c["mega_forms_total"]} Megas',
+        f'{c["held_items"]} held items · {c["abilities"]} abilities',
+        f'Client v{ver}',
+        'Updated 25 Dec 2026',
+    ]
     return _hub().hero(
-        kicker='Pokémon browser brawler · 3v3',
-        title='PokéVersus', sub='',
-        deck='A free fan-made brawler by Fl3xix: pick one starter of each type and fight short 3v3 matches, or drop into the '
-             f'10-player Toxic Fog. Play the original below or open it in its own tab; guest play needs no account.{ref_html}',
-        status=status, actions=[('Play now ↓', '#play', False), ('First match →', '#start', True)])
+        kicker=f'Pokémon browser brawler · v{ver}',
+        title='PokéVersus',
+        sub='',
+        deck=(
+            f'Free 3v3 Pokémon browser brawler by Fl3xix with {c["families"]} playable families, '
+            f'{c["abilities"]} abilities, {c["held_items"]} held items, Ranked tiers and 10-player Toxic Fog. '
+            'Play the original client below or open a guide for starters, tier lists, items and weekend Mega Raids.'
+        ),
+        status=status,
+        actions=[('Play now ↓', '#play', False), ('Best starters →', '/pokeversus/starters/', True)],
+    )
 
 
 def cards(m):
     return _hub(m).cards(heading='Pick your task')
 
 
-def cheat(ref_html=''):
-    rows = [
-        ('Catch the Balls', '3v3: take 10 Poké Balls from the central machine and hold them for 15 seconds.'),
-        ('Toxic Fog', 'Free-for-all for 10 players, Solo or Duo: break crates for Rare Candies; last one standing wins.'),
-        ('Wake Up Snorlax', '3v3: protect your sleeping Snorlax and knock out the enemy one first.'),
-        ('Voltorb Ball', '3v3: carry the Voltorb into the enemy goal; first to 2 wins, and it explodes after 10 seconds.'),
-        ('Territory', '3v3: hold the central zone with no enemies inside; first team to 100% wins.'),
-        ('Team Duel', 'Most knockouts in 2.5 minutes, or first to 15. Knockout is the no-respawn version, best of 3.'),
-    ]
-    return _hub().cheat('Mode quick sheet',
-                        f'Read from the mode list in original client v{VERSION}, checked {CHECKED}. Random pools everyone into one mode every 5 minutes.{ref_html}',
-                        rows)
+def cheat():
+    d = v36_data()
+    ver = d['_meta']['client_version']
+    active = [m for m in d['modes'] if m['active_in_v36']]
+    rotated = [m for m in d['modes'] if not m['active_in_v36']]
+    key_ids = ['showdown', 'heist', 'ball', 'zone', 'brawl', 'knockout', 'convoy', 'raid']
+    by_id = {m['id']: m for m in active}
+    rows = [(by_id[k]['name'], by_id[k]['desc']) for k in key_ids if k in by_id]
+    rot_names = ', '.join(m['name'] for m in rotated)
+    return _hub().cheat(
+        f'Active mode quick sheet (v{ver})',
+        f'{len(active)} active modes in client v{ver}; rotated out in this patch: {rot_names}. '
+        'See the full <a href="/pokeversus/modes/">Modes, Ranked &amp; 34-Week Mega Raid guide</a> for rotation rules and schedules.',
+        rows,
+    )
 
 
 def updates(m):
@@ -74,37 +93,46 @@ def ext(url, label):
 
 
 def about():
+    d = v36_data()
+    ver = d['_meta']['client_version']
+    c = d['counts']
     return f'''<article class="legal" id="guide"><header class="article-head"><span class="tag">PokéVersus · About</span><h1>About the PokéVersus guide</h1>
-<p class="byline">Megabonk.org editors · Facts reviewed {REVIEWED} · Checked against original client v{VERSION}</p></header>
-<section id="who"><h2>Who runs this section</h2><p>This is an unofficial fan guide published by the editors of Megabonk.org. We are not Fl3xix (Chacoon Studio), who makes PokéVersus, and we do not run pokeversus.com. Pokémon names and artwork belong to Nintendo, Creatures Inc., GAME FREAK and The Pokémon Company, and this guide is unaffiliated with any of them.</p></section>
-<section id="covers"><h2>What it covers</h2><p>The <a href="{P}">guide page</a> loads the original game in a window on click, then walks through the <a href="{P}#start">login window, trainer name and starter choice</a>, the <a href="{P}#modes">mode list</a>, <a href="{P}#account">what a guest and an account save</a>, and <a href="{P}#which-game">which similarly named games are different projects</a>.</p></section>
-<section id="sources"><h2>Where the answers come from</h2><ul>
-<li><strong>The original game:</strong> the login window, starter selection, hub and mode list were captured from the browser client at {ext(GAME, 'pokeversus.com')}, entered as a guest.</li>
-<li><strong>The patch feed:</strong> the version number and recent changes come from the game’s own {ext(NEWS, 'news.js')} feed, read on {CHECKED}.</li>
-<li><strong>Our own checks:</strong> a guest start through to the mode list at desktop and phone-width viewport sizes. No full or ranked match, account sign-up, clan war, cross-device save or physical phone was part of the check, and the frame itself accepts input only inside its own origin.</li></ul></section>
-<section id="updates"><h2>How the page stays current</h2><p>The page shows the client version and the date it was checked. The game updates often, so the version line and the mode list are the first things to recheck when the feed shows a new release.</p></section>
-<section id="corrections"><h2>Corrections</h2><p>Send the page URL, the host you used (the original site or our game window), the version shown at the bottom of the client and what you saw through the <a href="{P}contact/">contact page</a>. A confirmed error is corrected on the page and the check date updated.</p></section></article>'''
+<p class="byline">Megabonk.org · Updated 25 December 2026 · Client v{ver}</p></header>
+<section id="who"><h2>Who runs this section</h2><p>This is an unofficial fan guide published by the editors of Megabonk.org. We are not Fl3xix (Chacoon Studio), who develops PokéVersus, and we do not operate pokeversus.com. Pokémon names and artwork belong to Nintendo, Creatures Inc., GAME FREAK and The Pokémon Company, and this guide is unaffiliated with any of them.</p></section>
+<section id="covers"><h2>What it covers</h2><p>The <a href="{P}">main play page</a> loads the original browser client on click and links to dedicated guides for <a href="{P}starters/">all {c["starters"]} starters</a>, the <a href="{P}tier-list/">v{ver} role tier list</a>, the <a href="{P}pokemon/">{c["families"]}-family Pokémon database</a>, <a href="{P}held-items/">all {c["held_items"]} held items</a>, <a href="{P}modes/">modes, Ranked tiers and the {c["raid_bosses"]}-week Mega Raid calendar</a>, <a href="{P}mobile-and-platforms/">Android, iOS, PC and PS4 access</a>, and the <a href="{P}es/">Spanish playable guide</a>.</p></section>
+<section id="methodology"><h2>How data is checked</h2><ul>
+<li><strong>Public client files:</strong> species stats, {c["abilities"]} abilities, {c["held_items"]} held item levels and upgrade costs, mode switches, Ranked LP rules, {c["raid_bosses"]} weekend raid bosses and capture ball rates are extracted directly from the public {ext(GAME, 'pokeversus.com')} v{ver} client scripts and {ext(NEWS, 'news.js')}.</li>
+<li><strong>Editorial screenshots &amp; asset policy:</strong> screenshots are captured directly from the live browser client. In-game character sprites use PMD SpriteCollab (CC BY-NC 4.0), so standalone sprite sheets are not redistributed on this ad-supported site.</li>
+<li><strong>Scope boundaries:</strong> role rankings combine client stat distributions, range, speed, abilities and Mega eligibility rather than private match win-rate telemetry.</li></ul></section>
+<section id="updates"><h2>How the section stays current</h2><p>PokéVersus ships frequent patches. Every guide shows the client version and update date at the top, and structured counts derive from one shared data snapshot so numbers stay consistent across pages.</p></section>
+<section id="corrections"><h2>Corrections</h2><p>Send the page URL, the client version shown in the footer of pokeversus.com, and what changed through the <a href="{P}contact/">contact page</a>. Confirmed changes are updated across the data snapshot and pages.</p></section></article>'''
 
 
 def contact():
     mail = email()
     return f'''<article class="legal" id="guide"><header class="article-head"><span class="tag">PokéVersus · Contact</span><h1>Contact the PokéVersus guide editors</h1>
-<p class="byline">Reviewed {REVIEWED}</p></header>
-<section id="write"><h2>Email</h2><p>Write to <a href="mailto:{mail}?subject=%5BPok%C3%A9Versus%5D%20Guide%20feedback">{mail}</a>. Useful reports for this section:</p><ul>
-<li>A login, starter or hub step that no longer matches the current client;</li>
-<li>A mode description, rule or limit that the mode list now words differently;</li>
-<li>A save or account statement that your own experience contradicts, with what you did;</li>
-<li>A broken link, image or layout on the PokéVersus page.</li></ul>
-<p>Include the page URL, the version shown in the client, whether you played as a guest or signed in, and your browser or operating system. A screenshot helps us confirm the fix quickly.</p></section>
-<section id="cannot"><h2>What we cannot help with</h2><p>We are not the game’s author or support, so we cannot recover a lost account or guest save, read the storage of another website, change matchmaking or restore a banned account. For those, use the contact routes inside the original game.</p></section></article>'''
+<p class="byline">Megabonk.org · Updated 25 December 2026</p></header>
+<section id="write"><h2>Email</h2><p>Write to <a href="mailto:{mail}?subject=%5BPok%C3%A9Versus%5D%20Guide%20feedback">{mail}</a>. Helpful reports for this section:</p><ul>
+<li>A Pokémon stat, ability, Mega form or held item upgrade cost that changed in a newer client patch;</li>
+<li>A mode moved into or out of rotation, or a change to Ranked LP, Trading or weekend Mega Raid schedules;</li>
+<li>A mobile PWA, controller or mirror-safety detail that no longer matches the current client;</li>
+<li>A broken link, filter bug, image or layout issue on any PokéVersus guide page.</li></ul>
+<p>Include the page URL, the version number shown in the client footer, and your browser or device so we can verify and update the guide quickly.</p></section>
+<section id="cannot"><h2>What we cannot help with</h2><p>We are not the game developer or support team, so we cannot recover a lost account or guest browser save, inspect external website storage, reverse bans, or process donations. Use the official links inside pokeversus.com for account or support requests.</p></section></article>'''
 
 
 def build_trust(shell, write_html):
     pages = {
-        'about': ('About the PokéVersus Guide | Megabonk.org',
-                  'Who writes the unofficial PokéVersus guide on Megabonk.org, where the answers come from, what was and was not checked, and how the page is rechecked.', about()),
-        'contact': ('Contact the PokéVersus Guide Editors | Megabonk.org',
-                    'Report an outdated login step, mode description or save statement in the PokéVersus guide, with what to include and what we cannot help with.', contact()),
+        'about': (
+            'About the PokéVersus Guide | Megabonk.org',
+            'Who writes the unofficial PokéVersus guide on Megabonk.org, how v3.6 client data is checked, asset licensing policy, and how corrections are handled.',
+            about(),
+        ),
+        'contact': (
+            'Contact the PokéVersus Guide Editors | Megabonk.org',
+            'Report an outdated PokéVersus v3.6 stat, mode rotation, held item cost or broken link to the Megabonk.org guide editors.',
+            contact(),
+        ),
     }
     for slug, (title, desc, body) in pages.items():
         p = ROOT / 'pokeversus' / slug / 'index.html'
