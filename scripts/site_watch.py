@@ -532,6 +532,49 @@ def slug_tokens(url):
     return {t for t in re.split(r"[-_/.]+", path[-1] if path else "") if len(t) > 2}
 
 
+def _normalize_exclude_prefixes(cfg, comp):
+    raw = list(cfg.get("exclude_prefixes") or []) + list(comp.get("exclude_prefixes") or [])
+    out, seen = [], set()
+    for p in raw:
+        p = str(p or "").strip()
+        if not p:
+            continue
+        if not p.startswith("/"):
+            p = "/" + p
+        key = p.lower()
+        if key not in seen:
+            seen.add(key)
+            out.append(p)
+    return out
+
+
+def is_excluded_url(url, prefixes=None, exclude_re=None):
+    """Return True if url matches any configured directory prefix or exclude regex."""
+    path = (urllib.parse.urlsplit(url).path or "/").lower()
+    for pref in (prefixes or ()):
+        lp = pref.lower()
+        if lp.endswith("/"):
+            stem = lp.rstrip("/")
+            if path == stem or path.startswith(lp):
+                return True
+        elif path == lp or path.startswith(lp + "/"):
+            return True
+    if exclude_re and exclude_re.search(url):
+        return True
+    return False
+
+
+def _competitor_filter_fp(comp, prefixes):
+    spec = {
+        "include": comp.get("include") or "",
+        "exclude": comp.get("exclude") or "",
+        "exclude_prefixes": sorted(p.lower() for p in prefixes),
+    }
+    if not any(spec.values()):
+        return ""
+    return hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()[:8]
+
+
 def run_competitors(cfg, issues):
     label = cfg.get("label", "competitor-watch")
     issues.ensure_label(label, "5319e7")
@@ -545,25 +588,45 @@ def run_competitors(cfg, issues):
         try:
             if not allowed(comp["sitemap"]):
                 raise WatchError("robots.txt disallows the sitemap; remove this competitor")
-            urls = sitemap_urls(comp["sitemap"], limit)
+            raw_urls = sitemap_urls(comp["sitemap"], limit)
+            raw_total = len(raw_urls)
+            urls = dict(raw_urls)
             if comp.get("include"):
                 urls = {u: m for u, m in urls.items() if re.search(comp["include"], u)}
+            ex_prefixes = _normalize_exclude_prefixes(cfg, comp)
+            ex_re = re.compile(comp["exclude"], re.I) if comp.get("exclude") else None
+            if ex_prefixes or ex_re:
+                urls = {u: m for u, m in urls.items() if not is_excluded_url(u, ex_prefixes, ex_re)}
             if not urls:
                 raise WatchError("sitemap yielded 0 URLs after filtering")
             prev, prev_url = issues.last_state(label, key)
-            state = {"n": len(urls), "packed": pack(urls), "at": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())}
+            filter_fp = _competitor_filter_fp(comp, ex_prefixes)
+            state = {"n": len(urls), "raw_n": raw_total, "packed": pack(urls), "at": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())}
+            if filter_fp:
+                state["filter_fp"] = filter_fp
             if prev is None:
                 url = issues.create(f"[同行基线] {comp['name']} 已记录 {len(urls)} 个 URL",
                                     "首次记录基线，之后每周对比新增/更新 URL。", label, key, state, close=True)
                 print(f"{comp['name']}: baseline {url}")
                 continue
             old = unpack(prev.get("packed"))
-            if prev.get("n") and len(urls) < prev["n"] * 0.5:
-                raise WatchError(f"URL count dropped {prev['n']} -> {len(urls)}; treating as fetch problem")
+            prev_raw = prev.get("raw_n") or prev.get("n")
+            if prev_raw and raw_total < prev_raw * 0.5:
+                raise WatchError(f"URL count dropped {prev_raw} -> {raw_total}; treating as fetch problem")
             added = [u for u in urls if h4(u) not in old]
             updated = [u for u in urls if h4(u) in old and old[h4(u)] != h4(u + "|" + urls[u])]
             if not added and not updated:
-                print(f"{comp['name']}: unchanged")
+                if prev.get("filter_fp", "") != filter_fp or prev.get("n") != len(urls):
+                    quiet_body = (
+                        f"已启用/调整同行路径过滤规则（过滤前 {raw_total} 条，过滤后保留 {len(urls)} 条，本次无核心攻略新增或更新），"
+                        f"已静默刷新基线且不发送告警。\n\n上次记录：{prev.get('at')}（{prev_url or ''}）"
+                    )
+                    url = issues.create(
+                        f"[同行基线刷新] {comp['name']}：过滤规则更新后保留 {len(urls)}/{raw_total} 个 URL（已静默更新）",
+                        quiet_body, label, key, state, close=True)
+                    print(f"{comp['name']}: filter baseline refreshed ({len(urls)}/{raw_total}) -> {url}")
+                else:
+                    print(f"{comp['name']}: unchanged")
                 continue
             own_tok = [(u, slug_tokens(u)) for u in own]
 
@@ -572,8 +635,13 @@ def run_competitors(cfg, issues):
                 best = max(own_tok, key=lambda x: len(tok & x[1]), default=(None, set()))
                 return f"相近：{best[0]}" if best[0] and len(tok & best[1]) >= max(1, len(tok) // 2) else "**未找到相近URL**"
 
-            body = [f"**同行**：{comp['name']}  ", f"**对比**：{prev.get('at')} → {state['at']}（{prev_url or ''}）", "",
-                    f"### 新增 URL（{len(added)}）"]
+            body = [f"**同行**：{comp['name']}  ", f"**对比**：{prev.get('at')} → {state['at']}（{prev_url or ''}）"]
+            if ex_prefixes or ex_re:
+                filtered_out = raw_total - len(urls)
+                body.append(f"**过滤统计**：原始 {raw_total} → 保留 {len(urls)}（已过滤 {filtered_out} 条非核心路径）  ")
+            if comp.get("note"):
+                body += ["", f"> ⚠️ {comp['note']}"]
+            body += ["", f"### 新增 URL（{len(added)}）"]
             body += [f"- {u} — {cover(u)}" for u in sorted(added)[:150]]
             body += ["", f"### lastmod 有变化（{len(updated)}，只列前 50）"]
             body += [f"- {u}" for u in sorted(updated)[:50]]
@@ -581,8 +649,13 @@ def run_competitors(cfg, issues):
                      handoff(cfg, "buquan")]
             url = issues.create(f"[同行] {comp['name']}：新增 {len(added)} / 更新 {len(updated)}",
                                 "\n".join(body), label, key, state)
-            note(f"同行 {comp['name']}：新增 {len(added)} / 更新 {len(updated)}", url,
-                 "\n".join(f"   - {u}" for u in sorted(added)[:10]) + ("\n   …" if len(added) > 10 else ""))
+            digest_lines = []
+            if comp.get("note"):
+                digest_lines.append(f"   ⚠️ {comp['note']}")
+            digest_lines += [f"   - {u}" for u in sorted(added)[:10]]
+            if len(added) > 10:
+                digest_lines.append("   …")
+            note(f"同行 {comp['name']}：新增 {len(added)} / 更新 {len(updated)}", url, digest_lines)
             print(f"{comp['name']}: CHANGED -> {url}")
         except Exception as e:
             if _should_soft_fail(comp, e):

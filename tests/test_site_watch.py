@@ -25,6 +25,7 @@ class DummyIssues:
 
     def create(self, title, body, label, key, state, close=False):
         self.created.append((title, key, state, close))
+        self.created_bodies = getattr(self, "created_bodies", []) + [body]
         return f"https://example.test/issues/{len(self.created)}"
 
 
@@ -308,6 +309,104 @@ class SiteWatchTests(unittest.TestCase):
         with mock.patch.object(site_watch, "http_get", return_value=empty_atom):
             with self.assertRaises(site_watch.WatchError):
                 site_watch.snapshot(src)
+
+    def test_is_excluded_url_respects_directory_boundary_and_regex(self):
+        prefixes = ["/games/", "/category/", "/zh/privacy/"]
+        ex_re = site_watch.re.compile(r"/(?:[a-z]{2}(?:-[a-z]{2})?/)?(?:games|category)(?:/|$)|/terms-of-use/?$", site_watch.re.I)
+        self.assertTrue(site_watch.is_excluded_url("https://azerothsurvivors.org/games/backpack-battles/", prefixes, ex_re))
+        self.assertTrue(site_watch.is_excluded_url("https://d2survivors.org/games", prefixes, ex_re))
+        self.assertTrue(site_watch.is_excluded_url("https://d2survivors.org/es/category/hot-games", prefixes, ex_re))
+        self.assertTrue(site_watch.is_excluded_url("https://d2survivors.org/zh-TW/terms-of-use", prefixes, ex_re))
+        self.assertTrue(site_watch.is_excluded_url("https://azerothsurvivors.org/zh/privacy/", prefixes, ex_re))
+        # Must NOT match sibling paths that merely share the prefix characters
+        self.assertFalse(site_watch.is_excluded_url("https://example.test/games-like-vampire-survivors/", prefixes, ex_re))
+        self.assertFalse(site_watch.is_excluded_url("https://azerothsurvivors.org/oblivion/", prefixes, ex_re))
+        self.assertFalse(site_watch.is_excluded_url("https://d2survivors.org/builds/warlock", prefixes, ex_re))
+
+    def test_competitor_exclude_filters_noise_and_surfaces_note_without_drop_false_alarm(self):
+        # Previous baseline had 100 URLs (80 /games/* noise + 20 real guides) without raw_n
+        old_urls = {f"https://d2survivors.org/games/g-{i}": "2026-12-20" for i in range(80)}
+        old_urls.update({f"https://d2survivors.org/guides/k-{i}": "2026-12-20" for i in range(20)})
+        prev_state = {"n": len(old_urls), "packed": site_watch.pack(old_urls), "at": "2026-12-20T00:00Z"}
+
+        # Current sitemap adds 5 noise /games/* + 1 real guide; filtered count drops 100 -> 21 (<50%) but raw_total is 106
+        new_urls = dict(old_urls)
+        for i in range(5):
+            new_urls[f"https://d2survivors.org/games/new-{i}"] = "2026-12-25"
+        new_urls["https://d2survivors.org/es/category/hot-games"] = "2026-12-25"
+        new_urls["https://d2survivors.org/builds/warlock"] = "2026-12-25"
+
+        cfg = {
+            "site": "megabonk.org",
+            "label": "competitor-watch",
+            "competitors": [
+                {
+                    "name": "d2survivors.org",
+                    "sitemap": "https://d2survivors.org/sitemap.xml",
+                    "exclude_prefixes": ["/games/", "/es/category/"],
+                    "note": "非官方版本源提示：须以官方 d2survivors.lol 为准。",
+                }
+            ],
+        }
+        issues = DummyIssues({"competitor:d2survivors.org": (prev_state, "https://example.test/issues/255")})
+        with mock.patch.object(site_watch, "allowed", return_value=True), \
+             mock.patch.object(site_watch, "sitemap_urls", return_value=new_urls):
+            failures, warnings = site_watch.run_competitors(cfg, issues)
+
+        self.assertEqual(failures, [])
+        self.assertEqual(warnings, [])
+        self.assertEqual(len(issues.created), 1)
+        title, key, state, closed = issues.created[0]
+        body = issues.created_bodies[0]
+        self.assertFalse(closed)
+        self.assertIn("新增 1 / 更新 0", title)
+        self.assertEqual(state["n"], 21)
+        self.assertEqual(state["raw_n"], 107)
+        self.assertIn("https://d2survivors.org/builds/warlock", body)
+        self.assertNotIn("/games/new-0", body)
+        self.assertNotIn("/es/category/hot-games", body)
+        self.assertIn("非官方版本源提示", body)
+        self.assertEqual(len(site_watch.NOTICES), 1)
+        self.assertIn("非官方版本源提示", site_watch.NOTICES[0][2])
+
+        # Quiet baseline refresh when filter newly activates with 0 added / 0 updated
+        site_watch.NOTICES.clear()
+        issues_quiet = DummyIssues({"competitor:d2survivors.org": (prev_state, "https://example.test/issues/255")})
+        with mock.patch.object(site_watch, "allowed", return_value=True), \
+             mock.patch.object(site_watch, "sitemap_urls", return_value=old_urls):
+            failures_q, _ = site_watch.run_competitors(cfg, issues_quiet)
+        self.assertEqual(failures_q, [])
+        self.assertEqual(len(issues_quiet.created), 1)
+        self.assertTrue(issues_quiet.created[0][3])
+        self.assertIn("[同行基线刷新]", issues_quiet.created[0][0])
+        self.assertEqual(site_watch.NOTICES, [])
+
+        # Real fetch drop (<50% of raw_n) must still raise failure
+        shrunk = {f"https://d2survivors.org/guides/k-{i}": "2026-12-20" for i in range(10)}
+        issues_drop = DummyIssues({"competitor:d2survivors.org": (state, "https://example.test/issues/256")})
+        with mock.patch.object(site_watch, "allowed", return_value=True), \
+             mock.patch.object(site_watch, "sitemap_urls", return_value=shrunk):
+            failures_d, _ = site_watch.run_competitors(cfg, issues_drop)
+        self.assertEqual(len(failures_d), 1)
+        self.assertIn("URL count dropped", failures_d[0])
+
+    def test_competitor_watch_config_filters_real_noise_paths(self):
+        cfg = json.loads((Path(__file__).resolve().parents[1] / "config" / "competitor-watch.json").read_text(encoding="utf-8"))
+        by_name = {c["name"]: c for c in cfg["competitors"]}
+        az = by_name["azerothsurvivors.org"]
+        d2 = by_name["d2survivors.org"]
+        az_pref = site_watch._normalize_exclude_prefixes(cfg, az)
+        az_re = site_watch.re.compile(az["exclude"], site_watch.re.I)
+        self.assertTrue(site_watch.is_excluded_url("https://azerothsurvivors.org/games/backpack-battles/", az_pref, az_re))
+        self.assertTrue(site_watch.is_excluded_url("https://azerothsurvivors.org/zh/privacy/", az_pref, az_re))
+        self.assertFalse(site_watch.is_excluded_url("https://azerothsurvivors.org/oblivion/", az_pref, az_re))
+        self.assertFalse(site_watch.is_excluded_url("https://azerothsurvivors.org/wiki/bosses/onyxia/", az_pref, az_re))
+        d2_pref = site_watch._normalize_exclude_prefixes(cfg, d2)
+        d2_re = site_watch.re.compile(d2["exclude"], site_watch.re.I)
+        self.assertTrue(site_watch.is_excluded_url("https://d2survivors.org/games/10-minutes-till-dawn", d2_pref, d2_re))
+        self.assertTrue(site_watch.is_excluded_url("https://d2survivors.org/pt/category/hot-games", d2_pref, d2_re))
+        self.assertFalse(site_watch.is_excluded_url("https://d2survivors.org/wiki/quivers", d2_pref, d2_re))
+        self.assertIn("d2survivors.lol", d2.get("note", ""))
 
 
 if __name__ == "__main__":

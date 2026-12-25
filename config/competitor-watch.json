@@ -5,9 +5,20 @@
   "max_urls_per_site": 4000,
   "competitors": [
     {"name": "pokebonk.co", "sitemap": "https://pokebonk.co/sitemap.xml"},
-    {"name": "azerothsurvivors.org", "sitemap": "https://azerothsurvivors.org/sitemap.xml"},
+    {
+      "name": "azerothsurvivors.org",
+      "sitemap": "https://azerothsurvivors.org/sitemap.xml",
+      "exclude_prefixes": ["/games/", "/category/", "/zh/games/", "/zh/category/", "/zh/contact-us/", "/zh/privacy/", "/about-us/", "/contact-us/", "/privacy/", "/terms-of-use/"],
+      "exclude": "/(?:[a-z]{2}(?:-[a-z]{2})?/)?(?:games|category)(?:/|$)|/(?:privacy(?:-policy)?|terms(?:-of-(?:use|service))?|contact(?:-us)?|about(?:-us)?|dmca)/?$"
+    },
     {"name": "azeroth-survivors.com", "sitemap": "https://azeroth-survivors.com/sitemap.xml"},
-    {"name": "d2survivors.org", "sitemap": "https://d2survivors.org/sitemap.xml"},
+    {
+      "name": "d2survivors.org",
+      "sitemap": "https://d2survivors.org/sitemap.xml",
+      "exclude_prefixes": ["/games/", "/category/", "/de/games/", "/es/games/", "/pt/games/", "/zh-TW/games/", "/de/category/", "/es/category/", "/ko/category/", "/pl/category/", "/pt/category/", "/th/category/", "/zh-TW/category/"],
+      "exclude": "/(?:[a-z]{2}(?:-[a-z]{2})?/)?(?:games|category)(?:/|$)|/(?:privacy(?:-policy)?|terms(?:-of-(?:use|service))?|contact(?:-us)?|about(?:-us)?|dmca)/?$",
+      "note": "非官方版本源提示：该站长期混用非官方克隆版（如 build-2026-11-04a 的 Orb of Ascension / 10 Unique Quivers / Rifts），评估线索时须以官方 d2survivors.lol 代码与 Wiki 为准，严禁把仿作设定混入正版专区。"
+    },
     {"name": "d2survivors.build", "sitemap": "https://d2survivors.build/sitemap.xml"},
     {"name": "arenaofchampions.net", "sitemap": "https://arenaofchampions.net/sitemap.xml"},
     {"name": "arenaofchampions.xyz", "sitemap": "https://arenaofchampions.xyz/sitemap-index.xml"},
