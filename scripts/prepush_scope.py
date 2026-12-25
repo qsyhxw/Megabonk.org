@@ -666,6 +666,73 @@ def _local_script_rule_entries(rule, require_enabled=True):
     return out
 
 
+def _protected_container_signature(item):
+    """生成保护容器条目的安全结构签名（仅剥离本地化展示属性 title/aria-label，锁定 tag/src/data-src/sandbox/allow 等）。"""
+    if not isinstance(item, dict):
+        return None
+    attrs = item.get('attrs')
+    if not isinstance(attrs, dict):
+        return None
+    norm_attrs = {}
+    for k, v in attrs.items():
+        if k in ('title', 'aria-label'):
+            if not isinstance(v, str) or not v.strip() or '<' in v or '>' in v:
+                return None
+            continue
+        norm_attrs[k] = v
+    norm_item = dict(item)
+    norm_item['attrs'] = norm_attrs
+    return json.dumps(norm_item, sort_keys=True, ensure_ascii=False)
+
+
+def _protected_containers_entries(old_pc, new_pc, gmap):
+    """校验 protected_containers 仅在单专区新增复用既有已审核容器的条目（禁删改既有项、禁引入新外域）。"""
+    if old_pc == new_pc:
+        return set()
+    if not isinstance(old_pc, dict) or not isinstance(new_pc, dict):
+        return None
+    # 严禁删除或修改任何既有保护容器
+    for k, v in old_pc.items():
+        if k not in new_pc or new_pc[k] != v:
+            return None
+    added = set(new_pc) - set(old_pc)
+    if not added:
+        return set()
+    # 按专区索引既有已审核保护容器签名
+    existing_sigs_by_game = {}
+    for ok, oval in old_pc.items():
+        if not isinstance(ok, str) or not isinstance(oval, list):
+            continue
+        oslug = owner_of(_rel(ok), games=gmap)
+        if oslug is None:
+            continue
+        sigs = existing_sigs_by_game.setdefault(oslug, set())
+        for item in oval:
+            sig = _protected_container_signature(item)
+            if sig is not None:
+                sigs.add(sig)
+    entries = set()
+    for k in added:
+        if not isinstance(k, str) or not k.strip() or '..' in k:
+            return None
+        rel_k = _rel(k)
+        slug = owner_of(rel_k, games=gmap)
+        if slug is None:
+            return None
+        allowed_sigs = existing_sigs_by_game.get(slug)
+        if not allowed_sigs:
+            return None
+        val = new_pc[k]
+        if not isinstance(val, list) or not val:
+            return None
+        for item in val:
+            sig = _protected_container_signature(item)
+            if sig is None or sig not in allowed_sigs:
+                return None
+        entries.add(rel_k)
+    return entries
+
+
 def registry_entries(path, old, new, games=None):
     """返回该登记文件中变化的条目（相对站点根的路径）；无法证明时返回 None。"""
     if old is None or new is None:
@@ -734,16 +801,17 @@ def registry_entries(path, old, new, games=None):
         if path == '.github/workflows/validate-integrations.yml':
             return _workflow_entries(old, new, gmap)
         if path == 'config/integrations.json':
-            # 单专区变更常见四类安全修改：
-            # 1) 顶层仅 review_date / change_reference 审计备注更新（须为合法格式/非空串；baseline_revision/protected_containers 等其他顶层字段变化仍强制全量）；
+            # 单专区变更常见五类安全修改：
+            # 1) 顶层仅 review_date / change_reference 审计备注更新（须为合法格式/非空串；baseline_revision 等其他顶层字段变化仍强制全量）；
             # 2) 已有规则仅 include/exclude 列表增删页面路径；
             # 3) 已有纯本地 functional / local-script / local-functional / local-ui 脚本规则刷新 ?v=<hash>、include/exclude 或非空 authorization
             #    （不得关闭 enabled、不得改 kind、不得引入外域脚本、路径穿越或内联 text_sha256）；
-            # 4) 新增或删除纯本地专区 functional / local-script / local-functional / local-ui 脚本规则（include 非空，checks 全为站内 /assets/ 脚本）。
+            # 4) 新增或删除纯本地专区 functional / local-script / local-functional / local-ui 脚本规则（include 非空，checks 全为站内 /assets/ 脚本）；
+            # 5) protected_containers 仅在单专区新增复用本专区既有已审核容器结构的页面（如多语言游玩页仅改 title，禁删改既有项、禁引入新外域/放宽 sandbox）。
             # 所有涉及的页面路径与本地脚本路径均提取参与 owner_of() 归属判定；任何无法证明之处（或仅改审计备注无条目变动）一律返回 None 强制全量。
             o, n = json.loads(old), json.loads(new)
-            top_o = {k: v for k, v in o.items() if k not in ('integrations', 'review_date', 'change_reference')}
-            top_n = {k: v for k, v in n.items() if k not in ('integrations', 'review_date', 'change_reference')}
+            top_o = {k: v for k, v in o.items() if k not in ('integrations', 'review_date', 'change_reference', 'protected_containers')}
+            top_n = {k: v for k, v in n.items() if k not in ('integrations', 'review_date', 'change_reference', 'protected_containers')}
             if top_o != top_n:
                 return None
             if o.get('review_date') != n.get('review_date'):
@@ -754,9 +822,18 @@ def registry_entries(path, old, new, games=None):
                 cr = n.get('change_reference')
                 if not isinstance(cr, str) or not cr.strip():
                     return None
+            entries = set()
+            if 'protected_containers' in o or 'protected_containers' in n:
+                pc_ent = _protected_containers_entries(
+                    o.get('protected_containers', {}),
+                    n.get('protected_containers', {}),
+                    gmap,
+                )
+                if pc_ent is None:
+                    return None
+                entries |= pc_ent
             oi = {it['id']: it for it in o.get('integrations', [])}
             ni = {it['id']: it for it in n.get('integrations', [])}
-            entries = set()
             for ident in set(oi) & set(ni):
                 orule, nrule = oi[ident], ni[ident]
                 o_rest = {k: v for k, v in orule.items() if k not in ('include', 'exclude')}

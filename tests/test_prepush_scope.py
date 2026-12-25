@@ -354,6 +354,106 @@ class IntegrationsRegistryTests(unittest.TestCase):
         mod_main['integrations'][0]['include'].append('guides/new/index.html')
         self.assertIsNone(S.touched_games(self.expand(old, json.dumps(mod_main))))
 
+    def test_protected_containers_same_game_clone_and_local_script_stays_scoped(self):
+        import json
+        pv_frame = {
+            'tag': 'iframe',
+            'attrs': {
+                'id': 'game-frame',
+                'title': 'PokéVersus original game hosted by pokeversus.com',
+                'data-src': 'https://pokeversus.com/',
+                'allow': 'autoplay; fullscreen; gamepad',
+                'allowfullscreen': None,
+                'sandbox': 'allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-orientation-lock',
+                'referrerpolicy': 'strict-origin-when-cross-origin',
+                'hidden': None,
+            },
+            'location': 'body',
+        }
+        old = json.dumps({
+            'version': 1,
+            'review_date': '2026-12-24',
+            'change_reference': '2026-12-24 prev',
+            'protected_containers': {'pokeversus/index.html': [pv_frame]},
+            'integrations': [
+                {'id': 'nitropay-loader', 'kind': 'nitropay', 'enabled': True,
+                 'include': ['pokeversus/index.html'], 'exclude': [],
+                 'checks': [{'tag': 'script', 'attrs': {'src': 'https://s.nitropay.com/ads-2373.js'}, 'count': 1}]},
+            ],
+        })
+        es_frame = json.loads(json.dumps(pv_frame))
+        es_frame['attrs']['title'] = 'PokéVersus juego original alojado en pokeversus.com'
+        for local_kind in ('local-script', 'local-functional', 'local-ui'):
+            mod = json.loads(old)
+            mod['review_date'] = '2026-12-25'
+            mod['change_reference'] = '2026-12-25 PV-BUQUAN-1225'
+            mod['protected_containers']['pokeversus/es/index.html'] = [es_frame]
+            mod['integrations'][0]['include'].append('pokeversus/es/index.html')
+            mod['integrations'].append({
+                'id': 'pokeversus-tools',
+                'kind': local_kind,
+                'enabled': True,
+                'authorization': '2026-12-25 local read-only filters',
+                'include': ['pokeversus/pokemon/index.html'],
+                'exclude': [],
+                'checks': [{'tag': 'script', 'attrs': {'src': '/assets/pokeversus/tools.js?v=6896cacf'}, 'count': 1}],
+            })
+            out = self.expand(old, json.dumps(mod))
+            self.assertEqual(S.touched_games(out), {'pokeversus'}, local_kind)
+
+    def test_protected_containers_unsafe_mutations_force_full(self):
+        import json
+        pv_frame = {
+            'tag': 'iframe',
+            'attrs': {
+                'id': 'game-frame',
+                'title': 'PokéVersus original game hosted by pokeversus.com',
+                'data-src': 'https://pokeversus.com/',
+                'sandbox': 'allow-scripts allow-same-origin',
+            },
+            'location': 'body',
+        }
+        old = json.dumps({
+            'version': 1,
+            'protected_containers': {'pokeversus/index.html': [pv_frame]},
+            'integrations': [],
+        })
+        # 1) 引入新第三方域名 data-src -> 必须全量
+        mod_new_host = json.loads(old)
+        bad_f = json.loads(json.dumps(pv_frame))
+        bad_f['attrs']['data-src'] = 'https://evil.example/'
+        mod_new_host['protected_containers']['pokeversus/es/index.html'] = [bad_f]
+        self.assertEqual(self.expand(old, json.dumps(mod_new_host)), ['config/integrations.json'])
+
+        # 2) 放宽 sandbox -> 必须全量
+        mod_sandbox = json.loads(old)
+        bad_sb = json.loads(json.dumps(pv_frame))
+        bad_sb['attrs']['sandbox'] = 'allow-scripts allow-same-origin allow-top-navigation'
+        mod_sandbox['protected_containers']['pokeversus/es/index.html'] = [bad_sb]
+        self.assertEqual(self.expand(old, json.dumps(mod_sandbox)), ['config/integrations.json'])
+
+        # 3) 删除既有保护容器 -> 必须全量
+        mod_del = json.loads(old)
+        del mod_del['protected_containers']['pokeversus/index.html']
+        self.assertEqual(self.expand(old, json.dumps(mod_del)), ['config/integrations.json'])
+
+        # 4) 修改既有保护容器 -> 必须全量
+        mod_edit = json.loads(old)
+        mod_edit['protected_containers']['pokeversus/index.html'][0]['attrs']['title'] = 'Edited'
+        self.assertEqual(self.expand(old, json.dumps(mod_edit)), ['config/integrations.json'])
+
+        # 5) 跨专区借用（没有既有容器的专区新增 iframe） -> 必须全量
+        mod_cross = json.loads(old)
+        mod_cross['protected_containers']['brotato/play/index.html'] = [pv_frame]
+        self.assertEqual(self.expand(old, json.dumps(mod_cross)), ['config/integrations.json'])
+
+        # 6) title 夹带 HTML 标签 -> 必须全量
+        mod_html = json.loads(old)
+        bad_t = json.loads(json.dumps(pv_frame))
+        bad_t['attrs']['title'] = '<b>Bad</b>'
+        mod_html['protected_containers']['pokeversus/es/index.html'] = [bad_t]
+        self.assertEqual(self.expand(old, json.dumps(mod_html)), ['config/integrations.json'])
+
     def test_review_date_and_new_local_functional_rule_stay_scoped(self):
         import json
         old = json.dumps({

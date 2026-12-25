@@ -542,6 +542,282 @@ def check_change_reference_guards(script_path: Path, root: Path) -> list[str]:
     return errors
 
 
+_PRIVACY_STRUCT_ANCHORS = ("</body>", "</main>", "</article>", "</section>", "</html>")
+_PRIVACY_EOL_STRS = ("\r\n", "\n", "\r")
+_PRIVACY_WRITE_FUNCS = frozenset({"write_text", "write_bytes", "write_html", "write_preserving_eol"})
+
+
+def _extract_const_str_hint(node: ast.AST, str_consts: dict[str, str]) -> str | None:
+    """Best-effort static string extraction for literals, f-strings, and simple local bindings."""
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    if isinstance(node, ast.Name):
+        return str_consts.get(node.id)
+    if isinstance(node, ast.JoinedStr):
+        parts: list[str] = []
+        for v in node.values:
+            if isinstance(v, ast.Constant) and isinstance(v.value, str):
+                parts.append(v.value)
+            elif isinstance(v, ast.FormattedValue):
+                sub = _extract_const_str_hint(v.value, str_consts)
+                parts.append(sub if sub is not None else "{expr}")
+        return "".join(parts)
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+        lh = _extract_const_str_hint(node.left, str_consts)
+        rh = _extract_const_str_hint(node.right, str_consts)
+        if lh is not None and rh is not None:
+            return lh + rh
+    if isinstance(node, ast.IfExp):
+        bh = _extract_const_str_hint(node.body, str_consts)
+        eh = _extract_const_str_hint(node.orelse, str_consts)
+        if _is_safe_privacy_anchor(bh) and _is_safe_privacy_anchor(eh):
+            return bh
+        return None
+    if isinstance(node, ast.Call):
+        if isinstance(node.func, ast.Attribute) and node.func.attr == "compile" and node.args:
+            return _extract_const_str_hint(node.args[0], str_consts)
+    return None
+
+
+def _is_safe_privacy_anchor(hint: str | None) -> bool:
+    """Return True if a replacement target/pattern is safely scoped to an id= anchor, structural tag, or EOL."""
+    if hint is None:
+        return False
+    if hint in _PRIVACY_EOL_STRS:
+        return True
+    low = hint.lower()
+    if any(tag in low for tag in _PRIVACY_STRUCT_ANCHORS):
+        return True
+    if "id=" in low or 'id="' in low or "id='" in low:
+        return True
+    return False
+
+
+def _expr_contains_privacy_path(node: ast.AST, path_vars: set[str]) -> bool:
+    for sub in ast.walk(node):
+        if isinstance(sub, ast.Constant) and isinstance(sub.value, str) and "privacy-policy.html" in sub.value:
+            return True
+        if isinstance(sub, ast.Name) and sub.id in path_vars:
+            return True
+    return False
+
+
+def _expr_is_full_privacy_read(node: ast.AST, path_vars: set[str], full_text_vars: set[str]) -> bool:
+    """True when expr reads or decodes full privacy-policy.html content (excluding scoped slices/regex groups)."""
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+        attr = node.func.attr
+        recv = node.func.value
+        if attr in ("read_text", "read_bytes"):
+            return _expr_contains_privacy_path(recv, path_vars)
+        if attr == "decode":
+            return (
+                (isinstance(recv, ast.Name) and recv.id in full_text_vars)
+                or _expr_is_full_privacy_read(recv, path_vars, full_text_vars)
+            )
+        if attr == "replace":
+            return (
+                (isinstance(recv, ast.Name) and recv.id in full_text_vars)
+                or _expr_is_full_privacy_read(recv, path_vars, full_text_vars)
+            )
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "open":
+        return _expr_contains_privacy_path(node, path_vars)
+    if isinstance(node, ast.Name) and node.id in full_text_vars:
+        return True
+    return False
+
+
+def _scope_writes_privacy(stmts: list[ast.stmt], path_vars: set[str]) -> bool:
+    for st in stmts:
+        for sub in ast.walk(st):
+            if isinstance(sub, ast.Call):
+                if isinstance(sub.func, ast.Attribute) and sub.func.attr in _PRIVACY_WRITE_FUNCS:
+                    if _expr_contains_privacy_path(sub.func.value, path_vars) or _expr_contains_privacy_path(sub, path_vars):
+                        return True
+                if isinstance(sub.func, ast.Name) and sub.func.id in _PRIVACY_WRITE_FUNCS:
+                    if _expr_contains_privacy_path(sub, path_vars):
+                        return True
+                if isinstance(sub.func, ast.Name) and sub.func.id == "open":
+                    if _expr_contains_privacy_path(sub, path_vars) and any(
+                        isinstance(a, ast.Constant) and isinstance(a.value, str) and ("w" in a.value or "a" in a.value)
+                        for a in list(sub.args[1:]) + [kw.value for kw in sub.keywords]
+                    ):
+                        return True
+            elif isinstance(sub, ast.Return) and sub.value is not None:
+                if _expr_contains_privacy_path(sub.value, path_vars):
+                    return True
+    return False
+
+
+def check_privacy_policy_guards(script_path: Path, root: Path) -> list[str]:
+    """Verify writes to privacy-policy.html never run unscoped whole-file .replace()/re.sub() (SOP v3.114)."""
+    rel = script_path.relative_to(root).as_posix() if script_path.is_relative_to(root) else str(script_path)
+    parts = Path(rel).parts
+    if script_path.name.startswith("test_") or "tests" in parts:
+        return []
+    try:
+        src = script_path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return []
+    if "privacy-policy.html" not in src:
+        return []
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", SyntaxWarning)
+            tree = ast.parse(src, filename=str(script_path))
+    except SyntaxError:
+        return []
+
+    # Collect module-level string constants (e.g., MARKER = '</body>', ANCHOR = '<h2 id="...">')
+    mod_consts: dict[str, str] = {}
+    for st in tree.body:
+        if isinstance(st, ast.Assign) and len(st.targets) == 1 and isinstance(st.targets[0], ast.Name):
+            hint = _extract_const_str_hint(st.value, mod_consts)
+            if hint is not None:
+                mod_consts[st.targets[0].id] = hint
+
+    scopes: list[list[ast.stmt]] = []
+    top_non_defs = [s for s in tree.body if not isinstance(s, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))]
+    if top_non_defs:
+        scopes.append(top_non_defs)
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            scopes.append(node.body)
+
+    errors: list[str] = []
+
+    def inspect_expr(expr: ast.AST, full_text_vars: set[str], str_consts: dict[str, str]) -> None:
+        for sub in ast.walk(expr):
+            if not isinstance(sub, ast.Call):
+                continue
+            # Rule A: unscoped whole-file str.replace()
+            if isinstance(sub.func, ast.Attribute) and sub.func.attr == "replace" and sub.args:
+                recv = sub.func.value
+                # Unwrap chained .replace() calls on a full-text var
+                base = recv
+                while isinstance(base, ast.Call) and isinstance(base.func, ast.Attribute) and base.func.attr == "replace":
+                    base = base.func.value
+                if isinstance(base, ast.Name) and base.id in full_text_vars:
+                    hint = _extract_const_str_hint(sub.args[0], str_consts)
+                    if not _is_safe_privacy_anchor(hint):
+                        ln = getattr(sub, "lineno", 1)
+                        errors.append(
+                            f"{rel}:{ln}: unscoped whole-file .replace() on privacy-policy.html "
+                            "(slice the section by id=\"<slug>\" first or anchor with an explicit id=/closing-tag target)"
+                        )
+            # Rule B: unscoped whole-file re.sub() / re.subn() or compiled pat.sub() / pat.subn()
+            if isinstance(sub.func, ast.Attribute) and sub.func.attr in ("sub", "subn"):
+                if isinstance(sub.func.value, ast.Name) and sub.func.value.id == "re" and len(sub.args) >= 3:
+                    target_arg = sub.args[2]
+                    if isinstance(target_arg, ast.Name) and target_arg.id in full_text_vars:
+                        pat_hint = _extract_const_str_hint(sub.args[0], str_consts)
+                        if not _is_safe_privacy_anchor(pat_hint):
+                            ln = getattr(sub, "lineno", 1)
+                            errors.append(
+                                f"{rel}:{ln}: unscoped whole-file re.{sub.func.attr}() on privacy-policy.html "
+                                "(pattern must anchor an explicit id=\"<slug>\" section or closing tag)"
+                            )
+                elif isinstance(sub.func.value, ast.Name) and len(sub.args) >= 2:
+                    target_arg = sub.args[1]
+                    if isinstance(target_arg, ast.Name) and target_arg.id in full_text_vars:
+                        pat_hint = str_consts.get(sub.func.value.id)
+                        if not _is_safe_privacy_anchor(pat_hint):
+                            ln = getattr(sub, "lineno", 1)
+                            errors.append(
+                                f"{rel}:{ln}: unscoped whole-file pattern.{sub.func.attr}() on privacy-policy.html "
+                                "(compiled pattern must anchor an explicit id=\"<slug>\" section or closing tag)"
+                            )
+
+    for stmts in scopes:
+        # Quick pre-check: does this scope mention privacy-policy.html at all?
+        if not any(
+            isinstance(c, ast.Constant) and isinstance(c.value, str) and "privacy-policy.html" in c.value
+            for st in stmts for c in ast.walk(st)
+        ):
+            continue
+        path_vars: set[str] = set()
+        full_text_vars: set[str] = set()
+        str_consts: dict[str, str] = dict(mod_consts)
+
+        # First pass to collect path_vars so we can verify the scope actually writes privacy-policy.html
+        for st in stmts:
+            for sub in ast.walk(st):
+                if isinstance(sub, ast.Assign):
+                    if _expr_contains_privacy_path(sub.value, path_vars):
+                        for t in sub.targets:
+                            if isinstance(t, ast.Name):
+                                path_vars.add(t.id)
+        if not _scope_writes_privacy(stmts, path_vars):
+            continue
+
+        # Reset and walk sequentially to track variable rebindings cleanly
+        path_vars = set()
+        full_text_vars = set()
+
+        def walk_block(block: list[ast.stmt]) -> None:
+            for st in block:
+                if isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    continue
+                if isinstance(st, ast.Assign):
+                    inspect_expr(st.value, full_text_vars, str_consts)
+                    is_pp_path = _expr_contains_privacy_path(st.value, path_vars) and not _expr_is_full_privacy_read(st.value, path_vars, full_text_vars)
+                    is_pp_text = _expr_is_full_privacy_read(st.value, path_vars, full_text_vars)
+                    hint = _extract_const_str_hint(st.value, str_consts)
+                    for t in st.targets:
+                        if isinstance(t, ast.Name):
+                            name = t.id
+                            if is_pp_text:
+                                full_text_vars.add(name)
+                                path_vars.discard(name)
+                            elif is_pp_path:
+                                path_vars.add(name)
+                                full_text_vars.discard(name)
+                            else:
+                                path_vars.discard(name)
+                                full_text_vars.discard(name)
+                            if hint is not None:
+                                str_consts[name] = hint
+                            else:
+                                str_consts.pop(name, None)
+                elif isinstance(st, ast.AnnAssign) and st.value is not None:
+                    inspect_expr(st.value, full_text_vars, str_consts)
+                    if isinstance(st.target, ast.Name):
+                        name = st.target.id
+                        if _expr_is_full_privacy_read(st.value, path_vars, full_text_vars):
+                            full_text_vars.add(name)
+                        elif _expr_contains_privacy_path(st.value, path_vars):
+                            path_vars.add(name)
+                        else:
+                            full_text_vars.discard(name)
+                            path_vars.discard(name)
+                        hint = _extract_const_str_hint(st.value, str_consts)
+                        if hint is not None:
+                            str_consts[name] = hint
+                elif isinstance(st, ast.Expr):
+                    inspect_expr(st.value, full_text_vars, str_consts)
+                elif isinstance(st, ast.Return) and st.value is not None:
+                    inspect_expr(st.value, full_text_vars, str_consts)
+                elif isinstance(st, ast.If):
+                    inspect_expr(st.test, full_text_vars, str_consts)
+                    walk_block(st.body)
+                    walk_block(st.orelse)
+                elif isinstance(st, (ast.With, ast.AsyncWith)):
+                    for item in st.items:
+                        inspect_expr(item.context_expr, full_text_vars, str_consts)
+                    walk_block(st.body)
+                elif isinstance(st, (ast.For, ast.AsyncFor, ast.While)):
+                    walk_block(st.body)
+                    walk_block(st.orelse)
+                elif isinstance(st, ast.Try):
+                    walk_block(st.body)
+                    for h in st.handlers:
+                        walk_block(h.body)
+                    walk_block(st.orelse)
+                    walk_block(st.finalbody)
+
+        walk_block(stmts)
+    return errors
+
+
 def check_script_tree(
     entry: Path,
     root: Path,
@@ -565,6 +841,7 @@ def check_script_tree(
             errors.append(f"{rel}:{exc.lineno}: SyntaxError ({exc.msg})")
             continue
         errors.extend(check_change_reference_guards(cur, root))
+        errors.extend(check_privacy_policy_guards(cur, root))
         for lineno, mod in imports:
             if mod in stdlib or mod in allowed_third_party:
                 continue
@@ -728,7 +1005,82 @@ def run_self_test() -> int:
             if len(res) != 1 or expect not in res[0]:
                 raise RuntimeError(f"{fn} expected '{expect}', got {res}")
 
-    print("SELF_TEST_PASS: check_ci_deps.py (duplicate step id, release-entry JS->Python scan, --game filter, direct --script, change_reference strict '<' guard)")
+        # 7. privacy-policy.html section-scoped write guard (SOP v3.114)
+        (root / "scripts" / "priv_ok_scoped.py").write_text(
+            'import re\n'
+            'from pathlib import Path\n'
+            'def sync(root):\n'
+            '    p = root / "privacy-policy.html"\n'
+            '    txt = p.read_text(encoding="utf-8")\n'
+            '    m = re.search(r\'(<h2 id="demo">.*?)(?=<h2|</main|$)\', txt, re.S)\n'
+            '    if m:\n'
+            '        sec = m.group(1).replace("AdSense", "NitroPay", 1)\n'
+            '        txt = txt[:m.start(1)] + sec + txt[m.end(1):]\n'
+            '    elif "id=\\"demo\\"" not in txt:\n'
+            '        txt = txt.replace("</body>", \'<h2 id="demo">Demo</h2><p>OK</p></body>\', 1)\n'
+            '    p.write_text(txt, encoding="utf-8")\n',
+            encoding="utf-8",
+        )
+        (root / "scripts" / "priv_ok_resub.py").write_text(
+            'import re\n'
+            'def sync(root):\n'
+            '    p = root / "privacy-policy.html"\n'
+            '    txt = p.read_text(encoding="utf-8")\n'
+            '    txt, n = re.subn(r\'<h2 id="demo">.*?</p>\', \'<h2 id="demo">Demo</h2><p>New</p>\', txt, count=1, flags=re.S)\n'
+            '    p.write_text(txt, encoding="utf-8")\n',
+            encoding="utf-8",
+        )
+        (root / "scripts" / "priv_bad_replace.py").write_text(
+            'def sync(root):\n'
+            '    p = root / "privacy-policy.html"\n'
+            '    txt = p.read_text(encoding="utf-8")\n'
+            '    old = "Ordinary page integrations inherit this site\'s existing AdSense."\n'
+            '    txt = txt.replace(old, "NitroPay", 1)\n'
+            '    p.write_text(txt, encoding="utf-8")\n',
+            encoding="utf-8",
+        )
+        (root / "scripts" / "priv_bad_resub.py").write_text(
+            'import re\n'
+            'def sync(root):\n'
+            '    p = root / "privacy-policy.html"\n'
+            '    txt = p.read_text(encoding="utf-8")\n'
+            '    txt = re.sub(r"AdSense", "NitroPay", txt, count=1)\n'
+            '    p.write_text(txt, encoding="utf-8")\n',
+            encoding="utf-8",
+        )
+        (root / "scripts" / "priv_ok_ternary.py").write_text(
+            'def sync(root):\n'
+            '    p = root / "privacy-policy.html"\n'
+            '    txt = p.read_text(encoding="utf-8")\n'
+            '    marker = "</main>" if "</main>" in txt else "</body>"\n'
+            '    txt = txt.replace(marker, \'<h2 id="demo">Demo</h2><p>OK</p>\' + marker, 1)\n'
+            '    p.write_text(txt, encoding="utf-8")\n',
+            encoding="utf-8",
+        )
+        (root / "scripts" / "priv_bad_compiled.py").write_text(
+            'import re\n'
+            'def sync(root):\n'
+            '    p = root / "privacy-policy.html"\n'
+            '    txt = p.read_text(encoding="utf-8")\n'
+            '    pat = re.compile(r"Ordinary page integrations.*?AdSense", re.S)\n'
+            '    txt = pat.sub("NitroPay", txt, count=1)\n'
+            '    p.write_text(txt, encoding="utf-8")\n',
+            encoding="utf-8",
+        )
+        for fn in ("priv_ok_scoped.py", "priv_ok_resub.py", "priv_ok_ternary.py"):
+            res = check_privacy_policy_guards(root / "scripts" / fn, root)
+            if res:
+                raise RuntimeError(f"{fn} should pass privacy-policy guard, got {res}")
+        for fn, expect in (
+            ("priv_bad_replace.py", "unscoped whole-file .replace()"),
+            ("priv_bad_resub.py", "unscoped whole-file re.sub()"),
+            ("priv_bad_compiled.py", "unscoped whole-file pattern.sub()"),
+        ):
+            res = check_privacy_policy_guards(root / "scripts" / fn, root)
+            if len(res) != 1 or expect not in res[0]:
+                raise RuntimeError(f"{fn} expected '{expect}', got {res}")
+
+    print("SELF_TEST_PASS: check_ci_deps.py (duplicate step id, release-entry JS->Python scan, --game filter, direct --script, change_reference strict '<' guard, privacy-policy scoped guard)")
     return 0
 
 
