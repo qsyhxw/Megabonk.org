@@ -1,5 +1,5 @@
 {
- "_note": "PokeDive page manifest (SOP v3.24, 02 §2.6). LIGHT_CONTENT zone: site-level footer and trust pages stay (02 §5.1). Nav, breadcrumbs, related guides and registries come from here; all 6 pages are built by scripts/pokedive_theme.py. Run scripts/pokedive_theme.py, then prompts/v3/模板/register_page.py.",
+ "_note": "PokeDive page manifest (SOP v3.24, 02 §2.6). LIGHT_CONTENT zone: site-level footer and trust pages stay (02 §5.1). Nav, breadcrumbs, related guides and registries come from here; all 8 pages are built by scripts/pokedive_theme.py. Run scripts/pokedive_theme.py, then prompts/v3/模板/register_page.py.",
  "game": "pokedive",
  "name": "PokeDive",
  "base": "/pokedive/",
@@ -9,23 +9,29 @@
   {"id": "routes", "label": "Routes & bosses"},
   {"id": "haven", "label": "Haven & items"},
   {"id": "best-pokemon", "label": "Best Pokémon"},
+  {"id": "moves", "label": "Moves & ultimates"},
+  {"id": "raids-multiplayer", "label": "Raids & co-op"},
   {"id": "mobile", "label": "Mobile"},
   {"id": "shinies", "label": "Shinies"}
  ],
  "nav": ["", "routes", "haven", "best-pokemon", "mobile", "shinies"],
  "nav_extra": [{"label": "More games", "href": "/#more-games"}],
- "integrations": {"all": ["adsense-1"]},
+ "integrations": {"all": ["nitropay-stub", "nitropay-loader", "nitropay-units"]},
  "pages": [
-  {"slug": "", "title": "PokeDive guide", "section": "start", "updated": "2026-12-23"},
+  {"slug": "", "title": "PokeDive guide", "section": "start", "updated": "2026-12-25"},
   {"slug": "routes", "title": "Routes, bosses & legendaries", "section": "routes", "card": 1,
-   "blurb": "All 9 routes, floor 25/50/75/100 guardians, Deep Layers, Escape Ropes and Deep Items.", "related": ["haven", "best-pokemon", "shinies"], "updated": "2026-12-23"},
+   "blurb": "All 9 routes, floor 25/50/75/100 guardians, Arceus Plates, Route Seals, Deep Layers and Deep Items.", "related": ["raids-multiplayer", "haven", "best-pokemon", "shinies"], "updated": "2026-12-25"},
   {"slug": "haven", "title": "Haven, HMs & items", "section": "haven", "card": 2,
-   "blurb": "14 buildings Lv 1–4, 4 HMs, 22 Held Items, 14 Route Shop items, Everstone and 65/35 combat stats.", "related": ["routes", "best-pokemon", "shinies"], "updated": "2026-12-23"},
+   "blurb": "14 buildings Lv 1–4, 4 HMs, 22 Held Items, 14 Route Shop items, Everstone, IV Forge and 4 Poké Balls.", "related": ["routes", "moves", "best-pokemon", "shinies"], "updated": "2026-12-25"},
   {"slug": "best-pokemon", "title": "Best Pokémon, starters & types", "section": "best-pokemon", "card": 3,
-   "blurb": "All 63 Apex Pokémon, 5 Apex starter finals, Garchomp floors and the 18-type no-immunity matchup chart.", "related": ["routes", "haven", "shinies"], "updated": "2026-12-23"},
-  {"slug": "mobile", "title": "Mobile, PWA & offline limits", "section": "mobile", "card": 4,
-   "blurb": "Landscape play, 22 languages, HUD toggles, PWA versus APK and online-only limits.", "related": ["routes", "haven", "best-pokemon"], "updated": "2026-12-23"},
-  {"slug": "shinies", "title": "Shiny odds & Day Care", "section": "shinies", "card": 5,
-   "blurb": "Beta 1/40 vs v0.6 1/200 odds, Gleam Incense (+25%) and Chansey Day Care Lv 1–4.", "related": ["best-pokemon", "routes", "haven"], "updated": "2026-12-23"}
+   "blurb": "All 63 Apex Pokémon, 5 Apex starter finals, Garchomp floors and the 18-type no-immunity matchup chart.", "related": ["moves", "raids-multiplayer", "routes", "haven"], "updated": "2026-12-25"},
+  {"slug": "moves", "title": "Moves, evolutions & ultimates", "section": "moves", "card": 4,
+   "blurb": "Filter all 72 move mastery chains (+ and Mastered), 18 basic attacks, 7 Primer/Finisher status combos and 18 type ultimates.", "related": ["best-pokemon", "raids-multiplayer", "haven", "routes"], "updated": "2026-12-25"},
+  {"slug": "raids-multiplayer", "title": "Raids, Coliseum & co-op", "section": "raids-multiplayer", "card": 5,
+   "blurb": "Arceus 9-Plate raid, Deoxys 4 Formes, Articuno & Regis raids, Coliseum 4 leagues, Haunted Mansion and 5-player co-op.", "related": ["routes", "moves", "best-pokemon", "shinies"], "updated": "2026-12-25"},
+  {"slug": "mobile", "title": "Mobile, PWA & offline limits", "section": "mobile", "card": 6,
+   "blurb": "Landscape play, 22 languages, HUD toggles, browser-to-PWA save transfer codes and online-only limits.", "related": ["routes", "raids-multiplayer", "haven", "best-pokemon"], "updated": "2026-12-25"},
+  {"slug": "shinies", "title": "Shiny odds & Day Care", "section": "shinies", "card": 7,
+   "blurb": "v0.6 1/200 odds, Premier Ball ×2 shiny pulls, Gleam Incense (+25%), Day Care breeding and Raid shiny rerolls.", "related": ["raids-multiplayer", "best-pokemon", "routes", "haven"], "updated": "2026-12-25"}
  ]
 }
