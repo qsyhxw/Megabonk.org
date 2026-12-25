@@ -26,12 +26,15 @@ ICONS = {
     'shield': '<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3z"/>',
     'puzzle': '<path d="M4 9h4V5h4v4h4v4h-4v4H8v-4H4V9z"/>',
     'map': '<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
+    'crown': '<path d="M3 18h18l-2-10-4.5 4L12 6l-2.5 6L5 8l-2 10z"/>',
+    'spark': '<path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3z"/>',
+    'skull': '<circle cx="12" cy="10" r="6"/><path d="M9 16v3h6v-3M9.5 10h.01M14.5 10h.01"/>',
 }
 
 GLANCE = [
     ('Client', 'WoW 1.12.1 · build 5875 · enUS'),
     ('Disk', 'About 3 GB free next to the game'),
-    ('Platforms', 'Windows 10/11 · Linux beta · Mac unsupported'),
+    ('Platforms', 'Windows 10/11 · Linux beta · No Mac/APK'),
     ('Modes', 'Solo, 1–4p co-op & Hardcore (v0.6.4)'),
 ]
 
@@ -69,17 +72,17 @@ def adapt(html):
         cards += (f'<a class="hz-card{" wide" if c.get("wide") else ""}" href="{link}"{lang}><span class="hz-ico" aria-hidden="true">'
                   f'<svg viewBox="0 0 24 24">{ICONS[c["icon"]]}</svg></span><strong>{escape(c["title"])}</strong>'
                   f'<span class="hz-text">{escape(c["blurb"])}</span></a>')
-    status = ['Free · fan project for WoW 1.12.1', 'v0.6.4', 'Updated 4 Dec 2026', 'Unofficial fan guide']
+    status = ['Free · fan project for WoW 1.12.1', 'v0.6.4', 'Updated 25 Dec 2026', 'Unofficial fan guide']
     hero = ('<div class="hz-hero"><div class="hz-copy"><p class="hz-kicker">Local survivors-like · Install &amp; gameplay guide</p><h1>Hordes of Azeroth</h1>'
             "<p class=\"hz-deck\">Survive a Warcraft-inspired horde, choose upgrades and return to the Inn. Start with <strong>jonhaldors's project on GitHub</strong> "
-            'and your own compatible WoW 1.12.1 files, then use our v0.6.4 builds, cards, glyphs and co-op guides.</p>'
+            'and your own compatible WoW 1.12.1 files, then use our v0.6.4 tier list, builds, 650 mastery nodes, cards and hidden boss guides.</p>'
             '<ul class="hz-status" aria-label="Game status">' + ''.join(f'<li>{s}</li>' for s in status) + '</ul>'
             '<div class="hz-actions"><a class="hz-btn primary" href="#requirements">Check your client first</a>'
             f'<a class="hz-btn secondary" href="{RELEASE}" target="_blank" rel="noopener noreferrer">Author releases ↗</a></div></div>'
             f'<div class="hz-media"><figure class="game-image">{img}</figure><p class="hz-frame-note">Early v0.1 gameplay frame.</p></div></div>')
     glance = ('<dl class="hz-glance" aria-label="Client check at a glance">'
               + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in GLANCE) + '</dl>')
-    tasks = f'<section class="hz-tasks" id="start"><h2>What are you trying to do?</h2><div class="hz-cards">{cards}</div></section>'
+    tasks = f'<section class="hz-tasks" id="start" data-hub-entries><h2>What are you trying to do?</h2><div class="hz-cards">{cards}</div></section>'
 
     updates = ''.join(
         f'<li><time datetime="{u["date"]}">{u["date"]}</time><a href="{href(u["slug"])}">{escape(m["by"][u["slug"]]["title"])}</a><span>{escape(u["text"])}</span></li>'

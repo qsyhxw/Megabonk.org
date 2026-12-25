@@ -72,8 +72,8 @@ body.hordes-theme {
 .hordes-theme .byline { font-size: 12.5px; color: var(--hz-dim); margin: .5rem 0 0; }
 .hordes-theme .article-layout { max-width: 1040px; margin: 0 auto; padding-bottom: 8px; gap: 16px; }
 .hordes-theme .article-layout > .toc { background: var(--hz-deep); border: 1px solid var(--hz-edge); border-radius: 10px; padding: 10px 12px; }
-.hordes-theme .toc a { background: #2a2116; border: 1px solid var(--hz-edge); border-radius: 6px; color: #f3e8db; font-size: 13px; }
-.hordes-theme .toc a:hover { border-color: var(--hz-gold); color: #fff; }
+.hordes-theme .toc a { background: #2a2116; border: 1px solid var(--hz-edge); border-radius: 6px; color: #f3e8db; font-size: 13px; text-decoration: none; }
+.hordes-theme .toc a:hover { border-color: var(--hz-gold); color: #fff; text-decoration: none; }
 
 /* Reading window: the classic blue RO frame holds the article prose */
 .hordes-theme .prose { background: var(--hz-win); color: var(--hz-win-ink); border: 1px solid var(--hz-win-line); border-radius: 10px; padding: 8px 26px 22px; box-shadow: 0 0 0 3px var(--hz-night), 0 0 0 4px var(--hz-edge), 0 18px 40px #0007; --ink: var(--hz-win-ink); --muted: #756a5c; --line: var(--hz-win-line); --pale: var(--hz-win-pale); }
@@ -144,9 +144,14 @@ body.hordes-theme {
   .hordes-theme .brand { font-size: 17px; gap: 9px; }
   .hordes-theme .brand img { width: 32px; height: 32px; }
   .hordes-theme .brand small { display: none; }
-  .hordes-theme .crumbs { padding-top: 12px; }
-  .hordes-theme .article-head h1 { font-size: 1.85rem; }
-  .hordes-theme .answer { font-size: 1rem; padding: 12px 14px; }
+  .hordes-theme .crumbs { padding-top: 8px; font-size: 12px; }
+  .hordes-theme .article-head { padding: 6px 0 6px; }
+  .hordes-theme .article-head h1 { font-size: 1.55rem; margin: .15em 0 .25em; }
+  .hordes-theme .answer { font-size: .95rem; line-height: 1.48; padding: 10px 12px; margin: .45rem 0 .4rem; }
+  .hordes-theme .meta { margin: .2rem 0 .4rem; font-size: 12.5px; }
+  .hordes-theme .article-layout { gap: 10px; }
+  .hordes-theme .article-layout > .toc { padding: 7px 10px; }
+  .hordes-theme .toc a { font-size: 12.5px; padding: 5px 9px; }
   .hordes-theme .prose { padding: 4px 16px 18px; }
   .hordes-theme .prose h2 { margin-inline: -16px; padding-inline: 16px; font-size: 1.15rem; }
   .hordes-theme .legal { padding: 4px 16px 16px; }
@@ -161,4 +166,40 @@ body.hordes-theme {
   .hordes-theme td { border: 0; padding: 6px 14px; }
   .hordes-theme td:not(:first-child)::before { content: attr(data-label); display: block; margin-bottom: 2px; font: 800 11px/1.4 var(--body); letter-spacing: .06em; text-transform: uppercase; color: #7e7365; }
   .hordes-theme .prose .table-wrap { overflow: visible; }
+  .hordes-theme .tier-row { grid-template-columns: 1fr; }
+  .hordes-theme .tier-badge { padding: 8px 14px; justify-content: flex-start; }
+  .hordes-theme .filter-bar { grid-template-columns: 1fr; }
 }
+
+/* Tier list grid, interactive filters & rarity tags (v3.25 / 2026-12-25) */
+.hordes-theme .tier-sub { margin: .2rem 0 1rem; font-size: 13.5px; color: #5c482f; font-weight: 700; }
+.hordes-theme .tier-grid { display: flex; flex-direction: column; gap: 10px; margin: 14px 0 22px; }
+.hordes-theme .tier-row { display: grid; grid-template-columns: 78px 1fr; border: 1px solid var(--hz-win-line); border-radius: 8px; overflow: hidden; background: #fff; }
+.hordes-theme .tier-badge { display: flex; align-items: center; justify-content: center; font: 900 1.45rem/1 var(--display); color: #fff; padding: 14px 8px; }
+.hordes-theme .tier-badge.tier-s { background: #8f2222; }
+.hordes-theme .tier-badge.tier-a { background: #8a5612; }
+.hordes-theme .tier-badge.tier-b { background: #365742; }
+.hordes-theme .tier-badge.tier-c { background: #4f4a45; }
+.hordes-theme .tier-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px; align-items: center; }
+.hordes-theme .tier-chip { display: inline-flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 7px 13px; border: 1px solid var(--hz-win-line); border-radius: 7px; background: var(--hz-win-pale); color: #2b2013; text-decoration: none; font-weight: 700; line-height: 1.25; }
+.hordes-theme .tier-chip small { font-size: 11.5px; font-weight: 600; color: #614d35; }
+.hordes-theme .tier-chip:hover { border-color: #6b4a1c; background: #fff; color: #1a1208; text-decoration: none; }
+
+.hordes-theme .filter-bar { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(auto-fit, minmax(150px, 1fr)) auto; gap: 10px; align-items: end; padding: 12px 14px; margin: 14px 0 10px; background: var(--hz-win-pale); border: 1px solid var(--hz-win-line); border-radius: 8px; }
+.hordes-theme .filter-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.hordes-theme .filter-field label { font: 700 12px/1.2 var(--body); color: #53412b; text-transform: uppercase; letter-spacing: .05em; }
+.hordes-theme .filter-field input, .hordes-theme .filter-field select { width: 100%; min-width: 0; max-width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #917b5b; border-radius: 6px; background: #fff; color: #2b2013; font: 15px/1.3 var(--body); }
+.hordes-theme .reset-btn { min-height: 44px; padding: 8px 14px; border: 1px solid #6b4a1c; border-radius: 6px; background: #53412b; color: #fff; font: 700 14px/1.2 var(--body); cursor: pointer; white-space: nowrap; }
+.hordes-theme .reset-btn:hover { background: #3b2d1d; }
+.hordes-theme .filter-meta { margin: 4px 0 10px; font-size: 13.5px; font-weight: 700; color: #5c482f; }
+.hordes-theme .empty-row td { text-align: center; padding: 18px; color: #5c482f; font-weight: 600; }
+.hordes-theme .class-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+.hordes-theme .class-jump a { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 11px; border: 1px solid var(--hz-win-line); border-radius: 6px; background: #fff; color: #4a371f; font-size: 13.5px; font-weight: 700; text-decoration: none; }
+.hordes-theme .class-jump a:hover { border-color: #6b4a1c; background: var(--hz-win-pale); text-decoration: none; }
+.hordes-theme .rarity-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; line-height: 1.4; border: 1px solid transparent; }
+.hordes-theme .rarity-common { background: #efe9de; color: #3d3428; border-color: #c7baa4; }
+.hordes-theme .rarity-uncommon { background: #e3f1e5; color: #1d5427; border-color: #9dc6a4; }
+.hordes-theme .rarity-rare { background: #e1ecf8; color: #194575; border-color: #9cb9da; }
+.hordes-theme .rarity-epic { background: #f0e5f7; color: #552378; border-color: #c5a3dc; }
+.hordes-theme .rarity-legendary { background: #fbf0db; color: #7a4208; border-color: #d9a452; }
+.hordes-theme .notice { padding: 12px 16px; margin: 14px 0; border: 1px solid #b59254; border-left: 4px solid #8a5612; border-radius: 0 8px 8px 0; background: #f8efd9; color: #2b2013; }

@@ -1,7 +1,7 @@
 {
   "version": "v0.6.4",
-  "checked": "2026-12-04",
-  "source": "jonhaldors/hordes-of-azeroth v0.6.4 server localization export",
+  "checked": "2026-12-25",
+  "source": "jonhaldors/hordes-of-azeroth v0.6.4 server localization + SQL export (6da09987)",
   "classes": [
     {
       "name": "Warrior",
@@ -2015,394 +2015,628 @@
     {
       "id": 1,
       "name": "Major Healthstone",
-      "desc": "When below 35% health, heal for 35% of your maximum health. 60 sec cooldown."
+      "desc": "When below 35% health, heal for 35% of your maximum health. 60 sec cooldown.",
+      "rarity": "Rare",
+      "source": "Run Chest",
+      "limit": "Max 5"
     },
     {
       "id": 2,
       "name": "Troll's Blood Potion",
-      "desc": "Regain 0.4% of your health every second."
+      "desc": "Regain 0.4% of your health every second.",
+      "rarity": "Common",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 3,
       "name": "Lifestone",
-      "desc": "+13.5% maximum health. Regain 0.2% of your health every second."
+      "desc": "+13.5% maximum health. Regain 0.2% of your health every second.",
+      "rarity": "Uncommon",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 4,
       "name": "Dirge's Chimaerok Chops",
-      "desc": "+16% maximum health."
+      "desc": "+16% maximum health.",
+      "rarity": "Common",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 5,
       "name": "Heavy Runecloth Bandage",
-      "desc": "After 4 sec without being hit, regain 1.35% of your health every second."
+      "desc": "After 4 sec without being hit, regain 1.35% of your health every second.",
+      "rarity": "Common",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 6,
       "name": "Basic Campfire",
-      "desc": "After standing still for 1 sec, regain 1.35% of your health every second."
+      "desc": "After standing still for 1 sec, regain 1.35% of your health every second.",
+      "rarity": "Uncommon",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 7,
       "name": "Tough Jerky",
-      "desc": "Turkey legs drop 15% more often and heal 30% more."
+      "desc": "Turkey legs drop 15% more often and heal 30% more.",
+      "rarity": "Common",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 8,
       "name": "Darkmoon Card: Heroism",
-      "desc": "Your critical strikes have a 20% chance to heal you for 1% of your maximum health, up to 0.8% per sec."
+      "desc": "Your critical strikes have a 20% chance to heal you for 1% of your maximum health, up to 0.8% per sec.",
+      "rarity": "Rare",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 9,
       "name": "Lifegiving Gem",
-      "desc": "Healing past full health becomes a Shield, up to 20% of your maximum health. Regain 0.25% of your health every second."
+      "desc": "Healing past full health becomes a Shield, up to 20% of your maximum health. Regain 0.25% of your health every second.",
+      "rarity": "Epic",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 10,
       "name": "Royal Seal of Eldre'Thalas",
-      "desc": "+8 Armor."
+      "desc": "+8 Armor.",
+      "rarity": "Uncommon",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 11,
       "name": "Force Reactive Disk",
-      "desc": "Gain a Shield of 11% of your maximum health. When it breaks, fire scorches enemies within 8 yards."
+      "desc": "Gain a Shield of 11% of your maximum health. When it breaks, fire scorches enemies within 8 yards.",
+      "rarity": "Rare",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 12,
       "name": "Barbed Choker",
-      "desc": "When an enemy hits you, thorns strike all enemies within 8 yards for 40% of a normal enemy's health on Normal. Once every 0.5 sec."
+      "desc": "When an enemy hits you, thorns strike all enemies within 8 yards for 40% of a normal enemy's health on Normal. Once every 0.5 sec.",
+      "rarity": "Uncommon",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 13,
       "name": "Insignia of the Alliance",
-      "desc": "After you are hit, take no damage for 0.5 sec. 8 sec cooldown."
+      "desc": "After you are hit, take no damage for 0.5 sec. 8 sec cooldown.",
+      "rarity": "Rare",
+      "source": "Run Chest",
+      "limit": "Max 5"
     },
     {
       "id": 14,
       "name": "Swiftness Potion",
-      "desc": "When you drop below 50% health, run 50% faster for 4 sec. 20 sec cooldown."
+      "desc": "When you drop below 50% health, run 50% faster for 4 sec. 20 sec cooldown.",
+      "rarity": "Common",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 15,
       "name": "Soulstone",
-      "desc": "When you would die, you come back with 40% health instead. Works once."
+      "desc": "When you would die, you come back with 40% health instead. Works once.",
+      "rarity": "Epic",
+      "source": "Run Chest",
+      "limit": "Unique (1)"
     },
     {
       "id": 16,
       "name": "Hand of Ragnaros",
-      "desc": "Your spells have a 5% chance to deal 80% of the spell's damage as Fire damage to enemies within 6 yards."
+      "desc": "Your spells have a 5% chance to deal 80% of the spell's damage as Fire damage to enemies within 6 yards.",
+      "rarity": "Epic",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 17,
       "name": "Ironfoe",
-      "desc": "Your spells have a 6% chance to cast twice."
+      "desc": "Your spells have a 6% chance to cast twice.",
+      "rarity": "Rare",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 18,
       "name": "Darkmoon Card: Maelstrom",
-      "desc": "Your spells have an 8% chance to strike 3 enemies with lightning for 70% of the spell's damage."
+      "desc": "Your spells have an 8% chance to strike 3 enemies with lightning for 70% of the spell's damage.",
+      "rarity": "Rare",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 19,
       "name": "Gnomish Death Ray",
-      "desc": "Your spells have a 4% chance to gain +400% Power for that cast."
+      "desc": "Your spells have a 4% chance to gain +400% Power for that cast.",
+      "rarity": "Epic",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 20,
       "name": "Bloodlust Brooch",
-      "desc": "+1% Power for every 40 kills, up to +6.5%."
+      "desc": "+1% Power for every 40 kills, up to +6.5%.",
+      "rarity": "Rare",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 21,
       "name": "Zandalarian Hero Charm",
-      "desc": "Every 30 sec, gain 25% Power for 10 sec."
+      "desc": "Every 30 sec, gain 25% Power for 10 sec.",
+      "rarity": "Rare",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 22,
       "name": "Blackhand's Breadth",
-      "desc": "+4% critical strike chance."
+      "desc": "+4% critical strike chance.",
+      "rarity": "Uncommon",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 23,
       "name": "Kiss of the Spider",
-      "desc": "+7% Haste."
+      "desc": "+7% Haste.",
+      "rarity": "Uncommon",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 24,
       "name": "Mark of the Champion",
-      "desc": "+16% damage to elites, mini-bosses and bosses, and they deal 5% less damage to you."
+      "desc": "+16% damage to elites, mini-bosses and bosses, and they deal 5% less damage to you.",
+      "rarity": "Rare",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 25,
       "name": "Earthstrike",
-      "desc": "+5.5% Power and +2.7% critical strike chance."
+      "desc": "+5.5% Power and +2.7% critical strike chance.",
+      "rarity": "Uncommon",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 26,
       "name": "Fat Goblin Purse",
-      "desc": "+20% Valor."
+      "desc": "+20% Valor.",
+      "rarity": "Common",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 27,
       "name": "Darkmoon Card: Insight",
-      "desc": "+13% experience."
+      "desc": "+13% experience.",
+      "rarity": "Common",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 28,
       "name": "Gnomish Magnet",
-      "desc": "Every 180 sec, pulls every experience orb and currency to you."
+      "desc": "Every 180 sec, pulls every experience orb and currency to you.",
+      "rarity": "Uncommon",
+      "source": "Run Chest",
+      "limit": "Unique (1)"
     },
     {
       "id": 29,
       "name": "Arcanite Skeleton Key",
-      "desc": "Chests have an 11% chance to cost nothing."
+      "desc": "Chests have an 11% chance to cost nothing.",
+      "rarity": "Common",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 31,
       "name": "Darkmoon Card: Ascension",
-      "desc": "Your next level-up offers an evolution for a spell at rank 10 or higher. Used up once offered."
+      "desc": "Your next level-up offers an evolution for a spell at rank 10 or higher. Used up once offered.",
+      "rarity": "Epic",
+      "source": "Run Chest",
+      "limit": "Unique (1)"
     },
     {
       "id": 32,
       "name": "Drake Fang Talisman",
-      "desc": "+12% critical strike damage."
+      "desc": "+12% critical strike damage.",
+      "rarity": "Uncommon",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 33,
       "name": "Eye of Moam",
-      "desc": "+6% Area."
+      "desc": "+6% Area.",
+      "rarity": "Uncommon",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 34,
       "name": "Cloak of Displacement",
-      "desc": "+3% dodge chance."
+      "desc": "+3% dodge chance.",
+      "rarity": "Uncommon",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 35,
       "name": "Darkmoon Card: Blue Dragon",
-      "desc": "Your spells have a 10% chance to grant 30% Haste for 6 sec. 20 sec cooldown."
+      "desc": "Your spells have a 10% chance to grant 30% Haste for 6 sec. 20 sec cooldown.",
+      "rarity": "Rare",
+      "source": "Run Chest",
+      "limit": "Unique (1)"
     },
     {
       "id": 36,
       "name": "Venomous Totem",
-      "desc": "+15% damage over time."
+      "desc": "+15% damage over time.",
+      "rarity": "Rare",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 37,
       "name": "Talisman of Ascendance",
-      "desc": "+1% Power for each second without being hit, up to +20%."
+      "desc": "+1% Power for each second without being hit, up to +20%.",
+      "rarity": "Epic",
+      "source": "Run Chest",
+      "limit": "Unlimited"
     },
     {
       "id": 101,
       "name": "Thunderfury, Blessed Blade of the Windseeker",
-      "desc": "Your spells have a 6% chance to cast Chain Lightning, striking 5 enemies for 150% of the spell's damage."
+      "desc": "Your spells have a 6% chance to cast Chain Lightning, striking 5 enemies for 150% of the spell's damage.",
+      "rarity": "Legendary",
+      "source": "Gear / Special",
+      "limit": "Unlimited"
     },
     {
       "id": 102,
       "name": "Corrupted Ashbringer",
-      "desc": "Your spells have a 5% chance to deal 200% of the spell's damage as Shadow damage to enemies within 8 yards, healing you for 10% of the damage."
+      "desc": "Your spells have a 5% chance to deal 200% of the spell's damage as Shadow damage to enemies within 8 yards, healing you for 10% of the damage.",
+      "rarity": "Legendary",
+      "source": "Gear / Special",
+      "limit": "Unlimited"
     },
     {
       "id": 103,
       "name": "Sulfuras, Hand of Ragnaros",
-      "desc": "Your spells have a 6% chance to deal 200% of the spell's damage as Fire damage to enemies within 8 yards."
+      "desc": "Your spells have a 6% chance to deal 200% of the spell's damage as Fire damage to enemies within 8 yards.",
+      "rarity": "Legendary",
+      "source": "Gear / Special",
+      "limit": "Unlimited"
     },
     {
       "id": 104,
       "name": "Rhok'delar, Longbow of the Ancient Keepers",
-      "desc": "Your spells have a 10% chance to cast twice."
+      "desc": "Your spells have a 10% chance to cast twice.",
+      "rarity": "Legendary",
+      "source": "Gear / Special",
+      "limit": "Unlimited"
     },
     {
       "id": 105,
       "name": "Atiesh, Greatstaff of the Guardian",
-      "desc": "+1 Count and +15% Area."
+      "desc": "+1 Count and +15% Area.",
+      "rarity": "Legendary",
+      "source": "Gear / Special",
+      "limit": "Unlimited"
     },
     {
       "id": 106,
       "name": "Kingsfall",
-      "desc": "Your critical strikes have a 50% chance to heal you for 1% of your maximum health, up to 3% per sec."
+      "desc": "Your critical strikes have a 50% chance to heal you for 1% of your maximum health, up to 3% per sec.",
+      "rarity": "Legendary",
+      "source": "Gear / Special",
+      "limit": "Unlimited"
     },
     {
       "id": 107,
       "name": "Empyrean Demolisher",
-      "desc": "Your spells have a 6% chance to cast twice."
+      "desc": "Your spells have a 6% chance to cast twice.",
+      "rarity": "Legendary",
+      "source": "Gear / Special",
+      "limit": "Unlimited"
     },
     {
       "id": 108,
       "name": "Eye of Sulfuras",
-      "desc": "+25% damage to elites, mini-bosses and bosses."
+      "desc": "+25% damage to elites, mini-bosses and bosses.",
+      "rarity": "Legendary",
+      "source": "Gear / Special",
+      "limit": "Unlimited"
     },
     {
       "id": 151,
       "name": "Glyph of the Packrat",
-      "desc": "+60% pickup range. Power-ups last twice as long."
+      "desc": "+60% pickup range. Power-ups last twice as long.",
+      "rarity": "Common",
+      "source": "Gear / Special",
+      "limit": "Unique (1)"
     },
     {
       "id": 153,
       "name": "Glyph of Windfury",
-      "desc": "Your spells have a 30% chance to cast twice."
+      "desc": "Your spells have a 30% chance to cast twice.",
+      "rarity": "Rare",
+      "source": "Gear / Special",
+      "limit": "Unique (1)"
     }
   ],
   "glyphs": [
     {
       "id": 2,
       "name": "Glyph of the Packrat",
-      "desc": "+60% pickup range. Power-ups last twice as long."
+      "desc": "+60% pickup range. Power-ups last twice as long.",
+      "rarity": "Common",
+      "starter": true,
+      "drawback": ""
     },
     {
       "id": 5,
       "name": "Glyph of Second Wind",
-      "desc": "When an elite, mini-boss or boss dies within 30 yards, heal for 30% of your maximum health."
+      "desc": "When an elite, mini-boss or boss dies within 30 yards, heal for 30% of your maximum health.",
+      "rarity": "Uncommon",
+      "starter": true,
+      "drawback": ""
     },
     {
       "id": 6,
       "name": "Glyph of the Ley Line",
-      "desc": "Capture Ley Lines twice as fast. They offer 4 blessings to choose from instead of 3."
+      "desc": "Capture Ley Lines twice as fast. They offer 4 blessings to choose from instead of 3.",
+      "rarity": "Uncommon",
+      "starter": true,
+      "drawback": ""
     },
     {
       "id": 7,
       "name": "Glyph of Windfury",
-      "desc": "Your spells have a 30% chance to cast twice."
+      "desc": "Your spells have a 30% chance to cast twice.",
+      "rarity": "Rare",
+      "starter": true,
+      "drawback": ""
     },
     {
       "id": 8,
       "name": "Glyph of Bloodlust",
-      "desc": "Every 50 kills, gain 40% Haste for 8 sec."
+      "desc": "Every 50 kills, gain 40% Haste for 8 sec.",
+      "rarity": "Rare",
+      "starter": true,
+      "drawback": ""
     },
     {
       "id": 11,
       "name": "Glyph of Divine Shield",
-      "desc": "Fatal damage restores you to full health instead. Once per run."
+      "desc": "Fatal damage restores you to full health instead. Once per run.",
+      "rarity": "Epic",
+      "starter": false,
+      "drawback": ""
     },
     {
       "id": 12,
       "name": "Glyph of Soul Harvest",
-      "desc": "Every 50 kills, you deal triple damage for 2 sec."
+      "desc": "Every 50 kills, you deal triple damage for 2 sec.",
+      "rarity": "Epic",
+      "starter": false,
+      "drawback": ""
     },
     {
       "id": 13,
       "name": "Glyph of Vengeance",
-      "desc": "+2% Power for every 1% of health you are missing."
+      "desc": "+2% Power for every 1% of health you are missing.",
+      "rarity": "Epic",
+      "starter": false,
+      "drawback": ""
     },
     {
       "id": 15,
       "name": "Glyph of the Gambler",
-      "desc": "Level-up spell ranks, chest cards and Glyph offers are 1 rarity higher."
+      "desc": "Level-up spell ranks, chest cards and Glyph offers are 1 rarity higher.",
+      "rarity": "Epic",
+      "starter": false,
+      "drawback": "Level-ups offer 2 choices."
     },
     {
       "id": 16,
       "name": "Glyph of the Windseeker",
-      "desc": "Every 3 sec, lightning strikes up to 5 nearby enemies for 60% of a normal enemy's health on Normal. Always critically strikes."
+      "desc": "Every 3 sec, lightning strikes up to 5 nearby enemies for 60% of a normal enemy's health on Normal. Always critically strikes.",
+      "rarity": "Legendary",
+      "starter": false,
+      "drawback": ""
     },
     {
       "id": 17,
       "name": "Glyph of Ragnaros",
-      "desc": "Every 6 sec, a meteor strikes the largest nearby group of enemies."
+      "desc": "Every 6 sec, a meteor strikes the largest nearby group of enemies.",
+      "rarity": "Legendary",
+      "starter": false,
+      "drawback": ""
     },
     {
       "id": 18,
       "name": "Glyph of Blinding Speed",
-      "desc": "+1 dash charge. Reduces the cooldown of your dash by 30%."
+      "desc": "+1 dash charge. Reduces the cooldown of your dash by 30%.",
+      "rarity": "Common",
+      "starter": true,
+      "drawback": ""
     },
     {
       "id": 19,
       "name": "Glyph of Foresight",
-      "desc": "+2 rerolls each stage."
+      "desc": "+2 rerolls each stage.",
+      "rarity": "Common",
+      "starter": true,
+      "drawback": ""
     },
     {
       "id": 20,
       "name": "Glyph of the Treasure Hunter",
-      "desc": "A chest appears near you every 2 minutes."
+      "desc": "A chest appears near you every 2 minutes.",
+      "rarity": "Common",
+      "starter": true,
+      "drawback": ""
     },
     {
       "id": 21,
       "name": "Glyph of the Scavenger",
-      "desc": "Elites you kill drop a power-up."
+      "desc": "Elites you kill drop a power-up.",
+      "rarity": "Common",
+      "starter": true,
+      "drawback": ""
     },
     {
       "id": 22,
       "name": "Glyph of the Prodigy",
-      "desc": "Your starter spell starts 2 ranks higher and deals 25% more damage."
+      "desc": "Your starter spell starts 2 ranks higher and deals 25% more damage.",
+      "rarity": "Uncommon",
+      "starter": true,
+      "drawback": ""
     },
     {
       "id": 23,
       "name": "Glyph of Ambition",
-      "desc": "Whenever mini-bosses appear, 1 more comes. Mini-bosses give double rewards."
+      "desc": "Whenever mini-bosses appear, 1 more comes. Mini-bosses give double rewards.",
+      "rarity": "Uncommon",
+      "starter": true,
+      "drawback": "Mini-bosses deal 25% more damage."
     },
     {
       "id": 24,
       "name": "Glyph of the Hunt",
-      "desc": "Twice as many elites, each giving triple experience."
+      "desc": "Twice as many elites, each giving triple experience.",
+      "rarity": "Uncommon",
+      "starter": true,
+      "drawback": "More elites, more danger."
     },
     {
       "id": 25,
       "name": "Glyph of the Last Stand",
-      "desc": "Below 50% health, +40% Haste and +20% movement speed."
+      "desc": "Below 50% health, +40% Haste and +20% movement speed.",
+      "rarity": "Rare",
+      "starter": true,
+      "drawback": ""
     },
     {
       "id": 27,
       "name": "Glyph of the Nomad",
-      "desc": "+25% Power while moving."
+      "desc": "+25% Power while moving.",
+      "rarity": "Rare",
+      "starter": true,
+      "drawback": "Losing health flips it to -25% Power for 5 sec. Shield absorbs don't count."
     },
     {
       "id": 28,
       "name": "Glyph of Divination",
-      "desc": "Level-ups offer 1 additional choice."
+      "desc": "Level-ups offer 1 additional choice.",
+      "rarity": "Common",
+      "starter": false,
+      "drawback": ""
     },
     {
       "id": 29,
       "name": "Glyph of Frost Nova",
-      "desc": "When an enemy hits you, freeze normal enemies within 10 yards for 2 sec. 15 sec cooldown."
+      "desc": "When an enemy hits you, freeze normal enemies within 10 yards for 2 sec. 15 sec cooldown.",
+      "rarity": "Uncommon",
+      "starter": false,
+      "drawback": ""
     },
     {
       "id": 30,
       "name": "Glyph of Vanish",
-      "desc": "After you dash, you are immune to damage for 1 sec and your next spell critically strikes."
+      "desc": "After you dash, you are immune to damage for 1 sec and your next spell critically strikes.",
+      "rarity": "Uncommon",
+      "starter": false,
+      "drawback": ""
     },
     {
       "id": 31,
       "name": "Glyph of Corpse Explosion",
-      "desc": "Enemies you kill have a 15% chance to explode for 40% of their health to enemies within 6 yards."
+      "desc": "Enemies you kill have a 15% chance to explode for 40% of their health to enemies within 6 yards.",
+      "rarity": "Rare",
+      "starter": false,
+      "drawback": ""
     },
     {
       "id": 32,
       "name": "Glyph of Execute",
-      "desc": "Normal enemies below 15% health die instantly. Elites, mini-bosses and bosses below 30% health take 25% more damage."
+      "desc": "Normal enemies below 15% health die instantly. Elites, mini-bosses and bosses below 30% health take 25% more damage.",
+      "rarity": "Rare",
+      "starter": false,
+      "drawback": ""
     },
     {
       "id": 33,
       "name": "Glyph of Cleave",
-      "desc": "Damage beyond a killing blow strikes the nearest enemy within 10 yards."
+      "desc": "Damage beyond a killing blow strikes the nearest enemy within 10 yards.",
+      "rarity": "Rare",
+      "starter": false,
+      "drawback": ""
     },
     {
       "id": 34,
       "name": "Glyph of Multi-Shot",
-      "desc": "Your spells fire 1 additional bolt."
+      "desc": "Your spells fire 1 additional bolt.",
+      "rarity": "Rare",
+      "starter": false,
+      "drawback": "Your spells deal 15% less damage."
     },
     {
       "id": 35,
       "name": "Glyph of Echoes",
-      "desc": "Spell rank picks have a 25% chance to give 1 additional rank."
+      "desc": "Spell rank picks have a 25% chance to give 1 additional rank.",
+      "rarity": "Rare",
+      "starter": false,
+      "drawback": ""
     },
     {
       "id": 36,
       "name": "Glyph of Ignite",
-      "desc": "Critical strikes apply 2 stacks of Burning."
+      "desc": "Critical strikes apply 2 stacks of Burning.",
+      "rarity": "Epic",
+      "starter": false,
+      "drawback": ""
     },
     {
       "id": 37,
       "name": "Glyph of Soul Siphon",
-      "desc": "+1% Power for every 500 kills."
+      "desc": "+1% Power for every 500 kills.",
+      "rarity": "Epic",
+      "starter": false,
+      "drawback": ""
     },
     {
       "id": 38,
       "name": "Glyph of Shadowmourne",
-      "desc": "Every 50 kills, the souls you gathered strike all enemies within 20 yards for 3 times a normal enemy's health on Normal."
+      "desc": "Every 50 kills, the souls you gathered strike all enemies within 20 yards for 3 times a normal enemy's health on Normal.",
+      "rarity": "Legendary",
+      "starter": false,
+      "drawback": ""
     },
     {
       "id": 39,
       "name": "Glyph of Raise Dead",
-      "desc": "Elites you kill rise as skeletons and fight for you for 20 sec. Up to 5 at a time."
+      "desc": "Elites you kill rise as skeletons and fight for you for 20 sec. Up to 5 at a time.",
+      "rarity": "Epic",
+      "starter": false,
+      "drawback": ""
     }
   ],
   "passives": [
@@ -2821,6 +3055,5073 @@
       "id": 17,
       "name": "Ancient of War",
       "desc": ""
+    }
+  ],
+  "upgrades": [
+    {
+      "id": 5,
+      "name": "Fleet Foot",
+      "tree": "Mobility",
+      "max_rank": 5,
+      "cost": "45s → 2g 95s",
+      "unlock": "None",
+      "desc": "+2% movement speed."
+    },
+    {
+      "id": 6,
+      "name": "Greed",
+      "tree": "Prosperity",
+      "max_rank": 5,
+      "cost": "65s → 4g 26s",
+      "unlock": "None",
+      "desc": "+5% gold."
+    },
+    {
+      "id": 14,
+      "name": "Pickup Range",
+      "tree": "Prosperity",
+      "max_rank": 5,
+      "cost": "35s → 2g 29s",
+      "unlock": "None",
+      "desc": "+10% pickup range."
+    },
+    {
+      "id": 15,
+      "name": "Luck",
+      "tree": "Prosperity",
+      "max_rank": 5,
+      "cost": "90s → 5g 90s",
+      "unlock": "None",
+      "desc": "+3 Luck."
+    },
+    {
+      "id": 16,
+      "name": "Dash Range",
+      "tree": "Mobility",
+      "max_rank": 5,
+      "cost": "40s → 2g 62s",
+      "unlock": "None",
+      "desc": "+0.8 yd dash distance."
+    },
+    {
+      "id": 17,
+      "name": "Dash Cooldown",
+      "tree": "Mobility",
+      "max_rank": 5,
+      "cost": "50s → 3g 28s",
+      "unlock": "None",
+      "desc": "-0.6 sec dash cooldown."
+    },
+    {
+      "id": 18,
+      "name": "Second Dash",
+      "tree": "Mobility",
+      "max_rank": 1,
+      "cost": "8g",
+      "unlock": "Dash Cooldown Rank 3",
+      "desc": "+1 dash charge."
+    },
+    {
+      "id": 19,
+      "name": "Haggle",
+      "tree": "Prosperity",
+      "max_rank": 5,
+      "cost": "50s → 3g 28s",
+      "unlock": "None",
+      "desc": "Chests and vendor wares cost 4% less Valor."
+    },
+    {
+      "id": 20,
+      "name": "Scrapper",
+      "tree": "Prosperity",
+      "max_rank": 5,
+      "cost": "35s → 2g 29s",
+      "unlock": "None",
+      "desc": "+10% Valor from salvaged gear."
+    },
+    {
+      "id": 21,
+      "name": "Card Shark",
+      "tree": "Prosperity",
+      "max_rank": 1,
+      "cost": "10g",
+      "unlock": "None",
+      "desc": "Chests offer 1 additional Darkmoon Card."
+    },
+    {
+      "id": 22,
+      "name": "Clarity",
+      "tree": "Prosperity",
+      "max_rank": 1,
+      "cost": "15g",
+      "unlock": "Luck Rank 3",
+      "desc": "Level-ups offer 1 additional choice."
+    },
+    {
+      "id": 23,
+      "name": "Bounty Hunter",
+      "tree": "Expedition",
+      "max_rank": 5,
+      "cost": "35s → 2g 29s",
+      "unlock": "None",
+      "desc": "+2 sec on timed events, such as treasure goblins and bounties."
+    },
+    {
+      "id": 24,
+      "name": "Attunement",
+      "tree": "Expedition",
+      "max_rank": 5,
+      "cost": "40s → 2g 62s",
+      "unlock": "None",
+      "desc": "+8% Ley Line capture speed and +8% Moonwell duration."
+    },
+    {
+      "id": 25,
+      "name": "Hearthstone Lore",
+      "tree": "Expedition",
+      "max_rank": 5,
+      "cost": "50s → 3g 28s",
+      "unlock": "None",
+      "desc": "+1% Hearthstone find chance."
+    },
+    {
+      "id": 26,
+      "name": "Head Start",
+      "tree": "Provisions",
+      "max_rank": 2,
+      "cost": "3g → 6g",
+      "unlock": "None",
+      "desc": "+1 starting level in runs, with its level-up choice."
+    },
+    {
+      "id": 27,
+      "name": "Lucky Draw",
+      "tree": "Provisions",
+      "max_rank": 2,
+      "cost": "4g → 8g",
+      "unlock": "None",
+      "desc": "Runs start with a random common Darkmoon Card (uncommon at rank 2)."
+    },
+    {
+      "id": 28,
+      "name": "Pack Mule",
+      "tree": "Expedition",
+      "max_rank": 1,
+      "cost": "250g",
+      "unlock": "Hearthstone Lore Rank 5; Clear Mythic 15",
+      "desc": "+1 Extraction Vault slot."
+    },
+    {
+      "id": 30,
+      "name": "Foresight",
+      "tree": "Provisions",
+      "max_rank": 1,
+      "cost": "40g",
+      "unlock": "None",
+      "desc": "Choose an extra Glyph at the start of every run."
+    },
+    {
+      "id": 31,
+      "name": "Restock",
+      "tree": "Prosperity",
+      "max_rank": 2,
+      "cost": "4g → 8g",
+      "unlock": "None",
+      "desc": "Zixil can restock 1 more time per visit."
+    },
+    {
+      "id": 40,
+      "name": "Might",
+      "tree": "Training",
+      "max_rank": 10,
+      "cost": "30s → 20g 62s",
+      "unlock": "None",
+      "desc": "+3% Power."
+    },
+    {
+      "id": 41,
+      "name": "Swiftness",
+      "tree": "Training",
+      "max_rank": 10,
+      "cost": "30s → 20g 62s",
+      "unlock": "None",
+      "desc": "+2.5% Haste."
+    },
+    {
+      "id": 42,
+      "name": "Precision",
+      "tree": "Training",
+      "max_rank": 10,
+      "cost": "30s → 20g 62s",
+      "unlock": "None",
+      "desc": "+1.2% critical strike chance."
+    },
+    {
+      "id": 43,
+      "name": "Fortitude",
+      "tree": "Training",
+      "max_rank": 10,
+      "cost": "25s → 17g 18s",
+      "unlock": "None",
+      "desc": "+4% maximum health."
+    },
+    {
+      "id": 44,
+      "name": "Toughness",
+      "tree": "Training",
+      "max_rank": 10,
+      "cost": "25s → 17g 18s",
+      "unlock": "None",
+      "desc": "+1.5 Armor."
+    },
+    {
+      "id": 45,
+      "name": "Agility",
+      "tree": "Training",
+      "max_rank": 10,
+      "cost": "25s → 17g 18s",
+      "unlock": "None",
+      "desc": "+0.8% dodge chance."
+    },
+    {
+      "id": 46,
+      "name": "Ruthlessness",
+      "tree": "Training",
+      "max_rank": 10,
+      "cost": "30s → 20g 62s",
+      "unlock": "None",
+      "desc": "+4% critical strike damage."
+    },
+    {
+      "id": 47,
+      "name": "Area",
+      "tree": "Training",
+      "max_rank": 10,
+      "cost": "30s → 20g 62s",
+      "unlock": "None",
+      "desc": "+2.5% Area."
+    }
+  ],
+  "talents": [
+    {
+      "id": 1,
+      "name": "Hardened Foes",
+      "tree": "Dark Fortune",
+      "max_rank": 1,
+      "cost": "8 Tickets",
+      "gold_bonus": 25,
+      "unlock": "None",
+      "desc": "Enemies have 50% more health. +25% gold."
+    },
+    {
+      "id": 2,
+      "name": "Brutal Foes",
+      "tree": "Dark Fortune",
+      "max_rank": 1,
+      "cost": "12 Tickets",
+      "gold_bonus": 25,
+      "unlock": "None",
+      "desc": "Enemies deal 50% more damage. +25% gold."
+    },
+    {
+      "id": 3,
+      "name": "Swarming",
+      "tree": "Dark Fortune",
+      "max_rank": 1,
+      "cost": "8 Tickets",
+      "gold_bonus": 20,
+      "unlock": "None",
+      "desc": "50% more enemies per wave. +20% gold."
+    },
+    {
+      "id": 4,
+      "name": "Champions",
+      "tree": "Dark Fortune",
+      "max_rank": 1,
+      "cost": "12 Tickets",
+      "gold_bonus": 15,
+      "unlock": "None",
+      "desc": "Twice as many elites. +15% gold."
+    },
+    {
+      "id": 5,
+      "name": "Second Thoughts",
+      "tree": "Fortune",
+      "max_rank": 3,
+      "cost": "8 → 24 Tickets",
+      "gold_bonus": 0,
+      "unlock": "None",
+      "desc": "+1 reroll per run."
+    },
+    {
+      "id": 6,
+      "name": "Banishment",
+      "tree": "Fortune",
+      "max_rank": 3,
+      "cost": "10 → 20 Tickets",
+      "gold_bonus": 0,
+      "unlock": "None",
+      "desc": "+1 banish per run. Banished choices don't return that run."
+    },
+    {
+      "id": 7,
+      "name": "Second Chance",
+      "tree": "Fortune",
+      "max_rank": 2,
+      "cost": "30 → 60 Tickets",
+      "gold_bonus": 0,
+      "unlock": "None",
+      "desc": "Once per run, fatal damage revives you at 50% health."
+    },
+    {
+      "id": 8,
+      "name": "Pocket Change",
+      "tree": "Fortune",
+      "max_rank": 5,
+      "cost": "2 → 6 Tickets",
+      "gold_bonus": 0,
+      "unlock": "None",
+      "desc": "Start runs with +25 Valor."
+    },
+    {
+      "id": 9,
+      "name": "Moving On",
+      "tree": "Fortune",
+      "max_rank": 3,
+      "cost": "8 → 24 Tickets",
+      "gold_bonus": 0,
+      "unlock": "None",
+      "desc": "+1 skip per run. Skipping pays a quarter of a chest's price in Valor."
+    },
+    {
+      "id": 10,
+      "name": "Passive Slot",
+      "tree": "Fortune",
+      "max_rank": 3,
+      "cost": "12 → 36 Tickets",
+      "gold_bonus": 0,
+      "unlock": "Rank 1: 15 quests; Rank 2: 35 quests; Rank 3: Clear Mythic 10",
+      "desc": "+1 passive slot in runs."
+    },
+    {
+      "id": 11,
+      "name": "Spell Slot",
+      "tree": "Fortune",
+      "max_rank": 2,
+      "cost": "20 → 40 Tickets",
+      "gold_bonus": 0,
+      "unlock": "Rank 1: 25 quests; Rank 2: Clear Mythic 5",
+      "desc": "+1 spell slot in runs."
+    },
+    {
+      "id": 12,
+      "name": "Second Sight",
+      "tree": "Fortune",
+      "max_rank": 1,
+      "cost": "30 Tickets",
+      "gold_bonus": 0,
+      "unlock": "None",
+      "desc": "Evolution offers let you pick any evolution of that spell."
+    },
+    {
+      "id": 13,
+      "name": "Mystic Insight",
+      "tree": "Fortune",
+      "max_rank": 3,
+      "cost": "6 → 18 Tickets",
+      "gold_bonus": 0,
+      "unlock": "None",
+      "desc": "+5% experience in runs."
+    },
+    {
+      "id": 14,
+      "name": "Premonition",
+      "tree": "Fortune",
+      "max_rank": 2,
+      "cost": "25 → 50 Tickets",
+      "gold_bonus": 0,
+      "unlock": "None",
+      "desc": "Evolutions can be offered 1 rank earlier."
+    },
+    {
+      "id": 15,
+      "name": "Cursed Ground",
+      "tree": "Dark Fortune",
+      "max_rank": 1,
+      "cost": "12 Tickets",
+      "gold_bonus": 20,
+      "unlock": "None",
+      "desc": "Take 50% less healing. +20% gold."
+    },
+    {
+      "id": 16,
+      "name": "Doom Clock",
+      "tree": "Dark Fortune",
+      "max_rank": 1,
+      "cost": "12 Tickets",
+      "gold_bonus": 15,
+      "unlock": "None",
+      "desc": "Each stage boss arrives 60 sec earlier. +15% gold."
+    },
+    {
+      "id": 17,
+      "name": "Empowered Elites",
+      "tree": "Dark Fortune",
+      "max_rank": 1,
+      "cost": "15 Tickets",
+      "gold_bonus": 20,
+      "unlock": "None",
+      "desc": "Elites have 1 additional affix. +20% gold."
+    },
+    {
+      "id": 18,
+      "name": "Stacked Deck",
+      "tree": "Spellbook / Deck (Ban Slots)",
+      "max_rank": 5,
+      "cost": "25 → 75 Tickets",
+      "gold_bonus": 0,
+      "unlock": "None",
+      "desc": "+1 Darkmoon Card ban slot."
+    },
+    {
+      "id": 19,
+      "name": "Sealed Glyphs",
+      "tree": "Spellbook / Deck (Ban Slots)",
+      "max_rank": 3,
+      "cost": "30 → 60 Tickets",
+      "gold_bonus": 0,
+      "unlock": "None",
+      "desc": "+1 Glyph ban slot."
+    },
+    {
+      "id": 20,
+      "name": "Might",
+      "tree": "Darkmoon Favors",
+      "max_rank": 30,
+      "cost": "15 → 160 Tickets",
+      "gold_bonus": 0,
+      "unlock": "None",
+      "desc": "+1% Power and +1% Max health."
+    },
+    {
+      "id": 21,
+      "name": "Insight",
+      "tree": "Darkmoon Favors",
+      "max_rank": 25,
+      "cost": "15 → 135 Tickets",
+      "gold_bonus": 0,
+      "unlock": "None",
+      "desc": "+2% experience in runs."
+    },
+    {
+      "id": 22,
+      "name": "Fortune",
+      "tree": "Darkmoon Favors",
+      "max_rank": 20,
+      "cost": "15 → 110 Tickets",
+      "gold_bonus": 0,
+      "unlock": "None",
+      "desc": "+3% gold and Scrap from runs."
+    },
+    {
+      "id": 23,
+      "name": "Rewritten Fate",
+      "tree": "Fortune",
+      "max_rank": 2,
+      "cost": "20 → 60 Tickets",
+      "gold_bonus": 0,
+      "unlock": "None",
+      "desc": "+1 Glyph reroll per run."
+    },
+    {
+      "id": 24,
+      "name": "Darkmoon Tabard",
+      "tree": "Darkmoon Favors",
+      "max_rank": 1,
+      "cost": "30 Tickets",
+      "gold_bonus": 0,
+      "unlock": "None",
+      "desc": "Unlocks the Darkmoon Tabard appearance."
+    }
+  ],
+  "mastery_nodes": [
+    {
+      "id": 10101,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Two-Handed Weapon Specialization",
+      "desc": "Arms spells deal 5% more damage."
+    },
+    {
+      "id": 10102,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Rend",
+      "desc": "Free. Rend is a starter spell."
+    },
+    {
+      "id": 10103,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Deflection",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 10104,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Serrated Blades",
+      "desc": "Your Bleed deals 12% more damage."
+    },
+    {
+      "id": 10105,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Improved Mortal Strike",
+      "desc": "Mortal Strike deals 1% more damage per Bleed stack on the target."
+    },
+    {
+      "id": 10106,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Blood Frenzy",
+      "desc": "Cleave applies Bleed to every enemy it hits. Can't be learned with Sudden Death."
+    },
+    {
+      "id": 10107,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Sudden Death",
+      "desc": "When Mortal Strike kills an enemy, its cooldown resets. Can't be learned with Blood Frenzy."
+    },
+    {
+      "id": 10108,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Impale",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 10109,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Sword Specialization",
+      "desc": "+3% critical strike chance."
+    },
+    {
+      "id": 10110,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Weapon Master",
+      "desc": "Every 3rd cast of each spell critically strikes every enemy it hits, and those critical strikes deal 25% more damage."
+    },
+    {
+      "id": 10111,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Tactical Mastery",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 10112,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Poleaxe Specialization",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 10113,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Improved Slam",
+      "desc": "Arms spells deal 4% more damage."
+    },
+    {
+      "id": 10114,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Mace Specialization",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 10121,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Improved Rend",
+      "desc": "Rend wounds 1 additional enemy."
+    },
+    {
+      "id": 10122,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Mortal Wounds",
+      "desc": "Mortal Strike applies 1 stack of Bleed to each enemy it hits."
+    },
+    {
+      "id": 10123,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Improved Deep Wounds",
+      "desc": "Deep Wounds applies 1 additional stack of Bleed."
+    },
+    {
+      "id": 10124,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Hemorrhaging Wounds",
+      "desc": "Deep Wounds can wound each enemy 50% more often."
+    },
+    {
+      "id": 10125,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Lethal Wounds",
+      "desc": "Your Bleed can critically strike for half the critical strike bonus."
+    },
+    {
+      "id": 10126,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Sweeping Strikes",
+      "desc": "Increases the radius of Mortal Strike by 2 yards."
+    },
+    {
+      "id": 10127,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Unrelenting Assault",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 10128,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Bloodsurge",
+      "desc": "Each Bleeding enemy that dies gives +1% Power for 8 sec, stacking up to 10 times."
+    },
+    {
+      "id": 10129,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Overpower",
+      "desc": "Mortal Strike deals double damage to enemies with 10 or more Bleed stacks."
+    },
+    {
+      "id": 10130,
+      "class": "Warrior",
+      "tree": "Arms",
+      "name": "Hamstring",
+      "desc": "Mortal Strike slows normal enemies by 30% for 2 sec."
+    },
+    {
+      "id": 10201,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Dual Wield Specialization",
+      "desc": "Fury spells deal 5% more damage."
+    },
+    {
+      "id": 10202,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Cleave",
+      "desc": "Free. Cleave is a starter spell."
+    },
+    {
+      "id": 10203,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Blood Craze",
+      "desc": "Regain 0.2% of your health every second."
+    },
+    {
+      "id": 10204,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Enrage",
+      "desc": "Enrage lasts 1 sec longer."
+    },
+    {
+      "id": 10205,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Flurry",
+      "desc": "Enrage grants 5% more Haste."
+    },
+    {
+      "id": 10206,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Death Wish",
+      "desc": "+15% damage while Enraged. Can't be learned with Improved Execute."
+    },
+    {
+      "id": 10207,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Improved Execute",
+      "desc": "Execute kills normal enemies below 25% health, up from 20%. Can't be learned with Death Wish."
+    },
+    {
+      "id": 10208,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Cruelty",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 10209,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Unbridled Wrath",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 10210,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Berserker",
+      "desc": "You are always Enraged. Enrage gives 50% more Haste, and talents that improve Enrage are 50% stronger. You take 15% more damage."
+    },
+    {
+      "id": 10211,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Commanding Presence",
+      "desc": "+4% Power."
+    },
+    {
+      "id": 10212,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Improved Berserker Rage",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 10213,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Improved Whirlwind",
+      "desc": "Fury spells deal 4% more damage."
+    },
+    {
+      "id": 10214,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Bloodcraze",
+      "desc": "Killing an enemy with Execute makes you Enraged."
+    },
+    {
+      "id": 10221,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Improved Cleave",
+      "desc": "Increases the radius of Cleave by 2 yards."
+    },
+    {
+      "id": 10222,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Frenzy",
+      "desc": "Enrage also grants 10% movement speed."
+    },
+    {
+      "id": 10223,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Precision",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 10224,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Improved Bloodthirst",
+      "desc": "Bloodthirst heals 0.2% more of your maximum health per enemy hit."
+    },
+    {
+      "id": 10225,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Fresh Meat",
+      "desc": "Bloodthirst always critically strikes enemies above 90% health."
+    },
+    {
+      "id": 10226,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Rampage",
+      "desc": "Whirlwind spins 3 times while you are Enraged."
+    },
+    {
+      "id": 10227,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Furious Strikes",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 10228,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Annihilator",
+      "desc": "Execute deals quadruple damage to elites and bosses below 20% health."
+    },
+    {
+      "id": 10229,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Storm of Swords",
+      "desc": "Whirlwind slows normal enemies by 30% for 2 sec."
+    },
+    {
+      "id": 10230,
+      "class": "Warrior",
+      "tree": "Fury",
+      "name": "Reckless Abandon",
+      "desc": "While Enraged, your critical strikes deal 20% more damage."
+    },
+    {
+      "id": 10301,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Shield Specialization",
+      "desc": "Protection spells deal 5% more damage."
+    },
+    {
+      "id": 10302,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Thunder Clap",
+      "desc": "Free. Thunder Clap is a starter spell."
+    },
+    {
+      "id": 10303,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Iron Will",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 10304,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Improved Shield Block",
+      "desc": "Shield Block grants 2% more of your maximum health as Shield."
+    },
+    {
+      "id": 10305,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Improved Shield Wall",
+      "desc": "Gain a Shield of 5% of your maximum health."
+    },
+    {
+      "id": 10306,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Improved Revenge",
+      "desc": "Revenge stuns normal enemies for 1 sec. Once per enemy every 6 sec. Can't be learned with Last Stand."
+    },
+    {
+      "id": 10307,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Last Stand",
+      "desc": "Once per stage, dropping below 20% health grants a Shield of 30% of your maximum health. Can't be learned with Improved Revenge."
+    },
+    {
+      "id": 10308,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Toughness",
+      "desc": "+5 Armor."
+    },
+    {
+      "id": 10309,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Anticipation",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 10310,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Juggernaut",
+      "desc": "Shield Block's Shield holds up to 100% of your maximum health instead of 50% and regenerates 10% of your maximum health per sec, even while you are hit. While your Shield is above half, you deal 20% more damage."
+    },
+    {
+      "id": 10311,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Improved Bloodrage",
+      "desc": "Regain 0.2% of your health every second."
+    },
+    {
+      "id": 10312,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Defiance",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 10313,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Improved Sunder Armor",
+      "desc": "Protection spells deal 4% more damage."
+    },
+    {
+      "id": 10314,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Thunder Ward",
+      "desc": "Each enemy Thunder Clap hits gives you a Shield of 1% of your maximum health, up to 5% per cast."
+    },
+    {
+      "id": 10321,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Thunderstruck",
+      "desc": "Increases the radius of Thunder Clap by 2 yards."
+    },
+    {
+      "id": 10322,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Shield Bash",
+      "desc": "Shield Slam stuns normal enemies for 1 sec. Once per enemy every 6 sec."
+    },
+    {
+      "id": 10323,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Gag Order",
+      "desc": "Increases the radius of Shield Slam by 2 yards."
+    },
+    {
+      "id": 10324,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Concussion Blow",
+      "desc": "Revenge slows normal enemies by 30% for 2 sec."
+    },
+    {
+      "id": 10325,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Improved Concussion Blow",
+      "desc": "Concussion Blow slows by 20% more."
+    },
+    {
+      "id": 10326,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Ignore Pain",
+      "desc": "Revenge heals you for 0.5% of your maximum health."
+    },
+    {
+      "id": 10327,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Vitality",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 10328,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Unbreakable",
+      "desc": "While your Shield holds at least 30% of your maximum health, you deal 10% more damage."
+    },
+    {
+      "id": 10329,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Thunderlord",
+      "desc": "Thunder Clap strikes twice."
+    },
+    {
+      "id": 10330,
+      "class": "Warrior",
+      "tree": "Protection",
+      "name": "Booming Voice",
+      "desc": "Thunder Clap heals you for 1% of your maximum health."
+    },
+    {
+      "id": 20101,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Healing Light",
+      "desc": "Holy spells deal 5% more damage."
+    },
+    {
+      "id": 20103,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Divine Intellect",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 20104,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Improved Light's Hammer",
+      "desc": "Reduces the cooldown of Light's Hammer by 8%."
+    },
+    {
+      "id": 20105,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Spiritual Focus",
+      "desc": "+5 Armor."
+    },
+    {
+      "id": 20106,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Divine Favor",
+      "desc": "Light's Hammer drops 1 additional hammer. Can't be learned with Holy Guidance."
+    },
+    {
+      "id": 20107,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Holy Guidance",
+      "desc": "Reduces the cooldown of Exorcism by 15%. Can't be learned with Divine Favor."
+    },
+    {
+      "id": 20108,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Sanctified Light",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 20109,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Purifying Power",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 20110,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Divine Illumination",
+      "desc": "Exorcism strikes 2 additional enemies, and critical strikes can reset its cooldown once every 0.5 sec."
+    },
+    {
+      "id": 20111,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Improved Lay on Hands",
+      "desc": "Regain 0.2% of your health every second."
+    },
+    {
+      "id": 20112,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Tower of Radiance",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 20113,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Holy Power",
+      "desc": "Holy spells deal 4% more damage."
+    },
+    {
+      "id": 20114,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Unyielding Faith",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 20121,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Crusader Strike",
+      "desc": "Free. Crusader Strike is a starter spell."
+    },
+    {
+      "id": 20122,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Crusader's Might",
+      "desc": "Increases the radius of Crusader Strike's splash by 2 yards."
+    },
+    {
+      "id": 20123,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Daybreak",
+      "desc": "Increases the radius of Light's Hammer's blasts by 10%."
+    },
+    {
+      "id": 20124,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Light's Grace",
+      "desc": "Light's Hammer heals you for 1% of your maximum health."
+    },
+    {
+      "id": 20125,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Denounce",
+      "desc": "Exorcism stuns normal enemies for 1 sec. Once per enemy every 6 sec."
+    },
+    {
+      "id": 20126,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Improved Denounce",
+      "desc": "Reduces the cooldown of Exorcism by 20%."
+    },
+    {
+      "id": 20127,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Glimmer of Light",
+      "desc": "Enemies struck by Light's Hammer take 8% more damage from you for 4 sec."
+    },
+    {
+      "id": 20128,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Awakening",
+      "desc": "Each Exorcism reduces the cooldown of Light's Hammer by 1 sec."
+    },
+    {
+      "id": 20129,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Divine Purpose",
+      "desc": "Light's Hammer has a 20% chance to reset its cooldown when cast."
+    },
+    {
+      "id": 20130,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Blinding Light",
+      "desc": "Light's Hammer slows normal enemies by 30% for 2 sec."
+    },
+    {
+      "id": 20131,
+      "class": "Paladin",
+      "tree": "Holy",
+      "name": "Avenging Wrath",
+      "desc": "Each Holy spell gives +1% Haste for 6 sec, stacking up to 5 times."
+    },
+    {
+      "id": 20201,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Redoubt",
+      "desc": "Protection spells deal 5% more damage."
+    },
+    {
+      "id": 20202,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Consecration",
+      "desc": "Free. Consecration is a starter spell."
+    },
+    {
+      "id": 20203,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Toughness",
+      "desc": "+5 Armor."
+    },
+    {
+      "id": 20204,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Improved Retribution Aura",
+      "desc": "Retribution Aura deals 8% more damage."
+    },
+    {
+      "id": 20205,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Improved Hammer of Justice",
+      "desc": "Reduces the cooldown of Hammer of Justice by 8%."
+    },
+    {
+      "id": 20206,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Improved Divine Shield",
+      "desc": "Reduces the cooldown of Divine Shield by 15%. Can't be learned with Blessing of Sanctuary."
+    },
+    {
+      "id": 20207,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Blessing of Sanctuary",
+      "desc": "Once per stage, dropping below 20% health grants a Shield of 30% of your maximum health. Can't be learned with Improved Divine Shield."
+    },
+    {
+      "id": 20208,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Anticipation",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 20209,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Sacred Duty",
+      "desc": "+5% Area."
+    },
+    {
+      "id": 20210,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Guardian of the Light",
+      "desc": "While you stand in your Consecration, you take 20% less damage and deal 20% more damage."
+    },
+    {
+      "id": 20211,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Consecrated Wrath",
+      "desc": "Enemies standing in your Consecration take your Retribution Aura's damage every second, at half strength."
+    },
+    {
+      "id": 20212,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Reckoning",
+      "desc": "Gain a Shield of 5% of your maximum health."
+    },
+    {
+      "id": 20213,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Improved Righteous Fury",
+      "desc": "Protection spells deal 4% more damage."
+    },
+    {
+      "id": 20214,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Guardian's Favor",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 20221,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Improved Consecration",
+      "desc": "Increases the radius of Consecration by 2 yards."
+    },
+    {
+      "id": 20222,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Judgements of the Just",
+      "desc": "Retribution Aura slows normal enemies that strike you by 20% for 2 sec."
+    },
+    {
+      "id": 20223,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Combat Expertise",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 20224,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Consecrated Ground",
+      "desc": "Consecration slows normal enemies on it by 20%."
+    },
+    {
+      "id": 20225,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Improved Consecrated Ground",
+      "desc": "Consecrated Ground slows by 10% more."
+    },
+    {
+      "id": 20226,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Righteous Protector",
+      "desc": "Each Hammer of Justice reduces the cooldown of Divine Shield by 1 sec."
+    },
+    {
+      "id": 20227,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Divine Strength",
+      "desc": "+4% Power."
+    },
+    {
+      "id": 20228,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Bulwark of Righteous Fury",
+      "desc": "Each enemy within 10 yards gives you +1% Power, up to 10%."
+    },
+    {
+      "id": 20229,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Grand Crusader",
+      "desc": "Hammer of Justice strikes 2 additional enemies."
+    },
+    {
+      "id": 20230,
+      "class": "Paladin",
+      "tree": "Protection",
+      "name": "Fist of Justice",
+      "desc": "Reduces the cooldown of Hammer of Justice by 20%."
+    },
+    {
+      "id": 20301,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Conviction",
+      "desc": "Retribution spells deal 5% more damage."
+    },
+    {
+      "id": 20302,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Divine Storm",
+      "desc": "Free. Divine Storm is a starter spell."
+    },
+    {
+      "id": 20303,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Vengeance",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 20305,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Improved Judgement",
+      "desc": "Reduces the cooldown of Judgement by 8%."
+    },
+    {
+      "id": 20306,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Improved Seal of Command",
+      "desc": "Seal of Command deals 15% more damage. Can't be learned with Crusade."
+    },
+    {
+      "id": 20307,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Crusade",
+      "desc": "Crusader Strike strikes 1 additional enemy. Can't be learned with Improved Seal of Command."
+    },
+    {
+      "id": 20308,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Fanaticism",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 20309,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Swift Retribution",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 20310,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Templar's Verdict",
+      "desc": "Every 4th Crusader Strike is a Templar's Verdict, dealing triple damage to every enemy within 5 yards of the target."
+    },
+    {
+      "id": 20311,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Benediction",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 20312,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Improved Blessing of Might",
+      "desc": "+4% Power."
+    },
+    {
+      "id": 20313,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Improved Seal of the Crusader",
+      "desc": "Retribution spells deal 4% more damage."
+    },
+    {
+      "id": 20321,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Improved Divine Storm",
+      "desc": "Increases the radius of Divine Storm by 2 yards."
+    },
+    {
+      "id": 20322,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Seals of the Pure",
+      "desc": "Seal of Righteousness deals 5% more damage."
+    },
+    {
+      "id": 20323,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Improved Seal of Righteousness",
+      "desc": "Seal of Righteousness deals 10% more damage."
+    },
+    {
+      "id": 20324,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Pursuit of Justice",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 20325,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Righteous Verdict",
+      "desc": "Judgement critical strikes reset the cooldown of Avenger's Shield."
+    },
+    {
+      "id": 20326,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Final Reckoning",
+      "desc": "Righteous Verdict also triggers on Divine Storm critical strikes."
+    },
+    {
+      "id": 20327,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Righteous Command",
+      "desc": "Judgement critical strikes set off Seal of Command's burst on their target."
+    },
+    {
+      "id": 20328,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Empyrean Power",
+      "desc": "Each Seal of Command hit has a 20% chance to reset the cooldown of Divine Storm."
+    },
+    {
+      "id": 20329,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Heart of the Crusader",
+      "desc": "Regain 0.2% of your health every second."
+    },
+    {
+      "id": 20330,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Zealotry",
+      "desc": "Each Retribution spell gives +1% Haste for 6 sec, stacking up to 10 times."
+    },
+    {
+      "id": 20331,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Execution Sentence",
+      "desc": "Judgement strikes 2 additional enemies."
+    },
+    {
+      "id": 20332,
+      "class": "Paladin",
+      "tree": "Retribution",
+      "name": "Hand of Hindrance",
+      "desc": "Judgement slows normal enemies it hits by 50% for 2 sec."
+    },
+    {
+      "id": 30101,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Unleashed Fury",
+      "desc": "Call Pet and Pack Leader deal 5% more damage."
+    },
+    {
+      "id": 30102,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Call Pet",
+      "desc": "Free. Call Pet is a starter spell."
+    },
+    {
+      "id": 30103,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Endurance Training",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 30104,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Frenzy",
+      "desc": "Call Pet summons 1 additional beast."
+    },
+    {
+      "id": 30105,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Bestial Discipline",
+      "desc": "Your pets deal 5% more damage while Pack Leader is out."
+    },
+    {
+      "id": 30106,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Spirit Bond",
+      "desc": "Pack Leader's howls heal you for 3% of your maximum health. Can't be learned with The Beast Within."
+    },
+    {
+      "id": 30107,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "The Beast Within",
+      "desc": "+15% damage while Pack Leader's howl has your pets frenzied. Can't be learned with Spirit Bond."
+    },
+    {
+      "id": 30108,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Ferocity",
+      "desc": "+3% pet critical strike chance."
+    },
+    {
+      "id": 30109,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Pathfinding",
+      "desc": "+4% movement speed."
+    },
+    {
+      "id": 30110,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Bestial Wrath",
+      "desc": "Your pets are always frenzied: +50% damage, and their attacks hit every enemy in front of them. Pack Leader's howl makes them deal 25% more. Your other spells deal 25% less damage."
+    },
+    {
+      "id": 30111,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Thick Hide",
+      "desc": "+5 Armor."
+    },
+    {
+      "id": 30112,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Improved Aspect of the Hawk",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 30113,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Improved Mend Pet",
+      "desc": "Beast Mastery spells deal 4% more damage."
+    },
+    {
+      "id": 30114,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Savage Bite",
+      "desc": "Your Bleed can critically strike for half the critical strike bonus."
+    },
+    {
+      "id": 30121,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Pack Tactics",
+      "desc": "Your cat's Claw applies 1 additional stack of Bleed."
+    },
+    {
+      "id": 30122,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Kindred Spirits",
+      "desc": "Bestial Discipline works at half strength without Pack Leader."
+    },
+    {
+      "id": 30123,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Animal Handler",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 30124,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Intimidation",
+      "desc": "Your cat's Claw stuns normal enemies for 1 sec. Once per enemy every 6 sec."
+    },
+    {
+      "id": 30125,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Improved Intimidation",
+      "desc": "Your cat uses Claw 25% more often."
+    },
+    {
+      "id": 30126,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Beast Cleave",
+      "desc": "Your cat's Claw also hits enemies within 3 yards of its target."
+    },
+    {
+      "id": 30127,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Survival Instincts",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 30128,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Dire Beast",
+      "desc": "Call Pet summons 1 additional beast."
+    },
+    {
+      "id": 30129,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Intimidating Roar",
+      "desc": "Pack Leader's howl slows normal enemies within 10 yards by 30% for 2 sec."
+    },
+    {
+      "id": 30130,
+      "class": "Hunter",
+      "tree": "Beast Mastery",
+      "name": "Pack Hunter",
+      "desc": "Each of your living pets gives you +2% Power."
+    },
+    {
+      "id": 30201,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Ranged Weapon Specialization",
+      "desc": "Marksmanship spells deal 5% more damage."
+    },
+    {
+      "id": 30202,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Multi-Shot",
+      "desc": "Free. Multi-Shot is a starter spell."
+    },
+    {
+      "id": 30203,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Hawk Eye",
+      "desc": "+10% pickup range."
+    },
+    {
+      "id": 30204,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Improved Hunter's Mark",
+      "desc": "Marked enemies take 2% more damage."
+    },
+    {
+      "id": 30205,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Barrage",
+      "desc": "Volley deals 2% more damage per different debuff on the target."
+    },
+    {
+      "id": 30206,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Improved Arcane Shot",
+      "desc": "Arcane Shot slows normal enemies by 30% for 2 sec. Can't be learned with Improved Aimed Shot."
+    },
+    {
+      "id": 30207,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Improved Aimed Shot",
+      "desc": "Aimed Shot marks every enemy it passes through. Can't be learned with Improved Arcane Shot."
+    },
+    {
+      "id": 30208,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Lethal Shots",
+      "desc": "+3% critical strike chance against Marked enemies."
+    },
+    {
+      "id": 30209,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Mortal Shots",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 30210,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Trueshot",
+      "desc": "Your shots Mark every enemy they hit and target Marked enemies first. Marked enemies take 30% more damage from you."
+    },
+    {
+      "id": 30211,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Efficiency",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 30213,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Scatter Shot",
+      "desc": "Marksmanship spells deal 4% more damage."
+    },
+    {
+      "id": 30214,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Hunt the Pack",
+      "desc": "When a Marked enemy dies, Hunter's Mark moves to the nearest unmarked enemy within 20 yards."
+    },
+    {
+      "id": 30221,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Improved Multi-Shot",
+      "desc": "Multi-Shot fires 1 additional arrow."
+    },
+    {
+      "id": 30222,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Careful Aim",
+      "desc": "+4% Power."
+    },
+    {
+      "id": 30223,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Improved Barrage",
+      "desc": "Volley lasts 1 sec longer."
+    },
+    {
+      "id": 30224,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Rapid Killing",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 30225,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Marked for Death",
+      "desc": "Hunter's Mark lasts 4 sec longer."
+    },
+    {
+      "id": 30226,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Improved Marked for Death",
+      "desc": "Increases the radius of Hunter's Mark by 4 yards."
+    },
+    {
+      "id": 30227,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Chimera Shot",
+      "desc": "Arcane Shot applies Hunter's Mark."
+    },
+    {
+      "id": 30228,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Master Marksman",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 30229,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Rapid Fire",
+      "desc": "Each Hunter's Mark gives you +15% Haste for 5 sec."
+    },
+    {
+      "id": 30230,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Kill Shot",
+      "desc": "Aimed Shot kills normal enemies below 15% health."
+    },
+    {
+      "id": 30231,
+      "class": "Hunter",
+      "tree": "Marksmanship",
+      "name": "Binding Shot",
+      "desc": "Aimed Shot stuns normal enemies it hits for 1 sec."
+    },
+    {
+      "id": 30301,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Killer Instinct",
+      "desc": "Survival spells deal 5% more damage."
+    },
+    {
+      "id": 30302,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Serpent Sting",
+      "desc": "Free. Serpent Sting is a starter spell."
+    },
+    {
+      "id": 30303,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Survivalist",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 30304,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Noxious Stings",
+      "desc": "Your Poison deals 10% more damage."
+    },
+    {
+      "id": 30305,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Clever Traps",
+      "desc": "Explosive Trap fire and Viper Trap poison clouds last 15% longer."
+    },
+    {
+      "id": 30306,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Entrapment",
+      "desc": "Viper Trap's vipers freeze the normal enemies they reach. Once per enemy every 6 sec. Can't be learned with Counterattack."
+    },
+    {
+      "id": 30307,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Counterattack",
+      "desc": "When an enemy hits you, you drop an Explosive Trap at your feet. Once every 5 sec. Can't be learned with Entrapment."
+    },
+    {
+      "id": 30308,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Surefooted",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 30309,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Lightning Reflexes",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 30310,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Trapmaster",
+      "desc": "Each dash leaves one of each of your traps behind, already armed. Reduces the cooldown of your dash by 30%."
+    },
+    {
+      "id": 30311,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Deterrence",
+      "desc": "+5 Armor."
+    },
+    {
+      "id": 30313,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Savage Strikes",
+      "desc": "Survival spells deal 4% more damage."
+    },
+    {
+      "id": 30321,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Improved Serpent Sting",
+      "desc": "Serpent Sting stings 1 additional enemy."
+    },
+    {
+      "id": 30322,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Trap Mastery",
+      "desc": "Increases the radius of Viper Trap's poison clouds by 30%."
+    },
+    {
+      "id": 30323,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Survival Tactics",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 30324,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Monster Slaying",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 30325,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Viper Venom",
+      "desc": "Serpent Sting's Poison slows normal enemies by 20% for 2 sec."
+    },
+    {
+      "id": 30326,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Improved Viper Venom",
+      "desc": "Viper Venom slows by 10% more."
+    },
+    {
+      "id": 30327,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Lethal Venom",
+      "desc": "Your Poison can critically strike for half the critical strike bonus."
+    },
+    {
+      "id": 30328,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Wildfire Bomb",
+      "desc": "Increases the radius of Explosive Trap's explosion by 30%."
+    },
+    {
+      "id": 30329,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Resourcefulness",
+      "desc": "Regain 0.2% of your health every second."
+    },
+    {
+      "id": 30330,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Toxic Shrapnel",
+      "desc": "Explosive Trap applies 2 additional stacks of Burning."
+    },
+    {
+      "id": 30331,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Lingering Venom",
+      "desc": "Viper Trap's poison clouds last 3 sec longer."
+    },
+    {
+      "id": 30332,
+      "class": "Hunter",
+      "tree": "Survival",
+      "name": "Mongoose Fury",
+      "desc": "Each Poisoned enemy within 10 yards gives you +1% Haste, up to 10%."
+    },
+    {
+      "id": 40101,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Malice",
+      "desc": "Assassination spells deal 5% more damage."
+    },
+    {
+      "id": 40102,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Improved Mutilate",
+      "desc": "Each Mutilate stab applies 2 stacks of Poison."
+    },
+    {
+      "id": 40103,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Vile Poisons",
+      "desc": "Your Poison deals 10% more damage."
+    },
+    {
+      "id": 40104,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Improved Fan of Knives",
+      "desc": "Increases the radius of Fan of Knives by 2 yards."
+    },
+    {
+      "id": 40105,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Improved Envenom",
+      "desc": "Envenom's window lasts 0.5 sec longer."
+    },
+    {
+      "id": 40106,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Improved Poisons",
+      "desc": "When a Poisoned enemy dies, its Poison spreads to 1 additional nearby enemy. Can't be learned with Seal Fate."
+    },
+    {
+      "id": 40107,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Seal Fate",
+      "desc": "Mutilate stabs 1 additional enemy. Can't be learned with Improved Poisons."
+    },
+    {
+      "id": 40108,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Lethality",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 40109,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Murder",
+      "desc": "+2% critical strike chance against Poisoned enemies."
+    },
+    {
+      "id": 40110,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Master Poisoner",
+      "desc": "Your abilities apply 1 additional stack of Poison per hit, even without Deadly Poison."
+    },
+    {
+      "id": 40111,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Remorseless Attacks",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 40112,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Ruthlessness",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 40113,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Improved Kidney Shot",
+      "desc": "Assassination spells deal 4% more damage."
+    },
+    {
+      "id": 40114,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Lethality",
+      "desc": "Your Poison can critically strike for half the critical strike bonus."
+    },
+    {
+      "id": 40121,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Mutilate",
+      "desc": "Free. Mutilate is a starter spell."
+    },
+    {
+      "id": 40122,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Deadened Nerves",
+      "desc": "+5 Armor."
+    },
+    {
+      "id": 40123,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Quick Recovery",
+      "desc": "Regain 0.2% of your health every second."
+    },
+    {
+      "id": 40124,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Venomous Wounds",
+      "desc": "During Envenom's window, your hits apply 3 additional stacks of Poison instead of 2."
+    },
+    {
+      "id": 40125,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Blade Twisting",
+      "desc": "Fan of Knives slows normal enemies by 30% for 2 sec."
+    },
+    {
+      "id": 40126,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Venom Rush",
+      "desc": "Each Poisoned enemy that dies reduces the cooldown of Envenom by 0.5 sec."
+    },
+    {
+      "id": 40127,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Fleet Footed",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 40128,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Deathmark",
+      "desc": "Envenom strikes each target twice."
+    },
+    {
+      "id": 40129,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Numbing Poison",
+      "desc": "Mutilate slows normal enemies by 30% for 2 sec."
+    },
+    {
+      "id": 40130,
+      "class": "Rogue",
+      "tree": "Assassination",
+      "name": "Vendetta",
+      "desc": "Your hits deal 1% more damage per Poison stack on the target, up to 15%."
+    },
+    {
+      "id": 40201,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Weapon Expertise",
+      "desc": "Combat spells deal 5% more damage."
+    },
+    {
+      "id": 40202,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Improved Sinister Strike",
+      "desc": "Sinister Strike deals 10% more damage."
+    },
+    {
+      "id": 40203,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Lightning Reflexes",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 40204,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Improved Blade Flurry",
+      "desc": "Reduces the cooldown of Blade Flurry by 8%."
+    },
+    {
+      "id": 40205,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Improved Eviscerate",
+      "desc": "Reduces the cooldown of Eviscerate by 8%."
+    },
+    {
+      "id": 40206,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Improved Killing Spree",
+      "desc": "Reduces the cooldown of Killing Spree by 15%. Can't be learned with Dual Wield Specialization."
+    },
+    {
+      "id": 40207,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Dual Wield Specialization",
+      "desc": "Sinister Strike stabs 1 additional enemy. Can't be learned with Improved Killing Spree."
+    },
+    {
+      "id": 40208,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Aggression",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 40209,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Dagger Specialization",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 40210,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Blade Dancer",
+      "desc": "Your single-target hits also strike 1 additional enemy within 8 yards for 60% damage, even without Blade Flurry."
+    },
+    {
+      "id": 40211,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Ruthless Spree",
+      "desc": "Killing Spree's strikes always critically strike."
+    },
+    {
+      "id": 40212,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Precision",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 40213,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Ambidexterity",
+      "desc": "Combat spells deal 4% more damage."
+    },
+    {
+      "id": 40214,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Endurance",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 40221,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Sinister Strike",
+      "desc": "Free. Sinister Strike is a starter spell."
+    },
+    {
+      "id": 40222,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Savage Combat",
+      "desc": "Eviscerate strikes 1 additional enemy."
+    },
+    {
+      "id": 40223,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Combat Potency",
+      "desc": "+4% Power."
+    },
+    {
+      "id": 40224,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Restless Blades",
+      "desc": "Each Eviscerate reduces the cooldown of Killing Spree by 1 sec."
+    },
+    {
+      "id": 40225,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Adrenaline Rush",
+      "desc": "Restless Blades also reduces the cooldown of Blade Flurry by 1 sec."
+    },
+    {
+      "id": 40226,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Keep It Rolling",
+      "desc": "Blade Flurry lasts 2 sec longer."
+    },
+    {
+      "id": 40227,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Hack and Slash",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 40228,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Slice and Dice",
+      "desc": "Each Eviscerate gives you +15% Haste for 5 sec."
+    },
+    {
+      "id": 40229,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Dreadblades",
+      "desc": "Sinister Strike has a 20% chance to stab twice."
+    },
+    {
+      "id": 40230,
+      "class": "Rogue",
+      "tree": "Combat",
+      "name": "Gouge",
+      "desc": "Sinister Strike stuns normal enemies for 1 sec. Once per enemy every 6 sec."
+    },
+    {
+      "id": 40301,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Opportunity",
+      "desc": "Subtlety spells deal 5% more damage."
+    },
+    {
+      "id": 40302,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Improved Shuriken Toss",
+      "desc": "Shuriken Toss throws 1 additional shuriken."
+    },
+    {
+      "id": 40303,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Master of Deception",
+      "desc": "+5 Armor."
+    },
+    {
+      "id": 40304,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Improved Ambush",
+      "desc": "Ambush deals 5% more damage."
+    },
+    {
+      "id": 40305,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Initiative",
+      "desc": "Your hits deal 5% more damage to enemies above 80% health."
+    },
+    {
+      "id": 40306,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Elusiveness",
+      "desc": "Reduces the cooldown of Evasion by 15%. Can't be learned with Cheat Death."
+    },
+    {
+      "id": 40307,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Cheat Death",
+      "desc": "Once per stage, dropping below 20% health grants a Shield of 30% of your maximum health. Can't be learned with Elusiveness."
+    },
+    {
+      "id": 40308,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Setup",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 40309,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Heightened Senses",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 40310,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Master of Subtlety",
+      "desc": "Ambush also hits every enemy within 8 yards of the target for half damage."
+    },
+    {
+      "id": 40311,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Camouflage",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 40312,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Dirty Tricks",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 40313,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Improved Sap",
+      "desc": "Subtlety spells deal 4% more damage."
+    },
+    {
+      "id": 40314,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Hemorrhage",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 40321,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Shuriken Toss",
+      "desc": "Free. Shuriken Toss is a starter spell."
+    },
+    {
+      "id": 40322,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Premeditation",
+      "desc": "Your first hit on an elite or boss sets off 2 Ambush strikes."
+    },
+    {
+      "id": 40323,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Shadow Techniques",
+      "desc": "Shadow Dance lasts 1 sec longer."
+    },
+    {
+      "id": 40324,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Deepening Shadows",
+      "desc": "Each kill during Shadow Dance reduces its cooldown by 1 sec."
+    },
+    {
+      "id": 40325,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Shadow Strikes",
+      "desc": "Shuriken Toss critical strikes set off Ambush on their target. Once per enemy every 6 sec."
+    },
+    {
+      "id": 40326,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Master of Shadows",
+      "desc": "Each dodge sets off Ambush on the attacker."
+    },
+    {
+      "id": 40327,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Dark Shadows",
+      "desc": "+4% Power."
+    },
+    {
+      "id": 40328,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Danse Macabre",
+      "desc": "Each Ambush gives +1% Power for 8 sec, stacking up to 10 times."
+    },
+    {
+      "id": 40329,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Secret Technique",
+      "desc": "Shadow Dance sets off Ambush on every enemy within 8 yards."
+    },
+    {
+      "id": 40330,
+      "class": "Rogue",
+      "tree": "Subtlety",
+      "name": "Blind",
+      "desc": "Shuriken Toss stuns normal enemies for 1 sec. Once per enemy every 6 sec."
+    },
+    {
+      "id": 50101,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Force of Will",
+      "desc": "Discipline spells deal 5% more damage."
+    },
+    {
+      "id": 50102,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Castigation",
+      "desc": "Penance fires 1 additional bolt."
+    },
+    {
+      "id": 50103,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Improved Power Word: Fortitude",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 50104,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Mental Strength",
+      "desc": "+5 Armor."
+    },
+    {
+      "id": 50106,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Martyrdom",
+      "desc": "Once per stage, dropping below 20% health grants a Shield of 30% of your maximum health. Can't be learned with Inner Focus."
+    },
+    {
+      "id": 50107,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Inner Focus",
+      "desc": "Each enemy Penance kills reduces its cooldown by 0.5 sec. Can't be learned with Martyrdom."
+    },
+    {
+      "id": 50108,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Mental Agility",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 50109,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Improved Shackle",
+      "desc": "Shackle deals 20% more damage."
+    },
+    {
+      "id": 50110,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Pain Suppression",
+      "desc": "While you have a Shield, you take 20% less damage and deal 20% more damage."
+    },
+    {
+      "id": 50111,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Unbreakable Will",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 50112,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Improved Power Word: Shield",
+      "desc": "Reduces the cooldown of Power Word: Shield by 8%."
+    },
+    {
+      "id": 50113,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Improved Inner Fire",
+      "desc": "Discipline spells deal 4% more damage."
+    },
+    {
+      "id": 50114,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Silent Resolve",
+      "desc": "+4% Power."
+    },
+    {
+      "id": 50121,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Penance",
+      "desc": "Free. Penance is a starter spell."
+    },
+    {
+      "id": 50122,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Twin Disciplines",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 50123,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Dominant Mind",
+      "desc": "Reduces the cooldown of Shackle by 8%."
+    },
+    {
+      "id": 50124,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Sheer Terror",
+      "desc": "Psychic Scream's fear lasts 1 sec longer."
+    },
+    {
+      "id": 50125,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Psychic Voice",
+      "desc": "Increases the radius of Psychic Scream by 2 yards."
+    },
+    {
+      "id": 50126,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Penitent Ward",
+      "desc": "Penance critical strikes give you a Shield of 1% of your maximum health."
+    },
+    {
+      "id": 50127,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Borrowed Time",
+      "desc": "After each Power Word: Shield, +15% Haste for 4 sec."
+    },
+    {
+      "id": 50128,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Focused Will",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 50129,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Schism",
+      "desc": "Enemies hit by Penance take 15% more damage from you for 6 sec."
+    },
+    {
+      "id": 50130,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Shining Force",
+      "desc": "Power Word: Shield stuns normal enemies within 6 yards for 1 sec. Once per enemy every 6 sec."
+    },
+    {
+      "id": 50131,
+      "class": "Priest",
+      "tree": "Discipline",
+      "name": "Power Infusion",
+      "desc": "While you have a Shield, you deal 10% more damage."
+    },
+    {
+      "id": 50201,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Holy Specialization",
+      "desc": "Holy spells deal 5% more damage."
+    },
+    {
+      "id": 50202,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Improved Smite",
+      "desc": "Smite strikes 1 additional enemy."
+    },
+    {
+      "id": 50203,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Spiritual Guidance",
+      "desc": "+6% Area."
+    },
+    {
+      "id": 50204,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Holy Reach",
+      "desc": "Increases the radius of Halo by 6%."
+    },
+    {
+      "id": 50205,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Healing Focus",
+      "desc": "Regain 0.2% of your health every second."
+    },
+    {
+      "id": 50206,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Surge of Light",
+      "desc": "When Smite kills an enemy, its cooldown resets. Can't be learned with Improved Holy Word."
+    },
+    {
+      "id": 50207,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Improved Holy Word",
+      "desc": "When Holy Word: Chastise kills an enemy, its cooldown resets. Can't be learned with Surge of Light."
+    },
+    {
+      "id": 50208,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Spiritual Healing",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 50209,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Divine Fury",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 50210,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Archangel",
+      "desc": "Renew smites while you are above 80% health, not only at full. Smite and Halo reduce the cooldown of Holy Word: Chastise by 2 sec."
+    },
+    {
+      "id": 50211,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Improved Healing",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 50221,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Smite",
+      "desc": "Free. Smite is a starter spell."
+    },
+    {
+      "id": 50222,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Light of the Naaru",
+      "desc": "Renew's smites reduce the cooldown of Holy Word: Chastise by 0.3 sec."
+    },
+    {
+      "id": 50223,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Benediction",
+      "desc": "Light of the Naaru also counts Renew's heals."
+    },
+    {
+      "id": 50224,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Holy Concentration",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 50225,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Empowered Healing",
+      "desc": "Holy spells deal 4% more damage."
+    },
+    {
+      "id": 50226,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Censure",
+      "desc": "Holy Word: Chastise stuns normal enemies it hits for 1 sec. Once per enemy every 6 sec."
+    },
+    {
+      "id": 50227,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Improved Censure",
+      "desc": "Holy Word: Chastise strikes 2 additional enemies."
+    },
+    {
+      "id": 50228,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Renewed Hope",
+      "desc": "Renew's overhealing becomes a Shield, up to 5% of your maximum health."
+    },
+    {
+      "id": 50229,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Answered Prayers",
+      "desc": "Every 8th Smite resets the cooldown of Halo."
+    },
+    {
+      "id": 50230,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Blessed Resilience",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 50231,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Divine Providence",
+      "desc": "While you are at full health, you deal 10% more damage."
+    },
+    {
+      "id": 50232,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Empyreal Blaze",
+      "desc": "Reduces the cooldown of Holy Word: Chastise by 25%."
+    },
+    {
+      "id": 50233,
+      "class": "Priest",
+      "tree": "Holy",
+      "name": "Dispersing Light",
+      "desc": "Halo slows normal enemies by 30% for 2 sec."
+    },
+    {
+      "id": 50301,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Shadow Focus",
+      "desc": "Shadow spells deal 5% more damage."
+    },
+    {
+      "id": 50302,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Improved Shadow Word: Pain",
+      "desc": "Shadow Word: Pain afflicts 1 additional enemy."
+    },
+    {
+      "id": 50303,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Spirit Tap",
+      "desc": "Regain 0.2% of your health every second."
+    },
+    {
+      "id": 50304,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Darkness",
+      "desc": "Your Decay deals 12% more damage."
+    },
+    {
+      "id": 50305,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Improved Mind Blast",
+      "desc": "Increases the radius of Mind Blast's shatter by 2 yards."
+    },
+    {
+      "id": 50306,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Shadow Weaving",
+      "desc": "When an enemy hits you, you cast Mind Blast. Once every 6 sec. Can't be learned with Blackout."
+    },
+    {
+      "id": 50307,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Blackout",
+      "desc": "Mind Flay stuns normal enemies for 1 sec. Once per enemy every 6 sec. Can't be learned with Shadow Weaving."
+    },
+    {
+      "id": 50308,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Contagion",
+      "desc": "When a decaying enemy dies, its Decay spreads to 1 additional nearby enemy."
+    },
+    {
+      "id": 50310,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Shadowform",
+      "desc": "Your Decay deals 30% more damage, and your spells apply 1 additional stack of Decay."
+    },
+    {
+      "id": 50311,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Shadow Reach",
+      "desc": "+6% Area."
+    },
+    {
+      "id": 50313,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Shadow Affinity",
+      "desc": "Shadow spells deal 4% more damage."
+    },
+    {
+      "id": 50321,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Shadow Word: Pain",
+      "desc": "Free. Shadow Word: Pain is a starter spell."
+    },
+    {
+      "id": 50322,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Twisted Faith",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 50323,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Pain and Suffering",
+      "desc": "Your Decay lasts 2 sec longer."
+    },
+    {
+      "id": 50324,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Focused Mind",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 50325,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Veiled Shadows",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 50326,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Mind Melt",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 50327,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Psychic Link",
+      "desc": "Mind Blast copies up to 15 stacks of Decay instead of 10."
+    },
+    {
+      "id": 50328,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Twisted Faith",
+      "desc": "Your Decay can critically strike for half the critical strike bonus."
+    },
+    {
+      "id": 50329,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Surge of Darkness",
+      "desc": "When Mind Flay kills its target, the cooldown of Mind Blast resets."
+    },
+    {
+      "id": 50330,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Improved Fade",
+      "desc": "+5 Armor."
+    },
+    {
+      "id": 50331,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Ancient Madness",
+      "desc": "Each decaying enemy within 20 yards gives you +1% Power, up to 10%."
+    },
+    {
+      "id": 50332,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Dark Ascension",
+      "desc": "Shadow Word: Pain applies 2 additional stacks of Decay."
+    },
+    {
+      "id": 50333,
+      "class": "Priest",
+      "tree": "Shadow",
+      "name": "Mind Bomb",
+      "desc": "Mind Blast stuns normal enemies it hits for 1 sec. Once per enemy every 6 sec."
+    },
+    {
+      "id": 70101,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Concussion",
+      "desc": "Elemental spells deal 5% more damage."
+    },
+    {
+      "id": 70102,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Elemental Warding",
+      "desc": "+5 Armor."
+    },
+    {
+      "id": 70103,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Reverberation",
+      "desc": "+6% Area."
+    },
+    {
+      "id": 70104,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Call of Thunder",
+      "desc": "Static discharges deal 12% more damage."
+    },
+    {
+      "id": 70105,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Lightning Mastery",
+      "desc": "Chain Lightning strikes 1 additional enemy."
+    },
+    {
+      "id": 70106,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Improved Earth Shock",
+      "desc": "Earth Shock stuns normal enemies for 1 sec. Once per enemy every 6 sec. Can't be learned with Elemental Focus."
+    },
+    {
+      "id": 70107,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Elemental Focus",
+      "desc": "When Lightning Bolt kills an enemy, its cooldown resets. Can't be learned with Improved Earth Shock."
+    },
+    {
+      "id": 70108,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Elemental Fury",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 70110,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Ascendance",
+      "desc": "Static discharges at 3 stacks instead of 5."
+    },
+    {
+      "id": 70111,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Convection",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 70113,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Storm Reach",
+      "desc": "Elemental spells deal 4% more damage."
+    },
+    {
+      "id": 70114,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Elemental Precision",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 70121,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Lightning Bolt",
+      "desc": "Free. Lightning Bolt is a starter spell."
+    },
+    {
+      "id": 70122,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Improved Lightning Bolt",
+      "desc": "Lightning Bolt strikes 1 additional enemy."
+    },
+    {
+      "id": 70123,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Lightning Rod",
+      "desc": "Chain Lightning applies 1 additional stack of Static."
+    },
+    {
+      "id": 70124,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Astral Bulwark",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 70125,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Aftershock",
+      "desc": "Static discharges strike 2 additional nearby enemies."
+    },
+    {
+      "id": 70126,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Electrified Shocks",
+      "desc": "Earth Shock applies 1 stack of Static."
+    },
+    {
+      "id": 70127,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Charged Bolts",
+      "desc": "Lightning Bolt critical strikes apply 1 stack of Static."
+    },
+    {
+      "id": 70128,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Storm, Earth and Fire",
+      "desc": "Flame Shock applies 2 more stacks of Burning."
+    },
+    {
+      "id": 70129,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Elemental Oath",
+      "desc": "+4% Power."
+    },
+    {
+      "id": 70130,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Echo of the Elements",
+      "desc": "Reduces the cooldown of Earth Shock by 25%."
+    },
+    {
+      "id": 70131,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Static Charge",
+      "desc": "Static discharges stun normal enemies for 1 sec. Once per enemy every 6 sec."
+    },
+    {
+      "id": 70132,
+      "class": "Shaman",
+      "tree": "Elemental",
+      "name": "Unrelenting Storm",
+      "desc": "Each Static discharge gives +1% Haste for 6 sec, stacking up to 10 times."
+    },
+    {
+      "id": 70201,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Weapon Mastery",
+      "desc": "Enhancement spells deal 5% more damage."
+    },
+    {
+      "id": 70202,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Improved Windfury Weapon",
+      "desc": "Windfury calls 1 additional swing."
+    },
+    {
+      "id": 70203,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Ancestral Knowledge",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 70204,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Flurry",
+      "desc": "Each Windfury gives +2% Haste for 4 sec."
+    },
+    {
+      "id": 70206,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Shamanistic Rage",
+      "desc": "When an enemy hits you, Stormstrike strikes every enemy around you. Once every 6 sec. Can't be learned with Unleashed Rage."
+    },
+    {
+      "id": 70207,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Unleashed Rage",
+      "desc": "When Stormstrike kills an enemy, its cooldown resets. Can't be learned with Shamanistic Rage."
+    },
+    {
+      "id": 70208,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Thundering Strikes",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 70209,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Gale Winds",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 70210,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Doomhammer",
+      "desc": "Windfury Weapon triggers Windfury every 2nd swing instead of every 3rd. Maelstrom Weapon needs 2 hits instead of 3."
+    },
+    {
+      "id": 70211,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Stormlash",
+      "desc": "Stormstrike critical strikes trigger Windfury."
+    },
+    {
+      "id": 70212,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Anticipation",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 70213,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Improved Lightning Shield",
+      "desc": "Enhancement spells deal 4% more damage."
+    },
+    {
+      "id": 70214,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Toughness",
+      "desc": "+5 Armor."
+    },
+    {
+      "id": 70221,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Windfury Weapon",
+      "desc": "Free. Windfury Weapon is a starter spell."
+    },
+    {
+      "id": 70222,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Improved Stormstrike",
+      "desc": "Stormstrike applies 1 additional stack of Nature Vulnerability."
+    },
+    {
+      "id": 70223,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Stormblast",
+      "desc": "Stormstrike deals 15% more damage."
+    },
+    {
+      "id": 70224,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Elemental Assault",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 70225,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Alpha Wolf",
+      "desc": "Your spirit wolves' bites apply 1 stack of Static."
+    },
+    {
+      "id": 70226,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Spirit Weapons",
+      "desc": "Alpha Wolf applies 1 additional stack of Static."
+    },
+    {
+      "id": 70227,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Stormflurry",
+      "desc": "Maelstrom Weapon's free spell resets the cooldown of Stormstrike."
+    },
+    {
+      "id": 70228,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Mental Quickness",
+      "desc": "+4% Power."
+    },
+    {
+      "id": 70229,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Forceful Winds",
+      "desc": "Each Windfury gives +2% Power for 8 sec, stacking up to 5 times."
+    },
+    {
+      "id": 70230,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Windstrike",
+      "desc": "Reduces the cooldown of Stormstrike by 20%."
+    },
+    {
+      "id": 70231,
+      "class": "Shaman",
+      "tree": "Enhancement",
+      "name": "Frostbrand Weapon",
+      "desc": "Windfury Weapon slows normal enemies by 30% for 2 sec."
+    },
+    {
+      "id": 70301,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Totemic Focus",
+      "desc": "Totemic spells deal 5% more damage."
+    },
+    {
+      "id": 70302,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Improved Searing Totem",
+      "desc": "Searing Totem applies 1 additional stack of Burning."
+    },
+    {
+      "id": 70303,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Ancestral Healing",
+      "desc": "Regain 0.2% of your health every second."
+    },
+    {
+      "id": 70304,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Call of Flame",
+      "desc": "Your Burning deals 12% more damage."
+    },
+    {
+      "id": 70305,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Improved Fire Totems",
+      "desc": "Increases the radius of Magma Totem's pulse by 10%."
+    },
+    {
+      "id": 70306,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Ancestral Fortitude",
+      "desc": "Once per stage, dropping below 20% health grants a Shield of 30% of your maximum health. Can't be learned with Lava Flows."
+    },
+    {
+      "id": 70307,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Lava Flows",
+      "desc": "When a Burning enemy dies, its Burning spreads to 1 additional nearby enemy. Can't be learned with Ancestral Fortitude."
+    },
+    {
+      "id": 70308,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Totemic Reach",
+      "desc": "+6% Area."
+    },
+    {
+      "id": 70309,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Tidal Focus",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 70310,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Totemic Mastery",
+      "desc": "Each of your totem spells plants 1 additional totem."
+    },
+    {
+      "id": 70311,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Healing Grace",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 70312,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Searing Heat",
+      "desc": "Your Burning can critically strike for half the critical strike bonus."
+    },
+    {
+      "id": 70313,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Purification",
+      "desc": "Totemic spells deal 4% more damage."
+    },
+    {
+      "id": 70314,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Tidal Mastery",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 70321,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Searing Totem",
+      "desc": "Free. Searing Totem is a starter spell."
+    },
+    {
+      "id": 70322,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Rolling Magma",
+      "desc": "Magma Totem's pulse applies 1 additional stack of Burning."
+    },
+    {
+      "id": 70323,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Earth's Grasp",
+      "desc": "+5 Armor."
+    },
+    {
+      "id": 70324,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Enhancing Totems",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 70325,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Searing Flames",
+      "desc": "Searing Totem deals 15% more damage."
+    },
+    {
+      "id": 70326,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Lashing Flames",
+      "desc": "Increases the range of Searing Totem by 25%."
+    },
+    {
+      "id": 70327,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Molten Assault",
+      "desc": "Magma Totem deals 15% more damage."
+    },
+    {
+      "id": 70328,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Searing Assault",
+      "desc": "Searing Totem applies 1 additional stack of Burning."
+    },
+    {
+      "id": 70329,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Earthgrab Totem",
+      "desc": "Magma Totem's pulse leaves enemies Dazed."
+    },
+    {
+      "id": 70330,
+      "class": "Shaman",
+      "tree": "Totemic",
+      "name": "Call of the Elements",
+      "desc": "While you stand within 15 yards of one of your totems, you deal 10% more damage."
+    },
+    {
+      "id": 80101,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Arcane Focus",
+      "desc": "Arcane spells deal 5% more damage."
+    },
+    {
+      "id": 80102,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Arcane Missiles",
+      "desc": "Free. Arcane Missiles is a starter spell, with Blink as your dash."
+    },
+    {
+      "id": 80103,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Magic Absorption",
+      "desc": "Gain a Shield of 5% of your maximum health."
+    },
+    {
+      "id": 80104,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Improved Blink",
+      "desc": "Reduces the cooldown of your dash by 10%."
+    },
+    {
+      "id": 80105,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Arcane Concentration",
+      "desc": "Your spells have a 2% chance to reset their cooldown."
+    },
+    {
+      "id": 80106,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Improved Arcane Explosion",
+      "desc": "Arcane Explosion slows normal enemies by 30% for 2 sec."
+    },
+    {
+      "id": 80107,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Improved Mana Shield",
+      "desc": "Each Blink grants a Shield of 3% of your maximum health."
+    },
+    {
+      "id": 80108,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Arcane Instability",
+      "desc": "+3% critical strike chance."
+    },
+    {
+      "id": 80109,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Arcane Mind",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 80110,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Arcane Surge",
+      "desc": "Your dash becomes Blink and its cooldown is halved. Each dash sets off your Arcane Explosion where you land. Stacks with the Blink spell."
+    },
+    {
+      "id": 80111,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Arcane Subtlety",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 80112,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Arcane Meditation",
+      "desc": "Regain 0.2% of your health every second."
+    },
+    {
+      "id": 80113,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Presence of Mind",
+      "desc": "Arcane spells deal 4% more damage."
+    },
+    {
+      "id": 80114,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Arcane Splinters",
+      "desc": "Arcane Missiles' critical strikes also hit 1 nearby enemy."
+    },
+    {
+      "id": 80121,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Missile Barrage",
+      "desc": "Arcane Missiles fires 1 additional missile."
+    },
+    {
+      "id": 80122,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Improved Arcane Missiles",
+      "desc": "Arcane Missiles deals 4% more damage."
+    },
+    {
+      "id": 80123,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Clearcasting",
+      "desc": "When Arcane Concentration resets a cooldown, your next spell deals 20% more damage."
+    },
+    {
+      "id": 80124,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Arcane Potency",
+      "desc": "After each Blink, your next 3 spells have 10% more critical strike chance."
+    },
+    {
+      "id": 80125,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Improved Arcane Potency",
+      "desc": "Arcane Potency lasts for 5 spells."
+    },
+    {
+      "id": 80126,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Torment the Weak",
+      "desc": "Arcane spells deal 10% more damage to Slowed or Chilled enemies."
+    },
+    {
+      "id": 80127,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Prismatic Cloak",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 80128,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Arcane Tempo",
+      "desc": "Each Arcane spell gives +1% Haste for 6 sec, stacking up to 5 times."
+    },
+    {
+      "id": 80129,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Arcane Echo",
+      "desc": "Arcane Missiles' last missile also hits 2 additional nearby enemies."
+    },
+    {
+      "id": 80130,
+      "class": "Mage",
+      "tree": "Arcane",
+      "name": "Temporal Flux",
+      "desc": "Each Blink reduces the cooldown of all your spells by 1 sec."
+    },
+    {
+      "id": 80201,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Fire Power",
+      "desc": "Fire spells deal 5% more damage."
+    },
+    {
+      "id": 80202,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Fireball",
+      "desc": "Free. Fireball is a starter spell."
+    },
+    {
+      "id": 80203,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Improved Fire Ward",
+      "desc": "+5 Armor."
+    },
+    {
+      "id": 80204,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Burning Soul",
+      "desc": "Your Burning deals 12% more damage."
+    },
+    {
+      "id": 80205,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Improved Fire Blast",
+      "desc": "Fire Blast deals 2% more damage per Burning stack on the target."
+    },
+    {
+      "id": 80206,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Impact",
+      "desc": "Pyroblast stuns normal enemies for 1 sec. Once per enemy every 6 sec. Can't be learned with Combustion."
+    },
+    {
+      "id": 80207,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Combustion",
+      "desc": "When a Burning enemy dies, its Burning spreads to 1 additional nearby enemy. Can't be learned with Impact."
+    },
+    {
+      "id": 80208,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Critical Mass",
+      "desc": "+3% critical strike chance."
+    },
+    {
+      "id": 80209,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Flame Throwing",
+      "desc": "+6% Area."
+    },
+    {
+      "id": 80210,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Glass Cannon",
+      "desc": "Your critical strikes deal 100% more damage. Your maximum health is reduced by 35%."
+    },
+    {
+      "id": 80211,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Incineration",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 80212,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Master of Elements",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 80213,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Ignite",
+      "desc": "Fire spells deal 4% more damage."
+    },
+    {
+      "id": 80214,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Critical Mass",
+      "desc": "Your Burning can critically strike for half the critical strike bonus."
+    },
+    {
+      "id": 80221,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Pyromaniac",
+      "desc": "Fireball applies 1 additional stack of Burning."
+    },
+    {
+      "id": 80222,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Improved Fireball",
+      "desc": "Fireball deals 4% more damage."
+    },
+    {
+      "id": 80223,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Firestarter",
+      "desc": "Burning lasts 2 sec longer."
+    },
+    {
+      "id": 80224,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Kindling",
+      "desc": "Your Fire spell critical strikes reduce the cooldown of Pyroblast by 0.5 sec."
+    },
+    {
+      "id": 80225,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Improved Kindling",
+      "desc": "Kindling also reduces the cooldown of Flamestrike by 0.5 sec."
+    },
+    {
+      "id": 80226,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Searing Burst",
+      "desc": "Fire Blast's first critical strike each cast resets the cooldown of Pyroblast."
+    },
+    {
+      "id": 80227,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Molten Shields",
+      "desc": "Gain a Shield of 4% of your maximum health."
+    },
+    {
+      "id": 80228,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Pyroclasm",
+      "desc": "Increases the radius of Pyroblast's splash by 30%."
+    },
+    {
+      "id": 80229,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Improved Pyroclasm",
+      "desc": "Pyroblast's splash applies 1 stack of Burning."
+    },
+    {
+      "id": 80230,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Firestorm",
+      "desc": "Burning stacks up to 40 instead of 30."
+    },
+    {
+      "id": 80231,
+      "class": "Mage",
+      "tree": "Fire",
+      "name": "Conflagration",
+      "desc": "Fire Blast spreads its target's Burning to 2 nearby enemies."
+    },
+    {
+      "id": 80301,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Piercing Ice",
+      "desc": "Frost spells deal 5% more damage."
+    },
+    {
+      "id": 80302,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Frost Warding",
+      "desc": "+5 Armor."
+    },
+    {
+      "id": 80303,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Arctic Reach",
+      "desc": "+6% Area."
+    },
+    {
+      "id": 80304,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Permafrost",
+      "desc": "Chill lasts 1 sec longer."
+    },
+    {
+      "id": 80305,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Improved Frostbolt",
+      "desc": "Frostbolt deals 10% more damage to Frozen enemies."
+    },
+    {
+      "id": 80306,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Improved Frost Nova",
+      "desc": "When an enemy hits you, you cast Frost Nova. Once every 6 sec. Can't be learned with Ice Block."
+    },
+    {
+      "id": 80307,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Ice Block",
+      "desc": "Once per stage, dropping below 20% health encases you in ice: you take no damage for 2 sec, and enemies within 10 yards gain 10 stacks of Chill. Can't be learned with Improved Frost Nova."
+    },
+    {
+      "id": 80308,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Winter's Chill",
+      "desc": "+3% critical strike chance against Chilled enemies."
+    },
+    {
+      "id": 80309,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Frost Channeling",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 80310,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Shatterlord",
+      "desc": "Chill freezes at 4 stacks instead of 10."
+    },
+    {
+      "id": 80312,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Ice Shards",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 80313,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Frozen Touch",
+      "desc": "Frost spells deal 4% more damage."
+    },
+    {
+      "id": 80321,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Frostbolt",
+      "desc": "Free. Frostbolt is a starter spell."
+    },
+    {
+      "id": 80322,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Bone Chilling",
+      "desc": "Frostbolt applies 1 additional stack of Chill."
+    },
+    {
+      "id": 80323,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Frozen Core",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 80324,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Ice Floes",
+      "desc": "Blizzard lasts 1 sec longer."
+    },
+    {
+      "id": 80325,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Improved Ice Floes",
+      "desc": "Blizzard applies 2 stacks of Chill each second."
+    },
+    {
+      "id": 80326,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Improved Winter's Chill",
+      "desc": "Your critical strikes deal 10% more damage to Frozen enemies."
+    },
+    {
+      "id": 80327,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Lingering Frost",
+      "desc": "Frozen enemies gain 3 stacks of Chill when they thaw."
+    },
+    {
+      "id": 80328,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Fingers of Frost",
+      "desc": "Frostbolt has a 15% chance to treat its target as Frozen."
+    },
+    {
+      "id": 80329,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Splitting Ice",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 80330,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Freezing Winds",
+      "desc": "Blizzard's last pulse Freezes the normal enemies it hits."
+    },
+    {
+      "id": 80331,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Splintering Cold",
+      "desc": "Frostbolt has a 20% chance to fire a second bolt."
+    },
+    {
+      "id": 80332,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Glacial Fragments",
+      "desc": "A Frozen enemy that dies shatters, dealing Frost damage to enemies within 5 yards."
+    },
+    {
+      "id": 80333,
+      "class": "Mage",
+      "tree": "Frost",
+      "name": "Improved Glacial Fragments",
+      "desc": "The shards apply 3 stacks of Chill."
+    },
+    {
+      "id": 90101,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Suppression",
+      "desc": "Affliction spells deal 5% more damage."
+    },
+    {
+      "id": 90102,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Improved Corruption",
+      "desc": "Corruption applies 1 additional stack of Decay."
+    },
+    {
+      "id": 90103,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Shadow Mastery",
+      "desc": "Your Decay deals 12% more damage."
+    },
+    {
+      "id": 90104,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Improved Curse of Agony",
+      "desc": "Your Agony deals 12% more damage."
+    },
+    {
+      "id": 90106,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Grim Reach",
+      "desc": "Curse of Agony curses 1 additional enemy. Can't be learned with Siphon Life."
+    },
+    {
+      "id": 90107,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Siphon Life",
+      "desc": "Corruption corrupts 1 additional enemy. Can't be learned with Grim Reach."
+    },
+    {
+      "id": 90108,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Nightmare",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 90109,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Fel Concentration",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 90110,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Pandemic",
+      "desc": "When an enemy with your Decay or Agony dies, they spread to the nearest enemy without them, keeping half the stacks."
+    },
+    {
+      "id": 90111,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Amplify Curse",
+      "desc": "+4% Power."
+    },
+    {
+      "id": 90112,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Improved Howl of Terror",
+      "desc": "+5% Area."
+    },
+    {
+      "id": 90113,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Improved Life Tap",
+      "desc": "Affliction spells deal 4% more damage."
+    },
+    {
+      "id": 90114,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Improved Drain Soul",
+      "desc": "Regain 0.2% of your health every second."
+    },
+    {
+      "id": 90121,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Corruption",
+      "desc": "Free. Corruption is a starter spell."
+    },
+    {
+      "id": 90122,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Writhe in Agony",
+      "desc": "Curse of Agony applies 1 additional stack of Agony."
+    },
+    {
+      "id": 90123,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Malediction",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 90124,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Haunt",
+      "desc": "Drain Life applies 1 stack of Agony to each enemy it drains."
+    },
+    {
+      "id": 90125,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Improved Haunt",
+      "desc": "Drain Life deals 15% more damage."
+    },
+    {
+      "id": 90126,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Malefic Grasp",
+      "desc": "Your Decay and Agony can critically strike for half the critical strike bonus."
+    },
+    {
+      "id": 90127,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Everlasting Affliction",
+      "desc": "Your Decay lasts 3 sec longer."
+    },
+    {
+      "id": 90128,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Eradication",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 90129,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Contagion",
+      "desc": "Corruption also applies 1 stack of Agony."
+    },
+    {
+      "id": 90130,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Curse of Exhaustion",
+      "desc": "Curse of Agony slows the normal enemies it curses by 30% for 2 sec."
+    },
+    {
+      "id": 90131,
+      "class": "Warlock",
+      "tree": "Affliction",
+      "name": "Harvester of Souls",
+      "desc": "Each enemy that dies with your Decay or Agony on it gives +1% Haste for 8 sec, stacking up to 10 times."
+    },
+    {
+      "id": 90201,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Demonic Embrace",
+      "desc": "Demonology spells deal 5% more damage."
+    },
+    {
+      "id": 90202,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Improved Imp",
+      "desc": "Imp hurls 1 additional Firebolt in each volley."
+    },
+    {
+      "id": 90203,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Demon Skin",
+      "desc": "+5 Armor."
+    },
+    {
+      "id": 90204,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Improved Voidwalker",
+      "desc": "Voidwalker bursts after 1 fewer consumed enemy."
+    },
+    {
+      "id": 90205,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Unholy Power",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 90206,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Improved Succubus",
+      "desc": "Succubus deals 15% more damage. Can't be learned with Improved Felhunter."
+    },
+    {
+      "id": 90207,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Improved Felhunter",
+      "desc": "Felhunter deals 15% more damage. Can't be learned with Improved Succubus."
+    },
+    {
+      "id": 90208,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Demonic Sacrifice",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 90209,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Fel Intellect",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 90210,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Master Demonologist",
+      "desc": "Your demons deal 10% more damage for each different demon you command, up to 40%."
+    },
+    {
+      "id": 90211,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Fel Stamina",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 90212,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Improved Enslave Demon",
+      "desc": "+4% Power."
+    },
+    {
+      "id": 90213,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Master Summoner",
+      "desc": "Demonology spells deal 4% more damage."
+    },
+    {
+      "id": 90214,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Fel Cleave",
+      "desc": "When a demon kills an enemy, it strikes every enemy within 5 yards for 50% of its damage."
+    },
+    {
+      "id": 90221,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Imp",
+      "desc": "Free. Imp is a starter spell."
+    },
+    {
+      "id": 90222,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Demonic Knowledge",
+      "desc": "Succubus deals 8% more damage."
+    },
+    {
+      "id": 90223,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Improved Lash of Pain",
+      "desc": "Shadow Vulnerability lasts 3 sec longer."
+    },
+    {
+      "id": 90224,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Demonic Empowerment",
+      "desc": "Every 10 sec, your demons deal 30% more damage for 4 sec."
+    },
+    {
+      "id": 90225,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Improved Demonic Empowerment",
+      "desc": "Demonic Empowerment lasts 2 sec longer."
+    },
+    {
+      "id": 90226,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Shadow's Bite",
+      "desc": "Felhunter deals 15% more damage."
+    },
+    {
+      "id": 90227,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Demonic Resilience",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 90228,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Demonic Pact",
+      "desc": "Each different demon you command gives you +3% Power."
+    },
+    {
+      "id": 90229,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Fel Sunder",
+      "desc": "Voidwalker's burst deals 30% more damage."
+    },
+    {
+      "id": 90230,
+      "class": "Warlock",
+      "tree": "Demonology",
+      "name": "Shadowfury",
+      "desc": "Voidwalker's burst stuns normal enemies for 1 sec. Once per enemy every 6 sec."
+    },
+    {
+      "id": 90301,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Emberstorm",
+      "desc": "Destruction spells deal 5% more damage."
+    },
+    {
+      "id": 90302,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Improved Shadow Bolt",
+      "desc": "Shadow Bolt's critical strikes apply Shadow Vulnerability."
+    },
+    {
+      "id": 90303,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Devastation",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 90304,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Improved Immolate",
+      "desc": "Your Burning deals 12% more damage."
+    },
+    {
+      "id": 90305,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Bane",
+      "desc": "Reduces the cooldown of Shadow Bolt by 8%."
+    },
+    {
+      "id": 90306,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Improved Rain of Fire",
+      "desc": "Reduces the cooldown of Rain of Fire by 15%. Can't be learned with Fire and Brimstone."
+    },
+    {
+      "id": 90307,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Fire and Brimstone",
+      "desc": "Immolate strikes 1 additional enemy. Can't be learned with Improved Rain of Fire."
+    },
+    {
+      "id": 90308,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Shadow and Flame",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 90309,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Destructive Reach",
+      "desc": "+5% Area."
+    },
+    {
+      "id": 90310,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Ruin",
+      "desc": "Nightfall fires up to 3 free Shadow Bolts per sec instead of 1, and they deal 50% more damage."
+    },
+    {
+      "id": 90311,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Cataclysm",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 90312,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Intensity",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 90313,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Improved Searing Pain",
+      "desc": "Destruction spells deal 4% more damage."
+    },
+    {
+      "id": 90321,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Shadow Bolt",
+      "desc": "Free. Shadow Bolt is a starter spell."
+    },
+    {
+      "id": 90322,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Nether Protection",
+      "desc": "+5 Armor."
+    },
+    {
+      "id": 90323,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Shadowburn",
+      "desc": "When Shadow Bolt kills an enemy, its cooldown resets."
+    },
+    {
+      "id": 90324,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Pyroclasm",
+      "desc": "Hellfire stuns normal enemies for 1 sec. Once per enemy every 6 sec."
+    },
+    {
+      "id": 90325,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Aftermath",
+      "desc": "Increases the radius of Hellfire by 20%."
+    },
+    {
+      "id": 90326,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Molten Core",
+      "desc": "Your Burning can critically strike for half the critical strike bonus."
+    },
+    {
+      "id": 90327,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Burning Embers",
+      "desc": "Immolate applies 1 additional stack of Burning."
+    },
+    {
+      "id": 90328,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Explosive Potential",
+      "desc": "+4% Power."
+    },
+    {
+      "id": 90329,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Soul Fire",
+      "desc": "Every 5th Shadow Bolt hit applies 3 stacks of Burning."
+    },
+    {
+      "id": 90330,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Backlash",
+      "desc": "Your critical strikes reduce the cooldown of Rain of Fire by 0.5 sec."
+    },
+    {
+      "id": 90331,
+      "class": "Warlock",
+      "tree": "Destruction",
+      "name": "Flashpoint",
+      "desc": "+5% critical strike chance against Burning enemies."
+    },
+    {
+      "id": 110101,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Moonfury",
+      "desc": "Balance spells deal 5% more damage."
+    },
+    {
+      "id": 110102,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Lunar Calling",
+      "desc": "Your Moonfire lasts 2 sec longer."
+    },
+    {
+      "id": 110103,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Improved Moonfire",
+      "desc": "Your Moonfire deals 12% more damage."
+    },
+    {
+      "id": 110104,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Improved Starfire",
+      "desc": "Reduces the cooldown of Starfire by 8%."
+    },
+    {
+      "id": 110105,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Improved Hurricane",
+      "desc": "Hurricane lasts 1 sec longer."
+    },
+    {
+      "id": 110106,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Celestial Focus",
+      "desc": "Moonfire burns 1 additional enemy. Can't be learned with Gale Winds."
+    },
+    {
+      "id": 110107,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Gale Winds",
+      "desc": "Reduces the cooldown of Hurricane by 15%. Can't be learned with Celestial Focus."
+    },
+    {
+      "id": 110108,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Vengeance",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 110109,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Nature's Grace",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 110110,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Celestial Alignment",
+      "desc": "Starfall strikes in every form and hits 2 additional enemies."
+    },
+    {
+      "id": 110111,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Natural Weapons",
+      "desc": "+4% Power."
+    },
+    {
+      "id": 110112,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Improved Wrath",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 110113,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Nature's Reach",
+      "desc": "Balance spells deal 4% more damage."
+    },
+    {
+      "id": 110114,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Moonglow",
+      "desc": "+5% Area."
+    },
+    {
+      "id": 110121,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Moonfire",
+      "desc": "Free. Moonfire is a starter spell."
+    },
+    {
+      "id": 110122,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Wrath of Elune",
+      "desc": "Starfire applies 3 stacks of Moonfire to its target."
+    },
+    {
+      "id": 110123,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Balance of Power",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 110124,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Stellar Drift",
+      "desc": "Hurricane's Daze lasts 2 sec longer."
+    },
+    {
+      "id": 110125,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Lunar Shower",
+      "desc": "Your Moonfire can critically strike for half the critical strike bonus."
+    },
+    {
+      "id": 110126,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Twin Moons",
+      "desc": "Moonfire strikes 1 additional enemy."
+    },
+    {
+      "id": 110127,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Moonkin Hide",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 110128,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Starlord",
+      "desc": "Each Starfire gives +3% Haste for 8 sec, stacking up to 3 times."
+    },
+    {
+      "id": 110129,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Stellar Flare",
+      "desc": "Starfire strikes 2 additional enemies."
+    },
+    {
+      "id": 110130,
+      "class": "Druid",
+      "tree": "Balance",
+      "name": "Cyclone",
+      "desc": "Hurricane stuns normal enemies for 1 sec. Once per enemy every 6 sec."
+    },
+    {
+      "id": 110201,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Ferocity",
+      "desc": "Feral spells deal 5% more damage."
+    },
+    {
+      "id": 110202,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Predatory Instincts",
+      "desc": "Rake applies 1 additional stack of Bleed."
+    },
+    {
+      "id": 110203,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Thick Hide",
+      "desc": "+5 Armor."
+    },
+    {
+      "id": 110204,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Blood Frenzy",
+      "desc": "Your Bleed deals 12% more damage."
+    },
+    {
+      "id": 110205,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Savage Fury",
+      "desc": "Swipe leaves the enemies it hits Dazed."
+    },
+    {
+      "id": 110206,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Sharpened Claws",
+      "desc": "Rake rakes 1 additional enemy. Can't be learned with Feral Instinct."
+    },
+    {
+      "id": 110207,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Feral Instinct",
+      "desc": "Reduces the cooldown of Swipe by 15%. Can't be learned with Sharpened Claws."
+    },
+    {
+      "id": 110208,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Primal Precision",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 110209,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Improved Frenzied Regeneration",
+      "desc": "Frenzied Regeneration counts up to 7 enemies instead of 5."
+    },
+    {
+      "id": 110210,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Primal Fury",
+      "desc": "Cat Form: your critical strikes deal 25% more damage. Bear Form: take 20% less damage and move 15% faster."
+    },
+    {
+      "id": 110212,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Improved Shred",
+      "desc": "Shred deals 1% more damage per Bleed stack on its target."
+    },
+    {
+      "id": 110213,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Feral Aggression",
+      "desc": "Feral spells deal 4% more damage."
+    },
+    {
+      "id": 110214,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Feline Swiftness",
+      "desc": "+2% dodge chance."
+    },
+    {
+      "id": 110221,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Rake",
+      "desc": "Free. Rake is a starter spell."
+    },
+    {
+      "id": 110222,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Predatory Strikes",
+      "desc": "+4% Power."
+    },
+    {
+      "id": 110223,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Shredding Attacks",
+      "desc": "Shred applies 2 stacks of Bleed."
+    },
+    {
+      "id": 110224,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "King of the Jungle",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 110225,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Rend and Tear",
+      "desc": "Your critical strikes deal 10% more damage."
+    },
+    {
+      "id": 110226,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Survival of the Fittest",
+      "desc": "Frenzied Regeneration heals twice as much while you are below 35% health."
+    },
+    {
+      "id": 110227,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Rip and Tear",
+      "desc": "Your Bleed can critically strike for half the critical strike bonus."
+    },
+    {
+      "id": 110228,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Ursine Adept",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 110229,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Primal Wrath",
+      "desc": "Shred strikes 1 additional enemy."
+    },
+    {
+      "id": 110230,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Maim",
+      "desc": "Shred stuns normal enemies for 1 sec. Once per enemy every 6 sec."
+    },
+    {
+      "id": 110231,
+      "class": "Druid",
+      "tree": "Feral",
+      "name": "Bloodtalons",
+      "desc": "Each Bleeding enemy within 10 yards gives you +1% Power, up to 10%."
+    },
+    {
+      "id": 110301,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Gift of Nature",
+      "desc": "Restoration spells deal 5% more damage."
+    },
+    {
+      "id": 110302,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Improved Rejuvenation",
+      "desc": "Rejuvenation blooms 15% faster."
+    },
+    {
+      "id": 110303,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Furor",
+      "desc": "+5% maximum health."
+    },
+    {
+      "id": 110304,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Improved Tranquility",
+      "desc": "Reduces the cooldown of Tranquility by 8%."
+    },
+    {
+      "id": 110305,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Nature's Focus",
+      "desc": "Your Treants deal 8% more damage."
+    },
+    {
+      "id": 110306,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Improved Entangling Roots",
+      "desc": "Entangling Roots grasp 1 additional enemy. Can't be learned with Wild Growth."
+    },
+    {
+      "id": 110307,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Wild Growth",
+      "desc": "Rejuvenation lashes 1 additional enemy. Can't be learned with Improved Entangling Roots."
+    },
+    {
+      "id": 110308,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Natural Shapeshifter",
+      "desc": "+4% Haste."
+    },
+    {
+      "id": 110309,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Natural Perfection",
+      "desc": "+5% Area."
+    },
+    {
+      "id": 110310,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Heart of the Wild",
+      "desc": "You can't change forms. Your Shapeshift spell keeps attacking, always with Wrath, for 35% less damage. Your other Druid spells deal and heal 15% more for each different talent tree they come from, up to 45%."
+    },
+    {
+      "id": 110311,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Reflection",
+      "desc": "Regain 0.2% of your health every second."
+    },
+    {
+      "id": 110312,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Improved Regrowth",
+      "desc": "+2% critical strike chance."
+    },
+    {
+      "id": 110313,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Tranquil Spirit",
+      "desc": "Restoration spells deal 4% more damage."
+    },
+    {
+      "id": 110314,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Improved Mark of the Wild",
+      "desc": "+5 Armor."
+    },
+    {
+      "id": 110321,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Rejuvenation",
+      "desc": "Free. Rejuvenation is a starter spell."
+    },
+    {
+      "id": 110322,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Inner Peace",
+      "desc": "Tranquility pulses 1 additional time."
+    },
+    {
+      "id": 110323,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Living Spirit",
+      "desc": "+4% Power."
+    },
+    {
+      "id": 110324,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Deep Roots",
+      "desc": "Entangling Roots holds normal enemies 1 sec longer."
+    },
+    {
+      "id": 110325,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Nature's Swiftness",
+      "desc": "Reduces the cooldown of Entangling Roots by 20%."
+    },
+    {
+      "id": 110326,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Creeping Vines",
+      "desc": "When a rooted enemy dies, its roots grasp the nearest enemy within 8 yards for 2 sec."
+    },
+    {
+      "id": 110327,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Grove Guardians",
+      "desc": "Force of Nature summons 1 additional Treant."
+    },
+    {
+      "id": 110328,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Flourish",
+      "desc": "Tranquility's last pulse deals triple damage."
+    },
+    {
+      "id": 110329,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Soothe",
+      "desc": "Tranquility slows normal enemies it hits by 30% for 2 sec."
+    },
+    {
+      "id": 110330,
+      "class": "Druid",
+      "tree": "Restoration",
+      "name": "Soul of the Forest",
+      "desc": "Each rooted enemy that dies gives +1% Haste for 8 sec, stacking up to 10 times."
+    }
+  ],
+  "hidden_bosses": [
+    {
+      "id": 1,
+      "name": "Hogger",
+      "zone": "Westfall",
+      "chance_pct": 15,
+      "trigger": "Click Suspicious Bush",
+      "adds": "4 gnoll adds",
+      "chest_choices": 4,
+      "quest": "Hogger!",
+      "quest_reward": "5 Darkmoon Tickets",
+      "found_text": "Something big was hiding in that bush... it's Hogger!",
+      "yell": "Grrr... fresh meat!"
+    },
+    {
+      "id": 2,
+      "name": "Old Murk-Eye",
+      "zone": "Westfall",
+      "chance_pct": 15,
+      "trigger": "Walk near Campfire",
+      "adds": "6 murloc adds",
+      "chest_choices": 4,
+      "quest": "King of the Murlocs",
+      "quest_reward": "5 Darkmoon Tickets",
+      "found_text": "A murloc camp! Old Murk-Eye and his band charge out of the surf!",
+      "yell": "Mrrglllglglgl!"
     }
   ]
 }
