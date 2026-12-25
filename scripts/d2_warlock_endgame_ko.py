@@ -50,6 +50,173 @@ def ko_builds_faq():
     ]
 
 
+def ko_mobile_faq():
+    return [
+        (
+            'D2 서바이버(D2 Survivors)는 안드로이드 APK나 아이폰 공식 앱이 있나요?',
+            '아니요. 빌드 20261224.1 기준 공식 Android APK나 iOS App Store 앱은 없으며 Windows 10/11(x64), macOS 13+(Apple Silicon·Intel), 64비트 Linux(스팀 덱 포함) 전용 데스크톱 앱만 배포됩니다. 검색 결과에 뜨는 비공식 APK 설치 파일은 악성코드 위험이 있으므로 받지 마세요.'
+        ),
+        (
+            '스마트폰에서 최신 D2 서바이버(악마술사 포함)를 플레이하는 가장 좋은 방법은 무엇인가요?',
+            'PC에 공식 데스크톱 앱을 설치하고 디아블로 II: 레저렉션 파일로 리소스를 추출한 뒤, Steam 비-Steam 게임 등록(Steam Input 활성화) + 모바일 스팀 링크(Steam Link) 또는 Sunshine·Moonlight 원격 스트리밍으로 연결하는 것이 가장 안정적입니다. D2 Survivors가 Xbox·PlayStation·Switch Pro 게임패드를 공식 지원해 터치 패드나 블루투스 컨트롤러로 모든 메뉴와 인벤토리를 조작할 수 있습니다.'
+        ),
+        (
+            '예전에 모바일 브라우저에서 하던 D2 서바이버 세이브를 PC 앱으로 옮길 수 있나요?',
+            '네. 공식 다운로드 안내에 따르면 기존 웹사이트의 SAVES 메뉴에서 게임 파일이 없는 상태(휴대폰 포함)에서도 Softcore 진행 데이터를 파일이나 코드로 내보낼 수 있으며, 데스크톱 앱의 SAVES에서 가져오면 이어집니다. 단, Hardcore는 내보내기·가져오기를 지원하지 않으며 온라인 영웅은 2027년 1월 31일까지 데스크톱 앱의 PLAY ONLINE → COPY TO OFFLINE으로 옮겨야 합니다.'
+        ),
+        (
+            'd2survivors.lol/play/ 주소가 404로 뜨는데 사이트가 막힌 건가요?',
+            '차단된 것이 아니라 제작자 framara가 공식 웹 플레이 경로(/play/)를 종료하고 오프라인 데스크톱 앱으로 전면 전환했기 때문입니다. 공식 최신판은 d2survivors.lol/download/에서 받아야 하며, 인터넷에서 여전히 열리는 웹 버전(play.d2survivors.org)은 악마술사와 공성전이 빠진 2026년 10월 구버전 호스팅입니다.'
+        ),
+    ]
+
+
+def render_ko_mobile(shell, figure):
+    patch = '20261224.1'
+    updated = '2026-12-26'
+    title = 'D2 Survivors 모바일 가이드: 폰 플레이·스팀 링크·스팀 덱'
+    desc = (
+        f'D2 서바이버(디아2 뱀서) 모바일 가능 여부(빌드 {patch}): 공식 APK 유무, '
+        '스팀 링크·문라이트 원격과 게임패드 버튼표, 스팀 덱 설치, 옛 폰 웹 세이브 복구 정리.'
+    )
+
+    sections_nav = [
+        ('why-404', '모바일 웹 404 이유·가짜 APK 주의'),
+        ('remote-play', '폰에서 최신판 플레이 (스팀 링크·문라이트)'),
+        ('gamepad', '공식 게임패드 전체 버튼표'),
+        ('steam-deck', '스팀 덱 공식 설치 경로'),
+        ('old-saves', '옛 폰 세이브 복구·온라인 복사'),
+        ('faq', '자주 묻는 질문'),
+    ]
+    toc = '<aside class="toc"><strong>목차</strong>' + ''.join(
+        f'<a href="#{sid}">{escape(lbl)}</a>' for sid, lbl in sections_nav
+    ) + '</aside>'
+
+    crumbs = f'<nav class="crumbs"><a href="{P}">D2 Survivors</a> / <a href="{P}ko/">한국어 가이드</a> / 모바일 플레이</nav>'
+    platform_table = (
+        '<div class="table-wrap" tabindex="0"><table>'
+        '<thead><tr><th>기기 / 환경</th><th>최신 빌드 (20261224.1)</th><th>필요 조건</th><th>추천 용도</th></tr></thead>'
+        '<tbody>'
+        '<tr><td><strong>Windows 10/11 (x64) · macOS 13+</strong></td><td>공식 지원 (데스크톱 앱)</td><td>디아블로 II 1.14 또는 레저렉션(Steam 포함) + 1.5 GB 여유 공간</td><td>메인 플레이 · 원격 호스트</td></tr>'
+        '<tr><td><strong>스팀 덱 / Linux (x64 AppImage)</strong></td><td>공식 지원 (베타)</td><td>AppImage 실행 권한 + Wine/Proton 내 D2/D2R 경로 지정</td><td>PC 없이 휴대 네이티브 플레이</td></tr>'
+        '<tr><td><strong>안드로이드 / 아이폰·아이패드 (원격)</strong></td><td>스팀 링크·문라이트로 최신 지원</td><td>PC 데스크톱 앱 실행 + 스팀 링크/문라이트 + 가상/블루투스 패드</td><td>폰에서 최신 8직업·공성전 플레이</td></tr>'
+        '<tr><td><strong>모바일 웹 브라우저 (구버전 웹 창)</strong></td><td>구버전만 가능 (20261019.1)</td><td>제3자 웹 창(play.d2survivors.org) · 별도 세이브</td><td>설치 없이 짧은 체험 (악마술사·8×4 부적·공성전 없음)</td></tr>'
+        '<tr><td><strong>비공식 Android APK / 에뮬레이터</strong></td><td>미지원 (비권장)</td><td>공식 모바일 배포 없음 · 가짜 APK 사기 주의</td><td>보안·조작 오류 위험으로 피할 것</td></tr>'
+        '</tbody></table></div>'
+    )
+
+    head = (
+        f'{crumbs}<header class="article-head" id="guide">'
+        f'<span class="tag">한국어 모바일·플랫폼 가이드 · 빌드 {escape(patch)}</span>'
+        f'<h1>D2 Survivors 모바일(디아2 뱀서): 스마트폰 플레이 방법과 플랫폼 정리</h1>'
+        f'<p class="meta">Megabonk.org · 업데이트 {escape(updated)} · 빌드 {escape(patch)}</p>'
+        f'<div class="answer"><p><strong>결론부터:</strong> D2 Survivors는 <strong>공식 Android APK나 iOS 앱이 없는</strong> 데스크톱 전용 오프라인 앱(Windows·macOS·Linux/스팀 덱)이며, 기존 공식 웹 주소(<code>d2survivors.lol/play/</code>)는 404로 종료되었습니다. '
+        f'스마트폰에서 최신 빌드(8번째 직업 악마술사·공성전·8×4 부적 창 포함)를 즐기려면 <strong>PC 데스크톱 앱 + 스팀 링크(Steam Link)/문라이트 원격 스트리밍</strong>에 공식 게임패드 조작을 조합하는 것이 가장 쾌적하며, PC 없이 들고 다니며 하려면 <strong>스팀 덱(Linux AppImage)</strong>이 유일한 공식 휴대 환경입니다.</p></div>'
+        f'{platform_table}</header>'
+    )
+
+    sec_404 = (
+        '<section id="why-404"><h2>왜 모바일 웹 글이 많은데 d2survivors.lol은 404인가요?</h2>'
+        '<p>2026년 10~11월 초기에는 공식 사이트에서 웹 브라우저 실행(HOSTED FILES 포함)을 잠시 제공했기 때문에 유튜브와 커뮤니티에 “폰 브라우저로 디아2 뱀서 하는 법” 글이 많이 남아 있습니다. '
+        '하지만 제작자 framara가 저작권·안정성 대응으로 웹 실행 경로(<code>/play/</code>)를 내리고, 플레이어 본인의 디아블로 II 1.14 또는 레저렉션 파일에서 에셋을 한 번 추출해 오프라인으로 돌리는 <strong>전용 데스크톱 앱</strong>으로 전환했습니다.</p>'
+        '<ul>'
+        '<li><strong>가짜 APK 주의:</strong> 검색 결과에 나오는 <code>D2 Survivors APK 다운로드</code> 파일은 모두 비공식입니다. 공식 설치 파일은 <a href="https://d2survivors.lol/download/" target="_blank" rel="noopener noreferrer">D2 Survivors 공식 다운로드 페이지 ↗</a>의 Windows·macOS·Linux 3종뿐입니다.</li>'
+        f'<li><strong>여전히 열리는 웹 버전의 정체:</strong> 제3자 호스팅(<a href="{P}play/">이 사이트의 웹 게임 창</a> / <code>play.d2survivors.org</code>)은 2026년 10월 구버전(메뉴 20261019.1 · 인게임 20261020.1)에 머물러 있어 <a href="{P}warlock/">악마술사(Warlock)</a>, <a href="{P}the-siege/">공성전(The Siege)·장인의 도구</a>, 8×4 부적 창, 6종 파괴 부적이 없고 공식 데스크톱 앱과 세이브가 호환되지 않습니다. 또한 데스크톱 키보드 기준 UI라 스마트폰 터치 조작이 불편합니다.</li>'
+        '<li><strong>안드로이드 Windows 에뮬레이터(Winlator 등) 한계:</strong> 공식 지원 대상이 아니며 1.5 GB 이상의 원본 D2/D2R 파일 복사, XInput 패드 인식 실패, 프레임 저하가 잦아 홈 PC 원격 스트리밍이나 스팀 덱보다 훨씬 불안정합니다.</li>'
+        '</ul>'
+        + figure('setup', 'D2 Survivors 원본 데스크톱·파일 설정 선택 화면', '', 1)
+        + '</section>'
+    )
+
+    sec_remote = (
+        '<section id="remote-play"><h2>스마트폰(안드로이드·아이폰)으로 최신 빌드 플레이하기</h2>'
+        '<p>D2 Survivors는 스킬이 자동 시전되고 공식 게임패드로 캠프·레벨업 카드·인벤토리·보관함 전체를 조작할 수 있어, PC에서 앱을 띄우고 스마트폰으로 스트리밍할 때 조작 이질감이 거의 없습니다.</p>'
+        '<ol>'
+        '<li><strong>PC에 최신 데스크톱 앱 설치:</strong> 공식 다운로드 페이지에서 Windows(SmartScreen 경고 시 <em>추가 정보 → 실행</em>) 또는 macOS 앱을 설치하고 디아블로 II 1.14 또는 레저렉션 폴더에서 리소스를 추출합니다(약 1분 30초). 빌드 20261224.1부터 1.14와 레저렉션이 함께 설치된 PC는 자동으로 레저렉션을 선택해 악마술사가 바로 열립니다.</li>'
+        '<li><strong>Steam에 비-Steam 게임으로 추가 (또는 Sunshine 설치):</strong> PC Steam 좌측 하단 <em>게임 추가 → 비 Steam 게임 추가</em>로 D2 Survivors 실행 파일을 등록하고, 속성에서 <strong>Steam Input</strong>을 켜면 모바일 가상 패드와 블루투스 컨트롤러가 표준 Xbox 입력으로 안정 전달됩니다. 더 낮은 지연을 원하면 PC에 Sunshine, 폰에 Moonlight 앱을 연결하세요.</li>'
+        '<li><strong>모바일 앱 연결 및 컨트롤러 설정:</strong> 스마트폰(Android·iOS)에서 <strong>Steam Link</strong> 또는 <strong>Moonlight</strong>를 실행해 PC와 페어링한 뒤, 터치 오버레이 패드를 켜거나 Xbox·PlayStation·모바일 클립 패드를 연결합니다.</li>'
+        '<li><strong>스트리밍 화질·렉 최적화:</strong> 작은 폰 화면에서 투사체가 뭉개지거나 렉이 생기면 게임 내 <strong>Options → VIDEO OPTIONS</strong>에서 <em>SKILL EFFECTS · SUMMONS · MERCENARY</em> 투명도를 낮추고 <em>WEATHER</em>를 끄세요. 전체화면 전환은 <strong>F11</strong>(Mac: <code>Ctrl+Cmd+F</code>)이며, 내장 그래픽 PC는 빌드 20261224.1에서 큰 화면 속도가 약 2배 빨라졌습니다.</li>'
+        '</ol>'
+        f'<p>PC 설치 오류나 렉 해결 상세는 <a href="{P}ko/#start">한국어 설치·렉 해결 메인 가이드</a>와 <a href="{P}setup/#performance">영문 Setup &amp; Performance 가이드</a>를 참고하세요.</p>'
+        '</section>'
+    )
+
+    sec_gamepad = (
+        '<section id="gamepad"><h2>공식 게임패드 전체 조작표 (원격·스팀 덱 공통)</h2>'
+        '<p>공식 위키(빌드 20261224.1) 기준 Xbox, PlayStation, Switch Pro 패드로 마우스 없이 게임 전체를 플레이할 수 있습니다. 패드와 키보드 중 마지막으로 누른 입력이 화면을 제어하며, 패드 사용 중에는 마우스 포인터가 자동 숨김됩니다.</p>'
+        '<div class="table-wrap" tabindex="0"><table>'
+        '<thead><tr><th>동작 / 화면</th><th>Xbox (스팀 덱)</th><th>PlayStation</th><th>Switch Pro</th><th>세부 동작</th></tr></thead>'
+        '<tbody>'
+        '<tr><td><strong>영웅 이동</strong></td><td>왼쪽 스틱</td><td>왼쪽 스틱</td><td>왼쪽 스틱</td><td>살짝 밀면 천천히 이동 · 기술은 자동 시전</td></tr>'
+        '<tr><td><strong>메뉴 이동 · 선택</strong></td><td>십자키/스틱 · A</td><td>십자키/스틱 · X(Cross)</td><td>십자키/스틱 · B</td><td>금색 테두리가 클릭 대상 사이를 이동</td></tr>'
+        '<tr><td><strong>뒤로 가기 · 취소</strong></td><td>B 또는 Start</td><td>O(Circle) 또는 Options</td><td>A 또는 +</td><td>메뉴·야영지 창 닫기</td></tr>'
+        '<tr><td><strong>레벨업 카드 리롤</strong></td><td>X</td><td>Square(□)</td><td>Y</td><td>카드 등장 후 1.2초 오입력 방지 딜레이 있음</td></tr>'
+        '<tr><td><strong>레벨업 카드 스킵</strong></td><td>Y</td><td>Triangle(△)</td><td>X</td><td>경험치·골드 유지하고 다음 단계로</td></tr>'
+        '<tr><td><strong>레벨업 카드 제외(Banish)</strong></td><td>RB</td><td>R1</td><td>R</td><td>해당 판 카드 풀에서 영구 제외</td></tr>'
+        '<tr><td><strong>인벤토리 집기 · 놓기</strong></td><td>A</td><td>Cross(×)</td><td>B</td><td>아이템·부적 위치 이동</td></tr>'
+        '<tr><td><strong>장비 바로 장착</strong></td><td>X</td><td>Square(□)</td><td>Y</td><td>인벤토리·보관함에서 즉시 착용</td></tr>'
+        '<tr><td><strong>판매 · 보관함 이동</strong></td><td>Y</td><td>Triangle(△)</td><td>X</td><td>착용 장비·부적 및 창 열린 직후에는 오작동 방지</td></tr>'
+        '<tr><td><strong>장비 비교 (Shift)</strong></td><td>LB 길게 누르기</td><td>L1 길게 누르기</td><td>L 길게 누르기</td><td>현재 착용 장비와 수치 나란히 비교</td></tr>'
+        '</tbody></table></div>'
+        '<p><strong>팁:</strong> D-input 모드 패드 등 비표준 장치는 버튼을 한 번 눌러야 활성화되며, 다른 창에 포커스가 있을 때는 패드가 D2 Survivors를 건드리지 않아 원격 중 실수를 줄여 줍니다.</p>'
+        '</section>'
+    )
+
+    sec_deck = (
+        '<section id="steam-deck"><h2>PC 없이 휴대 플레이: 스팀 덱(Steam Deck) 공식 설치</h2>'
+        '<p>휴대 기기에서 PC 스트리밍 없이 단독 실행하고 싶다면 공식 Linux(x64) 빌드를 지원하는 <strong>스팀 덱</strong>이 가장 확실합니다.</p>'
+        '<ol>'
+        '<li>스팀 덱을 <strong>데스크톱 모드</strong>로 전환한 뒤 공식 다운로드 페이지에서 <code>D2-Survivors-linux-x64.AppImage</code>를 내려받습니다.</li>'
+        '<li>파일 속성에서 <strong>실행 가능(Is Executable)</strong>을 체크하거나 터미널에서 <code>chmod +x D2-Survivors-linux-x64.AppImage</code>를 실행합니다.</li>'
+        '<li>데스크톱 Steam에서 <em>비 Steam 게임 추가</em>로 해당 AppImage를 등록하면 게임 모드에서도 바로 실행되고, 앱이 스스로 최신 빌드를 업데이트합니다.</li>'
+        '<li>디아블로 II 1.14 또는 레저렉션 설치 경로를 자동으로 찾지 못하면, 파일 선택 창에서 <code>Ctrl+H</code>로 숨긴 폴더를 표시한 뒤 Wine/Proton 프리픽스(<code>~/.local/share/Steam/steamapps/compatdata</code>) 안의 설치 폴더를 지정하세요.</li>'
+        '</ol>'
+        '</section>'
+    )
+
+    sec_saves = (
+        '<section id="old-saves"><h2>예전 폰 웹 세이브 복구 &amp; 12/31 온라인 종료 복사</h2>'
+        '<p>과거 스마트폰 브라우저로 공식 웹사이트에서 플레이하던 기록이 남아 있다면, 아직 게임 파일이 없더라도 휴대폰에서 직접 백업을 꺼내 PC·스팀 덱 데스크톱 앱으로 옮길 수 있습니다.</p>'
+        '<ol>'
+        '<li>기존에 플레이하던 스마트폰 브라우저에서 공식 사이트의 <strong>SAVES(저장 데이터)</strong> 메뉴를 엽니다(공식 안내 기준 게임 파일 없이 휴대폰에서도 내보내기 가능).</li>'
+        '<li><strong>파일 저장</strong> 또는 <strong>코드 복사</strong>로 Softcore 저장 데이터를 백업해 PC나 스팀 덱으로 전송합니다(Hardcore는 내보내기·가져오기 불가).</li>'
+        '<li>데스크톱 앱의 <strong>SAVES → 가져오기(Import)</strong>로 불러옵니다. 기존 데스크톱 세이브가 있다면 덮어쓰기 전에 먼저 별도 백업을 만들어 두세요.</li>'
+        '</ol>'
+        '<p><strong>온라인 플레이 종료 일정(빌드 20261224.1):</strong> 온라인 모드는 <strong>2026년 12월 31일</strong> 종료되며 오프라인 플레이는 영구 유지됩니다. '
+        '온라인 영웅(소프트코어·하드코어 모두)은 <strong>2027년 1월 31일까지</strong> 데스크톱 앱의 <strong>PLAY ONLINE → ACCOUNT → COPY TO OFFLINE</strong>(종료 후에는 PLAY ONLINE 로그인 화면)에서 기기 오프라인 저장으로 복사할 수 있습니다. '
+        f'자세한 백업·에디터 규칙은 <a href="{P}ko/#save">한국어 세이브 안내</a>와 <a href="{P}saves/#online-close">영문 Saves 가이드</a>를 확인하세요.</p>'
+        + figure('saves', 'D2 Survivors SAVES 내보내기 및 가져오기 대화상자 화면', '', 1)
+        + '</section>'
+    )
+
+    fq_html = ''.join(
+        f'<details class="d2-faq-item"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>'
+        for q, a in ko_mobile_faq()
+    )
+    sec_faq = f'<section id="faq"><h2>자주 묻는 질문 (FAQ)</h2><div class="d2-faq">{fq_html}</div></section>'
+
+    related = (
+        '<section class="related"><h2>다음 가이드</h2>'
+        f'<p><a href="{P}ko/">디아2 뱀서 설치·세이브·렉 해결 메인 가이드 →</a></p>'
+        f'<p><a href="{P}ko/builds/">디아2 뱀서 티어표·전 8직업 추천 빌드·용병 →</a></p>'
+        f'<p><a href="{P}setup/">English Setup, Mobile &amp; Steam Deck Guide →</a></p>'
+        f'<p><a href="{P}saves/">Saves, Continue &amp; Online-to-Offline Copy →</a></p>'
+        f'<p><a href="{P}play/">구버전 웹 게임 창 (체험용·별도 세이브) →</a></p>'
+        '</section>'
+    )
+
+    body = (
+        head
+        + f'<div class="article-layout">{toc}<article class="prose">'
+        + sec_404 + sec_remote + sec_gamepad + sec_deck + sec_saves + sec_faq + related
+        + '</article></div>'
+    )
+    return shell(P + 'ko/mobile/', title, desc, body, lang='ko', fmt='platform').replace(
+        'https://megabonk.org/assets/d2-survivors/original-menu-1280.webp',
+        'https://megabonk.org/assets/d2-survivors/setup-1280.webp',
+    )
+
+
 def render_warlock(shell, figure):
     d = _load('d2-survivors-warlock.json')
     st = d['stats']
@@ -524,7 +691,7 @@ def render_ko_builds(shell, figure):
         '<li><strong>8×4 부적 창(H) &amp; 파괴 부적(Sunder):</strong> 부적은 일반 인벤토리가 아니라 <strong>H</strong>로 여는 8×4 부적 창에 넣어야만 적용됩니다. 지옥·공포 단계에서 드랍되는 6종 파괴 부적으로 면역을 95%로 깬 뒤, 피해 증폭·노화·적 저항 감소가 온전히 적용됩니다.</li>'
         f'<li><strong>엔드게임 파밍:</strong> 지옥 바알 처치 후 공포 영역(Terror 100 장인의 도구·Terror 300 지옥의 공성전)과 <a href="{P}the-siege/">공성전(The Siege)</a>, <a href="{P}ubers/">우버(애니참·횃불)</a>, <a href="{P}quests/">퀘스트 24종·카우방</a>으로 이어집니다.</li>'
         f'<li><strong>우버(지옥불 횃불 열쇠 &amp; 디아블로 클론):</strong> 열쇠는 공포 영역·공성전에서 백작(I막 8웨이브, 10%→29%)·소환사(II막 8웨이브, 13%→38%)·니흘라탁(V막 4웨이브, 12%→34%)이 드랍하며 지옥의 공성전은 1.5배입니다. 요르단의 반지 1개를 공포 영역이 열린 영웅으로 상인에게 팔면 다음 일반 공포 단계에서 디아블로 클론(어나이얼러스 확정 드랍)이 등장합니다 (<a href="{P}ubers/">열쇠 드롭률·우버 공략 →</a>).</li>'
-        f'<li><strong>설치·세이브·렉 해결:</strong> <a href="{P}ko/">한국어 설치·세이브·오프라인 복사 메인 가이드 →</a></li>'
+        f'<li><strong>설치·세이브·렉 해결 &amp; 모바일:</strong> <a href="{P}ko/">한국어 설치·세이브·오프라인 복사 메인 가이드 →</a> · <a href="{P}ko/mobile/">모바일(폰·스팀 링크·스팀 덱) 플레이 가이드 →</a></li>'
         '</ul></section>'
     )
 
@@ -537,6 +704,7 @@ def render_ko_builds(shell, figure):
     related = (
         '<section class="related"><h2>다음 가이드</h2>'
         f'<p><a href="{P}ko/">디아2 뱀서 설치·세이브·오프라인 복사 메인 가이드 →</a></p>'
+        f'<p><a href="{P}ko/mobile/">D2 Survivors 모바일·스팀 링크·스팀 덱 가이드 →</a></p>'
         f'<p><a href="{P}warlock/">Warlock(악마술사) 30스킬·진화·전용 아이템 가이드 →</a></p>'
         f'<p><a href="{P}the-siege/">The Siege(공성전)·공포 영역·장인의 도구 가이드 →</a></p>'
         f'<p><a href="{P}tier-list/">English D2 Survivors Tier List (all 8 classes) →</a></p>'
