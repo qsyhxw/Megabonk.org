@@ -633,18 +633,22 @@ def registry_entries(path, old, new, games=None):
             return _workflow_entries(old, new, gmap)
         if path == 'config/integrations.json':
             # 单专区变更常见三类安全修改：
-            # 1) 顶层仅 review_date 更新（change_reference/baseline_revision/containers 等其他顶层字段变化仍强制全量）；
+            # 1) 顶层仅 review_date / change_reference 审计备注更新（须为合法格式/非空串；baseline_revision/protected_containers 等其他顶层字段变化仍强制全量）；
             # 2) 已有规则仅 include/exclude 列表增删页面路径（脚本哈希/数量/授权/启用状态变化仍强制全量）；
             # 3) 新增或删除纯本地专区 functional / local-script 脚本规则（include 非空，checks 全为站内 /assets/ 脚本）。
-            # 所有涉及的页面路径与本地脚本路径均提取参与 owner_of() 归属判定；任何无法证明之处一律返回 None 强制全量。
+            # 所有涉及的页面路径与本地脚本路径均提取参与 owner_of() 归属判定；任何无法证明之处（或仅改审计备注无条目变动）一律返回 None 强制全量。
             o, n = json.loads(old), json.loads(new)
-            top_o = {k: v for k, v in o.items() if k not in ('integrations', 'review_date')}
-            top_n = {k: v for k, v in n.items() if k not in ('integrations', 'review_date')}
+            top_o = {k: v for k, v in o.items() if k not in ('integrations', 'review_date', 'change_reference')}
+            top_n = {k: v for k, v in n.items() if k not in ('integrations', 'review_date', 'change_reference')}
             if top_o != top_n:
                 return None
             if o.get('review_date') != n.get('review_date'):
                 rd = n.get('review_date')
                 if not isinstance(rd, str) or not re.match(r'^\d{4}-\d{2}-\d{2}$', rd):
+                    return None
+            if o.get('change_reference') != n.get('change_reference'):
+                cr = n.get('change_reference')
+                if not isinstance(cr, str) or not cr.strip():
                     return None
             oi = {it['id']: it for it in o.get('integrations', [])}
             ni = {it['id']: it for it in n.get('integrations', [])}
@@ -676,8 +680,11 @@ def registry_entries(path, old, new, games=None):
                     if not isinstance(src, str) or not src.startswith('/assets/') or '://' in src:
                         return None
                     entries.add(src.lstrip('/').split('?', 1)[0])
-            # 仅改了 review_date 而无任何条目变动时按共享处理，避免空变更绕过全量
-            if not entries and o.get('review_date') != n.get('review_date'):
+            # 仅改了 review_date / change_reference 而无任何条目变动时按共享处理，避免空变更绕过全量
+            if not entries and (
+                o.get('review_date') != n.get('review_date')
+                or o.get('change_reference') != n.get('change_reference')
+            ):
                 return None
             return entries
     except (ValueError, AttributeError, TypeError, KeyError):

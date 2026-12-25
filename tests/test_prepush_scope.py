@@ -274,6 +274,86 @@ class IntegrationsRegistryTests(unittest.TestCase):
         base = self.cfg(['a/index.html'])
         self.assertEqual(self.expand(base, base), [])
 
+    def test_single_game_include_with_change_reference_and_review_date_stays_scoped(self):
+        import json
+        old = json.dumps({
+            'version': 1, 'review_date': '2026-12-24',
+            'change_reference': '2026-12-24 prev batch',
+            'protected_containers': {'pokebonk/play/index.html': []},
+            'integrations': [
+                {'id': 'nitropay-loader', 'kind': 'nitropay', 'enabled': True,
+                 'include': ['survivor-ace/index.html'], 'exclude': [],
+                 'checks': [{'tag': 'script', 'attrs': {'src': 'https://s.nitropay.com/ads-2373.js'}, 'count': 1}]},
+            ],
+        })
+        new = json.dumps({
+            'version': 1, 'review_date': '2026-12-25',
+            'change_reference': '2026-12-25 SA-BUQUAN (+2 Survivor: Ace content pages inherit NitroPay once)',
+            'protected_containers': {'pokebonk/play/index.html': []},
+            'integrations': [
+                {'id': 'nitropay-loader', 'kind': 'nitropay', 'enabled': True,
+                 'include': [
+                     'survivor-ace/index.html',
+                     'survivor-ace/ja/drones/index.html',
+                     'survivor-ace/tier-list/index.html',
+                 ], 'exclude': [],
+                 'checks': [{'tag': 'script', 'attrs': {'src': 'https://s.nitropay.com/ads-2373.js'}, 'count': 1}]},
+            ],
+        })
+        out = self.expand(old, new)
+        self.assertEqual(S.touched_games(out), {'survivor-ace'})
+        steps = fake_steps() + [
+            step('Rebuild Survivor Ace task pages', 'python scripts/build_survivor_ace.py'),
+            step('Compare integration expectations with previous Git revision', 'python scripts/ci_integrations.py'),
+        ]
+        kept, note = S.select_steps(out, steps)
+        self.assertIn('Rebuild Survivor Ace task pages', names(kept))
+        self.assertIn('Compare integration expectations with previous Git revision', names(kept))
+        self.assertNotIn('Rebuild PokeBonk from versioned source', names(kept))
+        self.assertIn('survivor-ace', note)
+
+    def test_change_reference_blank_invalid_or_with_global_change_forces_full(self):
+        import json
+        base_obj = {
+            'version': 1, 'review_date': '2026-12-24',
+            'change_reference': '2026-12-24 prev',
+            'baseline_revision': 'abc',
+            'protected_containers': {'pokebonk/play/index.html': []},
+            'integrations': [
+                {'id': 'nitropay-loader', 'kind': 'nitropay', 'enabled': True,
+                 'authorization': 'auth-1',
+                 'include': ['survivor-ace/index.html'], 'exclude': [],
+                 'checks': [{'tag': 'script', 'attrs': {'src': 'https://s.nitropay.com/ads-2373.js'}, 'count': 1}]},
+            ],
+        }
+        old = json.dumps(base_obj)
+        for bad_ref in ('', '   ', None, 123):
+            mod = json.loads(old)
+            mod['change_reference'] = bad_ref
+            mod['integrations'][0]['include'].append('survivor-ace/tier-list/index.html')
+            self.assertEqual(self.expand(old, json.dumps(mod)), ['config/integrations.json'], repr(bad_ref))
+        # 删除 change_reference 必须回退全量
+        mod_del = json.loads(old)
+        del mod_del['change_reference']
+        mod_del['integrations'][0]['include'].append('survivor-ace/tier-list/index.html')
+        self.assertEqual(self.expand(old, json.dumps(mod_del)), ['config/integrations.json'])
+        # 同时改 protected_containers / baseline_revision / authorization 必须回退全量
+        for mutate in (
+            lambda d: d['protected_containers'].update({'x.html': []}),
+            lambda d: d.update({'baseline_revision': 'def'}),
+            lambda d: d['integrations'][0].update({'authorization': 'auth-2'}),
+        ):
+            mod = json.loads(old)
+            mod['change_reference'] = '2026-12-25 SA-BUQUAN'
+            mod['integrations'][0]['include'].append('survivor-ace/tier-list/index.html')
+            mutate(mod)
+            self.assertEqual(self.expand(old, json.dumps(mod)), ['config/integrations.json'])
+        # 改动非专区路径 + change_reference 必须回退全量
+        mod_main = json.loads(old)
+        mod_main['change_reference'] = '2026-12-25 main-site'
+        mod_main['integrations'][0]['include'].append('guides/new/index.html')
+        self.assertIsNone(S.touched_games(self.expand(old, json.dumps(mod_main))))
+
     def test_review_date_and_new_local_functional_rule_stay_scoped(self):
         import json
         old = json.dumps({
