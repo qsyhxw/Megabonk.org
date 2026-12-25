@@ -1,61 +1,135 @@
 {
-  "_note": "KORRIDOR game-section page manifest (SOP v3.24-v3.38). Nav, breadcrumbs, related guides, footer, and registries are synced by scripts/register_page.py.",
+  "_note": "KORRIDOR game-section page manifest (SOP v3.24-v3.89). Nav, breadcrumbs, related guides, footer, and registries are synced by scripts/register_page.py.",
   "game": "korridor",
   "name": "KORRIDOR",
   "base": "/korridor/",
   "site": "https://megabonk.org",
   "sections": [
-    {"id": "home", "label": "Overview"},
-    {"id": "builds", "label": "Builds & Weight"},
-    {"id": "runes", "label": "Runes & Gems"},
-    {"id": "catacombs", "label": "Catacombs Map"},
-    {"id": "bosses", "label": "Bosses & Scrolls"},
-    {"id": "about", "label": "About"}
+    {
+      "id": "home",
+      "label": "Overview"
+    },
+    {
+      "id": "builds",
+      "label": "Builds"
+    },
+    {
+      "id": "runes",
+      "label": "Runes & Gems"
+    },
+    {
+      "id": "items",
+      "label": "Shop Items"
+    },
+    {
+      "id": "catacombs",
+      "label": "Map & Keys"
+    },
+    {
+      "id": "bosses",
+      "label": "Bosses & Scrolls"
+    },
+    {
+      "id": "achievements",
+      "label": "Achievements"
+    },
+    {
+      "id": "about",
+      "label": "About"
+    }
   ],
   "nav": [
     "builds",
     "runes-tier-list",
+    "items",
     "catacombs-map",
-    "bosses-scrolls-ending"
+    "bosses-scrolls-ending",
+    "achievements"
   ],
   "integrations": {
-    "all": ["adsense-1"]
+    "all": [
+      "nitropay-stub",
+      "nitropay-loader",
+      "nitropay-units"
+    ]
   },
   "footer": {
-    "tagline": "Builds, Weight & Bullet Noise mechanics, all 35 runes & unique gems, catacomb key chains, and 5-scroll ending guides for KORRIDOR.",
+    "tagline": "Builds, Weight & Bullet Noise math, all 35 runes & gems, 89 shop items, catacomb key chains, 5-scroll ending, and all 105 Steam achievements for KORRIDOR.",
     "disclaimer": "Unofficial fan guide by Megabonk.org. Not affiliated with TinyToad or TARK; KORRIDOR game art and assets belong to their owners.",
-    "version": "Updated 25 Dec 2026 · Winter Patch (24 Dec 2026)",
+    "version": "Updated 25 Dec 2026 · Winter Patch + 25 Dec Hotfix",
     "columns": [
       {
-        "label": "Builds & Database",
+        "label": "Builds & Databases",
         "sections": [],
         "links": [
-          {"label": "Best Builds & Weight Calculator", "href": "/korridor/builds/"},
-          {"label": "Weight & Bullet Noise Explained", "href": "/korridor/builds/#weight-noise"},
-          {"label": "All 35 Runes & Tier List", "href": "/korridor/runes-tier-list/"},
-          {"label": "All 35 Unique Gems & 7 Shops", "href": "/korridor/runes-tier-list/#unique-gems"}
+          {
+            "label": "Best Builds & Weight Calculator",
+            "href": "/korridor/builds/"
+          },
+          {
+            "label": "All 35 Runes & Tier List",
+            "href": "/korridor/runes-tier-list/"
+          },
+          {
+            "label": "All 35 Unique Gems & 7 Shops",
+            "href": "/korridor/runes-tier-list/#unique-gems"
+          },
+          {
+            "label": "All 89 Shop Items, Nails & Busts",
+            "href": "/korridor/items/"
+          }
         ]
       },
       {
-        "label": "Catacombs & Bosses",
+        "label": "Catacombs, Bosses & 100%",
         "sections": [],
         "links": [
-          {"label": "Catacombs Map & Key Chain", "href": "/korridor/catacombs-map/"},
-          {"label": "Ladder, Rerolls & Permanent Unlocks", "href": "/korridor/catacombs-map/#permanent-unlocks"},
-          {"label": "All 6 Bosses & Sloth Guide", "href": "/korridor/bosses-scrolls-ending/"},
-          {"label": "5 Scrolls & Secret Ending", "href": "/korridor/bosses-scrolls-ending/#secret-ending"}
+          {
+            "label": "Catacombs Map, Ladder & Keys",
+            "href": "/korridor/catacombs-map/"
+          },
+          {
+            "label": "All 6 Bosses & 5-Scroll Ending",
+            "href": "/korridor/bosses-scrolls-ending/"
+          },
+          {
+            "label": "All 105 Achievements & Bestiary",
+            "href": "/korridor/achievements/"
+          },
+          {
+            "label": "Platforms, Controls & 2027 Roadmap",
+            "href": "/korridor/#platforms-roadmap"
+          }
         ]
       }
     ],
     "official": [
-      {"label": "KORRIDOR on Steam", "href": "https://store.steampowered.com/app/3739580/KORRIDOR/"},
-      {"label": "Official Discord", "href": "https://discord.gg/zrvbXBM3J2"}
+      {
+        "label": "KORRIDOR on Steam",
+        "href": "https://store.steampowered.com/app/3739580/KORRIDOR/"
+      },
+      {
+        "label": "Official Discord",
+        "href": "https://discord.gg/zrvbXBM3J2"
+      }
     ],
     "info": [
-      {"label": "About", "href": "/korridor/about/"},
-      {"label": "Contact", "href": "/korridor/contact/"},
-      {"label": "Privacy", "href": "/privacy-policy#korridor"},
-      {"label": "More games", "href": "/#more-games"}
+      {
+        "label": "About",
+        "href": "/korridor/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/korridor/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy-policy#korridor"
+      },
+      {
+        "label": "More games",
+        "href": "/#more-games"
+      }
     ]
   },
   "pages": [
@@ -71,7 +145,12 @@
       "section": "builds",
       "footer": true,
       "updated": "2026-12-25",
-      "related": ["runes-tier-list", "bosses-scrolls-ending", "catacombs-map"]
+      "related": [
+        "runes-tier-list",
+        "items",
+        "bosses-scrolls-ending",
+        "catacombs-map"
+      ]
     },
     {
       "slug": "runes-tier-list",
@@ -79,15 +158,38 @@
       "section": "runes",
       "footer": true,
       "updated": "2026-12-25",
-      "related": ["builds", "catacombs-map", "bosses-scrolls-ending"]
+      "related": [
+        "builds",
+        "items",
+        "catacombs-map",
+        "bosses-scrolls-ending"
+      ]
+    },
+    {
+      "slug": "items",
+      "title": "KORRIDOR Shop Items List: All 89 Relics, Nails & Busts",
+      "section": "items",
+      "footer": true,
+      "updated": "2026-12-25",
+      "related": [
+        "runes-tier-list",
+        "builds",
+        "catacombs-map",
+        "achievements"
+      ]
     },
     {
       "slug": "catacombs-map",
       "title": "KORRIDOR Catacombs Map, Ladder, Keys & Permanent Unlocks",
       "section": "catacombs",
       "footer": true,
-      "updated": "2026-12-16",
-      "related": ["bosses-scrolls-ending", "runes-tier-list", "builds"]
+      "updated": "2026-12-25",
+      "related": [
+        "bosses-scrolls-ending",
+        "items",
+        "achievements",
+        "builds"
+      ]
     },
     {
       "slug": "bosses-scrolls-ending",
@@ -95,7 +197,25 @@
       "section": "bosses",
       "footer": true,
       "updated": "2026-12-25",
-      "related": ["catacombs-map", "builds", "runes-tier-list"]
+      "related": [
+        "catacombs-map",
+        "achievements",
+        "builds",
+        "runes-tier-list"
+      ]
+    },
+    {
+      "slug": "achievements",
+      "title": "KORRIDOR Achievements Guide: All 105 & Hidden Unlocks",
+      "section": "achievements",
+      "footer": true,
+      "updated": "2026-12-25",
+      "related": [
+        "bosses-scrolls-ending",
+        "catacombs-map",
+        "items",
+        "builds"
+      ]
     },
     {
       "slug": "about",

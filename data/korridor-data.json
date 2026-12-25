@@ -9,8 +9,8 @@
     "price_usd": "$7.99",
     "platform": "Windows PC (Steam)",
     "steam_deck": "Playable",
-    "current_patch": "Winter Patch (24 Dec 2026)",
-    "balance_patch": "Winter Patch (24 Dec 2026)",
+    "current_patch": "Winter Patch + 25 Dec Hotfix",
+    "balance_patch": "Winter Patch + 25 Dec Hotfix",
     "updated_iso": "2026-12-25",
     "updated_display": "25 Dec 2026",
     "steam_url": "https://store.steampowered.com/app/3739580/KORRIDOR/",
@@ -41,62 +41,595 @@
     "Endless stability & caps: Fire rate hard-capped at 10,000 bullets/sec with bullet packing; max 20 boss loots/sec; leaderboards reset; Steam Deck Sorbonne crash fixed; Nails can no longer be sold."
   ],
   "roadmap_2027": [
-    {"window": "Dec 2026", "update": "OST Album + Winter Patch (Shipped 24 Dec)", "details": "Remastered OST (incl. new Endless+1 & faster Endless+2+ Sorbonne tracks), 5 rune buffs, additive negative-weight fire rate, Sloth Endless HP nerf, Bust reworks & achievement fixes. Steam album pending approval; streaming starts Jan 2027."},
-    {"window": "Jan 2027", "update": "Balance Patch + Platform Ports Announcement", "details": "TinyToad plans to share its first official announcement on platform ports; target platforms and release dates are not yet confirmed."},
-    {"window": "Feb 2027", "update": "The Early Game Update", "details": "Optional faster early-game flow with stronger starting-build control for veteran players."},
-    {"window": "Mar 2027", "update": "Balance Patch + Secret Announcement", "details": "Bugfixes and an unannounced project/feature reveal."},
-    {"window": "Apr 2027", "update": "The RNG Update", "details": "More tools to steer run outcomes and make off-meta builds viable."},
-    {"window": "May 2027", "update": "Balance & Bugfix Patch", "details": "Scheduled balance adjustments and bug fixes."},
-    {"window": "Jun 2027", "update": "The Patterns Update", "details": "New mob patterns per stage, inverted boss fights in the Historical Route, and clearer boss telegraphs."},
-    {"window": "Jul 2027", "update": "Balance & Bugfix Patch", "details": "Scheduled balance adjustments and bug fixes."},
-    {"window": "Nov 2027", "update": "Free Content Update", "details": "One brand-new level, 5 new runes, and a new catacomb shop."}
+    {
+      "window": "Dec 2026",
+      "update": "OST Album + Winter Patch (Shipped 24 Dec)",
+      "details": "Remastered OST (incl. new Endless+1 & faster Endless+2+ Sorbonne tracks), 5 rune buffs, additive negative-weight fire rate, Sloth Endless HP nerf, Bust reworks & achievement fixes. Steam album pending approval; streaming starts Jan 2027."
+    },
+    {
+      "window": "Jan 2027",
+      "update": "Balance Patch + Platform Ports Announcement",
+      "details": "TinyToad plans to share its first official announcement on platform ports; target platforms and release dates are not yet confirmed."
+    },
+    {
+      "window": "Feb 2027",
+      "update": "The Early Game Update",
+      "details": "Optional faster early-game flow with stronger starting-build control for veteran players."
+    },
+    {
+      "window": "Mar 2027",
+      "update": "Balance Patch + Secret Announcement",
+      "details": "Bugfixes and an unannounced project/feature reveal."
+    },
+    {
+      "window": "Apr 2027",
+      "update": "The RNG Update",
+      "details": "More tools to steer run outcomes and make off-meta builds viable."
+    },
+    {
+      "window": "May 2027",
+      "update": "Balance & Bugfix Patch",
+      "details": "Scheduled balance adjustments and bug fixes."
+    },
+    {
+      "window": "Jun 2027",
+      "update": "The Patterns Update",
+      "details": "New mob patterns per stage, inverted boss fights in the Historical Route, and clearer boss telegraphs."
+    },
+    {
+      "window": "Jul 2027",
+      "update": "Balance & Bugfix Patch",
+      "details": "Scheduled balance adjustments and bug fixes."
+    },
+    {
+      "window": "Nov 2027",
+      "update": "Free Content Update",
+      "details": "One brand-new level, 5 new runes, and a new catacomb shop."
+    }
   ],
   "runes": [
-    {"id": "focus", "name": "Focus", "area": "Anagni", "tier": "S", "category": "Damage", "weight": null, "rare": false, "effect": "+15 bonus damage to the enemy directly ahead (applies to all damage sources), +30% fire rate, -10% spread, -1 bullet noise.", "gem": "Focus Gem", "gem_shop": "Constantinople", "gem_price": "1,750 Gold", "gem_effect": "+10% bullet speed.", "patch_note": "Buffed 10 → 15 focus damage (Nov 21)."},
-    {"id": "holy-bullet", "name": "Holy Bullet", "area": "Cluny", "tier": "S", "category": "Holy", "weight": null, "rare": false, "effect": "Charges next manual-aim shot for 800 base Holy damage and +2 pierce.", "gem": "Bullet Gem", "gem_shop": "Constantinople", "gem_price": "2,500 Gold", "gem_effect": "+2 Holy Bullet pierce.", "patch_note": "Buffed 400 → 500 → 600 → 800 damage (Dec 1)."},
-    {"id": "scar", "name": "Scar", "area": "Toulouse", "tier": "S", "category": "Damage", "weight": 5, "rare": false, "effect": "+60 Scar burst damage after stacking 16 points on one target (4 main-cannon hits baseline); +5 weight.", "gem": "Scar Gem", "gem_shop": "Naples", "gem_price": "2,500 Gold", "gem_effect": "Triggers at 32 pts instead of 16, but deals 5× Scar damage (+400%).", "patch_note": "Weight raised 0 → 5 (Nov 25)."},
-    {"id": "damocles", "name": "Damocles", "area": "Inab", "tier": "S", "category": "Defense", "weight": null, "rare": false, "effect": "+20 armor and +40% armor; stores 40% of armor-blocked damage on tough enemies and strikes on proximity or lethal threshold (hits Sloth once before pendulum phase).", "gem": "Damocles Gem", "gem_shop": "Naples", "gem_price": "2,500 Gold", "gem_effect": "Damocles strikes can now execute targets.", "patch_note": "Dec 24 Winter Patch: Armor 30 → 20, Armor Multiplier 30% → 40%."},
-    {"id": "echo", "name": "Echo", "area": "Sorbonne", "tier": "S", "category": "Damage", "weight": null, "rare": true, "effect": "Repeats 50% of all damage dealt after a short delay (0.875s normal, 0.4375s boss/Epiphany).", "gem": "Echo Gem", "gem_shop": "Naples", "gem_price": "2,500 Gold", "gem_effect": "+100% Echo trigger speed (halves delay to 0.4375s / 0.21875s).", "patch_note": "Damage 60% → 50% (Nov 25); 1st Sorbonne altar unlock."},
-
-    {"id": "haste", "name": "Haste", "area": "Anagni", "tier": "A", "category": "Fire Rate", "weight": null, "rare": false, "effect": "+70% fire rate and +5% movement speed (no published weight card).", "gem": "Haste Gem", "gem_shop": "Constantinople", "gem_price": "2,500 Gold", "gem_effect": "+15% damage.", "patch_note": "Clean early fire-rate scaler for Scar/Silver Bullet."},
-    {"id": "spread", "name": "Spread", "area": "Anagni", "tier": "A", "category": "Crowd Control", "weight": 25, "rare": false, "effect": "Adds 1 pair of side cannons dealing 50% main-cannon damage; +25 weight.", "gem": "Spread Gem", "gem_shop": "Lyon", "gem_price": "2,500 Gold", "gem_effect": "-25% cannon spread so side shots converge on bosses.", "patch_note": "Weight raised 20 → 25 (Nov 29)."},
-    {"id": "goliath", "name": "Goliath", "area": "Anagni", "tier": "A", "category": "Defense", "weight": null, "rare": false, "effect": "+700 max HP per stage, +15% movement speed, +10% body size.", "gem": "Giant Gem", "gem_shop": "Carcassonne", "gem_price": "2,500 Gold", "gem_effect": "+10 max HP per Seal.", "patch_note": "Dec 24 Winter Patch buff: HP per stage 600 → 700; core enabler for HP-scaling Holy Collapse runs."},
-    {"id": "silver-bullet", "name": "Silver Bullet", "area": "Anagni", "tier": "A", "category": "Fire Rate", "weight": 40, "rare": false, "effect": "Every 4th shot is a Silver Bullet with +40 base damage and +3 pierce; +40 weight.", "gem": "Silver Gem", "gem_shop": "Rome", "gem_price": "2,500 Gold", "gem_effect": "Every 4th Silver Bullet becomes massive (double bonus damage and pierce, +20 weight).", "patch_note": "Dec 11 buff: Pierce 2 → 3 (after Nov 29 damage 35 → 40)."},
-    {"id": "holy-fervor", "name": "Holy Fervor", "area": "Cluny", "tier": "A", "category": "Holy", "weight": null, "rare": false, "effect": "+300% fire rate while Holy effects are active.", "gem": "Fervor Gem", "gem_shop": "Constantinople", "gem_price": "2,500 Gold", "gem_effect": "+30 Holy damage added to main shots, Holy Bullet, and Holy Laser while Fervor is active.", "patch_note": "Pairs with Holy Bullet and high fire-rate triggers."},
-    {"id": "holy-bash", "name": "Holy Bash", "area": "Cluny", "tier": "A", "category": "Holy", "weight": null, "rare": false, "effect": "Close-range Holy shockwave on activation; passive +30 armor and +30% armor remain active at all times.", "gem": "Bash Gem", "gem_shop": "Lisbon", "gem_price": "2,500 Gold", "gem_effect": "Widens Holy Bash strike area.", "patch_note": "Armor 10 → 30 (Nov 20); best defensive partner for Damocles."},
-    {"id": "bloodlust", "name": "Bloodlust", "area": "Toulouse", "tier": "A", "category": "Blood", "weight": null, "rare": false, "effect": "+240% fire rate during Blood effects (triggered by close-range kills).", "gem": "Blood Gem", "gem_shop": "Lisbon", "gem_price": "2,500 Gold", "gem_effect": "+1 Bloodlust stack; -25% Blood effect duration.", "patch_note": "Dec 24 Winter Patch buff: Fire rate 200% → 240%."},
-    {"id": "fire", "name": "Fire", "area": "Toulouse", "tier": "A", "category": "Crowd Control", "weight": null, "rare": false, "effect": "+4 Fire damage ticking 6 times over 3s; stacks infinitely and ignites every target pierced.", "gem": "Fire Gem", "gem_shop": "Carcassonne", "gem_price": "2,500 Gold", "gem_effect": "Instantly executes enemies once stacked Fire damage is lethal.", "patch_note": "Dec 1 fixed re-ignition display bug."},
-    {"id": "bloodbile", "name": "Bloodbile", "area": "Toulouse", "tier": "A", "category": "Blood", "weight": null, "rare": false, "effect": "Close-range kills leave a 20% slowing bile pool dealing 20 damage over 2s.", "gem": "Bile Gem", "gem_shop": "Paris", "gem_price": "Paris Nails shop (0 Seals listed; entry cost separate)", "gem_effect": "+200% Bloodlust regen; -20% max HP.", "patch_note": "Dec 24 Winter Patch buff: Slow 15% → 20% (after Dec 11 duration 3s → 2s and damage 10 → 20)."},
-    {"id": "bloodbat", "name": "Bloodbat", "area": "Marseille", "tier": "A", "category": "Blood", "weight": null, "rare": false, "effect": "Sends a bat to a tough enemy (10 damage 3×/sec) that heals you on return; multiple bats stack on bosses.", "gem": "Bat Gem", "gem_shop": "Constantinople", "gem_price": "2,500 Gold", "gem_effect": "+50% Blood effects duration.", "patch_note": "Dec 1 buff: Bats now stack on bosses for sustained tanking."},
-    {"id": "holy-cleanse", "name": "Holy Cleanse", "area": "Inab", "tier": "A", "category": "Holy", "weight": null, "rare": false, "effect": "800 base Holy damage in an area around you during Holy; expands during boss fights and always hits the boss.", "gem": "Cleanse Gem", "gem_shop": "Lyon", "gem_price": "2,500 Gold", "gem_effect": "Blood effect size scales with Holy Cleanse.", "patch_note": "Dec 1 buff: Damage 600 → 800 and guaranteed boss hit."},
-    {"id": "holy-collapse", "name": "Holy Collapse", "area": "Inab", "tier": "A", "category": "Holy", "weight": null, "rare": false, "effect": "Deals heavy wall-proximity damage scaling with max HP; grants +150 max HP per stage.", "gem": "Collapse Gem", "gem_shop": "Lisbon", "gem_price": "2,500 Gold", "gem_effect": "Holy Collapse also deals 25% damage in the central corridor lanes.", "patch_note": "Dec 11 nerf: Bonus HP lowered 200 → 150."},
-    {"id": "aura", "name": "Aura", "area": "Sorbonne", "tier": "A", "category": "Crowd Control", "weight": 33, "rare": true, "effect": "Fires wide slow-moving projectiles with +3 pierce; +33 weight.", "gem": "Aura Gem", "gem_shop": "Constantinople", "gem_price": "2,500 Gold", "gem_effect": "Aura waves travel farther down the corridor.", "patch_note": "Dec 11 nerf: Weight 30 → 33 (Dec 1 Aura Gem price 1,750 → 2,500g); 3rd Sorbonne unlock."},
-    {"id": "portals", "name": "Portals", "area": "Sorbonne", "tier": "A", "category": "Crowd Control", "weight": null, "rare": true, "effect": "Spawns shots from random portals across 6 lanes with +45% fire-rate multiplier.", "gem": "Portal Gem", "gem_shop": "Constantinople", "gem_price": "2,500 Gold", "gem_effect": "Each portal fires 1 extra bullet.", "patch_note": "Dec 11 nerf: Laser + Portal 2× fire rate removed; 4th Sorbonne unlock."},
-    {"id": "shadow", "name": "Shadow", "area": "Sorbonne", "tier": "A", "category": "Crowd Control", "weight": null, "rare": true, "effect": "Mirrored double replicates your shots at 30% damage.", "gem": "Shadow Gem", "gem_shop": "Constantinople", "gem_price": "2,500 Gold", "gem_effect": "Shadow deals contact damage equal to your current Armor without consuming armor.", "patch_note": "Dec 11 nerf: Damage 33% → 30% (Nov 30 gem changed to 2,500g); 5th Sorbonne unlock."},
-
-    {"id": "strength", "name": "Strength", "area": "Anagni", "tier": "B", "category": "Damage", "weight": 20, "rare": false, "effect": "+16 flat base damage; +20 weight.", "gem": "Strength Gem", "gem_shop": "Constantinople", "gem_price": "2,500 Gold", "gem_effect": "+30% fire-rate multiplier.", "patch_note": "Buffed 12 → 14 → 16 damage (Nov 24); dependable Stage 1 opener."},
-    {"id": "pierce", "name": "Pierce", "area": "Anagni", "tier": "B", "category": "Crowd Control", "weight": 80, "rare": false, "effect": "+2 pierce and +6 base damage; shots keep full damage (large enemies consume 1 pierce); +80 weight.", "gem": "Pierce Gem", "gem_shop": "Constantinople", "gem_price": "2,500 Gold", "gem_effect": "+1 pierce.", "patch_note": "Weight reduced 100 → 90 → 80 (Nov 24); heavy early pick."},
-    {"id": "radius", "name": "Radius", "area": "Anagni", "tier": "B", "category": "Crowd Control", "weight": null, "rare": false, "effect": "+50% firing radius and +75% fire rate (width caps at extreme fire rates).", "gem": "Radius Gem", "gem_shop": "Constantinople", "gem_price": "2,500 Gold", "gem_effect": "-1 bullet noise.", "patch_note": "Wide lane coverage with no published weight card."},
-    {"id": "burst", "name": "Burst", "area": "Anagni", "tier": "B", "category": "Fire Rate", "weight": 80, "rare": false, "effect": "+2 extra bullets per burst and +8 base damage; +80 weight.", "gem": "Burst Gem", "gem_shop": "Constantinople", "gem_price": "2,500 Gold", "gem_effect": "+1 burst bullet.", "patch_note": "Weight reduced 90 → 80 (Nov 25); requires speed offsets."},
-    {"id": "lightning", "name": "Lightning", "area": "Anagni", "tier": "B", "category": "Crowd Control", "weight": 20, "rare": false, "effect": "Hits arc to a random nearby enemy (no bounce vs lone boss); +20 weight (some early guides list 25).", "gem": "Lightning Gem", "gem_shop": "Rome", "gem_price": "2,500 Gold", "gem_effect": "+20% bonus damage on Lightning bounces.", "patch_note": "Wave-clear tool; weak in solo boss phases. Calculator uses 20 as baseline (early guides vary 20–25)."},
-    {"id": "holy-laser", "name": "Holy Laser", "area": "Cluny", "tier": "B", "category": "Holy", "weight": null, "rare": false, "effect": "Replaces bullets with piercing beams during Holy effects.", "gem": "Laser Gem", "gem_shop": "Carcassonne", "gem_price": "2,500 Gold", "gem_effect": "+1 Holy cannon pair.", "patch_note": "Dec 11 fixed Shadow+Laser crash and removed Portal 2× fire-rate exploit."},
-    {"id": "hystery", "name": "Hystery", "area": "Cluny", "tier": "B", "category": "Fire Rate", "weight": null, "rare": false, "effect": "+50% fire-rate multiplier at the cost of -30% max HP.", "gem": "Hystery Gem", "gem_shop": "Paris", "gem_price": "Paris Nails shop (0 Seals listed; entry cost separate)", "gem_effect": "+50% fire rate at full HP; -20% max HP.", "patch_note": "Glass-cannon multiplier; stack Grunt Teeth first."},
-    {"id": "bloodshots", "name": "Bloodshots", "area": "Toulouse", "tier": "B", "category": "Blood", "weight": 15, "rare": false, "effect": "Adds 2 pairs of side cannons during Blood effects; +15 weight.", "gem": "Shots Gem", "gem_shop": "Lyon", "gem_price": "2,500 Gold", "gem_effect": "+1 Bloodlust cannon pair; +25% cannon spread.", "patch_note": "Dec 24 Winter Patch buff: Weight reduced 20 → 15."},
-    {"id": "plague", "name": "Plague", "area": "Marseille", "tier": "B", "category": "Crowd Control", "weight": null, "rare": false, "effect": "+3 Plague damage ticking 6 times over 6s; stacks spread farther on death.", "gem": "Plague Gem", "gem_shop": "Carcassonne", "gem_price": "2,500 Gold", "gem_effect": "Plague damage heals you.", "patch_note": "Excellent sustain when paired with Plague Gem."},
-    {"id": "noise", "name": "Noise", "area": "Marseille", "tier": "B", "category": "Crowd Control", "weight": null, "rare": false, "effect": "+2 bullet noise (wider random bullet spread) and +80% fire rate.", "gem": "Noise Gem", "gem_shop": "Rome", "gem_price": "2,500 Gold", "gem_effect": "+0.5 random bullet size and +10% move speed.", "patch_note": "Spread caps at high fire rate; pair with Focus or Radius Gem to tighten aim."},
-    {"id": "revenge", "name": "Revenge", "area": "Marseille", "tier": "B", "category": "Defense", "weight": null, "rare": false, "effect": "Reflects 40% of unblocked damage taken to a tough enemy (+8 range, +30% regen); armor-blocked hits do not count.", "gem": "Revenge Gem", "gem_shop": "Lyon", "gem_price": "2,500 Gold", "gem_effect": "+4 Revenge range.", "patch_note": "Conflicts with heavy Armor builds—use with raw HP/regen."},
-    {"id": "avenge", "name": "Avenge", "area": "Marseille", "tier": "B", "category": "Defense", "weight": null, "rare": false, "effect": "Reflects 40% of unblocked damage taken to nearby enemies (+16 range, +40% regen); armor-blocked hits do not count.", "gem": "Avenge Gem", "gem_shop": "Naples", "gem_price": "2,500 Gold", "gem_effect": "+15 Avenge range.", "patch_note": "AoE counterpart to Revenge; scales with HP pool."},
-    {"id": "passion", "name": "Passion", "area": "Inab", "tier": "B", "category": "Damage", "weight": null, "rare": false, "effect": "+8 base damage and +20% damage multiplier, -30% max HP.", "gem": "Passion Gem", "gem_shop": "Paris", "gem_price": "Paris Nails shop (0 Seals listed; entry cost separate)", "gem_effect": "+25% damage at full HP; -20% max HP.", "patch_note": "High-risk multiplier for glass-cannon Endless runs."},
-    {"id": "destroyer", "name": "Destroyer", "area": "Inab", "tier": "B", "category": "Damage", "weight": 180, "rare": false, "effect": "+50 base damage, +20% damage multiplier, +1 bullet size, and +180 weight.", "gem": "Destroyer Gem", "gem_shop": "Rome", "gem_price": "2,500 Gold", "gem_effect": "Overkill damage carries through to enemies behind.", "patch_note": "Dec 1 rework: 70 → 50 flat damage + new 20% multiplier; Dec 2 fixed invisible bullets; Dec 16 Pre-Winter Patch fixed Destroyer Gem reducing bullets to nothing on fire."},
-    {"id": "onde", "name": "Onde", "area": "Sorbonne", "tier": "B", "category": "Fire Rate", "weight": null, "rare": true, "effect": "+110% fire rate oscillating smoothly by ±90 points every ~6.28s.", "gem": "Onde Gem", "gem_shop": "Lisbon", "gem_price": "2,500 Gold", "gem_effect": "+0.75% Onde cycle speed (6.283s → 6.236s).", "patch_note": "Dec 11 nerf: Base fire rate 120% → 110%; 2nd Sorbonne altar unlock."}
+    {
+      "id": "focus",
+      "name": "Focus",
+      "area": "Anagni",
+      "tier": "S",
+      "category": "Damage",
+      "weight": null,
+      "rare": false,
+      "effect": "+15 bonus damage to the enemy directly ahead (applies to all damage sources), +30% fire rate, -10% spread, -1 bullet noise.",
+      "gem": "Focus Gem",
+      "gem_shop": "Constantinople",
+      "gem_price": "1,750 Gold",
+      "gem_effect": "+10% bullet speed and +10% fire rate.",
+      "patch_note": "Buffed 10 → 15 focus damage (Nov 21)."
+    },
+    {
+      "id": "holy-bullet",
+      "name": "Holy Bullet",
+      "area": "Cluny",
+      "tier": "S",
+      "category": "Holy",
+      "weight": null,
+      "rare": false,
+      "effect": "Charges next manual-aim shot for 800 base Holy damage and +2 pierce.",
+      "gem": "Bullet Gem",
+      "gem_shop": "Constantinople",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "+2 Holy Bullet pierce.",
+      "patch_note": "Buffed 400 → 500 → 600 → 800 damage (Dec 1)."
+    },
+    {
+      "id": "scar",
+      "name": "Scar",
+      "area": "Toulouse",
+      "tier": "S",
+      "category": "Damage",
+      "weight": 5,
+      "rare": false,
+      "effect": "+60 Scar burst damage after stacking 16 points on one target (4 main-cannon hits baseline); +5 weight.",
+      "gem": "Scar Gem",
+      "gem_shop": "Naples",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "Triggers at 32 pts instead of 16, but deals 5× Scar damage (+400%).",
+      "patch_note": "Weight raised 0 → 5 (Nov 25)."
+    },
+    {
+      "id": "damocles",
+      "name": "Damocles",
+      "area": "Inab",
+      "tier": "S",
+      "category": "Defense",
+      "weight": null,
+      "rare": false,
+      "effect": "+20 armor and +40% armor; stores 40% of armor-blocked damage on tough enemies and strikes on proximity or lethal threshold (hits Sloth once before pendulum phase).",
+      "gem": "Damocles Gem",
+      "gem_shop": "Naples",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "Damocles strikes can now execute targets.",
+      "patch_note": "Dec 24 Winter Patch: Armor 30 → 20, Armor Multiplier 30% → 40%."
+    },
+    {
+      "id": "echo",
+      "name": "Echo",
+      "area": "Sorbonne",
+      "tier": "S",
+      "category": "Damage",
+      "weight": null,
+      "rare": true,
+      "effect": "Repeats 50% of all damage dealt after a short delay (0.875s normal, 0.4375s boss/Epiphany).",
+      "gem": "Echo Gem",
+      "gem_shop": "Naples",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "+100% Echo trigger speed (halves delay to 0.4375s / 0.21875s).",
+      "patch_note": "Damage 60% → 50% (Nov 25); 1st Sorbonne altar unlock."
+    },
+    {
+      "id": "haste",
+      "name": "Haste",
+      "area": "Anagni",
+      "tier": "A",
+      "category": "Fire Rate",
+      "weight": null,
+      "rare": false,
+      "effect": "+70% fire rate and +5% movement speed (no published weight card).",
+      "gem": "Haste Gem",
+      "gem_shop": "Constantinople",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "+15% damage.",
+      "patch_note": "Clean early fire-rate scaler for Scar/Silver Bullet."
+    },
+    {
+      "id": "spread",
+      "name": "Spread",
+      "area": "Anagni",
+      "tier": "A",
+      "category": "Crowd Control",
+      "weight": 25,
+      "rare": false,
+      "effect": "Adds 1 pair of side cannons dealing 50% main-cannon damage; +25 weight.",
+      "gem": "Spread Gem",
+      "gem_shop": "Lyon",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "-25% cannon spread so side shots converge on bosses.",
+      "patch_note": "Weight raised 20 → 25 (Nov 29)."
+    },
+    {
+      "id": "goliath",
+      "name": "Goliath",
+      "area": "Anagni",
+      "tier": "A",
+      "category": "Defense",
+      "weight": null,
+      "rare": false,
+      "effect": "+700 max HP per stage, +15% movement speed, +10% body size.",
+      "gem": "Giant Gem",
+      "gem_shop": "Carcassonne",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "+10 max HP per Seal.",
+      "patch_note": "Dec 24 Winter Patch buff: HP per stage 600 → 700; core enabler for HP-scaling Holy Collapse runs."
+    },
+    {
+      "id": "silver-bullet",
+      "name": "Silver Bullet",
+      "area": "Anagni",
+      "tier": "A",
+      "category": "Fire Rate",
+      "weight": 40,
+      "rare": false,
+      "effect": "Every 4th shot is a Silver Bullet with +40 base damage and +3 pierce; +40 weight.",
+      "gem": "Silver Gem",
+      "gem_shop": "Rome",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "Every 4th Silver Bullet becomes massive (double bonus damage and pierce, +20 weight).",
+      "patch_note": "Dec 11 buff: Pierce 2 → 3 (after Nov 29 damage 35 → 40)."
+    },
+    {
+      "id": "holy-fervor",
+      "name": "Holy Fervor",
+      "area": "Cluny",
+      "tier": "A",
+      "category": "Holy",
+      "weight": null,
+      "rare": false,
+      "effect": "+300% fire rate while Holy effects are active.",
+      "gem": "Fervor Gem",
+      "gem_shop": "Constantinople",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "+30 Holy damage added to main shots, Holy Bullet, and Holy Laser while Fervor is active.",
+      "patch_note": "Pairs with Holy Bullet and high fire-rate triggers."
+    },
+    {
+      "id": "holy-bash",
+      "name": "Holy Bash",
+      "area": "Cluny",
+      "tier": "A",
+      "category": "Holy",
+      "weight": null,
+      "rare": false,
+      "effect": "Close-range Holy shockwave on activation; passive +30 armor and +30% armor remain active at all times.",
+      "gem": "Bash Gem",
+      "gem_shop": "Lisbon",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "Widens Holy Bash strike area.",
+      "patch_note": "Armor 10 → 30 (Nov 20); best defensive partner for Damocles."
+    },
+    {
+      "id": "bloodlust",
+      "name": "Bloodlust",
+      "area": "Toulouse",
+      "tier": "A",
+      "category": "Blood",
+      "weight": null,
+      "rare": false,
+      "effect": "+240% fire rate during Blood effects (triggered by close-range kills).",
+      "gem": "Blood Gem",
+      "gem_shop": "Lisbon",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "+1 Bloodlust stack; -25% Blood effect duration.",
+      "patch_note": "Dec 24 Winter Patch buff: Fire rate 200% → 240%."
+    },
+    {
+      "id": "fire",
+      "name": "Fire",
+      "area": "Toulouse",
+      "tier": "A",
+      "category": "Crowd Control",
+      "weight": null,
+      "rare": false,
+      "effect": "+4 Fire damage ticking 6 times over 3s; stacks infinitely and ignites every target pierced.",
+      "gem": "Fire Gem",
+      "gem_shop": "Carcassonne",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "Instantly executes enemies once stacked Fire damage is lethal.",
+      "patch_note": "Dec 1 fixed re-ignition display bug."
+    },
+    {
+      "id": "bloodbile",
+      "name": "Bloodbile",
+      "area": "Toulouse",
+      "tier": "A",
+      "category": "Blood",
+      "weight": null,
+      "rare": false,
+      "effect": "Close-range kills leave a 20% slowing bile pool dealing 20 damage over 2s.",
+      "gem": "Bile Gem",
+      "gem_shop": "Paris",
+      "gem_price": "Paris Nails shop (0 Seals listed; entry cost separate)",
+      "gem_effect": "+200% Bloodlust regen; -20% max HP.",
+      "patch_note": "Dec 24 Winter Patch buff: Slow 15% → 20% (after Dec 11 duration 3s → 2s and damage 10 → 20)."
+    },
+    {
+      "id": "bloodbat",
+      "name": "Bloodbat",
+      "area": "Marseille",
+      "tier": "A",
+      "category": "Blood",
+      "weight": null,
+      "rare": false,
+      "effect": "Sends a bat to a tough enemy (10 damage 3×/sec) that heals you on return; multiple bats stack on bosses.",
+      "gem": "Bat Gem",
+      "gem_shop": "Constantinople",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "+50% Blood effects duration.",
+      "patch_note": "Dec 1 buff: Bats now stack on bosses for sustained tanking."
+    },
+    {
+      "id": "holy-cleanse",
+      "name": "Holy Cleanse",
+      "area": "Inab",
+      "tier": "A",
+      "category": "Holy",
+      "weight": null,
+      "rare": false,
+      "effect": "800 base Holy damage in an area around you during Holy; expands during boss fights and always hits the boss.",
+      "gem": "Cleanse Gem",
+      "gem_shop": "Lyon",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "Blood effect size scales with Holy Cleanse.",
+      "patch_note": "Dec 1 buff: Damage 600 → 800 and guaranteed boss hit."
+    },
+    {
+      "id": "holy-collapse",
+      "name": "Holy Collapse",
+      "area": "Inab",
+      "tier": "A",
+      "category": "Holy",
+      "weight": null,
+      "rare": false,
+      "effect": "Deals heavy wall-proximity damage scaling with max HP; grants +150 max HP per stage.",
+      "gem": "Collapse Gem",
+      "gem_shop": "Lisbon",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "Holy Collapse also deals 25% damage in the central corridor lanes.",
+      "patch_note": "Dec 11 nerf: Bonus HP lowered 200 → 150."
+    },
+    {
+      "id": "aura",
+      "name": "Aura",
+      "area": "Sorbonne",
+      "tier": "A",
+      "category": "Crowd Control",
+      "weight": 33,
+      "rare": true,
+      "effect": "Fires wide slow-moving projectiles with +3 pierce; +33 weight.",
+      "gem": "Aura Gem",
+      "gem_shop": "Constantinople",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "Aura waves travel farther down the corridor.",
+      "patch_note": "Dec 11 nerf: Weight 30 → 33 (Dec 1 Aura Gem price 1,750 → 2,500g); 3rd Sorbonne unlock."
+    },
+    {
+      "id": "portals",
+      "name": "Portals",
+      "area": "Sorbonne",
+      "tier": "A",
+      "category": "Crowd Control",
+      "weight": null,
+      "rare": true,
+      "effect": "Spawns shots from random portals across 6 lanes with +45% fire-rate multiplier.",
+      "gem": "Portal Gem",
+      "gem_shop": "Constantinople",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "Each portal fires 1 extra bullet.",
+      "patch_note": "Dec 11 nerf: Laser + Portal 2× fire rate removed; 4th Sorbonne unlock."
+    },
+    {
+      "id": "shadow",
+      "name": "Shadow",
+      "area": "Sorbonne",
+      "tier": "A",
+      "category": "Crowd Control",
+      "weight": null,
+      "rare": true,
+      "effect": "Mirrored double replicates your shots at 30% damage.",
+      "gem": "Shadow Gem",
+      "gem_shop": "Constantinople",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "Shadow deals contact damage equal to your current Armor without consuming armor.",
+      "patch_note": "Dec 11 nerf: Damage 33% → 30% (Nov 30 gem changed to 2,500g); 5th Sorbonne unlock."
+    },
+    {
+      "id": "strength",
+      "name": "Strength",
+      "area": "Anagni",
+      "tier": "B",
+      "category": "Damage",
+      "weight": 20,
+      "rare": false,
+      "effect": "+16 flat base damage; +20 weight.",
+      "gem": "Strength Gem",
+      "gem_shop": "Constantinople",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "+30% fire-rate multiplier.",
+      "patch_note": "Buffed 12 → 14 → 16 damage (Nov 24); dependable Stage 1 opener."
+    },
+    {
+      "id": "pierce",
+      "name": "Pierce",
+      "area": "Anagni",
+      "tier": "B",
+      "category": "Crowd Control",
+      "weight": 80,
+      "rare": false,
+      "effect": "+2 pierce and +6 base damage; shots keep full damage (large enemies consume 1 pierce); +80 weight.",
+      "gem": "Pierce Gem",
+      "gem_shop": "Constantinople",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "+1 pierce.",
+      "patch_note": "Weight reduced 100 → 90 → 80 (Nov 24); heavy early pick."
+    },
+    {
+      "id": "radius",
+      "name": "Radius",
+      "area": "Anagni",
+      "tier": "B",
+      "category": "Crowd Control",
+      "weight": null,
+      "rare": false,
+      "effect": "+50% firing radius and +75% fire rate (width caps at extreme fire rates).",
+      "gem": "Radius Gem",
+      "gem_shop": "Constantinople",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "-1 bullet noise.",
+      "patch_note": "Wide lane coverage with no published weight card."
+    },
+    {
+      "id": "burst",
+      "name": "Burst",
+      "area": "Anagni",
+      "tier": "B",
+      "category": "Fire Rate",
+      "weight": 80,
+      "rare": false,
+      "effect": "+2 extra bullets per burst and +8 base damage; +80 weight.",
+      "gem": "Burst Gem",
+      "gem_shop": "Constantinople",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "+1 burst bullet.",
+      "patch_note": "Weight reduced 90 → 80 (Nov 25); requires speed offsets."
+    },
+    {
+      "id": "lightning",
+      "name": "Lightning",
+      "area": "Anagni",
+      "tier": "B",
+      "category": "Crowd Control",
+      "weight": 20,
+      "rare": false,
+      "effect": "Hits arc to a random nearby enemy (no bounce vs lone boss); +20 weight (some early guides list 25).",
+      "gem": "Lightning Gem",
+      "gem_shop": "Rome",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "+20% bonus damage on Lightning bounces.",
+      "patch_note": "Wave-clear tool; weak in solo boss phases. Calculator uses 20 as baseline (early guides vary 20–25)."
+    },
+    {
+      "id": "holy-laser",
+      "name": "Holy Laser",
+      "area": "Cluny",
+      "tier": "B",
+      "category": "Holy",
+      "weight": null,
+      "rare": false,
+      "effect": "Replaces bullets with piercing beams during Holy effects.",
+      "gem": "Laser Gem",
+      "gem_shop": "Carcassonne",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "+1 Holy cannon pair.",
+      "patch_note": "Dec 11 fixed Shadow+Laser crash and removed Portal 2× fire-rate exploit."
+    },
+    {
+      "id": "hystery",
+      "name": "Hystery",
+      "area": "Cluny",
+      "tier": "B",
+      "category": "Fire Rate",
+      "weight": null,
+      "rare": false,
+      "effect": "+50% fire-rate multiplier at the cost of -30% max HP.",
+      "gem": "Hystery Gem",
+      "gem_shop": "Paris",
+      "gem_price": "Paris Nails shop (0 Seals listed; entry cost separate)",
+      "gem_effect": "+50% fire rate at full HP; -20% max HP.",
+      "patch_note": "Glass-cannon multiplier; stack Grunt Teeth first."
+    },
+    {
+      "id": "bloodshots",
+      "name": "Bloodshots",
+      "area": "Toulouse",
+      "tier": "B",
+      "category": "Blood",
+      "weight": 15,
+      "rare": false,
+      "effect": "Adds 2 pairs of side cannons during Blood effects; +15 weight.",
+      "gem": "Shots Gem",
+      "gem_shop": "Lyon",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "+1 Bloodlust cannon pair; +25% cannon spread.",
+      "patch_note": "Dec 24 Winter Patch buff: Weight reduced 20 → 15."
+    },
+    {
+      "id": "plague",
+      "name": "Plague",
+      "area": "Marseille",
+      "tier": "B",
+      "category": "Crowd Control",
+      "weight": null,
+      "rare": false,
+      "effect": "+3 Plague damage ticking 6 times over 6s; stacks spread farther on death.",
+      "gem": "Plague Gem",
+      "gem_shop": "Carcassonne",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "Plague damage heals you.",
+      "patch_note": "Excellent sustain when paired with Plague Gem."
+    },
+    {
+      "id": "noise",
+      "name": "Noise",
+      "area": "Marseille",
+      "tier": "B",
+      "category": "Crowd Control",
+      "weight": null,
+      "rare": false,
+      "effect": "+2 bullet noise (wider random bullet spread) and +80% fire rate.",
+      "gem": "Noise Gem",
+      "gem_shop": "Rome",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "+0.5 random bullet size and +10% move speed.",
+      "patch_note": "Spread caps at high fire rate; pair with Focus or Radius Gem to tighten aim."
+    },
+    {
+      "id": "revenge",
+      "name": "Revenge",
+      "area": "Marseille",
+      "tier": "B",
+      "category": "Defense",
+      "weight": null,
+      "rare": false,
+      "effect": "Reflects 40% of unblocked damage taken to a tough enemy (+8 range, +30% regen); armor-blocked hits do not count.",
+      "gem": "Revenge Gem",
+      "gem_shop": "Lyon",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "+3 Revenge range (some earlier tables list +4).",
+      "patch_note": "Conflicts with heavy Armor builds—use with raw HP/regen."
+    },
+    {
+      "id": "avenge",
+      "name": "Avenge",
+      "area": "Marseille",
+      "tier": "B",
+      "category": "Defense",
+      "weight": null,
+      "rare": false,
+      "effect": "Reflects 40% of unblocked damage taken to nearby enemies (+16 range, +40% regen); armor-blocked hits do not count.",
+      "gem": "Avenge Gem",
+      "gem_shop": "Naples",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "+15 Avenge range.",
+      "patch_note": "AoE counterpart to Revenge; scales with HP pool."
+    },
+    {
+      "id": "passion",
+      "name": "Passion",
+      "area": "Inab",
+      "tier": "B",
+      "category": "Damage",
+      "weight": null,
+      "rare": false,
+      "effect": "+8 base damage and +20% damage multiplier, -30% max HP.",
+      "gem": "Passion Gem",
+      "gem_shop": "Paris",
+      "gem_price": "Paris Nails shop (0 Seals listed; entry cost separate)",
+      "gem_effect": "+25% damage at full HP; -20% max HP.",
+      "patch_note": "High-risk multiplier for glass-cannon Endless runs."
+    },
+    {
+      "id": "destroyer",
+      "name": "Destroyer",
+      "area": "Inab",
+      "tier": "B",
+      "category": "Damage",
+      "weight": 180,
+      "rare": false,
+      "effect": "+50 base damage, +20% damage multiplier, +1 bullet size, and +180 weight.",
+      "gem": "Destroyer Gem",
+      "gem_shop": "Rome",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "Overkill damage carries through to enemies behind.",
+      "patch_note": "Dec 1 rework: 70 → 50 flat damage + new 20% multiplier; Dec 16 fixed Destroyer Gem reducing bullets to nothing. Community code dumps list 160 weight while earlier cards list 180 (calculator uses 180 as conservative upper bound)."
+    },
+    {
+      "id": "onde",
+      "name": "Onde",
+      "area": "Sorbonne",
+      "tier": "B",
+      "category": "Fire Rate",
+      "weight": null,
+      "rare": true,
+      "effect": "+110% base fire rate oscillating smoothly by ±90 points (+20% to +200%) every ~6.28s.",
+      "gem": "Onde Gem",
+      "gem_shop": "Lisbon",
+      "gem_price": "2,500 Gold",
+      "gem_effect": "+0.75% Onde cycle speed (6.283s → 6.236s).",
+      "patch_note": "Dec 11 nerf: Base fire rate 120% → 110%; 2nd Sorbonne altar unlock."
+    }
   ],
   "builds": [
     {
       "id": "focus-echo-boss",
       "name": "Focus + Echo Boss Shredder",
       "goal": "All-Rounder / First Clear & Endless",
-      "core_runes": ["Focus", "Spread", "Scar", "Echo"],
-      "key_gems": ["Echo Gem (Naples)", "Spread Gem (Lyon)", "Scar Gem (Naples)"],
+      "core_runes": [
+        "Focus",
+        "Spread",
+        "Scar",
+        "Echo"
+      ],
+      "key_gems": [
+        "Echo Gem (Naples)",
+        "Spread Gem (Lyon)",
+        "Scar Gem (Naples)"
+      ],
       "summary": "Stack Focus and Echo for universal multiplicative boss DPS while keeping published rune weight low (Spread +25, Scar +5; Focus and Echo unlisted) to limit slowdown in Cluny and Sorbonne.",
       "order": [
         "Anagni: Pick Focus first (or Strength if Focus misses), then Spread for lane coverage.",
@@ -114,9 +647,20 @@
       "id": "scar-silver-rapid",
       "name": "Silver Bullet + Scar Rapid-Hit",
       "goal": "Post-Dec 11 Wave & Boss Melt",
-      "core_runes": ["Haste", "Silver Bullet", "Scar", "Fire"],
-      "key_gems": ["Silver Gem (Rome)", "Scar Gem (Naples)", "Fire Gem (Carcassonne)"],
-      "gem_weights": {"Silver Gem": 20},
+      "core_runes": [
+        "Haste",
+        "Silver Bullet",
+        "Scar",
+        "Fire"
+      ],
+      "key_gems": [
+        "Silver Gem (Rome)",
+        "Scar Gem (Naples)",
+        "Fire Gem (Carcassonne)"
+      ],
+      "gem_weights": {
+        "Silver Gem": 20
+      },
       "summary": "Capitalizes on the Dec 11 Silver Bullet buff (Pierce 2 → 3). Haste and Fire (both with no published weight card) accelerate Scar triggers while every 4th Silver Bullet clears full lanes.",
       "order": [
         "Anagni: Take Haste and Silver Bullet (+40 weight, +3 pierce post-Dec 11).",
@@ -134,8 +678,17 @@
       "id": "damocles-armor-tank",
       "name": "Damocles + Holy Bash Armor Tank",
       "goal": "Safe Sloth Clears & 5-Scroll Runs",
-      "core_runes": ["Goliath", "Holy Bash", "Damocles", "Bloodbat"],
-      "key_gems": ["Damocles Gem (Naples)", "Shadow Gem (Constantinople)", "Giant Gem (Carcassonne)"],
+      "core_runes": [
+        "Goliath",
+        "Holy Bash",
+        "Damocles",
+        "Bloodbat"
+      ],
+      "key_gems": [
+        "Damocles Gem (Naples)",
+        "Shadow Gem (Constantinople)",
+        "Giant Gem (Carcassonne)"
+      ],
       "summary": "Built for zero-death 5-scroll routes and comfortable Sloth clears. Armor from Holy Bash and Damocles absorbs hits and converts 40% of blocked damage into lethal counter-strikes.",
       "order": [
         "Pre-run Prep: Hold all 30 Grunt Teeth (+300 starting max HP) instead of selling them early.",
@@ -153,8 +706,17 @@
       "id": "holy-bullet-opener",
       "name": "Holy Bullet + Fervor Burst",
       "goal": "Boss Burst & Manual-Aim Nuke",
-      "core_runes": ["Focus", "Holy Bullet", "Holy Fervor", "Holy Cleanse"],
-      "key_gems": ["Bullet Gem (Constantinople)", "Fervor Gem (Constantinople)", "Echo Gem (Naples)"],
+      "core_runes": [
+        "Focus",
+        "Holy Bullet",
+        "Holy Fervor",
+        "Holy Cleanse"
+      ],
+      "key_gems": [
+        "Bullet Gem (Constantinople)",
+        "Fervor Gem (Constantinople)",
+        "Echo Gem (Naples)"
+      ],
       "summary": "Leverages the Dec 1 buffs to Holy Bullet (800 base damage) and Holy Cleanse (800 damage, always hits bosses). Manual-aim burst chunks bosses as soon as phases open.",
       "order": [
         "Anagni: Pick Focus for centered boss damage and tight spread.",
@@ -170,40 +732,269 @@
     }
   ],
   "bosses": [
-    {"name": "Philip the Fair", "area": "Anagni Dungeon", "stage_role": "Stage 1 Starter Boss", "forgive_scroll": "Yes (1 of 5)", "mechanics": "Introductory corridor boss backed by Imps and Priests. Straightforward lane pressure tests flat DPS and basic dodging.", "tip": "Take Strength, Focus, or Silver Bullet in Anagni and clear Priests early for Common Gem drops."},
-    {"name": "Hugh of Semur", "area": "Cluny Undercroft", "stage_role": "Stage 2 Standard Path", "forgive_scroll": "Yes (2 of 5)", "mechanics": "Drops heavy corridor walls that punish standing still. Buffed in late-November patches; Dec 11 fixed walls occasionally falling early.", "tip": "Keep published Weight low (<60) so you can strafe cleanly between wall gaps, or stack Holy Bash armor."},
-    {"name": "Simon and Amaury", "area": "Moat of Toulouse", "stage_role": "Stage 3 Standard / Descent Start", "forgive_scroll": "Yes (3 of 5)", "mechanics": "Dual-boss fight. Simon telegraphs charges and leaves burning ground trails while Crusader Grunts and Inquisitors crowd lanes.", "tip": "Watch Simon's telegraph and exit the burning lane completely—do not just backpedal straight down fire."},
-    {"name": "Philip and Joan", "area": "Marseille Stockades", "stage_role": "Stage 4 Standard Path", "forgive_scroll": "Yes (4 of 5)", "mechanics": "High-pressure dual fight surrounded by resurrecting Confessors and Cannibal Grunts. Dec 11 eased Marseille Level 2 while tightening Level 5.", "tip": "Focus down Confessors immediately and use Spread + Spread Gem or Bloodbat sustain to outlast dual lanes."},
-    {"name": "Bernard of Clairvaux", "area": "Wastes of Inab", "stage_role": "Optional Detour via Lisbon", "forgive_scroll": "Yes (5 of 5 — required for Secret Ending)", "mechanics": "Drops lethal crosses across lanes (Dec 11 fixed early cross drops). Required detour both for the 5th Forgive Scroll and for Inab's rune pool (Damocles, Holy Cleanse, Destroyer).", "tip": "Enter via Lisbon's wooden door left of center; Inab Level 3 was toned down in the Dec 11 patch."},
-    {"name": "Sloth", "area": "The Sorbonne", "stage_role": "Final Boss (after 5 combat stages)", "forgive_scroll": "No (Final Boss → Endless Mode)", "mechanics": "Triggers automatically on the combat exit after 5 cleared stages. Features a pendulum phase plus Memory Trolls (double explosion), Sorcerers (stun), and Summoner Grunts. Dec 24 Winter Patch nerfed Sloth's Endless HP to compensate for the additive negative-weight fire-rate change.", "tip": "Bank all 5 Forgive Scrolls in Naples BEFORE entering Sorbonne. Damocles strikes Sloth once before the pendulum phase; step away from Memory Trolls after their first blast."}
+    {
+      "name": "Philip the Fair",
+      "area": "Anagni Dungeon",
+      "stage_role": "Stage 1 Standard / Stage 4 Sleep Route",
+      "forgive_scroll": "Yes (Scroll #4 on Sleep route)",
+      "mechanics": "Introductory corridor boss backed by Imps and Priests. Straightforward lane pressure tests flat DPS and basic dodging.",
+      "tip": "Take Strength, Focus, or Silver Bullet in Anagni and clear Priests early for Common Gem drops."
+    },
+    {
+      "name": "Hugh of Semur",
+      "area": "Cluny Undercroft",
+      "stage_role": "Stage 2 Standard / Stage 1 Sleep Route",
+      "forgive_scroll": "Yes (Scroll #1 on Sleep route)",
+      "mechanics": "Drops heavy corridor walls that punish standing still. Buffed in late-November patches; Dec 11 fixed walls occasionally falling early.",
+      "tip": "Keep published Weight low (<60) so you can strafe cleanly between wall gaps, or stack Holy Bash armor."
+    },
+    {
+      "name": "Simon and Amaury",
+      "area": "Moat of Toulouse",
+      "stage_role": "Stage 3 Standard / Descent Start / Stage 3 Sleep Route",
+      "forgive_scroll": "Yes (Scroll #3 on Sleep route)",
+      "mechanics": "Dual-boss fight. Simon telegraphs charges and leaves burning ground trails while Crusader Grunts and Inquisitors crowd lanes.",
+      "tip": "Watch Simon's telegraph and exit the burning lane completely—do not just backpedal straight down fire."
+    },
+    {
+      "name": "Philip and Joan",
+      "area": "Marseille Stockades",
+      "stage_role": "Stage 4 Standard / Stage 5 Sleep Route (→ Naples)",
+      "forgive_scroll": "Yes (Scroll #5 on Sleep route → Naples shelf)",
+      "mechanics": "High-pressure dual fight surrounded by resurrecting Confessors and Cannibal Grunts. Dec 11 eased Marseille Level 2 while tightening Level 5.",
+      "tip": "Focus down Confessors immediately and use Spread + Spread Gem or Bloodbat sustain to outlast dual lanes."
+    },
+    {
+      "name": "Bernard of Clairvaux",
+      "area": "Wastes of Inab",
+      "stage_role": "Optional Detour via Lisbon / Stage 2 Sleep Route",
+      "forgive_scroll": "Yes (Scroll #2 on Sleep route — required for Secret Ending)",
+      "mechanics": "Drops lethal crosses across lanes (Dec 11 fixed early cross drops). Required detour both for the 2nd Forgive Scroll on the Sleep Mode historical loop and for Inab's rune pool (Damocles, Holy Cleanse, Destroyer).",
+      "tip": "Enter via Lisbon's wooden door left of center; Inab Level 3 was toned down in the Dec 11 patch."
+    },
+    {
+      "name": "Sloth",
+      "area": "The Sorbonne",
+      "stage_role": "Final Boss (after 5 combat stages)",
+      "forgive_scroll": "No (Final Boss → Endless Mode)",
+      "mechanics": "Triggers automatically on the combat exit after 5 cleared stages. Features a pendulum phase plus Memory Trolls (double explosion), Sorcerers (stun), and Summoner Grunts. Dec 24 Winter Patch nerfed Sloth's Endless HP to compensate for the additive negative-weight fire-rate change.",
+      "tip": "Bank all 5 Forgive Scrolls in Naples BEFORE entering Sorbonne. Damocles strikes Sloth once before the pendulum phase; step away from Memory Trolls after their first blast."
+    }
   ],
   "catacomb_keys": [
-    {"step": 1, "item": "Rome → Lyon Shortcut Lever", "where": "Lyon (high up, slightly left of center)", "opens": "Hidden left wall passage in Rome straight to Lyon (skips Bologna/Cluny).", "persist": "Permanent across runs"},
-    {"step": 2, "item": "Paris Key", "where": "Naples (left side, after beating Marseille)", "opens": "Big red double doors on the left in Clermont leading to Paris.", "persist": "Permanent across runs"},
-    {"step": 3, "item": "Fireball", "where": "Paris (click flame in hanging ring on the left before leaving)", "opens": "Floor hatch on the left in Lyon leading down to Avignon.", "persist": "Permanent across runs"},
-    {"step": 4, "item": "Ladder", "where": "Avignon (lower right, beside the hanging skulls)", "opens": "High upper-right hatch in Antioch (after Inab) leading to Constantinople.", "persist": "Permanent across runs"},
-    {"step": 5, "item": "Pipe", "where": "Constantinople (leaning right of the Two-Headed Merchant, between counter and grate)", "opens": "Waterfall passage on the right in Lisbon leading to Malta.", "persist": "Permanent across runs"},
-    {"step": 6, "item": "Lisbon Shortcut Lever", "where": "Lisbon (under the golden sun, left of the wooden Inab door)", "opens": "Left sun-symbol stairs in Carcassonne straight to Lisbon.", "persist": "Permanent across runs"}
+    {
+      "step": 1,
+      "item": "Rome → Lyon Shortcut Lever",
+      "where": "Lyon (high up, slightly left of center)",
+      "opens": "Hidden left wall passage in Rome straight to Lyon (skips Bologna/Cluny).",
+      "persist": "Permanent across runs"
+    },
+    {
+      "step": 2,
+      "item": "Paris Key",
+      "where": "Naples (left side, after beating Marseille)",
+      "opens": "Big red double doors on the left in Clermont leading to Paris.",
+      "persist": "Permanent across runs"
+    },
+    {
+      "step": 3,
+      "item": "Fireball",
+      "where": "Paris (click flame in hanging ring on the left before leaving)",
+      "opens": "Floor hatch on the left in Lyon leading down to Avignon.",
+      "persist": "Permanent across runs"
+    },
+    {
+      "step": 4,
+      "item": "Ladder",
+      "where": "Avignon (lower right, beside the hanging skulls)",
+      "opens": "High upper-right hatch in Antioch (after Inab) leading to Constantinople.",
+      "persist": "Permanent across runs"
+    },
+    {
+      "step": 5,
+      "item": "Pipe",
+      "where": "Constantinople (leaning right of the Two-Headed Merchant, between counter and grate)",
+      "opens": "Waterfall passage on the right in Lisbon leading to Malta.",
+      "persist": "Permanent across runs"
+    },
+    {
+      "step": 6,
+      "item": "Lisbon Shortcut Lever",
+      "where": "Lisbon (under the golden sun, left of the wooden Inab door)",
+      "opens": "Left sun-symbol stairs in Carcassonne straight to Lisbon.",
+      "persist": "Permanent across runs"
+    }
   ],
   "catacomb_rooms": [
-    {"room": "Rome", "after": "Anagni", "shop": "Coffins (Destroyer, Lightning, Noise, Silver gems)", "exits": "Left beside merchant → Bologna (to Cluny); far-left hidden passage → Lyon (needs Lyon lever).", "secrets": "Reroll Dice Bowl #1."},
-    {"room": "Bologna", "after": "Rome / Sleep Mode start", "shop": "Ban Room (ban unwanted runes before combat)", "exits": "Door under crest → Cluny entrance.", "secrets": "Sleep Mode starting room; Dec 1 spaced out Ban pages for controllers."},
-    {"room": "Clermont", "after": "Cluny", "shop": "Transition stop", "exits": "Big red double doors left → Paris (needs Paris Key); barred grate right → Lyon.", "secrets": "Reroll Dice Bowl #2."},
-    {"room": "Lyon", "after": "Clermont / Rome shortcut", "shop": "Tavern (Shots, Cleanse, Revenge, Spread gems)", "exits": "Green grate right → Moat of Toulouse; left floor hatch → Avignon (needs Fireball).", "secrets": "High left lever unlocks Rome → Lyon shortcut; optional cups deal."},
-    {"room": "Carcassonne", "after": "Moat of Toulouse", "shop": "Imps (Fire, Giant, Plague, Laser gems)", "exits": "Left stairs with sun symbol → Lisbon (needs Lisbon lever); turquoise grate right → Marseille.", "secrets": "Fastest hub into Lisbon/Inab once Lisbon lever is pulled."},
-    {"room": "Naples", "after": "Marseille / Antioch", "shop": "Bookshelf (Avenge, Damocles, Scar, Echo gems)", "exits": "Door right of the key → Anagni (if <5 combat stages cleared; 5+ forces Sorbonne).", "secrets": "Paris Key on the left; Bookshelf behind merchant stores the 5 Forgive Scrolls for the Secret Ending."},
-    {"room": "Paris", "after": "Clermont (Paris Key)", "shop": "Nails (Bile, Hystery, Passion gems)", "exits": "Barred gate beneath hanging ring → Lisbon.", "secrets": "Click flame in hanging ring on the left to pick up the Fireball."},
-    {"room": "Lisbon", "after": "Paris / Carcassonne shortcut", "shop": "Painter (Blood, Bash, Collapse, Onde gems)", "exits": "Wooden door left of center → Wastes of Inab; right waterfall → Malta (needs Pipe).", "secrets": "Pull lever under golden sun to open Carcassonne → Lisbon shortcut."},
-    {"room": "Antioch", "after": "Wastes of Inab", "shop": "Transition stop", "exits": "Wide grate left → Naples; upper-right ceiling hatch → Constantinople (needs Ladder).", "secrets": "Reroll Dice Bowl #4 (added Nov 29): click hanging skull with dice to the right of the Naples door."},
-    {"room": "Avignon", "after": "Lyon floor hatch (Fireball)", "shop": "Transition stop", "exits": "Green grate right → Marseille.", "secrets": "Ladder in lower-right by hanging skulls; Reroll Dice Bowl #3 in glowing skull."},
-    {"room": "Constantinople", "after": "Antioch hatch (Ladder)", "shop": "Two-Headed Merchant (12 Unique Gems incl. Focus 1,750g & Shadow 2,500g)", "exits": "Barred grate far right → Rome.", "secrets": "Pipe leaning right of the merchants for Lisbon waterfall."},
-    {"room": "Malta", "after": "Lisbon waterfall (Pipe)", "shop": "Rest stop", "exits": "Center door → Anagni.", "secrets": "Click dark mattress on right ledge to permanently unlock Sleep Mode in the main menu."}
+    {
+      "room": "Rome",
+      "after": "Anagni",
+      "shop": "Coffins (Destroyer, Lightning, Noise, Silver gems)",
+      "exits": "Left beside merchant → Bologna (to Cluny); far-left hidden passage → Lyon (needs Lyon lever).",
+      "secrets": "Reroll Dice Bowl #1."
+    },
+    {
+      "room": "Bologna",
+      "after": "Rome / Sleep Mode start",
+      "shop": "Ban Room (ban unwanted runes before combat)",
+      "exits": "Door under crest → Cluny entrance.",
+      "secrets": "Sleep Mode starting room; Dec 1 spaced out Ban pages for controllers."
+    },
+    {
+      "room": "Clermont",
+      "after": "Cluny",
+      "shop": "Transition stop",
+      "exits": "Big red double doors left → Paris (needs Paris Key); barred grate right → Lyon.",
+      "secrets": "Reroll Dice Bowl #2."
+    },
+    {
+      "room": "Lyon",
+      "after": "Clermont / Rome shortcut",
+      "shop": "Tavern (Shots, Cleanse, Revenge, Spread gems)",
+      "exits": "Green grate right → Moat of Toulouse; left floor hatch → Avignon (needs Fireball).",
+      "secrets": "High left lever unlocks Rome → Lyon shortcut; optional cups deal."
+    },
+    {
+      "room": "Carcassonne",
+      "after": "Moat of Toulouse",
+      "shop": "Imps (Fire, Giant, Plague, Laser gems)",
+      "exits": "Left stairs with sun symbol → Lisbon (needs Lisbon lever); turquoise grate right → Marseille.",
+      "secrets": "Fastest hub into Lisbon/Inab once Lisbon lever is pulled."
+    },
+    {
+      "room": "Naples",
+      "after": "Marseille / Antioch",
+      "shop": "Bookshelf (Avenge, Damocles, Scar, Echo gems)",
+      "exits": "Door right of the key → Anagni (if <5 combat stages cleared; 5+ forces Sorbonne).",
+      "secrets": "Paris Key on the left; Bookshelf behind merchant stores the 5 Forgive Scrolls for the Secret Ending."
+    },
+    {
+      "room": "Paris",
+      "after": "Clermont (Paris Key)",
+      "shop": "Nails (Bile, Hystery, Passion gems)",
+      "exits": "Barred gate beneath hanging ring → Lisbon.",
+      "secrets": "Click flame in hanging ring on the left to pick up the Fireball."
+    },
+    {
+      "room": "Lisbon",
+      "after": "Paris / Carcassonne shortcut",
+      "shop": "Painter (Blood, Bash, Collapse, Onde gems)",
+      "exits": "Wooden door left of center → Wastes of Inab; right waterfall → Malta (needs Pipe).",
+      "secrets": "Pull lever under golden sun to open Carcassonne → Lisbon shortcut."
+    },
+    {
+      "room": "Antioch",
+      "after": "Wastes of Inab",
+      "shop": "Transition stop",
+      "exits": "Wide grate left → Naples; upper-right ceiling hatch → Constantinople (needs Ladder).",
+      "secrets": "Reroll Dice Bowl #4 (added Nov 29): click hanging skull with dice to the right of the Naples door."
+    },
+    {
+      "room": "Avignon",
+      "after": "Lyon floor hatch (Fireball)",
+      "shop": "Transition stop",
+      "exits": "Green grate right → Marseille.",
+      "secrets": "Ladder in lower-right by hanging skulls; Reroll Dice Bowl #3 in glowing skull."
+    },
+    {
+      "room": "Constantinople",
+      "after": "Antioch hatch (Ladder)",
+      "shop": "Two-Headed Merchant (12 Unique Gems incl. Focus 1,750g & Shadow 2,500g)",
+      "exits": "Barred grate far right → Rome.",
+      "secrets": "Pipe leaning right of the merchants for Lisbon waterfall."
+    },
+    {
+      "room": "Malta",
+      "after": "Lisbon waterfall (Pipe)",
+      "shop": "Rest stop",
+      "exits": "Center door → Anagni.",
+      "secrets": "Click dark mattress on right ledge to permanently unlock Sleep Mode in the main menu."
+    }
   ],
   "permanent_unlocks": [
-    {"name": "4 Permanent Reroll Dice Bowls", "how": "Click the dice bowls/skulls once in Rome, Clermont, Avignon, and Antioch (the 4th bowl was added Nov 29—click the hanging skull right of the Naples door after Inab).", "benefit": "Grants +1 permanent starting rune reroll per bowl (press R / controller Y at rune gates)."},
-    {"name": "Grunt Teeth (Max 30)", "how": "Added in the Week 1 Patch (Nov 25). Every Grunt killed drops 1 Tooth up to 30; once capped, Grunts drop 5 gold instead.", "benefit": "+10 max HP per Tooth (+300 starting HP at 30/30), carried across runs. Can be sold in shops for 10g each if you want cash at your own risk."},
-    {"name": "Descent Mode (Main Menu Hatch)", "how": "Visit Moat of Toulouse once, then on a later visit click the wall wheel to the right of the Toulouse entrance door before entering.", "benefit": "Starts runs straight at Moat of Toulouse with an extra starting rune and denser waves—ideal for fast Carcassonne/Lisbon routing."},
-    {"name": "Sleep Mode (Malta Bed)", "how": "Bring the Constantinople Pipe to Lisbon's right waterfall to reach Malta, then click the dark mattress on the right ledge.", "benefit": "Starts runs inside Bologna's Ban Room before Cluny; bans and pre-fight gems carry in, and restarting restores reroll dice."},
-    {"name": "Sorbonne Rare Rune Altar", "how": "Reach The Sorbonne (after 5 combat stages) and interact with the corridor altar across multiple runs.", "benefit": "Unlocks the 5 Rare Sorbonne runes in fixed order: 1. Echo → 2. Onde → 3. Aura → 4. Portals → 5. Shadow."}
+    {
+      "name": "4 Permanent Reroll Dice Bowls",
+      "how": "Click the dice bowls/skulls once in Rome, Clermont, Avignon, and Antioch (the 4th bowl was added Nov 29—click the hanging skull right of the Naples door after Inab).",
+      "benefit": "Grants +1 permanent starting rune reroll per bowl (press R / controller Y at rune gates)."
+    },
+    {
+      "name": "Grunt Teeth (Max 30)",
+      "how": "Added in the Week 1 Patch (Nov 25). Every Grunt killed drops 1 Tooth up to 30; once capped, Grunts drop 5 gold instead.",
+      "benefit": "+10 max HP per Tooth (+300 starting HP at 30/30), carried across runs. Can be sold in shops for 10g each if you want cash at your own risk."
+    },
+    {
+      "name": "Descent Mode (Main Menu Hatch)",
+      "how": "Visit Moat of Toulouse once, then on a later visit click the wall wheel to the right of the Toulouse entrance door before entering.",
+      "benefit": "Starts runs straight at Moat of Toulouse with an extra starting rune and denser waves—ideal for fast Carcassonne/Lisbon routing."
+    },
+    {
+      "name": "Sleep Mode (Malta Bed)",
+      "how": "Bring the Constantinople Pipe to Lisbon's right waterfall to reach Malta, then click the dark mattress on the right ledge.",
+      "benefit": "Starts runs inside Bologna's Ban Room before Cluny; bans and pre-fight gems carry in, and restarting restores reroll dice."
+    },
+    {
+      "name": "Sorbonne Rare Rune Altar",
+      "how": "Reach The Sorbonne (after 5 combat stages) and interact with the corridor altar across multiple runs.",
+      "benefit": "Unlocks the 5 Rare Sorbonne runes in fixed order: 1. Echo → 2. Onde → 3. Aura → 4. Portals → 5. Shadow."
+    }
+  ],
+  "patch_dec25": [
+    "Marseille book feat fixed: The Marseille Picture Book page requiring Gold from Wheelbarrow Fleas now unlocks reliably.",
+    "Endless+3 music timing fixed: Endless soundtrack playback no longer drifts or breaks up in timing past Level 8."
+  ],
+  "controls": [
+    {
+      "action": "Move / Strafe",
+      "kbm": "WASD, Arrow Keys, or Mouse-only steering",
+      "controller": "Left Stick / D-Pad",
+      "notes": "Keep Weight low (<60) early so strafing out of Cluny walls and Simon's fire lanes stays responsive."
+    },
+    {
+      "action": "Activate Holy Ability",
+      "kbm": "E or Right-Click (works in any control mode)",
+      "controller": "Face Button / Trigger (per gamepad map)",
+      "notes": "Triggers Holy Bullet, Holy Fervor, Holy Bash, Holy Laser, Holy Cleanse, or Holy Collapse."
+    },
+    {
+      "action": "Toggle Holy Autocast",
+      "kbm": "T",
+      "controller": "Toggle in HUD / mapped bind",
+      "notes": "Keep ON while farming waves; briefly toggle OFF before bosses if aiming Holy Bullet for an opener or Between the eyes."
+    },
+    {
+      "action": "Reroll Rune Gate",
+      "kbm": "R or click the Dice icon",
+      "controller": "Y button",
+      "notes": "Uses your starting reroll pool (up to 4 permanent dice bowls + Loaded/Ivory/Wooden/Brass Die). Shop stock has its own separate reroll button."
+    },
+    {
+      "action": "Interact / Pick Up Scrolls & Keys",
+      "kbm": "Left-Click directly on item, lever, hatch, or shelf",
+      "controller": "Confirm / Cursor click",
+      "notes": "Forgive Scrolls do NOT auto-collect—always click each Scroll on the floor before leaving the boss room."
+    }
+  ],
+  "start_modes": [
+    {
+      "mode": "Standard Start",
+      "unlock": "Available from run 1",
+      "start_room": "Anagni Dungeon (Stage 1)",
+      "key_rules": "Standard progression into Rome; best for early Grunt Teeth farming, unlocking the Lyon lever, and low-pressure combat feats (Immaculate, Lamb).",
+      "best_for": "New players, early key-chain setup, Anagni Bestiary."
+    },
+    {
+      "mode": "Descent Mode (Main Menu Hatch)",
+      "unlock": "Visit Moat of Toulouse once, then click the wheel on the wall right of its entrance door on a return visit",
+      "start_room": "Moat of Toulouse (Stage 3 pool)",
+      "key_rules": "Grants 1 extra starting rune and denser enemy waves; exits straight into Carcassonne (fast access to Lisbon shortcut and Marseille).",
+      "best_for": "Fast Lisbon/Inab/Marseille farming, high-density Bloodlust/Toulouse Bestiary runs."
+    },
+    {
+      "mode": "Sleep Mode (Malta Bed)",
+      "unlock": "Bring Constantinople Pipe to Lisbon's right waterfall → Malta → click dark mattress on right ledge",
+      "start_room": "Bologna Ban Room → Cluny (Stage 2)",
+      "key_rules": "Starts in the Ban Room (bans & pre-fight gems carry in); restarting restores reroll dice. Required start for the 5-Scroll Historical Route, Baby steps, and The End? achievements; Endless Mode remains accessible even without scrolls.",
+      "best_for": "5-Scroll Secret Ending route, Baby steps, The End?, and tuned Endless runs."
+    }
   ]
 }

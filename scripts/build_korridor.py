@@ -1,10 +1,13 @@
-"""Build the KORRIDOR game hub, 4 core guide pages, trust pages, and 404 on Megabonk.org.
+"""Build the KORRIDOR game hub, 6 core guide pages, trust pages, and 404 on Megabonk.org.
 
 Single source of truth:
-- Gameplay data: data/korridor-data.json (balance & OST baseline: Winter Patch 24 Dec 2026)
+- Gameplay data: data/korridor-data.json (Winter Patch 24 Dec 2026 + 25 Dec Hotfix)
+- Shop items data: data/korridor-items.json (89 regular shop items across 6 shops)
+- Achievements data: data/korridor-achievements.json (105 Steam achievements + live 25 Dec %)
 - Page manifest: data/korridor-pages.json (synced via scripts/register_page.py)
 - Public contact: config/site-contact.json
 """
+from collections import Counter
 from html import escape
 from pathlib import Path
 import json
@@ -15,8 +18,15 @@ from site_analytics import write_html
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "/korridor/"
-AD = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
-TOOLS_JS = '<script defer src="/assets/korridor/tools.js?v=20261216"></script>'
+AD = (
+    '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){'
+    'return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},'
+    'addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};'
+    '</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script>'
+    '<script defer src="/assets/nitropay-units.js?v=20261223"></script>'
+)
+TOOLS_JS_URL = "/assets/korridor/tools.js?v=20261225"
+TOOLS_JS = f'<script defer src="{TOOLS_JS_URL}"></script>'
 
 # Real in-game icons extracted from verified KORRIDOR gameplay captures (/assets/korridor/icons/)
 RUNE_ICONS = {
@@ -67,9 +77,38 @@ SHOP_GEM_ICON = {
     "Constantinople": "/assets/korridor/icons/rune-portals.webp",
 }
 
+ITEM_CAT_ICON = {
+    "Armor": "/assets/korridor/icons/icon-armor.webp",
+    "Blood": "/assets/korridor/icons/rune-crimson-scar.webp",
+    "Holy": "/assets/korridor/icons/rune-holy-white.webp",
+    "Fire Rate": "/assets/korridor/icons/rune-gold-tri.webp",
+    "Damage": "/assets/korridor/icons/gem-red.webp",
+    "Health": "/assets/korridor/icons/gem-green.webp",
+    "Economy": "/assets/korridor/icons/icon-gold.webp",
+    "Utility": "/assets/korridor/icons/rune-radius.webp",
+}
+
+ACH_CAT_ICON = {
+    "Bosses & Endings": "/assets/korridor/icons/rune-echo.webp",
+    "Routes & Unlocks": "/assets/korridor/icons/rune-portals.webp",
+    "Combat Challenges": "/assets/korridor/icons/rune-crimson-scar.webp",
+    "Rune & Stat Feats": "/assets/korridor/icons/rune-focus.webp",
+    "Shops & Economy": "/assets/korridor/icons/icon-gold.webp",
+    "Bestiary & Kills": "/assets/korridor/icons/icon-teeth.webp",
+    "Picture Book": "/assets/korridor/icons/rune-holy-white.webp",
+}
+
 
 def load_data():
     return json.loads((ROOT / "data/korridor-data.json").read_text(encoding="utf-8"))
+
+
+def load_items_data():
+    return json.loads((ROOT / "data/korridor-items.json").read_text(encoding="utf-8"))
+
+
+def load_achievements_data():
+    return json.loads((ROOT / "data/korridor-achievements.json").read_text(encoding="utf-8"))
 
 
 def load_page_dates():
@@ -152,22 +191,26 @@ def shell(route, title, desc, main_html, og_image, fmt="other", home=False, trus
     )
 
 
-def build_home(data, page_dates):
+def build_home(data, items_data, ach_data, page_dates):
     g = data["game"]
     home_updated = page_dates.get("", g["updated_display"])
     n_runes = len(data["runes"])
+    n_items = len(items_data["items"])
+    n_achs = len(ach_data["achievements"])
     n_bosses = len(data["bosses"])
     n_rooms = len(data["catacomb_rooms"])
     n_builds = len(data["builds"])
     s_runes = [r for r in data["runes"] if r["tier"] == "S"]
 
     cards = [
-        ("/korridor/builds/", "/assets/korridor/icons/rune-spread.webp", "Best Builds & Weight", f"{n_builds} current setups, Weight & Bullet Noise tables, and an interactive Weight calculator."),
-        ("/korridor/runes-tier-list/", "/assets/korridor/icons/rune-focus.webp", f"All {n_runes} Runes & Tier List", f"S/A/B rankings and filterable {n_runes}-rune database calibrated to the 24 Dec Winter Patch."),
-        ("/korridor/catacombs-map/", "/assets/korridor/icons/icon-dice.webp", "Catacombs Map & Keys", f"6-step key chain (Paris Key, Fireball, Ladder, Pipe), {n_rooms} rooms, and 4 reroll bowls."),
-        ("/korridor/bosses-scrolls-ending/", "/assets/korridor/icons/rune-echo.webp", f"{n_bosses} Bosses & 5 Scrolls", "Forgive vs Slay rules, Naples bookshelf secret ending, and Sloth Endless prep."),
-        ("/korridor/runes-tier-list/#unique-gems", "/assets/korridor/icons/gem-orange.webp", f"All {n_runes} Unique Gems", "Every rune gem across all 7 catacomb shops with updated 2,500g Shadow and Aura prices."),
-        ("/korridor/#platforms-roadmap", "/assets/korridor/icons/icon-teeth.webp", "Platforms & 2027 Roadmap", "Steam PC, Steam Deck Playable status, Jan 2027 platform ports announcement, and free updates."),
+        ("/korridor/builds/", "/assets/korridor/icons/rune-spread.webp", "Best Builds & Weight", f"{n_builds} current setups, Weight & Bullet Noise math, Avenge vs Revenge, and interactive Weight calculator."),
+        ("/korridor/runes-tier-list/", "/assets/korridor/icons/rune-focus.webp", f"All {n_runes} Runes & Tier List", f"S/A/B rankings and filterable {n_runes}-rune database calibrated to the Winter Patch + 25 Dec Hotfix."),
+        ("/korridor/items/", "/assets/korridor/icons/icon-gold.webp", f"All {n_items} Shop Items, Nails & Busts", "Filter all 89 relics, Nails, Busts, Scales, Eyes, and Sketches across 6 shops with 24 Dec reworks."),
+        ("/korridor/catacombs-map/", "/assets/korridor/icons/icon-dice.webp", "Catacombs Map & Keys", f"6-step key chain (Paris Key, Fireball, Ladder, Pipe), {n_rooms} rooms, 4 reroll bowls, and Start vs Descent vs Sleep."),
+        ("/korridor/bosses-scrolls-ending/", "/assets/korridor/icons/rune-echo.webp", f"{n_bosses} Bosses & 5 Scrolls", "Sleep Mode historical 5-scroll route, Forgive vs Slay rules, Naples bookshelf ending, and Sloth Endless."),
+        ("/korridor/achievements/", "/assets/korridor/icons/rune-holy-white.webp", f"All {n_achs} Achievements & Bestiary", "Live 25 Dec Steam global rates, both hidden route unlocks, challenge setups, and 25 Dec Marseille fix."),
+        ("/korridor/runes-tier-list/#unique-gems", "/assets/korridor/icons/gem-orange.webp", f"All {n_runes} Unique Gems & 7 Shops", "Every rune gem across all 7 catacomb shops with updated 2,500g Shadow and Aura prices."),
+        ("/korridor/#platforms-roadmap", "/assets/korridor/icons/icon-teeth.webp", "Platforms, Controls & 2027 Roadmap", "Steam PC, Steam Deck Playable status, Jan 2027 ports announcement, controls, and OST release."),
     ]
     lead_href, lead_ic, lead_t, lead_p = cards[0]
     rest_cards_html = "".join(
@@ -186,19 +229,26 @@ def build_home(data, page_dates):
         for r in s_runes
     )
 
+    control_rows = "".join(
+        f'<tr><td><strong>{escape(c["action"])}</strong></td><td>{escape(c["kbm"])}</td><td>{escape(c["controller"])}</td><td>{escape(c["notes"])}</td></tr>'
+        for c in data["controls"]
+    )
+
     roadmap_rows = "".join(
         f'<tr><td><strong>{escape(x["window"])}</strong></td><td>{escape(x["update"])}</td><td>{escape(x["details"])}</td></tr>'
         for x in data["roadmap_2027"]
     )
 
     faqs = [
-        ("What does Weight do in KORRIDOR?", "Weight slows both your movement speed and your fire rate. Heavy runes such as Destroyer (+180 weight), Pierce (+80), and Burst (+80) require Haste or shop speed items to avoid bogging down your dodge speed in Cluny and Sorbonne. Since the 24 Dec Winter Patch, negative weight adds to fire-rate bonuses instead of multiplying them."),
+        ("What does Weight do in KORRIDOR?", "Weight slows both your movement speed and your fire rate. Heavy runes such as Destroyer (+180 card weight), Pierce (+80), and Burst (+80) require Haste or shop speed items to avoid bogging down your dodge speed in Cluny and Sorbonne. Duplicate copies of a positive-weight item apply 50% weight, and since the 24 Dec Winter Patch, negative weight adds to fire-rate bonuses instead of multiplying them."),
         ("What is Bullet Noise in KORRIDOR?", "Bullet Noise increases random shot spread across the corridor. The Noise rune adds +2 bullet noise and +80% fire rate for wave clearing, while Focus (-1 noise) and the Radius Gem (-1 noise) tighten shots back onto bosses."),
         ("How do you get the Ladder in KORRIDOR?", "Beat Marseille to grab the Paris Key in Naples, open Paris from Clermont to take the Fireball on the left hanging ring, use the Fireball on Lyon's left floor hatch to enter Avignon, and pick up the Ladder in the lower right beside the hanging skulls."),
-        ("Should you Forgive or Slay bosses for the secret ending?", "Choose Forgive on all 5 historical bosses (Anagni, Cluny, Toulouse, Marseille, and Inab), click each dropped Scroll to pick it up manually, and place all 5 on the bookshelf behind the Naples merchant before entering The Sorbonne."),
+        ("Should you Forgive or Slay bosses for the secret ending?", "Start from Malta's bed (Sleep Mode), follow the 5-boss historical route (Cluny → Inab → Toulouse → Anagni → Marseille), choose Forgive on all 5 bosses, click each dropped Scroll to pick it up manually, and place all 5 on the bookshelf behind the Naples merchant before entering The Sorbonne."),
         ("Is KORRIDOR on Mobile, Switch, PS5, or Xbox?", "No. As of 25 December 2026, KORRIDOR is Windows PC only on Steam ($7.99, with a free Demo) and rated Playable on Steam Deck. TinyToad plans to announce platform ports in January 2027."),
         ("How many permanent rerolls and Grunt Teeth can you keep?", "You can unlock 4 permanent starting reroll dice bowls across Rome, Clermont, Avignon, and Antioch (the 4th bowl was added 29 Nov) and carry up to 30 Grunt Teeth (+300 bonus starting max HP) between runs."),
-        ("Does KORRIDOR have mods, Steam Workshop, or cheat codes?", "No. As of 21 December 2026, KORRIDOR has no official mod tools, Steam Workshop support, or built-in cheat menu on Steam. Third-party trainers and Cheat Engine tables exist unofficially, but modifying runs risks corrupting Steam Cloud saves or failing the stricter Leaderboard score checks introduced in the 16 Dec Pre-Winter Patch."),
+        ("Does KORRIDOR have mods, Steam Workshop, or cheat codes?", "No. As of 25 December 2026, KORRIDOR has no official mod tools, Steam Workshop support, or built-in cheat menu on Steam. Third-party trainers and Cheat Engine tables exist unofficially, but modifying runs risks corrupting Steam Cloud saves or failing the stricter Leaderboard score checks introduced in the 16 Dec Pre-Winter Patch."),
+        ("Where can you listen to the KORRIDOR soundtrack (OST)?", "The 45-minute electro-metal OST was remastered in the 24 Dec Winter Patch with a new Endless+1 track and faster Endless+2+ Sorbonne track (and Endless music timing beyond Level 8 fixed on 25 Dec). The official Steam soundtrack album is pending store approval, and TinyToad plans YouTube and Spotify streaming starting January 2027."),
+        ("Does KORRIDOR use AI-generated art or music?", "No. According to KORRIDOR's official Steam store page, the game uses 100% human-made art and audio with no generative AI."),
     ]
 
     main = f'''<section class="hero-band">
@@ -206,16 +256,16 @@ def build_home(data, page_dates):
     <div>
       <p class="hero-kicker"><span class="kr-kicker-tag">STEAM ROGUELIKE FPS</span><span>{escape(g["current_patch"])} · Updated {escape(home_updated)}</span></p>
       <h1>KORRIDOR Guide &amp; Wiki</h1>
-      <p class="hero-sub">Jump straight to 24 Dec Winter Patch builds, all {n_runes} runes and unique gems, the 6-step catacombs key chain, and the 5-scroll secret ending route.</p>
+      <p class="hero-sub">Jump straight to Winter Patch + 25 Dec Hotfix builds, all {n_runes} runes, {n_items} shop items, the catacombs key chain, 5-scroll ending, and all {n_achs} achievements.</p>
       <div class="status-strip">
         <span class="status-pill">Windows PC · {escape(g["price_usd"])}</span>
         <span class="status-pill">Steam Deck: {escape(g["steam_deck"])}</span>
-        <span class="status-pill">{n_runes} Runes &amp; Gems · {n_bosses} Bosses</span>
+        <span class="status-pill">{n_runes} Runes · {n_items} Shop Items · {n_achs} Achievements</span>
       </div>
       <div class="hero-actions">
         <a class="btn" href="/korridor/builds/">Best Builds &amp; Calculator</a>
-        <a class="btn btn-outline" href="/korridor/runes-tier-list/">All {n_runes} Runes &amp; Gems</a>
-        <a class="btn btn-outline" href="{escape(g["steam_url"], quote=True)}" target="_blank" rel="noopener noreferrer">Steam Store &amp; Demo</a>
+        <a class="btn btn-outline" href="/korridor/items/">All {n_items} Shop Items</a>
+        <a class="btn btn-outline" href="/korridor/achievements/">All {n_achs} Achievements</a>
       </div>
     </div>
     <div class="hero-media">
@@ -240,7 +290,7 @@ def build_home(data, page_dates):
     <div class="kr-dossier-spread">
       <a class="kr-lead-card" href="{lead_href}">
         <div class="kr-lead-shot">
-          <img src="/assets/korridor/frames/sorbonne-fire-burst.webp" width="960" height="540" loading="eager" alt="KORRIDOR Sorbonne corridor fire burst build clearing enemy waves">
+          <img src="/assets/korridor/frames/sorbonne-fire-burst.webp" width="960" height="494" loading="eager" alt="KORRIDOR Sorbonne corridor fire burst build clearing enemy waves">
           <span class="kr-lead-badge">01 · INTERACTIVE CALCULATOR</span>
         </div>
         <div class="kr-lead-body">
@@ -257,25 +307,36 @@ def build_home(data, page_dates):
   </section>
 
   <section class="hub-section" id="meta-preview">
-    <h2>Current Meta Snapshot (Winter Patch · 24 Dec 2026)</h2>
+    <h2>Current Meta Snapshot (Winter Patch + 25 Dec Hotfix)</h2>
     <div class="preview-grid">
       <div class="preview-card">
-        <strong>24 Dec Rune Buffs &amp; Bust Reworks</strong>
-        <p><strong>Bloodlust</strong> (240% fire rate), <strong>Bloodbile</strong> (20% slow), <strong>Bloodshots</strong> (15 weight), <strong>Goliath</strong> (700 HP/stage), and <strong>Damocles</strong> (20 armor, +40% armor multiplier) were adjusted. <strong>Bust of Saint Francis</strong> now blocks only Boss Strikes, Arrows, and Lances; <strong>Bust of Saint Elizabeth</strong> now blocks Magic, Fire, and Plague plus regen.</p>
+        <strong>24–25 Dec Rune Buffs, Busts &amp; Hotfix</strong>
+        <p><strong>Bloodlust</strong> (240% fire rate), <strong>Bloodbile</strong> (20% slow), <strong>Bloodshots</strong> (15 weight), <strong>Goliath</strong> (700 HP/stage), and <strong>Damocles</strong> (20 armor, +40% armor multiplier) were adjusted. <strong>Bust of Saint Francis</strong> blocks Boss Strikes, Arrows, and Lances; <strong>Bust of Saint Elizabeth</strong> blocks Magic, Fire, and Plague plus regen. The 25 Dec hotfix finalized the Marseille Wheelbarrow Fleas book feat and Endless music timing beyond Level 8.</p>
       </div>
       <div class="preview-card">
         <strong>Additive Negative Weight &amp; Sloth Endless</strong>
-        <p><strong>Negative weight</strong> now stacks additively with Haste/Radius instead of multiplying fire rate (tempering early Glass Nail scaling), <strong>Sloth's Endless HP</strong> was nerfed to compensate, bullet size is capped smaller, and the remastered OST is live.</p>
+        <p><strong>Negative weight</strong> now stacks additively with Haste/Radius instead of multiplying fire rate (tempering early Glass Nail scaling), <strong>Sloth's Endless HP</strong> was nerfed to compensate, and bullet size is capped smaller. See <a href="/korridor/items/">all {n_items} shop items</a> and <a href="/korridor/achievements/">all {n_achs} achievements</a>.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="hub-section" id="controls-basics">
+    <h2>Controls, Currencies &amp; First-Run Quick Start</h2>
+    <p>Every 15 seconds you pass a rune gate; between combat stages you navigate 12 catacomb rooms to spend <strong>Gold</strong> (dropped by enemies, bosses at 300g, and sold Common Gems at 100g) or <strong>Seals</strong> (dropped by Lead Imps; each Seal adds +10 max HP and opens Carcassonne sketches/shops). <strong>Epiphanies</strong> accelerate tick rates (Fire, Plague, Echo, Bloodbile) and boost regeneration during high-intensity waves. Hold all 30 <strong>Grunt Teeth</strong> (+300 starting HP) until you urgently need shop gold.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="KORRIDOR controls reference">
+      <table>
+        <thead><tr><th>Action</th><th>Keyboard &amp; Mouse</th><th>Controller / Steam Deck</th><th>Combat Tip</th></tr></thead>
+        <tbody>{control_rows}</tbody>
+      </table>
     </div>
   </section>
 
   <section class="hub-section" id="updates">
     <h2>Latest Updates &amp; Guide Highlights</h2>
     <ul class="updates-list">
-      <li><span class="u-date">25 Dec 2026</span><br><strong>Winter Patch (24 Dec 2026):</strong> Remastered OST (plus new Endless+1 and faster Endless+2+ Sorbonne tracks), 5 rune buffs (Bloodlust 240%, Bloodbile 20% slow, Bloodshots 15 weight, Goliath 700 HP, Damocles 20 armor / +40%), additive negative-weight fire rate, Sloth Endless HP nerf, Bust of Saint Francis/Elizabeth reworks, smaller bullet-size cap, and Marseille Gold / achievement fixes. See <a href="/korridor/runes-tier-list/#dec11-changes">Patch notes</a>, <a href="/korridor/builds/#weight-noise">Weight rules</a>, and <a href="/korridor/bosses-scrolls-ending/#endless-mode">Sloth &amp; Endless</a>.</li>
-      <li><span class="u-date">17 Dec 2026</span><br><strong>Pre-Winter Patch (16 Dec 2026):</strong> Fixed Destroyer Gem reducing bullets to nothing on fire, Marseille drawing, Bestiary/Explorer/Boss Kills achievements, 300g Boss drops loading tip, Russian/CJK 100g sell translation, Epiphanies pulsating lights, and Leaderboard score reporting.</li>
-      <li><span class="u-date">16 Dec 2026</span><br><a href="/korridor/catacombs-map/">Catacombs Map &amp; Unlocks</a> includes all 6 key steps, Descent/Sleep starts, 30 Grunt Teeth, and the 4th Antioch reroll bowl.</li>
+      <li><span class="u-date">25 Dec 2026</span><br><strong>Hotfix + New Databases:</strong> Synced the 25 Dec Hotfix (Marseille Wheelbarrow Fleas feat finally fixed; Endless music timing fixed past Level 8), published <a href="/korridor/items/">All {n_items} Shop Items</a> and <a href="/korridor/achievements/">All {n_achs} Achievements</a>, and updated the <a href="/korridor/bosses-scrolls-ending/#secret-ending">Sleep Mode 5-scroll route</a>.</li>
+      <li><span class="u-date">24 Dec 2026</span><br><strong>Winter Patch:</strong> Remastered OST (Endless+1 &amp; faster Endless+2+ Sorbonne tracks), 5 rune buffs, additive negative-weight fire rate, Sloth Endless HP nerf, Bust of Saint Francis/Elizabeth reworks, smaller bullet-size cap, and achievement fixes. See <a href="/korridor/runes-tier-list/#dec11-changes">Patch notes</a> and <a href="/korridor/builds/#weight-noise">Weight rules</a>.</li>
+      <li><span class="u-date">16 Dec 2026</span><br><strong>Pre-Winter Patch:</strong> Fixed Destroyer Gem reducing bullets to nothing on fire, Marseille drawing, Bestiary/Explorer/Boss Kills achievements, 300g Boss drops tip, and Leaderboard score checking.</li>
     </ul>
   </section>
 
@@ -285,7 +346,7 @@ def build_home(data, page_dates):
       <table>
         <thead><tr><th>Platform</th><th>Status ({escape(home_updated)})</th><th>Price / Access</th><th>Key Notes</th></tr></thead>
         <tbody>
-          <tr><td><strong>Windows PC (Steam)</strong></td><td>Released (18 Nov 2026)</td><td>{escape(g["price_usd"])} + Free Demo</td><td>Windows 10 21H1, 500 MB RAM, 700 MB disk. Full controller support &amp; Steam Cloud.</td></tr>
+          <tr><td><strong>Windows PC (Steam)</strong></td><td>Released (18 Nov 2026)</td><td>{escape(g["price_usd"])} + Free Demo</td><td>Windows 10 21H1, 500 MB RAM, 700 MB disk. Full controller support, Steam Cloud &amp; {n_achs} achievements.</td></tr>
           <tr><td><strong>Steam Deck</strong></td><td>Playable</td><td>Via Steam</td><td>Steam Deck Playable: small UI text and manual gamepad toggle on first boot; the 11 Dec patch fixed Sorbonne crashes.</td></tr>
           <tr><td><strong>PS5 / Xbox / Switch</strong></td><td>Not released yet</td><td>TBD</td><td>TinyToad scheduled a platform ports announcement for <strong>January 2027</strong>.</td></tr>
           <tr><td><strong>Android / iOS Mobile</strong></td><td>No mobile version</td><td>N/A</td><td>Inspired by vertical mobile gate ads, but built exclusively as a PC game so far.</td></tr>
@@ -299,7 +360,7 @@ def build_home(data, page_dates):
         <tbody>{roadmap_rows}</tbody>
       </table>
     </div>
-    <p>Join developer updates on the {ext(g["discord_url"], "official KORRIDOR Discord")} or check patch notes on {ext(g["steam_url"], "Steam")}.</p>
+    <p>Join developer updates on the {ext(g["discord_url"], "official KORRIDOR Discord")} or check patch notes and the free Demo on {ext(g["steam_url"], "Steam")}.</p>
   </section>
 
   {faq_block(faqs)}
@@ -323,8 +384,6 @@ def build_builds(data, page_dates):
     runes_by_name = {r["name"]: r for r in data["runes"]}
     weighted_runes = [r for r in data["runes"] if r["weight"] is not None]
 
-    # First-screen loadout cards (F2 requirement: .loadout before first H2 + >=8 real icons/images)
-    # Weight badges are computed dynamically from data["runes"] to keep builds and calculator 100% in sync.
     def calc_build_weight(build_obj):
         core_runes = build_obj["core_runes"]
         known = [(rn, runes_by_name[rn]["weight"]) for rn in core_runes if runes_by_name[rn]["weight"] is not None]
@@ -384,9 +443,10 @@ def build_builds(data, page_dates):
         )
 
     faqs = [
-        ("What does Weight do in KORRIDOR?", "Weight reduces both your character movement speed and weapon fire rate. Keep total published rune weight under 60 during early runs unless you already have Haste or negative-weight shop items. Since the 24 Dec Winter Patch, negative weight adds to Haste/Radius fire-rate bonuses instead of multiplying them, curbing early Glass Nail fire-rate spikes."),
+        ("What does Weight do in KORRIDOR?", "Weight reduces both your character movement speed and weapon fire rate. Keep total published rune weight under 60 during early runs unless you already have Haste or negative-weight shop items. Repeat copies of the same positive-weight item apply 50% weight, and since the 24 Dec Winter Patch, negative weight adds to Haste/Radius fire-rate bonuses instead of multiplying them."),
         ("How do you counter Bullet Noise?", "Pair Noise (+2 bullet noise) with Focus (-1 noise, -10% spread) or the Radius Gem (-1 noise from Constantinople). High-fire-rate spread increases are capped to prevent runs from becoming uncontrollable."),
-        ("Does Laser + Portals still give double fire rate?", "No. The 11 December Week +3 Patch explicitly removed the 2× fire-rate bonus on Laser + Portals, so Endless builds now favor Echo, Scar, Silver Bullet, and Focus."),
+        ("Should you pick Avenge or Revenge in KORRIDOR?", "Pick Revenge (+30% regen, range 8, hits all nearby enemies) for wave clearing when running raw HP/regen, or Avenge (+40% regen, range 16, focuses a tough enemy) for boss reflection. Avoid both in heavy Armor builds—damage completely absorbed by Armor does not trigger either rune."),
+        ("Does Laser + Portals still give double fire rate?", "No. The 11 December Week +3 Patch explicitly removed the 2× fire-rate bonus on Laser + Portals, and 1–2 stacks of Holy Laser slow firing speed during Holy Fervor (3× slower at 1 stack, 1.5× slower at 2 stacks)."),
     ]
 
     main = f'''<main class="wrap" id="main">
@@ -395,7 +455,7 @@ def build_builds(data, page_dates):
     <h1>Best KORRIDOR Builds, Weight &amp; Bullet Noise Guide</h1>
     <p class="byline">Megabonk.org · Updated {escape(updated_str)} · {escape(g.get("balance_patch", g["current_patch"]))}</p>
     <div class="answer">
-      <p><strong>Best all-round setup (24 Dec Winter Patch): Focus + Spread + Scar + Echo</strong> with Echo Gem, Spread Gem, and Scar Gem. Its published rune weight subtotal is <strong>{first_total}</strong> ({escape(first_breakdown)}; {len(first_unlisted)} runes have no published weight card), keeping known movement and fire-rate drag low. Pick one of the {len(data["builds"])} ready loadouts below, then sum your known weighted runes in the calculator.</p>
+      <p><strong>Best all-round setup (Winter Patch + 25 Dec Hotfix): Focus + Spread + Scar + Echo</strong> with Echo Gem, Spread Gem, and Scar Gem. Its published rune weight subtotal is <strong>{first_total}</strong> ({escape(first_breakdown)}; {len(first_unlisted)} runes have no published weight card), keeping known movement and fire-rate drag low. Pick one of the {len(data["builds"])} ready loadouts below, then sum your known weighted runes in the calculator.</p>
     </div>
   </header>
 
@@ -403,12 +463,13 @@ def build_builds(data, page_dates):
 
   <article class="prose">
     <section id="more-builds">
-      <h2>More Patch-Current Loadouts (24 Dec Winter Patch)</h2>
+      <h2>More Patch-Current Loadouts (Winter Patch)</h2>
       <nav class="toc" aria-label="On this page">
         <strong>On this page</strong>
         <a href="#more-builds">More Loadouts</a>
         <a href="#weight-calc-sec">Weight Calculator</a>
         <a href="#weight-noise">Weight &amp; Bullet Noise</a>
+        <a href="#advanced-math">Hidden Math &amp; Avenge vs Revenge</a>
         <a href="#build-routes">Stage-by-Stage Orders</a>
         <a href="#alternatives">Substitutions</a>
         <a href="#faq">FAQ</a>
@@ -418,7 +479,7 @@ def build_builds(data, page_dates):
 
     <section id="weight-calc-sec">
       <h2>Interactive Rune Weight Calculator</h2>
-      <p>Tick the weighted runes and Silver Gem in your current run to sum your <strong>published Weight subtotal</strong> before picking up heavy gates like Pierce (+80), Burst (+80), or Destroyer (+180). Runes without a published weight card are excluded from this subtotal—do not assume unlisted runes have zero hidden weight. Lightning uses 20 as its baseline (some early community guides list 25).</p>
+      <p>Tick the weighted runes and Silver Gem in your current run to sum your <strong>published Weight subtotal</strong> before picking up heavy gates like Pierce (+80), Burst (+80), or Destroyer (+180 card / 160 code). Runes without a published weight card are excluded from this subtotal—do not assume unlisted runes have zero hidden weight. Duplicate copies of the exact same positive-weight item apply <strong>half weight (0.5×)</strong> after the first copy, while negative weight stacks in full.</p>
       <div class="tool-box" id="weight-calc">
         <div class="calc-grid">{calc_boxes}</div>
         <div class="calc-tray" role="status" aria-live="polite">
@@ -432,14 +493,31 @@ def build_builds(data, page_dates):
     <section id="weight-noise">
       <h2>Weight &amp; Bullet Noise Mechanics Explained</h2>
       {fig("/assets/korridor/frames/goliath-plague-build.webp", "KORRIDOR gameplay showing a giant Goliath armor build firing flaming plague barrages with 30 max Grunt Teeth and 275 armor", 960, 494, eager=False)}
-      <p>Two hidden stats decide whether a high-DPS build actually survives Cluny, Marseille, and The Sorbonne:</p>
+      <p>Two core stats decide whether a high-DPS build actually survives Cluny, Marseille, and The Sorbonne:</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Weight and Bullet Noise stat rules">
         <table>
           <thead><tr><th>Stat</th><th>Exact Effect</th><th>Biggest Sources</th><th>How to Counter / Control</th></tr></thead>
           <tbody>
-            <tr><td><strong>Weight</strong></td><td>Slows movement speed and reduces weapon fire rate. Since the 24 Dec Winter Patch, <strong>negative weight</strong> adds to Haste/Radius fire-rate increases instead of acting as a multiplier (tempering early Glass Nail builds).</td><td>Destroyer (+180), Pierce (+80), Burst (+80), Silver Bullet (+40), Aura (+33), Spread (+25), Strength (+20), Lightning (+20), Silver Gem (+20), Bloodshots (+15, lowered from +20 on 24 Dec), Scar (+5).</td><td>Buy negative-weight shop items to cancel drag, pair with Haste (+70% fire rate, +5% move speed), and scale damage multipliers rather than expecting multiplicative negative-weight fire rate.</td></tr>
-            <tr><td><strong>Bullet Noise</strong></td><td>Adds random angular deviation to every fired bullet, widening wave coverage at the cost of boss accuracy.</td><td>Noise rune (+2 bullet noise, +80% fire rate); extreme fire rates also raise spread up to a hard cap.</td><td>Take <strong>Focus</strong> (-1 noise, -10% spread), buy <strong>Radius Gem</strong> (-1 noise in Constantinople), or buy <strong>Spread Gem</strong> (-25% side-cannon spread in Lyon).</td></tr>
-            <tr><td><strong>Fire Rate &amp; Bullet Caps</strong></td><td>Fire rate is hard-capped at <strong>10,000 bullets/sec</strong> (since 11 Dec) with bullet packing, and the 24 Dec Winter Patch capped <strong>bullet size</strong> to a smaller value.</td><td>Haste, Bloodlust (+240%), Holy Fervor, Onde, Portals, Hystery, Destroyer (+1 bullet size).</td><td>Once near late Endless speeds, invest in damage multipliers (Echo, Focus, Scar, Passion) instead of extra fire-rate lag.</td></tr>
+            <tr><td><strong>Weight</strong></td><td>Slows movement speed and weapon fire rate. Repeat copies of the same positive-weight item add <strong>0.5× weight</strong>; negative weight applies in full. Since 24 Dec, <strong>negative weight</strong> adds to Haste/Radius fire-rate bonuses instead of multiplying them (curbing Glass Nail spikes).</td><td>Destroyer (+180 card / +160 code), Pierce (+80), Burst (+80), Silver Bullet (+40), Aura (+33), Spread (+25), Strength (+20), Lightning (+20), Silver Gem (+20), Bloodshots (+15 since 24 Dec), Scar (+5).</td><td>Buy negative-weight shop gear (<a href="/korridor/items/">Von abegescheidenheit, Glass Nail, Drums, Flute</a>) or <strong>Bust of Saint Antonio</strong> (removes movement slowdown, though Weight still slows reload).</td></tr>
+            <tr><td><strong>Bullet Noise</strong></td><td>Adds random pitch and yaw deviation to every fired bullet, widening wave coverage at the cost of boss accuracy.</td><td>Noise rune (+2 bullet noise, +80% fire rate); extreme fire rates also raise spread up to a hard cap.</td><td>Take <strong>Focus</strong> (-1 noise, -10% spread), buy <strong>Radius Gem</strong> (-1 noise in Constantinople), or buy <strong>Spread Gem</strong> (-25% side-cannon spread in Lyon).</td></tr>
+            <tr><td><strong>Fire Rate &amp; Bullet Caps</strong></td><td>Fire rate is hard-capped at <strong>10,000 bullets/sec</strong> with automatic bullet packing (above 400/s shots pack into higher-damage consolidated rounds); 24 Dec capped <strong>bullet size</strong> smaller.</td><td>Haste, Bloodlust (+240%), Holy Fervor (+300%), Hystery (×1.5 multiplier), Portals (multiplier), Genoan Scales.</td><td>In late Endless, scale multiplicative damage (Echo, Focus, Scar, Passion, Scales) and pair with <a href="/korridor/items/">Naples Scales &amp; Paris Nails</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="advanced-math">
+      <h2>Hidden Combat Math: Armor, Holy Laser Trap &amp; Avenge vs Revenge</h2>
+      <p>Community code inspections of KORRIDOR's stat pipeline highlight five mechanics that separate comfortable Endless runs from stalled clears:</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Advanced KORRIDOR combat math">
+        <table>
+          <thead><tr><th>Mechanic</th><th>How It Actually Calculates</th><th>Build Decision</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Armor (Flat Subtraction)</strong></td><td><code>HP Loss = Incoming Damage − Armor</code>. Armor is flat damage reduction, not percentage mitigation; hits reduced to ≤0 deal zero HP damage.</td><td>Stack <strong>Damocles</strong> (+20 armor, +40% mult), <strong>Holy Bash</strong> (+30, +30%), <strong>Venecian Scales</strong>, and <strong>Iron Nail</strong> (+50% armor) to negate corridor chip damage completely.</td></tr>
+            <tr><td><strong>Holy Proc Engine</strong></td><td><strong>Holy Bash</strong>, <strong>Holy Cleanse (Hammer)</strong>, and <strong>Holy Collapse</strong> each apply <strong>+16 Scar stacks</strong> (instant default Scar trigger), <strong>+6 Fire ticks</strong>, <strong>+6 Plague ticks</strong>, and Chain Lightning per hit.</td><td>Pair Holy Bash or Holy Cleanse with <strong>Scar + Scar Gem</strong>, <strong>Fire + Fire Gem</strong>, and <strong>Plague + Plague Gem</strong> for self-fueling Endless boss damage.</td></tr>
+            <tr><td><strong>Holy Laser Reload Trap</strong></td><td>During Holy Fervor, reload time multiplies by <code>3 / Holy Laser stacks</code>: <strong>1 stack fires 3× slower</strong>, 2 stacks fires 1.5× slower, 3 stacks breaks even, and 4+ stacks speeds up.</td><td>Never grab a lone Holy Laser copy on a high-fire-rate Scar/Echo build unless you plan to stack it to 3+ copies.</td></tr>
+            <tr><td><strong>Avenge vs Revenge</strong></td><td>Both reflect 40% of <em>unblocked</em> HP loss (range becomes 20 during boss fights). <strong>Revenge</strong> (+30% regen, base range 8) hits all nearby enemies; <strong>Avenge</strong> (+40% regen, base range 16) targets a tough enemy.</td><td>Pick Revenge for wave-clear reflect or the <em>Call it ugly</em> Troll achievement; skip both whenever running heavy Armor because absorbed hits never trigger reflection.</td></tr>
+            <tr><td><strong>Side Cannon Spread Cliff</strong></td><td>Side cannon spread stays tight up to 4 cannon pairs, then widens noticeably starting at 5+ pairs; <strong>gold-to-damage</strong> and <strong>HolyDamage</strong> bonuses add after <code>DamageMultiplier</code>.</td><td>Stop adding raw Spread copies once you hit 3–4 pairs with Spread Gem, and prioritize multiplicative runes (<strong>Hystery</strong>, <strong>Passion</strong>, <strong>Portals</strong>, <strong>Echo</strong>).</td></tr>
           </tbody>
         </table>
       </div>
@@ -464,7 +542,7 @@ def build_builds(data, page_dates):
           </tbody>
         </table>
       </div>
-      <p>Need every rune's area pool and shop gem? Check our <a href="/korridor/runes-tier-list/">All {len(data["runes"])} Runes &amp; Unique Gems database</a> or plan your detour through Lisbon with the <a href="/korridor/catacombs-map/">Catacombs Map</a>.</p>
+      <p>Pair these builds with top shop buys in our <a href="/korridor/items/">All 89 Shop Items &amp; Nails database</a>, check every rune's area pool in <a href="/korridor/runes-tier-list/">All {len(data["runes"])} Runes &amp; Gems</a>, or hunt combat feats in our <a href="/korridor/achievements/">105 Achievements Guide</a>.</p>
     </section>
 
     {faq_block(faqs)}
@@ -530,11 +608,11 @@ def build_runes_tier(data):
             f'<td>{escape(r["gem_effect"])}</td></tr>'
         )
 
+    patch_dec25_bullets = "".join(f"<li>{escape(p)}</li>" for p in data.get("patch_dec25", []))
     patch_dec24_bullets = "".join(f"<li>{escape(p)}</li>" for p in data.get("patch_dec24", []))
     patch_bullets = "".join(f"<li>{escape(p)}</li>" for p in data["patch_dec11"])
     patch_dec16_bullets = "".join(f"<li>{escape(p)}</li>" for p in data.get("patch_dec16", []))
 
-    from collections import Counter
     area_counts = Counter(r["area"] for r in runes)
     shop_counts = Counter(r["gem_shop"] for r in runes)
     area_options = "".join(
@@ -564,9 +642,9 @@ def build_runes_tier(data):
   <header class="article-head" id="guide">
     <p class="eyebrow">KORRIDOR DATABASE · {n_runes} RUNES &amp; {n_runes} UNIQUE GEMS</p>
     <h1>KORRIDOR Rune Tier List &amp; All {n_runes} Runes</h1>
-    <p class="byline">Megabonk.org · Updated {escape(g["updated_display"])} · {escape(g["current_patch"])} · Ranked for full clears &amp; Endless scaling</p>
+    <p class="byline">Megabonk.org · Updated {escape(g["updated_display"])} · {escape(g["current_patch"])} · Community-Reported Rankings for full clears &amp; Endless</p>
     <div class="answer">
-      <p><strong>S-Tier picks (24 Dec Winter Patch): Focus, Holy Bullet, Scar, Damocles, and Echo.</strong> Rankings combine current patch balance, published Weight cost, and boss scaling across all {n_runes} runes. Click any rune below to jump to its stats and matching Unique Gem.</p>
+      <p><strong>S-Tier picks (Winter Patch + 25 Dec Hotfix): Focus, Holy Bullet, Scar, Damocles, and Echo.</strong> Rankings combine current patch balance, published Weight cost, and boss scaling across all {n_runes} runes. Click any rune below to jump to its stats and matching Unique Gem.</p>
     </div>
   </header>
 
@@ -576,7 +654,7 @@ def build_runes_tier(data):
     <strong>On this page</strong>
     <a href="#ab-tiers">A &amp; B Tiers</a>
     <a href="#all-runes">All {n_runes} Runes Table</a>
-    <a href="#dec11-changes">Dec 11–24 Patch Shifts</a>
+    <a href="#dec11-changes">Dec 11–25 Patch Shifts</a>
     <a href="#unique-gems">All {n_runes} Unique Gems &amp; 7 Shops</a>
     <a href="#common-gems">5 Common Drop Gems</a>
     <a href="#faq">FAQ</a>
@@ -616,7 +694,7 @@ def build_runes_tier(data):
       </div>
       <div class="table-wrap" tabindex="0" role="region" aria-label="All 35 KORRIDOR runes">
         <table id="runes-table">
-          <thead><tr><th>Rune</th><th>Area Pool</th><th>Tier</th><th>Weight</th><th>Current Effect (24 Dec Winter Patch)</th><th>Matching Gem</th></tr></thead>
+          <thead><tr><th>Rune</th><th>Area Pool</th><th>Tier</th><th>Weight</th><th>Current Effect (Winter Patch)</th><th>Matching Gem</th></tr></thead>
           <tbody>{"".join(rune_rows)}</tbody>
         </table>
       </div>
@@ -624,19 +702,21 @@ def build_runes_tier(data):
     </section>
 
     <section id="dec11-changes">
-      <h2>Winter Patch (24 Dec 2026) &amp; Prior December Patches</h2>
+      <h2>December Patch Shifts (11–25 Dec 2026)</h2>
+      <h3>25 Dec Hotfix — Marseille Fleas &amp; Endless+3 Music</h3>
+      <ul>{patch_dec25_bullets}</ul>
       <h3>Winter Patch (24 Dec 2026) — Rune Buffs, Weight Rework &amp; Busts</h3>
       <ul>{patch_dec24_bullets}</ul>
       <h3>Pre-Winter Patch (16 Dec 2026) — Bugfix Notes</h3>
       <ul>{patch_dec16_bullets}</ul>
       <h3>Week +3 Patch (11 Dec 2026) — Prior Balance Shifts</h3>
       <ul>{patch_bullets}</ul>
-      <p><strong>Key meta takeaway:</strong> On 24 Dec, Blood builds received three direct buffs (Bloodlust 240% fire rate, Bloodbile 20% slow, Bloodshots 15 weight), Goliath jumped to +700 HP/stage, and Damocles shifted to +20 flat armor / +40% armor multiplier (scaling even better with Holy Bash). Because negative weight now stacks additively with fire-rate buffs instead of multiplying them, prioritize multiplicative damage runes (Echo, Focus, Scar) in our <a href="/korridor/builds/">updated KORRIDOR Builds</a>.</p>
+      <p><strong>Key meta takeaway:</strong> On 24 Dec, Blood builds received three direct buffs (Bloodlust 240% fire rate, Bloodbile 20% slow, Bloodshots 15 weight), Goliath jumped to +700 HP/stage, and Damocles shifted to +20 flat armor / +40% armor multiplier. Because negative weight now stacks additively with fire-rate buffs instead of multiplying them, prioritize multiplicative damage runes (Echo, Focus, Scar) in our <a href="/korridor/builds/">updated KORRIDOR Builds</a> and check the reworked Busts &amp; Nails in <a href="/korridor/items/">All 89 Shop Items</a>.</p>
     </section>
 
     <section id="unique-gems">
       <h2>All {n_runes} Unique Gems &amp; 7 Catacomb Shop Locations</h2>
-      <p>Every rune has one matching Unique Gem sold in a fixed catacomb shop. Almost all cost <strong>2,500 Gold</strong> (Shadow Gem moved from 45 Seals to 2,500g on 30 Nov; Aura Gem moved from 1,750g to 2,500g on 1 Dec). Only <strong>Focus Gem</strong> remains 1,750 Gold. First buys to prioritize: <strong>Echo Gem, Damocles Gem, Scar Gem, Spread Gem, and Fire Gem</strong>.</p>
+      <p>Every rune has one matching Unique Gem sold in a fixed catacomb shop. Almost all cost <strong>2,500 Gold</strong> (Shadow Gem moved from 45 Seals to 2,500g on 30 Nov; Aura Gem moved from 1,750g to 2,500g on 1 Dec). Only <strong>Focus Gem</strong> remains 1,750 Gold. First buys to prioritize: <strong>Echo Gem, Damocles Gem, Scar Gem, Spread Gem, and Fire Gem</strong>. Looking for regular relics, Nails, Busts, and Scales? Open our <a href="/korridor/items/">All 89 Shop Items list</a>.</p>
       <div class="tool-box">
         <div class="filter-bar">
           <label>Search gem or rune<input type="search" id="gem-search" placeholder="e.g. Echo, Damocles, Naples"></label>
@@ -659,7 +739,7 @@ def build_runes_tier(data):
 
     <section id="common-gems">
       <h2>5 Common Combat Gems (Priest Drops)</h2>
-      <p>Priests drop common gems on death; each sells in catacomb shops for <strong>100 Gold</strong>:</p>
+      <p>Priests drop common gems on death; each sells in catacomb shops for <strong>100 Gold</strong> (unaffected by Gold Multiplier):</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Common gems table">
         <table>
           <thead><tr><th>Common Gem</th><th>Stat Bonus</th><th>Sell Value</th></tr></thead>
@@ -691,12 +771,167 @@ def build_runes_tier(data):
     return html, [q for q, _ in faqs]
 
 
+def build_items(data, items_data, page_dates):
+    g = data["game"]
+    updated_str = page_dates.get("items", g["updated_display"])
+    items = items_data["items"]
+    n_items = len(items)
+    n_gems = len(data["runes"])
+    n_total = n_items + n_gems
+    if items_data.get("total_regular_items") != n_items or items_data.get("total_unique_gems") != n_gems or items_data.get("total_shop_entries") != n_total:
+        raise RuntimeError(f"korridor-items.json count drift: items={n_items}, gems={n_gems}, total={n_total}")
+
+    shop_order = ["Rome", "Lisbon", "Naples", "Lyon", "Carcassonne", "Paris"]
+    shop_counts = {}
+    for s in shop_order:
+        shop_counts[s] = sum(1 for it in items if s.lower() in it["shop"].lower())
+    cat_counts = Counter(it["category"] for it in items)
+
+    shop_options = "".join(
+        f'<option value="{s}">{s} ({shop_counts[s]})</option>'
+        for s in shop_order
+    )
+    cat_options = "".join(
+        f'<option value="{c}">{c} ({cat_counts[c]})</option>'
+        for c in ("Armor", "Damage", "Fire Rate", "Health", "Holy", "Blood", "Economy", "Utility")
+    )
+
+    item_rows = []
+    for idx, it in enumerate(items, start=1):
+        ic = ITEM_CAT_ICON.get(it["category"], "/assets/korridor/icons/icon-gold.webp")
+        note_html = f'<br><small>{escape(it["note"])}</small>' if it["note"] else ""
+        item_rows.append(
+            f'<tr id="item-{it["id"]}" data-order="{idx}" data-name="{escape(it["name"].lower(), quote=True)}" '
+            f'data-shop="{escape(it["shop"], quote=True)}" data-cat="{escape(it["category"], quote=True)}" '
+            f'data-currency="{escape(it["currency"], quote=True)}" data-price="{it["price_num"]}">'
+            f'<td><span class="cell-name">{icon_img(ic, "", 24)}{escape(it["name"])}</span></td>'
+            f'<td>{escape(it["shop"])}</td>'
+            f'<td><span class="pill">{escape(it["category"])}</span></td>'
+            f'<td>{escape(it["price_label"])}</td>'
+            f'<td>{escape(it["effect"])}{note_html}</td>'
+            f'<td>{escape(it["unlock"])}</td></tr>'
+        )
+
+    faqs = [
+        ("How many shop items are in KORRIDOR?", f"KORRIDOR's shop pool contains {n_total} entries: {n_items} regular items (relics, Busts, Nails, Scales, Eyes, Paint, Dice, food, and Carcassonne Sketches) listed on this page plus {n_gems} Unique Gems listed on the Runes & Gems page. The 4 door-opening key items are separate."),
+        ("How did the 24 Dec Winter Patch change Busts and Glass Nail?", "Bust of Saint Francis now protects only against Boss Strikes, Arrows, and Lances, while Bust of Saint Elizabeth now protects against Magic, Fire, and Plague plus small regen (replacing its old armor/regen trade-off). Glass Nail's -50 weight now adds to fire-rate bonuses instead of multiplying them."),
+        ("Can you sell Paris Nails or keep shop items after death?", "No. The 11 Dec patch locked all 8 Paris Nails from being sold once taken. Regular shop items and Unique Gems reset on death, while unlocked item pools, door keys, reroll dice bowls, and up to 30 Grunt Teeth persist permanently."),
+    ]
+
+    main = f'''<main class="wrap" id="main">
+  <header class="article-head" id="guide">
+    <p class="eyebrow">KORRIDOR DATABASE · {n_items} SHOP ITEMS &amp; {n_gems} UNIQUE GEMS</p>
+    <h1>KORRIDOR Shop Items List: All {n_items} Relics, Nails &amp; Busts</h1>
+    <p class="byline">Megabonk.org · Updated {escape(updated_str)} · {escape(g["current_patch"])}</p>
+    <div class="answer">
+      <p><strong>Complete shop catalog ({n_total} community-cataloged entries; Steam lists 100+):</strong> This filterable table covers all <strong>{n_items} regular shop items</strong> across 6 catacomb shops (Rome, Lisbon, Naples, Lyon, Carcassonne, and Paris), calibrated to the 24 Dec Winter Patch Bust &amp; Glass Nail reworks and 3,300g Scales prices (the other {n_gems} Unique Gems live on our Runes &amp; Gems page).</p>
+    </div>
+  </header>
+
+  <div class="tool-box" id="items-filter-box">
+    <div class="filter-bar">
+      <label>Search item or effect<input type="search" id="item-search" placeholder="e.g. Bust, Nail, Scales"></label>
+      <label>Catacomb shop<select id="item-shop">
+        <option value="all">All 6 shops ({n_items})</option>
+        {shop_options}
+      </select></label>
+      <label>Effect type<select id="item-cat">
+        <option value="all">All categories</option>
+        {cat_options}
+      </select></label>
+      <label>Sort by<select id="item-sort">
+        <option value="shop">Shop order (Default)</option>
+        <option value="name">Name (A → Z)</option>
+        <option value="price-asc">Price (Gold → Seals → HP, Low → High)</option>
+        <option value="price-desc">Price (Gold → Seals → HP, High → Low)</option>
+      </select></label>
+      <button type="button" class="btn btn-secondary" id="item-reset">Reset</button>
+    </div>
+    <p id="item-count" role="status" aria-live="polite">Showing {n_items} of {n_items} shop items</p>
+  </div>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <a href="#all-shop-items">All {n_items} Shop Items</a>
+    <a href="#winter-reworks">24 Dec Bust &amp; Nail Reworks</a>
+    <a href="#buy-priorities">Best Buys &amp; Gold Economy</a>
+    <a href="#shop-rules">Seals, Rerolls &amp; Unlock Rules</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <article class="prose">
+    <section id="all-shop-items">
+      <h2>All {n_items} Regular Shop Items (6 Catacomb Shops)</h2>
+      <p>Items below exclude the <a href="/korridor/runes-tier-list/#unique-gems">35 Unique Gems</a> so nothing is double-counted. Carcassonne Sketches cost <strong>Seals</strong>; Paris Nails cost <strong>max HP</strong> and cannot be sold. Shop stock unlocks tied to an area (such as <em>Marseille Stockades</em> for Scales or <em>Anagni Dungeon</em> for Eyes) come from completing that stage's Picture Book memories.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="All 89 KORRIDOR shop items">
+        <table id="items-table">
+          <thead><tr><th>Item</th><th>Shop</th><th>Type</th><th>Price</th><th>Effect (24 Dec Winter Patch)</th><th>Unlock Pool</th></tr></thead>
+          <tbody>{"".join(item_rows)}</tbody>
+        </table>
+      </div>
+      {fig("/assets/korridor/frames/sorbonne-gold-hud.webp", "KORRIDOR purple stone corridor gameplay showing 16,456 Gold, 30 Grunt Teeth, 60 Armor, and x21 HUD counters against a large blue enemy", 960, 540, eager=False)}
+    </section>
+
+    <section id="winter-reworks">
+      <h2>24 Dec Winter Patch: Reworked Busts &amp; Paris Nails</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Reworked KORRIDOR Busts and Nails">
+        <table>
+          <thead><tr><th>Item (Shop)</th><th>Current 24 Dec Effect</th><th>What Changed / Build Impact</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Bust of Saint Francis</strong> (Lisbon · 2,750g)</td><td>Protects against <strong>Boss Strikes, Arrows, and Lances</strong> only.</td><td>Older guides still claim it blocks Fire, Plague, and Magic—those protections moved to Saint Elizabeth on 24 Dec.</td></tr>
+            <tr><td><strong>Bust of Saint Elizabeth</strong> (Lisbon · 2,750g)</td><td>Protects against <strong>Magic, Fire, and Plague</strong> + small passive regen.</td><td>Replaced its old +100 armor / -60 regen trade-off. Essential against Toulouse fire trails and Sorbonne sorcery.</td></tr>
+            <tr><td><strong>Glass Nail</strong> (Paris · -20% max HP)</td><td><strong>-50 weight</strong>; cannot be sold.</td><td>Negative weight now stacks <strong>additively</strong> with Haste/Radius instead of multiplying fire rate—still great for removing heavy Pierce/Destroyer drag, but no longer breaks early fire rate solo.</td></tr>
+            <tr><td><strong>Lead Nail</strong> (Paris · -20% max HP)</td><td><strong>Executes low-health enemies</strong>; cannot be sold.</td><td>Fixed in 11 Dec patch so executes trigger reliably; pair with high-tick Fire/Plague builds for fast wave clears.</td></tr>
+            <tr><td><strong>Iron &amp; Bloody Nails</strong> (Paris · unsellable)</td><td>Iron: <strong>+50% armor</strong> (-20% HP); Bloody: <strong>+1 Bloodlust stack</strong> (-10% HP).</td><td>Top post-Winter Patch Nails—Bloody Nail synergizes with the 24 Dec Bloodlust buff (240% fire rate), and Iron Nail scales Damocles.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="buy-priorities">
+      <h2>Best Shop Buys &amp; Gold Economy Priority</h2>
+      <ol>
+        <li><strong>Rosary (1,000g · Rome, Lisbon, Naples, Lyon):</strong> Cheapest revive safety net in the game—grab one before pushing Cluny or Sorbonne.</li>
+        <li><strong>Loaded Die (2,000g · Rome):</strong> +2 reroll dice per level lets you fish for S-tier rune gates (Focus, Scar, Damocles, Echo) and complete the <em>Dice Player</em> achievement.</li>
+        <li><strong>Naples Scales (3,300g each · reduced from 5,000g):</strong> <strong>Venecian Scales</strong> (+10 armor / 1,000g) and <strong>Genoan Scales</strong> (+2% fire rate / 1,000g) are the backbone of Endless scaling; pair with <strong>Depiction of Greed</strong> (120 Seals, Carcassonne) to snowball Gold.</li>
+        <li><strong>Rome Armor &amp; Eyes:</strong> <strong>Escutcheon</strong> (+80 armor, 2,250g) anchors early Damocles tanks; the 5 <strong>Eye</strong> items (3,200g, Anagni unlock) double Priest gem drops for <em>Jewel Knight</em> (20 of each gem).</li>
+        <li><strong>Lisbon Utility Busts &amp; Paint:</strong> <strong>Bust of Saint Louis</strong> (-5 weight + Stun/Slow immunity) stops Sorbonne Sorcerer stuns; <strong>Bust of Saint Antonio</strong> removes Weight movement drag (reload drag still applies); <strong>Céruse Paint</strong> turns Holy Gems into 50g bonuses.</li>
+      </ol>
+      {fig("/assets/korridor/frames/goliath-plague-build.webp", "KORRIDOR Goliath high-armor setup with 275 armor and 30 Grunt Teeth clearing waves with Plague and Fire", 960, 494, eager=False)}
+    </section>
+
+    <section id="shop-rules">
+      <h2>Shop Economy, Seals &amp; Hoarder Achievement Rules</h2>
+      <ul>
+        <li><strong>Selling at 1 HP is safe:</strong> If a merchant requires a Seal to open, giving a Seal at 1 HP will not kill you—open the shop first, then sell excess Common Gems (100g flat; Gold Multiplier does not affect gem sale prices).</li>
+        <li><strong>Reroll skips owned stock:</strong> Shop rerolls never re-offer items you already bought in that run, and empty shops cannot be rerolled (keep stock available if hunting <em>Dice Player</em>).</li>
+        <li><strong>Hoarder &amp; Cathar achievements:</strong> Buying every item from a merchant tracks across runs toward the 6 <em>Hoarder</em> badges and <em>Traveling Merchant</em> (fixed in the 24 Dec Winter Patch). If going for the <strong>Cathar</strong> achievement, skip all Lyon meats (Ham, Mutton, Sausages, Black Sausages) and all saint body-part relics (Hands, Ribcages, Hearts, Livers, Femurs, Tongues). See our <a href="/korridor/achievements/">All 105 Achievements Guide</a> and <a href="/korridor/catacombs-map/">Catacombs Map</a> for shop routes.</li>
+      </ul>
+    </section>
+
+    {faq_block(faqs)}
+  </article>
+</main>'''
+
+    html = shell(
+        BASE + "items/",
+        f"KORRIDOR Shop Items List: All {n_items} Relics, Nails & Busts",
+        f"Filter all {n_items} KORRIDOR shop items across 6 catacomb shops with 24 Dec Winter Patch Bust and Glass Nail reworks, Scales prices, and buy priorities.",
+        main,
+        "/assets/korridor/frames/sorbonne-gold-hud.webp",
+        fmt="database",
+        tools=True,
+    )
+    return html, [q for q, _ in faqs]
+
+
 def build_catacombs(data, page_dates):
     g = data["game"]
     updated_str = page_dates.get("catacombs-map", g["updated_display"])
     keys = data["catacomb_keys"]
     rooms = data["catacomb_rooms"]
     unlocks = data["permanent_unlocks"]
+    modes = data["start_modes"]
 
     key_steps = "".join(
         f'<li><strong>{escape(k["item"])}:</strong> Find in <em>{escape(k["where"])}</em> → opens {escape(k["opens"])}</li>'
@@ -710,10 +945,15 @@ def build_catacombs(data, page_dates):
         f'<tr><td><strong>{escape(u["name"])}</strong></td><td>{escape(u["how"])}</td><td>{escape(u["benefit"])}</td></tr>'
         for u in unlocks
     )
+    mode_rows = "".join(
+        f'<tr><td><strong>{escape(m["mode"])}</strong></td><td>{escape(m["unlock"])}</td><td>{escape(m["start_room"])}</td><td>{escape(m["key_rules"])}</td><td>{escape(m["best_for"])}</td></tr>'
+        for m in modes
+    )
 
     faqs = [
         ("Do keys and unlocked catacomb shortcuts reset when you die?", "No. All 4 key items (Paris Key, Fireball, Ladder, Pipe), pulled levers, Descent Mode, Sleep Mode, 4 reroll bowls, and up to 30 Grunt Teeth persist permanently across runs."),
         ("Where is the 4th permanent reroll dice bowl?", "Added in the 29 November patch, the 4th reroll bowl is in Antioch (after beating Inab): click the hanging skull with dice to the right of the Naples door."),
+        ("What is the difference between Start, Descent Mode, and Sleep Mode?", "Standard Start begins at Anagni (Stage 1); Descent Mode (main menu hatch) starts at Moat of Toulouse with an extra starting rune and denser waves; Sleep Mode (Malta bed) starts in Bologna's Ban Room before Cluny, restores rerolls on restart, and is required for the 5-scroll historical ending route."),
         ("Why does a staircase or passage not open when clicked?", "If you already hold the required key item, click the locked barrier once to open it, then click the open passage again to enter. Some open stairs are one-way exits from another room."),
     ]
 
@@ -723,7 +963,7 @@ def build_catacombs(data, page_dates):
     <h1>KORRIDOR Catacombs Map, Ladder &amp; Key Chain</h1>
     <p class="byline">Megabonk.org · Updated {escape(updated_str)} · {escape(g.get("balance_patch", g["current_patch"]))}</p>
     <div class="answer">
-      <p><strong>Exact 6-step unlock order:</strong> Beat Marseille → take <strong>Paris Key</strong> in Naples → open Paris from Clermont → grab <strong>Fireball</strong> on Paris's left hanging ring → open Lyon's left floor hatch to Avignon → pick up the <strong>Ladder</strong> (lower right) → open Antioch's high hatch after Inab → take <strong>Pipe</strong> in Constantinople → open Lisbon's right waterfall to Malta. Every key item and lever is <strong>permanent even after death</strong>.</p>
+      <p><strong>6-step permanent unlock order:</strong> Beat Marseille → <strong>Paris Key</strong> (Naples) → <strong>Fireball</strong> (Paris left ring) → Avignon hatch (Lyon) → <strong>Ladder</strong> (Avignon) → Constantinople hatch (Antioch) → <strong>Pipe</strong> → Malta waterfall (Lisbon). All keys and levers persist after death.</p>
     </div>
   </header>
 
@@ -731,25 +971,26 @@ def build_catacombs(data, page_dates):
 
   <nav class="toc" aria-label="On this page">
     <strong>On this page</strong>
-    <a href="#key-chain">6-Step Key Chain</a>
-    <a href="#room-map">{len(rooms)} Catacomb Rooms &amp; Doors</a>
-    <a href="#permanent-unlocks">Permanent Unlocks &amp; 4 Rerolls</a>
+    <a href="#key-chain">Key Chain</a>
+    <a href="#room-map">{len(rooms)} Rooms</a>
+    <a href="#start-modes">Start Modes</a>
+    <a href="#permanent-unlocks">Unlocks</a>
     <a href="#faq">FAQ</a>
   </nav>
 
   <article class="prose">
     <section id="key-chain">
       <h2>6-Step Key Chain &amp; Shortcut Order</h2>
-      <p>KORRIDOR connects <strong>6 combat stages</strong> and <strong>{len(rooms)} catacomb stops</strong> (18 rooms total). Follow this sequence once to permanently open the entire map and all 7 Unique Gem shops:</p>
+      <p>KORRIDOR connects <strong>6 combat stages</strong> and <strong>{len(rooms)} catacomb stops</strong> (18 rooms total). Follow this sequence once to permanently open the entire map, unlock both hidden route achievements (<em>Southern Road</em> and <em>Island Stop</em>), and access all 7 Unique Gem shops:</p>
       <ol>{key_steps}</ol>
       <div class="callout">
-        <strong>Sorbonne stage-count rule:</strong> Clearing <strong>5 combat stages</strong> in a single run forces the next combat exit straight into The Sorbonne regardless of which door you pick. If you are still hunting keys or banking <a href="/korridor/bosses-scrolls-ending/#secret-ending">Forgive Scrolls in Naples</a>, plan your route before your 5th boss clear.
+        <strong>Sorbonne stage-count rule:</strong> Clearing <strong>5 combat stages</strong> in a single run forces the next combat exit straight into The Sorbonne regardless of which door you pick. If you are banking <a href="/korridor/bosses-scrolls-ending/#secret-ending">5 Forgive Scrolls in Naples</a>, use Sleep Mode from Malta's bed so you hit all 5 distinct historical bosses cleanly.
       </div>
     </section>
 
     <section id="room-map">
       <h2>All {len(rooms)} Catacomb Rooms, Door Directions &amp; Shops</h2>
-      <p>Directions below match what you see on screen when standing inside each room:</p>
+      <p>Directions below match what you see on screen when standing inside each room. For every non-gem relic sold in these shops, check our <a href="/korridor/items/">All 89 Shop Items list</a>:</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="All 12 KORRIDOR catacomb rooms">
         <table>
           <thead><tr><th>Room</th><th>Reached After</th><th>Shop / Function</th><th>Door Directions</th><th>Keys, Levers &amp; Secrets</th></tr></thead>
@@ -757,6 +998,17 @@ def build_catacombs(data, page_dates):
         </table>
       </div>
       {fig("/assets/korridor/frames/cluny-hugh-walls.webp", "KORRIDOR Cluny Undercroft boss corridor with closing walls and x33 multiplier on the path to Clermont and Paris", 960, 494, eager=False)}
+    </section>
+
+    <section id="start-modes">
+      <h2>Start vs Descent Mode vs Sleep Mode (Malta Bed)</h2>
+      <p>Once you unlock the main menu hatch (Toulouse wheel) and the Malta bed, you can choose between three starting modes depending on whether you are farming shops, hunting the 5-scroll ending, or pushing Endless:</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="KORRIDOR Start vs Descent Mode vs Sleep Mode comparison">
+        <table>
+          <thead><tr><th>Start Mode</th><th>How to Unlock</th><th>Starting Room</th><th>Key Differences</th><th>Best Used For</th></tr></thead>
+          <tbody>{mode_rows}</tbody>
+        </table>
+      </div>
     </section>
 
     <section id="permanent-unlocks">
@@ -769,7 +1021,7 @@ def build_catacombs(data, page_dates):
         </table>
       </div>
       <div class="callout callout-danger">
-        <strong>Do not blindly sell Grunt Teeth early:</strong> Holding 30/30 Grunt Teeth gives +300 starting max HP every run. Once capped at 30, Grunts drop 5 gold normally—only sell Teeth in a shop if you urgently need 300 gold to buy a run-defining <a href="/korridor/runes-tier-list/#unique-gems">Unique Gem</a>.
+        <strong>Do not blindly sell Grunt Teeth early:</strong> Holding 30/30 Grunt Teeth gives +300 starting max HP every run. Once capped at 30, Grunts drop 5 gold normally—only sell Teeth in a shop if you urgently need 300 gold to buy a run-defining <a href="/korridor/runes-tier-list/#unique-gems">Unique Gem</a> or <a href="/korridor/items/">Naples Scales</a>. Tracking room visits for <em>Explorer</em>? See <a href="/korridor/achievements/">All 105 Achievements</a>.
       </div>
     </section>
 
@@ -797,9 +1049,10 @@ def build_bosses(data):
     )
 
     faqs = [
-        ("What happens if I enter The Sorbonne while carrying Scrolls?", "Entering The Sorbonne wipes any Scrolls still in your inventory and locks you out of the Secret Ending for that run. After defeating your 5th historical boss and picking up the 5th Scroll, stop in Naples to place all 5 Scrolls on the bookshelf and trigger \"Knowledge preserved!\" before taking the next combat exit into The Sorbonne."),
+        ("What is the exact 5-scroll route for the Secret Ending?", "Start from Malta's bed (Sleep Mode) and follow the 5-stage historical loop: 1. Cluny → Paris → Lisbon → 2. Inab → Antioch (Ladder) → Constantinople → Rome → Lyon → 3. Toulouse → Carcassonne (Lisbon stairs) → Lisbon (Pipe) → Malta → 4. Anagni → Rome → Lyon (Fireball hatch) → Avignon → 5. Marseille → Naples bookshelf."),
+        ("What happens if I enter The Sorbonne while carrying Scrolls?", "Entering The Sorbonne wipes any Scrolls still in your inventory and locks you out of the Secret Ending for that run. After Marseille (your 5th historical boss), place all 5 Scrolls on the bookshelf behind the Naples merchant and click the shelf once more for \"Knowledge preserved!\" before taking the next combat exit into The Sorbonne."),
         ("Why did I not get a Scroll after choosing Forgive?", "Choosing Forgive drops a physical Scroll on the floor—it does not auto-collect. You must manually click the Scroll to pick it up before leaving the room."),
-        ("How do you unlock Endless Mode in KORRIDOR?", "Clear 5 combat stages to enter The Sorbonne and defeat the final boss, Sloth. Winning opens Endless scaling (hard-capped at 10,000 bullets/sec since the 11 Dec patch) and leaderboard runs."),
+        ("How do you unlock Endless Mode in KORRIDOR?", "Clear 5 combat stages to enter The Sorbonne and defeat the final boss, Sloth. Winning opens Endless scaling (hard-capped at 10,000 bullets/sec, with Endless music timing beyond Level 8 fixed in the 25 Dec Hotfix) and leaderboard runs."),
     ]
 
     main = f'''<main class="wrap" id="main">
@@ -808,7 +1061,7 @@ def build_bosses(data):
     <h1>KORRIDOR Bosses, 5 Scrolls &amp; Secret Ending</h1>
     <p class="byline">Megabonk.org · Updated {escape(g["updated_display"])} · {escape(g["current_patch"])}</p>
     <div class="answer">
-      <p><strong>Secret Ending rule:</strong> Defeat all <strong>5 historical bosses</strong> (Anagni, Cluny, Toulouse, Marseille, and optional Inab), choose <strong>Forgive</strong> instead of Slay, <strong>manually click each Scroll on the ground</strong>, and place all 5 on the <strong>bookshelf behind the Naples shopkeeper</strong>—then click the shelf once more for <em>"Knowledge preserved!"</em> before entering The Sorbonne.</p>
+      <p><strong>Secret Ending rule:</strong> Start from <strong>Malta's bed (Sleep Mode)</strong>, beat all 5 historical bosses in one loop (<strong>Cluny → Inab → Toulouse → Anagni → Marseille</strong>), pick <strong>Forgive</strong> and click each Scroll on the floor, then place all 5 on the <strong>Naples bookshelf</strong> and click once more for <em>"Knowledge preserved!"</em> before The Sorbonne.</p>
     </div>
   </header>
 
@@ -816,28 +1069,30 @@ def build_bosses(data):
 
   <nav class="toc" aria-label="On this page">
     <strong>On this page</strong>
-    <a href="#secret-ending">Forgive vs Slay &amp; 5 Scrolls</a>
-    <a href="#all-bosses">All {len(bosses)} Bosses Guide</a>
-    <a href="#endless-mode">Sloth &amp; Endless Mode</a>
+    <a href="#secret-ending">5-Scroll Route</a>
+    <a href="#all-bosses">All {len(bosses)} Bosses</a>
+    <a href="#endless-mode">Sloth &amp; Endless</a>
     <a href="#faq">FAQ</a>
   </nav>
 
   <article class="prose">
     <section id="secret-ending">
-      <h2>Forgive vs Slay &amp; The 5-Scroll Secret Ending</h2>
+      <h2>Forgive vs Slay &amp; Exact 5-Scroll Historical Route</h2>
       <p>After defeating any of the first five regional bosses, you pick between two rewards:</p>
       <ul>
         <li><strong>Slay:</strong> Instant <strong>100 Gold</strong> for catacomb shop upgrades—useful on standard Endless/build-farming runs.</li>
-        <li><strong>Forgive:</strong> Spawns a physical <strong>Scroll</strong> on the floor required for the Secret Ending.</li>
+        <li><strong>Forgive:</strong> Spawns a physical <strong>Scroll</strong> on the floor required for <em>Baby steps</em> and the <em>Secret Ending</em>.</li>
       </ul>
+      <p><strong>Prerequisites:</strong> Unlock the full <a href="/korridor/catacombs-map/">Catacombs Key Chain</a> (Paris Key, Fireball, Ladder, Pipe, Lisbon shortcut lever, and Malta bed / Sleep Mode). Then start from the <strong>Malta bed (Sleep Mode)</strong> and run this exact 5-boss loop without repeating stages:</p>
       <ol>
-        <li><strong>Unlock the Lisbon detour first:</strong> You need access to <strong>Wastes of Inab</strong> (Bernard of Clairvaux) through Lisbon to collect all 5 unique Scrolls. Use our <a href="/korridor/catacombs-map/">Catacombs Key Chain</a> if Lisbon is still locked.</li>
-        <li><strong>Follow a clean 5-boss route without repeating combat stages:</strong> Clear <strong>Anagni (1) → Cluny (2) → Toulouse (3) → Marseille (4)</strong>, then detour through <strong>Lisbon → Wastes of Inab (5)</strong> (so you reach all 5 distinct historical bosses before Stage 6).</li>
-        <li><strong>Pick Forgive and click every dropped Scroll:</strong> Walking past a Scroll leaves it behind—always click it manually on the ground.</li>
-        <li><strong>Bank Scrolls in Naples before taking the Sorbonne exit:</strong> After Marseille you can bank your first 4 Scrolls in Naples, or after clearing Inab (5th boss) walk from <strong>Antioch → Naples</strong>, place all 5 Scrolls on the bookshelf behind the shopkeeper, and click the shelf again until <em>"Knowledge preserved!"</em> triggers—<strong>before</strong> stepping through your next combat exit into The Sorbonne. Patches on 30 Nov and 1 Dec enforce placing all Scrolls in the library before the Secret Ending can trigger.</li>
+        <li><strong>Stage 1 — Cluny (Hugh of Semur):</strong> Sleep Mode starts in Bologna's Ban Room and leads straight into Cluny. Choose <strong>Forgive</strong>, click the Scroll on the ground, then go <strong>Clermont → left red doors to Paris → Lisbon → wooden door to Inab</strong>.</li>
+        <li><strong>Stage 2 — Wastes of Inab (Bernard of Clairvaux):</strong> Choose <strong>Forgive</strong>, click Scroll #2, then go <strong>Antioch → upper-right Ladder hatch to Constantinople → Rome → Lyon → green right grate to Moat of Toulouse</strong>.</li>
+        <li><strong>Stage 3 — Moat of Toulouse (Simon and Amaury):</strong> Choose <strong>Forgive</strong>, click Scroll #3, then go <strong>Carcassonne → left Lisbon stairs → Lisbon right Pipe waterfall to Malta → center door to Anagni</strong>.</li>
+        <li><strong>Stage 4 — Anagni Dungeon (Philip the Fair):</strong> Choose <strong>Forgive</strong>, click Scroll #4, then go <strong>Rome → left shortcut to Lyon → left Fireball floor hatch to Avignon → green right grate to Marseille</strong>.</li>
+        <li><strong>Stage 5 — Marseille Stockades (Philip and Joan) → Naples Bookshelf:</strong> Choose <strong>Forgive</strong> and click Scroll #5 (unlocks <em>Baby steps</em>). You exit directly into <strong>Naples</strong>: click the <strong>bookshelf behind the shopkeeper</strong> 5 times to place every Scroll, then click it <strong>one more time</strong> until <em>"Knowledge preserved!"</em> appears—before stepping through the next combat door into The Sorbonne.</li>
       </ol>
       <div class="callout callout-danger">
-        <strong>Warning — Sorbonne wipes carried Scrolls:</strong> After clearing 5 combat stages in one run, the next combat exit forces you into The Sorbonne and deletes any unbanked Scrolls in your inventory. Always finish banking your 5th Scroll in Naples (via Antioch after Inab) and trigger <em>"Knowledge preserved!"</em> before entering another combat door.
+        <strong>Warning — Sorbonne wipes carried Scrolls:</strong> After clearing 5 combat stages in one run, the next combat exit forces you into The Sorbonne and deletes any unbanked Scrolls in your inventory. Because the Sleep Mode route ends Stage 5 at Marseille → Naples, you naturally bank all 5 Scrolls before triggering The Sorbonne.
       </div>
     </section>
 
@@ -853,14 +1108,13 @@ def build_bosses(data):
     </section>
 
     <section id="endless-mode">
-      <h2>Beating Sloth &amp; Endless Mode Rules (Winter Patch · 24 Dec)</h2>
+      <h2>Beating Sloth &amp; Endless Mode Rules (Winter Patch + 25 Dec Hotfix)</h2>
       <ul>
-        <li><strong>24 Dec Winter Patch Endless &amp; Bust updates:</strong> <strong>Sloth's HP in Endless was nerfed</strong> to compensate for negative weight switching from multiplicative to additive fire-rate scaling. <strong>Bust of Saint Francis</strong> now protects only against Boss Strikes, Arrows, and Lances; <strong>Bust of Saint Elizabeth</strong> now protects against Magic, Fire, and Plague and adds small regen (previous effects removed). Bullet size is also capped to a smaller value, and the remastered OST adds a new Endless+1 track plus a faster Sorbonne track for Endless+2+.</li>
+        <li><strong>24–25 Dec Winter Patch &amp; Hotfix Endless updates:</strong> <strong>Sloth's HP in Endless was nerfed</strong> to compensate for negative weight switching from multiplicative to additive fire-rate scaling. <strong>Bust of Saint Francis</strong> protects only against Boss Strikes, Arrows, and Lances; <strong>Bust of Saint Elizabeth</strong> protects against Magic, Fire, and Plague plus small regen. Bullet size is capped smaller, the remastered OST adds an Endless+1 track plus a faster Endless+2+ Sorbonne track, and the <strong>25 Dec Hotfix</strong> fixed Endless music timing breaking beyond Level 8.</li>
         <li><strong>Pendulum phase &amp; Damocles:</strong> If you carry <strong>Damocles</strong> (+20 armor, +40% armor multiplier since 24 Dec), its sword strikes Sloth once right before the pendulum phase begins (and clears automatically on boss death).</li>
-        <li><strong>Memory Trolls &amp; Sorcerers:</strong> Memory Trolls detonate twice—step clear after the first blast rather than relying on the old Bust of Saint Francis effect. Dodge Sorcerer casts first to avoid stun-locks.</li>
-        <li><strong>Sleep Mode ending fix:</strong> Since the 2 Dec hotfix, you can still defeat Sloth and enter Endless Mode after completing the Sleep historical route even if you skipped the parchments.</li>
-        <li><strong>11 Dec Endless stability limits:</strong> Fire rate is hard-capped at <strong>10,000 bullets/sec</strong> with automatic bullet packing, bosses can be looted at most 20 times per second, and leaderboards were reset on 11 Dec for the post-patch meta. See our <a href="/korridor/builds/">Best KORRIDOR Builds</a> for Endless-ready loadouts.</li>
-        <li><strong>16–24 Dec achievement &amp; leaderboard fixes:</strong> The 16 Dec patch improved Leaderboard score reporting and fixed Bestiary, Explorer, and Boss Kills achievements; the 24 Dec Winter Patch additionally fixed the <em>Marseille Gold from Wheelbarrow Fleas</em> feat plus previously unobtainable achievements (Sorbonne &amp; Marseille book completion, purchasing all shop items, visiting all rooms, and more).</li>
+        <li><strong>Memory Trolls &amp; Sorcerers:</strong> Memory Trolls detonate twice—step clear after the first blast. Dodge Sorcerer casts or buy <strong>Bust of Saint Louis</strong> in Lisbon to avoid stun-locks (key for the <em>Wide Awake</em> achievement).</li>
+        <li><strong>Sleep Mode ending &amp; Endless access:</strong> Since the 2 Dec hotfix, defeating Sloth on the Sleep historical route lets you enter Endless Mode even if you skipped the Scrolls.</li>
+        <li><strong>11 Dec Endless stability limits:</strong> Fire rate is hard-capped at <strong>10,000 bullets/sec</strong> with automatic bullet packing, bosses can be looted at most 20 times per second, and leaderboards were reset on 11 Dec. See our <a href="/korridor/builds/">Best KORRIDOR Builds</a> and <a href="/korridor/achievements/">All 105 Achievements Guide</a> (including <em>Truly Damned</em> and <em>The End?</em>).</li>
       </ul>
     </section>
 
@@ -879,9 +1133,183 @@ def build_bosses(data):
     return html, [q for q, _ in faqs]
 
 
-def build_trust_and_404(data, email, page_dates):
+def build_achievements(data, ach_data, page_dates):
+    g = data["game"]
+    updated_str = page_dates.get("achievements", g["updated_display"])
+    achs = ach_data["achievements"]
+    n_total = len(achs)
+    n_vis = ach_data["visible_count"]
+    n_hid = ach_data["hidden_count"]
+
+    cat_order = [
+        "Bosses & Endings",
+        "Routes & Unlocks",
+        "Combat Challenges",
+        "Rune & Stat Feats",
+        "Shops & Economy",
+        "Bestiary & Kills",
+        "Picture Book",
+    ]
+    cat_counts = Counter(a["category"] for a in achs)
+    cat_options = "".join(
+        f'<option value="{c}">{c} ({cat_counts[c]})</option>'
+        for c in cat_order
+    )
+
+    rows_html = []
+    for a in achs:
+        ic = ACH_CAT_ICON.get(a["category"], "/assets/korridor/icons/rune-holy-white.webp")
+        hid_badge = ' <span class="pill pill-rare">Hidden</span>' if a["hidden"] else ""
+        vis_val = "hidden" if a["hidden"] else "visible"
+        fix_html = f'<br><small><strong>Patch fix:</strong> {escape(a["patch_fix"])}</small>' if a["patch_fix"] else ""
+        tip_text = a["tip"] if a["tip"] != a["description"] else a["description"]
+        rows_html.append(
+            f'<tr data-name="{escape(a["name"].lower(), quote=True)}" data-cat="{escape(a["category"], quote=True)}" '
+            f'data-vis="{vis_val}" data-pct="{a["percent"]:.1f}">'
+            f'<td><span class="cell-name">{icon_img(ic, "", 24)}{escape(a["name"])}</span>{hid_badge}</td>'
+            f'<td><span class="pill">{escape(a["category"])}</span></td>'
+            f'<td><strong>{a["percent"]:.1f}%</strong></td>'
+            f'<td>{escape(a["description"])}</td>'
+            f'<td>{escape(tip_text)}{fix_html}</td></tr>'
+        )
+
+    hidden_rows = "".join(
+        f'<tr><td><strong>{escape(a["name"])}</strong></td><td>{a["percent"]:.1f}%</td><td>{escape(a["description"])}</td><td>{escape(a["tip"])}</td></tr>'
+        for a in achs if a["hidden"]
+    )
+
+    challenge_setups = [
+        ("Immaculate", "Clear a stage without taking a hit", "Play Stage 1 Anagni with fast early wave-clear (Focus, Haste, Spread); stay mobile and clear Priests before they cast."),
+        ("Facetank", "Finish a boss with melee", "Stack Damocles + Holy Bash armor, shoot any boss down to a sliver of HP, then walk straight into melee range for the final hit."),
+        ("Wide Awake", "Beat Sloth without taking a spell hit", "Prioritize killing Sorbonne Sorcerers immediately and buy Bust of Saint Louis (Lisbon) if stun immunity helps positioning."),
+        ("Lamb & Clericide", "Kill 0 Priests (Lamb) vs kill ALL Priests (Clericide)", "For Lamb, run early Anagni without piercing/AoE and dodge Priests completely. For Clericide, use Spread + Pierce—if even one Priest crosses the corridor end line alive, retry."),
+        ("Too easy", "Stand still for 2 full minutes in a combat stage", "Build high armor (Damocles + Holy Bash + Venecian Scales + Escutcheon) and let auto-fire clear waves while leaving movement untouched."),
+        ("Cathar", "Beat Sloth without buying meat or body parts", "Skip all Lyon meats (Ham, Mutton, Sausages, Black Sausages) and all Rome/Naples saint body-part relics (Hands, Ribcages, Hearts, Livers, Femurs, Tongues). Gems, Books, Busts, Scales, and Dice are safe."),
+        ("Secret Fire", "Clear a stage with zero base-damage bonuses", "Avoid Strength, Destroyer, Passion, Pierce, Burst, and any shop item carrying a flat damage secondary stat; rely on fire rate, Scar, or Holy procs."),
+        ("Saint Servule", "Finish a stage at exactly 1 HP", "Lower HP safely in early Anagni or with Paris Nails/glass builds, and account for passive regen ticks right before landing the killing blow on the boss."),
+        ("Flamethrower / Bullet Hell / Cistercian", "Specific rune-combination feats", "Flamethrower: Fire + Aura + Noise. Bullet Hell: beat a boss with Shadow + Portals. Cistercian: beat a boss holding 3 distinct Blood runes + 3 distinct Holy runes. Use Loaded Die + 4 reroll bowls to fish gates."),
+        ("Gatling & Damoclès", "666 bullets/sec & 6,000 stored Damocles damage", "For Gatling, stack Haste + Bloodlust (240%) + Holy Fervor (300%) + Hystery + Portals + Genoan Scales (+2%/1,000g). For Damoclès, stack 500+ Armor and let a tanky enemy/boss hit you."),
+        ("Happy to see me? & Defying the law", "Secret triggers", "Happy to see me?: approach the caged Abelard altar (in Anagni, between rune gates 2 and 3) below 10% max HP. Defying the law: launch KORRIDOR on a Sunday."),
+    ]
+    challenge_rows = "".join(
+        f'<tr><td><strong>{escape(n)}</strong></td><td>{escape(cond)}</td><td>{escape(how)}</td></tr>'
+        for n, cond, how in challenge_setups
+    )
+
+    faqs = [
+        ("How many Steam achievements does KORRIDOR have?", f"KORRIDOR has {n_total} Steam achievements: {n_vis} visible on the public list and {n_hid} hidden route unlocks (Southern Road and Island Stop). Older guides citing 102 achievements reflect an earlier build."),
+        ("Are any KORRIDOR achievements permanently missable or still bugged?", "No achievement is permanently missable because runs repeat and door keys persist. TinyToad shipped fixes across the 16 Dec, 24 Dec Winter Patch, and 25 Dec Hotfix targeting Bestiary, Explorer, Boss Kills, Sorbonne/Marseille book completion, Hoarder shop sets, and the Marseille Wheelbarrow Fleas gold feat."),
+        ("What are the two hidden achievements in KORRIDOR?", "Southern Road (open the Lyon floor hatch to Avignon using the Paris Fireball) and Island Stop (open the Lisbon right waterfall to Malta using the Constantinople Pipe)."),
+    ]
+
+    main = f'''<main class="wrap" id="main">
+  <header class="article-head" id="guide">
+    <p class="eyebrow">KORRIDOR 100% TRACKER · {n_total} STEAM ACHIEVEMENTS</p>
+    <h1>KORRIDOR Achievements Guide: All {n_total} &amp; Hidden Unlocks</h1>
+    <p class="byline">Megabonk.org · Updated {escape(updated_str)} · {escape(g["current_patch"])} · Live Steam rates sampled 25 Dec 2026</p>
+    <div class="answer">
+      <p><strong>All {n_total} Steam achievements ({n_vis} visible + {n_hid} hidden)</strong> are tracked below following the 16–25 Dec patch wave targeting Bestiary, Explorer, shop Hoarder sets, and the Marseille Wheelbarrow Fleas book page. The 2 hidden achievements are <strong>Southern Road</strong> (Avignon hatch, 33.8%) and <strong>Island Stop</strong> (Malta waterfall, 22.3%). Filter and sort all {n_total} achievements below.</p>
+    </div>
+  </header>
+
+  <div class="tool-box" id="ach-filter-box">
+    <div class="filter-bar">
+      <label>Search achievement or unlock<input type="search" id="ach-search" placeholder="e.g. Cathar, Purged, Scroll"></label>
+      <label>Category<select id="ach-cat">
+        <option value="all">All 7 categories ({n_total})</option>
+        {cat_options}
+      </select></label>
+      <label>Visibility<select id="ach-vis">
+        <option value="all">All ({n_total})</option>
+        <option value="visible">Visible ({n_vis})</option>
+        <option value="hidden">Hidden ({n_hid})</option>
+      </select></label>
+      <label>Sort by<select id="ach-sort">
+        <option value="pct-desc">Steam % (Most Common → Rarest)</option>
+        <option value="pct-asc">Steam % (Rarest → Most Common)</option>
+        <option value="name">Name (A → Z)</option>
+      </select></label>
+      <button type="button" class="btn btn-secondary" id="ach-reset">Reset</button>
+    </div>
+    <p id="ach-count" role="status" aria-live="polite">Showing {n_total} of {n_total} achievements</p>
+  </div>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <a href="#all-achievements">All {n_total} Achievements Table</a>
+    <a href="#hidden-fixes">2 Hidden Unlocks &amp; Dec 16–25 Fixes</a>
+    <a href="#challenge-setups">Hardest Challenge Setups</a>
+    <a href="#picture-book">Picture Book &amp; Bestiary 100%</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <article class="prose">
+    <section id="all-achievements">
+      <h2>All {n_total} KORRIDOR Steam Achievements (Live 25 Dec Global %)</h2>
+      <p>Global completion percentages come directly from Steam's public achievement statistics for AppID 3739580 on <strong>25 December 2026</strong>. None of the {n_total} achievements are permanently missable—all single-run challenges can be retried cleanly.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="All 105 KORRIDOR Steam achievements">
+        <table id="achievements-table">
+          <thead><tr><th>Achievement</th><th>Category</th><th>Steam %</th><th>Official Condition</th><th>Unlock Route &amp; Patch Tip</th></tr></thead>
+          <tbody>{"".join(rows_html)}</tbody>
+        </table>
+      </div>
+      {fig("/assets/korridor/frames/cluny-boss-barrage.webp", "KORRIDOR orange corridor combat showing dense white projectiles, x4 HUD counter, and 3,096 HP", 960, 405, eager=False)}
+    </section>
+
+    <section id="hidden-fixes">
+      <h2>Both Hidden Achievements &amp; Dec 16–25 Bugfix Status</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Both hidden KORRIDOR achievements">
+        <table>
+          <thead><tr><th>Hidden Achievement</th><th>Steam %</th><th>Official Condition</th><th>Exact Unlock Step</th></tr></thead>
+          <tbody>{hidden_rows}</tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>Previously unobtainable achievements now fixed (16–25 Dec):</strong> The 16 Dec Pre-Winter Patch fixed <em>Bestiary</em>, <em>Explorer</em>, and <em>Boss Kills</em>; the 24 Dec Winter Patch fixed Sorbonne/Marseille book completion, all 6 merchant <em>Hoarder</em> / <em>Traveling Merchant</em> achievements, and visiting all rooms; and the <strong>25 Dec Hotfix</strong> definitively fixed the <em>Marseille Gold from Wheelbarrow Fleas</em> Picture Book feat. If <em>Explorer</em> still does not pop on an older save, re-enter The Sorbonne and step into any unvisited catacomb rooms.
+      </div>
+    </section>
+
+    <section id="challenge-setups">
+      <h2>Hardest Combat &amp; Rune Challenge Setups</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Hardest KORRIDOR challenge achievement setups">
+        <table>
+          <thead><tr><th>Achievement</th><th>Condition</th><th>Fastest Reliable Setup</th></tr></thead>
+          <tbody>{challenge_rows}</tbody>
+        </table>
+      </div>
+      {fig("/assets/korridor/frames/endless-one-hp-run.webp", "KORRIDOR purple corridor combat at 1 HP and 28,861 armor with dense white projectiles filling the lane", 960, 540, eager=False)}
+    </section>
+
+    <section id="picture-book">
+      <h2>Picture Book, Paintings &amp; Bestiary 100% Checklist</h2>
+      <ul>
+        <li><strong>6 Chronicler achievements + Archivist &amp; Codex Complete:</strong> Unlock every memory on each stage's Picture Book page (Anagni, Cluny, Toulouse, Inab, Marseille, Sorbonne) and inspect hidden catacomb alcoves. Completing stage memories also unlocks Eyes (Anagni), Horses (Inab), and Scales (Marseille) in our <a href="/korridor/items/">Shop Items database</a>.</li>
+        <li><strong>6 Illuminator / Philosopher Painting achievements:</strong> Complete the drawing page challenges for each stage (including the newly fixed Marseille Wheelbarrow Fleas feat from the 25 Dec Hotfix), then click to reveal the painting's title on the drawing page.</li>
+        <li><strong>6 Purged Bestiary achievements + Taxonomist:</strong> Meet every enemy's kill counter on each stage's Bestiary page. Use <strong>Descent Mode</strong> (menu hatch) to repeat Toulouse quickly and <strong>Sleep Mode</strong> (Malta bed) for Cluny/Inab loops; see our <a href="/korridor/catacombs-map/#start-modes">Start vs Descent vs Sleep comparison</a> and <a href="/korridor/bosses-scrolls-ending/#secret-ending">5-Scroll route</a> for <em>Baby steps</em>, <em>The End?</em>, and <em>Secret Ending</em>.</li>
+      </ul>
+    </section>
+
+    {faq_block(faqs)}
+  </article>
+</main>'''
+
+    html = shell(
+        BASE + "achievements/",
+        f"KORRIDOR Achievements Guide: All {n_total} & Hidden Unlocks",
+        f"Complete KORRIDOR {n_total} Steam achievements tracker with 25 Dec live completion rates, both hidden route unlocks, challenge setups, and Bestiary tips.",
+        main,
+        "/assets/korridor/frames/cluny-boss-barrage.webp",
+        fmt="database",
+        tools=True,
+    )
+    return html, [q for q, _ in faqs]
+
+
+def build_trust_and_404(data, items_data, ach_data, email, page_dates):
     g = data["game"]
     n_runes = len(data["runes"])
+    n_items = len(items_data["items"])
+    n_achs = len(ach_data["achievements"])
     n_bosses = len(data["bosses"])
     n_rooms = len(data["catacomb_rooms"])
     about_updated = page_dates.get("about", g["updated_display"])
@@ -901,16 +1329,18 @@ def build_trust_and_404(data, email, page_dates):
     <section id="scope">
       <h2>What This Section Covers</h2>
       <ul>
-        <li><a href="/korridor/builds/">Builds &amp; Mechanics</a>: 4 patch-current loadouts, an interactive Rune Weight calculator, and Bullet Noise rules.</li>
+        <li><a href="/korridor/builds/">Builds &amp; Mechanics</a>: 4 patch-current loadouts, an interactive Rune Weight calculator, Bullet Noise rules, Armor/Holy Laser math, and Avenge vs Revenge.</li>
         <li><a href="/korridor/runes-tier-list/">Runes &amp; Unique Gems</a>: S/A/B tier rankings, all {n_runes} runes with area pools, and all {n_runes} unique gems across 7 shops.</li>
-        <li><a href="/korridor/catacombs-map/">Catacombs Map</a>: 6-step key chain, {n_rooms} room directions, 4 permanent reroll bowls, Grunt Teeth, Descent Mode, and Sleep Mode.</li>
-        <li><a href="/korridor/bosses-scrolls-ending/">Bosses &amp; Scrolls</a>: All {n_bosses} bosses, Forgive vs Slay rules, Naples bookshelf secret ending, and Endless limits.</li>
+        <li><a href="/korridor/items/">Shop Items</a>: All {n_items} regular relics, Nails, Busts, Scales, Eyes, Paint, food, and Sketches across 6 shops calibrated to the 24 Dec Winter Patch.</li>
+        <li><a href="/korridor/catacombs-map/">Catacombs Map</a>: 6-step key chain, {n_rooms} room directions, 4 permanent reroll bowls, Grunt Teeth, and Start vs Descent vs Sleep modes.</li>
+        <li><a href="/korridor/bosses-scrolls-ending/">Bosses &amp; Scrolls</a>: All {n_bosses} bosses, Sleep Mode 5-scroll historical route, Naples bookshelf secret ending, and Endless limits.</li>
+        <li><a href="/korridor/achievements/">Achievements</a>: All {n_achs} Steam achievements with live 25 Dec global percentages, both hidden unlocks, challenge setups, and Picture Book/Bestiary checklists.</li>
       </ul>
     </section>
     <section id="methodology">
       <h2>How Facts &amp; Patch Numbers Are Verified</h2>
-      <p>Game facts, pricing, platform details, and balance changes are verified against official Steam store listings, TinyToad's Steam patch notes (including the 24 December 2026 Winter Patch, 16 December 2026 Pre-Winter Patch, 11 December 2026 Week +3 Patch, and 9 December 2026 roadmap), and cross-checked Steam Community gameplay guides. Published values are updated when official patches alter rune stats, gem prices, or mechanics.</p>
-      <p><strong>Visual assets:</strong> The hub hero image comes from the official Steam Store page for KORRIDOR (AppID 3739580). Inner-page gameplay screenshots and 64×64 HUD icons are cropped from public Steam Community gameplay captures of KORRIDOR and are used strictly for visual reference; common category icons are shared across related rune/gem rows where individual unique art is not separately isolated.</p>
+      <p>Game facts, pricing, platform details, live achievement rates, and balance changes are verified against official Steam store APIs (AppID 3739580), TinyToad's Steam patch notes (including the 25 December 2026 Hotfix, 24 December 2026 Winter Patch, 16 December 2026 Pre-Winter Patch, 11 December 2026 Week +3 Patch, and 9 December 2026 roadmap), and cross-checked Steam Community gameplay and code-analysis guides. Published values are updated when official patches alter rune stats, shop items, or mechanics.</p>
+      <p><strong>Visual assets:</strong> The hub hero image comes from the official Steam Store page for KORRIDOR (AppID 3739580). Inner-page gameplay screenshots and 64×64 HUD icons are cropped from public Steam Community gameplay captures of KORRIDOR and are used strictly for visual reference; category HUD icons are shared across related rune, shop item, gem, and achievement rows where individual unique art is not separately isolated.</p>
     </section>
     <section id="disambiguation">
       <h2>Which KORRIDOR This Guide Covers</h2>
@@ -928,9 +1358,9 @@ def build_trust_and_404(data, email, page_dates):
   <article class="prose">
     <section id="email">
       <h2>Report Patch Changes or Corrections</h2>
-      <p>Send corrections, new patch numbers, updated gem prices, or broken-link reports for the KORRIDOR section to <a href="mailto:{escape(email, quote=True)}">{escape(email)}</a>.</p>
+      <p>Send corrections, new patch numbers, updated shop prices, or broken-link reports for the KORRIDOR section to <a href="mailto:{escape(email, quote=True)}">{escape(email)}</a>.</p>
       <ul>
-        <li>Include the page URL, the affected rune, gem, room, or boss name, and the game version or patch date where you saw the change.</li>
+        <li>Include the page URL, the affected rune, item, gem, achievement, room, or boss name, and the game version or patch date where you saw the change.</li>
         <li>For game bugs, crash logs, or Steam purchase issues, contact TinyToad directly via the Steam Community Hub or official Discord rather than this fan site.</li>
       </ul>
     </section>
@@ -943,7 +1373,7 @@ def build_trust_and_404(data, email, page_dates):
     <h1>Page Not Found</h1>
   </header>
   <article class="prose">
-    <p>That KORRIDOR guide URL does not exist. Start from the <a href="{BASE}">KORRIDOR Guide Home</a>, browse <a href="{BASE}builds/">Best Builds &amp; Weight</a>, or open the <a href="{BASE}runes-tier-list/">All {n_runes} Runes &amp; Gems table</a>.</p>
+    <p>That KORRIDOR guide URL does not exist. Start from the <a href="{BASE}">KORRIDOR Guide Home</a>, browse <a href="{BASE}builds/">Best Builds &amp; Weight</a>, open <a href="{BASE}items/">All {n_items} Shop Items</a>, or check <a href="{BASE}achievements/">All {n_achs} Achievements</a>.</p>
   </article>
 </main>'''
 
@@ -953,26 +1383,43 @@ def build_trust_and_404(data, email, page_dates):
     return about_html, contact_html, e404_html
 
 
-def patch_privacy():
-    f = ROOT / "privacy-policy.html"
-    s = f.read_text(encoding="utf-8")
-    if 'id="korridor"' not in s:
-        block = (
-            '<h2 id="korridor">KORRIDOR guides and local tools</h2>'
-            '<p>Updated 16 December 2026. The KORRIDOR Rune Weight calculator and rune/gem filter tables run locally in your browser. '
-            'They do not store selections, transmit input, connect to Steam, or modify game saves. '
-            'Ordinary KORRIDOR guide pages inherit Megabonk.org\'s existing AdSense and site-wide Umami services described above; '
-            'section About, Contact, and 404 pages carry no advertising. External links to Steam and Discord connect you to those third-party services when opened.</p>'
-        )
-        marker = "</main>" if "</main>" in s else "</body>"
-        s = s.replace(marker, block + "\n" + marker, 1)
-        write_html(f, s, encoding="utf-8")
+def sync_korridor_tools_integration():
+    """Keep config/integrations.json korridor-tools synced in place preserving EOL & key order."""
+    ip = ROOT / "config/integrations.json"
+    raw = ip.read_bytes()
+    eol = "\r\n" if b"\r\n" in raw else "\n"
+    cfg = json.loads(raw.decode("utf-8"))
+    want_pages = [
+        "korridor/builds/index.html",
+        "korridor/runes-tier-list/index.html",
+        "korridor/items/index.html",
+        "korridor/achievements/index.html",
+    ]
+    changed = False
+    for item in cfg.get("integrations", []):
+        if item.get("id") == "korridor-tools":
+            for chk in item.get("checks", []):
+                attrs = chk.get("attrs", {})
+                if attrs.get("src") != TOOLS_JS_URL:
+                    attrs["src"] = TOOLS_JS_URL
+                    changed = True
+            inc = item.get("include", [])
+            for p in want_pages:
+                if p not in inc:
+                    inc.append(p)
+                    changed = True
+            item["include"] = inc
+    if changed:
+        new_text = json.dumps(cfg, ensure_ascii=False, indent=2) + "\n"
+        ip.write_bytes(new_text.replace("\n", eol).encode("utf-8"))
 
 
 def register_seo_and_pages_list(faq_map):
-    from game_seo import candidates, edit as seo_edit
+    from game_seo import candidates
     seo_file = ROOT / "data/game-seo.json"
-    seo = json.loads(seo_file.read_text(encoding="utf-8"))
+    raw_seo = seo_file.read_bytes()
+    eol = "\r\n" if b"\r\n" in raw_seo else "\n"
+    seo = json.loads(raw_seo.decode("utf-8"))
 
     all_htmls = sorted((ROOT / "korridor").rglob("*.html"))
     for fp in all_htmls:
@@ -983,14 +1430,12 @@ def register_seo_and_pages_list(faq_map):
         seo["pages"][rel] = {
             "questions": qs,
             "faq_review": (
-                "Visible FAQ and FAQPage JSON-LD share one source in build_korridor.py (2026-12-16)."
-                if qs else "No FAQPage schema applied on this page (2026-12-16)."
+                "Visible FAQ and FAQPage JSON-LD share one source in build_korridor.py (2026-12-25)."
+                if qs else "No FAQPage schema applied on this page (2026-12-25)."
             ),
-            "language_review": "English-only initial launch; no localized sibling pages mapped yet.",
+            "language_review": "English-only section; no localized sibling pages mapped yet.",
             "reviewed_candidates": cands,
         }
-    raw_seo = seo_file.read_bytes()
-    eol = "\r\n" if b"\r\n" in raw_seo else "\n"
     new_seo = json.dumps(seo, ensure_ascii=False, indent=2) + "\n"
     new_seo_bytes = new_seo.replace("\n", eol).encode("utf-8")
     if raw_seo != new_seo_bytes:
@@ -1013,43 +1458,51 @@ def register_seo_and_pages_list(faq_map):
     # Append indexable URLs (excluding 404.html) to pages_list.txt preserving original line endings
     pl = ROOT / "pages_list.txt"
     raw_pl = pl.read_bytes()
-    eol = b"\r\n" if b"\r\n" in raw_pl else b"\n"
+    eol_b = b"\r\n" if b"\r\n" in raw_pl else b"\n"
     pl_text = raw_pl.decode("utf-8")
     want_urls = [
         "https://megabonk.org/korridor/",
         "https://megabonk.org/korridor/builds/",
         "https://megabonk.org/korridor/runes-tier-list/",
+        "https://megabonk.org/korridor/items/",
         "https://megabonk.org/korridor/catacombs-map/",
         "https://megabonk.org/korridor/bosses-scrolls-ending/",
+        "https://megabonk.org/korridor/achievements/",
         "https://megabonk.org/korridor/about/",
         "https://megabonk.org/korridor/contact/",
     ]
     missing = [u for u in want_urls if u not in pl_text]
     if missing:
-        prefix = b"" if raw_pl.endswith(eol) else eol
-        add_bytes = prefix + eol.join(u.encode("utf-8") for u in missing) + eol
+        prefix = b"" if raw_pl.endswith(eol_b) else eol_b
+        add_bytes = prefix + eol_b.join(u.encode("utf-8") for u in missing) + eol_b
         pl.write_bytes(raw_pl + add_bytes)
 
 
 def build():
     data = load_data()
+    items_data = load_items_data()
+    ach_data = load_achievements_data()
     page_dates = load_page_dates()
     email = load_contact_email()
     faq_map = {}
 
-    home_html, home_qs = build_home(data, page_dates)
+    home_html, home_qs = build_home(data, items_data, ach_data, page_dates)
     builds_html, builds_qs = build_builds(data, page_dates)
     runes_html, runes_qs = build_runes_tier(data)
+    items_html, items_qs = build_items(data, items_data, page_dates)
     map_html, map_qs = build_catacombs(data, page_dates)
     boss_html, boss_qs = build_bosses(data)
-    about_html, contact_html, e404_html = build_trust_and_404(data, email, page_dates)
+    ach_html, ach_qs = build_achievements(data, ach_data, page_dates)
+    about_html, contact_html, e404_html = build_trust_and_404(data, items_data, ach_data, email, page_dates)
 
     outputs = [
         ("korridor/index.html", home_html, home_qs),
         ("korridor/builds/index.html", builds_html, builds_qs),
         ("korridor/runes-tier-list/index.html", runes_html, runes_qs),
+        ("korridor/items/index.html", items_html, items_qs),
         ("korridor/catacombs-map/index.html", map_html, map_qs),
         ("korridor/bosses-scrolls-ending/index.html", boss_html, boss_qs),
+        ("korridor/achievements/index.html", ach_html, ach_qs),
         ("korridor/about/index.html", about_html, []),
         ("korridor/contact/index.html", contact_html, []),
         ("korridor/404.html", e404_html, []),
@@ -1060,13 +1513,12 @@ def build():
         write_html(fp, html, encoding="utf-8")
         faq_map[rel] = qs
 
-    patch_privacy()
-
-    # Sync nav, breadcrumbs, related guides, footer, sitemap, content-dates, integrations via register_page.py
+    # Sync nav, breadcrumbs, related guides, footer, sitemap, content-dates, NitroPay integrations via register_page.py
     subprocess.run(
-        [sys.executable, str(Path(__file__).resolve().parent / "register_page.py"), str(ROOT), "korridor"],
+        [sys.executable, str(Path(__file__).resolve().parent / "register_page.py"), str(ROOT), "korridor", "--sync-dates"],
         check=True,
     )
+    sync_korridor_tools_integration()
 
     # Also apply register_page footer & nav to scoped 404.html so its shell matches the section
     import register_page as rp
@@ -1083,7 +1535,7 @@ def build():
     f404.write_text(t404, encoding="utf-8", newline="\n")
 
     register_seo_and_pages_list(faq_map)
-    print(f"Built {len(outputs)} KORRIDOR pages and synced manifest/SEO/pages_list.")
+    print(f"Built {len(outputs)} KORRIDOR pages and synced manifest/SEO/pages_list/integrations.")
 
 
 if __name__ == "__main__":
