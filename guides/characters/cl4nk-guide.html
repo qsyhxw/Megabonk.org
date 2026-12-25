@@ -412,12 +412,35 @@
         }
         
         @media (max-width: 768px) {
+            .hero {
+                padding: 1.4rem 0 1rem;
+            }
+            .character-icon {
+                width: 96px;
+                height: 96px;
+                margin-bottom: 0.75rem;
+            }
+            .character-title {
+                font-size: 1.7rem;
+                margin-bottom: 0.5rem;
+            }
+            .character-subtitle {
+                font-size: 0.95rem;
+                margin-bottom: 0.6rem;
+            }
+            .rating-badge {
+                padding: 0.35rem 0.9rem;
+                font-size: 0.85rem;
+                margin-bottom: 0.75rem;
+            }
             .content-grid {
                 grid-template-columns: 1fr;
             }
             
             .quick-stats {
                 grid-template-columns: repeat(2, 1fr);
+                gap: 0.65rem;
+                margin-top: 0.75rem;
             }
             
             .pros-cons {
@@ -436,9 +459,9 @@
         }
     </style>
 <script defer src="https://stats.megabonk.org/script.js" data-website-id="be597e21-a994-45fc-8c3c-5893c6cece58"></script>
-<link rel="preload" href="/assets/fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/characters.css"><link rel="stylesheet" href="/assets/detail-character.css"><script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script></head>
+<link rel="preload" href="/assets/fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/characters.css"><link rel="stylesheet" href="/assets/detail-character.css"><style>@media(max-width:768px){body.mb-dchar .hero{padding:1rem 0 .85rem}body.mb-dchar .character-icon{width:88px;height:88px;margin-bottom:.55rem}body.mb-dchar .character-title{font-size:1.55rem;margin-bottom:.4rem}body.mb-dchar .character-subtitle{font-size:.92rem;margin-bottom:.45rem}body.mb-dchar .rating-badge{padding:.3rem .8rem;font-size:.82rem;margin-bottom:.35rem}}</style><script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script></head>
 
-<body class="mb-chars mb-dchar">
+<body class="mb-chars mb-dchar" data-format="other">
     <header>
         <nav>
             <a href="../../" class="logo"><img class="gi ti" src="/images/Items/Item_Big_Bonk.png" width="32" height="32" alt="" style="width:1.1em;height:1.1em;vertical-align:-.2em" decoding="async"> Megabonk.org</a>
@@ -453,35 +476,39 @@
 
     <section class="hero">
         <div class="container">
-            <img src="https://megabonk.org/images/guides/characters/CL4NK.png" alt="CL4NK Character" class="character-icon">
+            <img src="/images/guides/characters/CL4NK.png" alt="CL4NK Character" class="character-icon">
             <h1 class="character-title">CL4NK Guide: Unlock, Passive &amp; Starting Weapon</h1>
-<p class="intent-handoff" style="margin: 0.75rem 0 1rem; color: var(--text-secondary, #d7d7df); font-size: 0.98rem;">For the complete loadout, see <a href="/guides/builds/cl4nk-best-build" style="color: var(--accent-color, #f4c542); font-weight: 700;">Best CL4NK Build 2026</a> for recommended weapons, tomes, items, and upgrade priorities.</p>
-            <p class="character-subtitle">The Precision Robot Gunslinger</p>
-            <div class="rating-badge">S-TIER GUNNER • Best Character in Game</div>
-            
+<p class="intent-handoff" style="margin: 0.75rem 0 1rem; color: var(--text-secondary, #d7d7df); font-size: 0.98rem;">Looking for a <strong>Clank</strong> (CL4NK) loadout? See <a href="/guides/builds/cl4nk-best-build" style="color: var(--accent-color, #f4c542); font-weight: 700;">Best CL4NK Build 2026</a> for recommended weapons, tomes, items, and upgrade priorities.</p>
+            <p class="character-subtitle">The Precision Robot Gunslinger (CL4NK / Clank)</p>
+            <div class="rating-badge">S-TIER GUNNER • Updated Dec 25, 2026</div>
+        </div>
+    </section>
+
+    <section class="section" id="quick-info" style="padding-top:1.25rem;padding-bottom:1.25rem;">
+        <div class="container">
             <div class="unlock-info">
-                <h3> Character Information</h3>
-                <p><strong>How to Unlock:</strong> Complete Forest Tier 1 + Buy Revolver weapon</p>
+                <h2 style="font-size:1.25rem;margin-bottom:.65rem;color:#fff;">Character Information</h2>
+                <p><strong>How to Unlock:</strong> Complete Forest Tier 1 + Unlock &amp; Buy <a href="/database/weapons/revolver" style="color:#00d2ff;">Revolver</a> (7,500 cumulative kills &rarr; 1 Silver)</p>
                 <p><strong>Default Weapon:</strong> Revolver (Burst-fire precision weapon)</p>
-                <p><strong>RNG Blessing:</strong> "Crit Happens" - Gain 1% Crit Chance per level</p>
+                <p><strong>RNG Blessing:</strong> "Crit Happens" - Gain +1% Crit Chance per level (enables Overcrit past 100%)</p>
             </div>
             
             <div class="quick-stats">
                 <div class="stat-item">
                     <div class="stat-label">Critical Hits</div>
-                    <div class="stat-value"></div>
+                    <div class="stat-value">+1% / Level</div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-label">Late Game Scaling</div>
-                    <div class="stat-value"></div>
+                    <div class="stat-value">S-Tier (Lv 50+)</div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-label">Early Game Power</div>
-                    <div class="stat-value"></div>
+                    <div class="stat-value">Low HP / Slow</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-label">Unlock Difficulty</div>
-                    <div class="stat-value"></div>
+                    <div class="stat-label">Unlock Requirement</div>
+                    <div class="stat-value">Forest T1 + 7.5K Kills</div>
                 </div>
             </div>
         </div>
@@ -490,7 +517,7 @@
     <section class="section">
         <div class="container">
             <h2 class="section-title">Character Overview</h2>
-            <p class="section-subtitle">Widely regarded as the best character in Megabonk for late-game dominance</p>
+            <p class="section-subtitle">CL4NK (commonly spelled Clank) scales into one of Megabonk's strongest late-game crit carries</p>
             
             <div class="crit-info">
                 <h3> RNG Blessing: "Crit Happens"</h3>
@@ -508,12 +535,12 @@
                 <h3> Unlock Requirements: Step by Step</h3>
                 <p><strong>Follow these steps to unlock CL4NK:</strong></p>
                 <ol>
-                    <li><strong>Complete Forest Tier 1:</strong> Survive long enough to reach and defeat the first boss</li>
-                    <li><strong>Unlock Revolver Weapon:</strong> Complete weapon-specific challenges if needed</li>
-                    <li><strong>Purchase Revolver:</strong> Buy the weapon using Silver in the shop</li>
-                    <li><strong>Purchase CL4NK:</strong> Buy the character using Silver after meeting prerequisites</li>
+                    <li><strong>Complete Forest Tier 1:</strong> Survive long enough to reach and defeat the Forest Tier 1 boss</li>
+                    <li><strong>Unlock Revolver Weapon:</strong> Reach <strong>7,500 cumulative enemy kills</strong> across any runs or maps</li>
+                    <li><strong>Purchase Revolver:</strong> Buy <a href="/database/weapons/revolver" style="color:#00d2ff;">Revolver</a> in Unlocks &rarr; Weapons for <strong>1 Silver</strong></li>
+                    <li><strong>Purchase CL4NK:</strong> Buy CL4NK (Clank) in the Characters tab using Silver once both prerequisites are complete</li>
                 </ol>
-                <p><em>Total estimated cost: 3-5 Silver coins for weapon + character purchase</em></p>
+                <p><em>Tip: Kills for the Revolver unlock are cumulative across all characters and runs—no single-run streak is required.</em></p>
             </div>
             
             <div class="pros-cons">
@@ -549,34 +576,34 @@
             <div class="build-card">
                 <h3 class="card-title"> "Crit Build" (Mega Crit)</h3>
                 <div class="build-rating">
-                    <span class="stars"></span>
-                    <span>(S-Tier for Late Game Dominance)</span>
+                    <span class="stars">S-TIER</span>
+                    <span>(Late Game Dominance &amp; Overcrit)</span>
                 </div>
-                <p><strong>Focus:</strong> Maximum critical hit chance and damage multiplication</p>
+                <p><strong>Focus:</strong> Pushing past 100% Crit Chance for Overcrit plus high projectile volume</p>
                 <p><strong>Core Strategy:</strong></p>
                 <ul>
-                    <li> <strong>Revolver (Maxed):</strong> Primary weapon with natural crit chance/damage upgrades</li>
-                    <li> <strong>Precision Tome:</strong> Essential for boosting crit damage multipliers</li>
-                    <li> <strong>Crit Damage Items:</strong> Stack all available crit damage % increases</li>
-                    <li><img class="gi ti" src="/images/database/weapons/Katana.png" width="32" height="32" alt="" style="width:1.1em;height:1.1em;vertical-align:-.2em" decoding="async"> <strong>Attack Damage:</strong> Base damage multiplies with crit multiplier</li>
+                    <li> <strong>Revolver (Maxed):</strong> Primary weapon with natural crit chance and damage upgrades</li>
+                    <li> <strong>Precision Tome:</strong> Raises <strong>Crit Chance</strong> so CL4NK breaks past 100% into Overcrit much earlier</li>
+                    <li> <strong>Quantity Tome &amp; Crit Items:</strong> Multiply projectile count and pair with Tactical Glasses, Battery, and Demonic Soul</li>
+                    <li><img class="gi ti" src="/images/database/weapons/Katana.png" width="32" height="32" alt="" style="width:1.1em;height:1.1em;vertical-align:-.2em" decoding="async"> <strong>Attack Damage:</strong> Raises base hit damage multiplied by crits and Overcrits</li>
                 </ul>
-                <p><strong>Key Items Priority:</strong> Precision Tome → Crit Damage % → Attack Damage → Crit Chance (your passive already provides this)</p>
-                <p><strong>Why it works:</strong> CL4NK's passive provides unlimited crit chance scaling, so you focus entirely on maximizing what each crit does. By level 50+, nearly every shot becomes a devastating critical hit.</p>
+                <p><strong>Key Items Priority:</strong> Quantity Tome &rarr; Precision Tome (Overcrit) &rarr; Tactical Glasses / Battery &rarr; Attack Damage</p>
+                <p><strong>Why it works:</strong> CL4NK's passive gives free +1% Crit Chance per level, and stacking Precision Tome lets you pass 100% Crit Chance into Overcrit territory while Quantity multiplies every burst. See our full <a href="/guides/builds/cl4nk-best-build" style="color:#00d2ff;">CL4NK (Clank) Best Build</a> for slot-by-slot alternatives.</p>
             </div>
 
             <div class="build-card">
                 <h3 class="card-title"> "Bullet Hell Build"</h3>
                 <div class="build-rating">
-                    <span class="stars"></span>
-                    <span>(A-Tier for Screen Coverage)</span>
+                    <span class="stars">A-TIER</span>
+                    <span>(Screen Coverage)</span>
                 </div>
                 <p><strong>Focus:</strong> Maximum projectile count and screen control</p>
                 <p><strong>Core Strategy:</strong></p>
                 <ul>
-                    <li> <strong>Revolver (Level 6+):</strong> Base weapon for reliable damage</li>
-                    <li> <strong>Bone Staff:</strong> Secondary weapon for crowd control</li>
-                    <li> <strong>Lightning Staff:</strong> Additional projectile coverage</li>
-                    <li><img class="gi ti" src="/images/Items/Item_Holy_Book.png" width="32" height="32" alt="" style="width:1.1em;height:1.1em;vertical-align:-.2em" decoding="async"> <strong>Projectile Count Items:</strong> Maximize bullets on screen</li>
+                    <li> <strong>Revolver (Level 6+):</strong> Base weapon for reliable single-target crits</li>
+                    <li> <strong><a href="/database/weapons/bone" style="color:#00d2ff;">Bone</a>:</strong> Bouncing secondary weapon for hands-off crowd control</li>
+                    <li> <strong><a href="/database/weapons/lightning-staff" style="color:#00d2ff;">Lightning Staff</a>:</strong> Additional chain coverage across dense waves</li>
+                    <li><img class="gi ti" src="/images/Items/Item_Holy_Book.png" width="32" height="32" alt="" style="width:1.1em;height:1.1em;vertical-align:-.2em" decoding="async"> <strong>Quantity &amp; Projectile Items:</strong> Maximize active shots on screen</li>
                 </ul>
                 <p><strong>Key Items Priority:</strong> Projectile Count → Attack Speed → Projectile Bounce → Crit Damage</p>
                 <p><strong>Strategy:</strong> Fill the screen with projectiles that all have high crit chance thanks to your passive. Works exceptionally well in crowded situations and longer runs.</p>
@@ -585,8 +612,8 @@
             <div class="build-card">
                 <h3 class="card-title"> "Holy Trinity Build"</h3>
                 <div class="build-rating">
-                    <span class="stars"></span>
-                    <span>(A-Tier for Balanced Progression)</span>
+                    <span class="stars">A-TIER</span>
+                    <span>(Balanced Progression)</span>
                 </div>
                 <p><strong>Focus:</strong> Accelerated leveling with balanced stats</p>
                 <p><strong>Core Strategy:</strong></p>
@@ -603,8 +630,8 @@
             <div class="build-card">
                 <h3 class="card-title"><img class="gi ti" src="/images/Items/Item_Golden_Shield.png" width="32" height="32" alt="" style="width:1.1em;height:1.1em;vertical-align:-.2em" decoding="async"> "Tank Build" (Defensive Crit)</h3>
                 <div class="build-rating">
-                    <span class="stars"></span>
-                    <span>(B-Tier for Survivability Focus)</span>
+                    <span class="stars">B-TIER</span>
+                    <span>(Survivability Focus)</span>
                 </div>
                 <p><strong>Focus:</strong> Address CL4NK's low HP weakness while maintaining crit damage</p>
                 <p><strong>Core Strategy:</strong></p>
@@ -642,12 +669,11 @@
                 <h3> Revolver Weapon Unlock</h3>
                 <p><strong>Revolver unlock requirements:</strong></p>
                 <ul>
-                    <li>Check the Unlocks menu for specific weapon challenges</li>
-                    <li>May require certain enemy kills, damage thresholds, or run completions</li>
-                    <li>Purchase with Silver once challenge requirements are met</li>
-                    <li>Estimated cost: 1-2 Silver</li>
+                    <li>Reach <strong>7,500 cumulative enemy kills</strong> across any runs, characters, or maps</li>
+                    <li>Open the <strong>Unlocks &rarr; Weapons</strong> menu once the milestone is reached</li>
+                    <li>Purchase <a href="/database/weapons/revolver" style="color:#00d2ff;">Revolver</a> for <strong>1 Silver</strong></li>
                 </ul>
-                <p><em>The Revolver fires in bursts of 3-6 shots, starting with 5 base damage and 6 base projectile count. It can naturally upgrade both Crit Chance and Crit Damage as you level it up.</em></p>
+                <p><em>The Revolver fires rapid precision bursts and upgrades Crit Chance, Crit Damage, and Projectile Count as you level it up.</em></p>
             </div>
 
             <div class="unlock-steps">
@@ -813,129 +839,129 @@
         <div class="characters-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto;">
             
             <!-- Fox -->
-            <a href="https://megabonk.org/guides/characters/fox-kitsune-guide" class="char-nav-item" data-char="fox">
-                <img src="https://megabonk.org/images/guides/characters/Fox.png" alt="Fox">
+            <a href="/guides/characters/fox-kitsune-guide" class="char-nav-item" data-char="fox">
+                <img src="/images/guides/characters/Fox.png" alt="Fox">
                 <span>Fox</span>
             </a>
             
             <!-- Sir Oofie -->
-            <a href="https://megabonk.org/guides/characters/sir-oofie-guide" class="char-nav-item" data-char="sir-oofie">
-                <img src="https://megabonk.org/images/guides/characters/Sir_Oofie.png" alt="Sir Oofie">
+            <a href="/guides/characters/sir-oofie-guide" class="char-nav-item" data-char="sir-oofie">
+                <img src="/images/guides/characters/Sir_Oofie.png" alt="Sir Oofie">
                 <span>Sir Oofie</span>
             </a>
             
             <!-- Calcium -->
-            <a href="https://megabonk.org/guides/characters/calcium-guide" class="char-nav-item" data-char="calcium">
-                <img src="https://megabonk.org/images/guides/characters/Calcium.png" alt="Calcium">
+            <a href="/guides/characters/calcium-guide" class="char-nav-item" data-char="calcium">
+                <img src="/images/guides/characters/Calcium.png" alt="Calcium">
                 <span>Calcium</span>
             </a>
             
             <!-- Megachad -->
-            <a href="https://megabonk.org/guides/characters/megachad-guide" class="char-nav-item" data-char="megachad">
-                <img src="https://megabonk.org/images/guides/characters/Megachad.png" alt="Megachad">
+            <a href="/guides/characters/megachad-guide" class="char-nav-item" data-char="megachad">
+                <img src="/images/guides/characters/Megachad.png" alt="Megachad">
                 <span>Megachad</span>
             </a>
             
             <!-- Ogre -->
-            <a href="https://megabonk.org/guides/characters/ogre-guide" class="char-nav-item" data-char="ogre">
-                <img src="https://megabonk.org/images/guides/characters/Ogre.png" alt="Ogre">
+            <a href="/guides/characters/ogre-guide" class="char-nav-item" data-char="ogre">
+                <img src="/images/guides/characters/Ogre.png" alt="Ogre">
                 <span>Ogre</span>
             </a>
             
             <!-- CL4NK -->
-            <a href="https://megabonk.org/guides/characters/cl4nk-guide" class="char-nav-item" data-char="cl4nk">
-                <img src="https://megabonk.org/images/guides/characters/CL4NK.png" alt="CL4NK">
+            <a href="/guides/characters/cl4nk-guide" class="char-nav-item" data-char="cl4nk">
+                <img src="/images/guides/characters/CL4NK.png" alt="CL4NK">
                 <span>CL4NK</span>
             </a>
             
             <!-- Athena -->
-            <a href="https://megabonk.org/guides/characters/athena-guide" class="char-nav-item" data-char="athena">
-                <img src="https://megabonk.org/images/guides/characters/Athena.png" alt="Athena">
+            <a href="/guides/characters/athena-guide" class="char-nav-item" data-char="athena">
+                <img src="/images/guides/characters/Athena.png" alt="Athena">
                 <span>Athena</span>
             </a>
             
             <!-- Robinette -->
-            <a href="https://megabonk.org/guides/characters/robinette-guide" class="char-nav-item" data-char="robinette">
-                <img src="https://megabonk.org/images/guides/characters/Robinette.png" alt="Robinette">
+            <a href="/guides/characters/robinette-guide" class="char-nav-item" data-char="robinette">
+                <img src="/images/guides/characters/Robinette.png" alt="Robinette">
                 <span>Robinette</span>
             </a>
             
             <!-- Monke -->
-            <a href="https://megabonk.org/guides/characters/monke-guide" class="char-nav-item" data-char="monke">
-                <img src="https://megabonk.org/images/guides/characters/Monke.png" alt="Monke">
+            <a href="/guides/characters/monke-guide" class="char-nav-item" data-char="monke">
+                <img src="/images/guides/characters/Monke.png" alt="Monke">
                 <span>Monke</span>
             </a>
             
             <!-- Tony McZoom -->
-            <a href="https://megabonk.org/guides/characters/tony-mczoom-guide" class="char-nav-item" data-char="tony-mczoom">
-                <img src="https://megabonk.org/images/guides/characters/Tony_McZoom.png" alt="Tony McZoom">
+            <a href="/guides/characters/tony-mczoom-guide" class="char-nav-item" data-char="tony-mczoom">
+                <img src="/images/guides/characters/Tony_McZoom.png" alt="Tony McZoom">
                 <span>Tony McZoom</span>
             </a>
             
             <!-- Bush -->
-            <a href="https://megabonk.org/guides/characters/bush-guide" class="char-nav-item" data-char="bush">
-                <img src="https://megabonk.org/images/guides/characters/Bush.png" alt="Bush">
+            <a href="/guides/characters/bush-guide" class="char-nav-item" data-char="bush">
+                <img src="/images/guides/characters/Bush.png" alt="Bush">
                 <span>Bush</span>
             </a>
             
             <!-- Birdo -->
-            <a href="https://megabonk.org/guides/characters/birdo-guide" class="char-nav-item" data-char="birdo">
-                <img src="https://megabonk.org/images/guides/characters/Birdo.png" alt="Birdo">
+            <a href="/guides/characters/birdo-guide" class="char-nav-item" data-char="birdo">
+                <img src="/images/guides/characters/Birdo.png" alt="Birdo">
                 <span>Birdo</span>
             </a>
             
             <!-- Noelle -->
-            <a href="https://megabonk.org/guides/characters/noelle-guide" class="char-nav-item" data-char="noelle">
-                <img src="https://megabonk.org/images/guides/characters/Noelle.png" alt="Noelle">
+            <a href="/guides/characters/noelle-guide" class="char-nav-item" data-char="noelle">
+                <img src="/images/guides/characters/Noelle.png" alt="Noelle">
                 <span>Noelle</span>
             </a>
             
             <!-- Amog -->
-            <a href="https://megabonk.org/guides/characters/amog-guide" class="char-nav-item" data-char="amog">
-                <img src="https://megabonk.org/images/guides/characters/Amog.png" alt="Amog">
+            <a href="/guides/characters/amog-guide" class="char-nav-item" data-char="amog">
+                <img src="/images/guides/characters/Amog.png" alt="Amog">
                 <span>Amog</span>
             </a>
             
             <!-- Spaceman -->
-            <a href="https://megabonk.org/guides/characters/spaceman-guide" class="char-nav-item" data-char="spaceman">
-                <img src="https://megabonk.org/images/guides/characters/Spaceman.png" alt="Spaceman">
+            <a href="/guides/characters/spaceman-guide" class="char-nav-item" data-char="spaceman">
+                <img src="/images/guides/characters/Spaceman.png" alt="Spaceman">
                 <span>Spaceman</span>
             </a>
             
             <!-- Bandit -->
-            <a href="https://megabonk.org/guides/characters/bandit-guide" class="char-nav-item" data-char="bandit">
-                <img src="https://megabonk.org/images/guides/characters/Bandit.png" alt="Bandit">
+            <a href="/guides/characters/bandit-guide" class="char-nav-item" data-char="bandit">
+                <img src="/images/guides/characters/Bandit.png" alt="Bandit">
                 <span>Bandit</span>
             </a>
             
             <!-- Ninja -->
-            <a href="https://megabonk.org/guides/characters/ninja-unlock-guide" class="char-nav-item" data-char="ninja">
-                <img src="https://megabonk.org/images/guides/characters/Ninja.png" alt="Ninja">
+            <a href="/guides/characters/ninja-unlock-guide" class="char-nav-item" data-char="ninja">
+                <img src="/images/guides/characters/Ninja.png" alt="Ninja">
                 <span>Ninja</span>
             </a>
             
             <!-- Vlad -->
-            <a href="https://megabonk.org/guides/characters/vlad-guide" class="char-nav-item" data-char="vlad">
-                <img src="https://megabonk.org/images/guides/characters/Vlad.png" alt="Vlad">
+            <a href="/guides/characters/vlad-guide" class="char-nav-item" data-char="vlad">
+                <img src="/images/guides/characters/Vlad.png" alt="Vlad">
                 <span>Vlad</span>
             </a>
             
             <!-- Sir Chadwell -->
-            <a href="https://megabonk.org/guides/characters/sir-chadwell-guide" class="char-nav-item" data-char="sir-chadwell">
-                <img src="https://megabonk.org/images/guides/characters/Sir_Chadwell.png" alt="Sir Chadwell">
+            <a href="/guides/characters/sir-chadwell-guide" class="char-nav-item" data-char="sir-chadwell">
+                <img src="/images/guides/characters/Sir_Chadwell.png" alt="Sir Chadwell">
                 <span>Sir Chadwell</span>
             </a>
             
             <!-- Dicehead -->
-            <a href="https://megabonk.org/guides/characters/dicehead-guide" class="char-nav-item" data-char="dicehead">
-                <img src="https://megabonk.org/images/guides/characters/Dicehead.png" alt="Dicehead">
+            <a href="/guides/characters/dicehead-guide" class="char-nav-item" data-char="dicehead">
+                <img src="/images/guides/characters/Dicehead.png" alt="Dicehead">
                 <span>Dicehead</span>
             </a>
             
         </div>
         
         <div style="text-align: center; margin-top: 3rem;">
-            <a href="https://megabonk.org/guides/characters/" style="display: inline-block; padding: 1rem 2.5rem; background: linear-gradient(45deg, #ff6b35, #e55a2b); color: white; text-decoration: none; border-radius: 50px; font-weight: 700; font-size: 1.1rem; transition: transform 0.3s ease;">
+            <a href="/guides/characters/" style="display: inline-block; padding: 1rem 2.5rem; background: linear-gradient(45deg, #ff6b35, #e55a2b); color: white; text-decoration: none; border-radius: 50px; font-weight: 700; font-size: 1.1rem; transition: transform 0.3s ease;">
                  View Complete Character Tier List
             </a>
         </div>
