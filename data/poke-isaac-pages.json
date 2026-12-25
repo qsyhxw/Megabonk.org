@@ -1,18 +1,126 @@
 {
-  "_note": "PokéIsaac 页面清单（SOP v3.24，02 §2.6）。LIGHT_CONTENT 单页游玩落地页：About/Contact/页脚沿用站级（02 §5.1），故无 footer 块。导航锚点与 scripts/build_pokeisaac.py 的 NAV 保持一致。",
+  "_note": "PokéIsaac 页面清单（SOP v3.24–v3.106，02 §2.6、§5.1–5.2）。升级为多页专区：游玩入口页 + 6 篇实核子攻略 + 专区 About/Contact；导航、面包屑、相关任务、页脚、sitemap 与登记由 scripts/register_page.py 同步。",
   "game": "poke-isaac",
   "name": "PokéIsaac",
   "base": "/poke-isaac/",
   "site": "https://megabonk.org",
-  "sections": [],
-  "nav": [],
-  "nav_extra": [
-    {"label": "Play", "href": "/poke-isaac/#play"},
-    {"label": "Start here", "href": "/poke-isaac/#start"},
-    {"label": "Which game?", "href": "/poke-isaac/#which-game"},
-    {"label": "More games", "href": "/poke-isaac/#more-games"}
+  "sections": [
+    {"id": "play", "label": "Play"},
+    {"id": "codes", "label": "Codes"},
+    {"id": "download", "label": "Download"},
+    {"id": "teams", "label": "Best Teams"},
+    {"id": "mechanics", "label": "Mechanics"},
+    {"id": "about", "label": "About"}
   ],
+  "nav": ["", "codes", "download", "best-teams", "how-to-evolve"],
+  "nav_extra": [
+    {"label": "More games", "href": "/#more-games"}
+  ],
+  "integrations": {
+    "all": ["nitropay-stub", "nitropay-loader", "nitropay-units"]
+  },
+  "footer": {
+    "name": "PokéIsaac guides",
+    "tagline": "Play the original v1.2.0 browser roguelike plus source-checked guides for codes, apps.html downloads, 3-Pokémon teams, evolution XP, secret rooms and Luck tiers.",
+    "disclaimer": "Unofficial fan guide by Megabonk.org. Not affiliated with SrBatai, Nintendo, Creatures Inc., GAME FREAK inc. or Nicalis.",
+    "version": "Client v1.2.0 (29ea0a98) · checked 25 Dec 2026",
+    "columns": [
+      {
+        "label": "Guides & tools",
+        "sections": ["codes", "download", "teams", "mechanics"]
+      },
+      {
+        "label": "Play & basics",
+        "sections": [],
+        "links": [
+          {"label": "Play in browser", "href": "/poke-isaac/#play"},
+          {"label": "First-run steps", "href": "/poke-isaac/#start"},
+          {"label": "Controls & bindings", "href": "/poke-isaac/#controls"},
+          {"label": "Saves & accounts", "href": "/poke-isaac/#save"},
+          {"label": "Same-name checks", "href": "/poke-isaac/#which-game"}
+        ]
+      }
+    ],
+    "official": [
+      {"label": "Play on pokeisaac.com", "href": "https://pokeisaac.com/"},
+      {"label": "Centro PokéIsaac Wiki", "href": "https://wiki.pokeisaac.com/en/"},
+      {"label": "Official Discord", "href": "https://discord.gg/pokeisaac"}
+    ],
+    "info": [
+      {"label": "About", "href": "/poke-isaac/about/"},
+      {"label": "Contact", "href": "/poke-isaac/contact/"},
+      {"label": "Privacy", "href": "/privacy-policy#poke-isaac"},
+      {"label": "More games", "href": "/#more-games"}
+    ]
+  },
   "pages": [
-    {"slug": "", "title": "PokéIsaac: Play Online & First-Run Guide", "updated": "2026-12-07"}
+    {
+      "slug": "",
+      "title": "PokéIsaac: Play Online & First-Run Guide",
+      "section": "play",
+      "updated": "2026-12-25"
+    },
+    {
+      "slug": "codes",
+      "title": "PokéIsaac Codes, Creator Codes & Discord Link",
+      "section": "codes",
+      "footer": true,
+      "related": ["download", "best-teams", "how-to-evolve", "luck-guide"],
+      "updated": "2026-12-25"
+    },
+    {
+      "slug": "download",
+      "title": "PokéIsaac Download: Windows, Android APK & Mobile",
+      "section": "download",
+      "footer": true,
+      "related": ["codes", "best-teams", "how-to-evolve", "secret-rooms"],
+      "updated": "2026-12-25"
+    },
+    {
+      "slug": "best-teams",
+      "title": "Best Teams & Type Synergies in PokéIsaac",
+      "section": "teams",
+      "footer": true,
+      "related": ["how-to-evolve", "luck-guide", "secret-rooms", "codes"],
+      "updated": "2026-12-25"
+    },
+    {
+      "slug": "how-to-evolve",
+      "title": "How to Evolve in PokéIsaac: Levels, Stones & XP",
+      "section": "mechanics",
+      "footer": true,
+      "related": ["best-teams", "luck-guide", "secret-rooms", "codes"],
+      "updated": "2026-12-25"
+    },
+    {
+      "slug": "secret-rooms",
+      "title": "PokéIsaac Secret Rooms & Super Secret Rooms",
+      "section": "mechanics",
+      "footer": true,
+      "related": ["luck-guide", "best-teams", "how-to-evolve", "download"],
+      "updated": "2026-12-25"
+    },
+    {
+      "slug": "luck-guide",
+      "title": "PokéIsaac Luck Guide: Item Tiers & Drop Rates",
+      "section": "mechanics",
+      "footer": true,
+      "related": ["secret-rooms", "how-to-evolve", "best-teams", "codes"],
+      "updated": "2026-12-25"
+    },
+    {
+      "slug": "about",
+      "title": "About PokéIsaac Guides",
+      "section": "about",
+      "plain": true,
+      "updated": "2026-12-25"
+    },
+    {
+      "slug": "contact",
+      "title": "Contact PokéIsaac Guides",
+      "section": "about",
+      "plain": true,
+      "updated": "2026-12-25"
+    }
   ]
 }

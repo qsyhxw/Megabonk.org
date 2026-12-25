@@ -1,0 +1,124 @@
+{
+  "game": "PokéIsaac",
+  "version": "v1.2.0",
+  "build": "1.2.0-29ea0a98",
+  "checked": "2026-12-25",
+  "official_urls": {
+    "play": "https://pokeisaac.com/",
+    "apps": "https://pokeisaac.com/apps.html",
+    "legal": "https://pokeisaac.com/legal-en.html",
+    "wiki": "https://wiki.pokeisaac.com/en/",
+    "tierlist": "https://wiki.pokeisaac.com/en/tierlist/",
+    "discord": "https://discord.gg/pokeisaac",
+    "pokeamigo": "https://tamapoke.pokeisaac.com/"
+  },
+  "wiki_counts": {
+    "items": 363,
+    "pokemon": 1009,
+    "bosses": 37,
+    "languages": 10
+  },
+  "level": {
+    "max_level": 60,
+    "xp_base": 4,
+    "xp_per_level": 2,
+    "dmg_pct_per_level": 0.8,
+    "rate_reduction_pct_per_level": 0.4,
+    "speed_pct_per_level": 0.2,
+    "heal_on_level_up": 1,
+    "evo_3stage_first": 14,
+    "evo_3stage_second": 32,
+    "evo_2stage": 20,
+    "bench_xp_pct": 35,
+    "bench_exp_share_pct": 70,
+    "liga_xp_mult": 1.8,
+    "floor_xp_pct_per_floor": 8.5,
+    "floor_xp_cap": 45,
+    "pokeamigo_max_xp_pct": 30,
+    "xp_enemy": 1,
+    "xp_minion": 0.25,
+    "xp_boss": 12,
+    "xp_mega_boss": 25,
+    "evo_bonus": [
+      {"stage": "1st Evolution (Lv 14 or Lv 20)", "hp": "+2 HP (+1 full heart)", "dmg": "+1.0 DMG", "size": "+3 radius", "speed": "No change"},
+      {"stage": "2nd Evolution (Lv 32)", "hp": "+2 HP (+1 full heart)", "dmg": "+1.5 DMG", "size": "+4 radius", "speed": "-0.2 Speed"}
+    ],
+    "everstone_bonus": {
+      "dmg": "+0.7 DMG",
+      "max_hp": "+2 Max HP (capped at game max HP)",
+      "heal": "+2 HP immediate heal"
+    }
+  },
+  "luck": {
+    "tier_floors": [
+      {"tier": 1, "base_floor": 1},
+      {"tier": 2, "base_floor": 4},
+      {"tier": 3, "base_floor": 9},
+      {"tier": 4, "base_floor": 15}
+    ],
+    "floors_per_luck": 2,
+    "econ_clamp_min": -5,
+    "econ_clamp_max": 8,
+    "kill_drop_base_pct": 6.0,
+    "kill_drop_per_luck_pct": 0.5,
+    "clear_drop_base_pct": 40.0,
+    "clear_drop_per_luck_pct": 2.0,
+    "pecha_berry_luck": 1
+  },
+  "secret_rooms": {
+    "normal_start_floor": 1,
+    "super_start_floor": 2,
+    "normal_special_weight": 1.75,
+    "normal_regular_weight": 1.0,
+    "secret_item_price_base": 20,
+    "super_secret_halloween_items": [
+      "Ghost Candy",
+      "Candy Sack",
+      "Spectral Mask",
+      "Anima Stone",
+      "Cursed Talisman",
+      "Ragged Costume"
+    ]
+  },
+  "type_multipliers": {
+    "super": 1.5,
+    "weak": 0.67,
+    "neutral": 1.0,
+    "dual_min": 0.45,
+    "dual_max": 2.25,
+    "immunities": false,
+    "pure_type_passive_bonus_pct": 50
+  },
+  "types": [
+    {"id": "normal", "name": "Normal", "stat_mod": "+2 Luck", "passive": "Higher innate Luck (+2), advancing high-tier item floors by 4 floors from the start.", "strong": [], "weak": ["rock", "ghost", "steel"]},
+    {"id": "fire", "name": "Fire", "stat_mod": "+0.6 DMG, +2 fire-rate delay", "passive": "Shots can inflict Burn damage over time.", "strong": ["grass", "ice", "bug", "steel"], "weak": ["fire", "water", "rock", "dragon"]},
+    {"id": "water", "name": "Water", "stat_mod": "+2 HP, -0.4 DMG", "passive": "Shots knock enemies back for safer room spacing.", "strong": ["fire", "ground", "rock"], "weak": ["water", "grass", "dragon"]},
+    {"id": "electric", "name": "Electric", "stat_mod": "-2 fire-rate delay (faster), -0.2 DMG", "passive": "Lightning shots can chain between nearby enemies.", "strong": ["water", "flying"], "weak": ["electric", "grass", "dragon", "ground"]},
+    {"id": "grass", "name": "Grass", "stat_mod": "+100 Range", "passive": "Shots can pierce through enemies in a line.", "strong": ["water", "ground", "rock"], "weak": ["fire", "grass", "poison", "flying", "bug", "dragon", "steel"]},
+    {"id": "ice", "name": "Ice", "stat_mod": "Balanced base", "passive": "Shots can slow enemies to simplify bullet dodging.", "strong": ["grass", "ground", "flying", "dragon"], "weak": ["fire", "water", "ice", "steel"]},
+    {"id": "fighting", "name": "Fighting", "stat_mod": "+0.8 DMG, -60 Range", "passive": "Higher critical-hit chance (+10% innate crit on Fighting shots).", "strong": ["normal", "ice", "rock", "dark", "steel"], "weak": ["poison", "flying", "psychic", "bug", "ghost", "fairy"]},
+    {"id": "poison", "name": "Poison", "stat_mod": "+1 Luck", "passive": "Shots can poison enemies for sustained damage.", "strong": ["grass", "fairy"], "weak": ["poison", "ground", "rock", "ghost", "steel"]},
+    {"id": "ground", "name": "Ground", "stat_mod": "+2 HP, +0.3 DMG, -0.4 Speed", "passive": "Larger projectiles that can knock enemies back.", "strong": ["fire", "electric", "poison", "rock", "steel"], "weak": ["grass", "bug", "flying"]},
+    {"id": "flying", "name": "Flying", "stat_mod": "+0.6 Speed", "passive": "High movement speed for kiting bullet-heavy bosses.", "strong": ["grass", "fighting", "bug"], "weak": ["electric", "rock", "steel"]},
+    {"id": "psychic", "name": "Psychic", "stat_mod": "+1 Shot Speed, +1 Luck", "passive": "Some shots home toward nearby enemies.", "strong": ["fighting", "poison"], "weak": ["psychic", "dark", "steel"]},
+    {"id": "bug", "name": "Bug", "stat_mod": "-1 fire-rate delay (faster), +0.2 Speed", "passive": "Faster base fire rate and nimble movement.", "strong": ["grass", "psychic", "dark"], "weak": ["fire", "fighting", "poison", "flying", "ghost", "steel", "fairy"]},
+    {"id": "rock", "name": "Rock", "stat_mod": "+2 HP, +0.4 DMG, -0.5 Speed", "passive": "Larger shots that can push enemies back.", "strong": ["fire", "ice", "flying", "bug"], "weak": ["fighting", "ground", "steel"]},
+    {"id": "ghost", "name": "Ghost", "stat_mod": "+0.3 Speed, -2 HP", "passive": "Shots pass straight through room rocks and obstacles.", "strong": ["psychic", "ghost"], "weak": ["dark", "normal"]},
+    {"id": "dragon", "name": "Dragon", "stat_mod": "+2 HP, +0.6 DMG", "passive": "Strong all-around health and base damage stats.", "strong": ["dragon"], "weak": ["steel", "fairy"]},
+    {"id": "dark", "name": "Dark", "stat_mod": "+0.4 DMG, +1 Luck", "passive": "Higher critical-hit chance (+10% innate crit on Dark shots).", "strong": ["psychic", "ghost"], "weak": ["fighting", "dark", "fairy"]},
+    {"id": "steel", "name": "Steel", "stat_mod": "+2 HP, +0.4 DMG, -0.3 Speed", "passive": "Shots can briefly stun enemies.", "strong": ["ice", "rock", "fairy"], "weak": ["fire", "water", "electric", "steel"]},
+    {"id": "fairy", "name": "Fairy", "stat_mod": "+2 Luck, +1 HP", "passive": "Shots can charm enemies, holding them still briefly.", "strong": ["fighting", "dragon", "dark"], "weak": ["fire", "poison", "steel"]}
+  ],
+  "modes": {
+    "classic": "7 chapters of 3 floors with Mega bosses, Mewtwo and Armored Mewtwo, followed by Endless mode and separate Challenges.",
+    "indigo_league": "Monthly rotating regional league (8 badges, Elite Four & Champion) with 1.8x XP gain.",
+    "type_tower": "18 towers of 30 floors (one per type). Single-type basic Pokémon only, no legendaries. First clear per type awards 2,000 Tokens and 5 Golden Tickets.",
+    "coop": "Online multiplayer for up to 4 players. Direct P2P connection is on by default; toggle off under Options -> Data to route through regional relays."
+  },
+  "pokeamigo_berries": [
+    {"name": "Oran Berry (Aranja)", "effect": "+1 Soul Heart (blue heart) at run start"},
+    {"name": "Sitrus Berry (Zidra)", "effect": "+1 Heart Container (+2 Max HP) at run start"},
+    {"name": "Pecha Berry (Meloc)", "effect": "+1 Luck at run start (advances item tiers by 2 floors)"},
+    {"name": "Razz Berry (Frambu)", "effect": "+0.5 DMG at run start"}
+  ]
+}

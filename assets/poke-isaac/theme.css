@@ -1,9 +1,9 @@
-/* PokéIsaac 专区主题（SOP v3.22）：视觉取自原作——深靛棋盘地面、金色像素标题、奶油色提示面板、红色 BETA 标签。
+/* PokéIsaac 专区主题（SOP v3.22–v3.106）：视觉取自原作——深靛棋盘地面、金色像素标题、奶油色提示面板、红色 BETA 标签。
    自包含：不加载其他游戏目录的 CSS。先按 390 手机调好，再放大到桌面。 */
 @font-face{font-family:Pixelify;src:url('/assets/fonts/pixelify-sans-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
 .pkisaac-theme{
   --pk-night:#14112b;--pk-ink:#231d3a;--pk-paper:#fbf5e6;--pk-card:#fffaf0;--pk-line:#d9ceb4;
-  --pk-gold:#ffd23c;--pk-orange:#f59e1b;--pk-red:#e63946;--pk-muted:#5c5470;--pk-link:#4a2fa8;
+  --pk-gold:#ffd23c;--pk-orange:#f59e1b;--pk-red:#b91c2b;--pk-muted:#5c5470;--pk-link:#4a2fa8;
   --paper:var(--pk-paper);--white:var(--pk-card);--ink:var(--pk-ink);--line:var(--pk-line);--pale:#efe5cb;--muted:var(--pk-muted);--green:var(--pk-link);
   --play-red:var(--pk-link);--play-ink:var(--pk-ink);--play-paper:var(--pk-paper);
   margin:0;color:var(--pk-ink);font:16px/1.7 system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -15,9 +15,9 @@
 .pkisaac-theme [hidden]{display:none!important}
 .pkisaac-theme .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .pkisaac-theme a{color:var(--pk-link);text-underline-offset:.2em}
-.pkisaac-theme a:focus-visible,.pkisaac-theme summary:focus-visible,.pkisaac-theme button:focus-visible{outline:3px solid var(--pk-orange);outline-offset:3px}
+.pkisaac-theme a:focus-visible,.pkisaac-theme summary:focus-visible,.pkisaac-theme button:focus-visible,.pkisaac-theme input:focus-visible,.pkisaac-theme select:focus-visible{outline:3px solid var(--pk-orange);outline-offset:3px}
 .pkisaac-theme .wrap{width:calc(100% - 36px);max-width:1120px;margin-inline:auto}
-.pkisaac-theme .skip{position:absolute;left:12px;top:-90px;z-index:20;padding:10px;background:var(--pk-gold);color:var(--pk-ink)}
+.pkisaac-theme .skip{position:absolute;left:12px;top:-90px;z-index:20;padding:10px;background:var(--pk-gold);color:var(--pk-ink);text-decoration:none}
 .pkisaac-theme .skip:focus{top:8px}
 /* 页眉 */
 .pkisaac-theme .top{background:#0d0a20;color:#fff;border-bottom:4px solid var(--pk-gold)}
@@ -25,52 +25,118 @@
 .pkisaac-theme .brand{display:flex;align-items:baseline;gap:10px;color:#fff;text-decoration:none;font:700 1.45rem/1 Pixelify,monospace;letter-spacing:.02em}
 .pkisaac-theme .brand b{color:var(--pk-gold);font-weight:700}
 .pkisaac-theme .brand small{font:600 .7rem/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b8b0d8}
-.pkisaac-theme .desktop-nav{display:flex;gap:22px;font-size:.88rem;font-weight:650}
+.pkisaac-theme .desktop-nav{display:flex;gap:18px;font-size:.88rem;font-weight:650;flex-wrap:wrap}
 .pkisaac-theme .desktop-nav a,.pkisaac-theme .mobile-links a{color:#fff;text-decoration:none;padding:8px 0}
 .pkisaac-theme .desktop-nav a:hover,.pkisaac-theme .brand:hover b{color:var(--pk-gold)}
-.pkisaac-theme .desktop-nav a[aria-current=page]{border-bottom:3px solid var(--pk-gold)}
+.pkisaac-theme .desktop-nav a[aria-current=page]{border-bottom:3px solid var(--pk-gold);color:var(--pk-gold)}
 .pkisaac-theme .mobile-nav{display:none}
 @media(max-width:900px){
   .pkisaac-theme .desktop-nav{display:none}
   .pkisaac-theme .mobile-nav{display:block}
   .pkisaac-theme .mobile-nav summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;border:2px solid #6e5bc0;background:#2a1f52;color:#fff;font-weight:700;font-size:.9rem}
   .pkisaac-theme .mobile-nav summary::-webkit-details-marker{display:none}
-  .pkisaac-theme .mobile-links{position:absolute;right:0;top:100%;z-index:30;display:grid;min-width:13rem;background:#0d0a20;border:2px solid #6e5bc0;padding:6px 0}
+  .pkisaac-theme .mobile-links{position:absolute;right:0;top:100%;z-index:30;display:grid;min-width:14rem;background:#0d0a20;border:2px solid #6e5bc0;padding:6px 0}
   .pkisaac-theme .mobile-links a{padding:12px 18px}
 }
+/* 面包屑与文章头（子页专用） */
+.pkisaac-theme .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:18px 0 6px;font-size:.84rem;color:#c9c2e6}
+.pkisaac-theme .crumbs a{color:var(--pk-gold);text-decoration:none;font-weight:650}
+.pkisaac-theme .crumbs a:hover{text-decoration:underline}
+.pkisaac-theme .crumbs span[aria-current=page]{color:#ece8fb}
+.pkisaac-theme .article-head{padding:10px 0 22px;color:#fff}
+.pkisaac-theme .article-head h1{font:700 clamp(1.9rem,5.5vw,3rem)/1.12 Pixelify,system-ui;margin:0 0 10px;color:var(--pk-gold);text-shadow:3px 3px 0 #000a}
+.pkisaac-theme .article-head .meta-line{font-size:.84rem;color:#cfc7e6;margin:0 0 14px}
+.pkisaac-theme .article-head .lead{font-size:1.02rem;line-height:1.7;color:#ece8fb;max-width:74ch;margin:0}
+/* 首屏答案框 */
+.pkisaac-theme .answer-box{background:var(--pk-card);border:3px solid var(--pk-ink);border-left:8px solid var(--pk-red);padding:16px 18px;margin:18px 0 22px;box-shadow:4px 4px 0 #0d0a2026}
+.pkisaac-theme .answer-box strong.ans-kicker{display:block;font:700 .78rem/1.3 Pixelify,system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--pk-red);margin-bottom:6px}
+.pkisaac-theme .answer-box p{margin:0 0 8px}
+.pkisaac-theme .answer-box p:last-child{margin-bottom:0}
 /* 正文面板：奶油色提示框 + 金色描边 */
 .pkisaac-theme #main{padding-bottom:10px}
-.pkisaac-theme .play-notes{max-width:none;margin:0 0 40px;padding:6px 26px 30px;background:var(--pk-paper);border:3px solid var(--pk-gold);box-shadow:0 0 0 3px #0d0a20,6px 6px 0 3px #0d0a20}
-.pkisaac-theme .play-notes>section{margin:34px auto;scroll-margin-top:16px;max-width:80ch}
-.pkisaac-theme .play-notes>section:has(table){max-width:none}
-.pkisaac-theme .play-notes h2{font:700 1.45rem/1.25 Pixelify,system-ui;letter-spacing:0;margin:0 0 .7rem;padding-left:12px;border-left:6px solid var(--pk-red)}
+.pkisaac-theme .play-notes{max-width:none;margin:0 0 40px;padding:10px 26px 32px;background:var(--pk-paper);border:3px solid var(--pk-gold);box-shadow:0 0 0 3px #0d0a20,6px 6px 0 3px #0d0a20}
+.pkisaac-theme .play-notes>section{margin:32px auto;scroll-margin-top:16px;max-width:80ch}
+.pkisaac-theme .play-notes>section:has(table),.pkisaac-theme .play-notes>section.wide-sec{max-width:none}
+.pkisaac-theme .play-notes h2{font:700 1.45rem/1.25 Pixelify,system-ui;letter-spacing:0;margin:0 0 .75rem;padding-left:12px;border-left:6px solid var(--pk-red);color:var(--pk-ink)}
+.pkisaac-theme .play-notes h3{font:700 1.08rem/1.35 system-ui,sans-serif;margin:20px 0 8px;color:var(--pk-ink)}
 .pkisaac-theme .play-notes p,.pkisaac-theme .play-notes li{font-size:1rem;line-height:1.8}
 .pkisaac-theme .play-notes li{margin-bottom:8px}
-.pkisaac-theme .play-jump{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:16px 0 4px;font-size:.85rem}
-.pkisaac-theme .play-jump a{display:inline-block;padding:6px 12px;border:2px solid var(--pk-ink);background:var(--pk-card);color:var(--pk-ink);text-decoration:none;font-weight:700;min-height:36px}
+.pkisaac-theme .play-jump{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:14px 0 4px;font-size:.85rem}
+.pkisaac-theme .play-jump a{display:inline-flex;align-items:center;padding:6px 12px;border:2px solid var(--pk-ink);background:var(--pk-card);color:var(--pk-ink);text-decoration:none;font-weight:700;min-height:40px}
 .pkisaac-theme .play-jump a:hover{background:var(--pk-gold)}
+/* 卡片组与计算器工具 */
+.pkisaac-theme .blueprint-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:16px 0 22px}
+.pkisaac-theme .blueprint-card{background:var(--pk-card);border:2px solid var(--pk-ink);padding:16px;box-shadow:4px 4px 0 #0d0a201f;min-width:0}
+.pkisaac-theme .blueprint-card h3{margin:0 0 8px;font:700 1.05rem/1.3 Pixelify,system-ui;color:var(--pk-ink)}
+.pkisaac-theme .blueprint-card p{margin:0 0 8px;font-size:.94rem;line-height:1.6}
+.pkisaac-theme .blueprint-card p:last-child{margin-bottom:0}
+.pkisaac-theme .tag-chip{display:inline-block;padding:2px 8px;margin:0 6px 6px 0;background:var(--pk-ink);color:var(--pk-gold);font:700 .76rem/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.pkisaac-theme .tool-card{background:var(--pk-card);border:3px solid var(--pk-ink);padding:18px;margin:18px 0 24px;box-shadow:4px 4px 0 #0d0a2026}
+.pkisaac-theme .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:12px 0 16px}
+.pkisaac-theme .filter-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.pkisaac-theme .filter-field label{font-size:.82rem;font-weight:700;color:var(--pk-ink)}
+.pkisaac-theme .filter-field input[type=number],.pkisaac-theme .filter-field select{width:100%;min-width:0;max-width:100%;min-height:44px;padding:8px 10px;border:2px solid var(--pk-ink);background:#fff;color:var(--pk-ink);font:600 .95rem/1.3 system-ui,sans-serif}
+.pkisaac-theme .check-field{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.92rem;font-weight:650;color:var(--pk-ink)}
+.pkisaac-theme .check-field input{width:20px;height:20px;accent-color:var(--pk-ink)}
+.pkisaac-theme .tool-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-top:14px}
+.pkisaac-theme .stat-box{background:var(--pk-paper);border:2px solid var(--pk-ink);padding:12px 14px;min-width:0}
+.pkisaac-theme .stat-box span{display:block;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--pk-muted)}
+.pkisaac-theme .stat-box strong{display:block;margin-top:4px;font-size:1.05rem;line-height:1.4;color:var(--pk-ink)}
+.pkisaac-theme .preset-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.pkisaac-theme .tool-btn,.pkisaac-theme .copy-btn{min-height:40px;padding:7px 14px;border:2px solid var(--pk-ink);background:var(--pk-gold);color:var(--pk-ink);font:700 .85rem/1.2 system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.pkisaac-theme .tool-btn:hover,.pkisaac-theme .copy-btn:hover{background:#ffe27a}
+.pkisaac-theme .warn-banner{background:#fff0d4;border:2px solid #9a5b00;color:#4a2b00;padding:10px 12px;margin:10px 0;font-size:.9rem;font-weight:600}
+.pkisaac-theme .status-note{font-size:.86rem;color:var(--pk-muted);margin:10px 0 0}
 /* 表格 */
 .pkisaac-theme .table-wrap{overflow-x:auto;border:2px solid var(--pk-ink);background:var(--pk-card);margin:18px 0;max-width:100%;contain:inline-size layout paint}
 .pkisaac-theme table{border-collapse:collapse;width:100%;font-size:.9rem}
-.pkisaac-theme th,.pkisaac-theme td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--pk-line)}
-.pkisaac-theme th{background:var(--pk-ink);color:var(--pk-gold);font:700 .8rem/1.3 Pixelify,system-ui;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.pkisaac-theme th,.pkisaac-theme td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--pk-line)}
+.pkisaac-theme th{background:var(--pk-ink);color:var(--pk-gold);font:700 .78rem/1.3 Pixelify,system-ui;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
 .pkisaac-theme tr:last-child td{border-bottom:0}
-.pkisaac-theme kbd{font:600 .8rem system-ui;border:2px solid var(--pk-ink);border-bottom-width:3px;background:#fff;padding:1px 6px;white-space:nowrap}
-@media(max-width:700px){.pkisaac-theme .play-notes table{min-width:600px}.pkisaac-theme .table-wrap{overscroll-behavior-x:contain}}
-/* 配图与引用 */
-.pkisaac-theme figure.game-image{border:2px solid var(--pk-ink);background:var(--pk-card);box-shadow:4px 4px 0 #0d0a2033}
-.pkisaac-theme figure.game-image figcaption{color:var(--pk-muted)}
-.pkisaac-theme .ref{font-size:.7rem;vertical-align:super;margin-left:3px}
-.pkisaac-theme .ref a{text-decoration:none;padding:4px}
-.pkisaac-theme .sources{border-top:2px dashed var(--pk-line);margin-top:34px;padding-top:12px;font-size:.8rem;overflow-wrap:anywhere}
-.pkisaac-theme .sources h2{font-size:1.05rem;border-left-width:4px}
-.pkisaac-theme .sources li{font-size:.8rem;margin-bottom:9px}
-/* 页脚（LIGHT_CONTENT 沿用站级信任页，视觉与页眉一致） */
-.pkisaac-theme .footer{background:#0d0a20;color:#e5e0f7;border-top:4px solid var(--pk-gold);padding:30px 0}
+.pkisaac-theme kbd,.pkisaac-theme code{font:600 .85rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;background:#efe5cb;color:var(--pk-ink);padding:1px 6px;border-radius:3px}
+.pkisaac-theme kbd{border:2px solid var(--pk-ink);border-bottom-width:3px;background:#fff;white-space:nowrap}
+@media(max-width:700px){.pkisaac-theme .play-notes table{min-width:560px}.pkisaac-theme .table-wrap{overscroll-behavior-x:contain}}
+/* 配图（00 §3 截图取景） */
+.pkisaac-theme figure.game-image,.pkisaac-theme figure.shot{margin:20px auto;max-width:860px;border:2px solid var(--pk-ink);background:var(--pk-card);box-shadow:4px 4px 0 #0d0a2033;padding:6px}
+.pkisaac-theme figure.game-image img,.pkisaac-theme figure.shot img{display:block;width:100%;height:auto;max-height:min(70vh,640px);object-fit:contain;margin:0 auto}
+/* 相关任务与页脚（register_page.py 统一渲染） */
+.pkisaac-theme .related-tasks{margin:34px 0 12px;padding-top:22px;border-top:2px dashed var(--pk-line);max-width:none!important}
+.pkisaac-theme .related-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-top:12px}
+.pkisaac-theme .related-links a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:11px 14px;background:var(--pk-card);border:2px solid var(--pk-ink);color:var(--pk-ink);text-decoration:none;font-weight:700;font-size:.9rem;box-shadow:3px 3px 0 #0d0a201f}
+.pkisaac-theme .related-links a:hover{background:var(--pk-gold)}
+.pkisaac-theme .footer,.pkisaac-theme .site-footer{background:#0d0a20;color:#e5e0f7;border-top:4px solid var(--pk-gold);padding:32px 0 0}
+.pkisaac-theme .site-footer .footer-grid{display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(auto-fit,minmax(160px,1fr));gap:24px;padding-bottom:26px}
+.pkisaac-theme .site-footer .footer-brand a{text-decoration:none;color:var(--pk-gold)}
+.pkisaac-theme .site-footer .footer-brand strong,.pkisaac-theme .footer strong{font:700 1.15rem/1.2 Pixelify,system-ui;color:var(--pk-gold)}
+.pkisaac-theme .site-footer .footer-brand p,.pkisaac-theme .footer p{max-width:56ch;font-size:.85rem;color:#c9c2e6;margin:.45rem 0 .5rem}
+.pkisaac-theme .site-footer .footer-col h2{font:700 .88rem/1.3 Pixelify,system-ui;color:var(--pk-gold);margin:0 0 10px;letter-spacing:.04em;text-transform:uppercase}
+.pkisaac-theme .site-footer .footer-col a{display:block;padding:5px 0;color:#ece8fb;text-decoration:none;font-size:.88rem}
+.pkisaac-theme .site-footer .footer-col a:hover{color:var(--pk-gold)}
+.pkisaac-theme .site-footer .footer-version{font-size:.78rem;color:#b8b0d8;margin:10px 0 0}
+.pkisaac-theme .footer-info{border-top:1px solid #2b2350;background:#080614;padding:14px 0}
+.pkisaac-theme .footer-info .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.84rem}
+.pkisaac-theme .footer-info a{color:#e5e0f7;text-decoration:none}
+.pkisaac-theme .footer-info a:hover{color:var(--pk-gold)}
 .pkisaac-theme .footer-grid{display:flex;justify-content:space-between;gap:24px}
-.pkisaac-theme .footer strong{font:700 1.15rem/1.2 Pixelify,system-ui;color:var(--pk-gold)}
-.pkisaac-theme .footer p{max-width:56ch;font-size:.85rem;color:#c9c2e6;margin:.4rem 0 .6rem}
-.pkisaac-theme .footer a{color:#fff}
+.pkisaac-theme .footer a{color:#fff;text-decoration:none}
+.pkisaac-theme .footer a:hover{color:var(--pk-gold)}
 .pkisaac-theme .footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.85rem;align-content:flex-start}
-@media(max-width:600px){.pkisaac-theme .play-notes{padding:4px 16px 22px}.pkisaac-theme .play-notes h2{font-size:1.25rem}.pkisaac-theme .play-notes p,.pkisaac-theme .play-notes li{font-size:.95rem}.pkisaac-theme .footer-grid{display:grid}.pkisaac-theme .brand{font-size:1.25rem}.pkisaac-theme .brand small{display:none}}
+@media(max-width:600px){
+  .pkisaac-theme .crumbs{padding:10px 0 4px;font-size:.78rem}
+  .pkisaac-theme .article-head{padding:4px 0 12px}
+  .pkisaac-theme .article-head h1{font-size:1.65rem;margin-bottom:6px}
+  .pkisaac-theme .article-head .meta-line{font-size:.78rem;margin-bottom:8px}
+  .pkisaac-theme .article-head .lead{font-size:.92rem;line-height:1.5}
+  .pkisaac-theme .answer-box{padding:12px 14px;margin:10px 0 14px}
+  .pkisaac-theme .answer-box p,.pkisaac-theme .answer-box li{font-size:.9rem;line-height:1.55}
+  .pkisaac-theme figure.shot{margin:12px auto;padding:4px}
+  .pkisaac-theme figure.shot img{max-height:190px}
+  .pkisaac-theme .play-notes{padding:6px 14px 20px}
+  .pkisaac-theme .play-notes>section{margin:20px auto}
+  .pkisaac-theme .play-notes h2{font-size:1.22rem}
+  .pkisaac-theme .play-notes p,.pkisaac-theme .play-notes li{font-size:.95rem}
+  .pkisaac-theme .site-footer .footer-grid,.pkisaac-theme .footer-grid{display:grid;grid-template-columns:1fr}
+  .pkisaac-theme .brand{font-size:1.25rem}
+  .pkisaac-theme .brand small{display:none}
+}
 @media(prefers-reduced-motion:reduce){.pkisaac-theme *{scroll-behavior:auto!important}}
