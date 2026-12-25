@@ -196,6 +196,8 @@ def build():
     apply_cheats_and_updates(globals())
     from pokebonk_buquan_dec25 import apply_buquan_dec25
     apply_buquan_dec25(globals())
+    from pokebonk_buquan_dec26 import apply_buquan_dec26
+    apply_buquan_dec26(globals())
     from pokebonk_v320 import apply_v320
     apply_v320(globals())
     from pokebonk_theme import apply_theme
