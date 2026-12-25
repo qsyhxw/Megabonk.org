@@ -1,5 +1,5 @@
 {
- "_note": "Revenant Survivors 页面清单（SOP v3.24-3.26，02 §2.6、§5.1-5.2）。导航、面包屑、相关任务、首页任务卡/更新/分组/FAQ、页脚、sitemap、SEO 与集成登记都从这里生成；scripts/build_revenant_survivors.py 最后运行 register_page.py。",
+ "_note": "Revenant Survivors 页面清单（SOP v3.24-3.108，02 §2.6、§5.1-5.2）。导航、面包屑、相关任务、首页任务卡/更新/分组/FAQ、页脚、sitemap、SEO 与集成登记都从这里生成；scripts/build_revenant_survivors.py 最后运行 register_page.py。",
  "game": "revenant-survivors",
  "name": "Revenant Survivors",
  "base": "/revenant-survivors/",
@@ -7,15 +7,19 @@
  "sections": [
   {
    "id": "start",
-   "label": "Start"
+   "label": "Start here"
   },
   {
-   "id": "save",
-   "label": "Demo save"
+   "id": "chars",
+   "label": "Characters"
   },
   {
-   "id": "gear",
-   "label": "Equipment"
+   "id": "worlds",
+   "label": "Worlds & Bosses"
+  },
+  {
+   "id": "ach",
+   "label": "Achievements"
   },
   {
    "id": "hard",
@@ -23,7 +27,7 @@
   },
   {
    "id": "help",
-   "label": "Controls & fixes"
+   "label": "Saves & fixes"
   },
   {
    "id": "about",
@@ -31,10 +35,11 @@
   }
  ],
  "nav": [
-  "demo-save-transfer",
-  "permanent-progression",
-  "hard-mode",
-  "controller-auto-attack"
+  "beginners-guide",
+  "characters",
+  "worlds-bosses",
+  "achievements",
+  "hard-mode"
  ],
  "nav_extra": [
   {
@@ -43,57 +48,41 @@
   }
  ],
  "integrations": {
-  "all": ["nitropay-stub", "nitropay-loader", "nitropay-units"]
+  "all": [
+   "nitropay-stub",
+   "nitropay-loader",
+   "nitropay-units"
+  ]
  },
  "footer": {
   "name": "Revenant Survivors guides",
-  "tagline": "Demo save transfer, retained equipment, Hard Mode rewards and reported input or loading fixes for Mongma Studio’s dark-fantasy survivorslike.",
+  "tagline": "Beginners guide, characters, all 7 worlds, 62 Steam achievements, Mythic Forge progression, Steam Deck developer test notes and fixes for Mongma Studio’s dark-fantasy survivorslike.",
   "disclaimer": "Unofficial fan guide. Not affiliated with Mongma Studio; game names and artwork belong to their owners.",
-  "version": "Early Access · guides reviewed against Steam announcements",
+  "version": "Early Access · Patch 0.6.5 · reviewed against Steam announcements & API",
   "columns": [
    {
-    "label": "Start & saves",
+    "label": "Start & platforms",
     "sections": [
-     "save"
+     "start"
     ],
-    "links": [
-     {
-      "label": "Choose your starting point",
-      "href": "/revenant-survivors/#start"
-     },
-     {
-      "label": "Pick a guide",
-      "href": "/revenant-survivors/#guides"
-     }
-    ]
+    "links": []
    },
    {
-    "label": "Progress",
+    "label": "Reference & progress",
     "sections": [
-     "gear",
+     "chars",
+     "worlds",
+     "ach",
      "hard"
     ],
-    "links": [
-     {
-      "label": "Mythic sets & the Forge",
-      "href": "/revenant-survivors/permanent-progression/#mythic"
-     },
-     {
-      "label": "Which world to farm",
-      "href": "/revenant-survivors/hard-mode/#choose"
-     }
-    ]
+    "links": []
    },
    {
-    "label": "Help",
+    "label": "Help & fixes",
     "sections": [
      "help"
     ],
     "links": [
-     {
-      "label": "Match a symptom to a fix",
-      "href": "/revenant-survivors/stuck-after-run/#match"
-     },
      {
       "label": "Quick answers",
       "href": "/revenant-survivors/#faq"
@@ -111,7 +100,7 @@
     "href": "https://store.steampowered.com/app/4693240/"
    },
    {
-    "label": "Developer announcements",
+    "label": "Steam Community hub",
     "href": "https://steamcommunity.com/app/4617500"
    }
   ],
@@ -136,193 +125,208 @@
  },
  "cards": [
   {
-   "label": "Start here",
-   "href": "#start",
-   "thumb": "battle",
-   "blurb": "Demo, Early Access and which Steam page to open."
+   "label": "Beginners guide",
+   "href": "beginners-guide/",
+   "thumb": "combat",
+   "blurb": "First 30 minutes, 6 Specializations, Token Exchange and Card Ban."
   },
   {
-   "label": "Demo save transfer",
-   "href": "demo-save-transfer/",
-   "thumb": "tree",
-   "blurb": "Move progress to the full game, then sync a second PC."
+   "label": "Characters & builds",
+   "href": "characters/",
+   "thumb": "chars",
+   "blurb": "Dark Knight, Banshee, Witch of the West and Armory loadouts."
   },
   {
-   "label": "Equipment & upgrades",
+   "label": "Worlds & bosses",
+   "href": "worlds-bosses/",
+   "thumb": "worlds",
+   "blurb": "All 7 worlds, bosses, 8 Mini-Boss knights and field objects."
+  },
+  {
+   "label": "62 Achievements DB",
+   "href": "achievements/",
+   "thumb": "player-tree",
+   "blurb": "Filterable list of all 62 Steam achievements and 17 hidden unlocks."
+  },
+  {
+   "label": "Platforms & Deck",
+   "href": "platforms-steam-deck/",
+   "thumb": "controls",
+   "blurb": "Steam Deck 0.2.9 dev test, PC specs, PS5/co-op and DLC bundles."
+  },
+  {
+   "label": "Forge & Mythic gear",
    "href": "permanent-progression/",
-   "thumb": "forge",
-   "blurb": "What carries between runs and what the Forge changes."
+   "thumb": "mythic",
+   "blurb": "6 Mythic sets, Forge Reroll/Dismantle, Skill Trees and Engraving."
   },
   {
-   "label": "Mythic sets & Forge",
-   "href": "permanent-progression/#mythic",
-   "thumb": "forge",
-   "blurb": "Six Mythic sets and the Essence they cost."
-  },
-  {
-   "label": "Hard Mode unlocks",
+   "label": "Hard Mode 0–10",
    "href": "hard-mode/",
    "thumb": "boss",
-   "blurb": "World 7 opens Hard 0; Hard 0–10 rewards."
+   "blurb": "World 7 unlock gate, 8 Hard curses and Mythic farming picks."
   },
   {
-   "label": "Which world to farm",
-   "href": "hard-mode/#choose",
-   "thumb": "battle",
-   "blurb": "Pick the world by gear set and clear speed."
-  },
-  {
-   "label": "Controller & auto-attack",
-   "href": "controller-auto-attack/",
-   "thumb": "controls",
-   "blurb": "What each attack mode automates, and what to report."
-  },
-  {
-   "label": "Stuck after a run",
-   "href": "stuck-after-run/",
-   "thumb": "battle",
-   "blurb": "Match a loading or results freeze to a reported fix."
+   "label": "Demo save & fixes",
+   "href": "demo-save-transfer/",
+   "thumb": "tree",
+   "blurb": "Import Demo progress, check 3 profiles and fix freezes."
   }
  ],
  "preview": {
   "title": "How worlds and Hard levels unlock",
-  "intro": "From the 0.6.4 announcement (16 November 2026). The <a href=\"/revenant-survivors/hard-mode/#unlock\">Hard Mode guide</a> has the rewards.",
+  "intro": "From update 0.6.4 and 0.6.5. See <a href=\"/revenant-survivors/worlds-bosses/\">all 7 worlds</a> or the <a href=\"/revenant-survivors/hard-mode/#unlock\">Hard Mode guide</a> for Mythic drops.",
   "rows": [
    [
-    "Clear World 1–6",
-    "The next world, on a random map each time"
+    "Clear Worlds 1–6",
+    "Unlocks the next world in order (random map terrain each run)"
    ],
    [
     "Clear World 7",
-    "Hard 0 in every world"
+    "Unlocks Hard 0 in every world (Sanctum of the End clear)"
    ],
    [
-    "Clear Hard N in any world",
-    "Hard N+1 in all worlds, up to Hard 10"
+    "Clear Hard N anywhere",
+    "Unlocks Hard N+1 in all worlds, up to Hard 10"
    ],
    [
-    "Mythic gear",
-    "Drops at Hard levels and is guaranteed at high ones; Magic Find raises the odds"
+    "Mythic gear & sets",
+    "Worlds 1–6 drop 6 named sets; World 7 drops non-set Mythic gear"
    ]
   ]
  },
  "updates": [
   {
-   "slug": "",
-   "date": "2026-11-22",
-   "text": "Home reorganised around task cards, a Hard Mode unlock preview, grouped guides and quick answers; the update note now reflects 0.6.4.",
-   "label": "Guide home",
-   "href": ""
+   "slug": "achievements",
+   "date": "2026-12-25",
+   "text": "Added the filterable 62 Steam achievements database (including all 17 hidden unlocks), plus new guides for Beginners, Characters, 7 Worlds & Bosses, and Platforms & Steam Deck.",
+   "label": "Achievements DB",
+   "href": "achievements/"
   },
   {
    "slug": "hard-mode",
-   "date": "2026-12-06",
-   "text": "Update 0.6.5: higher Hard Mode currency bonuses and a Normal Mode balance pass; 0.6.4 unlock rules unchanged.",
+   "date": "2026-12-25",
+   "text": "Refreshed all 5 existing progression, save, controller and freeze guides against Patch 0.6.5 with full gamepad keybinds and in-game frames.",
    "label": "Hard Mode",
    "href": "hard-mode/"
   },
   {
    "slug": "permanent-progression",
-   "date": "2026-12-06",
-   "text": "Update 0.6.5: rising Mythic reroll costs and world-based Forge and Soul Engraving unlocks.",
+   "date": "2026-12-25",
+   "text": "Added the 5-system permanent progression summary (Forge +5/Reroll, 84-node Character Trees, 25-node Player Tree, Soul Engraving, 65 Soul Monument goals).",
    "label": "Equipment & upgrades",
    "href": "permanent-progression/"
   }
  ],
  "groups": [
   {
-   "label": "Start & saves",
-   "text": "Pick an edition and keep your progress.",
+   "label": "Start & platforms",
+   "text": "Learn the core loop, pick your edition and keep your save.",
    "items": [
     [
-     "#start",
-     "Choose your starting point",
-     "Demo or Early Access"
+     "beginners-guide/",
+     "Beginners guide",
+     "First 30 minutes, 6 Specializations, Card Ban"
+    ],
+    [
+     "platforms-steam-deck/",
+     "Platforms, Steam Deck & price",
+     "PC specs, 0.2.9 Deck dev test, PS5/co-op"
     ],
     [
      "demo-save-transfer/",
      "Demo save transfer",
-     "First launch, second PC"
-    ],
-    [
-     "demo-save-transfer/#missing",
-     "Missing progress",
-     "Profiles, original PC, Cloud"
+     "First launch, Steam Cloud, 3 profiles"
     ]
    ]
   },
   {
-   "label": "Progression",
-   "text": "Gear, Forge and Hard Mode.",
+   "label": "Characters, worlds & achievements",
+   "text": "Full roster, 7-world boss progression and 62 Steam achievements.",
+   "items": [
+    [
+     "characters/",
+     "Characters & specializations",
+     "Dark Knight, Banshee, Witch, Armory"
+    ],
+    [
+     "worlds-bosses/",
+     "All 7 worlds & bosses",
+     "World order, bosses, 8 knights, field objects"
+    ],
+    [
+     "achievements/",
+     "All 62 Steam achievements",
+     "Search, filter by category & 17 hidden unlocks"
+    ]
+   ]
+  },
+  {
+   "label": "Endgame, Forge & fixes",
+   "text": "Permanent gear, Hard 0–10 farming, controls and freezes.",
    "items": [
     [
      "permanent-progression/",
-     "Equipment & upgrades",
-     "What carries over"
-    ],
-    [
-     "permanent-progression/#mythic",
-     "Mythic sets & the Forge",
-     "Sets, Essence, costs"
+     "Equipment, Forge & Mythic gear",
+     "6 sets, Reroll/Dismantle, Skill Trees"
     ],
     [
      "hard-mode/",
-     "Hard Mode",
-     "Unlocks and rewards"
+     "Hard Mode unlocks & rewards",
+     "World 7 gate, Hard 0–10, 8 curses"
     ],
-    [
-     "hard-mode/#choose",
-     "Which world to farm",
-     "Gear sets, clear speed"
-    ]
-   ]
-  },
-  {
-   "label": "Help",
-   "text": "Inputs, loading and version limits.",
-   "items": [
     [
      "controller-auto-attack/",
      "Controller & auto-attack",
-     "Attack modes, reports"
+     "Attack modes, full gamepad keybinds"
     ],
     [
      "stuck-after-run/",
      "Stuck after a run",
-     "Reported fixes"
-    ],
-    [
-     "#versions",
-     "Check your edition",
-     "Demo vs full game"
+     "Scene freezes, crashes & patch fixes"
     ]
    ]
   }
  ],
  "faq": [
   {
+   "q": "Is Revenant Survivors multiplayer or available on PS5?",
+   "a": "No. Revenant Survivors is a single-player PC game on Steam Early Access ($11.99 USD base price) with a separate free Steam Demo. No PlayStation 5, Xbox, or Nintendo Switch release has been announced as of 25 December 2026.",
+   "href": "platforms-steam-deck/"
+  },
+  {
+   "q": "Does Revenant Survivors run well on Steam Deck?",
+   "a": "In Mongma Studio’s 2 November 2026 test on a Steam Deck LCD (512 GB, pre-launch build 0.2.9, 60 Hz, FSR off), typical combat ran at 60 FPS and crowded encounters ran at 38–49 FPS with no crashes. Valve has not yet issued an official badge; the Steam Deck build defaults to a 48 FPS cap with 30, 40, 48, and 60 FPS options.",
+   "href": "platforms-steam-deck/#steam-deck"
+  },
+  {
    "q": "Does my Revenant Survivors Demo progress carry into the full game?",
-   "a": "Yes. The developer confirmed it. Launch the full game first on the PC that holds the Demo save, check the imported progress, then let Steam Cloud finish syncing before using another PC.",
+   "a": "Yes. Launch the full game first on the PC that holds your Demo save, confirm the imported progress, close the game, and let Steam Cloud finish syncing before switching to another PC.",
    "href": "demo-save-transfer/"
   },
   {
    "q": "How do I unlock Hard Mode in Revenant Survivors?",
-   "a": "Since update 0.6.4, clear Worlds 1–7 in order. Clearing World 7 unlocks Hard 0 in every world, and each Hard level you clear unlocks the next one up to Hard 10.",
+   "a": "Clear Worlds 1 through 7 in order. Clearing World 7 (Sanctum of the End) unlocks Hard 0 in every world, and each Hard level you clear unlocks the next one across all worlds up to Hard 10.",
    "href": "hard-mode/#unlock"
   },
   {
+   "q": "How many playable characters and worlds are in Early Access?",
+   "a": "Early Access includes 3 playable characters (Dark Knight, Banshee, and Witch of the West), 6 Specializations, 7 worlds (35 map terrains in the launch preview), and 62 Steam achievements.",
+   "href": "characters/"
+  },
+  {
    "q": "What carries over between runs?",
-   "a": "Equipment, Forge upgrades, Skill Trees, Soul Engraving and the Armory are permanent. Equipped gear does not change how your character looks.",
+   "a": "Retained equipment, Forge upgrades, the 84-node Character Skill Trees, the 25-node Player Skill Tree, Soul Engraving, the Armory, and Soul Monument rewards are permanent. Equipped gear does not change character appearance.",
    "href": "permanent-progression/#keep"
   },
   {
    "q": "Which world should I farm for Mythic gear?",
-   "a": "Each of Worlds 1–6 drops its own Mythic set; World 7 drops Mythic gear outside the sets. Difficulty and rewards match across worlds at the same Hard level, so farm the set you want.",
+   "a": "Each of Worlds 1–6 drops its own named Mythic set, while World 7 (Sanctum of the End) drops non-set Mythic gear. At the same Hard level, difficulty and rewards match across worlds, so farm the set you need or your fastest boss.",
    "href": "hard-mode/#choose"
   },
   {
    "q": "Why is the game stuck after a run ends?",
-   "a": "Update the edition you launched, then match where it stops to a reported fix: a launch skin-DLC scene-loading fix, a return-to-village loading fix, or a Demo crash fixed in 0.3.1.",
+   "a": "Update your installed edition first, then check where the stop happens: launch skin-DLC scene freezes, return-to-village loading stalls, Settings-close freezes (0.3.2), and the Demo Bloodstained Fang crash (0.3.1) each have dedicated patch fixes.",
    "href": "stuck-after-run/#match"
   }
  ],
@@ -331,55 +335,140 @@
    "slug": "",
    "title": "Revenant Survivors guide — start, progression and help",
    "section": "start",
-   "updated": "2026-11-22"
+   "updated": "2026-12-25"
   },
   {
-   "slug": "demo-save-transfer",
-   "title": "Revenant Survivors demo save transfer to Early Access",
-   "section": "save",
-   "updated": "2026-11-17",
-   "footer": true
+   "slug": "beginners-guide",
+   "title": "Revenant Survivors Beginners Guide: Loop & Builds",
+   "section": "start",
+   "updated": "2026-12-25",
+   "footer": true,
+   "related": [
+    "characters",
+    "worlds-bosses",
+    "permanent-progression"
+   ]
+  },
+  {
+   "slug": "platforms-steam-deck",
+   "title": "Revenant Survivors Platforms, Steam Deck & Specs",
+   "section": "start",
+   "updated": "2026-12-25",
+   "footer": true,
+   "related": [
+    "demo-save-transfer",
+    "controller-auto-attack",
+    "beginners-guide"
+   ]
+  },
+  {
+   "slug": "characters",
+   "title": "Revenant Survivors Characters & 6 Specializations",
+   "section": "chars",
+   "updated": "2026-12-25",
+   "footer": true,
+   "related": [
+    "beginners-guide",
+    "worlds-bosses",
+    "permanent-progression"
+   ]
+  },
+  {
+   "slug": "worlds-bosses",
+   "title": "Revenant Survivors 7 Worlds, Bosses & Mythic Sets",
+   "section": "worlds",
+   "updated": "2026-12-25",
+   "footer": true,
+   "related": [
+    "hard-mode",
+    "achievements",
+    "characters"
+   ]
+  },
+  {
+   "slug": "achievements",
+   "title": "Revenant Survivors Achievements: All 62 & Hidden",
+   "section": "ach",
+   "updated": "2026-12-25",
+   "footer": true,
+   "related": [
+    "worlds-bosses",
+    "hard-mode",
+    "characters"
+   ]
   },
   {
    "slug": "permanent-progression",
    "title": "Revenant Survivors permanent loot, upgrades and cosmetics",
-   "section": "gear",
-   "updated": "2026-11-17",
-   "footer": true
+   "section": "hard",
+   "updated": "2026-12-25",
+   "footer": true,
+   "related": [
+    "hard-mode",
+    "worlds-bosses",
+    "characters"
+   ]
   },
   {
    "slug": "hard-mode",
    "title": "Revenant Survivors Hard Mode: unlocks, Hard 0–10 and rewards",
    "section": "hard",
-   "updated": "2026-11-17",
-   "footer": true
+   "updated": "2026-12-25",
+   "footer": true,
+   "related": [
+    "worlds-bosses",
+    "permanent-progression",
+    "achievements"
+   ]
+  },
+  {
+   "slug": "demo-save-transfer",
+   "title": "Revenant Survivors demo save transfer to Early Access",
+   "section": "help",
+   "updated": "2026-12-25",
+   "footer": true,
+   "related": [
+    "platforms-steam-deck",
+    "stuck-after-run",
+    "permanent-progression"
+   ]
   },
   {
    "slug": "controller-auto-attack",
    "title": "Revenant Survivors controller and auto-attack checks",
    "section": "help",
-   "updated": "2026-11-17",
-   "footer": true
+   "updated": "2026-12-25",
+   "footer": true,
+   "related": [
+    "platforms-steam-deck",
+    "beginners-guide",
+    "stuck-after-run"
+   ]
   },
   {
    "slug": "stuck-after-run",
    "title": "Revenant Survivors stuck after a run — reported fixes",
    "section": "help",
-   "updated": "2026-11-17",
-   "footer": true
+   "updated": "2026-12-25",
+   "footer": true,
+   "related": [
+    "demo-save-transfer",
+    "controller-auto-attack",
+    "platforms-steam-deck"
+   ]
   },
   {
    "slug": "about",
    "title": "About the Revenant Survivors guide",
    "section": "about",
-   "updated": "2026-11-22",
+   "updated": "2026-12-25",
    "plain": true
   },
   {
    "slug": "contact",
    "title": "Contact the Revenant Survivors guide editors",
    "section": "about",
-   "updated": "2026-11-22",
+   "updated": "2026-12-25",
    "plain": true
   }
  ]
