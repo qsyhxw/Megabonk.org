@@ -1215,8 +1215,9 @@ def sync_discovery(data: dict, m: dict) -> None:
         gobj = json.loads(gp.read_text(encoding="utf-8"))
         for grp in gobj.get("groups", []):
             if grp.get("id") == "pokemon":
-                ids = [x for x in grp.get("ids", []) if x != GAME]
-                ids.append(GAME)
+                ids = list(dict.fromkeys(grp.get("ids", [])))
+                if GAME not in ids:
+                    ids.append(GAME)
                 grp["ids"] = ids
                 break
         write_preserving_eol(gp, json.dumps(gobj, indent=2, ensure_ascii=False) + "\n")
