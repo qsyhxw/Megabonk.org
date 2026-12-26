@@ -1,0 +1,351 @@
+/* Pokémon Best Starter — Edge-to-Edge Tri-Type Tactical Hub Layout (hub.css) */
+body.pokemon-best-starter-hub main {
+  max-width: none;
+  margin: 0;
+  padding: 0 0 48px;
+}
+
+.hub-band {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Full-bleed Tactical Starter Lab Hero (breaks out of boxed-card formula) */
+.hub-hero {
+  background:
+    radial-gradient(circle at 14% 18%, rgba(40, 184, 114, 0.14), transparent 36%),
+    radial-gradient(circle at 52% 10%, rgba(242, 99, 63, 0.13), transparent 34%),
+    radial-gradient(circle at 86% 24%, rgba(61, 169, 252, 0.16), transparent 38%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.014) 0px,
+      rgba(255, 255, 255, 0.014) 1px,
+      transparent 1px,
+      transparent 18px
+    ),
+    #0a0f16;
+  border-bottom: 2px solid var(--pbs-line);
+  padding: 28px 0 32px;
+}
+
+.hub-hero-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.hub-hero-copy { min-width: 0; }
+.hub-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--pbs-gold);
+  margin-bottom: 8px;
+}
+.hub-hero h1 {
+  font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+  margin: 0 0 10px;
+}
+.hub-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 0.84rem;
+  color: var(--pbs-muted);
+}
+.hub-status-pill {
+  background: var(--pbs-surface);
+  border: 1px solid var(--pbs-line);
+  border-radius: 4px;
+  padding: 4px 9px;
+  white-space: nowrap;
+  color: #e4edf8;
+  font-weight: 600;
+}
+.hub-lead {
+  margin: 0 0 16px;
+  color: #dbe6f3;
+  font-size: 1rem;
+  max-width: 60ch;
+}
+
+/* Interactive Instant Starter Picker inside Hero */
+.hero-picker {
+  background: var(--pbs-surface);
+  border: 1.5px solid var(--pbs-line-strong);
+  border-left: 4px solid var(--pbs-gold);
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+.hero-picker-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+.hero-picker label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pbs-gold);
+  margin-bottom: 6px;
+}
+.hero-picker select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  background: #0a0f16;
+  color: #ffffff;
+  border: 1.5px solid var(--pbs-line-strong);
+  border-radius: 4px;
+  font-size: 0.94rem;
+  box-sizing: border-box;
+}
+.picker-result {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--pbs-line);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.picker-result img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  background: #0a0f16;
+  border: 1px solid var(--pbs-line);
+  border-radius: 6px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+.picker-result-body { min-width: 0; flex: 1; }
+.picker-result-title {
+  font-weight: 800;
+  color: #ffffff;
+  font-size: 1rem;
+  margin: 0 0 3px;
+}
+.picker-result-desc {
+  margin: 0 0 6px;
+  font-size: 0.88rem;
+  color: var(--pbs-muted);
+}
+.picker-result-link {
+  color: var(--pbs-link);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+.picker-result-link:hover { text-decoration: underline; }
+
+/* Right Column: Tri-Type King Podium Cards */
+.hero-podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.podium-card {
+  background: var(--pbs-surface);
+  border: 1px solid var(--pbs-line);
+  border-radius: 6px;
+  padding: 12px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--pbs-ink);
+  min-width: 0;
+}
+.podium-card:hover {
+  background: var(--pbs-surface-2);
+  border-color: var(--pbs-gold);
+  color: #ffffff;
+  text-decoration: none;
+}
+.podium-card.p-water { border-top: 4px solid var(--pbs-water); }
+.podium-card.p-fire { border-top: 4px solid var(--pbs-fire); }
+.podium-card.p-grass { border-top: 4px solid var(--pbs-grass); }
+.podium-role {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pbs-gold);
+  margin-bottom: 6px;
+}
+.podium-card img {
+  width: 108px;
+  height: 108px;
+  max-width: 100%;
+  object-fit: contain;
+  margin-bottom: 6px;
+}
+.podium-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1.1;
+}
+.podium-stat {
+  font-size: 0.78rem;
+  color: var(--pbs-muted);
+  margin-top: 4px;
+}
+
+/* Asymmetric Featured Task Entries Grid */
+.hub-entries-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 28px;
+}
+.entry-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  background: var(--pbs-surface);
+  border: 1px solid var(--pbs-line);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--pbs-ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.entry-card:hover {
+  background: var(--pbs-surface-2);
+  border-color: var(--pbs-water);
+  color: #ffffff;
+  text-decoration: none;
+}
+.entry-card.is-featured {
+  border-top: 3px solid var(--pbs-gold);
+}
+.entry-card img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  background: #0b1017;
+  border: 1px solid var(--pbs-line);
+  border-radius: 6px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+.entry-body { min-width: 0; }
+.entry-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pbs-gold);
+  margin-bottom: 3px;
+}
+.entry-title {
+  display: block;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 4px;
+  line-height: 1.25;
+}
+.entry-desc {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--pbs-muted);
+  line-height: 1.45;
+}
+
+/* Latest Updates Strip */
+.updates-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0 26px;
+}
+.update-card {
+  background: var(--pbs-surface);
+  border: 1px solid var(--pbs-line);
+  border-left: 3px solid var(--pbs-grass);
+  border-radius: 5px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+.update-date {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--pbs-gold);
+  margin-bottom: 4px;
+}
+.update-card a {
+  display: block;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  margin-bottom: 4px;
+}
+.update-card a:hover { color: var(--pbs-link); text-decoration: underline; }
+.update-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--pbs-muted);
+}
+
+/* Gen 10 Pre-release Callout */
+.gen10-band {
+  background: linear-gradient(135deg, #102420 0%, #132030 100%);
+  border: 1px solid var(--pbs-grass);
+  border-radius: 6px;
+  padding: 18px 20px;
+  margin: 22px 0;
+}
+.gen10-band h2 {
+  margin-top: 0;
+  border-bottom-color: rgba(40, 184, 114, 0.35);
+}
+
+@media (max-width: 960px) {
+  .hub-hero-grid { grid-template-columns: 1fr; }
+  .hub-entries-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .updates-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .hub-hero { padding: 12px 0 16px; }
+  .hub-hero-grid { gap: 12px; }
+  .hub-band,
+  .hub-hero-grid { padding: 0 14px; }
+  .hub-kicker { font-size: 0.72rem; margin-bottom: 4px; }
+  .hub-hero h1 { font-size: 1.85rem; margin-bottom: 6px; }
+  .hub-status-row { gap: 5px; margin-bottom: 8px; }
+  .hub-status-pill { font-size: 0.74rem; padding: 3px 7px; }
+  .hub-lead { font-size: 0.9rem; line-height: 1.45; margin-bottom: 10px; }
+  .hero-picker { padding: 10px 12px; }
+  .hero-picker-row { grid-template-columns: 1fr; gap: 8px; }
+  .picker-result { margin-top: 8px; padding-top: 8px; gap: 10px; }
+  .picker-result img { width: 46px; height: 46px; }
+  .hero-podium { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .podium-card { padding: 7px 5px; }
+  .podium-card img { width: 58px; height: 58px; margin-bottom: 4px; }
+  .podium-role { font-size: 0.66rem; margin-bottom: 3px; }
+  .podium-name { font-size: 0.96rem; }
+  .podium-stat { font-size: 0.7rem; margin-top: 2px; }
+  .hub-entries-grid { grid-template-columns: 1fr; }
+}
