@@ -1,0 +1,815 @@
+/* Monster Games Like Pokemon — Field Tamer Atlas Theme (SOP v3.100, Archive #03 + #01)
+   Palette: Deep Pine #142e24 hero/header/footer, Warm Parchment #f7f4ec canvas,
+   Pure Card #ffffff, Soft Sage #edf1e6 alt surface, Pine Ink #17231e,
+   Emerald Action #186043, Terracotta Anchor #b44318, Warm Gold #f3c453 on dark. */
+@font-face {
+  font-family: "Nunito";
+  src: url("/assets/fonts/nunito-800-latin.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+body.monster-games-like-pokemon-theme {
+  --paper: #f7f4ec;
+  --ink: #17231e;
+  --line: #c5d0c0;
+  --pale: #edf1e6;
+  --muted: #45574e;
+  --mglp-pine: #142e24;
+  --mglp-pine-mid: #1d4032;
+  --mglp-emerald: #186043;
+  --mglp-emerald-dark: #114731;
+  --mglp-gold: #f3c453;
+  --mglp-terra: #b44318;
+  --mglp-card: #ffffff;
+  --mglp-border-strong: #63786b;
+  --mglp-shadow: 0 2px 0 #d5ded0;
+  --mglp-radius: 8px;
+  --mglp-font-head: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
+  margin: 0;
+}
+
+:where(body.monster-games-like-pokemon-theme) * {
+  box-sizing: border-box;
+}
+
+:where(body.monster-games-like-pokemon-theme) h1,
+:where(body.monster-games-like-pokemon-theme) h2,
+:where(body.monster-games-like-pokemon-theme) h3 {
+  font-family: var(--mglp-font-head);
+  color: var(--ink);
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+}
+
+:where(body.monster-games-like-pokemon-theme) a {
+  color: var(--mglp-emerald);
+  text-underline-offset: 3px;
+}
+
+:where(body.monster-games-like-pokemon-theme) a:hover {
+  color: var(--mglp-emerald-dark);
+}
+
+:where(body.monster-games-like-pokemon-theme) a:focus-visible,
+:where(body.monster-games-like-pokemon-theme) button:focus-visible,
+:where(body.monster-games-like-pokemon-theme) summary:focus-visible,
+:where(body.monster-games-like-pokemon-theme) input:focus-visible,
+:where(body.monster-games-like-pokemon-theme) select:focus-visible {
+  outline: 3px solid var(--mglp-terra);
+  outline-offset: 2px;
+}
+
+body.monster-games-like-pokemon-theme .skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--mglp-gold);
+  color: var(--mglp-pine);
+  padding: 10px 16px;
+  font-weight: 800;
+  z-index: 1000;
+  text-decoration: none;
+}
+
+body.monster-games-like-pokemon-theme .skip:focus {
+  left: 12px;
+  top: 12px;
+}
+
+/* Header & Navigation */
+body.monster-games-like-pokemon-theme header.top {
+  background: var(--mglp-pine);
+  border-bottom: 3px solid var(--mglp-gold);
+  color: #f8f6f0;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+body.monster-games-like-pokemon-theme header.top .wrap {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+body.monster-games-like-pokemon-theme header.top .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #f8f6f0;
+  min-width: 0;
+}
+
+body.monster-games-like-pokemon-theme header.top .brand img {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+body.monster-games-like-pokemon-theme header.top .brand span {
+  font-family: var(--mglp-font-head);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #f8f6f0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+body.monster-games-like-pokemon-theme header.top .brand small {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #cfe0d5;
+  margin-top: 2px;
+}
+
+body.monster-games-like-pokemon-theme nav.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+body.monster-games-like-pokemon-theme nav.desktop-nav a {
+  color: #eef5f0;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 9px 13px;
+  border-radius: 6px;
+  white-space: nowrap;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.15s ease;
+}
+
+body.monster-games-like-pokemon-theme nav.desktop-nav a:hover {
+  background: var(--mglp-pine-mid);
+  color: #ffffff;
+}
+
+body.monster-games-like-pokemon-theme nav.desktop-nav a[aria-current="page"] {
+  background: var(--mglp-gold);
+  color: var(--mglp-pine);
+}
+
+body.monster-games-like-pokemon-theme details.mobile-nav {
+  display: none;
+  position: relative;
+}
+
+body.monster-games-like-pokemon-theme details.mobile-nav summary {
+  list-style: none;
+  cursor: pointer;
+  background: var(--mglp-pine-mid);
+  color: #f8f6f0;
+  border: 1.5px solid #86a392;
+  border-radius: 6px;
+  padding: 0 14px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+body.monster-games-like-pokemon-theme details.mobile-nav summary::-webkit-details-marker {
+  display: none;
+}
+
+body.monster-games-like-pokemon-theme details.mobile-nav[open] .mobile-links {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(260px, 86vw);
+  background: var(--mglp-pine);
+  border: 1.5px solid var(--mglp-gold);
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 10px 28px rgba(8, 20, 15, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 60;
+}
+
+body.monster-games-like-pokemon-theme .mobile-links a {
+  color: #f8f6f0;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 11px 12px;
+  border-radius: 6px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+body.monster-games-like-pokemon-theme .mobile-links a:hover,
+body.monster-games-like-pokemon-theme .mobile-links a[aria-current="page"] {
+  background: var(--mglp-gold);
+  color: var(--mglp-pine);
+}
+
+/* Inner Guide Layout & Breadcrumb */
+body.monster-games-like-pokemon-theme main.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px 52px;
+}
+
+body.monster-games-like-pokemon-theme nav.crumb {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+body.monster-games-like-pokemon-theme nav.crumb a {
+  color: var(--mglp-emerald);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+body.monster-games-like-pokemon-theme nav.crumb a:hover {
+  text-decoration: underline;
+}
+
+body.monster-games-like-pokemon-theme .page-head {
+  background: var(--mglp-card);
+  border: 1.5px solid var(--line);
+  border-top: 4px solid var(--mglp-emerald);
+  border-radius: var(--mglp-radius);
+  padding: 22px 24px;
+  box-shadow: var(--mglp-shadow);
+  margin-bottom: 20px;
+}
+
+body.monster-games-like-pokemon-theme .page-head h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  color: var(--ink);
+}
+
+body.monster-games-like-pokemon-theme .meta-line {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+body.monster-games-like-pokemon-theme .answer-box {
+  background: var(--pale);
+  border-left: 4px solid var(--mglp-terra);
+  border-radius: 6px;
+  padding: 14px 16px;
+  color: var(--ink);
+  font-size: 0.98rem;
+}
+
+body.monster-games-like-pokemon-theme .answer-box p {
+  margin: 0;
+}
+
+body.monster-games-like-pokemon-theme nav.toc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 12px 14px;
+  background: var(--mglp-card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--mglp-radius);
+}
+
+body.monster-games-like-pokemon-theme nav.toc strong {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+body.monster-games-like-pokemon-theme nav.toc a {
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--mglp-emerald);
+  background: var(--pale);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 999px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+body.monster-games-like-pokemon-theme nav.toc a:hover {
+  background: var(--mglp-emerald);
+  color: #ffffff;
+  border-color: var(--mglp-emerald);
+}
+
+/* Sections & Prose */
+body.monster-games-like-pokemon-theme .atlas-section {
+  margin-bottom: 30px;
+}
+
+body.monster-games-like-pokemon-theme .atlas-section > h2 {
+  font-size: 1.4rem;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--line);
+}
+
+body.monster-games-like-pokemon-theme .prose-block {
+  max-width: 72ch;
+}
+
+body.monster-games-like-pokemon-theme .prose-block p {
+  margin: 0 0 14px;
+}
+
+/* Filter Bar & Controls (F4) */
+body.monster-games-like-pokemon-theme .filter-panel {
+  background: var(--mglp-card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--mglp-radius);
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--mglp-shadow);
+}
+
+body.monster-games-like-pokemon-theme .filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+
+body.monster-games-like-pokemon-theme .filter-field {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+body.monster-games-like-pokemon-theme .filter-field label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+body.monster-games-like-pokemon-theme .filter-field input,
+body.monster-games-like-pokemon-theme .filter-field select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1.5px solid var(--mglp-border-strong);
+  border-radius: 6px;
+}
+
+body.monster-games-like-pokemon-theme .filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+body.monster-games-like-pokemon-theme .filter-chip,
+body.monster-games-like-pokemon-theme .reset-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1.5px solid var(--mglp-border-strong);
+  background: #ffffff;
+  color: var(--ink);
+}
+
+body.monster-games-like-pokemon-theme .filter-chip[aria-pressed="true"] {
+  background: var(--mglp-pine);
+  border-color: var(--mglp-pine);
+  color: #f8f6f0;
+}
+
+body.monster-games-like-pokemon-theme .reset-btn {
+  background: var(--pale);
+  color: var(--mglp-terra);
+  border-color: var(--mglp-terra);
+}
+
+body.monster-games-like-pokemon-theme .filter-status {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* Data Tables */
+body.monster-games-like-pokemon-theme .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--mglp-card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--mglp-radius);
+  box-shadow: var(--mglp-shadow);
+  margin-bottom: 18px;
+}
+
+body.monster-games-like-pokemon-theme table.atlas-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+body.monster-games-like-pokemon-theme table.atlas-table thead th {
+  background: var(--mglp-pine);
+  color: #f8f6f0;
+  text-align: left;
+  padding: 12px 13px;
+  font-family: var(--mglp-font-head);
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+}
+
+body.monster-games-like-pokemon-theme table.atlas-table tbody td {
+  padding: 12px 13px;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+body.monster-games-like-pokemon-theme table.atlas-table tbody tr:nth-child(even) {
+  background: #faf9f4;
+}
+
+body.monster-games-like-pokemon-theme table.atlas-table tbody tr.row-highlight {
+  background: #fff4d6;
+  outline: 2px solid var(--mglp-terra);
+}
+
+body.monster-games-like-pokemon-theme .game-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 220px;
+}
+
+body.monster-games-like-pokemon-theme .game-thumb {
+  width: 96px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+  display: block;
+}
+
+body.monster-games-like-pokemon-theme .game-meta {
+  min-width: 0;
+}
+
+body.monster-games-like-pokemon-theme .game-meta strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+body.monster-games-like-pokemon-theme .game-meta span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+body.monster-games-like-pokemon-theme .empty-row td {
+  text-align: center;
+  padding: 24px 16px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Badges */
+body.monster-games-like-pokemon-theme .badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  line-height: 1.3;
+  margin: 2px 4px 2px 0;
+}
+
+body.monster-games-like-pokemon-theme .badge-green {
+  background: #dcefe4;
+  color: #114731;
+}
+
+body.monster-games-like-pokemon-theme .badge-gold {
+  background: #f9e8bc;
+  color: #613d00;
+}
+
+body.monster-games-like-pokemon-theme .badge-terra {
+  background: #fae2d8;
+  color: #8c2f0c;
+}
+
+body.monster-games-like-pokemon-theme .badge-slate {
+  background: #e4ebe7;
+  color: #2c3d35;
+}
+
+/* Callout & Alert Cards (div/article only — never nested section inside grid) */
+body.monster-games-like-pokemon-theme .card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+body.monster-games-like-pokemon-theme .info-card {
+  background: var(--mglp-card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--mglp-radius);
+  padding: 16px 18px;
+  box-shadow: var(--mglp-shadow);
+  min-width: 0;
+}
+
+body.monster-games-like-pokemon-theme .info-card.alert-card {
+  border-left: 4px solid var(--mglp-terra);
+}
+
+body.monster-games-like-pokemon-theme .info-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.04rem;
+}
+
+body.monster-games-like-pokemon-theme .info-card p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+body.monster-games-like-pokemon-theme .info-card .card-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--mglp-emerald);
+}
+
+body.monster-games-like-pokemon-theme .info-card .card-link:hover {
+  text-decoration: underline;
+}
+
+/* Gameplay Figure */
+body.monster-games-like-pokemon-theme figure.atlas-frame {
+  margin: 18px 0 24px;
+  text-align: center;
+}
+
+body.monster-games-like-pokemon-theme figure.atlas-frame img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(65vh, 520px);
+  object-fit: contain;
+  border-radius: var(--mglp-radius);
+  border: 1.5px solid var(--line);
+  box-shadow: var(--mglp-shadow);
+  display: block;
+  margin: 0 auto;
+}
+
+/* FAQ & Related */
+body.monster-games-like-pokemon-theme .faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+body.monster-games-like-pokemon-theme .faq-item {
+  background: var(--mglp-card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--mglp-radius);
+  padding: 15px 18px;
+  box-shadow: var(--mglp-shadow);
+}
+
+body.monster-games-like-pokemon-theme .faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 1.03rem;
+}
+
+body.monster-games-like-pokemon-theme .faq-item p {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+body.monster-games-like-pokemon-theme .related-tasks {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 2px solid var(--line);
+}
+
+body.monster-games-like-pokemon-theme .related-tasks h2 {
+  font-size: 1.25rem;
+  margin: 0 0 12px;
+}
+
+body.monster-games-like-pokemon-theme .related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+body.monster-games-like-pokemon-theme .related-card {
+  display: block;
+  text-decoration: none;
+  background: var(--mglp-card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--mglp-radius);
+  padding: 14px 16px;
+  box-shadow: var(--mglp-shadow);
+  color: var(--ink);
+  min-width: 0;
+}
+
+body.monster-games-like-pokemon-theme .related-card:hover {
+  border-color: var(--mglp-emerald);
+}
+
+body.monster-games-like-pokemon-theme .related-card strong {
+  display: block;
+  color: var(--mglp-emerald);
+  font-size: 0.98rem;
+  margin-bottom: 4px;
+}
+
+body.monster-games-like-pokemon-theme .related-card span {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+/* Unified Site Footer matching register_page.py DOM */
+body.monster-games-like-pokemon-theme footer.site-footer {
+  background: var(--mglp-pine);
+  color: #e6efe9;
+  border-top: 3px solid var(--mglp-gold);
+  padding: 36px 20px 26px;
+  margin-top: 40px;
+}
+
+body.monster-games-like-pokemon-theme footer.site-footer .footer-grid {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(220px, 1.45fr) repeat(4, minmax(135px, 1fr));
+  gap: 22px;
+}
+
+body.monster-games-like-pokemon-theme footer.site-footer .footer-brand strong,
+body.monster-games-like-pokemon-theme footer.site-footer .footer-brand a {
+  display: inline-block;
+  font-family: var(--mglp-font-head);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+body.monster-games-like-pokemon-theme footer.site-footer .footer-brand a:hover {
+  color: var(--mglp-gold);
+}
+
+body.monster-games-like-pokemon-theme footer.site-footer .footer-brand p {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  color: #cfe0d5;
+  line-height: 1.5;
+}
+
+body.monster-games-like-pokemon-theme footer.site-footer .footer-version {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--mglp-gold);
+}
+
+body.monster-games-like-pokemon-theme footer.site-footer .footer-col h2 {
+  margin: 0 0 10px;
+  font-size: 0.94rem;
+  color: var(--mglp-gold);
+  letter-spacing: 0.02em;
+}
+
+body.monster-games-like-pokemon-theme footer.site-footer .footer-col a {
+  display: block;
+  color: #eef5f0;
+  text-decoration: none;
+  font-size: 0.89rem;
+  padding: 5px 0;
+  line-height: 1.38;
+}
+
+body.monster-games-like-pokemon-theme footer.site-footer .footer-col a:hover {
+  color: var(--mglp-gold);
+  text-decoration: underline;
+}
+
+body.monster-games-like-pokemon-theme footer.site-footer .footer-info {
+  max-width: 1220px;
+  margin: 24px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid #2b5443;
+}
+
+body.monster-games-like-pokemon-theme footer.site-footer .footer-info .wrap {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  align-items: center;
+}
+
+body.monster-games-like-pokemon-theme footer.site-footer .footer-info a {
+  color: #eef5f0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+body.monster-games-like-pokemon-theme footer.site-footer .footer-info a:hover {
+  color: var(--mglp-gold);
+  text-decoration: underline;
+}
+
+/* Responsive Breakpoints (Mobile-first hardened) */
+@media (max-width: 1024px) {
+  body.monster-games-like-pokemon-theme footer.site-footer .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  body.monster-games-like-pokemon-theme nav.desktop-nav {
+    display: none;
+  }
+  body.monster-games-like-pokemon-theme details.mobile-nav {
+    display: block;
+  }
+  body.monster-games-like-pokemon-theme .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  body.monster-games-like-pokemon-theme footer.site-footer .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  body.monster-games-like-pokemon-theme main.wrap {
+    padding: 16px 14px 40px;
+  }
+  body.monster-games-like-pokemon-theme .page-head {
+    padding: 16px;
+  }
+  body.monster-games-like-pokemon-theme .game-thumb {
+    width: 76px;
+    height: 36px;
+  }
+  body.monster-games-like-pokemon-theme .game-cell {
+    min-width: 185px;
+  }
+}
