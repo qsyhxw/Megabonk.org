@@ -94,7 +94,8 @@ def build():
  from vampire_progression import pages
  from vampire_batch import pages as batch_pages
  from vampire_buquan_20261222 import pages as buquan_pages
- tasks = [('/vampire-survivors/',demo_page()),('/vampire-survivors/co-op/',coop_page()),('/games-like-vampire-survivors/',compare_page())] + pages(shell, ext, table) + batch_pages(shell, ext, table) + buquan_pages(shell, ext, table)
+ from vampire_otc_20261226 import pages as otc_pages
+ tasks = [('/vampire-survivors/',demo_page()),('/vampire-survivors/co-op/',coop_page()),('/games-like-vampire-survivors/',compare_page())] + pages(shell, ext, table) + batch_pages(shell, ext, table) + buquan_pages(shell, ext, table) + otc_pages(shell, ext, table)
  for route,html in tasks:
   f=ROOT/route.strip('/')/'index.html';f.parent.mkdir(parents=True,exist_ok=True);write_html(f,html,encoding='utf-8')
  f=ROOT/'faq/is-megabonk-worth-it.html';orig=f.read_text(encoding='utf-8');s=orig

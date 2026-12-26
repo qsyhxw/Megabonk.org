@@ -1,0 +1,1661 @@
+{
+  "meta": {
+    "dlc": "Vampire Survivors: Ode to Castlevania",
+    "steam_appid": 3210350,
+    "release_date": "2024-10-31",
+    "update_114_date": "2025-10-28",
+    "patch": "1.17.127",
+    "updated": "2026-12-26",
+    "counts": {
+      "biomes": 9,
+      "relics": 11,
+      "gates": 6,
+      "coffins": 4,
+      "evolutions_total": 60,
+      "evolutions_standard": 40,
+      "unions_total": 18,
+      "gifts_total": 2,
+      "characters_total": 96,
+      "characters_visible": 20,
+      "characters_hidden": 20,
+      "characters_secret_launch": 40,
+      "characters_secret_114": 16,
+      "extra_spells": 19
+    }
+  },
+  "biomes": [
+    {
+      "name": "Forest",
+      "region": "Outer West & South",
+      "highlights": "Starting bridge, Castlevania Map (SW, west of Stone Rose), Leon Coffin (drawbridge), Julius Coffin (far NE of start), Treant (SE woods after Pile of Secrets)."
+    },
+    {
+      "name": "Entrance",
+      "region": "Castle Front Door",
+      "highlights": "First Hallway leading east to Giant Bat (Stallion Gate) and central warp hub outside the front door."
+    },
+    {
+      "name": "Gallery",
+      "region": "Lower-Mid Castle",
+      "highlights": "Unlocked by Stallion Gate. Connects to Giant Medusa Head, Slogra & Gaibon, and the 2D Doppelganger corridor."
+    },
+    {
+      "name": "Alchemy",
+      "region": "Laboratory Wing",
+      "highlights": "Unlocked by Stallion Gate. Puppet Master waits in the southeast corner of the Laboratory (drops Scorpion Gate)."
+    },
+    {
+      "name": "Library",
+      "region": "Central-East Wing",
+      "highlights": "Unlocked by Scorpion Gate. Paranoia guards the southeast Library entrance (drops Capra Gate); Blackmore hides behind a secret wall nearby."
+    },
+    {
+      "name": "Tower",
+      "region": "Eastern Clock Tower",
+      "highlights": "Unlocked by Capra Gate. Houses Zephyr, Abaddon at the top (King's Gate), the Throne Room showdown as Richter, and the 4 Clockwork weapons after Serpent Gate."
+    },
+    {
+      "name": "Aqueduct",
+      "region": "Sewers (Post-Black Disk)",
+      "highlights": "Opened by Black Disk. Menace waits on the right side of the Sewer (drops Serpent Gate)."
+    },
+    {
+      "name": "Underground",
+      "region": "Ice Cave & Catacombs",
+      "highlights": "Unlocked by Serpent Gate. Holds Reinhardt Schneider's coffin (lower castle), Eligor in the Banquet Hall (Beast Gate), and Legion in the farthest southeast (Ebony & Crimson Stones)."
+    },
+    {
+      "name": "Chapel",
+      "region": "Upper-West & Cathedral",
+      "highlights": "Unlocked by all 6 Gate Keys + Black Disk. Beelzebub waits in the farthest northwest chamber (drops Pile of Secrets); the far-east Cathedral features the Castlevania III prayer-room homage."
+    }
+  ],
+  "relics": [
+    {
+      "order": 1,
+      "name": "Castlevania Map",
+      "phase": "Pre-Black Disk",
+      "biome": "Forest",
+      "source": "Floor pickup SW of start, due west of Stone Rose boss trap",
+      "prereq": "Milky Way Map (from Dairy Plant) needed to display map",
+      "effect": "Shows full detailed pause map of Dracula's Castle",
+      "spell": "entityofchaos"
+    },
+    {
+      "order": 2,
+      "name": "Stallion Gate",
+      "phase": "Pre-Black Disk",
+      "biome": "Entrance",
+      "source": "Defeat Giant Bat at the end of the First Hallway",
+      "prereq": "None",
+      "effect": "Opens Gallery & Laboratory, enables front-door warp, unlocks Heart Refresh pickups",
+      "spell": "horsedoor"
+    },
+    {
+      "order": 3,
+      "name": "Scorpion Gate",
+      "phase": "Pre-Black Disk",
+      "biome": "Alchemy",
+      "source": "Defeat Puppet Master at the SE corner of the Laboratory",
+      "prereq": "Stallion Gate",
+      "effect": "Opens Library & Stairway, enables Laboratory warp, unlocks Karma Coin pickups",
+      "spell": "headsortails"
+    },
+    {
+      "order": 4,
+      "name": "Capra Gate",
+      "phase": "Pre-Black Disk",
+      "biome": "Library",
+      "source": "Defeat Paranoia at the SE entrance of the Library",
+      "prereq": "Scorpion Gate",
+      "effect": "Opens Outer Walls & Clock Tower, enables Library warp, unlocks Mirror of Truth pickups",
+      "spell": "walkintothemirror"
+    },
+    {
+      "order": 5,
+      "name": "King's Gate",
+      "phase": "Pre-Black Disk",
+      "biome": "Tower",
+      "source": "Defeat Abaddon at the top of the Clock Tower",
+      "prereq": "Capra Gate",
+      "effect": "Opens Throne Room, enables Clock Tower warp, unlocks Neutron Bomb pickups",
+      "spell": "kingoftheflies"
+    },
+    {
+      "order": 6,
+      "name": "Black Disk",
+      "phase": "Midgame Pivot",
+      "biome": "Tower",
+      "source": "Enter Throne Room as Richter Belmont and defeat Death",
+      "prereq": "King's Gate + Richter Belmont",
+      "effect": "Reveals 20 hidden characters, expands map areas, opens Sewers entrance",
+      "spell": "disobeyalucard"
+    },
+    {
+      "order": 7,
+      "name": "Serpent Gate",
+      "phase": "Post-Black Disk",
+      "biome": "Aqueduct",
+      "source": "Defeat Menace on the right side of the Sewer",
+      "prereq": "Black Disk",
+      "effect": "Opens Ice Cave, Catacombs & easternmost areas; spawns 4 Clockwork weapons in Clock Tower",
+      "spell": "pieceoftime"
+    },
+    {
+      "order": 8,
+      "name": "Beast Gate",
+      "phase": "Post-Black Disk",
+      "biome": "Underground",
+      "source": "Defeat Eligor in the Banquet Hall",
+      "prereq": "Black Disk + Serpent Gate",
+      "effect": "Opens Beelzebub's boss chamber (far NW) and enables Catacombs warp",
+      "spell": "beastlybowels"
+    },
+    {
+      "order": 9,
+      "name": "Pile of Secrets",
+      "phase": "Post-Black Disk",
+      "biome": "Chapel",
+      "source": "Defeat Beelzebub in the farthest northwest chamber",
+      "prereq": "Black Disk + all 6 Gate Keys",
+      "effect": "Reveals 50 Ode to Castlevania secret hints and spawns extra Boss Traps (requires Forbidden Scrolls of Morbane to view Secrets menu)",
+      "spell": "isthiswhatamanis"
+    },
+    {
+      "order": 10,
+      "name": "Ebony and Crimson Stones",
+      "phase": "Post-Black Disk",
+      "biome": "Underground",
+      "source": "Defeat Legion in the farthest southeast chamber",
+      "prereq": "Black Disk + all 6 Gate Keys",
+      "effect": "Enables morphs for Dracula, Death, Elizabeth & Olrox and reveals their 4 Megalo secrets",
+      "spell": "becomeanvampiyre"
+    },
+    {
+      "order": 11,
+      "name": "Wood Carving Score",
+      "phase": "Post-Pile of Secrets",
+      "biome": "Forest",
+      "source": "Defeat Treant in the woods southeast of the starting point",
+      "prereq": "Pile of Secrets",
+      "effect": "Summons the Master Librarian merchant in every stage alongside the normal Merchant",
+      "spell": "readerspartita"
+    }
+  ],
+  "coffins": [
+    {
+      "order": 1,
+      "character": "Leon Belmont",
+      "biome": "Forest",
+      "location": "Near the Tirajisú pickup by the castle drawbridge east of start",
+      "prereq": "None"
+    },
+    {
+      "order": 2,
+      "character": "Julius Belmont",
+      "biome": "Forest",
+      "location": "Far northeast corner of the starting Forest area",
+      "prereq": "None"
+    },
+    {
+      "order": 3,
+      "character": "Vlad Tepes Dracula",
+      "biome": "Tower",
+      "location": "Inside the Throne Room at the top of the eastern Clock Tower",
+      "prereq": "King's Gate + enter as Richter Belmont"
+    },
+    {
+      "order": 4,
+      "character": "Reinhardt Schneider",
+      "biome": "Underground",
+      "location": "Lower section of Dracula's Castle",
+      "prereq": "Unlock Vlad Tepes Dracula / Black Disk"
+    }
+  ],
+  "stage_pickups": [
+    {
+      "category": "Stage Weapon / Passive (17)",
+      "items": "Sinestro Custos, Dextro Custos, Dominus Anger, Dominus Hatred, Arma Dio (×4), Tirajisú (×2), Sonic Dash, Curved Knife, Shuriken, Discus, Parm Aegis, Karoma's Mana, Familiar Forge, plus 4 Clockwork weapons (Endo Gears, Peri Pendulum, Myo Lift, Epi Head after Serpent Gate)."
+    },
+    {
+      "category": "Boss-Drop Weapons (8)",
+      "items": "Rock Riot, Ice Fang, Gale Force, Fulgur, Keremet Bubbles, Hex, Refectio, and Bone."
+    },
+    {
+      "category": "Yellow Sign Hidden Items (4)",
+      "items": "Silver Ring (north of start), Metaglio Right (east of start), Gold Ring (south of start), Metaglio Left (west of start)."
+    },
+    {
+      "category": "Unlockable Light-Source Pickups (5)",
+      "items": "Wall Chicken (default), Heart Refresh (Stallion Gate), Karma Coin (Scorpion Gate), Mirror of Truth (Capra Gate), Neutron Bomb (King's Gate)."
+    }
+  ],
+  "evolutions": [
+    {
+      "type": "Evolution",
+      "group": "Whip",
+      "base": "Alchemy Whip",
+      "requirement": "Tirajisú (Any level)",
+      "passive_max": false,
+      "result": "Vampire Killer",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Whip",
+      "base": "Wind Whip",
+      "requirement": "Crown (Any level)",
+      "passive_max": false,
+      "result": "Spirit Tornado Tip",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Whip",
+      "base": "Platinum Whip",
+      "requirement": "Clover (Any level)",
+      "passive_max": false,
+      "result": "Cross Crasher Tip",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Whip",
+      "base": "Dragon Water Whip",
+      "requirement": "Attractorb (Any level)",
+      "passive_max": false,
+      "result": "Hydrostormer Tip",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Whip",
+      "base": "Sonic Whip",
+      "requirement": "Skull O'Maniac (Any level)",
+      "passive_max": false,
+      "result": "Crissaegrim Tip",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Whip",
+      "base": "Jet Black Whip",
+      "requirement": "Stone Mask (Any level)",
+      "passive_max": false,
+      "result": "Mormegil Tip",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Whip",
+      "base": "Vibhuti Whip",
+      "requirement": "Candelabrador (Any level)",
+      "passive_max": false,
+      "result": "Daybreaker Tip",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Whip",
+      "base": "Vanitas Whip",
+      "requirement": "Hollow Heart (Any level)",
+      "passive_max": false,
+      "result": "Aurablaster Tip",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Coat of Arms",
+      "base": "Shuriken",
+      "requirement": "Empty Tome (Any level)",
+      "passive_max": false,
+      "result": "Yagyu Shuriken",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Coat of Arms",
+      "base": "Curved Knife",
+      "requirement": "Bracer (Any level)",
+      "passive_max": false,
+      "result": "Bwaka Knife",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Coat of Arms",
+      "base": "Javelin",
+      "requirement": "Spellbinder (Any level)",
+      "passive_max": false,
+      "result": "Long Inus",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Coat of Arms",
+      "base": "Discus",
+      "requirement": "Parm Aegis (Max level)",
+      "passive_max": true,
+      "result": "Stellar Blade",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Coat of Arms",
+      "base": "Iron Ball",
+      "requirement": "Armor (Any level)",
+      "passive_max": false,
+      "result": "Wrecking Ball",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Coat of Arms",
+      "base": "Silver Revolver",
+      "requirement": "Karoma's Mana (Any level)",
+      "passive_max": false,
+      "result": "Jewel Gun",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Coat of Arms",
+      "base": "Hand Grenade",
+      "requirement": "Candelabrador (Max level)",
+      "passive_max": true,
+      "result": "The RPG",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Coat of Arms",
+      "base": "Wine Glass",
+      "requirement": "Tirajisú (Max level)",
+      "passive_max": true,
+      "result": "Meal Ticket",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Belnades' Spellbook",
+      "base": "Raging Fire",
+      "requirement": "Spinach (Max level)",
+      "passive_max": true,
+      "result": "Salamender",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Belnades' Spellbook",
+      "base": "Ice Fang",
+      "requirement": "Spellbinder (Max level)",
+      "passive_max": true,
+      "result": "Cocytus",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Belnades' Spellbook",
+      "base": "Gale Force",
+      "requirement": "Bracer (Max level)",
+      "passive_max": true,
+      "result": "Pneuma Tempestas",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Belnades' Spellbook",
+      "base": "Rock Riot",
+      "requirement": "Stone Mask (Max level)",
+      "passive_max": true,
+      "result": "Gemma Torpor",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Belnades' Spellbook",
+      "base": "Fulgur",
+      "requirement": "Duplicator (Max level)",
+      "passive_max": true,
+      "result": "Tenebris Tonitrus",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Belnades' Spellbook",
+      "base": "Keremet Bubbles",
+      "requirement": "Armor (Max level)",
+      "passive_max": true,
+      "result": "Keremet Morbus",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Belnades' Spellbook",
+      "base": "Hex",
+      "requirement": "Skull O'Maniac (Max level)",
+      "passive_max": true,
+      "result": "Nightmare",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Belnades' Spellbook",
+      "base": "Refectio",
+      "requirement": "Clover (Max level)",
+      "passive_max": true,
+      "result": "Sanctuary",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Arms & Shields",
+      "base": "Mace",
+      "requirement": "Hollow Heart (Max level)",
+      "passive_max": true,
+      "result": "Stamazza",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Arms & Shields",
+      "base": "Star Flail",
+      "requirement": "Pummarola (Max level)",
+      "passive_max": true,
+      "result": "Moon Rod",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Arms & Shields",
+      "base": "Alucard Spear",
+      "requirement": "Wings (Any level)",
+      "passive_max": false,
+      "result": "Thunderbolt Spear",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Arms & Shields",
+      "base": "Trident",
+      "requirement": "Duplicator (Max level)",
+      "passive_max": true,
+      "result": "Gungnir-Souris",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Arms & Shields",
+      "base": "Iron Shield",
+      "requirement": "Parm Aegis (Any level)",
+      "passive_max": false,
+      "result": "Dark Iron Shield",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Arms & Shields",
+      "base": "Guardian's Targe",
+      "requirement": "Pummarola (Any level)",
+      "passive_max": false,
+      "result": "Sacred Beasts Tower Shield",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Arms & Shields",
+      "base": "Tyrfing",
+      "requirement": "Spinach (Any level)",
+      "passive_max": false,
+      "result": "Rune Sword",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Arms & Shields",
+      "base": "Alucart Sworb",
+      "requirement": "None (self-evolves at max level)",
+      "passive_max": false,
+      "result": "Alucard Swords",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Glyphs",
+      "base": "Confodere",
+      "requirement": "None (self-evolves at max level)",
+      "passive_max": false,
+      "result": "Vol Confodere",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Glyphs",
+      "base": "Vol Confodere",
+      "requirement": "None (self-evolves at max level)",
+      "passive_max": false,
+      "result": "Melio Confodere",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Glyphs",
+      "base": "Globus",
+      "requirement": "Empty Tome (Max level)",
+      "passive_max": true,
+      "result": "Nitesco",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Glyphs",
+      "base": "Optical Shot",
+      "requirement": "Karoma's Mana (Max level)",
+      "passive_max": true,
+      "result": "Acerbatus",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Glyphs",
+      "base": "Sonic Dash",
+      "requirement": "Wings (Max level)",
+      "passive_max": true,
+      "result": "Rapidus Fio",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Glyphs",
+      "base": "Luminatio",
+      "requirement": "Crown (Max level)",
+      "passive_max": true,
+      "result": "Vol Luminatio",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Glyphs",
+      "base": "Umbra",
+      "requirement": "Attractorb (Max level)",
+      "passive_max": true,
+      "result": "Vol Umbra",
+      "release": "Launch"
+    },
+    {
+      "type": "Evolution",
+      "group": "Coat of Arms",
+      "base": "Pocket Knife",
+      "requirement": "Torrona's Box (Max level)",
+      "passive_max": true,
+      "result": "Claimh Solais",
+      "release": "Update 1.14"
+    },
+    {
+      "type": "Union",
+      "group": "Weapon Union (Launch)",
+      "base": "Centralis Custos",
+      "requirement": "Dextro Custos + Sinestro Custos (All maxed)",
+      "passive_max": true,
+      "result": "Trinum Custodem",
+      "release": "Launch"
+    },
+    {
+      "type": "Union",
+      "group": "Weapon Union (Launch)",
+      "base": "Dominus Agony",
+      "requirement": "Dominus Anger + Dominus Hatred (All maxed)",
+      "passive_max": true,
+      "result": "Power of Sire",
+      "release": "Launch"
+    },
+    {
+      "type": "Union",
+      "group": "Weapon Union (1.14)",
+      "base": "Valmanway",
+      "requirement": "Thousand Edge (All maxed)",
+      "passive_max": true,
+      "result": "Million Cut",
+      "release": "Update 1.14"
+    },
+    {
+      "type": "Union",
+      "group": "Weapon Union (1.14)",
+      "base": "Icebrand",
+      "requirement": "Unholy Vespers (All maxed)",
+      "passive_max": true,
+      "result": "Ninth Circle",
+      "release": "Update 1.14"
+    },
+    {
+      "type": "Union",
+      "group": "Weapon Union (1.14)",
+      "base": "Arrow of Goth",
+      "requirement": "Mannajja (All maxed)",
+      "passive_max": true,
+      "result": "Dies Irae",
+      "release": "Update 1.14"
+    },
+    {
+      "type": "Union",
+      "group": "Weapon Union (1.14)",
+      "base": "Aura Blast",
+      "requirement": "Hellfire (All maxed)",
+      "passive_max": true,
+      "result": "Kardía Phlegeton",
+      "release": "Update 1.14"
+    },
+    {
+      "type": "Union",
+      "group": "Weapon Union (1.14)",
+      "base": "Kaiser Knuckle",
+      "requirement": "Tri-Bracelet (All maxed)",
+      "passive_max": true,
+      "result": "Lapiste Tepisto",
+      "release": "Update 1.14"
+    },
+    {
+      "type": "Union",
+      "group": "Weapon Union (1.14)",
+      "base": "Svarog Statue",
+      "requirement": "Valkyrie Turner (All maxed)",
+      "passive_max": true,
+      "result": "Darkness Illusion",
+      "release": "Update 1.14"
+    },
+    {
+      "type": "Union",
+      "group": "Weapon Union (1.14)",
+      "base": "Troll Bomb",
+      "requirement": "NO FUTURE (All maxed)",
+      "passive_max": true,
+      "result": "Carnage Heart",
+      "release": "Update 1.14"
+    },
+    {
+      "type": "Union",
+      "group": "Weapon Union (1.14)",
+      "base": "Hydro Storm",
+      "requirement": "La Borra (All maxed)",
+      "passive_max": true,
+      "result": "Hydro Pump Climax",
+      "release": "Update 1.14"
+    },
+    {
+      "type": "Union",
+      "group": "Weapon Union (1.14)",
+      "base": "Grand Cross",
+      "requirement": "Heaven Sword (All maxed)",
+      "passive_max": true,
+      "result": "Arch Angle",
+      "release": "Update 1.14"
+    },
+    {
+      "type": "Union",
+      "group": "Weapon Union (1.14)",
+      "base": "Summon Spirit",
+      "requirement": "Holy Wand (All maxed)",
+      "passive_max": true,
+      "result": "Spirit of Light",
+      "release": "Update 1.14"
+    },
+    {
+      "type": "Union",
+      "group": "Weapon Union (1.14)",
+      "base": "Soul Steal",
+      "requirement": "Vicious Hunger (All maxed)",
+      "passive_max": true,
+      "result": "Power of Lire",
+      "release": "Update 1.14"
+    },
+    {
+      "type": "Union",
+      "group": "Weapon Union (1.14)",
+      "base": "Dark Rift",
+      "requirement": "Death Spiral (All maxed)",
+      "passive_max": true,
+      "result": "Legacy of Death: Soul River",
+      "release": "Update 1.14"
+    },
+    {
+      "type": "Union",
+      "group": "Weapon Union (1.14)",
+      "base": "Sword Brothers",
+      "requirement": "Thunder Loop (All maxed)",
+      "passive_max": true,
+      "result": "Vjaya Sisters",
+      "release": "Update 1.14"
+    },
+    {
+      "type": "Union",
+      "group": "Weapon Union (1.14)",
+      "base": "Summon Spirit Tornado",
+      "requirement": "Gorgeous Moon (All maxed)",
+      "passive_max": true,
+      "result": "Venus Crescent",
+      "release": "Update 1.14"
+    },
+    {
+      "type": "Union",
+      "group": "Weapon Union (1.14)",
+      "base": "Anura",
+      "requirement": "Soul Eater (All maxed)",
+      "passive_max": true,
+      "result": "Dark Frogamorphosis",
+      "release": "Update 1.14"
+    },
+    {
+      "type": "Union",
+      "group": "Weapon Union (Launch)",
+      "base": "Endo Gears",
+      "requirement": "Peri Pendulum + Myo Lift + Epi Head (All maxed)",
+      "passive_max": true,
+      "result": "Clock Tower",
+      "release": "Launch"
+    },
+    {
+      "type": "Gift",
+      "group": "Gift",
+      "base": "Alucard Swords",
+      "requirement": "6 max-level passives + 6 weapon evolutions + Treasure Chest",
+      "passive_max": true,
+      "result": "Alucard Shield",
+      "release": "Launch"
+    },
+    {
+      "type": "Gift",
+      "group": "Gift",
+      "base": "Vol Luminatio + Vol Umbra",
+      "requirement": "Both maxed + Treasure Chest",
+      "passive_max": true,
+      "result": "Universitas",
+      "release": "Launch"
+    }
+  ],
+  "characters": [
+    {
+      "name": "Leon Belmont",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Find and open the first coffin in Ode to Castlevania.",
+      "spell": "lamentedgenesis"
+    },
+    {
+      "name": "Sonia Belmont",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Find 7 Heart Refresh after opening the Stallion Gate.",
+      "spell": "legendmother"
+    },
+    {
+      "name": "Trevor Belmont",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Defeat the Giant Medusa Head with Leon Belmont.",
+      "spell": "wallchickenenjoyer"
+    },
+    {
+      "name": "Christopher Belmont",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Evolve the Alucart Sworb.",
+      "spell": "firsttodoittwice"
+    },
+    {
+      "name": "Simon Belmont",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Evolve the Jet Black Whip.",
+      "spell": "peterdante"
+    },
+    {
+      "name": "Juste Belmont",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Evolve the Wind Whip.",
+      "spell": "fatefulfusion"
+    },
+    {
+      "name": "Richter Belmont",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Evolve the Guardian's Targe.",
+      "spell": "doesnthaveuno"
+    },
+    {
+      "name": "Julius Belmont",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Find and open the second coffin in Ode to Castlevania.",
+      "spell": "omniavanitas"
+    },
+    {
+      "name": "Grant Danasty",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Evolve the Dragon Water Whip.",
+      "spell": "actuallyquitenice"
+    },
+    {
+      "name": "John Morris",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Evolve Raging Fire, Ice Fang, Gale Force, and Rock Riot across any amount of runs.",
+      "spell": "beefbbq"
+    },
+    {
+      "name": "Jonathan Morris",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Evolve the Hand Grenade.",
+      "spell": "morissson"
+    },
+    {
+      "name": "Soma Cruz",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Defeat Gergoth with Julius Belmont.",
+      "spell": "technicallynotavampire"
+    },
+    {
+      "name": "Charlotte Aulin",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Find 7 Mirrors of Truth after opening the Capra Gate.",
+      "spell": "notachild"
+    },
+    {
+      "name": "Sypha Belnades",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Defeat Slogra and Gaibon with Grant Danasty.",
+      "spell": "bluecipher"
+    },
+    {
+      "name": "Yoko Belnades",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Defeat Abaddon with Soma Cruz.",
+      "spell": "notasuccubus"
+    },
+    {
+      "name": "Alucard",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Defeat the Doppelganger with Trevor Belmont.",
+      "spell": "adrianfahrenheit"
+    },
+    {
+      "name": "Eric Lecarde",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Evolve the Javelin.",
+      "spell": "lecardigan"
+    },
+    {
+      "name": "Hector",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Find 7 Karma Coins after opening the Scorpion Gate.",
+      "spell": "deckbrush"
+    },
+    {
+      "name": "Maria Renard",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Complete any stage with Shanoa and Juste Belmont.",
+      "spell": "holyglasses"
+    },
+    {
+      "name": "Shanoa",
+      "tier": "Visible (20)",
+      "release": "Launch",
+      "prereq": "Ode to Castlevania DLC",
+      "unlock": "Evolve the Iron Ball and the Alucard Spear.",
+      "spell": "morningsun"
+    },
+    {
+      "name": "Quincy Morris",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Evolve the Platinum Whip.",
+      "spell": "nonplayercharacter"
+    },
+    {
+      "name": "Maxim Kischine",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Evolve the Vibhuti Whip.",
+      "spell": "stellarfan"
+    },
+    {
+      "name": "Henry",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Evolve the Tyrfing.",
+      "spell": "silverbullet"
+    },
+    {
+      "name": "Vlad Tepes Dracula",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Find and open the third coffin in Ode to Castlevania.",
+      "spell": "notinthisgame"
+    },
+    {
+      "name": "Julia Laforeze",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Evolve the Globus.",
+      "spell": "botheredbybrother"
+    },
+    {
+      "name": "Carrie Fernandez",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Fully evolve the Custos glyphs.",
+      "spell": "polygonalbelnades"
+    },
+    {
+      "name": "Rinaldo Gandolfi",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Evolve the Star Flail.",
+      "spell": "alchemistslament"
+    },
+    {
+      "name": "Mina Hakuba",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Evolve the Iron Shield.",
+      "spell": "enshrinedheart"
+    },
+    {
+      "name": "Elizabeth Bartley",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Evolve the Umbra.",
+      "spell": "thelizardqueen"
+    },
+    {
+      "name": "Reinhardt Schneider",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Find and open the fourth coffin in Ode to Castlevania.",
+      "spell": "upstartweakling"
+    },
+    {
+      "name": "Isaac",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Evolve the Mace.",
+      "spell": "guiltydevil"
+    },
+    {
+      "name": "Sara Trantoul",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Evolve the Alchemy Whip.",
+      "spell": "bondedsoul"
+    },
+    {
+      "name": "Vincent Dorin",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Evolve Fulgur and Keremet Bubbles across any amount of runs.",
+      "spell": "nofreebies"
+    },
+    {
+      "name": "Albus",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Fully evolve the Confodere.",
+      "spell": "bigbrother"
+    },
+    {
+      "name": "Lisa Tepes",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Evolve the Wine Glass.",
+      "spell": "mourned"
+    },
+    {
+      "name": "Shaft",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Evolve the Luminatio.",
+      "spell": "vladsbiggestfan"
+    },
+    {
+      "name": "Saint Germain",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Evolve the Trident.",
+      "spell": "timeorratherfate"
+    },
+    {
+      "name": "Nathan Graves",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Evolve the Sonic Whip.",
+      "spell": "cardsharp"
+    },
+    {
+      "name": "Cornell",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Evolve the Silver Revolver.",
+      "spell": "emeryboard"
+    },
+    {
+      "name": "Barlowe",
+      "tier": "Hidden (20)",
+      "release": "Launch",
+      "prereq": "Black Disk relic",
+      "unlock": "Evolve the Optical Shot.",
+      "spell": "pitiablemadman"
+    },
+    {
+      "name": "Young Maria Renard",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Reconnect the youngest hunter with her original guardian, his friends, and their doubles.",
+      "spell": "yourfaultforbeingsomean"
+    },
+    {
+      "name": "Familiar",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Entrust their care to the gentlest soul, twice.",
+      "spell": "friendlevania"
+    },
+    {
+      "name": "Innocent Devil",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Entrust their care to the gentlest soul, twice.",
+      "spell": "forgemasterfriends"
+    },
+    {
+      "name": "Blue Crescent Moon Cornell",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Slay the Castle's denizens under the Blue Crescent Moon to make him a beast.",
+      "spell": "azurecroissant"
+    },
+    {
+      "name": "Ferryman",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "You don't need his services if you can walk on water.",
+      "spell": "hehhehheh"
+    },
+    {
+      "name": "Master Librarian",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Pay a coin for every book he keeps.",
+      "spell": "rockingchair"
+    },
+    {
+      "name": "Hammer",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Survive while wearing a fully armed coat.",
+      "spell": "whatwouldyouspenditon"
+    },
+    {
+      "name": "Wind",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Witness the Burning Alcarde three times.",
+      "spell": "nospoilers"
+    },
+    {
+      "name": "Hugh Baldwin",
+      "tier": "Secret · Update 1.14 (16)",
+      "release": "Update 1.14",
+      "prereq": "Pile of Secrets (Update 1.14)",
+      "unlock": "Cut butter with six swords forged to slay vampires.",
+      "spell": "enviousblade"
+    },
+    {
+      "name": "Morris Baldwin",
+      "tier": "Secret · Update 1.14 (16)",
+      "release": "Update 1.14",
+      "prereq": "Pile of Secrets (Update 1.14)",
+      "unlock": "Combine Heaven and Cross with the Grave Inheritor of Vampire Killer.",
+      "spell": "bloodisthicker"
+    },
+    {
+      "name": "Annette",
+      "tier": "Secret · Update 1.14 (16)",
+      "release": "Update 1.14",
+      "prereq": "Pile of Secrets (Update 1.14)",
+      "unlock": "Build one tower inside another.",
+      "spell": "aljibarian"
+    },
+    {
+      "name": "Tera",
+      "tier": "Secret · Update 1.14 (16)",
+      "release": "Update 1.14",
+      "prereq": "Pile of Secrets (Update 1.14)",
+      "unlock": "Slay 10,000 Red foes that deny Death.",
+      "spell": "skelenun"
+    },
+    {
+      "name": "Jonathan & Charlotte",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Shelter their twin souls with holy magic to restore their humanity.",
+      "spell": "jonathancharlotte"
+    },
+    {
+      "name": "Charlotte & Jonathan",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Shelter their twin souls with holy magic to restore their humanity.",
+      "spell": "ettolrahcnahtanoj"
+    },
+    {
+      "name": "Stella & Loretta Lecarde",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Shelter their twin souls with holy magic to restore their humanity.",
+      "spell": "twinnado"
+    },
+    {
+      "name": "Loretta & Stella Lecarde",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Shelter their twin souls with holy magic to restore their humanity.",
+      "spell": "cooltwin"
+    },
+    {
+      "name": "Stella Lecarde",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Shelter their twin souls with holy magic to restore their humanity.",
+      "spell": "twinnado"
+    },
+    {
+      "name": "Loretta Lecarde",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Shelter their twin souls with holy magic to restore their humanity.",
+      "spell": "cooltwin"
+    },
+    {
+      "name": "Brauner",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Drain the crimson \"paint\" from his most lively works.",
+      "spell": "everyonesacritic"
+    },
+    {
+      "name": "Soleil Belmont",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Save the son with holy magic before the transformation is complete.",
+      "spell": "prodigalson"
+    },
+    {
+      "name": "Dario Bossi",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Burn bright until the end while rejecting all but the inferno.",
+      "spell": "aguniinagony"
+    },
+    {
+      "name": "Dmitrii Blinov",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Undo the fused demon with she whom seeks perfect balance.",
+      "spell": "menacinghaircut"
+    },
+    {
+      "name": "Celia Fortner",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Perfectly balance the darkest and brightest of Glyphs.",
+      "spell": "withlight"
+    },
+    {
+      "name": "Graham Jones",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Bring bad luck to the count's belligerent bosses.",
+      "spell": "umbraleclipse"
+    },
+    {
+      "name": "Genya Arikado",
+      "tier": "Secret · Update 1.14 (16)",
+      "release": "Update 1.14",
+      "prereq": "Pile of Secrets (Update 1.14)",
+      "unlock": "Let Hakuba rebuke the lying Reaper to reveal her allies' truth.",
+      "spell": "odakira"
+    },
+    {
+      "name": "Joachim Armster",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Rewrite the fate of the damsel in distress.",
+      "spell": "cantholdthemall"
+    },
+    {
+      "name": "Walter Bernhard",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Let the alchemist personally avenge his family.",
+      "spell": "itsallhisfault"
+    },
+    {
+      "name": "Carmilla",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "May the power of the first Belmont break her mask.",
+      "spell": "weepingmask"
+    },
+    {
+      "name": "Cave Troll",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Just go low and defeat 3,000,000 of those jokers.",
+      "spell": "chupacabra"
+    },
+    {
+      "name": "Fleaman",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Try 3000. Or 6000. Or more. hopefully their tiny ears will listen at some point.",
+      "spell": "finalboss"
+    },
+    {
+      "name": "Axe Armor",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Prove to them that there is something that spins better than axes.",
+      "spell": "missaxalotl"
+    },
+    {
+      "name": "Frozenshade",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Turn her from a blue shadow into a real crystal.",
+      "spell": "coldshoulder"
+    },
+    {
+      "name": "Alamaric Sniper",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Snipe the sniper down with a stellar hit.",
+      "spell": "gothangel"
+    },
+    {
+      "name": "Stone Skull",
+      "tier": "Secret · Update 1.14 (16)",
+      "release": "Update 1.14",
+      "prereq": "Pile of Secrets (Update 1.14)",
+      "unlock": "Slay an inverted skeletal sphere with the Vessel of Dominus.",
+      "spell": "ismycontrollerbroken"
+    },
+    {
+      "name": "Ruler Sword",
+      "tier": "Secret · Update 1.14 (16)",
+      "release": "Update 1.14",
+      "prereq": "Forbidden Scrolls of Morbane",
+      "unlock": "Spell-only unlock: enter \"rulersword\" in the Secrets menu.",
+      "spell": "rulersword"
+    },
+    {
+      "name": "Persephone",
+      "tier": "Secret · Update 1.14 (16)",
+      "release": "Update 1.14",
+      "prereq": "Pile of Secrets (Update 1.14)",
+      "unlock": "Send Simon on a windy quest beneath a gorgeous moon.",
+      "spell": "vaccuumproserpina"
+    },
+    {
+      "name": "Keremet",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "It takes exactly two to empty the cauldron.",
+      "spell": "cauldronking"
+    },
+    {
+      "name": "Astarte",
+      "tier": "Secret · Update 1.14 (16)",
+      "release": "Update 1.14",
+      "prereq": "Pile of Secrets (Update 1.14)",
+      "unlock": "Practice non-violence amongst the flowers with the charmed young Morris.",
+      "spell": "nomancandefy"
+    },
+    {
+      "name": "Drolta Tzuentes",
+      "tier": "Secret · Update 1.14 (16)",
+      "release": "Update 1.14",
+      "prereq": "Pile of Secrets (Update 1.14)",
+      "unlock": "Witness the 7th rebirth of Dracula's niece on holy ground.",
+      "spell": "inadvertentresurrector"
+    },
+    {
+      "name": "Witch Actrise",
+      "tier": "Secret · Update 1.14 (16)",
+      "release": "Update 1.14",
+      "prereq": "Pile of Secrets (Update 1.14)",
+      "unlock": "Slay an elder crone with a riotous young witch where a stone mask sleeps.",
+      "spell": "gemstonelegacy"
+    },
+    {
+      "name": "Atlantis Shrine Wizard",
+      "tier": "Secret · Update 1.14 (16)",
+      "release": "Update 1.14",
+      "prereq": "Pile of Secrets (Update 1.14)",
+      "unlock": "Combine holy liquids in a sunken city.",
+      "spell": "dampmage"
+    },
+    {
+      "name": "Succubus",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Give the deciever a taste of her own medicine.",
+      "spell": "thatsnotlisa"
+    },
+    {
+      "name": "Fake Trio",
+      "tier": "Secret · Update 1.14 (16)",
+      "release": "Update 1.14",
+      "prereq": "Pile of Secrets (Update 1.14)",
+      "unlock": "Find the final form of the Librarian's offerings.",
+      "spell": "theysmelldifferent"
+    },
+    {
+      "name": "Slogra and Gaibon",
+      "tier": "Secret · Update 1.14 (16)",
+      "release": "Update 1.14",
+      "prereq": "Pile of Secrets (Update 1.14)",
+      "unlock": "Defeat Death's demonic knight duo with Dracula's smallest henchman.",
+      "spell": "platonicpartners"
+    },
+    {
+      "name": "Zephyr",
+      "tier": "Secret · Update 1.14 (16)",
+      "release": "Update 1.14",
+      "prereq": "Pile of Secrets (Update 1.14)",
+      "unlock": "Defeat the Chronomancer with Dracula's Reincarnation after the clock strikes 30.",
+      "spell": "abouttimeyoushowedup"
+    },
+    {
+      "name": "Jiangshi",
+      "tier": "Secret · Update 1.14 (16)",
+      "release": "Update 1.14",
+      "prereq": "Pile of Secrets (Update 1.14)",
+      "unlock": "Eat the souls of 10,000 Forest frogs.",
+      "spell": "hophophophophophophophophophophophophop"
+    },
+    {
+      "name": "Blackmore",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Let no Shadow fall on the founder of Ecclesia.",
+      "spell": "bizarreshadeadventure"
+    },
+    {
+      "name": "Count Olrox",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Let the souls of the damned get their revenge on the other Count.",
+      "spell": "dontdisturbdinner"
+    },
+    {
+      "name": "Malphas",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Destroy his black wings with the Morris who's tale is yet untold.",
+      "spell": "karasuman"
+    },
+    {
+      "name": "Death",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Make it feel at home.",
+      "spell": "sewardzead"
+    },
+    {
+      "name": "Galamoth",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "A secret so big it won't pass through the Castle's doors.",
+      "spell": "sizematters"
+    },
+    {
+      "name": "Megalo Elizabeth Bartley",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Ebony and Crimson Stones",
+      "unlock": "Ravage everything and everyone in Dracula's Castle while in her demonic form.",
+      "spell": "petrifyinglyevil"
+    },
+    {
+      "name": "Megalo Olrox",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Ebony and Crimson Stones",
+      "unlock": "Find the greatest treasure of the vampires and prove that the other Count can wreck havoc in the Castle.",
+      "spell": "theothercount"
+    },
+    {
+      "name": "Megalo Death",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Ebony and Crimson Stones",
+      "unlock": "Unleash maximised Death on the Castle while holding the soul-stealing stones.",
+      "spell": "embracethereaper"
+    },
+    {
+      "name": "Megalo Dracula",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Ebony and Crimson Stones",
+      "unlock": "Hold the stones that birthed your lineage and prove you hold dominance over all your monstrous minions.",
+      "spell": "mathiascronqvist"
+    },
+    {
+      "name": "Chaos",
+      "tier": "Secret · Launch (40)",
+      "release": "Launch",
+      "prereq": "Pile of Secrets",
+      "unlock": "Exhaust the rest of this miserable pile of secrets.",
+      "spell": "iiiiiiivvviviiviiiixxxixiixiiixivxvxvixviixviiixixxxxxi"
+    }
+  ],
+  "extra_spells": [
+    {
+      "category": "Relic",
+      "name": "Castlevania Map",
+      "spell": "entityofchaos",
+      "note": "Requires Milky Way Map from Dairy Plant to display"
+    },
+    {
+      "category": "Relic",
+      "name": "Stallion Gate",
+      "spell": "horsedoor",
+      "note": "Opens Gallery & Laboratory + Heart Refresh pickups"
+    },
+    {
+      "category": "Relic",
+      "name": "Scorpion Gate",
+      "spell": "headsortails",
+      "note": "Opens Library & Stairway + Karma Coin pickups"
+    },
+    {
+      "category": "Relic",
+      "name": "Capra Gate",
+      "spell": "walkintothemirror",
+      "note": "Opens Outer Walls & Clock Tower + Mirror of Truth"
+    },
+    {
+      "category": "Relic",
+      "name": "King's Gate",
+      "spell": "kingoftheflies",
+      "note": "Opens Throne Room + Neutron Bomb pickups"
+    },
+    {
+      "category": "Relic",
+      "name": "Serpent Gate",
+      "spell": "pieceoftime",
+      "note": "Opens Ice Cave/Catacombs + spawns 4 Clockwork weapons"
+    },
+    {
+      "category": "Relic",
+      "name": "Beast Gate",
+      "spell": "beastlybowels",
+      "note": "Opens Beelzebub room + Catacombs warp gate"
+    },
+    {
+      "category": "Relic",
+      "name": "Black Disk",
+      "spell": "disobeyalucard",
+      "note": "Reveals 20 hidden characters + opens Sewers"
+    },
+    {
+      "category": "Relic",
+      "name": "Wood Carving Score",
+      "spell": "readerspartita",
+      "note": "Summons Master Librarian merchant in every stage"
+    },
+    {
+      "category": "Relic",
+      "name": "Pile of Secrets",
+      "spell": "isthiswhatamanis",
+      "note": "Reveals 50 Ode to Castlevania secret hints + extra Boss Traps"
+    },
+    {
+      "category": "Relic",
+      "name": "Ebony and Crimson Stones",
+      "spell": "becomeanvampiyre",
+      "note": "Enables 4 Megalo morphs and 4 Megalo secret hints"
+    },
+    {
+      "category": "Weapon Family",
+      "name": "Morning Star (all 8 Whips)",
+      "spell": "candlebane",
+      "note": "Unlocks all 8 whip lines + Morning Star selector"
+    },
+    {
+      "category": "Weapon Family",
+      "name": "Coat of Arms (8 tools)",
+      "spell": "kitchensink",
+      "note": "Unlocks Curved Knife through Wine Glass + Coat of Arms"
+    },
+    {
+      "category": "Weapon Family",
+      "name": "Belnades' Spellbook (8 spells)",
+      "spell": "belnadesbookworm",
+      "note": "Unlocks Raging Fire through Refectio + Spellbook"
+    },
+    {
+      "category": "Weapon Family",
+      "name": "Spectral Sword (8 arms/shields)",
+      "spell": "wordsthatstartwiths",
+      "note": "Unlocks Alucart Sworb through Guardian's Targe + Spectral Sword"
+    },
+    {
+      "category": "Weapon Family",
+      "name": "Ebony Diabologue (8 glyphs)",
+      "spell": "blackrockscroll",
+      "note": "Unlocks Confodere through Centralis Custos + Ebony Diabologue"
+    },
+    {
+      "category": "Weapon Family",
+      "name": "Clockwork Weapons (4 items)",
+      "spell": "greatuseoftime",
+      "note": "Unlocks Endo Gears, Peri Pendulum, Myo Lift, Epi Head"
+    },
+    {
+      "category": "Weapon Family",
+      "name": "Master Librarian's Arsenal (13 weapons)",
+      "spell": "draculasdungeon",
+      "note": "Unlocks Valmanway through Sword Brothers"
+    },
+    {
+      "category": "Character Skin",
+      "name": "Dark Lord Soma Cruz",
+      "spell": "notwhatyouthinkiam",
+      "note": "Gameplay route: complete the Ode to Castlevania Adventure once"
+    }
+  ]
+}

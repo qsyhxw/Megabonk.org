@@ -87,7 +87,7 @@ body.vs-theme{margin:0;background:radial-gradient(900px 420px at 50% -140px,#4a1
 .vs-theme th,.vs-theme td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--rim);vertical-align:top}
 .vs-theme th{background:var(--panel-hi);color:#ffe7ac;font:700 12px/1.4 var(--body);letter-spacing:.06em;text-transform:uppercase}
 .vs-theme tr:last-child td{border-bottom:0}
-@media(max-width:700px){.vs-theme .prose .table-wrap::before{content:"Scroll sideways for all columns →";display:block;padding:.6rem;font-size:.85rem;color:var(--gold-hi);background:var(--stone);position:sticky;left:0}}
+@media(max-width:700px){.vs-theme .prose .table-wrap::before,.vs-theme main>.table-wrap::before{content:"Scroll sideways for all columns →";display:block;padding:.6rem;font-size:.85rem;color:var(--gold-hi);background:var(--stone);position:sticky;left:0}}
 
 /* 联机兼容检查工具 */
 .vs-theme .tool{padding:24px;border:1px solid var(--gold);box-shadow:inset 0 0 0 3px var(--stone),inset 0 0 0 4px var(--rim);background:var(--stone);border-radius:4px;margin:24px 0}
@@ -151,4 +151,19 @@ body.vs-theme{margin:0;background:radial-gradient(900px 420px at 50% -140px,#4a1
  .vs-theme .play-rec-grid{grid-template-columns:1fr}
  .vs-theme .site-footer{padding-top:28px}.vs-theme footer.site-footer .footer-grid{gap:22px 18px}.vs-theme .site-footer .footer-col a{padding:7px 0}
 }
+/* Ode to Castlevania 交互筛选与一键复制（零横向溢出，390px 友好） */
+.vs-theme .otc-toolbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;align-items:end;padding:16px;margin:18px 0 12px;background:var(--stone);border:1px solid var(--rim);border-top:3px solid var(--gold);border-radius:4px}
+.vs-theme .otc-toolbar .filter-field{min-width:0}
+.vs-theme .otc-toolbar label{display:block;font:700 12px/1.4 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.vs-theme .otc-toolbar input[type=search],.vs-theme .otc-toolbar select{display:block;width:100%;min-width:0;max-width:100%;min-height:44px;padding:10px 12px;margin:0;background:var(--panel);color:var(--text);border:1px solid var(--gold);border-radius:3px;font:15px/1.3 var(--body)}
+.vs-theme .otc-toolbar input[type=search]:focus,.vs-theme .otc-toolbar select:focus{border-color:var(--gold);outline:2px solid #9fb2ff;outline-offset:2px}
+.vs-theme .otc-toolbar .filter-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;grid-column:1/-1;flex-wrap:wrap;padding-top:4px}
+.vs-theme .otc-toolbar .filter-count{margin:0;font-size:13px;color:var(--dim)}
+.vs-theme .otc-toolbar .otc-reset{margin:0;padding:8px 14px;min-height:44px;background:transparent;color:var(--gold-hi);border:1px solid var(--gold);font-size:13px}
+.vs-theme code.spell-code{display:inline-block;padding:2px 7px;background:#120b16;border:1px solid var(--rim);border-radius:3px;color:#ffd979;font:600 13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;white-space:normal;max-width:26ch}
+.vs-theme button.copy-btn{margin:0;padding:6px 12px;min-height:44px;min-width:74px;font-size:13px;background:var(--panel-hi);color:var(--gold-hi);border:1px solid var(--gold)}
+.vs-theme button.copy-btn:hover{background:var(--gold);color:#1a0d12}
+.vs-theme .badge-114{display:inline-block;margin-left:6px;padding:1px 6px;font:700 10px/1.5 var(--body);letter-spacing:.08em;text-transform:uppercase;background:var(--blood);color:#fff2d6;border-radius:2px;vertical-align:middle}
+.vs-theme .otc-empty td{text-align:center;color:var(--dim);padding:20px}
+@media(max-width:600px){.vs-theme .otc-toolbar{grid-template-columns:1fr;padding:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{scroll-behavior:auto!important}}
