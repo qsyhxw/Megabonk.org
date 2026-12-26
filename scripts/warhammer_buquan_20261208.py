@@ -539,7 +539,7 @@ NEW_PAGES = [
     ('tier-list',
      'Warhammer Survivors Tier List: Best Weapons & Champions',
      'Warhammer Survivors weapon and champion tier list for both 40K and Age of Sigmar: S-tier evolutions, best starter and late-game champions, and traps to avoid.',
-     'tier-list', tier_list_body),
+     'database', tier_list_body),
     ('items',
      'Warhammer Survivors Items & Relics: All Passives & Unlocks',
      'Every Warhammer Survivors passive item and key relic across 40K and Age of Sigmar: stat effects, unlock conditions, Auspex and Arcanoscope locations, and evolutions.',
@@ -575,7 +575,11 @@ def build():
         head = re.sub(r'<body[^>]*>', f'<body data-v321="1" data-format="{fmt}" class="guide-layout wh-theme wh-guide">', head, count=1)
         path = ROOT / 'warhammer-survivors' / slug / 'index.html'
         path.parent.mkdir(parents=True, exist_ok=True)
-        write_html(path, head + '<main id="main" class="wrap">' + body_fn() + '</main>' + footer, encoding='utf8')
+        out_html = head + '<main id="main" class="wrap">' + body_fn() + '</main>' + footer
+        if slug == 'tier-list':
+            path.write_text(out_html, encoding='utf8')
+        else:
+            write_html(path, out_html, encoding='utf8')
 
 
 if __name__ == '__main__':

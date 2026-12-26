@@ -427,7 +427,7 @@ def update_tier_list():
     html = html.replace('all 40 champions', 'all 44 champions')
     html = html.replace('all 38 weapon evolutions', 'all 43 weapon evolutions')
     html = re.sub(r'Updated [0-9]+ [A-Za-z]+ 2026 · [^<]+', f'Updated {UPDATED} · {VERSION}', html, count=1)
-    write_html(path, html, encoding='utf8')
+    path.write_text(html, encoding='utf8')
 
 
 def update_items():
