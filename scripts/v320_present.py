@@ -76,7 +76,7 @@ EVIDENCE_HOSTS = re.compile(
     r"docs\.virustotal\.com|pocketgamer\.com|gamesindustry\.biz|insider-gaming\.com|videogameschronicle\.com|"
     r"gamewith\.jp|game8\.jp|pockettactics\.com|destructoid\.com|mlbbhub\.com|wikitactics\.com|howtofishgame\.wiki|"
     r"planet\.hoyoverse\.com|lootbar\.com|developers\.cloudflare\.com|nvidia\.com|theymes\.com)$")
-EVIDENCE_PATHS = re.compile(r"steamcommunity\.com/(?!sharedfiles|workshop)|"
+EVIDENCE_PATHS = re.compile(r"steamcommunity\.com/(?!sharedfiles|workshop|app/\d+/workshop/?(?:$|\?))|"
                             r"itch\.io/(?:post|t/|devlog|blog)|/devlog/|/news/|/newslist/|/blog/|/game-updates/|/hc/[a-z-]+/articles/|"
                             r"wiki\.[a-z0-9-]+\.com/|"
                             r"store\.steampowered\.com/news|steamcommunity\.com/games/\d+/announcements|"
