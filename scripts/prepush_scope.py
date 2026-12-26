@@ -87,6 +87,7 @@ GAMES = {
     'metro-madness': {'dirs': ['metro-madness/', 'assets/metro-madness/'], 'files': ['data/metro-madness-'], 'scripts': ['build_metro_madness.py']},
     'lexicon-virus': {'dirs': ['lexicon-virus/', 'assets/lexicon-virus/'], 'files': ['data/lexicon-virus-'], 'scripts': ['build_lexicon_virus.py']},
     'azreborn': {'dirs': ['azreborn/', 'assets/azreborn/'], 'files': ['data/azreborn-'], 'scripts': ['build_azreborn.py']},
+    'pokelike': {'dirs': ['pokelike/', 'assets/pokelike/'], 'files': ['data/pokelike-'], 'scripts': ['build_pokelike.py']},
 }
 
 _SCRIPT_RE = re.compile(r'scripts/([A-Za-z0-9_]+\.py)')

@@ -394,6 +394,16 @@ jobs:
           python scripts/register_page.py . azreborn --check
           python scripts/content_gate.py --theme . azreborn
           python scripts/content_gate.py . azreborn/index.html azreborn/tier-list/index.html azreborn/builds/index.html azreborn/unlock-classes/index.html azreborn/items-and-sets/index.html azreborn/zones-and-bosses/index.html azreborn/download-mods-and-saves/index.html
+      - name: Rebuild Pokelike guides
+        id: s29_pokelike
+        if: always()
+        run: |
+          python scripts/build_pokelike.py --self-test
+          python scripts/build_pokelike.py
+          git diff --ignore-cr-at-eol --exit-code -- pokelike/ data/pokelike-data.json data/pokelike-pages.json data/game-sections.json data/games-index-groups.json games/index.html data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . pokelike --check
+          python scripts/content_gate.py --theme . pokelike
+          python scripts/content_gate.py . pokelike/index.html pokelike/traits/index.html pokelike/mega-evolutions/index.html pokelike/items-relics/index.html pokelike/regions-battle-tower/index.html pokelike/es/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()

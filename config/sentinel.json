@@ -1394,6 +1394,27 @@
         "data/azreborn-pages.json",
         "scripts/build_azreborn.py"
       ]
+    },
+    {
+      "id": "pokelike-client",
+      "name": "Pokelike official web client bundle hash (pokelike.xyz)",
+      "type": "page_hash",
+      "url": "https://pokelike.xyz/",
+      "extract": "(js/bundle\\.[a-f0-9]+\\.js)",
+      "min_chars": 15,
+      "note": "Notify only (PKLK-S1, DETECT_ONLY). Tracks the hashed client bundle filename (js/bundle.<hash>.js) referenced by https://pokelike.xyz/ with zero volatile counters. Pokelike updates most Fridays (~weekly); when the bundle hash changes, inspect PATCH_NOTES and update data/pokelike-data.json before rebuilding /pokelike/. Never auto-edits pages.",
+      "affected": [
+        "/pokelike/ (hub version badge, patch highlights & FAQ)",
+        "/pokelike/traits/ (18 Traits, Tier 1-12 breakpoints & tier list)",
+        "/pokelike/mega-evolutions/ (48 Mega Evolutions, abilities & stones)",
+        "/pokelike/items-relics/ (207 Relics, 38 Held Items & 4 Usables)",
+        "/pokelike/regions-battle-tower/ (6 Story regions, Battle Tower & Challenges)",
+        "/pokelike/es/ (Spanish guide & localized I18N.es data)",
+        "/pokelike/about/",
+        "data/pokelike-data.json",
+        "data/pokelike-pages.json",
+        "scripts/build_pokelike.py"
+      ]
     }
   ]
 }
