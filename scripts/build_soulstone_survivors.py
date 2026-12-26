@@ -225,7 +225,7 @@ def build():
         if home_entry.get('questions') != FAQ_QUESTIONS or home_entry.get('reviewed_candidates') != FAQ_QUESTIONS:
             home_entry['questions'] = list(FAQ_QUESTIONS)
             home_entry['reviewed_candidates'] = list(FAQ_QUESTIONS)
-            home_entry['faq_review'] = 'Updated 2026-12-26: 9 visible hub FAQs synced with Soulstone Survivors 1.0+ guides.'
+            home_entry['faq_review'] = 'Updated 2026-12-27: 9 visible hub FAQs synced with Soulstone Survivors 1.0+ guides.'
             changed_gseo = True
         coop_entry = gseo.setdefault('pages', {}).setdefault('soulstone-survivors/co-op/index.html', {})
         if coop_entry.get('questions') != COOP_FAQS or coop_entry.get('reviewed_candidates') != COOP_REVIEWED:
@@ -314,8 +314,8 @@ def build():
         if home_entry.get('questions') != FAQ_QUESTIONS:
             home_entry['questions'] = list(FAQ_QUESTIONS)
             home_entry['reviewed_candidates'] = list(FAQ_QUESTIONS)
-            home_entry['faq_review'] = 'Updated 2026-12-26: 9 visible hub FAQs synced with Soulstone Survivors 1.0+ guides.'
-            gseo_path.write_text((json.dumps(gseo, ensure_ascii=False, indent=2) + '\n').replace('\n', eol), encoding='utf-8', newline='')
+            home_entry['faq_review'] = 'Updated 2026-12-27: 9 visible hub FAQs synced with Soulstone Survivors 1.0+ guides.'
+            gseo_path.write_bytes((json.dumps(gseo, ensure_ascii=False, indent=2) + '\n').replace('\n', eol).encode('utf-8'))
 
     # 7. Run game_seo edit so FAQ/Breadcrumb order is deterministic
     from game_seo import edit as edit_seo

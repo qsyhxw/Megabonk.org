@@ -248,9 +248,17 @@ PAGES = [
                 'Launch once and confirm the expected Co-op tab or HUD appears before adding any second plugin.',
             ])),
             ('rollback', 'Clean Rollback Without Breaking Saves', para('Keep a copy of your clean game directory list before extracting any archive. If a game patch breaks a plugin, remove the loader DLLs (such as winhttp.dll) and plugin folder, then verify game files in Steam to restore a vanilla installation cleanly.')),
-            ('trainers', 'Trainers & Save Editors', para('Standalone trainers modify game memory outside BepInEx/MelonLoader and break frequently after patches. Always back up your local save files before testing any external memory tool, and stick to version-matched plugins when playing co-op.')),
+            ('trainers', 'Cheat Codes, Trainers &amp; Save Editors', para('<strong>Soulstone Survivors has no in-game redeem codes, promo gift codes, built-in cheat codes, developer console commands, or shareable build codes.</strong> Every character, weapon, and rune unlocks through gameplay milestones and the Skill Tree:') + table(
+                ['What Players Search', 'In Vanilla 1.0+?', 'Where to Go Instead'],
+                [
+                    ['In-game redeem / promo / gift codes', 'No', f'Skip sites advertising free currency codes. Unlock all 23 Void Hunters and 83 runes in-game with the <a href="{P}characters/">Characters &amp; Unlocks table</a> and <a href="{P}runes/">Runes guide</a>.'],
+                    ['Built-in cheat codes, console, or build codes', 'No', f'There is no secret spell menu or loadout import code. Copy tested setups from the <a href="{P}builds/">1.0+ Builds guide</a>.'],
+                    ['Co-op lobby code (Copy code)', 'Windows fan mod only', f'Only gskolber’s online plugin adds a <strong>Copy code</strong> invite button on the Co-op tab; see <a href="{P}co-op/#online">Online Co-op Setup (v1.12.0)</a>.'],
+                    ['Steam / PS5 / Xbox product code (CD key)', 'Store purchase key only', 'Activates the paid game copy on your store account and does not grant bonus Soulstones or in-game unlocks.'],
+                ]
+            ) + para('Standalone PC trainers and memory editors (such as WeMod, PLITCH, or Cheat Engine tables) run outside BepInEx/MelonLoader and break frequently after patches. Always back up your local save files before testing any external memory tool, and stick to version-matched plugins when playing co-op.')),
         ],
-        updated_label='23 December 2026',
+        updated_label='27 December 2026',
     ),
     dict(
         slug='ru/builds',

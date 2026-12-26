@@ -17,9 +17,10 @@ CARD_NAMES = {
     'mods': 'Mods',
     'ru/builds': 'Билды на русском',
 }
-HOME_DATE = '26 December 2026'
-CHECKED = '26 December 2026'
+HOME_DATE = '27 December 2026'
+CHECKED = '27 December 2026'
 UPDATES = [
+    ('27 Dec 2026', 'Added a four-way code disambiguation guide confirming no in-game redeem, cheat, or build codes (separate from store activation keys and the PC Co-op Copy code button).', 'mods/#trainers', 'Codes & trainers status'),
     ('26 Dec 2026', 'Added 1.0 Tutorial Boss guide (Corrupted Arcane Weaver scripted prologue), 5-wave boss Major Soulstone colour order with Bumble secret skill unlocks, and crossplay/couch co-op notes.', 'bumble-crystal-order/', 'Boss colour order & Bumble'),
     ('24 Dec 2026', 'Official 2027 Roadmap announced: Early 2027 QoL & balance update plus Nintendo Switch 2 release, mid-2027 DLC (new character, mode & free progression overhaul), and official co-op multiplayer in H2 2027.', 'co-op/', 'Co-op & roadmap status'),
     ('22 Dec 2026', 'Soulstone Coop 1.12.0 adds online Mastery (Unholy Cathedral) & Crusade (Titan Hunt), in-game co-op settings, shared debuffs/Team XP, pause-on-upgrade, and 45 s reconnect.', 'co-op/', 'Co-op 1.12.0 setup'),
@@ -65,7 +66,7 @@ FAQ = [
     ('Does Soulstone Survivors have multiplayer or co-op?', 'The current release is single-player, though Game Smithing announced on 24 December 2026 that official co-op multiplayer support is planned for the second half of 2027. Until then, Windows PC players can use fan mods for online (gskolber Soulstone Coop 1.12.0, supporting Survivors, Mastery, and Crusade) or same-PC local (robertojun22) co-op.', 'co-op/', 'Co-op & 2027 roadmap'),
     ('What is the boss color order for Bumble on Frozen Wastelands?', 'Kill one Lord of the Void per wave inside its matching Winter Sigil in Red (Corrupted) → Blue (Vile) → Yellow (Wicked) → Green (Hateful) → Purple (Rogue) order, then take the green Christmas Portal below Red to fight Bumble and unlock Surprise Gift, Summon Helper Elves, and Avalanche.', 'bumble-crystal-order/', 'Boss colour order & Bumble'),
     ('Can you beat the tutorial boss in Soulstone Survivors?', 'No. The 1.0 prologue fight against the Corrupted Arcane Weaver is a scripted defeat that unlocks the main hub and Void Fields; prologue skills do not carry over and there is no hidden achievement for surviving.', 'beginners-guide/#tutorial-boss', 'Tutorial boss & beginner guide'),
-    ('Are there any Soulstone Survivors redeem codes?', 'No. Soulstone Survivors does not have an in-game promo or redeem code system; all characters, weapons, and runes unlock through gameplay milestones and the Skill Tree.', 'characters/', 'Character unlock table'),
+    ('Are there any Soulstone Survivors redeem or cheat codes?', 'No. Soulstone Survivors is a paid game with no in-game promo or redeem codes, built-in cheat codes, console commands, or shareable build codes — all 23 characters, weapons, and 83 runes unlock through gameplay and the Skill Tree. The only real codes are store purchase keys (Steam, PS5, or Xbox) and the Copy code lobby button inside the PC online co-op mod.', 'mods/#trainers', 'Codes, trainers & unlocks'),
     ('Is Soulstone Survivors on PS5, Xbox, or Nintendo Switch?', 'Steam lists Windows, macOS, and Linux, and the official website links PS5 and Xbox Series versions. On 24 December 2026, Game Smithing confirmed a Nintendo Switch 2 version is planned for Early 2027.', 'beginners-guide/', 'Beginner guide'),
 ]
 FAQ_QUESTIONS = [q for q, _, _, _ in FAQ]
