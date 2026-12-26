@@ -474,9 +474,9 @@ def render_html(catalog: dict, presets_data: dict, css_v: str, js_v: str) -> str
           <strong>Item Tier List ({i_n})</strong>
           <span>Run-defining picks, build synergies, and legendary item priorities.</span>
         </a>
-        <a class="tlm-related-card" href="/guides/builds/">
-          <strong>Best Megabonk Builds</strong>
-          <span>Turn your S-tier character, weapon, and tome picks into a complete run plan.</span>
+        <a class="tlm-related-card" href="/guides/builds/builder/">
+          <strong>Megabonk Build Planner</strong>
+          <span>Assemble {c_n} characters, {w_n} weapons, {t_n} tomes, and {i_n} items into a shareable loadout.</span>
         </a>
       </div>
     </section>
