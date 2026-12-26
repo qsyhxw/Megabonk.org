@@ -406,6 +406,16 @@ jobs:
           python scripts/register_page.py . pokelike --check
           python scripts/content_gate.py --theme . pokelike
           python scripts/content_gate.py . pokelike/index.html pokelike/traits/index.html pokelike/mega-evolutions/index.html pokelike/items-relics/index.html pokelike/regions-battle-tower/index.html pokelike/es/index.html
+      - name: Rebuild Monster Games Like Pokémon guides
+        id: s29_mglp
+        if: always()
+        run: |
+          python scripts/build_monster_games_like_pokemon.py --self-test
+          python scripts/build_monster_games_like_pokemon.py
+          git diff --ignore-cr-at-eol --exit-code -- monster-games-like-pokemon/ data/monster-games-like-pokemon-data.json data/monster-games-like-pokemon-pages.json data/game-sections.json data/games-index-groups.json games/index.html data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . monster-games-like-pokemon --check
+          python scripts/content_gate.py --theme . monster-games-like-pokemon
+          python scripts/content_gate.py . monster-games-like-pokemon/index.html monster-games-like-pokemon/pc-steam/index.html monster-games-like-pokemon/nintendo-switch-consoles/index.html monster-games-like-pokemon/free-browser/index.html monster-games-like-pokemon/multiplayer-coop/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()

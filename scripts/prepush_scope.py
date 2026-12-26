@@ -88,6 +88,7 @@ GAMES = {
     'lexicon-virus': {'dirs': ['lexicon-virus/', 'assets/lexicon-virus/'], 'files': ['data/lexicon-virus-'], 'scripts': ['build_lexicon_virus.py']},
     'azreborn': {'dirs': ['azreborn/', 'assets/azreborn/'], 'files': ['data/azreborn-'], 'scripts': ['build_azreborn.py']},
     'pokelike': {'dirs': ['pokelike/', 'assets/pokelike/'], 'files': ['data/pokelike-'], 'scripts': ['build_pokelike.py']},
+    'monster-games-like-pokemon': {'dirs': ['monster-games-like-pokemon/', 'assets/monster-games-like-pokemon/'], 'files': ['data/monster-games-like-pokemon-'], 'scripts': ['build_monster_games_like_pokemon.py']},
 }
 
 _SCRIPT_RE = re.compile(r'scripts/([A-Za-z0-9_]+\.py)')
