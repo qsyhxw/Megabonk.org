@@ -129,6 +129,7 @@ def compute_metrics(data: dict) -> dict:
     sw2 = [g for g in games if g["consoles"]["switch2"]]
     ps5 = [g for g in games if g["consoles"]["ps5"]]
     xbox = [g for g in games if g["consoles"]["xbox"]]
+    console_any = [g for g in games if any((g["consoles"]["switch"], g["consoles"]["switch2"], g["consoles"]["ps5"], g["consoles"]["xbox"]))]
     coop_any = [g for g in games if g["coop_mode"] in ("coop-campaign", "open-world-coop", "coop-dungeons", "local-coop")]
     coop_online = [g for g in games if g["steam_online_coop"]]
     pvp_only = [g for g in games if g["coop_mode"] == "pvp-only"]
@@ -146,6 +147,7 @@ def compute_metrics(data: dict) -> dict:
         "n_deck_playable": len(deck_play),
         "n_switch": len(sw1),
         "n_switch2": len(sw2),
+        "n_console_any": len(console_any),
         "n_ps5": len(ps5),
         "n_xbox": len(xbox),
         "n_coop": len(coop_any),
@@ -355,15 +357,15 @@ def build_hub(data: dict, m: dict) -> str:
         ),
         (
             "Which monster games like Pokémon are truly free to play?",
-            f"On Steam, {m['n_free_steam']} tracked titles are free-to-play ({free_list_str}), while {m['n_demos']} paid games offer official Steam free demos. For instant browser play with zero downloads, our Free & Browser catalog links {m['n_browser']} verified browser Pokémon-style games hosted on Megabonk.org.",
+            f"On Steam, {m['n_free_steam']} tracked titles are free-to-play ({free_list_str}), while {m['n_demos']} paid games offer official Steam free demos. For instant browser play with zero downloads, our Free & Browser catalog links {m['n_browser']} dedicated Megabonk.org guides pointing to each browser game's official host or verified play page.",
         ),
         (
             "Are Palworld or Monster Hunter Stories 3 on the original Nintendo Switch?",
             "No. Palworld 1.0 runs on PC, PS5, and Xbox with no Nintendo Switch or Switch 2 release, and Monster Hunter Stories 3: Twisted Reflection launches on Nintendo Switch 2, PC, PS5, and Xbox Series X|S rather than Switch 1. Original Switch owners can play Monster Hunter Stories 2, Coromon, Cassette Beasts, and Digimon Story Time Stranger.",
         ),
         (
-            "Which monster games like Pokémon have real online co-op campaigns?",
-            f"Currently {m['n_coop']} of our {m['n_steam']} tracked Steam titles support true cooperative play, led by Temtem for full 2-player co-op story MMO play, Palworld and Aniimo for open-world online co-op, Temtem: Swarm for 3-player survivor runs, Monster Hunter Stories 2 for co-op dens, and Cassette Beasts for local split-screen.",
+            "Which monster games like Pokémon support co-op multiplayer?",
+            f"Across our {m['n_steam']} tracked Steam titles, {m['n_coop']} support cooperative play across distinct modes: Temtem offers a full 2-player online co-op story campaign; Palworld and Aniimo feature open-world online co-op; Monster Hunter Stories 2, Temtem: Swarm, and Chronomon offer online co-op quests or runs ({m['n_coop_online']} total carry Steam's Online Co-op tag); and Cassette Beasts pairs local split-screen co-op with online Rogue Fusion raid lobbies.",
         ),
         (
             "Where can I find iOS App Store games like Pokémon?",
@@ -386,10 +388,10 @@ def build_hub(data: dict, m: dict) -> str:
         + f'        <a class="mglp-btn-secondary" href="{BASE}nintendo-switch-consoles/">Switch, Switch 2, PS5 &amp; Xbox</a>\n'
         + "      </div>\n"
         + '      <nav class="mglp-quick-jump" aria-label="Quick filters">\n'
-        + f'        <a href="{BASE}pc-steam/?filter=new-2526#catalog">2025-2026 New ({m["n_new_2526"]})</a>\n'
+        + f'        <a href="{BASE}pc-steam/?filter=new-2526#catalog">2025-26 Launches ({m["n_new_2526"]})</a>\n'
         + f'        <a href="{BASE}pc-steam/?filter=deck-verified#catalog">Deck Verified ({m["n_deck_verified"]})</a>\n'
         + f'        <a href="{BASE}free-browser/">Free &amp; Browser ({m["n_free_steam"] + m["n_browser"]})</a>\n'
-        + f'        <a href="{BASE}multiplayer-coop/?filter=coop-online#catalog">Online Co-op ({m["n_coop_online"]})</a>\n'
+        + f'        <a href="{BASE}multiplayer-coop/?filter=coop-online#catalog">Steam Online Co-op ({m["n_coop_online"]})</a>\n'
         + "      </nav>\n"
         + "    </div>\n"
         + f'    <div class="mglp-flagship-deck" data-hub-entries aria-label="Flagship monster games like Pokémon">{"".join(deck_cards)}</div>\n'
@@ -398,7 +400,7 @@ def build_hub(data: dict, m: dict) -> str:
         + '<div class="mglp-wrap">\n'
         + '  <div class="mglp-stat-strip" aria-label="Database coverage">\n'
         + f'    <div class="mglp-stat-box"><strong>{m["n_steam"]} Steam RPGs</strong><span>Live US prices, reviews &amp; Deck tiers</span></div>\n'
-        + f'    <div class="mglp-stat-box"><strong>{m["n_switch2"]} Switch / S2</strong><span>{m["n_switch"]} on Switch 1 · {m["n_ps5"]} PS5 · {m["n_xbox"]} Xbox</span></div>\n'
+        + f'    <div class="mglp-stat-box"><strong>{m["n_console_any"]} Console RPGs</strong><span>{m["n_switch"]} Switch 1 · {m["n_switch2"]} Switch 2 · {m["n_ps5"]} PS5 · {m["n_xbox"]} Xbox</span></div>\n'
         + f'    <div class="mglp-stat-box"><strong>{m["n_demos"]} Free Demos</strong><span>Plus {m["n_free_steam"]} Steam F2P &amp; {m["n_browser"]} browser games</span></div>\n'
         + f'    <div class="mglp-stat-box"><strong>{m["n_coop"]} Co-op Picks</strong><span>Separated from {m["n_pvp_only"]} PvP-only titles</span></div>\n'
         + "  </div>\n"
@@ -417,7 +419,7 @@ def build_hub(data: dict, m: dict) -> str:
         + f'        <a class="mglp-route-row" href="{BASE}nintendo-switch-consoles/">\n'
         + f'          <img src="/assets/{GAME}/icons/coromon.webp" width="108" height="51" loading="lazy" alt="">\n'
         + '          <div class="mglp-route-row-text">\n'
-        + f'            <h3>Nintendo Switch, Switch 2, PS5 &amp; Xbox Matrix ({m["n_switch2"]} Console Picks)</h3>\n'
+        + f'            <h3>Nintendo Switch, Switch 2, PS5 &amp; Xbox Matrix ({m["n_console_any"]} Console Games)</h3>\n'
         + f'            <p>Exact console availability plus {m["n_console_traps"]} platform trap alerts (Palworld skipping Switch, MHS3 targeting Switch 2).</p>\n'
         + "          </div>\n"
         + "        </a>\n"
@@ -458,7 +460,7 @@ def build_hub(data: dict, m: dict) -> str:
         + "    <h2>Quick Cross-Platform Top Picks</h2>\n"
         + '    <div class="table-wrap" role="region" aria-label="Cross-platform top picks comparison" tabindex="0">\n'
         + '      <table class="atlas-table">\n'
-        + "        <thead><tr><th>Game &amp; Style</th><th>Platforms</th><th>US Base Price</th><th>Steam Reviews &amp; Deck</th><th>Best For</th></tr></thead>\n"
+        + "        <thead><tr><th>Game &amp; Style</th><th>Platforms</th><th>US Base Price</th><th>Steam Reviews (26 Dec EN) &amp; Deck</th><th>Best For</th></tr></thead>\n"
         + f'        <tbody>{"".join(preview_rows)}</tbody>\n'
         + "      </table>\n"
         + "    </div>\n"
@@ -540,7 +542,7 @@ def build_pc_steam(data: dict, m: dict) -> str:
         ),
         (
             "What are the best new monster-taming games released in 2025 and 2026?",
-            f"All {m['n_new_2526']} recent 2025-2026 releases are tagged in the table above — click the 2025-2026 New filter chip to compare Monster Hunter Stories 3, Digimon Story Time Stranger, Palworld 1.0, Aniimo, Aethermancer, LumenTale, EvoCreo 2, Monster Crown: Sin Eater, and Yaoling side by side.",
+            f"All {m['n_new_2526']} Steam 2025-2026 release milestones (including 1.0 launches like Palworld 1.0 and Yaoling plus Early Access debuts like Aethermancer and Chronomon) are filterable above alongside Monster Hunter Stories 3, Digimon Story Time Stranger, Aniimo, LumenTale, EvoCreo 2, and Monster Crown: Sin Eater.",
         ),
     ]
 
@@ -573,7 +575,7 @@ def build_pc_steam(data: dict, m: dict) -> str:
         + "    </div>\n"
         + '    <div class="filter-chips" role="group" aria-label="Filter Steam catalog">\n'
         + f'      <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All ({m["n_steam"]})</button>\n'
-        + f'      <button type="button" class="filter-chip" data-filter="new-2526" aria-pressed="false">2025-2026 New ({m["n_new_2526"]})</button>\n'
+        + f'      <button type="button" class="filter-chip" data-filter="new-2526" aria-pressed="false">2025-26 Steam Releases ({m["n_new_2526"]})</button>\n'
         + f'      <button type="button" class="filter-chip" data-filter="deck-verified" aria-pressed="false">Deck Verified ({m["n_deck_verified"]})</button>\n'
         + f'      <button type="button" class="filter-chip" data-filter="has-demo" aria-pressed="false">Free Demo ({m["n_demos"]})</button>\n'
         + f'      <button type="button" class="filter-chip" data-filter="under-20" aria-pressed="false">Free or Under $20 ({m["n_under_20"] + m["n_free_steam"]})</button>\n'
@@ -586,7 +588,7 @@ def build_pc_steam(data: dict, m: dict) -> str:
         + "  </div>\n"
         + '  <div class="table-wrap" role="region" aria-label="PC and Steam monster games table" tabindex="0">\n'
         + '    <table class="atlas-table">\n'
-        + "      <thead><tr><th>Game &amp; Release</th><th>US Base Price &amp; OS</th><th>Steam Reviews</th><th>Steam Deck</th><th>Why Play It</th></tr></thead>\n"
+        + "      <thead><tr><th>Game &amp; Release</th><th>US Base Price &amp; OS</th><th>Steam Reviews (26 Dec EN)</th><th>Steam Deck</th><th>Why Play It</th></tr></thead>\n"
         + f'      <tbody>{"".join(rows)}<tr class="empty-row" hidden><td colspan="5">No games match your current search or filter. Click Reset to view all {m["n_steam"]} Steam entries.</td></tr></tbody>\n'
         + "    </table>\n"
         + "  </div>\n"
@@ -623,10 +625,10 @@ def build_pc_steam(data: dict, m: dict) -> str:
 
 def build_consoles(data: dict, m: dict) -> str:
     upd = data["meta"]["updated_human"]
-    title = f"Switch, Switch 2, PS5 & Xbox Monster Games ({m['n_switch2']} Picks)"
+    title = f"Switch, Switch 2, PS5 & Xbox Monster Games ({m['n_console_any']} Picks)"
     desc = (
-        f"Verified console matrix for {m['n_steam']} monster games: {m['n_switch']} on Switch 1, "
-        f"{m['n_switch2']} on Switch 2, {m['n_ps5']} on PS5, {m['n_xbox']} on Xbox, plus {m['n_console_traps']} trap alerts."
+        f"Verified console matrix for {m['n_steam']} monster games ({m['n_console_any']} on consoles): {m['n_switch']} Switch 1, "
+        f"{m['n_switch2']} Switch 2, {m['n_ps5']} PS5, {m['n_xbox']} Xbox, plus {m['n_console_traps']} trap alerts."
     )
     rows = []
     for g in sorted(data["games"], key=lambda x: (-(int(x["consoles"]["switch2"]) + int(x["consoles"]["ps5"]) + int(x["consoles"]["xbox"])), -(x["review_pct"] or 0), x["name"])):
@@ -672,15 +674,15 @@ def build_consoles(data: dict, m: dict) -> str:
         ),
         (
             "Which new monster-taming games target Nintendo Switch 2?",
-            f"Nintendo Switch 2 runs all {m['n_switch']} Switch 1 catalog entries plus native Switch 2 showcase Monster Hunter Stories 3: Twisted Reflection (Mar 2026) and Digimon Story Time Stranger, giving {m['n_switch2']} total playable titles in this matrix.",
+            f"Nintendo Switch 2 runs all {m['n_switch']} Switch 1 catalog entries (including Digimon Story Time Stranger, which ships dedicated Switch 1 and Switch 2 editions counted once) plus Switch 2-only console entry Monster Hunter Stories 3: Twisted Reflection (Mar 2026), totaling {m['n_switch2']} playable Switch 2 titles.",
         ),
         (
             "What are the best monster-catching games on PS5 and Xbox Series X|S?",
-            f"PS5 and Xbox both host {m['n_ps5']} and {m['n_xbox']} verified entries respectively, including Palworld, Aniimo (Free-to-Play), Monster Hunter Stories 2 & 3, Digimon Story Time Stranger, Shin Megami Tensei V: Vengeance, Temtem, Monster Sanctuary, and Monster Crown: Sin Eater. Cassette Beasts and Ooblets also run on Xbox (skipping PS5).",
+            f"PS5 hosts {m['n_ps5']} verified entries and Xbox hosts {m['n_xbox']}, led by Palworld, Aniimo (Free-to-Play), Monster Hunter Stories 2 & 3, Digimon Story Time Stranger, Shin Megami Tensei V: Vengeance, Temtem, Monster Sanctuary, Nexomon: Extinction, and Monster Crown: Sin Eater. Cassette Beasts and Ooblets also run on Xbox (skipping PS5), while Digimon Story Cyber Sleuth: Complete Edition is Switch/PC only.",
         ),
         (
             "Is Temtem: Swarm available on Nintendo Switch yet?",
-            "As of December 26, 2026, Temtem: Swarm is out on PC (Steam) and PlayStation 5, while its Nintendo Switch release is officially scheduled for January 21, 2027 with day-one cross-platform co-op.",
+            "As of December 26, 2026, Temtem: Swarm is out on PC (Steam) and PlayStation 5, while its Nintendo Switch release is scheduled for January 21, 2027 (Crema has confirmed Switch cross-platform co-op support).",
         ),
     ]
 
@@ -692,9 +694,9 @@ def build_consoles(data: dict, m: dict) -> str:
         + f'  <h1>Monster Games Like Pokémon on Switch, Switch 2, PS5 &amp; Xbox</h1>\n'
         + f'  <p class="meta-line">Megabonk.org · Updated {upd} · Verified Console &amp; Publisher Matrix</p>\n'
         + '  <div class="answer-box"><p>'
-        + f'Out of {m["n_steam"]} major monster-taming titles, <strong>{m["n_switch"]} run on Nintendo Switch 1</strong>, '
-        + f'<strong>{m["n_switch2"]} run on Switch 2</strong> (adding Monster Hunter Stories 3), <strong>{m["n_ps5"]} run on PS5</strong>, '
-        + f'and <strong>{m["n_xbox"]} run on Xbox</strong>. Use the hardware chips below to avoid PC-only or single-console traps.'
+        + f'Out of {m["n_steam"]} major monster-taming titles, <strong>{m["n_console_any"]} ship on consoles</strong>: '
+        + f'<strong>{m["n_switch"]} on Nintendo Switch 1</strong>, <strong>{m["n_switch2"]} on Switch 2</strong> (adding Monster Hunter Stories 3), '
+        + f'<strong>{m["n_ps5"]} on PS5</strong>, and <strong>{m["n_xbox"]} on Xbox</strong>. Use the hardware chips below to avoid PC-only or single-console traps.'
         + "</p></div>\n"
         + "</div>\n"
         + '<section class="atlas-section" id="catalog" data-atlas-catalog data-noun="tracked cross-platform games">\n'
@@ -855,7 +857,7 @@ def build_free_browser(data: dict, m: dict) -> str:
         + "  </div>\n"
         + '  <div class="table-wrap" role="region" aria-label="Steam F2P and official demo table" tabindex="0">\n'
         + '    <table class="atlas-table">\n'
-        + "      <thead><tr><th>Game</th><th>Access Tier</th><th>Steam Reviews &amp; Deck</th><th>What You Get</th></tr></thead>\n"
+        + "      <thead><tr><th>Game</th><th>Access Tier</th><th>Steam Reviews (26 Dec EN) &amp; Deck</th><th>What You Get</th></tr></thead>\n"
         + f'      <tbody>{"".join(steam_rows)}<tr class="empty-row" hidden><td colspan="4">No free or demo entries match your filter. Click Reset to view all {m["n_free_demo"]} entries.</td></tr></tbody>\n'
         + "    </table>\n"
         + "  </div>\n"
@@ -995,8 +997,8 @@ def build_multiplayer(data: dict, m: dict) -> str:
         + '    <div class="filter-chips" role="group" aria-label="Filter multiplayer mode">\n'
         + f'      <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All ({m["n_steam"]})</button>\n'
         + f'      <button type="button" class="filter-chip" data-filter="coop-any" aria-pressed="false">Any Co-op ({m["n_coop"]})</button>\n'
-        + f'      <button type="button" class="filter-chip" data-filter="coop-online" aria-pressed="false">Online Co-op ({m["n_coop_online"]})</button>\n'
-        + '      <button type="button" class="filter-chip" data-filter="local-coop" aria-pressed="false">Local Split-Screen (1)</button>\n'
+        + f'      <button type="button" class="filter-chip" data-filter="coop-online" aria-pressed="false">Steam Online Co-op Tag ({m["n_coop_online"]})</button>\n'
+        + '      <button type="button" class="filter-chip" data-filter="local-coop" aria-pressed="false">Local Split-Screen + Online Lobbies (1)</button>\n'
         + '      <button type="button" class="filter-chip" data-filter="crossplay" aria-pressed="false">Cross-Play Tagged</button>\n'
         + f'      <button type="button" class="filter-chip" data-filter="pvp-only" aria-pressed="false">PvP Only ({m["n_pvp_only"]})</button>\n'
         + '      <button type="button" class="filter-chip" data-filter="solo-only" aria-pressed="false">Single-Player Only</button>\n'
@@ -1205,7 +1207,7 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
                     "sections": [],
                     "links": [
                         {"label": f"PC & Steam Monster Games ({m['n_steam']} Games)", "href": f"{BASE}pc-steam/"},
-                        {"label": f"Switch, Switch 2, PS5 & Xbox ({m['n_switch2']} Picks)", "href": f"{BASE}nintendo-switch-consoles/"},
+                        {"label": f"Switch, Switch 2, PS5 & Xbox ({m['n_console_any']} Games)", "href": f"{BASE}nintendo-switch-consoles/"},
                         {"label": f"Free & Browser Picks ({m['n_free_steam'] + m['n_browser']} Free + {m['n_demos']} Demos)", "href": f"{BASE}free-browser/"},
                         {"label": f"Multiplayer & Co-op Matrix ({m['n_coop']} Co-op)", "href": f"{BASE}multiplayer-coop/"},
                     ],
@@ -1244,7 +1246,7 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
             },
             {
                 "slug": "nintendo-switch-consoles",
-                "title": f"Monster Games Like Pokémon on Switch, Switch 2, PS5 & Xbox ({m['n_switch2']} Picks)",
+                "title": f"Switch, Switch 2, PS5 & Xbox Monster Games ({m['n_console_any']} Picks)",
                 "section": "consoles",
                 "footer": True,
                 "updated": upd,
@@ -1279,10 +1281,10 @@ def build_discovery_card(data: dict, m: dict) -> dict:
         "name": "Monster Games Like Pokémon",
         "url": BASE,
         "image": f"/assets/game-discovery/{GAME}",
-        "alt": "Cassette Beasts 2v2 turn-based monster battle with cassette tape fusion controls",
+        "alt": "Cassette Beasts 2v2 turn-based battle showing transformed monster companions and the cassette recorder command deck",
         "summary": (
-            f"2026 cross-platform database: {m['n_steam']} Steam & console monster tamers, "
-            f"{m['n_switch2']} Switch/Switch 2 picks, {m['n_demos']} free demos, {m['n_coop']} co-op titles & {m['n_browser']} browser games."
+            f"2026 cross-platform database: {m['n_steam']} Steam & console monster tamers ({m['n_console_any']} on consoles, "
+            f"{m['n_switch2']} Switch/Switch 2), {m['n_demos']} free demos, {m['n_coop']} co-op titles & {m['n_browser']} browser guides."
         ),
         "credit": "Official Steam imagery © respective developers and publishers.",
         "action": f"{m['n_steam']}-game atlas",
@@ -1426,14 +1428,19 @@ def sync_shared_registries(rendered, data: dict, m: dict):
     gs_new = sync_in_place_list(gs, lambda x: x.get("id") == GAME, [card])
     write_with_eol(gs_path, json.dumps(gs_new, indent=2, ensure_ascii=False) + "\n", gs_eol)
 
-    # 6. data/games-index-groups.json
+    # 6. data/games-index-groups.json (keep before pokelike so build_pokelike.py tail-append never drifts order)
     grp_path = ROOT / "data/games-index-groups.json"
     grp_text, grp_eol = read_with_eol(grp_path)
     grp = json.loads(grp_text)
     for g_obj in grp.get("groups", []):
         if g_obj.get("id") == "pokemon":
-            ids = g_obj.get("ids", [])
-            if GAME not in ids:
+            ids = [x for x in g_obj.get("ids", []) if x != GAME]
+            if "ios-games-like-pokemon" in ids:
+                idx_pos = ids.index("ios-games-like-pokemon") + 1
+                ids.insert(idx_pos, GAME)
+            elif "pokelike" in ids:
+                ids.insert(ids.index("pokelike"), GAME)
+            else:
                 ids.append(GAME)
             g_obj["ids"] = ids
     write_with_eol(grp_path, json.dumps(grp, indent=2, ensure_ascii=False) + "\n", grp_eol)
@@ -1536,6 +1543,8 @@ def self_test():
         raise RuntimeError("Hub meta description hardcoded Steam count")
     if f"All ({m1['n_steam']})" not in mut_pages[f"{GAME}/pc-steam/index.html"]:
         raise RuntimeError("PC/Steam chip hardcoded count")
+    if f"{m1['n_console_any']} on consoles" not in mut_pages[f"{GAME}/nintendo-switch-consoles/index.html"]:
+        raise RuntimeError("Consoles page hardcoded console union count")
     if f"Switch 1 ({m1['n_switch']})" not in mut_pages[f"{GAME}/nintendo-switch-consoles/index.html"]:
         raise RuntimeError("Consoles Switch chip hardcoded count")
     if f"Official Free Demo ({m1['n_demos']})" not in mut_pages[f"{GAME}/free-browser/index.html"]:
