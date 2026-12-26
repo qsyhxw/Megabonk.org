@@ -416,6 +416,16 @@ jobs:
           python scripts/register_page.py . monster-games-like-pokemon --check
           python scripts/content_gate.py --theme . monster-games-like-pokemon
           python scripts/content_gate.py . monster-games-like-pokemon/index.html monster-games-like-pokemon/pc-steam/index.html monster-games-like-pokemon/nintendo-switch-consoles/index.html monster-games-like-pokemon/free-browser/index.html monster-games-like-pokemon/multiplayer-coop/index.html
+      - name: Rebuild Pokémon Best Starter guides
+        id: s29_pbs
+        if: always()
+        run: |
+          python scripts/build_pokemon_best_starter.py --self-test
+          python scripts/build_pokemon_best_starter.py
+          git diff --ignore-cr-at-eol --exit-code -- pokemon-best-starter/ data/pokemon-best-starter-data.json data/pokemon-best-starter-pages.json data/game-sections.json data/games-index-groups.json games/index.html data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . pokemon-best-starter --check
+          python scripts/content_gate.py --theme . pokemon-best-starter
+          python scripts/content_gate.py . pokemon-best-starter/index.html pokemon-best-starter/by-generation/index.html pokemon-best-starter/stats-and-evolutions/index.html pokemon-best-starter/competitive-tier-list/index.html pokemon-best-starter/nuzlocke-and-playthrough/index.html pokemon-best-starter/legends-za/index.html pokemon-best-starter/pokemon-champions/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()
