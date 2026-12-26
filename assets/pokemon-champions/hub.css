@@ -1,0 +1,335 @@
+/* Pokémon Champions Hub Homepage Layout (F9 Edge-to-Edge Stadium Stage + Straddling Lookup Strip + Asymmetric Tool Mosaic) */
+
+.pc-stage-hero {
+  background:
+    radial-gradient(circle at 75% 28%, rgba(250, 204, 21, 0.22) 0%, rgba(29, 78, 216, 0.18) 38%, transparent 66%),
+    repeating-linear-gradient(90deg, rgba(147, 197, 253, 0.08) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(0deg, rgba(147, 197, 253, 0.06) 0 1px, transparent 1px 44px),
+    linear-gradient(135deg, #070e2e 0%, #0e1d58 55%, #19317f 100%);
+  color: #f8fafc;
+  padding: 20px 0 34px;
+  border-bottom: 4px solid var(--pc-gold);
+}
+
+.pc-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.pc-hero-copy { min-width: 0; }
+
+.pc-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--pc-crimson);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 3px;
+  margin-bottom: 10px;
+}
+
+body.pokemon-champions-hub .pc-stage-hero h1 {
+  color: #ffffff;
+  font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+  margin: 0 0 10px;
+  line-height: 1.04;
+}
+
+.pc-hero-lead {
+  color: #e2e8f0;
+  font-size: 1.02rem;
+  margin: 0 0 14px;
+  max-width: 58ch;
+}
+
+.pc-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #dbeafe;
+  margin-bottom: 16px;
+}
+
+.pc-status-strip span {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  padding: 3px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.pc-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pc-hero-visual {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid var(--pc-gold);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+  background: #091136;
+}
+
+.pc-hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 310px;
+  object-fit: cover;
+}
+
+/* Straddling Live Lookup & S-Tier Ribbon */
+.pc-straddle-wrap {
+  margin-top: -24px;
+  position: relative;
+  z-index: 10;
+}
+
+.pc-lookup-bar {
+  background: var(--surface);
+  border: 2px solid var(--pc-navy-900);
+  border-radius: 8px;
+  padding: 16px 18px;
+  box-shadow: 0 10px 24px rgba(12, 22, 66, 0.14);
+}
+
+.pc-lookup-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.pc-lookup-top .filter-field { flex: 1 1 220px; }
+
+.pc-quick-chips {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pc-quick-chips a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 8px;
+  background: #f1f5f9;
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  color: var(--pc-navy-950);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-decoration: none;
+  text-align: center;
+}
+.pc-quick-chips a:hover {
+  background: var(--pc-navy-900);
+  border-color: var(--pc-navy-900);
+  color: var(--pc-gold-bright);
+}
+
+.pc-lookup-results {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pc-mini-pk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: #f8fbff;
+  border: 1.5px solid var(--line);
+  border-radius: 5px;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+.pc-mini-pk:hover { border-color: var(--pc-blue); background: #eff6ff; }
+.pc-mini-pk img { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; }
+.pc-mini-pk .pk-info { min-width: 0; }
+.pc-mini-pk .pk-name {
+  display: block;
+  font-weight: 800;
+  font-size: 0.86rem;
+  color: var(--pc-navy-950);
+  overflow-wrap: anywhere;
+}
+.pc-mini-pk .pk-meta {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Asymmetric Hub Entries Mosaic (1 Hero Spotlight + 5 Secondary Tool Tiles = 6 real entries) */
+.pc-hub-section { padding: 24px 0 8px; }
+
+.pc-mosaic {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pc-entry-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-top: 4px solid var(--pc-navy-900);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.pc-entry-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--pc-blue);
+  color: var(--ink);
+}
+
+.pc-entry-card.is-featured {
+  grid-column: span 2;
+  background: linear-gradient(125deg, #0c1642 0%, #172b73 100%);
+  color: #f8fafc;
+  border-color: var(--pc-gold);
+  border-top: 4px solid var(--pc-gold);
+}
+
+.pc-entry-card.is-featured .entry-title { color: #ffffff; }
+.pc-entry-card.is-featured .entry-desc { color: #dbeafe; }
+.pc-entry-card.is-featured .entry-cta { color: var(--pc-gold-bright); }
+
+.entry-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.entry-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid var(--line);
+  padding: 3px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.entry-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: var(--pc-navy-950);
+  margin: 0;
+}
+
+.entry-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.entry-cta {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--pc-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* S-Tier Live Preview Band */
+.pc-stier-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 22px;
+}
+
+.pc-stier-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-left: 4px solid var(--pc-crimson);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+.pc-stier-card:hover { border-color: var(--pc-crimson); background: #fff8f8; }
+.pc-stier-card img { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; }
+.pc-stier-card .st-body { min-width: 0; }
+.pc-stier-card .st-name { display: block; font-weight: 800; font-size: 0.95rem; color: var(--pc-navy-950); overflow-wrap: anywhere; }
+.pc-stier-card .st-role { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+/* Updates & Reg M-D Split */
+.pc-split-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 14px 0 24px;
+}
+
+.pc-panel {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+.pc-panel h3 { margin-top: 0; }
+.pc-panel ul { margin: 8px 0 0; padding-left: 18px; }
+.pc-panel li { margin-bottom: 6px; font-size: 0.93rem; }
+
+@media (max-width: 960px) {
+  .pc-hero-grid { grid-template-columns: 1fr; }
+  .pc-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pc-entry-card.is-featured { grid-column: span 2; }
+  .pc-stier-grid, .pc-lookup-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pc-quick-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .pc-stage-hero { padding: 14px 0 26px; }
+  .pc-hero-grid { gap: 14px; }
+  .pc-hero-lead { font-size: 0.94rem; margin-bottom: 10px; }
+  .pc-status-strip { gap: 5px 8px; margin-bottom: 12px; font-size: 0.78rem; }
+  .pc-hero-visual img { max-height: 155px; }
+  .pc-mosaic, .pc-split-two { grid-template-columns: 1fr; }
+  .pc-entry-card.is-featured { grid-column: span 1; }
+  .pc-quick-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pc-stier-grid, .pc-lookup-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pc-hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pc-hero-actions a { padding: 10px 8px; font-size: 0.86rem; }
+}
