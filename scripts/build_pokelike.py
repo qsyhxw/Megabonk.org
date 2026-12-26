@@ -787,7 +787,7 @@ def build_es(data: dict, m: dict, email: str) -> tuple:
         ("¿Cuáles son los mejores Traits en la Torre Batalla de Pokelike?", "Según las valoraciones comunitarias, Fuego (+1 a +12 etapas de Ataque y At. Esp. al inicio), Volador (+1 a +12 de Velocidad al equipo) y Dragón (+1 a +12 por KO) lideran los pisos altos; Acero (hasta 90% reducción de daño) y Fantasma (ejecución hasta 50% PS) destacan en Hardcore."),
         (f"¿Cuántas Megaevoluciones y Reliquias tiene Pokelike v{ver}?", f"La versión v{ver} incluye {m['megas_count']} Megaevoluciones con habilidades exclusivas y {m['active_items_total']} objetos activos ({m['relics_count']} Reliquias pasivas, {m['held_count']} objetos equipables y {m['usable_count']} consumibles)."),
         ("¿Qué recompensas da la Torre Batalla en modo Hardcore?", f"Superar las {m['tower_stages_count']} fases Hardcore otorga hasta 10.000 Pokédólares, Shards, 1 Mega Token en la fase 6, 3 Aurora Eggs en la fase 7 y 10 Ultra Tickets en la fase 8."),
-        ("¿Qué diferencia hay entre Pokelike y Pokelite?", "Pokelike (pokelike.xyz) es el roguelike por turnos desarrollado por Beezy y equipo con Historia de 6 regiones, Torre Batalla de 18 Traits y Pokésort; pokelite.app es un dominio independiente externo a pokelike.xyz."),
+        ("¿Qué diferencia hay entre Pokelike y Pokelite?", f"Pokelike (pokelike.xyz) es el roguelike por turnos desarrollado por Beezy y equipo con Historia de {m['regions_count']} regiones, Torre Batalla de {m['traits_count']} Traits y Pokésort; pokelite.app es un dominio independiente externo a pokelike.xyz."),
     ]
 
     answer = (
@@ -1129,17 +1129,21 @@ def sync_integrations() -> None:
     write_preserving_eol(p, json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
-def sync_privacy_policy() -> None:
-    p = ROOT / "privacy-policy.html"
-    txt = p.read_text(encoding="utf-8")
-    anchor = f'<h2 id="{GAME}">'
-    block = (
+def build_privacy_block(m: dict) -> str:
+    return (
         f'<h2 id="{GAME}">Pokelike (pokelike.xyz) local filters and databases</h2>'
-        '<p>Updated 26 Dec 2026. The Pokelike Traits table filter, 48-Mega Evolutions search, 249-item Relics &amp; Held Items filter, and Story Regions search run locally in your browser memory only. '
-        'Optional URL parameters such as ?trait=, ?tier=, ?type=, ?cat=, or ?q= pre-select local rows without storing personal data, writing browser storage, or connecting to pokelike.xyz or Discord accounts. '
+        f'<p>Updated 26 Dec 2026. The Pokelike {m["traits_count"]}-Trait table filter, {m["megas_count"]}-Mega Evolutions search, {m["active_items_total"]}-item Relics &amp; Held Items filter, and {m["regions_count"]}-region Story search run locally in your browser memory only. '
+        'Optional URL parameters such as ?trait=, ?tier=, ?type=, ?starter=, ?cat=, or ?q= pre-select local rows without storing personal data, writing browser storage, or connecting to pokelike.xyz or Discord accounts. '
         "Ordinary Pokelike guide pages inherit Megabonk.org's site-wide NitroPay advertising (Site 2373), Google Analytics, and Umami analytics services described above; section About, Contact, and 404 pages carry no advertising. "
         "External links to pokelike.xyz and Discord open third-party platforms governed by their own privacy policies.</p>"
     )
+
+
+def sync_privacy_policy(m: dict) -> None:
+    p = ROOT / "privacy-policy.html"
+    txt = p.read_text(encoding="utf-8")
+    anchor = f'<h2 id="{GAME}">'
+    block = build_privacy_block(m)
     if anchor in txt:
         txt, n = re.subn(rf'<h2 id="{re.escape(GAME)}">.*?</p>', block, txt, count=1, flags=re.S)
         if n != 1:
@@ -1174,11 +1178,9 @@ def sync_pages_list() -> None:
     write_preserving_eol(p, "\n".join(lines) + "\n")
 
 
-def sync_discovery(data: dict, m: dict) -> None:
-    p = ROOT / "data/game-sections.json"
-    arr = json.loads(p.read_text(encoding="utf-8"))
+def build_discovery_entry(data: dict, m: dict) -> dict:
     w, h = image_dims(f"/assets/{GAME}/promo/home-hero-800.webp")
-    entry = {
+    return {
         "id": GAME,
         "name": "Pokelike",
         "url": BASE,
@@ -1194,6 +1196,12 @@ def sync_discovery(data: dict, m: dict) -> None:
         "host": "pokelike.xyz · official site",
         "original_image": f"/assets/{GAME}/promo/home-hero-800.webp",
     }
+
+
+def sync_discovery(data: dict, m: dict) -> None:
+    p = ROOT / "data/game-sections.json"
+    arr = json.loads(p.read_text(encoding="utf-8"))
+    entry = build_discovery_entry(data, m)
     first_idx = next((i for i, x in enumerate(arr) if x.get("id") == GAME), None)
     arr = [x for x in arr if x.get("id") != GAME]
     if first_idx is None:
@@ -1286,7 +1294,7 @@ def build() -> None:
 
     sync_game_seo(faqs, html_by_rel=outputs, apply_edit=False)
     sync_integrations()
-    sync_privacy_policy()
+    sync_privacy_policy(m)
     sync_discovery(data, m)
     sync_pages_list()
 
@@ -1347,32 +1355,45 @@ def self_test() -> None:
         else:
             must("ads-2373.js" in html_s, f"missing NitroPay loader on {rel}")
 
-    # In-memory mutation test: mutate version, patch_date, Trait count, Trait Tier 7 value, Mega count & Relic count
+    # In-memory mutation test: mutate version (incl. latest patch note), patch_date, Trait count/Tier 7, Mega count/tier/starter, Relic count
     mut = copy.deepcopy(data)
     mut["meta"]["version"] = "9.99"
     mut["meta"]["patch_date"] = "2027-01-02"
+    mut["patch_notes"][0]["version"] = "9.99"
+    mut["patch_notes"][0]["date"] = "2027-01-02"
     mut["traits"].pop()
     mut["traits"][0]["all_tiers"][6] = "MUTATED_TIER7_TEST"
     mut["megas"].pop()
+    mut["megas"][0]["tier"] = 77
+    mut["megas"][0]["starter"] = True
     mut["relics"].pop()
     out_m, _f_m, mm = render_all(mut, email)
     must(mm["version"] == "9.99", "version mutation mismatch")
     must(mm["traits_count"] == m0["traits_count"] - 1, "traits_count mutation mismatch")
     must(mm["megas_count"] == m0["megas_count"] - 1, "megas_count mutation mismatch")
+    must(mm["starter_megas_count"] == m0["starter_megas_count"] + 1, "starter_megas_count mutation mismatch")
     must(mm["active_items_total"] == m0["active_items_total"] - 1, "active_items_total mutation mismatch")
     for rel_m, h_m in out_m.items():
         must("v9.99" in h_m, f"mutated version missing in header/body of {rel_m}")
-        if rel_m not in (f"{GAME}/index.html", f"{GAME}/regions-battle-tower/index.html"):
-            must("v3.12" not in h_m, f"stale literal v3.12 leaked in {rel_m}")
-    must("v9.99" in out_m[f"{GAME}/index.html"] and "<h1>Pokelike Guide &amp; Wiki (v9.99)</h1>" in out_m[f"{GAME}/index.html"], "hub H1 version not derived")
+        must("v3.12" not in h_m, f"stale literal v3.12 leaked in {rel_m}")
+    must("<h1>Pokelike Guide &amp; Wiki (v9.99)</h1>" in out_m[f"{GAME}/index.html"], "hub H1 version not derived")
+    must(f"Starter Megas ({mm['starter_megas_count']})" in out_m[f"{GAME}/index.html"], "hub starter megas count not derived")
     must(f"All {mm['traits_count']} Synergies" in out_m[f"{GAME}/traits/index.html"], "traits title count not derived")
     must("MUTATED_TIER7_TEST" in out_m[f"{GAME}/traits/index.html"], "traits Tier 7 not derived from all_tiers")
     must(f"All {mm['megas_count']} Mega" in out_m[f"{GAME}/mega-evolutions/index.html"], "mega page count not derived")
-    must('value="10"' in out_m[f"{GAME}/mega-evolutions/index.html"] and 'value="50"' in out_m[f"{GAME}/mega-evolutions/index.html"], "mega tier options not derived from data")
-    must('data-filter-key="starter"' in out_m[f"{GAME}/mega-evolutions/index.html"], "mega starter filter missing")
+    must('value="77">Tier 77 (1)' in out_m[f"{GAME}/mega-evolutions/index.html"], "mutated mega tier 77 option not derived")
+    must(f'value="yes">Starter Megas ({mm["starter_megas_count"]})' in out_m[f"{GAME}/mega-evolutions/index.html"], "mutated starter count not derived")
     must(f"{mm['active_items_total']} Active" in out_m[f"{GAME}/items-relics/index.html"], "items page count not derived")
     must("2 de enero de 2027" in out_m[f"{GAME}/es/index.html"], "ES patch date not derived")
+    must(f"Torre Batalla de {mm['traits_count']} Traits" in out_m[f"{GAME}/es/index.html"], "ES FAQ trait count not derived")
+    must("18 Traits" not in out_m[f"{GAME}/es/index.html"], "stale literal 18 Traits leaked in ES page")
     must(f"All {mm['megas_count']} Mega" in out_m[f"{GAME}/404.html"], "404 count not derived")
+
+    # Verify privacy block & discovery entry derive dynamically
+    priv_m = build_privacy_block(mm)
+    must(f"{mm['megas_count']}-Mega" in priv_m and f"{mm['active_items_total']}-item" in priv_m, "privacy block counts not derived")
+    disc_m = build_discovery_entry(mut, mm)
+    must("Pokelike v9.99" in disc_m["alt"] and f"{mm['megas_count']} Mega Evolutions" in disc_m["summary"], "discovery entry not derived")
 
     # Verify register_page.apply_page preserves dynamic footer & manifest counts/version on mutated manifest
     import register_page as rp
