@@ -1428,21 +1428,31 @@ def sync_shared_registries(rendered, data: dict, m: dict):
     gs_new = sync_in_place_list(gs, lambda x: x.get("id") == GAME, [card])
     write_with_eol(gs_path, json.dumps(gs_new, indent=2, ensure_ascii=False) + "\n", gs_eol)
 
-    # 6. data/games-index-groups.json (keep before pokelike so build_pokelike.py tail-append never drifts order)
+    # 6. data/games-index-groups.json (preserve existing order in place; only insert when absent)
     grp_path = ROOT / "data/games-index-groups.json"
     grp_text, grp_eol = read_with_eol(grp_path)
     grp = json.loads(grp_text)
     for g_obj in grp.get("groups", []):
         if g_obj.get("id") == "pokemon":
-            ids = [x for x in g_obj.get("ids", []) if x != GAME]
-            if "ios-games-like-pokemon" in ids:
-                idx_pos = ids.index("ios-games-like-pokemon") + 1
-                ids.insert(idx_pos, GAME)
-            elif "pokelike" in ids:
-                ids.insert(ids.index("pokelike"), GAME)
+            raw_ids = list(g_obj.get("ids", []))
+            if GAME not in raw_ids:
+                if "ios-games-like-pokemon" in raw_ids:
+                    idx_pos = raw_ids.index("ios-games-like-pokemon") + 1
+                    raw_ids.insert(idx_pos, GAME)
+                else:
+                    raw_ids.append(GAME)
             else:
-                ids.append(GAME)
-            g_obj["ids"] = ids
+                seen_g = False
+                deduped = []
+                for x in raw_ids:
+                    if x == GAME:
+                        if not seen_g:
+                            deduped.append(x)
+                            seen_g = True
+                    else:
+                        deduped.append(x)
+                raw_ids = deduped
+            g_obj["ids"] = raw_ids
     write_with_eol(grp_path, json.dumps(grp, indent=2, ensure_ascii=False) + "\n", grp_eol)
 
 
