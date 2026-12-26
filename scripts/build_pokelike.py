@@ -135,11 +135,18 @@ def compute_metrics(data: dict) -> dict:
         t_val = int(mg["tier"])
         mega_tier_counts[t_val] = mega_tier_counts.get(t_val, 0) + 1
     starter_megas_count = sum(1 for mg in megas if mg.get("starter"))
+    checked_date = data["meta"].get("checked_date", BUILD_DATE)
     return {
         "version": data["meta"]["version"],
         "patch_date": data["meta"]["patch_date"],
         "patch_date_en": format_date_en(data["meta"]["patch_date"]),
         "patch_date_es": format_date_es(data["meta"]["patch_date"]),
+        "checked_date": checked_date,
+        "checked_date_en": format_date_en(checked_date),
+        "checked_date_es": format_date_es(checked_date),
+        "bundle_hash": data["meta"]["bundle_hash"],
+        "spiremon_l5_fallback_en": data["meta"]["spiremon_l5_fallback_en"],
+        "spiremon_l5_fallback_es": data["meta"]["spiremon_l5_fallback_es"],
         "patch_title": data["meta"]["patch_title"],
         "traits_count": len(traits),
         "max_trait_tiers": max_trait_tiers,
@@ -319,7 +326,7 @@ def build_home(data: dict, m: dict, email: str) -> tuple:
     body = (
         '<main id="main" class="wrap">'
         '<section class="pk-hero"><div class="pk-hero-grid"><div>'
-        f'<p class="pk-kicker"><span class="pk-kicker-badge">UNOFFICIAL GUIDE</span><span>BROWSER &amp; PWA · FREE · PATCH v{esc(ver)} · UPDATED {esc(UPDATED_EN).upper()}</span></p>'
+        f'<p class="pk-kicker"><span class="pk-kicker-badge">UNOFFICIAL GUIDE</span><span>BROWSER &amp; PWA · FREE · PATCH v{esc(ver)} · UPDATED {esc(m["checked_date_en"]).upper()}</span></p>'
         f"<h1>Pokelike Guide &amp; Wiki (v{esc(ver)})</h1>"
         '<div class="pk-hero-lead"><p><strong>Pokelike</strong> is a free browser Pokémon roguelike hosted at <strong>pokelike.xyz</strong>. '
         f'Explore {m["regions_count"]} Story regions, climb staged Battle Towers with {m["traits_count"]} type Traits (up to Tier {max_t}), unlock {m["megas_count"]} Mega Evolutions, and combine {m["active_items_total"]} active Relics and items.</p></div>'
@@ -354,7 +361,7 @@ def build_home(data: dict, m: dict, email: str) -> tuple:
         f'<section id="updates"><h2>Recent Pokelike updates (v{esc(ver)})</h2>'
         f"<p>Pokelike ships weekly updates—{m['patch_notes_total']} recorded patches from v1.1 (March 11, 2026) through <strong>v{esc(ver)} ({esc(m['patch_date'])})</strong>. Recent releases:</p>"
         f"<ul>{patch_list}</ul>"
-        f'<p>Check the <a href="/pokelike/regions-battle-tower/#updates">full v{esc(ver)} patch notes breakdown</a> for SpireMon Gen 2 rewards (shiny Ultra Beast at Level 5, shiny Celebi at Level 10) and Farewell / Clean Sweep weekly rules.</p>'
+        f'<p>Check the <a href="/pokelike/regions-battle-tower/#updates">full v{esc(ver)} patch notes breakdown</a> for SpireMon Gen 2 rewards (shiny Ultra Beast at Level 5—{esc(m["spiremon_l5_fallback_en"])}—and shiny Celebi at Level 10) and Farewell / Clean Sweep weekly rules.</p>'
         "</section>"
         '<section id="identity"><h2>Pokelike vs Pokelite, Pokelike2 &amp; PokéLit</h2>'
         "<p><strong>Pokelike</strong> (hosted at <strong>pokelike.xyz</strong>, developed by Beezy and team) is a turn-based/route-drafting Pokémon roguelike. Do not confuse it with similarly named fan games:</p>"
@@ -701,7 +708,7 @@ def build_regions(data: dict, m: dict) -> tuple:
     faqs = [
         (f"How many Story regions are playable in Pokelike v{ver}?", f"Story mode includes {m['regions_count']} playable regions—Kanto, Johto, Hoenn, Sinnoh, Unova, and Kalos—totaling {m['story_dex_total']} regional Pokédex entries and {m['story_ach_total']} regional achievements."),
         ("How do you unlock Johto, Hoenn, Sinnoh, Unova, and Kalos?", "Regions unlock sequentially: clear Kanto first to open Johto, then progress through each generation in order across Story and Main Battle Towers."),
-        (f"What is new in Pokelike v{ver} {m['patch_title']}?", f"Released {m['patch_date_en']}, v{ver} brings back SpireMon Gen 2 (a 10-level card-battler Challenge awarding a random shiny Ultra Beast at Level 5 and a shiny Celebi at Level 10) plus the weekly Out With The Old challenge (Farewell removes 1 teammate after every boss and passes its types to the replacement; beating Farewell unlocks Clean Sweep, where 2 leave after every third boss)."),
+        (f"What is new in Pokelike v{ver} {m['patch_title']}?", f"Released {m['patch_date_en']}, v{ver} brings back SpireMon Gen 2 (a 10-level card-battler Challenge awarding a random shiny Ultra Beast at Level 5—{m['spiremon_l5_fallback_en']}—and a shiny Celebi at Level 10) plus the weekly Out With The Old challenge (Farewell removes 1 teammate after every boss and passes its types to the replacement; beating Farewell unlocks Clean Sweep, where 2 leave after every third boss)."),
     ]
 
     answer = (
@@ -740,7 +747,7 @@ def build_regions(data: dict, m: dict) -> tuple:
         )),
         ("updates", f"Patch v{ver} {m['patch_title']} & Recent History", (
             img_fig("/assets/pokelike/frames/patch-notes-800.webp", f"Pokelike v{ver} Patch Notes modal highlighting SpireMon Gen 2 and Out With The Old weekly")
-            + f"<p>Pokelike v{esc(ver)} ({esc(m['patch_date'])}) introduces <strong>SpireMon Gen 2</strong> (10-level card battle challenge with a shiny Ultra Beast at Level 5 and shiny Celebi at Level 10) and the weekly <strong>Out With The Old</strong> challenge: on the first difficulty (<strong>Farewell</strong>), one teammate leaves after every boss and passes all of its types onto the replacement; clearing Farewell unlocks <strong>Clean Sweep</strong>, where two teammates leave after every third boss.</p>"
+            + f"<p>Pokelike v{esc(ver)} ({esc(m['patch_date'])}) introduces <strong>SpireMon Gen 2</strong> (10-level card battle challenge with a shiny Ultra Beast at Level 5—{esc(m['spiremon_l5_fallback_en'])}—and shiny Celebi at Level 10) and the weekly <strong>Out With The Old</strong> challenge: on the first difficulty (<strong>Farewell</strong>), one teammate leaves after every boss and passes all of its types onto the replacement; clearing Farewell unlocks <strong>Clean Sweep</strong>, where two teammates leave after every third boss.</p>"
             + '<div class="table-wrap" tabindex="0" role="region" aria-label="Recent Pokelike patch notes">'
             + f'<table><thead><tr><th>Version</th><th>Date</th><th>Release Title</th></tr></thead><tbody>{patch_rows}</tbody></table></div>'
         )),
@@ -750,7 +757,7 @@ def build_regions(data: dict, m: dict) -> tuple:
     main_html = render_guide_main(
         eyebrow=f"POKELIKE · PATCH v{ver} REGIONS & TOWER",
         h1="Pokelike Story Regions, Battle Tower & Hardcore Rewards",
-        byline=f"Megabonk.org · Updated {UPDATED_EN} · Patch v{ver}",
+        byline=f"Megabonk.org · Updated {m['checked_date_en']} · Patch v{ver}",
         answer_html=answer,
         sections=sections,
     )
@@ -810,7 +817,7 @@ def build_es(data: dict, m: dict, email: str) -> tuple:
             "<li><strong>Equilibra tu equipo desde el principio (4–6 Pokémon).</strong> Cubre Fuego, Agua y Planta/Tierra antes de perseguir sweepers tardíos; en Torre Batalla mejora solo entre 3 y 6 pilares para no diluir tus Pokéballs.</li>"
             f'<li><strong>Aprovecha los {m["traits_count"]} Traits en Torre Batalla.</strong> Los Pokémon de doble tipo (como Charizard, Gyarados o Dragonite) suman puntos a ambos tipos a la vez. Consulta la <a href="{BASE}traits/">base de datos completa de Traits (EN)</a>.</li>'
             f'<li><strong>Combina Reliquias y objetos equipables clave.</strong> Choice Band (+40% daño físico, −20% DEF), Choice Specs (+30% especial), Lucky Egg y Leftovers marcan la diferencia en pisos altos — filtra los {m["active_items_total"]} objetos en <a href="{BASE}items-relics/">Items &amp; Relics (EN)</a>.</li>'
-            f'<li><strong>Completa el Pokésort diario y el reto SpireMon Gen 2 (v{esc(ver)}).</strong> Pokésort otorga 500 Pokédólares al día y SpireMon Gen 2 premia el nivel 5 con un Ultraente variocolor y el nivel 10 con Celebi variocolor.</li>'
+            f'<li><strong>Completa el Pokésort diario y el reto SpireMon Gen 2 (v{esc(ver)}).</strong> Pokésort otorga 500 Pokédólares al día y SpireMon Gen 2 premia el nivel 5 con un Ultraente variocolor ({esc(m["spiremon_l5_fallback_es"])}) y el nivel 10 con Celebi variocolor.</li>'
             "</ol>"
         )),
         ("traits-es", "Mejores Traits para Torre Batalla (Tier Comunitario S y A)", (
@@ -839,7 +846,7 @@ def build_es(data: dict, m: dict, email: str) -> tuple:
     main_html = render_guide_main(
         eyebrow=f"POKELIKE · GUÍA EN ESPAÑOL · v{ver}",
         h1=f"Guía de Pokelike en Español (v{ver}): Traits, Megas y Torre Batalla",
-        byline=f"Megabonk.org · Actualizado el {UPDATED_ES} · Parche v{ver}",
+        byline=f"Megabonk.org · Actualizado el {m['checked_date_es']} · Parche v{ver}",
         answer_html=answer,
         sections=sections,
     )
@@ -866,7 +873,7 @@ def build_about(data: dict, m: dict, email: str) -> str:
         ("data", "How our Pokelike tables are maintained", (
             f"<p>All numerical tables—including all {m['traits_count']} Battle Tower Traits (Tier 1–{max_t}), {m['megas_count']} Mega Evolutions and abilities, "
             f"{m['active_items_total']} active Relics and items ({m['relics_count']} Relics, {m['held_count']} Held Items, {m['usable_count']} Usables), "
-            f"{m['regions_count']} Story regions, and {m['tower_stages_count']} Hardcore Tower rewards—are extracted directly from the live Pokelike v{esc(ver)} ({esc(m['patch_date'])}) web client and updated when patches ship.</p>"
+            f"{m['regions_count']} Story regions, and {m['tower_stages_count']} Hardcore Tower rewards—are extracted directly from the live Pokelike v{esc(ver)} ({esc(m['patch_date'])}) web client (bundle <code>{esc(m['bundle_hash'])}</code>, rechecked {esc(m['checked_date'])}) and updated when patches ship.</p>"
         )),
         ("corrections", "Corrections and contact", (
             f'<p>If a weekly Friday patch changes a Trait multiplier, Mega Ability, or item description, send a note to <a href="mailto:{esc(email)}">{esc(email)}</a> or visit the <a href="{BASE}contact/">Pokelike Contact page</a>.</p>'
@@ -875,7 +882,7 @@ def build_about(data: dict, m: dict, email: str) -> str:
     main_html = render_guide_main(
         eyebrow="POKELIKE · ABOUT",
         h1="About the Pokelike Guide Hub",
-        byline=f"Megabonk.org · Updated {UPDATED_EN} · Patch v{ver}",
+        byline=f"Megabonk.org · Updated {m['checked_date_en']} · Patch v{ver}",
         answer_html=f"<p>Independent player wiki and v{esc(ver)} reference databases for Pokelike (pokelike.xyz).</p>",
         sections=sections,
     )
@@ -1000,13 +1007,13 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
             ],
         },
         "pages": [
-            {"slug": "", "title": f"Pokelike Guide & Wiki (v{ver})", "section": "home", "nav_label": "Overview", "updated": BUILD_DATE},
+            {"slug": "", "title": f"Pokelike Guide & Wiki (v{ver})", "section": "home", "nav_label": "Overview", "updated": m["checked_date"]},
             {"slug": "traits", "title": f"All {m['traits_count']} Battle Tower Traits", "section": "traits", "nav_label": "Traits", "updated": BUILD_DATE, "related": ["mega-evolutions", "items-relics", "regions-battle-tower", "es"]},
             {"slug": "mega-evolutions", "title": f"All {m['megas_count']} Mega Evolutions", "section": "megas", "nav_label": "Megas", "updated": BUILD_DATE, "related": ["traits", "items-relics", "regions-battle-tower", "es"]},
             {"slug": "items-relics", "title": f"{m['active_items_total']} Items & Relics", "section": "items", "nav_label": "Items & Relics", "updated": BUILD_DATE, "related": ["traits", "mega-evolutions", "regions-battle-tower", "es"]},
-            {"slug": "regions-battle-tower", "title": f"{m['regions_count']} Regions & Battle Tower", "section": "regions", "nav_label": "Regions & Tower", "updated": BUILD_DATE, "related": ["traits", "mega-evolutions", "items-relics", "es"]},
-            {"slug": "es", "title": "Guía de Pokelike en Español", "section": "es", "nav_label": "Español", "updated": BUILD_DATE, "related": ["traits", "mega-evolutions", "items-relics", "regions-battle-tower"]},
-            {"slug": "about", "title": "About Pokelike Guide Hub", "section": "about", "plain": True, "updated": BUILD_DATE},
+            {"slug": "regions-battle-tower", "title": f"{m['regions_count']} Regions & Battle Tower", "section": "regions", "nav_label": "Regions & Tower", "updated": m["checked_date"], "related": ["traits", "mega-evolutions", "items-relics", "es"]},
+            {"slug": "es", "title": "Guía de Pokelike en Español", "section": "es", "nav_label": "Español", "updated": m["checked_date"], "related": ["traits", "mega-evolutions", "items-relics", "regions-battle-tower"]},
+            {"slug": "about", "title": "About Pokelike Guide Hub", "section": "about", "plain": True, "updated": m["checked_date"]},
             {"slug": "contact", "title": "Contact Pokelike Guide Team", "section": "about", "plain": True, "updated": BUILD_DATE},
         ],
         "integrations": {
@@ -1360,6 +1367,10 @@ def self_test() -> None:
     mut = copy.deepcopy(data)
     mut["meta"]["version"] = "9.99"
     mut["meta"]["patch_date"] = "2027-01-02"
+    mut["meta"]["checked_date"] = "2027-01-03"
+    mut["meta"]["bundle_hash"] = "deadbeef00"
+    mut["meta"]["spiremon_l5_fallback_en"] = "MUTATED_SPIREMON_EN"
+    mut["meta"]["spiremon_l5_fallback_es"] = "MUTATED_SPIREMON_ES"
     mut["patch_notes"][0]["version"] = "9.99"
     mut["patch_notes"][0]["date"] = "2027-01-02"
     mut["traits"].pop()
@@ -1388,6 +1399,9 @@ def self_test() -> None:
     must("2 de enero de 2027" in out_m[f"{GAME}/es/index.html"], "ES patch date not derived")
     must(f"Torre Batalla de {mm['traits_count']} Traits" in out_m[f"{GAME}/es/index.html"], "ES FAQ trait count not derived")
     must("18 Traits" not in out_m[f"{GAME}/es/index.html"], "stale literal 18 Traits leaked in ES page")
+    must("deadbeef00" in out_m[f"{GAME}/about/index.html"], "mutated bundle_hash not derived on about page")
+    must("MUTATED_SPIREMON_EN" in out_m[f"{GAME}/index.html"] and "MUTATED_SPIREMON_EN" in out_m[f"{GAME}/regions-battle-tower/index.html"], "mutated spiremon EN fallback not derived")
+    must("MUTATED_SPIREMON_ES" in out_m[f"{GAME}/es/index.html"], "mutated spiremon ES fallback not derived")
     must(f"All {mm['megas_count']} Mega" in out_m[f"{GAME}/404.html"], "404 count not derived")
 
     # Verify privacy block & discovery entry derive dynamically
