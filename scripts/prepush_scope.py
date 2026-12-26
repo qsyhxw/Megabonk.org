@@ -100,12 +100,15 @@ _SCRIPT_NAME_RE = re.compile(r'^[A-Za-z0-9_]+\.py$')
 _FORBIDDEN_DIRS = frozenset({
     '', '/', 'assets/', 'data/', 'scripts/', 'tests/', 'config/', '.github/', '.githooks/',
     'guides/', 'functions/', 'about/', 'contact/', 'games/', 'play/',
-    'faq/', 'database/', 'download/', 'tier-lists/',
+    'faq/', 'database/', 'download/', 'tier-lists/', 'watch-config/',
 })
 # 主站纯静态内容目录（无任何第三方游戏专区生成器写入；guides/ 与 mods/ 含 build_longtail_main 产物不在此列）。
 # 仅改动这些目录下的静态页面（.html/.htm 或登记文件展开的 clean URL 路径）时，可安全跳过无关第三方游戏专区的 Rebuild，
 # 仍完整保留全部全局校验（integration/contact/captions/url/sitemap/discovery）与主站长尾重建。
 MAIN_STATIC_DIRS = frozenset({'faq/', 'database/', 'download/', 'tier-lists/'})
+# 纯通知型版本哨兵/同行监控配置文件（永不生成公开 HTML，经严格 JSON 结构校验后走 watch-config 快通路，跳过无关专区 Rebuild，保留全站校验与 test_site_watch）。
+WATCH_CONFIG_FILES = frozenset({'config/sentinel.json', 'config/competitor-watch.json'})
+WATCH_CONFIG_TOKEN = 'watch-config'
 _FORBIDDEN_FILE_PREFIXES = frozenset({
     '', '/', 'assets/', 'data/', 'scripts/', 'tests/', 'config/', '.github/', '.githooks/',
     'data/content-dates', 'data/game-seo', 'data/game-sections', 'data/guide-images',
@@ -146,6 +149,9 @@ def owner_of(path, games=None):
         # 本专区自己的生成脚本只产出本专区页面（写根目录共享文件的部分由保留的重建步骤和发现页覆盖）
         if path.startswith('scripts/') and path[len('scripts/'):] in spec['scripts']:
             return game
+    # 经 expand_registry() 结构校验通过的纯通知型监控配置虚拟标记
+    if path == f'{WATCH_CONFIG_TOKEN}/':
+        return WATCH_CONFIG_TOKEN
     # 主站纯静态页面目录：仅放行 HTML 文件或登记文件展开的 clean URL 路径（无非 HTML 扩展名、无路径穿越）
     if '..' not in path:
         for d in MAIN_STATIC_DIRS:
@@ -226,6 +232,8 @@ REGISTRY_FILES = (
     'data/guide-images.json',
     'data/game-image-captions.json',
     'config/integrations.json',
+    'config/sentinel.json',
+    'config/competitor-watch.json',
     'index.html',
     'privacy-policy.html',
     'scripts/prepush_scope.py',
@@ -784,6 +792,38 @@ def _protected_containers_entries(old_pc, new_pc, gmap):
     return entries
 
 
+def _watch_config_entries(path, new):
+    """校验纯通知型监控配置（config/sentinel.json / config/competitor-watch.json）结构合法性；不合规返回 None 强制全量。"""
+    obj = json.loads(new)
+    if not isinstance(obj, dict):
+        return None
+    if path == 'config/sentinel.json':
+        sources = obj.get('sources')
+        if not isinstance(sources, list) or not sources:
+            return None
+        for item in sources:
+            if not isinstance(item, dict):
+                return None
+            if not isinstance(item.get('id'), str) or not item['id'].strip():
+                return None
+            if not isinstance(item.get('type'), str) or not item['type'].strip():
+                return None
+        return {f'{WATCH_CONFIG_TOKEN}/'}
+    if path == 'config/competitor-watch.json':
+        comps = obj.get('competitors')
+        if not isinstance(comps, list) or not comps:
+            return None
+        for item in comps:
+            if not isinstance(item, dict):
+                return None
+            if not isinstance(item.get('name'), str) or not item['name'].strip():
+                return None
+            if not isinstance(item.get('sitemap'), str) or not item['sitemap'].strip():
+                return None
+        return {f'{WATCH_CONFIG_TOKEN}/'}
+    return None
+
+
 def registry_entries(path, old, new, games=None):
     """返回该登记文件中变化的条目（相对站点根的路径）；无法证明时返回 None。"""
     if old is None or new is None:
@@ -853,6 +893,8 @@ def registry_entries(path, old, new, games=None):
             return {f'{slug}/' for slug in touched} if touched else None
         if path == '.github/workflows/validate-integrations.yml':
             return _workflow_entries(old, new, gmap)
+        if path in WATCH_CONFIG_FILES:
+            return _watch_config_entries(path, new)
         if path == 'config/integrations.json':
             # 单专区变更常见五类安全修改：
             # 1) 顶层仅 review_date / change_reference 审计备注更新（须为合法格式/非空串；baseline_revision 等其他顶层字段变化仍强制全量）；

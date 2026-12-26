@@ -1245,5 +1245,86 @@ class MainStaticDirScopeTests(unittest.TestCase):
         self.assertFalse(C.file_in_scope('pokebonk/index.html', g))
 
 
+class WatchConfigScopeTests(unittest.TestCase):
+    """纯通知型监控配置（config/sentinel.json / config/competitor-watch.json）走 watch-config 快通路（2026-12-26）。"""
+
+    @staticmethod
+    def _sentinel(sources):
+        import json
+        return json.dumps({'site': 'megabonk.org', 'label': 'auto-sentinel', 'sources': sources})
+
+    @staticmethod
+    def _competitors(comps):
+        import json
+        return json.dumps({'site': 'megabonk.org', 'label': 'competitor-watch', 'competitors': comps})
+
+    def test_valid_sentinel_and_competitor_watch_edits_stay_scoped(self):
+        old_s = self._sentinel([{'id': 'a', 'type': 'json', 'url': 'https://example.test/a.json'}])
+        new_s = self._sentinel([
+            {'id': 'a', 'type': 'json', 'url': 'https://example.test/a.json'},
+            {'id': 'b', 'type': 'rss', 'url': 'https://example.test/b.xml'},
+        ])
+        scoped = S.expand_registry(['config/sentinel.json'], lambda p: old_s, lambda p: new_s)
+        self.assertEqual(scoped, ['watch-config/'])
+        self.assertEqual(S.touched_games(scoped), {'watch-config'})
+        kept, note = S.select_steps(scoped, fake_steps())
+        n = names(kept)
+        self.assertIn('Verify guard rejects integration defects', n)
+        self.assertIn('Build and verify game-scoped discovery', n)
+        self.assertIn('Verify page-specific game images', n)
+        self.assertIn('Verify clean URLs and matching sitemap and page inventories', n)
+        self.assertNotIn('Rebuild PokeBonk from versioned source', n)
+        self.assertNotIn('Rebuild PokeRogue decision guides', n)
+        self.assertNotIn('Verify public-source sync rejects unsafe updates', n)
+        self.assertIn('watch-config', note)
+
+        old_c = self._competitors([{'name': 'a.test', 'sitemap': 'https://a.test/sitemap.xml'}])
+        new_c = self._competitors([
+            {'name': 'a.test', 'sitemap': 'https://a.test/sitemap.xml'},
+            {'name': 'b.test', 'sitemap': 'https://b.test/sitemap.xml'},
+        ])
+        scoped_c = S.expand_registry(['config/competitor-watch.json'], lambda p: old_c, lambda p: new_c)
+        self.assertEqual(S.touched_games(scoped_c), {'watch-config'})
+
+    def test_watch_config_combined_with_single_game_keeps_only_that_game(self):
+        old_s = self._sentinel([{'id': 'a', 'type': 'json'}])
+        new_s = self._sentinel([{'id': 'a', 'type': 'json'}, {'id': 'b', 'type': 'json'}])
+        changed = ['config/sentinel.json', 'pokebonk/index.html']
+        scoped = S.expand_registry(
+            changed,
+            lambda p: old_s if p == 'config/sentinel.json' else None,
+            lambda p: new_s if p == 'config/sentinel.json' else None,
+        )
+        self.assertEqual(S.touched_games(scoped), {'watch-config', 'pokebonk'})
+        kept, _ = S.select_steps(scoped, fake_steps())
+        n = names(kept)
+        self.assertIn('Rebuild PokeBonk from versioned source', n)
+        self.assertNotIn('Rebuild PokeRogue decision guides', n)
+
+    def test_invalid_watch_config_or_other_configs_force_full(self):
+        old_s = self._sentinel([{'id': 'a', 'type': 'json'}])
+        # 未经 expand_registry 校验的原始路径不放行
+        self.assertIsNone(S.owner_of('config/sentinel.json'))
+        self.assertIsNone(S.owner_of('config/competitor-watch.json'))
+        self.assertIsNone(S.owner_of('config/site-contact.json'))
+        # 损坏 JSON / 空 sources / 缺少必填字段 → 强制全量
+        for bad in (
+            '{broken',
+            '[]',
+            self._sentinel([]),
+            self._sentinel([{'id': '', 'type': 'json'}]),
+            self._sentinel([{'id': 'a'}]),
+        ):
+            out = S.expand_registry(['config/sentinel.json'], lambda p: old_s, lambda p: bad)
+            self.assertEqual(out, ['config/sentinel.json'], bad)
+            self.assertIsNone(S.touched_games(out), bad)
+        # 禁止任意专区在 GAMES 中声明 watch-config/ 目录
+        self.assertFalse(S._validate_game_spec('watch-config', {
+            'dirs': ['watch-config/'],
+            'files': ['data/watch-config-'],
+            'scripts': ['build_watch_config.py'],
+        }))
+
+
 if __name__ == '__main__':
     unittest.main()
