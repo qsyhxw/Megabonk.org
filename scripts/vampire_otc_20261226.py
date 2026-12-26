@@ -100,7 +100,7 @@ def map_page(data, table):
     )
     hero = fig(
         '/assets/vampire-survivors/frames/otc-map-pickup.webp',
-        'Vampire Survivors Ode to Castlevania starting forest route heading southwest toward the Castlevania Map relic pickup',
+        'Vampire Survivors Ode to Castlevania forest crossroads with Alucard holding Alucart Sworb, floor gems, and directional HUD arrows',
         eager=True,
     )
 
@@ -198,7 +198,7 @@ def map_page(data, table):
         (
             'coffins',
             'All 4 coffin locations',
-            '<p>Four character coffins are hidden across the stage. Opening the first two is available right away; the final two require reaching the Throne Room with Richter Belmont and advancing past the Black Disk showdown.</p>'
+            '<p>Four character coffins are hidden across Dracula\'s Castle. Leon Belmont and Julius Belmont can be opened right away; the third coffin (Vlad Tepes Dracula) opens when Richter Belmont reaches the Throne Room with King\'s Gate—before the Death fight that drops the Black Disk—while the fourth coffin (Reinhardt Schneider) opens in the lower castle after Dracula and the Black Disk unlock the deeper wings.</p>'
             + table(
                 ['#', 'Character', 'Biome', 'Map Location', 'Requirement'],
                 [(str(c['order']), c['character'], c['biome'], c['location'], c['prereq']) for c in coffins]
@@ -258,19 +258,23 @@ def evolutions_page(data, table):
     route = '/vampire-survivors/ode-to-castlevania-evolutions/'
     evos = data['evolutions']
     counts = data['meta']['counts']
+    std_evos = [e for e in evos if e['type'] == 'Evolution']
+    max_pass_count = sum(1 for e in std_evos if e['passive_max'])
+    self_evo_count = sum(1 for e in std_evos if 'self-evolves' in e['requirement'])
+    any_pass_count = len(std_evos) - max_pass_count - self_evo_count
 
     answer = (
         f'<p><strong>Ode to Castlevania includes {counts["evolutions_total"]} total weapon recipes: '
         f'{counts["evolutions_standard"]} standard evolutions, {counts["unions_total"]} weapon unions '
-        f'(including 15 added in Update 1.14), and {counts["gifts_total"]} Gifts.</strong> '
-        'Unlike early base-game weapons, 21 Castlevania evolutions require their matching passive at <strong>Max level</strong>—check the requirement column below before opening a chest.</p>'
+        f'(including 15 catalogued in Update 1.14), and {counts["gifts_total"]} Gifts.</strong> '
+        f'Unlike early base-game weapons, {max_pass_count} Castlevania evolutions require their matching passive at <strong>Max level</strong>—check the requirement column below before opening a chest.</p>'
     )
 
     lead_summary = table(
         ['Recipe Type', 'Count', 'Key Rule to Watch'],
         [
-            ('Standard Evolutions', f'{counts["evolutions_standard"]} recipes', '16 accept any passive level, 21 require a Max-level passive, and 3 self-evolve (Alucart Sworb, Confodere, Vol Confodere). Includes Update 1.14 Pocket Knife + Max Torrona\'s Box -> Claimh Solais.'),
-            ('Weapon Unions', f'{counts["unions_total"]} recipes', '3 launch unions (Trinum Custodem, Power of Sire, Clock Tower) plus 15 Update 1.14 crossover unions pairing Castlevania weapons with evolved base-game weapons.'),
+            ('Standard Evolutions', f'{counts["evolutions_standard"]} recipes', f'{any_pass_count} accept any passive level, {max_pass_count} require a Max-level passive, and {self_evo_count} self-evolve (Alucart Sworb, Confodere, Vol Confodere). Includes Update 1.14 Pocket Knife + Max Torrona\'s Box -> Claimh Solais.'),
+            ('Weapon Unions', f'{counts["unions_total"]} recipes', '3 launch unions (Trinum Custodem, Power of Sire, Clock Tower) plus 15 catalogued Update 1.14 crossover unions pairing Castlevania weapons with evolved base-game weapons.'),
             ('Gifts', f'{counts["gifts_total"]} recipes', 'Alucard Shield requires Alucard Swords + 6 maxed passives + 6 evolutions + a chest; Universitas combines Vol Luminatio + Vol Umbra via chest.'),
         ],
     )
@@ -349,14 +353,14 @@ def evolutions_page(data, table):
             + evo_table
             + fig(
                 '/assets/vampire-survivors/frames/otc-evolutions-combat.webp',
-                'Vampire Survivors Ode to Castlevania gameplay showing Belnades Spellbook weapons and passive slots prepared for evolution',
+                'Ode to Castlevania forest gameplay showing Belnades Spellbook weapons in the HUD alongside the Behemoth boss trap pentagram and Rock Riot marker',
                 eager=True,
             )
         ),
         (
             'update-114',
-            'What Update 1.14 added: Pocket Knife & 15 new Weapon Unions',
-            '<p>The free Update 1.14 expansion for Ode to Castlevania added three new weapons—<strong>Anura</strong>, <strong>Kaiser Knuckle</strong>, and <strong>Pocket Knife</strong>—alongside one standard evolution (<strong>Pocket Knife + Max Torrona\'s Box → Claimh Solais</strong>) and <strong>15 crossover Weapon Unions</strong> that fuse Castlevania arms with already-evolved base-game weapons:</p>'
+            'What Update 1.14 added: Pocket Knife & 15 catalogued Weapon Unions',
+            '<p>The free October 2025 Update 1.14 expansion for Ode to Castlevania added three new weapons—<strong>Anura</strong>, <strong>Kaiser Knuckle</strong>, and <strong>Pocket Knife</strong>—alongside one standard evolution (<strong>Pocket Knife + Max Torrona\'s Box → Claimh Solais</strong>) and <strong>15 catalogued crossover Weapon Unions</strong> (13 highlighted in poncle\'s announcement for the Master Librarian arsenal plus the Anura and Kaiser Knuckle crossover unions) that fuse Castlevania arms with already-evolved base-game weapons:</p>'
             + table(
                 ['Castlevania Weapon', 'Evolved Base Weapon', '1.14 Union Result'],
                 [(u['base'], u['requirement'].replace(' (All maxed)', ''), u['result']) for u in u114_unions]
@@ -384,7 +388,7 @@ def evolutions_page(data, table):
             table(
                 ['Symptom', 'Most Common Cause', 'How to Fix It'],
                 [
-                    ('Spellbook or Glyph stays at max level', 'All 8 Belnades\' Spellbooks, 5 Glyphs, Discus, Hand Grenade, Wine Glass, Mace, Star Flail, Trident, and Pocket Knife require a Max-level passive.', 'Keep leveling the matching passive until it hits its maximum rank before opening the next boss chest.'),
+                    ('Spellbook or Glyph stays at max level', f'All 8 Belnades\' Spellbooks, 5 Glyphs, Discus, Hand Grenade, Wine Glass, Mace, Star Flail, Trident, and Pocket Knife ({max_pass_count} recipes total) require a Max-level passive.', 'Keep leveling the matching passive until it hits its maximum rank before opening the next boss chest.'),
                     ('Sonic Whip will not evolve', 'Sonic Whip or Skull O\'Maniac is sealed in Collection, or Skull O\'Maniac is missing.', 'Check Collection seals and verify Skull O\'Maniac is owned; see our Sonic Whip evolution route.'),
                     ('1.14 Union will not trigger', 'The base-game partner weapon is still in its unevolved form.', 'Evolve the base-game partner first (for example, Knife -> Thousand Edge before fusing with Valmanway -> Million Cut).'),
                     ('Chest gave gold or regular upgrades', 'The chest dropped before evolution-eligible waves, or another ready evolution claimed the chest first.', 'Defeat a pentagram trap boss or a later-minute boss for a qualifying evolution chest.'),
@@ -401,7 +405,7 @@ def evolutions_page(data, table):
         ),
         (
             'Which Ode to Castlevania evolutions require a max-level passive item?',
-            '21 standard evolutions require a maxed passive, including all 8 Belnades\' Spellbooks, Globus, Optical Shot, Sonic Dash, Luminatio, Umbra, Discus, Hand Grenade, Wine Glass, Mace, Star Flail, Trident, and Update 1.14\'s Pocket Knife (Max Torrona\'s Box).'
+            f'{max_pass_count} standard evolutions require a maxed passive, including all 8 Belnades\' Spellbooks, Globus, Optical Shot, Sonic Dash, Luminatio, Umbra, Discus, Hand Grenade, Wine Glass, Mace, Star Flail, Trident, and Update 1.14\'s Pocket Knife (Max Torrona\'s Box).'
         ),
         (
             'How do you evolve Pocket Knife into Claimh Solais?',
@@ -420,7 +424,7 @@ def evolutions_page(data, table):
             fmt='entry',
             eyebrow='VAMPIRE SURVIVORS · ODE TO CASTLEVANIA EVOLUTIONS',
             title='Ode to Castlevania Evolutions: All 60 Recipes (1.14)',
-            desc='Filter all 60 Vampire Survivors Ode to Castlevania weapon evolutions, 15 Update 1.14 unions, and 2 Gifts, including every max-level passive check.',
+            desc='Filter all 60 Vampire Survivors Ode to Castlevania weapon recipes: 40 evolutions, 18 unions (15 from Update 1.14), and 2 Gifts with passive checks.',
             h1='Vampire Survivors Ode to Castlevania Evolutions & 1.14 Unions',
             answer=answer,
             lead_block=lead_summary,
@@ -556,7 +560,7 @@ def codes_page(data, table):
         (
             'all-characters',
             'All 96 Ode to Castlevania characters & spell codes',
-            '<p>The roster is split into four layers: <strong>20 Visible</strong> characters available from the start, <strong>20 Hidden</strong> characters revealed by the Black Disk, <strong>40 Launch Secrets</strong> unlocked via Pile of Secrets and Ebony &amp; Crimson Stones, and <strong>16 Update 1.14 Secrets</strong> added in October 2025.</p>'
+            '<p>The roster is split into four layers: <strong>20 Visible</strong> characters shown in Character Selection right away (each still requires completing its listed coffin, gate, or evolution unlock before purchase), <strong>20 Hidden</strong> characters revealed by the Black Disk, <strong>40 Launch Secrets</strong> unlocked via Pile of Secrets and Ebony &amp; Crimson Stones, and <strong>16 Update 1.14 Secrets</strong> added in October 2025. Because <code class="spell-code">twinnado</code> covers both Stella &amp; Loretta Lecarde and Stella Lecarde while <code class="spell-code">cooltwin</code> covers both Loretta &amp; Stella Lecarde and Loretta Lecarde, the 96 character rows correspond to <strong>94 unique character spells</strong> (plus 19 relic, weapon-family, and skin spells below for <strong>113 unique spells total</strong>).</p>'
             + char_toolbar
             + char_table
             + fig(
