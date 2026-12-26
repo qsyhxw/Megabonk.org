@@ -105,10 +105,19 @@ PAGES = [
                 '<strong>Mid-run rejoin caveats:</strong> Dropped connections auto-reconnect for 45 s with your current build, and menu players can press Fight to rejoin (<code>[Coop] AllowRejoin</code> is on by default in 1.12.0). However, surrendering and rejoining—or reconnecting after the host changes stage—brings you back as a new character.',
                 '<strong>Crusade (Titan Hunt) limits:</strong> Crusade lobby, map voting, map tasks, and boss rooms are shared in 1.12.0, but after a map boss dies, Titan Blood and exit portals remain host-only, Goblin Cave chests and the final boss are not shared yet, and Restart is not followed.',
                 '<strong>Remaining guest visual &amp; upgrade limits:</strong> 1.12.0 renders partner heroes, skins, ascensions, beams, shields, and mini-game objects, but each player only sees their own channeling effect in the Mastery boss arena, guest “on dash dodge” upgrades do not trigger yet, and the Machinist’s rotating crystals do not show on partners.',
+                '<strong>Crossplay &amp; couch co-op / Remote Play:</strong> There is no native crossplay today (official H2 2027 co-op platform details are still TBD), and gskolber’s online mod only connects Windows PC players. For couch co-op on one screen, use robertojun22’s local controller mod on Windows rather than relying on Steam Remote Play Together, because Soulstone Survivors has no native split-screen UI.',
                 '<strong>Loader conflict &amp; clean rollback:</strong> Not compatible with MelonLoader mods (one mod loader at a time). To uninstall gskolber’s mod cleanly, delete <code>winhttp.dll</code>, <code>doorstop_config.ini</code>, <code>.doorstop_version</code>, the <code>dotnet</code> folder, and the <code>BepInEx</code> folder from the game directory. See the <a href="' + P + 'mods/">Mods &amp; Loaders guide</a> for loader details.',
             ])),
+            ('faq', 'Multiplayer &amp; Co-op FAQ', (
+                '<h3>Does Soulstone Survivors have official multiplayer or crossplay?</h3>'
+                + para('The current release is single-player with no native crossplay. Game Smithing’s 24 December 2026 roadmap schedules official co-op multiplayer for the second half of 2027 (supported platforms and crossplay details TBD).')
+                + '<h3>Can you play Soulstone Survivors couch co-op or split-screen?</h3>'
+                + para('Not natively. On Windows PC, you can play same-PC local co-op with multiple controllers using robertojun22’s Soulstone-Coop BepInEx mod, which avoids native Steam Remote Play Together UI conflicts.')
+                + '<h3>Which co-op mod works on the current Steam version?</h3>'
+                + para('For online multiplayer across separate Windows PCs, use gskolber’s Soulstone Coop v1.12.0 (released 22 December 2026 for game 1.5.3.2), supporting up to 8 players in Survivors, Mastery, and Crusade.')
+            )),
         ],
-        updated_label='25 December 2026',
+        updated_label='26 December 2026',
     ),
     dict(
         slug='builds',
@@ -177,15 +186,25 @@ PAGES = [
         h1='Turn your first runs into permanent progress',
         desc='Start Soulstone Survivors with a clear progression loop: permanent upgrades, focused skill choices, weapon checks and decisions after your first clear.',
         image='tree',
-        answer='Use your first 30 minutes to bank Minor Soulstones, buy global Skill Tree upgrades and Runic Power, and finish clean Void Fields clears with a focused 1–2 element build before pushing high Curses or Overlord cycles.',
+        answer='Expect to lose the scripted 1.0 tutorial boss fight against the <strong>Corrupted Arcane Weaver</strong> — then use your first 30 minutes to bank Minor Soulstones, buy global Skill Tree upgrades and Runic Power, and finish clean Void Fields clears with a focused 1–2 element build before pushing high Curses or Overlord cycles.',
         lead_extra=BEGINNER_TOP_STEPS,
         sections=[
             ('loop', 'Core Progression Loop', table(
                 ['Stage', 'What to Do', 'Why It Matters'],
                 [
+                    ['Prologue Tutorial', 'Follow the Stronghold &amp; Primordial Portal prompts until the Corrupted Weaver defeat.', 'Unlocks the main hub and Void Fields; prologue picks do not carry over.'],
                     ['Before Fight', 'Check character weapons, equipped runes, and affordable Skill Tree nodes.', 'Permanent stats and Runic Power carry across every future run.'],
                     ['During a Run', 'Dodge red ground telegraphs, focus 1–2 skill types, and prioritize Cast Frequency.', 'Focused upgrades scale far faster than six unrelated skills.'],
                     ['After a Clear', 'Take Blue Portal to spend materials, Red (<13m) for Overlord, or Yellow (<15m) for Endless.', 'Banking early materials speeds up weapon crafting and character unlocks.'],
+                ]
+            )),
+            ('tutorial-boss', 'Can You Beat the Tutorial Boss? (Corrupted Arcane Weaver)', para('<strong>No — the 1.0 opening fight against the Corrupted Arcane Weaver is a scripted, unwinnable defeat.</strong> At the end of the Void Hunters’ Stronghold prologue, the Weaver betrays the party beyond the Primordial Portal; midway through the duel she turns untargetable and covers the arena in unavoidable damage so the story transitions into the main game.') + table(
+                ['Common Tutorial Question', 'Direct Answer'],
+                [
+                    ['Can you beat the tutorial boss?', 'No. Dying to the Corrupted Arcane Weaver is required to finish the prologue and enter the main menu.'],
+                    ['Do prologue skills or gems carry over?', 'No. Rerolls are locked and every tutorial level-up resets once the real hub opens, so pick skills quickly and move forward.'],
+                    ['Is there a hidden achievement for surviving?', 'No. Surviving longer gives no extra achievement, title, or unlock.'],
+                    ['When do you fight her for real?', f'Progress through Void Fields into <a href="{P}titan-hunt/">Titan Hunt</a>, collect 4 Titan Blood, and enter the Primordial Portal to fight real Corrupted Void Hunters and the three-phase Void King.'],
                 ]
             )),
             ('spend', 'What to Upgrade First in the Skill Tree', '<div class="component-grid">' + ''.join([
@@ -201,6 +220,7 @@ PAGES = [
                 '<strong>Chasing Bumble circles too early:</strong> The <a href="' + P + 'bumble-crystal-order/">Frozen Wastelands winter event</a> is an optional secret boss task, not required for normal progression.',
             ])),
         ],
+        updated_label='26 December 2026',
     ),
     dict(
         slug='mods',
@@ -269,33 +289,39 @@ PAGES = [
         h1='Activate the Winter Sigils in crystal order',
         desc='Follow the Soulstone Survivors Bumble crystal order, position bosses inside Winter Sigils and check why a circle or Christmas Portal did not activate.',
         image='snow',
-        answer='Start directly on <strong>The Frozen Wastelands</strong> and activate the five Winter Sigils in <strong>Red → Blue → Yellow → Green → Purple</strong> order. Kill a Lord of the Void that drops the matching colour of major Soulstone <em>inside</em> its circle — standing in the circle while the boss dies outside will not light it.',
+        answer='Follow the five-wave <strong>boss color order</strong> — <strong>Red (Corrupted) → Blue (Vile) → Yellow/Orange (Wicked) → Green (Hateful) → Purple (Rogue)</strong> — directly on <strong>The Frozen Wastelands</strong>. Kill at least one Lord of the Void from each wave <em>inside</em> its matching Winter Sigil so the major Soulstone drops on the ring; standing in the circle while the boss dies outside will not light it.',
         sections=[
-            ('order', 'Five Winter Sigils Order & Map Locations', table(
-                ['Step', 'Crystal Colour', 'Map Position on Frozen Wastelands'],
+            ('order', 'Boss Color Order, Major Soulstones & Map Locations', table(
+                ['Boss Wave', 'Major Soulstone', 'Crystal Colour', 'Map Position on Frozen Wastelands'],
                 [
-                    ['1', 'Red', 'Bottom right'],
-                    ['2', 'Blue', 'Centre left'],
-                    ['3', 'Yellow', 'Top right'],
-                    ['4', 'Green', 'Bottom centre'],
-                    ['5', 'Purple', 'Top centre'],
+                    ['1st Wave', f'<div class="icon-cell">{icon_img("soulstone-corrupted.webp", "Corrupted Soulstone (Red)", 40)}<strong>Corrupted Soulstone</strong></div>', 'Red', 'Bottom right'],
+                    ['2nd Wave', f'<div class="icon-cell">{icon_img("soulstone-vile.webp", "Vile Soulstone (Blue)", 40)}<strong>Vile Soulstone</strong></div>', 'Blue', 'Centre left'],
+                    ['3rd Wave', f'<div class="icon-cell">{icon_img("soulstone-wicked.webp", "Wicked Soulstone (Yellow)", 40)}<strong>Wicked Soulstone</strong></div>', 'Yellow (Orange)', 'Top right'],
+                    ['4th Wave', f'<div class="icon-cell">{icon_img("soulstone-hateful.webp", "Hateful Soulstone (Green)", 40)}<strong>Hateful Soulstone</strong></div>', 'Green', 'Bottom centre'],
+                    ['5th Wave', f'<div class="icon-cell">{icon_img("soulstone-rogue.webp", "Rogue Soulstone (Purple)", 40)}<strong>Rogue Soulstone</strong></div>', 'Purple', 'Top centre'],
                 ]
-            ) + para('Each activated sigil shifts from grey to its matching crystal colour. Only major boss Soulstones trigger the circle; minor Soulstones do not count.')),
+            ) + para('Every regular Void Fields match spawns Lords of the Void across five fixed Soulstone waves in that exact colour sequence. On The Frozen Wastelands, killing just <strong>one</strong> boss from each wave inside its matching circle shifts the sigil’s lines from grey to glowing colour; minor Soulstones do not count.')),
+            ('rewards', 'Bumble Rewards & Curse Thresholds', para('Defeating <strong>Bumble, the Abominable</strong> completes up to three hidden Winterfall achievements (Easy, Medium, and Hard) and unlocks three seasonal active skills. To unlock all three tiers in one run, start at <strong>Curse Intensity 34+</strong> (if your build cannot comfortably hold 34, Curse 25+ covers the rebalanced 1.0 thresholds while Curse 0 still unlocks Surprise Gift):') + '<div class="component-grid">' + ''.join([
+                comp_card('skill-surprise-gift.webp', 'Surprise Gift (Any Curse)', 'CD 7.5s · Ice/Bomb trap: explodes for 600 damage and scatters 6 bombs (400 damage each) applying Paralysis.'),
+                comp_card('skill-helper-elves.webp', 'Summon Helper Elves (24+ Curse)', 'CD 30s · Summons 3 elves (max 6 active) that throw candy canes for 380 damage and 10% Slow.'),
+                comp_card('skill-avalanche.webp', 'Avalanche (25+ / 34+ Curse)', 'CD 5s · Fires 25 frontal snowballs over 3 seconds (80 damage each) applying 10% Slow.'),
+            ]) + '</div>'),
             ('position', 'Step-by-Step Activation & Christmas Portal', ol([
-                'Select <strong>The Frozen Wastelands</strong> directly from the map screen (do not arrive through an Endless portal).',
-                'Locate the next sigil in the Red → Blue → Yellow → Green → Purple sequence before the boss’s health gets low.',
-                'Lure the matching boss fully inside the ring before landing the killing blow and confirm the sigil lights up.',
-                'Once all five sigils glow, head <strong>below the Red sigil</strong> to enter the green <strong>Christmas Portal</strong> and fight Bumble, the Abominable.',
+                'Select <strong>The Frozen Wastelands</strong> directly from the map screen (do not arrive through an Endless or Overlord portal).',
+                'Skip Golems and autonomous summons that can kill or body-block a boss outside the ring; stack Armor and Block so you can hold position inside each circle on high Curses.',
+                'Move to the next sigil in the <strong>Red → Blue → Yellow → Green → Purple</strong> sequence before the current boss wave drops low, lure at least one Lord fully inside the ring for the killing blow, and confirm the grooves glow.',
+                'Once all five sigils glow and the 5th boss wave ends, head <strong>south below the Red sigil</strong> to enter the green <strong>Christmas Portal</strong> and defeat Bumble, the Abominable.',
             ])),
             ('missed', 'Troubleshooting a Circle That Will Not Light', table(
                 ['Symptom', 'How to Fix It'],
                 [
-                    ['Circle stays grey after boss kill', 'Confirm the boss died inside the ring and dropped the exact matching Soulstone colour.'],
-                    ['Bosses die instantly before reaching the circle', 'Stop taking automatic global damage upgrades while positioning, or lower Curse tier slightly for control.'],
+                    ['Circle stays grey after boss kill', 'Confirm the boss died inside the ring during the matching wave (1st Red through 5th Purple) and dropped that Major Soulstone colour.'],
+                    ['Bosses die before reaching the circle', 'Drop autonomous summons/Golems and avoid global off-screen damage upgrades while positioning, or lower Curse tier slightly for control.'],
                     ['No Winter Sigils appear on the map', 'Start a fresh run directly on The Frozen Wastelands rather than continuing through a Yellow/Red portal.'],
                     ['All 5 lit, no portal in the centre', 'Walk south below the Red (bottom-right) circle — the green Christmas Portal spawns there, not in the map centre.'],
                 ]
             ) + para(f'See the <a href="{P}portals/">Portals guide</a> for all 8 standard and secret portals.')),
         ],
+        updated_label='26 December 2026',
     ),
 ]

@@ -17,9 +17,10 @@ CARD_NAMES = {
     'mods': 'Mods',
     'ru/builds': 'Билды на русском',
 }
-HOME_DATE = '25 December 2026'
-CHECKED = '25 December 2026'
+HOME_DATE = '26 December 2026'
+CHECKED = '26 December 2026'
 UPDATES = [
+    ('26 Dec 2026', 'Added 1.0 Tutorial Boss guide (Corrupted Arcane Weaver scripted prologue), 5-wave boss Major Soulstone colour order with Bumble secret skill unlocks, and crossplay/couch co-op notes.', 'bumble-crystal-order/', 'Boss colour order & Bumble'),
     ('24 Dec 2026', 'Official 2027 Roadmap announced: Early 2027 QoL & balance update plus Nintendo Switch 2 release, mid-2027 DLC (new character, mode & free progression overhaul), and official co-op multiplayer in H2 2027.', 'co-op/', 'Co-op & roadmap status'),
     ('22 Dec 2026', 'Soulstone Coop 1.12.0 adds online Mastery (Unholy Cathedral) & Crusade (Titan Hunt), in-game co-op settings, shared debuffs/Team XP, pause-on-upgrade, and 45 s reconnect.', 'co-op/', 'Co-op 1.12.0 setup'),
     ('4 Dec 2026', 'Added full 23-character Tier List, searchable Character Unlocks, 83 Runes database, and 72 Titan Hunt powers.', 'tier-list/', 'Open Tier List'),
@@ -62,7 +63,8 @@ FAQ = [
     ('Should I take the Red Portal or Yellow Portal?', 'Enter the Red Portal (under 13 minutes) for Overlord Mode boss scaling and Chaoswalker/Runic Power unlocks, the Yellow Portal (under 15 minutes) for Endless enemy density and Legionnaire, or the Blue Portal to bank materials safely.', 'portals/', 'All 8 portals compared'),
     ('How do you unlock Artifact Power?', 'Craft all four base weapons for that character, reach Prestige Level 70, and upgrade the weapon to Relic Tier at the Blacksmith.', 'artifact-power/', 'Artifact Power guide'),
     ('Does Soulstone Survivors have multiplayer or co-op?', 'The current release is single-player, though Game Smithing announced on 24 December 2026 that official co-op multiplayer support is planned for the second half of 2027. Until then, Windows PC players can use fan mods for online (gskolber Soulstone Coop 1.12.0, supporting Survivors, Mastery, and Crusade) or same-PC local (robertojun22) co-op.', 'co-op/', 'Co-op & 2027 roadmap'),
-    ('What is the Bumble crystal order on Frozen Wastelands?', 'Activate the five Winter Sigils in Red → Blue → Yellow → Green → Purple order by killing the matching Soulstone boss inside each circle, then take the green Christmas Portal below the Red sigil.', 'bumble-crystal-order/', 'Bumble crystal order'),
+    ('What is the boss color order for Bumble on Frozen Wastelands?', 'Kill one Lord of the Void per wave inside its matching Winter Sigil in Red (Corrupted) → Blue (Vile) → Yellow (Wicked) → Green (Hateful) → Purple (Rogue) order, then take the green Christmas Portal below Red to fight Bumble and unlock Surprise Gift, Summon Helper Elves, and Avalanche.', 'bumble-crystal-order/', 'Boss colour order & Bumble'),
+    ('Can you beat the tutorial boss in Soulstone Survivors?', 'No. The 1.0 prologue fight against the Corrupted Arcane Weaver is a scripted defeat that unlocks the main hub and Void Fields; prologue skills do not carry over and there is no hidden achievement for surviving.', 'beginners-guide/#tutorial-boss', 'Tutorial boss & beginner guide'),
     ('Are there any Soulstone Survivors redeem codes?', 'No. Soulstone Survivors does not have an in-game promo or redeem code system; all characters, weapons, and runes unlock through gameplay milestones and the Skill Tree.', 'characters/', 'Character unlock table'),
     ('Is Soulstone Survivors on PS5, Xbox, or Nintendo Switch?', 'Steam lists Windows, macOS, and Linux, and the official website links PS5 and Xbox Series versions. On 24 December 2026, Game Smithing confirmed a Nintendo Switch 2 version is planned for Early 2027.', 'beginners-guide/', 'Beginner guide'),
 ]

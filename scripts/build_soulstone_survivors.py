@@ -213,11 +213,33 @@ def build():
         raw_gseo = gseo_path.read_bytes().decode('utf-8')
         eol = '\r\n' if '\r\n' in raw_gseo else '\n'
         gseo = json.loads(raw_gseo)
+        COOP_FAQS = [
+            'Does Soulstone Survivors have official multiplayer or crossplay?',
+            'Can you play Soulstone Survivors couch co-op or split-screen?',
+            'Which co-op mod works on the current Steam version?',
+        ]
+        COOP_REVIEWED = ['Which route fits your group?'] + COOP_FAQS
+        BEG_REVIEWED = ['Can You Beat the Tutorial Boss? (Corrupted Arcane Weaver)']
+        changed_gseo = False
         home_entry = gseo.setdefault('pages', {}).setdefault('soulstone-survivors/index.html', {})
-        if home_entry.get('questions') != FAQ_QUESTIONS:
+        if home_entry.get('questions') != FAQ_QUESTIONS or home_entry.get('reviewed_candidates') != FAQ_QUESTIONS:
             home_entry['questions'] = list(FAQ_QUESTIONS)
             home_entry['reviewed_candidates'] = list(FAQ_QUESTIONS)
-            home_entry['faq_review'] = 'Updated 2026-12-04: 8 visible hub FAQs synced with Soulstone Survivors 1.0+ guides.'
+            home_entry['faq_review'] = 'Updated 2026-12-26: 9 visible hub FAQs synced with Soulstone Survivors 1.0+ guides.'
+            changed_gseo = True
+        coop_entry = gseo.setdefault('pages', {}).setdefault('soulstone-survivors/co-op/index.html', {})
+        if coop_entry.get('questions') != COOP_FAQS or coop_entry.get('reviewed_candidates') != COOP_REVIEWED:
+            coop_entry['questions'] = list(COOP_FAQS)
+            coop_entry['reviewed_candidates'] = list(COOP_REVIEWED)
+            coop_entry['faq_review'] = 'Updated 2026-12-26: 3 visible #faq questions covering official H2 2027 multiplayer, crossplay, couch co-op, and v1.12.0.'
+            changed_gseo = True
+        beg_entry = gseo.setdefault('pages', {}).setdefault('soulstone-survivors/beginners-guide/index.html', {})
+        if beg_entry.get('reviewed_candidates') != BEG_REVIEWED:
+            beg_entry['questions'] = []
+            beg_entry['reviewed_candidates'] = list(BEG_REVIEWED)
+            beg_entry['faq_review'] = 'Updated 2026-12-26: reviewed #tutorial-boss H2 question; kept out of FAQPage schema (no #faq section).'
+            changed_gseo = True
+        if changed_gseo:
             gseo_path.write_bytes((json.dumps(gseo, ensure_ascii=False, indent=2) + '\n').replace('\n', eol).encode('utf-8'))
     # 1. Existing 7 pages
     for p in PAGES:
@@ -292,7 +314,7 @@ def build():
         if home_entry.get('questions') != FAQ_QUESTIONS:
             home_entry['questions'] = list(FAQ_QUESTIONS)
             home_entry['reviewed_candidates'] = list(FAQ_QUESTIONS)
-            home_entry['faq_review'] = 'Updated 2026-12-04: 8 visible hub FAQs synced with Soulstone Survivors 1.0+ guides.'
+            home_entry['faq_review'] = 'Updated 2026-12-26: 9 visible hub FAQs synced with Soulstone Survivors 1.0+ guides.'
             gseo_path.write_text((json.dumps(gseo, ensure_ascii=False, indent=2) + '\n').replace('\n', eol), encoding='utf-8', newline='')
 
     # 7. Run game_seo edit so FAQ/Breadcrumb order is deterministic
