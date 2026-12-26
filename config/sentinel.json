@@ -439,12 +439,29 @@
       "url": "https://d2survivors.lol/download/",
       "extract": "<main[^>]*>(.*?)</main>",
       "min_chars": 1000,
-      "note": "Monitors Windows/macOS/Linux installers and platform or file requirement changes.",
+      "note": "Monitors Windows/macOS/Linux installers and platform or file requirement changes on /download/.",
       "affected": [
+        "/d2-survivors/",
         "/d2-survivors/setup/",
         "/d2-survivors/play/",
         "/d2-survivors/ko/",
+        "/d2-survivors/ko/mobile/",
         "/d2-survivors/zh/localization/"
+      ]
+    },
+    {
+      "id": "d2-survivors-home-download",
+      "name": "D2 Survivors home #download installer links (incl. Intel Mac)",
+      "type": "page_hash",
+      "url": "https://d2survivors.lol/",
+      "extract": "<div[^>]*id=[\"']download[\"'][^>]*>(.*?<div class=[\"']hero-other[\"']>.*?</div>)",
+      "min_chars": 400,
+      "note": "Monitors only the home #download installer link block (Windows/Apple Silicon/Intel Mac/Linux) without the live leaderboard to catch new or removed desktop builds.",
+      "affected": [
+        "/d2-survivors/",
+        "/d2-survivors/setup/",
+        "/d2-survivors/ko/",
+        "/d2-survivors/ko/mobile/"
       ]
     },
     {
