@@ -112,7 +112,7 @@ PAGES = {}
 # ---------------------------------------------------------------- beginner guide (08 F8)
 PAGES['beginners-guide/'] = dict(
     format='beginner', h1='PokéSurvivor beginner guide: your first run',
-    updated_iso='2026-12-20',
+    updated_iso='2026-12-26',
     answer=('Open pokesurvivor.com, pick a partner and keep moving: your active move fires on its own while you dodge. '
             'Take one card per level, decide on evolution at levels [[evo]], and spend PokéCoins on your main partner’s upgrades between runs. '
             'Sign up first if you want to keep your progress.'),
@@ -126,7 +126,7 @@ PAGES['beginners-guide/'] = dict(
         'After the run, buy Magnet, Vitality and Strength levels for the partner you will keep using.',
     ]),
     parts=[
-        ('december-update', 'How to find a missing move', '<p>Level-up and egg moves can appear on cards. If your partner learns a move by TM or tutor, check Kecleon instead of rerolling cards. Swapping the shop selection costs 50,000 coins for eight other TMs, up to three times daily. Save your coins if you still need permanent upgrades—note that Second item (1,500) and Third item (3,000) dropped sharply on December 13, bringing a full upgrade set down to 57,970 PokéCoins. Open Pause → Run stats (F3 by default) to compare real damage (excluding overkill, plus a “To Arceus” column) before investing more levels. Enemy numbers increase by another 10% every five minutes.</p><p><strong>Communities &amp; tournaments (18–19 December 2026):</strong> the main menu has a <strong>Communities</strong> button where you can join up to 3 creator communities for weekly one-tap ' + a('codes/', 'gift codes') + ', Monday mailbox rewards and ' + a('events/#december-update', 'Creator tournaments') + ' (Normal solo runs on the same map, including shared rift, Eternatus and Arceus arenas, spectating after you fall, optional stream join codes on Tier 3 tournaments, a 5-second level-up card timer, 10 seconds for fusions, the Move Deleter, items, powers, evolutions and forms, and a 30-second pause limit). The December Advent calendar sits on the gift icon in the top bar next to What’s new.</p>'),
+        ('december-update', 'How to find a missing move', '<p>Level-up and egg moves can appear on cards. If your partner learns a move by TM or tutor, check Kecleon instead of rerolling cards. Swapping the shop selection costs 50,000 coins for eight other TMs, up to three times daily. Save your coins if you still need permanent upgrades—note that Second item (1,500) and Third item (3,000) dropped sharply on December 13, bringing a full upgrade set down to 57,970 PokéCoins. Open Pause → Run stats (F3 by default) to compare real damage (excluding overkill, plus a “To Arceus” column) before investing more levels. Enemy numbers increase by another 10% every five minutes.</p><p><strong>Communities &amp; tournaments (18–25 December 2026):</strong> the main menu has a <strong>Communities</strong> button where you can join up to 3 creator communities for weekly and extra one-tap ' + a('codes/', 'gift codes') + ', Monday mailbox rewards and ' + a('events/#december-update', 'Creator tournaments') + ' (Normal solo runs on the same map, including shared rift, Eternatus and Arceus arenas, spectating after you fall, optional stream join codes on Tier 3 tournaments, a 5-second timer for every prompt—level-up cards and items pick one at random, while since 25 December fusions and powers are lost if you do not choose, evolutions and forms stay as they are, and the Move Deleter changes nothing—plus a 30-second pause limit). The December Advent calendar sits on the gift icon in the top bar next to What’s new.</p>'),
         ('controls', 'Controls on PC, phone and controller',
          tbl(['Action', 'Keyboard', 'Phone (landscape)', 'Controller'], [
              ['Move', 'WASD or arrow keys', 'Drag anywhere; the joystick appears where you touch', 'Left stick or D-pad'],
@@ -229,7 +229,7 @@ PAGES['builds/'] = dict(
 # ---------------------------------------------------------------- gacha
 PAGES['gacha/'] = dict(
     format='other', h1='PokéSurvivor gacha: tickets, pull costs and pity',
-    updated_iso='2026-12-19',
+    updated_iso='2026-12-26',
     desc='How to get PokéSurvivor gacha tickets, what each pull button costs, the drop odds, the ×10 Epic guarantee and the 70-pull legendary pity per region.',
     answer=('A ten-pull costs 10 tickets or one ×10 ticket; a hundred-pull costs 100 tickets or ten ×10 tickets. Every ×10 pull guarantees at least one Epic, and after 70 pulls without a Legendary on a region’s banner the next one is Legendary. '
             'You earn tickets by playing: defeated Pokémon drop them now and then, and bosses, rift legendaries and the weekly challenge give ×10 tickets.'),
@@ -254,7 +254,7 @@ PAGES['gacha/'] = dict(
              ['Lost Pokémon event', 'One ticket'],
              ['Hard / Nightmare difficulty', '×1.5 / ×2 coins and tickets'],
              ['Advent calendar (1–24 Dec)', 'Gift icon in the top bar next to What’s new (online account required; wiggles with a red dot when a box is ready): tickets, coins, Ice-type Pokémon, Glacial Frame (epic) and 6 Christmas skins; legendary boxes on 15, 21 and 24 December (shiny Ice-type + guaranteed Christmas skin)'],
-             ['Gift codes &amp; Creator communities', 'Redeem codes in Settings → Codes or claim weekly creator Codes of the week with one tap inside Communities (up to 3 communities) for tickets, coins, random TMs, Pokémon (including random unowned shinies) and skins; Code Saturdays also drops one Discord code and one forum code per 100 new YouTube subscribers (10,000 coins + 20 ×10 tickets each), and community play pays Monday Mailbox coins and reward boxes. See ' + a('codes/', 'active PokéSurvivor codes')],
+             ['Gift codes &amp; Creator communities', 'Redeem codes in Settings → Codes or claim weekly creator Codes of the week (and any extra creator code shown alongside them since 25 December) with one tap inside Communities (up to 3 communities) for tickets, coins, random TMs, Pokémon (including random unowned shinies) and skins; Code Saturdays also drops one Discord code and one forum code per 100 new YouTube subscribers (10,000 coins + 20 ×10 tickets each), and community play pays Monday Mailbox coins and reward boxes. See ' + a('codes/', 'active PokéSurvivor codes')],
              ['Community Forum ranks', 'Participation in the in-game Forum button earns Exploration Points; every rank and medal awards gacha tickets'],
          ]) + fig('run-end', 'Even a short run pays out: this 1:20 run earned 2 tickets.') + '<p>Tickets cannot be bought with real money. Tickets you pick up in a run are saved when the run ends; if the game closes halfway, you get them when you come back. For the December Advent calendar, open each day’s box on its own date or it freezes (boxes for 1 and 2 December stay openable anytime), and duplicate protection awards something you do not already own.</p>'),
         ('odds', 'Odds and guarantees',
@@ -274,13 +274,13 @@ PAGES['gacha/'] = dict(
 _LEG_COUNT, _LEG_ARENA_TBL = legendaries_by_arena_table()
 PAGES['rifts/'] = dict(
     format='other', h1='PokéSurvivor rifts: times, arenas and bonds',
-    updated_iso='2026-12-23',
+    updated_iso='2026-12-26',
     desc='When PokéSurvivor rifts open ([[rift_all]] minutes), the 18 legendary arenas, and what a win gives: a ×10 ticket, a bond and a held item.',
     answer=('Rifts open at [[rift_all]] minutes of a run. Step in to fight a legendary in an arena of its type: a win gives a ×10 ticket, a bond that links two moves into one slot, and a held item; '
             'a loss sends you back to the map with nothing. The minute-[[rift_last]] rift only gives a bond if you missed an earlier one.'),
     parts=[
         ('times', 'When rifts open',
-         rift_table() + '<p>In co-op everyone enters together. Legendaries you are missing in your collection show up more often, and since 16 December 2026 rifts also lean toward arenas of types you have not beaten yet, making the <strong>“Rift traveler”</strong> achievement easier to finish. In ' + a('events/#december-update', 'Creator tournaments') + ' (updated 19 December 2026), rift arenas sit in the same spot for every player so you can see other entrants inside rifts too, and fusion, item and form choices carry a <strong>10-second</strong> timer.</p>'),
+         rift_table() + '<p>In co-op everyone enters together. Legendaries you are missing in your collection show up more often, and since 16 December 2026 rifts also lean toward arenas of types you have not beaten yet, making the <strong>“Rift traveler”</strong> achievement easier to finish. In ' + a('events/#december-update', 'Creator tournaments') + ' (updated 25 December 2026), rift arenas sit in the same spot for every player so you can see other entrants inside rifts too, and fusion, item and form choices carry a <strong>5-second</strong> timer (down from 10: if you do not choose in time, the fusion is lost, your form stays as it is, and an item is picked at random).</p>'),
         ('arenas', f'The 18 arenas and all {_LEG_COUNT} legendaries',
          '<p>Dual-type legendaries pick one of their types for the arena, so they appear in both matching rows below. Terrain matters: lava burns, ice is slippery and water slows you. Legendaries fight in three phases with five moving attacks per type and an ultimate. Filter all ' + str(_LEG_COUNT) + ' legendaries with their abilities in the ' + a('pokedex/?role=legendary', 'PokéSurvivor Pokédex (Legendaries)') + '.</p>' + _LEG_ARENA_TBL),
         ('win', 'How to win a rift',
@@ -298,12 +298,12 @@ PAGES['rifts/'] = dict(
 # ---------------------------------------------------------------- Arceus
 PAGES['arceus-judgment/'] = dict(
     format='other', h1='PokéSurvivor Judgment of Arceus: how to last longer',
-    updated_iso='2026-12-20',
+    updated_iso='2026-12-26',
     desc='How the PokéSurvivor Judgment of Arceus works at minute [[ar]]: its attacks by time, the items it breaks, how fast it chases you and how to score more time and damage.',
     answer=('At minute [[ar]] Arceus takes you to the Hall of Origin. It cannot be beaten: your score is how long you last and how much damage you deal. '
             'It breaks one held item at [[brk]] minutes, ignores Protect, Sturdy and Focus Sash, and is faster than you after 3 minutes; lasting 10 minutes (about [[ar10]]:00 of run time) is a top result.'),
     parts=[
-        ('december-update', 'December 13–19 changes &amp; Christmas rewards', '<p>Reach Arceus by January 6 for 60 candy canes and a chance at a Christmas box. Arrival grants the canes even if your damage score is low. Since December 13, the pause menu and end-of-run summary include a <strong>“To Arceus”</strong> column showing real damage dealt by each move (including broken moves), Arceus rankings (times and damage on every board) and Santa Snorlax Chase rankings were reset after the move and chase updates, and co-op Judgment timers now stay synced under lag. Since <strong>17 December 2026</strong>, <strong>solo</strong> Arceus’s Judgment runs on your device again—eliminating connection stutters and “Connecting to Arceus…” prompts—while the server checks only the elapsed time so bad Wi-Fi or low FPS gives no advantage (slow-motion runs do not count for the leaderboard). In <strong>co-op groups</strong>, the server still runs Judgment so one player’s connection does not slow Arceus down for everyone else (with up to 30 seconds of automatic reconnection on brief drops, alternate-connection fallback, and off-server damage excluded from the leaderboard). The December 16 patch also fixed solo broken moves continuing to fire after Arceus broke them. Since <strong>19 December 2026</strong>, in ' + a('events/#december-update', 'Creator tournaments') + ', Eternatus and Arceus’s Hall of Origin sit in the same place for every entrant so you see each other there as well, and after falling you stay in the match spectating remaining players (switch with ◀ ▶ or the player list, and view your summary anytime).</p>'),
+        ('december-update', 'December 13–25 changes &amp; Christmas rewards', '<p>Reach Arceus by January 6 for 60 candy canes and a chance at a Christmas box. Arrival grants the canes even if your damage score is low. Since December 13, the pause menu and end-of-run summary include a <strong>“To Arceus”</strong> column showing real damage dealt by each move (including broken moves), Arceus rankings (times and damage on every board) and Santa Snorlax Chase rankings were reset after the move and chase updates, and co-op Judgment timers now stay synced under lag. Since <strong>17 December 2026</strong>, <strong>solo</strong> Arceus’s Judgment runs on your device again—eliminating connection stutters and “Connecting to Arceus…” prompts—while the server checks only the elapsed time so bad Wi-Fi or low FPS gives no advantage (slow-motion runs do not count for the leaderboard). In <strong>co-op groups</strong>, the server still runs Judgment so one player’s connection does not slow Arceus down for everyone else (with up to 30 seconds of automatic reconnection on brief drops, alternate-connection fallback, and off-server damage excluded from the leaderboard); since <strong>25 December 2026</strong>, if the host’s connection drops briefly and pauses the game, Arceus no longer keeps casting attacks during the pause so they do not all land at once when the connection returns. The December 16 patch also fixed solo broken moves continuing to fire after Arceus broke them. Since <strong>19 December 2026</strong>, in ' + a('events/#december-update', 'Creator tournaments') + ', Eternatus and Arceus’s Hall of Origin sit in the same place for every entrant so you see each other there as well, and after falling you stay in the match spectating remaining players (switch with ◀ ▶ or the player list, and view your summary anytime).</p>'),
         ('before', 'Before minute [[ar]]',
          ul(['Beat Eternamax Eternatus at [[et]]:00 for a power: Mega Evolution (40 s uptime) or Stellar Terastal (×1.3 all moves) give the highest sustained damage, while Dynamax/Gigantamax gives an emergency double-HP window. See ' + a('powers/', 'all four powers compared') + '.',
              'Collect every bit of experience, coins and heals on the ground before [[ar]]:00: it disappears when you travel.',
@@ -376,7 +376,7 @@ PAGES['mobile/'] = dict(
 # ---------------------------------------------------------------- save and sync (08 F6)
 PAGES['save-and-sync/'] = dict(
     format='fix', h1='PokéSurvivor save and sync: keep your progress',
-    updated_iso='2026-12-19',
+    updated_iso='2026-12-26',
     desc='Fix missing PokéSurvivor progress: why guest progress is lost, how account saves and runs sync between devices, and what to do when coins, tickets or eggs seem missing.',
     answer='Progress is only kept with an account. If the menu says “Guest mode: not saved”, sign up before you close the game; then log in with the same account on any other device.',
     lead=ol([
@@ -396,7 +396,7 @@ PAGES['save-and-sync/'] = dict(
              ['Egg from a rift not in the Bag', 'Rift eggs arrive when the run ends', 'Finish the run, then open the Bag'],
              ['Offline download progress not online', 'The itch.io copy saves only in that browser', 'Play online at pokesurvivor.com to use an account'],
              ['Play-page progress not on pokesurvivor.com', 'Our ' + a('play/', 'Play page') + ' loads a third-party edition (pokesurvivor.pro)', 'Use one site for your main progress'],
-             ['Cannot open Advent calendar or redeem a gift code', 'Playing as guest, missed that day’s date, or code already used', 'Log in to an online account first; open the Advent calendar from the gift icon in the top bar next to What’s new (boxes 1–24 Dec open on their own date except 1–2 Dec), redeem public codes in Settings → Codes (once per account), or claim weekly creator codes in Communities'],
+             ['Cannot open Advent calendar or redeem a gift code', 'Playing as guest, missed that day’s date, or code already used', 'Log in to an online account first; open the Advent calendar from the gift icon in the top bar next to What’s new (boxes 1–24 Dec open on their own date except 1–2 Dec), redeem public codes in Settings → Codes (once per account), or claim weekly and extra creator codes in Communities'],
              ['Active run ended when a Creator tournament started or was cancelled', '18 December 2026 Creator tournament handoff', 'When a Creator tournament starts, any run you were already playing ends and is saved automatically; if a creator cancels a tournament even after it starts, your tournament run ends, is saved and pays out as usual'],
          ]) + fig('account')),
         ('account', 'Protect your account',
@@ -413,13 +413,13 @@ PAGES['save-and-sync/'] = dict(
 # ---------------------------------------------------------------- multiplayer (08 F7)
 PAGES['multiplayer/'] = dict(
     format='platform', h1='PokéSurvivor multiplayer: co-op with friends',
-    updated_iso='2026-12-20',
+    updated_iso='2026-12-26',
     desc='Play PokéSurvivor co-op with up to [[coop]] friends: account requirement, adding friends and rooms, co-op rules for rifts, bosses and Arceus, and fixing lag with the ping display.',
     answer=('Yes: PokéSurvivor has online co-op for up to [[coop]] players. Everyone needs an account on pokesurvivor.com; add friends in the Friends menu, '
             'invite them to a room and the host starts the run. A downed teammate can be revived.'),
     lead=tbl(['Mode', 'Players', 'Account', 'Notes'], [
         ['Co-op room', 'Up to 4', 'Required for everyone', 'Shared run; revive fallen teammates'],
-        ['Creator tournament', 'Community members', 'Required (join community first; Tier 3 may require a stream code)', 'Same-map Normal solo run via Communities; ghosts visible on map, rifts, Eternatus &amp; Arceus, spectate survivors with ◀ ▶ after falling, 5 s card / 10 s choice / 30 s pause timers (' + a('events/#december-update', 'full rules') + ')'],
+        ['Creator tournament', 'Community members', 'Required (join community first; Tier 3 may require a stream code)', 'Same-map Normal solo run via Communities; ghosts visible on map, rifts, Eternatus &amp; Arceus, spectate survivors with ◀ ▶ after falling, 5 s timers (cards/items random; missed fusion/power lost; evo/form/Move Deleter unchanged) &amp; 30 s pause cap (' + a('events/#december-update', 'full rules') + ')'],
         ['Solo run', '1', 'Optional (guest not saved)', 'Team Rocket casino appears only solo'],
         ['Weekly challenge', '1', '—', 'Same map and Pokémon for everyone, one attempt a week'],
         ['Offline download', '1', '—', 'No co-op'],
@@ -436,7 +436,7 @@ PAGES['multiplayer/'] = dict(
          tbl(['Moment', 'In co-op'], [
              ['Rifts', 'Everyone enters together'],
              ['Eternatus (20:00)', 'You can revive each other; solo, a fall ends the run'],
-             ['Judgment of Arceus', 'The first fall can be revived; a second fall means you are judged and out. In groups the server still runs Judgment (unlike solo, which returned to local device execution on 17 December 2026) so one player’s connection does not slow Arceus down for everyone else'],
+             ['Judgment of Arceus', 'The first fall can be revived; a second fall means you are judged and out. In groups the server still runs Judgment (unlike solo, which returned to local device execution on 17 December 2026) so one player’s connection does not slow Arceus down for everyone else; since 25 December 2026, brief host connection drops that pause the game no longer let Arceus pile up attacks that land all at once on reconnect'],
              ['Munchlax event', 'Its gift appears at each player’s feet, one each'],
              ['Upgrades', 'Everyone brings their own Pokémon’s upgrades'],
          ])),
@@ -447,14 +447,14 @@ PAGES['multiplayer/'] = dict(
                'If the host switches tabs or stops responding, the others wait 30 seconds; after that the host passes to another player and the run goes on. Keep the game tab in front. If you yourself are away longer than the group waits (about one minute), your run ends with what you had; rewards earned while the game is hidden, locked or offline go to the group, not to you.',
                'A host leaving after everyone picked a card no longer freezes the run, and “X is choosing…” stuck screens were fixed on 14 November: reload once if you still see one. Since 18 November, co-op no longer shows “reconnecting…” forever after a host change. <strong>Group play host-transfer fix (9 December 2026):</strong> if the host leaves in the middle of a horde, the run no longer breaks for the player who takes over — it now carries on normally.',
                '<strong>Real damage &amp; laggy co-op fixes (3 &amp; 13 December 2026):</strong> non-host final summary “Damage” no longer spikes under lag, and since December 13 both F3 and pause totals count real damage (excluding overkill) while laggy co-op no longer lets the run clock go backwards or desync Arceus’s Judgment timer between players.',
-               '<strong>Room fallback &amp; group stability fixes (16 December 2026):</strong> if the main room server cannot be reached from your region (“Couldn’t create the room” / “Couldn’t join the room”), the game now tries the alternate address right away and states the reason if it still fails. Teammates who miss the Eternatus signal during a brief drop are still moved into the fight, downed players no longer gain phantom HP from Vigor, Health Mochi or evolving, and if the host falls in Arceus’s Judgment, off-server teammates are still attacked while off-server damage no longer counts for the leaderboard.',
+               '<strong>Room fallback &amp; group stability fixes (16 &amp; 25 December 2026):</strong> if the main room server cannot be reached from your region (“Couldn’t create the room” / “Couldn’t join the room”), the game now tries the alternate address right away and states the reason if it still fails. Teammates who miss the Eternatus signal during a brief drop are still moved into the fight, downed players no longer gain phantom HP from Vigor, Health Mochi or evolving, and if the host falls in Arceus’s Judgment, off-server teammates are still attacked while off-server damage no longer counts for the leaderboard. Since <strong>25 December 2026</strong>, if the host’s connection drops briefly during a group Arceus fight and pauses the game, Arceus stops casting attacks while paused so they no longer all land at once when the connection comes back.',
                'More fixes: ' + a('troubleshooting/', 'loading, freezes and lag') + '.'])),
     ])
 
 # ---------------------------------------------------------------- troubleshooting (08 F6)
 PAGES['troubleshooting/'] = dict(
     format='fix', h1='PokéSurvivor not working: freezes, lag and loading',
-    updated_iso='2026-12-20',
+    updated_iso='2026-12-26',
     desc='Fix PokéSurvivor not loading, freezing or lagging: graphics settings that cut stutter, phone orientation, co-op ping, and what to try when a run or room gets stuck.',
     answer='Most stutter and freezes go away with lower graphics settings. Reload pokesurvivor.com in its own tab, then set Quality to Low and Pokémon effects to “Only my partner”.',
     lead=ol([
@@ -478,10 +478,11 @@ PAGES['troubleshooting/'] = dict(
              ['“Couldn’t create the room” or “Couldn’t join the room”', 'Primary room server unreachable from your region (fixed 16 December 2026)', 'Reload pokesurvivor.com so the game tries the alternate room server automatically; if it still fails, the error message now explains why'],
              ['Phone FPS gradually sinks until near-freeze, or map goes blank mid-stage', 'Mobile performance / graphics-context reset bug (fixed 16 December 2026)', 'Reload pokesurvivor.com; gradual FPS decay since 14 Dec is fixed and floors, Dynamax rubble and Team Rocket’s balloon now redraw immediately after a graphics reset'],
              ['Co-op paused for everyone', 'The host switched tabs or lost connection', 'Keep the game tab in front; after 30 seconds the host passes to another player'],
+             ['Arceus attacks all land at once after a brief co-op host disconnect', 'Group Judgment pause bug (fixed 25 December 2026)', 'Reload pokesurvivor.com: while the game is paused during a brief host connection drop, Arceus no longer keeps casting attacks that pile up when the connection returns'],
              ['Finished enemies stay standing and soak hits in laggy co-op', 'Non-host lag desync (fixed 3 December 2026)', 'Reload pokesurvivor.com so defeated enemies drop immediately on your screen and attacks move to the next target; check Show ping if lag continues'],
              ['Damage numbers look lower than before (or spiked to millions in co-op)', '3 December 2026 real-damage counting', 'Pause and end-of-run Damage now counts only HP actually taken off enemies (no overkill), and the host counts hit-by-hit damage for every co-op player; reload if an older tab still shows inflated co-op totals'],
              ['Advent calendar shows only day numbers (missing gift boxes)', 'Ad blocker hiding calendar boxes (fixed 2 December 2026)', 'Reload pokesurvivor.com to load the 2 December fix (since 18 December the Advent calendar is the gift icon in the top bar next to What’s new); if boxes still fail to appear, pause ad-blocking extensions on pokesurvivor.com'],
-             ['Run ended, choice picked itself, pause resumed or join asked for a code in a Creator tournament', '18–19 December 2026 Creator tournament rules', 'Tier 3 tournaments can require a stream join code; starting a tournament ends and saves any other active run; level-up cards auto-pick after 5 s, fusions, Move Deleter, items, powers, evolutions and forms auto-pick after 10 s (Move Deleter changes nothing), and pausing ends after 30 s; falling switches to spectating survivors (◀ ▶ or list, summary anytime); last survivor wins automatically, and creator-cancelled runs still save and pay out'],
+             ['Run ended, choice skipped or picked itself, pause resumed or join asked for a code in a Creator tournament', '18–25 December 2026 Creator tournament rules', 'Tier 3 tournaments can require a stream join code; starting a tournament ends and saves any other active run; level-up cards and items pick one at random after 5 s; since 25 December, fusions, powers, evolutions, forms and the Move Deleter also get 5 s (down from 10) and give nothing if you do not choose (fusion and power are lost, evolution and form stay as they are, Move Deleter changes nothing), and pausing ends after 30 s; falling switches to spectating survivors (◀ ▶ or list, summary anytime); last survivor wins automatically, and creator-cancelled runs still save and pay out'],
              ['Enemies freeze at the screen edge', 'Very unusual window shape', 'Return the window to a normal size'],
          ]) + fig('graphics')),
         ('stuck', 'Stuck runs and rooms',
@@ -526,7 +527,7 @@ PAGES['es/mobile/'] = dict(
 
 # ---------------------------------------------------------------- Chinese beginner guide
 PAGES['zh/beginners-guide/'] = dict(
-    updated_iso='2026-12-20',
+    updated_iso='2026-12-26',
     format='beginner', h1='PokéSurvivor 中文入门攻略',
     answer='打开 pokesurvivor.com，在设置里把语言改成简体或繁体中文，选好伙伴后只管移动躲避：当前招式会自动攻击。每次升级选一张卡，[[evo1]] 级和 [[evo2]] 级可选择是否进化；想保留进度先注册账号，访客进度离开就会丢失。',
     lead=ol([
@@ -539,7 +540,7 @@ PAGES['zh/beginners-guide/'] = dict(
         '结束后用 PokéCoins 在 Upgrades 里给主力伙伴买 Magnet、Vitality、Strength。',
     ]),
     parts=[
-        ('december-update', '想要的招式一直不出怎么办', '<p>升级招式和蛋招式可以从卡牌中获得。若伙伴靠招式学习器或教学才能学会该招式，先去变隐龙商店查找对应的学习器，商店的学习器图鉴共收录 247 种。当天没上架想要的学习器时，可以花 50,000 金币换一批，换出另外 8 种。每天最多换 3 次，只影响自己的商店。每过五分钟，敌人数量再增加 10%。暂停后查看本局统计（默认 F3），对比每秒伤害再决定强化哪一招。</p><p><strong>12 月 18–19 日创作者社区与锦标赛变动：</strong>主菜单新增 <strong>Communities</strong> 按钮，可加入最多 3 个创作者社区一键领取每周礼包码（详见' + a('zh/codes/', '中文兑换码 / 兌換碼汇总') + '）并报名创作者锦标赛（Normal 单人同图开局，Tier 3 锦标赛可设直播口令；裂隙、无极汰那与阿尔宙斯大厅全员同场地可见，阵亡后可按 ◀ ▶ 或列表观战存活玩家；升级卡 5 秒未选自动随机选取，融合/忘招师/物品/力量/进化/形态限时 10 秒、暂停限时 30 秒）；12 月倒数日历位于顶部栏 What’s new 旁的礼物图标。</p>'),
+        ('december-update', '想要的招式一直不出怎么办', '<p>升级招式和蛋招式可以从卡牌中获得。若伙伴靠招式学习器或教学才能学会该招式，先去变隐龙商店查找对应的学习器，商店的学习器图鉴共收录 247 种。当天没上架想要的学习器时，可以花 50,000 金币换一批，换出另外 8 种。每天最多换 3 次，只影响自己的商店。每过五分钟，敌人数量再增加 10%。暂停后查看本局统计（默认 F3），对比每秒伤害再决定强化哪一招。</p><p><strong>12 月 18–25 日创作者社区与锦标赛变动：</strong>主菜单新增 <strong>Communities</strong> 按钮，可加入最多 3 个创作者社区一键领取每周礼包码及创作者额外码（详见' + a('zh/codes/', '中文兑换码 / 兌換碼汇总') + '）并报名创作者锦标赛（Normal 单人同图开局，Tier 3 锦标赛可设直播口令；裂隙、无极汰那与阿尔宙斯大厅全员同场地可见，阵亡后可按 ◀ ▶ 或列表观战存活玩家；升级卡与物品 5 秒未选自动随机选取，12 月 25 日起融合/力量/进化/形态/忘招师同样缩短至 5 秒且超时不给选择——融合与力量直接丢失，进化与形态保持原样，忘招师不做改动；暂停限时 30 秒）；12 月倒数日历位于顶部栏 What’s new 旁的礼物图标。</p>'),
         ('language', '把游戏切换成中文',
          '<p>游戏自带 简体中文 和 繁體中文：设置 → Graphics 最上面的 Language 一栏，选好后游戏会重新载入，不需要第三方汉化。</p>' + fig('graphics-language')),
         ('controls', '操作',

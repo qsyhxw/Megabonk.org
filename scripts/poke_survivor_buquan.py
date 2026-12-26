@@ -275,7 +275,7 @@ def extra_pages():
         dict(
             slug='codes/',
             format='codes',
-            updated=codes_date,
+            updated='December 26, 2026',
             title='PokéSurvivor Codes (December 2026) – Active Gift Codes & How to Redeem',
             desc='Active PokéSurvivor gift codes for coins, gacha tickets and TMs, how to redeem them in Settings → Codes, December Advent calendar gifts and why codes expire.',
             h1='PokéSurvivor codes: gift codes and Advent calendar',
@@ -286,7 +286,7 @@ def extra_pages():
             ),
             answer=(
                 f'There are {len(active_codes)} recently listed PokéSurvivor gift codes for PokéCoins, gacha tickets, TMs, Ability Capsules and shiny Pokémon. '
-                'Redeem them in Settings → Codes on pokesurvivor.com (online account required; once per account), or open the Communities menu button to claim weekly creator Codes of the week with one tap.'
+                'Redeem them in Settings → Codes on pokesurvivor.com (online account required; once per account), or open the Communities menu button to claim weekly creator Codes of the week (and any extra creator code shown alongside them) with one tap.'
             ),
             lead=(
                 f'<p class="ps-lead-heading"><strong>Active PokéSurvivor codes ({len(active_codes)} listed, checked {codes_date})</strong></p>'
@@ -307,7 +307,7 @@ def extra_pages():
                  ]) + fig('account')),
                 ('where', 'Where new codes come from (and why they expire)',
                  ul([
-                     '<strong>Creator communities &amp; Codes of the week (added 18 December 2026):</strong> open the new <strong>Communities</strong> button in the main menu to join up to <strong>3</strong> creator communities by creator code or name search (up to 10 community joins per week, resetting Monday; leaving is free). Creators release a weekly gift code for their community that you can redeem directly from the same window with one tap. Staying active in communities also sends Monday mailbox rewards: coins for playing 1 hour each week (per community) and joining their tournaments, streak rare boxes, the red frame with your creator’s code and picture, community goal boxes and occasional −20% off your next skin. Creators themselves can tap “Go to your creator page” at the top of Communities to open their dashboard at <code>pokesurvivor.com/creators</code> with the same account. Note that since <strong>19 December 2026</strong>, Tier 3 Creator tournaments can also be locked with a separate join code given out on the creator’s stream—enter that code when joining the tournament inside Communities rather than in Settings → Codes.',
+                     '<strong>Creator communities &amp; Codes of the week (added 18 December, updated 25 December 2026):</strong> open the new <strong>Communities</strong> button in the main menu to join up to <strong>3</strong> creator communities by creator code or name search (up to 10 community joins per week, resetting Monday; leaving is free). Creators release a weekly gift code for their community that you can redeem directly from the same window with one tap—and since <strong>25 December 2026</strong>, a creator’s <strong>extra code</strong> also shows in their community right next to the weekly one. Staying active in communities also sends Monday mailbox rewards: coins for playing 1 hour each week (per community) and joining their tournaments, streak rare boxes, the red frame with your creator’s code and picture, community goal boxes and occasional −20% off your next skin. Creators themselves can tap “Go to your creator page” at the top of Communities to open their dashboard at <code>pokesurvivor.com/creators</code> with the same account. Note that since <strong>19 December 2026</strong>, Tier 3 Creator tournaments can also be locked with a separate join code given out on the creator’s stream—enter that code when joining the tournament inside Communities rather than in Settings → Codes.',
                      '<strong>Code Saturdays (rewards changed December 12):</strong> On Saturdays (Spain time), for every 100 new subscribers on the creator’s YouTube channel, one code is posted on Discord and another on the in-game forum — each giving <strong>10,000 PokéCoins and 20 ×10 tickets</strong> (milestones hit overnight are posted when the creator wakes up).',
                      '<strong>Mailbox in Settings (added December 13):</strong> Direct gifts from the game team (prizes, compensations and messages) now arrive in <strong>Settings → Mailbox</strong> rather than needing a manual code. A red dot appears on Settings whenever something is waiting; claim it whenever you want, and claimed items remain visible for 30 days.',
                      '<strong>Party Psyduck (20k subscribers):</strong> Since 15 December 2026, the 20,000-subscriber Psyduck skin is granted automatically when you enter the menu if you do not already own it (no manual claim or code needed). Check the Wardrobe skin collection to view all owned and missing skins and where each one comes from. The next skin milestone is 30,000.',
@@ -376,7 +376,7 @@ def extra_pages():
         dict(
             slug='items/',
             format='database',
-            updated='December 17, 2026',
+            updated='December 26, 2026',
             title='PokéSurvivor Items Guide: All 24 Held Items, Berries & Orbs',
             desc='Complete list of all 24 PokéSurvivor held items, 8 single-use berries and mochis, and 6 Mystery Dungeon orbs, plus the best items for damage, coins, shinies and Arceus.',
             h1='PokéSurvivor items: all 24 held items, berries and orbs',
@@ -407,6 +407,7 @@ def extra_pages():
                      '<strong>Arceus breaks items:</strong> during the ' + a('arceus-judgment/', 'Judgment of Arceus') + ', one held item breaks at [[brk]] minutes (and at 8 if you carry a fourth).',
                      '<strong>Economy items still count:</strong> Amulet Coin, Exp. Charm and Luck Incense still apply their end-of-run bonus even if Arceus breaks them.',
                      '<strong>Focus Sash limit:</strong> Focus Sash saves you every 60 seconds during the main run, but Arceus ignores Focus Sash, Protect and Sturdy.',
+                     '<strong>Creator tournaments (updated 25 December 2026):</strong> item choices carry a <strong>5-second</strong> timer (down from 10); if you do not choose in time, one item is picked at random. See ' + a('events/#december-update', 'Creator tournament rules') + '.',
                  ])),
             ],
             sources=[],
@@ -418,7 +419,7 @@ def extra_pages():
         dict(
             slug='powers/',
             format='other',
-            updated='December 12, 2026',
+            updated='December 26, 2026',
             title='PokéSurvivor Powers: Mega Evolution, Dynamax, Z-Moves & Terastal',
             desc='How to unlock and choose Mega Evolution, Dynamax, Gigantamax, Z-Power Ring and Terastal after beating Eternatus at minute 20, plus all four Pokémon form types.',
             h1='PokéSurvivor powers: Mega Evolution, Dynamax, Z-Moves and Terastal',
@@ -440,7 +441,7 @@ def extra_pages():
                      'Defeat Eternatus (falling against it grants no power; in co-op, teammates can revive each other and everyone picks their own power on a win).',
                      'Pick 1 of the 3 or 4 power cards offered: Mega Evolution (only if your partner has a Mega, Primal or Fusion form), Gigantamax (or Dynamax), Z-Power Ring and Terastal.',
                      'Watch the power bar under your HP: once it glows, press <strong>F</strong> (or tap the button on mobile) to trigger it.',
-                 ]) + '<p>You keep one power per run; it cannot be swapped mid-run or carried into the next run.</p>' + fig('run-hud')),
+                 ]) + '<p>You keep one power per run; it cannot be swapped mid-run or carried into the next run. In ' + a('events/#december-update', 'Creator tournaments') + ' (updated <strong>25 December 2026</strong>), power and form choices have a <strong>5-second</strong> timer (down from 10): if you do not choose in time, the power is lost and your form stays as it is.</p>' + fig('run-hud')),
                 ('compare', 'Which power to pick before Judgment of Arceus',
                  ul([
                      '<strong>Pick Mega Evolution / Primal / Fusion</strong> if your partner has one and matches your build category: 40 seconds of upgraded stats and weather abilities (such as Mega Charizard Y sun, Primal Kyogre rain or Primal Groudon sun) carries hard into minute 30. Partners with two Megas (Charizard X/Y, Mewtwo X/Y) choose one when picking the card.',
@@ -506,7 +507,7 @@ def extra_pages():
         dict(
             slug='events/',
             format='other',
-            updated='December 23, 2026',
+            updated='December 26, 2026',
             title='PokéSurvivor Events, Weather, Map Objects & Type Chart',
             desc='Every PokéSurvivor run event (every 4–5 minutes), Hungry Munchlax, Coin Thieves, Team Rocket Casino, all 5 weather multipliers, map objects and the softened type chart.',
             h1='PokéSurvivor run events, weather and type chart',
@@ -523,7 +524,7 @@ def extra_pages():
                 [_icon_label('dice.svg', 'Team Rocket Casino'), 'Solo only · 1 in 3 runs reaching Arceus (clock pauses; auto-exits after 3 min in Creator tournaments)', 'Slots jackpot unlocks the exclusive Team Rocket trail; keep winnings when leaving'],
             ]),
             parts=[
-                ('december-update', 'Christmas Chase, Creator tournaments &amp; candy canes', '<p>Select Christmas Chase in the menu. Keep Santa Snorlax in sight but leave room to dodge his swipe and rolling gifts. Break his sack and follow him through each rift to fuse a move. Choose your power at the final rift. Your first win unlocks the Great Sleigh Frame and Sleigh Tracks. Endless continues with your remaining lives. Since <strong>16 December 2026</strong>, if a Chase run is cut off (logout, page reload or connection drop), any candy canes you earned are paid when you return to the menu, and Carbink shields or enemy heals no longer affect Santa Snorlax.</p><p><strong>Creator tournaments (added 18 December, updated 19 December 2026):</strong> open <strong>Communities</strong> in the main menu to see open tournaments and live creators (you must join a creator’s community first, and you can only join one tournament at a time; Tier 3 tournaments can also require a join code given out on the creator’s stream). In the waiting room you pick your Pokémon and see other entrants’ avatars and frames; when the creator starts, everyone enters the same map at once in a <strong>Normal, solo</strong> run (any active run you were already playing ends and is saved). Challenges track either <strong>survive the longest</strong> or <strong>deal the most damage</strong>. Other players appear as cosmetic ghosts with nicknames—and since <strong>19 December 2026</strong>, you also see each other inside <strong>rifts, against Eternatus and in Arceus’s Hall of Origin</strong> (their arenas sit in the same place for everyone in the tournament run). The bottom right tracks how many are still alive (the last survivor’s run ends automatically as the winner), and when you fall you stay in the match watching the survivors—pick who to watch with <strong>◀ ▶</strong> or from the player list, and open your summary whenever you like. To keep tournament runs moving, level-up cards auto-pick randomly after <strong>5 seconds</strong>, fusions, the Move Deleter, items, powers, evolutions and forms get <strong>10 seconds</strong> (if time runs out, one is picked for you; the Move Deleter changes nothing), pausing is capped at <strong>30 seconds</strong>, and Team Rocket’s Casino lets you go automatically after <strong>3 minutes</strong> (keeping what you won). Creators can play their own tournament, and if they cancel it mid-run everyone exits with their run saved and paid out normally.</p><p>Choose a partner whose Mastery or Prestige you want to advance. The chase now credits that Pokémon for time survived and enemies defeated. To hear the usual soundtrack during Christmas, set Settings → Sound → Event music to No.</p><p>In regular runs, race Sneasel to the six presents instead of attacking it. Three recoveries earn an item and six add an Exp. Candy. Each present also gives a cane and XP. Ice Pokémon drop more canes, and reaching Arceus adds 60. Old Halloween candy converts one for one. The December 16 patch also fixed Delibird’s banner counting extra ground gifts beyond the 3 required and stopped longer events from starting right before Eternatus with no time to claim their reward.</p><p>Open Kecleon → Christmas. Each of nine featured skins costs 200 canes. A Santa-hat starter costs 50 canes or 30,000 PokéCoins. Spend coins on hats if you are saving for a featured skin.</p><p><strong>Twitch Streamer mode (added 15 December 2026):</strong> requires a PokéSurvivor online account and a Twitch Affiliate or Partner channel for Bits actions (the extension still shows on non-Affiliate channels without Bits buttons). Viewers can trigger 4 categories of effects (Mess with, Help, Chaos and Legendary warps) plus free viewer votes every 3 minutes; streamer runs are solo-only, keep normal progression saves, and feed a monthly streamer leaderboard.</p><p><strong>Seeing a full-screen video prompt?</strong> The December 10 menu update shows a trailer alert on your next visit after a release. The watch button opens YouTube. To play the event, choose Christmas Chase in the game menu.</p>'),
+                ('december-update', 'Christmas Chase, Creator tournaments &amp; candy canes', '<p>Select Christmas Chase in the menu. Keep Santa Snorlax in sight but leave room to dodge his swipe and rolling gifts. Break his sack and follow him through each rift to fuse a move. Choose your power at the final rift. Your first win unlocks the Great Sleigh Frame and Sleigh Tracks. Endless continues with your remaining lives. Since <strong>16 December 2026</strong>, if a Chase run is cut off (logout, page reload or connection drop), any candy canes you earned are paid when you return to the menu, and Carbink shields or enemy heals no longer affect Santa Snorlax.</p><p><strong>Creator tournaments (added 18 December, updated 25 December 2026):</strong> open <strong>Communities</strong> in the main menu to see open tournaments and live creators (you must join a creator’s community first, and you can only join one tournament at a time; Tier 3 tournaments can also require a join code given out on the creator’s stream). In the waiting room you pick your Pokémon and see other entrants’ avatars and frames; when the creator starts, everyone enters the same map at once in a <strong>Normal, solo</strong> run (any active run you were already playing ends and is saved). Challenges track either <strong>survive the longest</strong> or <strong>deal the most damage</strong>. Other players appear as cosmetic ghosts with nicknames—and since <strong>19 December 2026</strong>, you also see each other inside <strong>rifts, against Eternatus and in Arceus’s Hall of Origin</strong> (their arenas sit in the same place for everyone in the tournament run). The bottom right tracks how many are still alive (the last survivor’s run ends automatically as the winner), and when you fall you stay in the match watching the survivors—pick who to watch with <strong>◀ ▶</strong> or from the player list, and open your summary whenever you like. To keep tournament runs moving, level-up cards and item prompts pick one at random after <strong>5 seconds</strong>; since <strong>25 December 2026</strong>, fusions, powers, evolutions, forms and the Move Deleter also get <strong>5 seconds</strong> (down from 10) and give nothing if you do not choose—the <strong>fusion</strong> and <strong>power</strong> are lost, the <strong>evolution</strong> and <strong>form</strong> stay as they are, and the <strong>Move Deleter</strong> changes nothing. Pausing is capped at <strong>30 seconds</strong>, and Team Rocket’s Casino lets you go automatically after <strong>3 minutes</strong> (keeping what you won). Creators can play their own tournament, and if they cancel it mid-run everyone exits with their run saved and paid out normally.</p><p>Choose a partner whose Mastery or Prestige you want to advance. The chase now credits that Pokémon for time survived and enemies defeated. To hear the usual soundtrack during Christmas, set Settings → Sound → Event music to No.</p><p>In regular runs, race Sneasel to the six presents instead of attacking it. Three recoveries earn an item and six add an Exp. Candy. Each present also gives a cane and XP. Ice Pokémon drop more canes, and reaching Arceus adds 60. Old Halloween candy converts one for one. The December 16 patch also fixed Delibird’s banner counting extra ground gifts beyond the 3 required and stopped longer events from starting right before Eternatus with no time to claim their reward.</p><p>Open Kecleon → Christmas. Each of nine featured skins costs 200 canes. A Santa-hat starter costs 50 canes or 30,000 PokéCoins. Spend coins on hats if you are saving for a featured skin.</p><p><strong>Twitch Streamer mode (added 15 December 2026):</strong> requires a PokéSurvivor online account and a Twitch Affiliate or Partner channel for Bits actions (the extension still shows on non-Affiliate channels without Bits buttons). Viewers can trigger 4 categories of effects (Mess with, Help, Chaos and Legendary warps) plus free viewer votes every 3 minutes; streamer runs are solo-only, keep normal progression saves, and feed a monthly streamer leaderboard.</p><p><strong>Seeing a full-screen video prompt?</strong> The December 10 menu update shows a trailer alert on your next visit after a release. The watch button opens YouTube. To play the event, choose Christmas Chase in the game menu.</p>'),
                 ('weather', 'All 5 weather effects (minute 3+, 55–75 s)',
                  '<p>Weather affects both your attacks and enemy attacks. Carry <strong>Safety Goggles</strong> if you want to ignore weather penalties while keeping its boosts.</p>'
                  + tbl(['Weather', 'Boosts', 'Weakens', 'Extra effect'], [
@@ -673,7 +674,7 @@ def extra_pages():
             slug='zh/codes/',
             format='codes',
             lang='zh-Hans',
-            updated='2026年12月23日',
+            updated='2026年12月26日',
             title='PokéSurvivor 兑换码 / 兌換碼（12月最新）',
             desc=f'2026年12月最新 PokéSurvivor 兑换码与兌換碼汇总（共 {len(active_codes)} 个近期码），含 Settings → Codes 兑换步骤、社区每周码与圣诞日历。',
             h1='PokéSurvivor 兑换码（兌換碼）与 12 月圣诞日历奖励',
@@ -685,7 +686,7 @@ def extra_pages():
             ),
             answer=(
                 f'截至 2026 年 12 月 23 日，PokéSurvivor 共有 {len(active_codes)} 个近期公开兑换码（兌換碼），可领金币、普通与 ×10 抽卡券、招式学习器（TM）、特性胶囊与闪光宝可梦。'
-                '在 pokesurvivor.com 登录云端账号后，点右上角 Settings（设置）→ Codes 即可兑换（每个码每账号限用一次）；也可在主菜单 Communities 加入最多 3 个创作者社区一键领取每周礼包码。'
+                '在 pokesurvivor.com 登录云端账号后，点右上角 Settings（设置）→ Codes 即可兑换（每个码每账号限用一次）；也可在主菜单 Communities 加入最多 3 个创作者社区一键领取每周礼包码及旁边显示的创作者额外码。'
             ),
             lead=(
                 f'<p class="ps-lead-heading"><strong>最新 PokéSurvivor 兑换码 / 兌換碼（共 {len(active_codes)} 个，2026-12-23 核对）</strong></p>'
@@ -705,7 +706,7 @@ def extra_pages():
                  ]) + fig('account') + fig('graphics-language')),
                 ('where', '新兑换码来源与创作者社区每周码',
                  ul([
-                     '<strong>创作者社区（Communities，12 月 18 日新增）：</strong>在主菜单点击 Communities，输入创作者代码或搜索名称即可加入最多 3 个社区（每周最多加入 10 次、退出免费，周一重置），在同一窗口内可一键领取该创作者的每周礼包码；每周游玩满 1 小时或参加锦标赛还会于周一邮箱发放金币与稀有礼盒。',
+                     '<strong>创作者社区（Communities，12 月 18 日新增、12 月 25 日更新）：</strong>在主菜单点击 Communities，输入创作者代码或搜索名称即可加入最多 3 个社区（每周最多加入 10 次、退出免费，周一重置），在同一窗口内可一键领取该创作者的每周礼包码——自 <strong>12 月 25 日</strong>起，创作者的<strong>额外礼包码</strong>也会在社区内与每周码并排显示；每周游玩满 1 小时或参加锦标赛还会于周一邮箱发放金币与稀有礼盒。',
                      '<strong>周六礼包日（Code Saturdays）：</strong>西班牙时间每周六，官方 YouTube 每新增 100 订阅，就会在官方 Discord 和游戏内论坛各发 1 个兑换码，每个奖励 <strong>10,000 金币 + 20 张 ×10 抽卡券</strong>。',
                      '<strong>20,000 订阅派对可达鸭皮肤：</strong>12 月 15 日起进入主菜单自动发放，无需输入兑换码。',
                      '<strong>兑换失败常见原因：</strong>超过全服领取上限（常见 350–500 份）、同一账号重复兑换、误留空格或以访客模式登录。',
@@ -725,7 +726,7 @@ def extra_pages():
             slug='es/codes/',
             format='codes',
             lang='es',
-            updated='23 de diciembre de 2026',
+            updated='26 de diciembre de 2026',
             title='Códigos de PokéSurvivor (Diciembre 2026) – Cómo Canjear',
             desc=f'Lista actualizada con {len(active_codes)} códigos de regalo de PokéSurvivor (diciembre 2026), pasos para canjear en Ajustes → Códigos, Comunidades y Calendario de Adviento.',
             h1='Códigos de PokéSurvivor: regalos activos y cómo canjearlos',
@@ -737,7 +738,7 @@ def extra_pages():
             ),
             answer=(
                 f'Hay {len(active_codes)} códigos públicos listados para PokéSurvivor (revisados el 23 de diciembre de 2026) con PokéCoins, boletos de gacha, MT, Cápsulas de Habilidad y Pokémon variocolor. '
-                'Canjéalos en pokesurvivor.com dentro de Ajustes → Códigos con cuenta iniciada (un uso por cuenta) o reclama el código semanal de creadores en un toque desde el botón Comunidades.'
+                'Canjéalos en pokesurvivor.com dentro de Ajustes → Códigos con cuenta iniciada (un uso por cuenta) o reclama el código semanal (y el código extra del creador mostrado junto a él) en un toque desde el botón Comunidades.'
             ),
             lead=(
                 f'<p class="ps-lead-heading"><strong>Códigos activos de PokéSurvivor ({len(active_codes)} listados, 23 dic 2026)</strong></p>'
@@ -758,7 +759,7 @@ def extra_pages():
                  ]) + fig('account')),
                 ('where', 'Dónde salen nuevos códigos (Comunidades y Sábados de Códigos)',
                  ul([
-                     '<strong>Comunidades de creadores (18 dic 2026):</strong> abre <strong>Comunidades</strong> en el menú principal para unirte hasta a 3 comunidades (máximo 10 uniones por semana; salir es gratis) y canjear con un toque el código semanal de cada creador, además de recibir monedas y cajas cada lunes en el Buzón.',
+                     '<strong>Comunidades de creadores (18 dic, actualizado 25 dic 2026):</strong> abre <strong>Comunidades</strong> en el menú principal para unirte hasta a 3 comunidades (máximo 10 uniones por semana; salir es gratis) y canjear con un toque el código semanal de cada creador—desde el <strong>25 dic 2026</strong>, el <strong>código extra</strong> del creador también se muestra en su comunidad junto al semanal—además de recibir monedas y cajas cada lunes en el Buzón.',
                      '<strong>Sábados de Códigos:</strong> cada sábado (hora de España), por cada 100 nuevos suscriptores en el canal de YouTube del creador se publica un código en Discord y otro en el foro del juego (<strong>10.000 PokéCoins y 20 boletos ×10</strong> cada uno).',
                      '<strong>Directos y vídeos:</strong> cuando el creador está en directo aparece un aviso bajo el botón rojo LIVE indicando el reparto de códigos en stream.',
                      '<strong>Límites habituales:</strong> muchos códigos se agotan tras 350–500 usos globales y cada cuenta solo puede canjear un código una vez.',
