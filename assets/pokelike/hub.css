@@ -1,0 +1,304 @@
+/* Pokelike Hub Layout: Full-bleed pixel sky-to-meadow hero + straddling 4-mode deck + Trait preview */
+
+body.pokelike-hub .pk-hero {
+  background: linear-gradient(180deg, #13253e 0%, #1e3f69 68%, #29598a 100%);
+  color: #f8fafc;
+  padding: 28px 0 46px;
+  border-bottom: 8px solid #2e7d45;
+  box-shadow: inset 0 -4px 0 #4da356;
+}
+body.pokelike-hub .pk-hero-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 18px;
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 28px;
+  align-items: center;
+}
+body.pokelike-hub .pk-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #dbeafe;
+}
+body.pokelike-hub .pk-kicker-badge {
+  background: #f4c430;
+  color: #151d29;
+  padding: 3px 9px;
+  border-radius: 3px;
+  border: 2px solid #0f172a;
+  white-space: nowrap;
+}
+body.pokelike-hub .pk-hero h1 {
+  color: #ffffff;
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  text-shadow: 2px 2px 0 #0d1828;
+}
+body.pokelike-hub .pk-hero-lead p {
+  margin: 0 0 14px;
+  color: #eef4fb;
+  font-size: 1.02rem;
+  max-width: 60ch;
+}
+body.pokelike-hub .pk-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+body.pokelike-hub .pk-status-bar span {
+  background: rgba(15, 29, 49, 0.78);
+  border: 1px solid #7ca4cf;
+  color: #f8fafc;
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+body.pokelike-hub .pk-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+body.pokelike-hub .pk-hero-actions .pk-btn-sec {
+  background: #162a45;
+  color: #ffffff;
+  border-color: #f4c430;
+  box-shadow: 2px 2px 0 #0c1728;
+}
+body.pokelike-hub .pk-hero-actions .pk-btn-sec:hover {
+  background: #234770;
+}
+
+body.pokelike-hub .pk-hero-frame {
+  background: #0f1e33;
+  border: 3px solid #f4c430;
+  border-radius: 4px;
+  box-shadow: 5px 5px 0 #0b1422;
+  overflow: hidden;
+}
+body.pokelike-hub .pk-frame-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #0f1e33;
+  color: #f4c430;
+  font-family: "Pixelify Sans", system-ui, sans-serif;
+  font-size: 0.8rem;
+  border-bottom: 2px solid #2b4e78;
+}
+body.pokelike-hub .pk-hero-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+}
+
+/* Straddling Mode & Database Entry Deck (Breaks boxy 3x2 formula) */
+body.pokelike-hub .pk-deck-wrap {
+  max-width: 1180px;
+  margin: -26px auto 26px;
+  padding: 0 18px;
+  position: relative;
+  z-index: 5;
+}
+body.pokelike-hub .pk-deck-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+body.pokelike-hub .pk-deck-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 14px 14px 12px;
+  background: #ffffff;
+  border: 2px solid #1a2433;
+  border-top-width: 6px;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 #1a2433;
+  text-decoration: none;
+  color: #1a2433;
+  min-width: 0;
+}
+body.pokelike-hub .pk-deck-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #1a2433;
+}
+body.pokelike-hub .pk-deck-card.m-story { border-top-color: #196a3e; }
+body.pokelike-hub .pk-deck-card.m-tower { border-top-color: #1f4f9e; }
+body.pokelike-hub .pk-deck-card.m-mega { border-top-color: #b45309; }
+body.pokelike-hub .pk-deck-card.m-items { border-top-color: #5e3191; }
+body.pokelike-hub .pk-deck-card.m-es { border-top-color: #b91c1c; }
+body.pokelike-hub .pk-deck-card.m-patch { border-top-color: #0f766e; }
+
+body.pokelike-hub .pk-icon {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  border: 2px solid #1a2433;
+  border-radius: 3px;
+  image-rendering: pixelated;
+  object-fit: cover;
+  background: #ebe6d3;
+}
+body.pokelike-hub .pk-deck-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.pokelike-hub .pk-deck-body strong {
+  display: block;
+  font-family: "Pixelify Sans", system-ui, sans-serif;
+  font-size: 1.05rem;
+  color: #1a2433;
+  margin-bottom: 3px;
+}
+body.pokelike-hub .pk-deck-body span {
+  display: block;
+  font-size: 0.88rem;
+  color: #46556b;
+  line-height: 1.4;
+}
+
+/* Even 2x3 Quick Jump Strip */
+body.pokelike-hub .pk-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+body.pokelike-hub .pk-quick-grid a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  background: #ebe6d3;
+  border: 2px solid #1a2433;
+  border-radius: 4px;
+  color: #1a2433;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+body.pokelike-hub .pk-quick-grid a:hover {
+  background: #f4c430;
+  color: #151d29;
+}
+
+/* Live S-Tier Trait Preview Strip */
+body.pokelike-hub .pk-preview-band {
+  background: #ffffff;
+  border: 2px solid #1a2433;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 #1a2433;
+  padding: 18px 20px;
+  margin: 0 0 24px;
+}
+body.pokelike-hub .pk-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+body.pokelike-hub .pk-preview-head h2 {
+  margin: 0;
+  border: none;
+  padding: 0;
+  font-size: 1.3rem;
+}
+body.pokelike-hub .pk-preview-head a {
+  color: #196a3e;
+  font-weight: 700;
+  text-decoration: none;
+}
+body.pokelike-hub .pk-preview-head a:hover {
+  text-decoration: underline;
+}
+body.pokelike-hub .pk-trait-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+body.pokelike-hub .pk-trait-chip {
+  display: block;
+  padding: 11px 12px;
+  background: #faf8f0;
+  border: 2px solid #1a2433;
+  border-radius: 4px;
+  text-decoration: none;
+  color: #1a2433;
+}
+body.pokelike-hub .pk-trait-chip:hover {
+  background: #f2ecce;
+}
+body.pokelike-hub .pk-trait-chip strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.96rem;
+  margin-bottom: 4px;
+}
+body.pokelike-hub .pk-trait-chip > span {
+  display: block;
+  font-size: 0.85rem;
+  color: #46556b;
+  line-height: 1.4;
+}
+body.pokelike-hub .pk-preview-note {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  color: #46556b;
+}
+
+@media (max-width: 960px) {
+  body.pokelike-hub .pk-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  body.pokelike-hub .pk-deck-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.pokelike-hub .pk-quick-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  body.pokelike-hub .pk-trait-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  body.pokelike-hub .pk-hero {
+    padding: 18px 0 34px;
+  }
+  body.pokelike-hub .pk-hero-frame {
+    display: none;
+  }
+  body.pokelike-hub .pk-deck-wrap {
+    margin-top: -18px;
+  }
+  body.pokelike-hub .pk-deck-grid {
+    grid-template-columns: 1fr;
+  }
+  body.pokelike-hub .pk-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.pokelike-hub .pk-trait-strip {
+    grid-template-columns: 1fr;
+  }
+}
