@@ -54,7 +54,7 @@ def ko_mobile_faq():
     return [
         (
             'D2 서바이버(D2 Survivors)는 안드로이드 APK나 아이폰 공식 앱이 있나요?',
-            '아니요. 빌드 20261224.1 기준 공식 Android APK나 iOS App Store 앱은 없으며 Windows 10/11(x64), Apple Silicon macOS(arm64), 64비트 Linux(스팀 덱 포함) 전용 데스크톱 앱만 배포됩니다. 검색 결과에 뜨는 비공식 APK 설치 파일은 악성코드 위험이 있으므로 받지 마세요.'
+            '아니요. 빌드 20261224.1 기준 공식 Android APK나 iOS App Store 앱은 없으며 Windows 10/11(x64), macOS(Apple Silicon arm64 · Intel Mac x64), 64비트 Linux(스팀 덱 포함) 전용 데스크톱 앱만 배포됩니다. 검색 결과에 뜨는 비공식 APK 설치 파일은 악성코드 위험이 있으므로 받지 마세요.'
         ),
         (
             '스마트폰에서 최신 D2 서바이버(악마술사 포함)를 플레이하는 가장 좋은 방법은 무엇인가요?',
@@ -66,7 +66,7 @@ def ko_mobile_faq():
         ),
         (
             'd2survivors.lol/play/ 주소가 404로 뜨는데 사이트가 막힌 건가요?',
-            '차단된 것이 아니라 제작자 framara가 공식 웹 플레이 경로(/play/)를 종료하고 오프라인 데스크톱 앱으로 전면 전환했기 때문입니다. 공식 최신판은 d2survivors.lol/download/에서 받아야 하며, 인터넷에서 여전히 열리는 웹 버전(play.d2survivors.org)은 악마술사와 공성전이 빠진 2026년 10월 구버전 호스팅입니다.'
+            '차단된 것이 아니라 제작자 framara가 공식 웹 플레이 경로(/play/)를 종료하고 오프라인 플레이를 지원하는 독립 데스크톱 앱으로 전환했기 때문입니다. 공식 최신판은 공식 홈페이지(d2survivors.lol/#download; Windows·Apple Silicon macOS·Linux는 /download/ 하위 페이지에서도 제공)에서 받아야 하며, 인터넷에서 여전히 열리는 웹 버전(play.d2survivors.org)은 악마술사와 공성전이 빠진 2026년 10월 구버전 호스팅입니다.'
         ),
     ]
 
@@ -97,7 +97,7 @@ def render_ko_mobile(shell, figure):
         '<div class="table-wrap" tabindex="0"><table>'
         '<thead><tr><th>기기 / 환경</th><th>최신 빌드 (20261224.1)</th><th>필요 조건</th><th>추천 용도</th></tr></thead>'
         '<tbody>'
-        '<tr><td><strong>Windows 10/11 (x64) · Apple Silicon macOS</strong></td><td>공식 지원 (데스크톱 앱)</td><td>디아블로 II 1.14 또는 레저렉션(Steam 포함) + 1.5 GB 여유 공간</td><td>메인 플레이 · 원격 호스트</td></tr>'
+        '<tr><td><strong>Windows 10/11 (x64) · macOS (Apple Silicon / Intel)</strong></td><td>공식 지원 (데스크톱 앱)</td><td>디아블로 II 1.14 또는 레저렉션(Steam 포함) + 1.5 GB 여유 공간</td><td>메인 플레이 · 원격 호스트</td></tr>'
         '<tr><td><strong>스팀 덱 / Linux (x64 AppImage)</strong></td><td>공식 지원 (베타)</td><td>AppImage 실행 권한 + Wine/Proton 내 D2/D2R 경로 지정</td><td>PC 없이 휴대 네이티브 플레이</td></tr>'
         '<tr><td><strong>안드로이드 / 아이폰·아이패드 (원격)</strong></td><td>스팀 링크·문라이트로 최신 지원</td><td>PC 데스크톱 앱 실행 + 스팀 링크/문라이트 + 가상/블루투스 패드</td><td>폰에서 최신 8직업·공성전 플레이</td></tr>'
         '<tr><td><strong>모바일 웹 브라우저 (구버전 웹 창)</strong></td><td>구버전만 가능 (20261019.1)</td><td>제3자 웹 창(play.d2survivors.org) · 별도 세이브</td><td>설치 없이 짧은 체험 (악마술사·8×4 부적·공성전 없음)</td></tr>'
@@ -120,7 +120,7 @@ def render_ko_mobile(shell, figure):
         '<p>2026년 10~11월 초기에는 공식 사이트에서 웹 브라우저 실행(HOSTED FILES 포함)을 잠시 제공했기 때문에 유튜브와 커뮤니티에 “폰 브라우저로 디아2 뱀서 하는 법” 글이 많이 남아 있습니다. '
         '하지만 제작자 framara가 저작권·안정성 대응으로 웹 실행 경로(<code>/play/</code>)를 내리고, 플레이어 본인의 디아블로 II 1.14 또는 레저렉션 파일에서 에셋을 한 번 추출해 오프라인으로 돌리는 <strong>전용 데스크톱 앱</strong>으로 전환했습니다.</p>'
         '<ul>'
-        '<li><strong>가짜 APK 주의:</strong> 검색 결과에 나오는 <code>D2 Survivors APK 다운로드</code> 파일은 모두 비공식입니다. 공식 설치 파일은 <a href="https://d2survivors.lol/download/" target="_blank" rel="noopener noreferrer">D2 Survivors 공식 다운로드 페이지 ↗</a>의 Windows·macOS·Linux 3종뿐입니다.</li>'
+        '<li><strong>가짜 APK 주의:</strong> 검색 결과에 나오는 <code>D2 Survivors APK 다운로드</code> 파일은 모두 비공식입니다. 공식 설치 파일은 <a href="https://d2survivors.lol/#download" target="_blank" rel="noopener noreferrer">D2 Survivors 공식 홈페이지 다운로드 영역 ↗</a>에서 제공하는 Windows·macOS(Apple Silicon/Intel)·Linux용뿐입니다(<code>/download/</code> 하위 페이지에는 Intel Mac을 제외한 3종 표기).</li>'
         f'<li><strong>여전히 열리는 웹 버전의 정체:</strong> 제3자 호스팅(<a href="{P}play/">이 사이트의 웹 게임 창</a> / <code>play.d2survivors.org</code>)은 2026년 10월 구버전(메뉴 20261019.1 · 인게임 20261020.1)에 머물러 있어 <a href="{P}warlock/">악마술사(Warlock)</a>, <a href="{P}the-siege/">공성전(The Siege)·장인의 도구</a>, 8×4 부적 창, 6종 파괴 부적이 없고 공식 데스크톱 앱과 세이브가 호환되지 않습니다. 또한 데스크톱 키보드 기준 UI라 스마트폰 터치 조작이 불편합니다.</li>'
         '<li><strong>안드로이드 Windows 에뮬레이터(Winlator 등) 한계:</strong> 공식 지원 대상이 아니며 1.5 GB 이상의 원본 D2/D2R 파일 복사, XInput 패드 인식 실패, 프레임 저하가 잦아 홈 PC 원격 스트리밍이나 스팀 덱보다 훨씬 불안정합니다.</li>'
         '</ul>'
@@ -132,7 +132,7 @@ def render_ko_mobile(shell, figure):
         '<section id="remote-play"><h2>스마트폰(안드로이드·아이폰)으로 최신 빌드 플레이하기</h2>'
         '<p>D2 Survivors는 스킬이 자동 시전되고 공식 게임패드로 캠프·레벨업 카드·인벤토리·보관함 전체를 조작할 수 있어, PC에서 앱을 띄우고 스마트폰으로 스트리밍할 때 조작 이질감이 거의 없습니다.</p>'
         '<ol>'
-        '<li><strong>PC에 최신 데스크톱 앱 설치:</strong> 공식 다운로드 페이지에서 Windows(SmartScreen 경고 시 <em>추가 정보 → 실행</em>) 또는 macOS 앱을 설치하고 디아블로 II 1.14 또는 레저렉션 폴더에서 리소스를 추출합니다(약 1분 30초). 빌드 20261224.1부터 1.14와 레저렉션이 함께 설치된 PC는 자동으로 레저렉션을 선택해 악마술사가 바로 열립니다.</li>'
+        '<li><strong>PC에 최신 데스크톱 앱 설치:</strong> 공식 홈페이지(<code>d2survivors.lol/#download</code>; Intel Mac은 <em>다른 운영체제</em>에서 선택)에서 Windows(SmartScreen 경고 시 <em>추가 정보 → 실행</em>) 또는 macOS(13+) 앱을 설치하고 디아블로 II 1.14 또는 레저렉션 폴더에서 리소스를 추출합니다(약 1분 30초). 빌드 20261224.1부터 1.14와 레저렉션이 함께 설치된 PC는 자동으로 레저렉션을 선택해 악마술사가 바로 열립니다.</li>'
         '<li><strong>Steam에 비-Steam 게임으로 추가 (또는 Sunshine 설치):</strong> PC Steam 좌측 하단 <em>게임 추가 → 비 Steam 게임 추가</em>로 D2 Survivors 실행 파일을 등록하고, 속성에서 <strong>Steam Input</strong>을 켜면 모바일 가상 패드와 블루투스 컨트롤러가 표준 Xbox 입력으로 안정 전달됩니다. 더 낮은 지연을 원하면 PC에 Sunshine, 폰에 Moonlight 앱을 연결하세요.</li>'
         '<li><strong>모바일 앱 연결 및 컨트롤러 설정:</strong> 스마트폰(Android·iOS)에서 <strong>Steam Link</strong> 또는 <strong>Moonlight</strong>를 실행해 PC와 페어링한 뒤, 터치 오버레이 패드를 켜거나 Xbox·PlayStation·모바일 클립 패드를 연결합니다.</li>'
         '<li><strong>스트리밍 화질·렉 최적화:</strong> 작은 폰 화면에서 투사체가 뭉개지거나 렉이 생기면 게임 내 <strong>Options → VIDEO OPTIONS</strong>에서 <em>SKILL EFFECTS · SUMMONS · MERCENARY</em> 투명도를 낮추고 <em>WEATHER</em>를 끄세요. 전체화면 전환은 <strong>F11</strong>(Mac: <code>Ctrl+Cmd+F</code>)이며, 내장 그래픽 PC는 빌드 20261224.1에서 큰 화면 속도가 약 2배 빨라졌습니다.</li>'
