@@ -1609,7 +1609,10 @@ def sync_discovery_registries(data):
     for g in groups.get("groups", []):
         if g.get("id") == "pokemon":
             if "pokemon-champions" not in g["ids"]:
-                g["ids"].append("pokemon-champions")
+                if "pokelike" in g["ids"]:
+                    g["ids"].insert(g["ids"].index("pokelike"), "pokemon-champions")
+                else:
+                    g["ids"].append("pokemon-champions")
             break
     new_grp = (json.dumps(groups, ensure_ascii=False, indent=2) + "\n").replace("\n", eol_grp).encode("utf-8")
     if new_grp != raw_grp:

@@ -426,6 +426,17 @@ jobs:
           python scripts/register_page.py . pokemon-best-starter --check
           python scripts/content_gate.py --theme . pokemon-best-starter
           python scripts/content_gate.py . pokemon-best-starter/index.html pokemon-best-starter/by-generation/index.html pokemon-best-starter/stats-and-evolutions/index.html pokemon-best-starter/competitive-tier-list/index.html pokemon-best-starter/nuzlocke-and-playthrough/index.html pokemon-best-starter/legends-za/index.html pokemon-best-starter/pokemon-champions/index.html
+      - name: Rebuild Pokémon Champions guides
+        id: s29_pokemon_champions
+        if: always()
+        run: |
+          python -m unittest tests.test_pokemon_champions_codes
+          python scripts/build_pokemon_champions.py --self-test
+          python scripts/build_pokemon_champions.py --as-of-updated
+          git diff --ignore-cr-at-eol --exit-code -- pokemon-champions/ data/pokemon-champions-data.json data/pokemon-champions-codes.json data/pokemon-champions-pages.json data/game-sections.json data/games-index-groups.json games/index.html data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . pokemon-champions --check
+          python scripts/content_gate.py --theme . pokemon-champions
+          python scripts/content_gate.py . pokemon-champions/index.html pokemon-champions/tier-list/index.html pokemon-champions/mega-evolutions/index.html pokemon-champions/teams/index.html pokemon-champions/codes/index.html pokemon-champions/vp-training/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()
