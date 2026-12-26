@@ -1989,10 +1989,15 @@ def build():
     p404 = ROOT / f"{GAME}/404.html"
     write_html(p404, sync_404_shell_html(hub_html, p404.read_text(encoding="utf-8")), encoding="utf-8")
 
-    # 6. Final game_seo FAQPage JSON-LD sync & root index.html discovery card sync
+    # 6. Final game_seo FAQPage JSON-LD sync & root index.html / games/index.html discovery card sync
     sync_game_seo(faqs, apply_edit=True)
     idx_path = ROOT / "index.html"
     write_html(idx_path, idx_path.read_text(encoding="utf-8"), encoding="utf-8")
+    gidx_script = ROOT / "scripts/build_games_index.py"
+    if gidx_script.exists():
+        grc = subprocess.run([sys.executable, str(gidx_script)], check=False)
+        if grc.returncode != 0:
+            raise RuntimeError(f"build_games_index.py failed with exit code {grc.returncode}")
 
     # 7. Verify register_page --check clean
     chk = subprocess.run(
