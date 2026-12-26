@@ -818,6 +818,120 @@ def check_privacy_policy_guards(script_path: Path, root: Path) -> list[str]:
     return errors
 
 
+def _expr_mentions_games_index_groups(node: ast.AST) -> bool:
+    for sub in ast.walk(node):
+        if isinstance(sub, ast.Constant) and isinstance(sub.value, str) and "games-index-groups.json" in sub.value:
+            return True
+    return False
+
+
+def _expr_is_ids_filter_comp(node: ast.AST) -> bool:
+    """Detect `[x for x in grp.get('ids', []) if x != ...]` or `[x for x in grp['ids'] if x != ...]`."""
+    if not isinstance(node, ast.ListComp) or len(node.generators) != 1:
+        return False
+    gen = node.generators[0]
+    if not gen.ifs:
+        return False
+    has_neq = any(
+        isinstance(c, ast.Compare) and any(isinstance(op, (ast.NotEq, ast.NotIn)) for op in c.ops)
+        for cond in gen.ifs
+        for c in ast.walk(cond)
+    )
+    if not has_neq:
+        return False
+    it = gen.iter
+    if isinstance(it, ast.Call) and isinstance(it.func, ast.Attribute) and it.func.attr == "get":
+        if it.args and isinstance(it.args[0], ast.Constant) and it.args[0].value == "ids":
+            return True
+    if isinstance(it, ast.Subscript) and isinstance(it.slice, ast.Constant) and it.slice.value == "ids":
+        return True
+    return False
+
+
+def check_games_index_groups_guards(script_path: Path, root: Path) -> list[str]:
+    """Reject remove-then-append writes to shared data/games-index-groups.json `ids` arrays (SOP v3.124).
+
+    Removing an existing game ID and appending it to the tail shifts shared group ordering and causes
+    unrelated section builds to drift `games-index-groups.json` / `games/index.html` during full CI.
+    Allowed: in-place preservation (`if GAME not in ids: ids.append(GAME)` or `list(dict.fromkeys(...))`),
+    or explicit positional `.insert(...)`.
+    """
+    src = script_path.read_text(encoding="utf-8", errors="replace")
+    if "games-index-groups.json" not in src:
+        return []
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", SyntaxWarning)
+        tree = ast.parse(src, filename=str(script_path))
+
+    rel = script_path.relative_to(root).as_posix() if script_path.is_relative_to(root) else str(script_path)
+    errors: list[str] = []
+
+    scopes: list[list[ast.stmt]] = [tree.body]
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            scopes.append(node.body)
+
+    for stmts in scopes:
+        if not any(_expr_mentions_games_index_groups(s) for s in stmts):
+            continue
+        filtered_vars: set[str] = set()
+        inserted_vars: set[str] = set()
+        append_sites: list[tuple[int, str]] = []
+
+        def walk_scope(body: list[ast.stmt], guarded_not_in: set[str]) -> None:
+            for st in body:
+                if isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    continue
+                if isinstance(st, ast.Assign) and len(st.targets) == 1 and isinstance(st.targets[0], ast.Name):
+                    vname = st.targets[0].id
+                    if _expr_is_ids_filter_comp(st.value):
+                        filtered_vars.add(vname)
+                    else:
+                        filtered_vars.discard(vname)
+                elif isinstance(st, ast.Expr) and isinstance(st.value, ast.Call) and isinstance(st.value.func, ast.Attribute):
+                    call = st.value
+                    if isinstance(call.func.value, ast.Name):
+                        vname = call.func.value.id
+                        if call.func.attr == "remove":
+                            filtered_vars.add(vname)
+                        elif call.func.attr == "insert":
+                            inserted_vars.add(vname)
+                        elif call.func.attr == "append" and vname in filtered_vars and vname not in guarded_not_in:
+                            append_sites.append((call.lineno, vname))
+                elif isinstance(st, ast.If):
+                    extra_guard: set[str] = set()
+                    for sub in ast.walk(st.test):
+                        if (
+                            isinstance(sub, ast.Compare)
+                            and len(sub.ops) == 1
+                            and isinstance(sub.ops[0], ast.NotIn)
+                            and len(sub.comparators) == 1
+                            and isinstance(sub.comparators[0], ast.Name)
+                        ):
+                            extra_guard.add(sub.comparators[0].id)
+                    walk_scope(st.body, guarded_not_in | extra_guard)
+                    walk_scope(st.orelse, guarded_not_in)
+                elif isinstance(st, (ast.For, ast.AsyncFor, ast.While, ast.With, ast.AsyncWith)):
+                    walk_scope(st.body, guarded_not_in)
+                    if hasattr(st, "orelse") and st.orelse:
+                        walk_scope(st.orelse, guarded_not_in)
+                elif isinstance(st, ast.Try):
+                    walk_scope(st.body, guarded_not_in)
+                    for h in st.handlers:
+                        walk_scope(h.body, guarded_not_in)
+                    walk_scope(st.orelse, guarded_not_in)
+                    walk_scope(st.finalbody, guarded_not_in)
+
+        walk_scope(stmts, set())
+        for lineno, vname in append_sites:
+            if vname not in inserted_vars:
+                errors.append(
+                    f"{rel}:{lineno}: games-index-groups.json remove-then-append on '{vname}' drifts shared group order; "
+                    "preserve existing position in-place (`ids = list(dict.fromkeys(...)); if GAME not in ids: ids.append(GAME)`)"
+                )
+    return errors
+
+
 def check_script_tree(
     entry: Path,
     root: Path,
@@ -842,6 +956,7 @@ def check_script_tree(
             continue
         errors.extend(check_change_reference_guards(cur, root))
         errors.extend(check_privacy_policy_guards(cur, root))
+        errors.extend(check_games_index_groups_guards(cur, root))
         for lineno, mod in imports:
             if mod in stdlib or mod in allowed_third_party:
                 continue
@@ -1080,7 +1195,69 @@ def run_self_test() -> int:
             if len(res) != 1 or expect not in res[0]:
                 raise RuntimeError(f"{fn} expected '{expect}', got {res}")
 
-    print("SELF_TEST_PASS: check_ci_deps.py (duplicate step id, release-entry JS->Python scan, --game filter, direct --script, change_reference strict '<' guard, privacy-policy scoped guard)")
+        # 8. games-index-groups.json in-place order guard (SOP v3.124)
+        (root / "scripts" / "grp_ok_inplace.py").write_text(
+            'import json\n'
+            'def sync(root, game):\n'
+            '    gp = root / "data/games-index-groups.json"\n'
+            '    gobj = json.loads(gp.read_text(encoding="utf-8"))\n'
+            '    for grp in gobj.get("groups", []):\n'
+            '        if grp.get("id") == "pokemon":\n'
+            '            ids = list(dict.fromkeys(grp.get("ids", [])))\n'
+            '            if game not in ids:\n'
+            '                ids.append(game)\n'
+            '            grp["ids"] = ids\n',
+            encoding="utf-8",
+        )
+        (root / "scripts" / "grp_ok_insert.py").write_text(
+            'import json\n'
+            'def sync(root, game):\n'
+            '    gp = root / "data/games-index-groups.json"\n'
+            '    gobj = json.loads(gp.read_text(encoding="utf-8"))\n'
+            '    for grp in gobj.get("groups", []):\n'
+            '        if grp.get("id") == "pokemon":\n'
+            '            ids = [x for x in grp.get("ids", []) if x != game]\n'
+            '            if "anchor" in ids:\n'
+            '                ids.insert(ids.index("anchor"), game)\n'
+            '            else:\n'
+            '                ids.append(game)\n'
+            '            grp["ids"] = ids\n',
+            encoding="utf-8",
+        )
+        (root / "scripts" / "grp_bad_filter_append.py").write_text(
+            'import json\n'
+            'def sync(root, game):\n'
+            '    gp = root / "data/games-index-groups.json"\n'
+            '    gobj = json.loads(gp.read_text(encoding="utf-8"))\n'
+            '    for grp in gobj.get("groups", []):\n'
+            '        if grp.get("id") == "warcraft":\n'
+            '            ids = [x for x in grp.get("ids", []) if x != game]\n'
+            '            ids.append(game)\n'
+            '            grp["ids"] = ids\n',
+            encoding="utf-8",
+        )
+        (root / "scripts" / "grp_bad_remove_append.py").write_text(
+            'import json\n'
+            'def sync(root, game):\n'
+            '    gp = root / "data/games-index-groups.json"\n'
+            '    gobj = json.loads(gp.read_text(encoding="utf-8"))\n'
+            '    for grp in gobj.get("groups", []):\n'
+            '        ids = list(grp.get("ids", []))\n'
+            '        if game in ids:\n'
+            '            ids.remove(game)\n'
+            '        ids.append(game)\n',
+            encoding="utf-8",
+        )
+        for fn in ("grp_ok_inplace.py", "grp_ok_insert.py"):
+            res = check_games_index_groups_guards(root / "scripts" / fn, root)
+            if res:
+                raise RuntimeError(f"{fn} should pass games-index-groups guard, got {res}")
+        for fn in ("grp_bad_filter_append.py", "grp_bad_remove_append.py"):
+            res = check_games_index_groups_guards(root / "scripts" / fn, root)
+            if len(res) != 1 or "remove-then-append" not in res[0]:
+                raise RuntimeError(f"{fn} expected remove-then-append error, got {res}")
+
+    print("SELF_TEST_PASS: check_ci_deps.py (duplicate step id, release-entry JS->Python scan, --game filter, direct --script, change_reference strict '<' guard, privacy-policy scoped guard, games-index-groups in-place guard)")
     return 0
 
 
