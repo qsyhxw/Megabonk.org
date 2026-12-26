@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = "monster-survivors-best"
 BASE = f"/{GAME}/"
 SITE = "https://megabonk.org"
-BUILD_DATE = "2026-12-26"
+BUILD_DATE = "2026-12-27"
 AD = (
     '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){'
     'return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},'
@@ -138,6 +138,11 @@ def latest_updates_list(data: dict, m: dict):
     return [
         {
             "date": data["updated"],
+            "text": f"Launched dedicated Echo Best Build guide ({m['n_echo_variants']} Plasma Beam & Overdrive variants) and expanded Best Builds to {m['n_builds']} hero loadouts with Rootsy.",
+            "href": f"{BASE}echo-build/",
+        },
+        {
+            "date": "2026-12-26",
             "text": f"Expanded VOODOO weapon rankings to {m['n_weapons']} weapons (added Fist, Guardian, Bow), launched the {m['n_combos']}-combo Weapon Combos Tier List, and upgraded Pets ({m['n_pets']} ranked + Dragon Egg check).",
             "href": f"{BASE}weapon-combos-tier-list/",
         },
@@ -173,6 +178,7 @@ def compute_metrics(data: dict) -> dict:
     gear = data["gear_sets"]
     pets = data["pets"]
     builds = data["builds"]
+    echo_variants = data.get("echo_variants", [])
     skills = data["skill_cards"]
     fixes = data["fixes"]
     s_weapons = [w for w in weapons if w["tier"] == "S"]
@@ -196,6 +202,7 @@ def compute_metrics(data: dict) -> dict:
         "n_gear": len(gear),
         "n_pets": len(pets),
         "n_builds": len(builds),
+        "n_echo_variants": len(echo_variants),
         "n_skills": len(skills),
         "n_fixes": len(fixes),
         "top_weapon": weapons[0]["name"] if weapons else "Plasma Beam",
@@ -436,32 +443,16 @@ def build_hub(data: dict, m: dict):
           {icon_img("/assets/monster-survivors-best/icons/sword.webp", alt="")}
           <h3>Best Builds &amp; 4-Slot Synergy Checker ({m["n_builds"]} Meta Setups)</h3>
         </div>
-        <p>Copy ready-to-run builds for Echo, Balancio, Arcanix, and Miyu, check Lvl {escape(sl["all_slash"])} slot tempo, and score your own 4-weapon + gear loadout live.</p>
+        <p>Copy ready-to-run builds for Echo, Balancio, Arcanix, Miyu, and Rootsy, check Lvl {escape(sl["all_slash"])} slot tempo, and score your own 4-weapon + gear loadout live.</p>
         <span class="msb-entry-cta">Launch 4-slot build checker →</span>
       </a>
-      <a class="msb-entry msb-entry-compact" href="{BASE}best-heroes/">
+      <a class="msb-entry msb-entry-compact" href="{BASE}echo-build/">
         <div class="msb-entry-top">
           {icon_img("/assets/monster-survivors-best/icons/hero-echo.webp", alt="")}
-          <h3>Best Heroes &amp; Unlocks ({m["n_heroes"]} Heroes)</h3>
+          <h3>Echo Best Build ({m["n_echo_variants"]} Plasma Variants)</h3>
         </div>
-        <p>Compare Echo, Balancio, Arcanix, Miyu, and Rootsy perks, Level 40 stat scaling, and the {fmt_int(data["echo_gem_cost"])}-gem unlock order.</p>
-        <span class="msb-entry-cta">See hero rankings →</span>
-      </a>
-      <a class="msb-entry msb-entry-compact" href="{BASE}best-gear-and-pets/">
-        <div class="msb-entry-top">
-          {icon_img("/assets/monster-survivors-best/icons/gear-helmet.webp", alt="")}
-          <h3>Best Gear Sets, Pets &amp; Gilded Cores</h3>
-        </div>
-        <p>Master 4+2 Striker/Cursed/Seeker mixing, rank all {m["n_pets"]} pets (Prospero vs Shimmerling), and plan Level 30+ Gilded Core upgrades.</p>
-        <span class="msb-entry-cta">Compare gear &amp; pets →</span>
-      </a>
-      <a class="msb-entry msb-entry-compact" href="{BASE}beginner-tips-and-fixes/">
-        <div class="msb-entry-top">
-          {icon_img("/assets/monster-survivors-best/icons/skill-resilience.webp", alt="")}
-          <h3>Beginner Tips, Dodge &amp; Crash Fixes</h3>
-        </div>
-        <p>First 30 minutes checklist, staggered dodging, iPhone/Android ad-freeze &amp; lag fixes, and official redeem code status.</p>
-        <span class="msb-entry-cta">Fix crashes &amp; learn dodge →</span>
+        <p>Legendary Plasma Beam pull mechanics, Overdrive Lv 1–3 tree, Dodge slow-motion control, VR Headset picks, and 4+2 Striker gear.</p>
+        <span class="msb-entry-cta">Open Echo build guide →</span>
       </a>
       <a class="msb-entry msb-entry-compact" href="{BASE}weapon-combos-tier-list/">
         <div class="msb-entry-top">
@@ -470,6 +461,30 @@ def build_hub(data: dict, m: dict):
         </div>
         <p>Compare all {m["n_combos"]} S/A/B 4-slot weapon combos, duplicate Sword gold-merge setups, and no-Echo F2P survival pairings.</p>
         <span class="msb-entry-cta">See weapon combos tier list →</span>
+      </a>
+      <a class="msb-entry msb-entry-compact" href="{BASE}best-heroes/">
+        <div class="msb-entry-top">
+          {icon_img("/assets/monster-survivors-best/icons/hero-arcanix.webp", alt="")}
+          <h3>Best Heroes &amp; Unlocks ({m["n_heroes"]} Heroes)</h3>
+        </div>
+        <p>Compare Echo, Balancio, Arcanix, Miyu, and Rootsy perks, Level 40 stat scaling, and the {fmt_int(data["echo_gem_cost"])}-gem unlock order.</p>
+        <span class="msb-entry-cta">See hero rankings →</span>
+      </a>
+      <a class="msb-entry msb-entry-half" href="{BASE}best-gear-and-pets/">
+        <div class="msb-entry-top">
+          {icon_img("/assets/monster-survivors-best/icons/gear-helmet.webp", alt="")}
+          <h3>Best Gear Sets ({m["n_gear"]}), Pets ({m["n_pets"]}) &amp; Gilded Cores</h3>
+        </div>
+        <p>Master 4+2 Striker/Cursed/Seeker mixing, rank all {m["n_pets"]} pets (Prospero vs Shimmerling), check Dragon Egg, and plan Level 30+ Gilded Core upgrades.</p>
+        <span class="msb-entry-cta">Compare gear &amp; pets →</span>
+      </a>
+      <a class="msb-entry msb-entry-half" href="{BASE}beginner-tips-and-fixes/">
+        <div class="msb-entry-top">
+          {icon_img("/assets/monster-survivors-best/icons/skill-resilience.webp", alt="")}
+          <h3>Beginner Tips, Dodge &amp; Crash Fixes</h3>
+        </div>
+        <p>First 30 minutes checklist, staggered dodging, iPhone/Android ad-freeze &amp; lag fixes, and official redeem code status.</p>
+        <span class="msb-entry-cta">Fix crashes &amp; learn dodge →</span>
       </a>
     </div>
   </section>
@@ -505,7 +520,7 @@ def build_hub(data: dict, m: dict):
 </main>"""
 
     title = "Monster Survivors Best Guide: Weapons, Builds, Heroes & Gear"
-    desc = f"Monster Survivors best weapons ({m['n_weapons']} ranked), {m['n_combos']} weapon combos, 4-slot build checker, heroes, {m['n_pets']} pets, and fixes (v{data['ios_version']})."
+    desc = f"Monster Survivors best weapons ({m['n_weapons']} ranked), Echo build, {m['n_combos']} combos, {m['n_builds']}-hero build checker, {m['n_pets']} pets, and fixes (v{data['ios_version']})."
     html = shell(BASE, title, desc, main_html, f"/assets/{GAME}/promo/hero-arena-800.webp", data_format="hub", is_hub=True)
     return html, faqs
 
@@ -561,12 +576,12 @@ def build_weapons(data: dict, m: dict):
 <article id="guide">
 <header class="article-head">
   <h1>Monster Survivors Best Weapons &amp; Tier List</h1>
-  <p class="meta-line"><span class="meta-badge">Patch v{escape(data["ios_version"])}</span><span class="meta-date">Megabonk.org · Updated {escape(data["updated"])} · Community-Reported Rankings</span></p>
+  <p class="meta-line"><span class="meta-badge">Patch v{escape(data["ios_version"])}</span><span class="meta-date">Megabonk.org · Updated 2026-12-26 · Community-Reported Rankings</span></p>
 </header>
 
 <div class="answer-box">
   <span class="answer-kicker">VOODOO Mobile Weapon Meta ({m["n_weapons"]} Ranked)</span>
-  <p><strong>VOODOO's Monster Survivors (iOS v{escape(data["ios_version"])} / Android v{escape(data["android_version"])}) rankings as of {escape(data["updated_label"])}:</strong> For late-game survival, prioritize our {m["n_s_weapons"]} S-tier picks: <strong>{escape(m["s_weapon_names"])}</strong>. Pair one screen-clear weapon (Plasma Beam or Chain Lightning) with Sword (Energy Blade), Bat Gun for Life Steal, and Shotgun or Sniper for bosses—or jump to our <a href="{BASE}weapon-combos-tier-list/">full {m["n_combos"]}-setup Weapon Combos Tier List</a>.</p>
+  <p><strong>VOODOO's Monster Survivors (iOS v{escape(data["ios_version"])} / Android v{escape(data["android_version"])}) rankings as of Dec 26, 2026:</strong> For late-game survival, prioritize our {m["n_s_weapons"]} S-tier picks: <strong>{escape(m["s_weapon_names"])}</strong>. Pair one screen-clear weapon (Plasma Beam or Chain Lightning) with Sword (Energy Blade), Bat Gun for Life Steal, and Shotgun or Sniper for bosses—or jump to our <a href="{BASE}weapon-combos-tier-list/">full {m["n_combos"]}-setup Weapon Combos Tier List</a>.</p>
 </div>
 
 <div class="tier-grid" aria-label="Monster Survivors Weapon Tier List">
@@ -673,7 +688,7 @@ def build_weapons(data: dict, m: dict):
   <div class="card-grid">
     <div class="info-card">
       <h3>{icon_img("/assets/monster-survivors-best/icons/plasma-beam.webp", alt="")}Endgame 4-Slot Meta (Echo)</h3>
-      <p><strong>Plasma Beam + Sword + Bat Gun + Shotgun.</strong> Covers full-screen mob density, close knockback, community-reported up to 50% Life Steal recovery, and boss burst. Test variations in our <a href="{BASE}best-builds/">4-Slot Loadout Checker</a>.</p>
+      <p><strong>Plasma Beam + Sword + Bat Gun + Shotgun.</strong> Covers full-screen mob density, close knockback, community-reported up to 50% Life Steal recovery, and boss burst. Follow our <a href="{BASE}echo-build/">full Echo Build guide</a> or test swaps in the <a href="{BASE}best-builds/">4-Slot Loadout Checker</a>.</p>
     </div>
     <div class="info-card">
       <h3>{icon_img("/assets/monster-survivors-best/icons/sword.webp", alt="")}No-Echo Progression Combo</h3>
@@ -757,12 +772,12 @@ def build_weapon_combos(data: dict, m: dict):
 <article id="guide">
 <header class="article-head">
   <h1>Monster Survivors Weapon Combos Tier List</h1>
-  <p class="meta-line"><span class="meta-badge">Patch v{escape(data["ios_version"])}</span><span class="meta-date">Megabonk.org · Updated {escape(data["updated"])} · {m["n_combos"]} Ranked 4-Slot Combos</span></p>
+  <p class="meta-line"><span class="meta-badge">Patch v{escape(data["ios_version"])}</span><span class="meta-date">Megabonk.org · Updated 2026-12-26 · {m["n_combos"]} Ranked 4-Slot Combos</span></p>
 </header>
 
 <div class="answer-box">
   <span class="answer-kicker">Best 4-Slot Weapon Combos ({m["n_combos"]} Ranked)</span>
-  <p><strong>VOODOO's Monster Survivors (iOS v{escape(data["ios_version"])} / Android v{escape(data["android_version"])}) rankings as of {escape(data["updated_label"])}:</strong> Our {m["n_s_combos"]} S-tier weapon combos are <strong>{escape(m["s_combo_names"])}</strong>. Every winning 4-slot loadout balances screen clear, melee knockback or boss burst, and Life Steal recovery once all slots open (Lvl {escape(sl["all_slash"])} in parkour captures).</p>
+  <p><strong>VOODOO's Monster Survivors (iOS v{escape(data["ios_version"])} / Android v{escape(data["android_version"])}) rankings as of Dec 26, 2026:</strong> Our {m["n_s_combos"]} S-tier weapon combos are <strong>{escape(m["s_combo_names"])}</strong>. Every winning 4-slot loadout balances screen clear, melee knockback or boss burst, and Life Steal recovery once all slots open (Lvl {escape(sl["all_slash"])} in parkour captures).</p>
 </div>
 
 <div class="tier-grid" aria-label="Monster Survivors Weapon Combos Tier List">
@@ -868,7 +883,7 @@ def build_weapon_combos(data: dict, m: dict):
   <div class="card-grid">
     <div class="info-card">
       <h3>{icon_img("/assets/monster-survivors-best/icons/plasma-beam.webp", alt="")}Have Echo Unlocked?</h3>
-      <p>Lock in <strong>Echo Endgame Quad</strong> (Plasma Beam + Sword + Bat Gun + Shotgun) and test gear swaps in the <a href="{BASE}best-builds/?preset=echo-endgame#loadout-checker">Echo Loadout Checker preset</a>.</p>
+      <p>Lock in <strong>Echo Endgame Quad</strong> (Plasma Beam + Sword + Bat Gun + Shotgun), read our <a href="{BASE}echo-build/">full Echo Plasma Beam &amp; Overdrive guide</a>, or test swaps in the <a href="{BASE}best-builds/?preset=echo-endgame#loadout-checker">Echo Loadout Checker preset</a>.</p>
     </div>
     <div class="info-card">
       <h3>{icon_img("/assets/monster-survivors-best/icons/sword.webp", alt="")}Playing F2P Before Echo?</h3>
@@ -922,6 +937,10 @@ def build_builds(data: dict, m: dict):
             f'<div><span>{escape(w_map[ws]["name"].split(" (")[0])}</span><small>Slot {i+1} · Lvl {data["slot_unlock_levels"][i]}</small></div></div>'
             for i, ws in enumerate(b["weapons"])
         )
+        deep_link = (
+            f' · <a href="{BASE}echo-build/">Full Echo Plasma Beam &amp; Overdrive guide →</a>'
+            if b["hero"] == "echo" else ""
+        )
         loadout_cards.append(
             f'<div class="loadout" id="build-{escape(b["id"])}">'
             f'<div class="loadout-head">{icon_or_badge(hero["icon"], hero.get("monogram", ""), alt="")}<div>'
@@ -931,7 +950,7 @@ def build_builds(data: dict, m: dict):
             f'</div></div>'
             f'<p>{escape(b["why"])}</p>'
             f'<div class="loadout-slots">{slot_html}</div>'
-            f'<p><strong>Gear &amp; Skills:</strong> {escape(gear["name"])} + {escape(pet["name"])} · {escape(", ".join(b["skills"][:3]))}</p>'
+            f'<p><strong>Gear &amp; Skills:</strong> {escape(gear["name"])} + {escape(pet["name"])} · {escape(", ".join(b["skills"][:3]))}{deep_link}</p>'
             f'</div>'
         )
 
@@ -992,7 +1011,7 @@ def build_builds(data: dict, m: dict):
 
 <div class="answer-box">
   <span class="answer-kicker">Best Build Formula ({m["n_builds"]} Setups)</span>
-  <p>Balance <strong>1 screen clear</strong> (Plasma Beam / Chain Lightning), <strong>Sword</strong>, <strong>Bat Gun</strong> (Life Steal), and <strong>1 boss melter</strong> (Shotgun / Sniper).</p>
+  <p>Every winning Monster Survivors build balances <strong>1 screen clear</strong> (Plasma Beam / Chain Lightning), <strong>Sword</strong>, <strong>Bat Gun</strong> (Life Steal), and <strong>1 boss melter or deflector</strong> (Shotgun / Sniper / Guardian). Running Echo? Jump straight to our dedicated <a href="{BASE}echo-build/">Echo Plasma Beam &amp; Overdrive build guide</a>.</p>
 </div>
 
 {loadout_cards[0]}
@@ -1048,7 +1067,7 @@ def build_builds(data: dict, m: dict):
 <section id="slot-pacing">
   <h2>Stage-by-Stage Upgrade Order</h2>
   <ol class="step-list">
-    <li><strong>Opening Waves (Lvl {sl["s1"]}–{sl["s2"]}):</strong> Focus XP cubes and grab <strong>Natural Lure</strong> or <strong>Scavenger</strong> early. Push your starter weapon (Sword or Plasma Beam) rather than splitting coins across four weak Lv 1 guns.</li>
+    <li><strong>Opening Waves (Lvl {sl["s1"]}–{sl["s2"]}):</strong> Focus XP cubes and grab <strong>Natural Lure</strong>, <strong>Scavenger</strong>, <strong>Gunslinger</strong>, or <strong>Swift</strong> early. Push your starter weapon (Sword or Plasma Beam) rather than splitting coins across four weak Lv 1 guns.</li>
     <li><strong>Mid-Run Spike (Lvl {sl["s2"]}–{sl["s3"]}):</strong> Slot your second weapon once Slot 2 opens (opposite job from Slot 1: pair AoE with boss/melee) and prioritize <strong>Attack Speed</strong> + <strong>Damage</strong> so normal waves never box you in.</li>
     <li><strong>Late-Wave Stabilization (Lvl {sl["s3"]}–{sl["s4"]}):</strong> Fill Slots 3 and 4 as they open (shown as Lvl {sl["s3"]} and Lvl {sl["s4"]} in store parkour captures, while some combat previews display 4 equipped slots earlier at Lvl 7). Lock in <strong>Bat Gun</strong> (Life Steal) or <strong>Thirst</strong> plus <strong>Dodge</strong> before heavy boss bullet rings spawn.</li>
     <li><strong>Boss Phases (e.g., Burnt Baron):</strong> Keep moving in staggered arcs outside fire rings while Shotgun, Sniper, or Legendary Sword burns down the boss bar.</li>
@@ -1091,6 +1110,7 @@ def build_builds(data: dict, m: dict):
     <li><strong>Stacking four AoE weapons with no boss burst:</strong> Plasma Beam + Chain Lightning + Wand + Shuriken melts swarms fast, then stalls hard against high-HP bosses. Keep Sword, Shotgun, or Sniper in one slot.</li>
     <li><strong>Over-stacking Pierce past 3–4 on Sword:</strong> Community upgrades show diminishing returns past 3–4 Pierce; pivot extra rolls into Attack Speed, Damage, and Crit.</li>
     <li><strong>Rerolling for Pandora's Box:</strong> Finding both Pandora's Box and its Key relies on double RNG and deals weak late-game tick damage compared to weapon merges.</li>
+    <li><strong>Standing still on Rootsy past Wave 70:</strong> Late-chapter ranged mobs and pink boss orbs punish stationary play—pair Rootsy with Guardian deflection, Bat Gun Life Steal, and steady kiting.</li>
     <li><strong>Forcing a 6-piece gear set:</strong> Only 4 matching items are needed for the set bonus; keep 2 slots open for Strike Gloves or Cursed Helmet (<a href="{BASE}best-gear-and-pets/">see gear guide</a>).</li>
   </ul>
 </section>
@@ -1100,8 +1120,219 @@ def build_builds(data: dict, m: dict):
 </main>"""
 
     title = f"Monster Survivors Best Builds & Loadout Checker ({m['n_builds']})"
-    desc = f"Copy the {m['n_builds']} best Monster Survivors builds for Echo, Balancio, Arcanix, and Miyu, check weapon slot unlocks (Lvl {sl['all_slash']}), and test your 4-slot loadout."
+    desc = f"Copy all {m['n_builds']} best Monster Survivors builds (Echo, Balancio, Arcanix, Miyu, Rootsy), check Lvl {sl['all_slash']} slot pacing, and score your 4-slot loadout."
     html = shell(f"{BASE}best-builds/", title, desc, main_html, f"/assets/{GAME}/frames/combat-4-slots-hud.webp", data_format="build", has_tools=True)
+    return html, faqs
+
+
+def build_echo_build(data: dict, m: dict):
+    w_map = {w["slug"]: w for w in data["weapons"]}
+    h_echo = {h["slug"]: h for h in data["heroes"]}["echo"]
+    sl = fmt_slots(data)
+    variants = data.get("echo_variants", [])
+    overdrive_rows = "".join(
+        f'<tr><td><strong>{escape(ov["tier"])}</strong></td><td>{escape(ov["effect"])}</td><td>{escape(ov["role"])}</td></tr>'
+        for ov in data.get("echo_overdrive", [])
+    )
+    inrun_rows = "".join(
+        f'<tr><td><strong>{escape(it["name"])}</strong></td><td><span class="badge badge-a">{escape(it["category"])}</span></td><td>{escape(it["why"])}</td></tr>'
+        for it in data.get("echo_inrun_items", [])
+    )
+    variant_rows = []
+    for v in variants:
+        w_icons = "".join(
+            icon_or_badge(w_map[ws]["icon"], w_map[ws].get("monogram", ""), alt="")
+            for ws in v["weapons"] if ws in w_map
+        )
+        w_names = " + ".join(w_map[ws]["name"].split(" (")[0] for ws in v["weapons"] if ws in w_map)
+        variant_rows.append(
+            f'<tr id="variant-{escape(v["slug"])}">'
+            f'<td><strong>{escape(v["name"])}</strong><br><span class="badge badge-magenta">{escape(v["tag"])}</span></td>'
+            f'<td><div class="entity-cell">{w_icons}<span>{escape(w_names)}</span></div></td>'
+            f'<td>{escape(v["gear"])}<br><small>Pet: {escape(v["pet"])}</small></td>'
+            f'<td>{escape(v["best_for"])} <strong>Trade-off:</strong> {escape(v["tradeoff"])}</td>'
+            f'</tr>'
+        )
+    variant_rows_html = "".join(variant_rows)
+
+    lead_weapons = variants[0]["weapons"] if variants else ["plasma-beam", "sword", "bat-gun", "shotgun"]
+    lead_slots = "".join(
+        f'<div class="slot-pill">{icon_or_badge(w_map[ws]["icon"], w_map[ws].get("monogram", ""), alt="")}'
+        f'<div><span>{escape(w_map[ws]["name"].split(" (")[0])}</span><small>Slot {i+1} · Lvl {data["slot_unlock_levels"][i]}</small></div></div>'
+        for i, ws in enumerate(lead_weapons) if ws in w_map
+    )
+
+    echo_skill_slugs = ["muscles-unleashed", "pulse-overload", "thirst", "sixth-sense", "resilience", "natural-lure"]
+    s_map = {s["slug"]: s for s in data["skill_cards"]}
+    echo_skill_rows = "".join(
+        f'<tr>'
+        f'<td><div class="entity-cell">{icon_img(s_map[ss]["icon"], alt="")}<span>{escape(s_map[ss]["name"])}</span></div></td>'
+        f'<td><span class="badge badge-a">{escape(s_map[ss]["priority"])}</span></td>'
+        f'<td>{escape(s_map[ss]["role"])}</td>'
+        f'</tr>'
+        for ss in echo_skill_slugs if ss in s_map
+    )
+
+    faqs = [
+        (
+            "What is the best Echo build in Monster Survivors right now?",
+            "The most consistent late-game Echo build runs Plasma Beam + Sword (Energy Blade) + Bat Gun + Shotgun with 4-piece Striker + Cursed Helmet (or Seeker 2pc) and Prospero as your pet. Push Plasma Beam to Legendary first so its piercing beams pull enemies inward, then level Attack Speed, Scavenger, Dodge, and Tank."
+        ),
+        (
+            "Should Echo stack 2 to 4 Plasma Beams or run 4 different weapons?",
+            "If the in-run shop feeds duplicate Plasma Beams early, stacking 2x–4x Legendary Plasma Beams creates an overlapping pull web that melts normal waves. If high-HP end bosses stall a pure beam stack, keep Sword (knockback and boss DPS) and Bat Gun (Life Steal) in Slots 3–4."
+        ),
+        (
+            "Why does Echo feel weak in early waves and how do you fix it?",
+            "Base Plasma Beam has lower early burst than Sword, so splitting coins across four Level 1 weapons stalls your run. Funnel early coins into upgrading Plasma Beam toward Gold/Legendary while grabbing Scavenger, Gunslinger, and Swift—or lean on Sword in Slot 2 until Legendary Plasma Beam comes online."
+        ),
+        (
+            "How do you avoid dying when Echo's Overdrive speed ramps up?",
+            "Community-reported Overdrive Tier 3 adds a stacking speed boost every 5 kills, making it easy to over-steer into elite attacks or pink boss orbs. Max Dodge for brief slow-motion evade windows, add Tank shields or VR Headset (+5 shield + Crit), and keep Cursed Helmet in your 4+2 gear setup."
+        ),
+    ]
+
+    main_html = f"""<main id="main" class="guide-main">
+<article id="guide">
+<header class="article-head">
+  <h1>Monster Survivors Echo Build: Plasma Beam &amp; Overdrive</h1>
+  <p class="meta-line"><span class="meta-badge">Patch v{escape(data["ios_version"])}</span><span class="meta-date">Megabonk.org · Updated {escape(data["updated"])} · {m["n_echo_variants"]} Echo Variants</span></p>
+</header>
+
+<div class="answer-box">
+  <span class="answer-kicker">Best Echo Loadout (v{escape(data["ios_version"])})</span>
+  <p>Run <strong>Plasma Beam + Sword + Bat Gun + Shotgun</strong> on Echo with <strong>4pc Striker + Cursed Helmet</strong> and <strong>Prospero</strong>. Rush <strong>Legendary Plasma Beam</strong> first to unlock screen-wide piercing beams that pull enemies into the line, then pair <strong>Overdrive</strong> with maxed <strong>Dodge</strong> and <strong>Tank</strong> so high kill-speed never sends you into boss orbs.</p>
+</div>
+
+<div class="loadout" id="echo-core-card">
+  <div class="loadout-head">{icon_img(h_echo["icon"], alt="")}<div>
+    <h3>Echo Plasma Beam Endgame Quad (Default Meta)</h3>
+    <span class="badge badge-magenta">S-Tier Carry</span>
+    <span class="badge badge-dark">Echo Exclusive ({fmt_int(data["echo_gem_cost"])} Gems)</span>
+  </div></div>
+  <p>Solves Echo's early-wave softness and late-game boss checks simultaneously: Plasma Beam deletes swarms, Sword carves close-range space, Bat Gun supplies Life Steal, and Shotgun breaks timed bosses.</p>
+  <div class="loadout-slots">{lead_slots}</div>
+  <p><strong>Gear, Pet &amp; Core Stats:</strong> Striker 4pc + Cursed Helmet / Seeker 2pc · Prospero · Attack Speed → Crit → Range Lv 3 → Dodge &amp; Tank · <a href="{BASE}best-builds/?preset=echo-endgame#loadout-checker">Open Echo preset in 4-Slot Checker →</a></p>
+</div>
+
+<section id="echo-variants">
+  <h2>All {m["n_echo_variants"]} Echo Build Variants Compared</h2>
+  <nav class="toc-bar" aria-label="Page sections">
+    <a href="#echo-variants">Echo Variants ({m["n_echo_variants"]})</a>
+    <a href="#core-setup">Core Weapons &amp; Gear</a>
+    <a href="#overdrive-order">Overdrive &amp; Skills</a>
+    <a href="#wave-plan">Wave-by-Wave Plan</a>
+    <a href="#echo-alternatives">Substitutions</a>
+    <a href="#echo-mistakes">Mistakes</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Echo Variant</th><th>4-Slot Weapons</th><th>Account Gear &amp; Pet</th><th>Best Use &amp; Trade-off</th></tr></thead>
+      <tbody>{variant_rows_html}</tbody>
+    </table>
+  </div>
+  {shot_fig(f"/assets/{GAME}/frames/weapons-upgrade-ui.webp", "Monster Survivors weapon armory highlighting Echo's exclusive Plasma Beam alongside Shuriken, Sniper, and Blaster with Lv 31/41/51 milestone locks", eager=True)}
+</section>
+
+<section id="core-setup">
+  <h2>Core Weapons, Account Gear &amp; In-Run Items</h2>
+  <div class="card-grid">
+    <div class="info-card">
+      <h3>{icon_img("/assets/monster-survivors-best/icons/plasma-beam.webp", alt="")}Plasma Beam (Slot 1 Priority)</h3>
+      <p>Echo's exclusive anchor weapon. Base tiers feel modest, so funnel early upgrades into hitting <strong>Legendary</strong>—where full-screen piercing beams actively pull enemies into the beam lane. See full weapon ranks in our <a href="{BASE}best-weapons/#weapon-plasma-beam">15-Weapon Tier List</a>.</p>
+    </div>
+    <div class="info-card">
+      <h3>{icon_img("/assets/monster-survivors-best/icons/sword.webp", alt="")}Sword / Energy Blade (Slot 2)</h3>
+      <p>Covers Echo's weak opening waves and protects your perimeter with melee knockback while cutting through elites. Stop stacking Pierce around 3–4 and shift rolls into Attack Speed and Crit.</p>
+    </div>
+    <div class="info-card">
+      <h3>{icon_or_badge(w_map["bat-gun"]["icon"], w_map["bat-gun"]["monogram"], alt="")}Bat Gun + {icon_img("/assets/monster-survivors-best/icons/shotgun.webp", alt="")}Shotgun (Slots 3–4)</h3>
+      <p>Bat Gun provides community-reported up to 50% Life Steal recovery against stray chip hits, while Shotgun delivers close-range burst so high-HP bosses never outlast your beam clear.</p>
+    </div>
+    <div class="info-card">
+      <h3>{icon_img("/assets/monster-survivors-best/icons/gear-gloves.webp", alt="")}Striker 4pc + {icon_img("/assets/monster-survivors-best/icons/gear-helmet.webp", alt="")}Cursed Helmet</h3>
+      <p>Only {data["gear_set_pieces_required"]} matching pieces activate a set bonus across {data["gear_slots_total"]} account gear slots. Anchor 4 Striker pieces with Strike Gloves for Crit, then flex Cursed Helmet for late-wave Dodge (<a href="{BASE}best-gear-and-pets/">full gear guide</a>).</p>
+    </div>
+    <div class="info-card">
+      <h3>{icon_img("/assets/monster-survivors-best/icons/pet-prospero.webp", alt="")}Prospero (Clover Pet)</h3>
+      <p>S-tier companion for Echo: Legendary Prospero discounts a random in-run shop item by 50%, letting you lock and merge Legendary Plasma Beams far faster than combat pets.</p>
+    </div>
+    <div class="info-card">
+      <h3>{icon_img("/assets/monster-survivors-best/icons/gear-ring.webp", alt="")}In-Run Shop Picks: VR Headset</h3>
+      <p>During runs, prioritize budget high-value pickups like <strong>VR Headset</strong> (strong Crit Chance + +5 Shield) and <strong>Quantum Headphones</strong> so you can spend level-ups on Attack Speed, Dodge, and Tank.</p>
+    </div>
+  </div>
+  <h3>In-Run Echo Item &amp; Passive Synergies (Community-Reported)</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Item / Passive</th><th>Role</th><th>Why Echo Wants It</th></tr></thead>
+      <tbody>{inrun_rows}</tbody>
+    </table>
+  </div>
+</section>
+
+<section id="overdrive-order">
+  <h2>Echo Overdrive Tree, Skill Cards &amp; Upgrade Priority</h2>
+  <p>Echo's unique <strong>Overdrive</strong> wave-rank tree turns defensive reflection into extreme kill-streak movement speed. Combine it with Attack Speed, Critical Chance, and Range Lv 3 before heavy boss waves arrive.</p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Overdrive Rank</th><th>Reported Effect</th><th>Tactical Takeaway</th></tr></thead>
+      <tbody>{overdrive_rows}</tbody>
+    </table>
+  </div>
+  <h3>Priority Skill Cards for Echo</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Skill Card</th><th>Priority</th><th>What It Solves for Echo</th></tr></thead>
+      <tbody>{echo_skill_rows}</tbody>
+    </table>
+  </div>
+</section>
+
+<section id="wave-plan">
+  <h2>Early, Mid &amp; Late-Wave Playstyle</h2>
+  <ol class="step-list">
+    <li><strong>Opening Waves (Lvl {sl["s1"]}–{sl["s2"]} — Survive Echo's Slow Start):</strong> Grab <strong>Scavenger</strong>, <strong>Natural Lure</strong>, <strong>Gunslinger</strong>, and <strong>Swift</strong> first. Do not spread coins across four Level 1 weapons; pair Plasma Beam with Sword at Slot 2 and funnel merges into Plasma Beam.</li>
+    <li><strong>Mid Waves (Lvl {sl["s2"]}–{sl["s3"]} — Hit the Legendary Beam Spike):</strong> Lock duplicate Plasma Beams in the shop whenever Prospero's 50% discount can roll onto them. Once Plasma Beam reaches <strong>Legendary</strong>, its full-screen pull anchors crowd control so you can safely collect green cubes.</li>
+    <li><strong>High Waves (Lvl {sl["s3"]}–{sl["s4"]} — Tame Overdrive Tier 3 Speed):</strong> Slot <strong>Bat Gun</strong> for Life Steal and push <strong>Range to Level 3</strong> plus <strong>Dodge</strong> and <strong>Tank</strong>. Maxed Dodge slow-motion keeps you from over-steering into pink boss orbs once Overdrive kill-speed ramps up.</li>
+    <li><strong>Boss Phases (e.g., Burnt Baron &amp; Timed Walls):</strong> Sweep Plasma Beams across incoming adds while stepping in staggered arcs so Shotgun (or Sniper) and Gold/Legendary Sword focus the boss bar. Need non-Echo fallbacks? Compare all <a href="{BASE}best-builds/">{m["n_builds"]} Hero Builds</a> or <a href="{BASE}weapon-combos-tier-list/">{m["n_combos"]} Weapon Combos</a>.</li>
+  </ol>
+  {shot_fig(f"/assets/{GAME}/frames/combat-4-slots-hud.webp", "Monster Survivors 4-slot weapon combat HUD showing active beam clearing across a dense horde wave")}
+</section>
+
+<section id="echo-alternatives">
+  <h2>Missing-Piece Substitutions</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>If You Lack</th><th>Use Instead</th><th>Trade-off &amp; Adjustment</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bat Gun</strong></td><td>Water Gun or Chain Lightning</td><td>No weapon Life Steal; prioritize Thirst skill cards, Tank shields, and Cursed Helmet Dodge.</td></tr>
+        <tr><td><strong>Shotgun</strong></td><td>Sniper or Duplicate Gold Sword</td><td>Sniper gives safer long-range boss focus; a second Gold Sword improves close knockback.</td></tr>
+        <tr><td><strong>Striker 4-Piece</strong></td><td>Seeker 4-Piece + Strike Gloves</td><td>Lower endgame Crit ceiling, but smoother Wave 1–5 material economy to rush Legendary Plasma Beam.</td></tr>
+        <tr><td><strong>Prospero (Pet)</strong></td><td>Shimmerling (Coin Pet)</td><td>Loses 50% shop discounts on beam merges; farm extra coins to compensate before hard chapter pushes.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="echo-mistakes">
+  <h2>Common Echo Build Mistakes to Avoid</h2>
+  <ul>
+    <li><strong>Splitting early coins across four Level 1 weapons:</strong> Base Plasma Beam feels sluggish until merged; rush Legendary Plasma Beam (or Gold Sword alongside it) instead of spreading upgrades evenly.</li>
+    <li><strong>Stacking 4 Plasma Beams with zero boss or sustain backup:</strong> Pure beam stacks erase swarms but can stall on high-HP end bosses or chip damage; slot Sword and Bat Gun whenever bosses wall your chapter.</li>
+    <li><strong>Ignoring Dodge and Tank after unlocking Overdrive Tier 3:</strong> Rapid kill-streak movement speed makes accidental collisions with elite attacks or pink orbs your biggest death cause—pair speed with Dodge slow-motion and Tank shields.</li>
+    <li><strong>Forcing a 6-piece armor set or spending Gilded Cores on B-tier guns:</strong> Stop at 4 matching Striker pieces so Cursed Helmet stays equipped, and save Level 30+ <a href="{BASE}best-gear-and-pets/#gilded-cores">Gilded Cores</a> strictly for Plasma Beam, Sword, and Bat Gun.</li>
+  </ul>
+</section>
+
+{faq_block(faqs)}
+</article>
+</main>"""
+
+    title = "Monster Survivors Echo Build: Plasma Beam & Overdrive"
+    desc = f"Best Monster Survivors Echo build ({m['n_echo_variants']} variants): Legendary Plasma Beam pull, Overdrive Lv1-3, 4+2 Striker gear, VR Headset, and Prospero (v{data['ios_version']})."
+    html = shell(f"{BASE}echo-build/", title, desc, main_html, f"/assets/{GAME}/frames/weapons-upgrade-ui.webp", data_format="build", has_tools=False)
     return html, faqs
 
 
@@ -1135,7 +1366,9 @@ def build_heroes(data: dict, m: dict):
         f'<div class="info-card"><h3>{icon_or_badge(h["icon"], h.get("monogram", ""), alt="")}{escape(h["name"])} {tier_badge(h["tier"])}</h3>'
         f'<p><strong>Signature Kit:</strong> {escape(h["signature"])}</p>'
         f'<p>{escape(h["summary"])}</p>'
-        f'<p><strong>Best Loadout:</strong> {escape(h["best_pair"])} · <a href="{BASE}best-builds/">Test in Build Checker</a></p></div>'
+        f'<p><strong>Best Loadout:</strong> {escape(h["best_pair"])} · '
+        + (f'<a href="{BASE}echo-build/">Full Echo Build Guide</a> · ' if h["slug"] == "echo" else "")
+        + f'<a href="{BASE}best-builds/">Test in Build Checker</a></p></div>'
         for h in heroes
     )
 
@@ -1308,7 +1541,7 @@ def build_gear_pets(data: dict, m: dict):
 <article id="guide">
 <header class="article-head">
   <h1>Monster Survivors Best Gear Sets, Pets &amp; Gilded Cores</h1>
-  <p class="meta-line"><span class="meta-badge">Patch v{escape(data["ios_version"])}</span><span class="meta-date">Megabonk.org · Updated {escape(data["updated"])} · {m["n_gear"]} Gear Sets &amp; {m["n_pets"]} Pets</span></p>
+  <p class="meta-line"><span class="meta-badge">Patch v{escape(data["ios_version"])}</span><span class="meta-date">Megabonk.org · Updated 2026-12-26 · {m["n_gear"]} Gear Sets &amp; {m["n_pets"]} Pets</span></p>
 </header>
 
 <div class="answer-box">
@@ -1560,7 +1793,7 @@ def build_about(data: dict, m: dict, email: str):
 </section>
 <section>
   <h2>Section Coverage &amp; Corrections</h2>
-  <p>Explore our <a href="{BASE}best-weapons/">Weapon Tier List ({m["n_weapons"]})</a>, <a href="{BASE}weapon-combos-tier-list/">Weapon Combos Tier List ({m["n_combos"]})</a>, <a href="{BASE}best-builds/">Builds &amp; 4-Slot Checker ({m["n_builds"]})</a>, <a href="{BASE}best-heroes/">Heroes Guide ({m["n_heroes"]})</a>, <a href="{BASE}best-gear-and-pets/">Gear Sets &amp; Pets ({m["n_pets"]})</a>, and <a href="{BASE}beginner-tips-and-fixes/">Beginner Tips &amp; Crash Fixes</a>. Send corrections via our <a href="{BASE}contact/">Contact page</a> or email <a href="mailto:{escape(email, quote=True)}">{escape(email)}</a>.</p>
+  <p>Explore our <a href="{BASE}best-weapons/">Weapon Tier List ({m["n_weapons"]})</a>, <a href="{BASE}weapon-combos-tier-list/">Weapon Combos Tier List ({m["n_combos"]})</a>, <a href="{BASE}best-builds/">Builds &amp; 4-Slot Checker ({m["n_builds"]})</a>, <a href="{BASE}echo-build/">Echo Build Guide ({m["n_echo_variants"]} Variants)</a>, <a href="{BASE}best-heroes/">Heroes Guide ({m["n_heroes"]})</a>, <a href="{BASE}best-gear-and-pets/">Gear Sets &amp; Pets ({m["n_pets"]})</a>, and <a href="{BASE}beginner-tips-and-fixes/">Beginner Tips &amp; Crash Fixes</a>. Send corrections via our <a href="{BASE}contact/">Contact page</a> or email <a href="mailto:{escape(email, quote=True)}">{escape(email)}</a>.</p>
 </section>
 </main>"""
     return shell(
@@ -1620,6 +1853,7 @@ def build_404(data: dict, m: dict):
   <div class="info-card"><h3><a href="{BASE}best-weapons/">Best Weapons ({m["n_weapons"]} Ranked)</a></h3><p>Filter S/A/B tier weapons and check VOODOO mobile roles.</p></div>
   <div class="info-card"><h3><a href="{BASE}weapon-combos-tier-list/">Weapon Combos ({m["n_combos"]} Ranked)</a></h3><p>Compare 4-slot S/A/B weapon pairings and Gold Sword merges.</p></div>
   <div class="info-card"><h3><a href="{BASE}best-builds/">Best Builds ({m["n_builds"]} Setups)</a></h3><p>Copy meta builds or test synergies in the 4-slot checker.</p></div>
+  <div class="info-card"><h3><a href="{BASE}echo-build/">Echo Best Build ({m["n_echo_variants"]} Variants)</a></h3><p>Legendary Plasma Beam, Overdrive tree, and 4+2 Striker setup.</p></div>
   <div class="info-card"><h3><a href="{BASE}best-heroes/">Best Heroes ({m["n_heroes"]} Ranked)</a></h3><p>Compare Echo, Balancio, Arcanix, Miyu, and Rootsy unlocks.</p></div>
 </div>
 </main>"""
@@ -1636,6 +1870,7 @@ def build_404(data: dict, m: dict):
 
 def build_manifest_dict(data: dict, m: dict) -> dict:
     upd = data["updated"]
+    prev_upd = "2026-12-26"
     init_upd = data.get("initial_updated", upd)
     return {
         "_note": "Monster Survivors Best game-section page manifest (SOP v3.24-v3.85). Derived from data/monster-survivors-best-data.json and synced via scripts/register_page.py.",
@@ -1660,7 +1895,7 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
             "beginner-tips-and-fixes",
         ],
         "footer": {
-            "tagline": f"Patch v{data['ios_version']} weapon tier list, {m['n_combos']} weapon combos, 4-slot build checker, hero unlocks, 4+2 gear sets, pets, and crash fixes for VOODOO's Monster Survivors.",
+            "tagline": f"Patch v{data['ios_version']} weapon tier list, {m['n_combos']} weapon combos, Echo Plasma Beam build, {m['n_builds']}-hero build checker, hero unlocks, 4+2 gear sets, pets, and crash fixes for VOODOO's Monster Survivors.",
             "disclaimer": "Unofficial fan guide by Megabonk.org. Not affiliated with VOODOO or Rivvy Games.",
             "version": f"iOS v{data['ios_version']} · Android v{data['android_version']}",
             "columns": [
@@ -1671,6 +1906,7 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
                         {"label": f"Best Weapons Tier List ({m['n_weapons']} Ranked)", "href": f"{BASE}best-weapons/"},
                         {"label": f"Weapon Combos Tier List ({m['n_combos']} Ranked)", "href": f"{BASE}weapon-combos-tier-list/"},
                         {"label": f"Best Builds & Loadout Checker ({m['n_builds']})", "href": f"{BASE}best-builds/"},
+                        {"label": f"Echo Best Build ({m['n_echo_variants']} Variants)", "href": f"{BASE}echo-build/"},
                         {"label": f"Best Heroes & Unlocks ({m['n_heroes']} Ranked)", "href": f"{BASE}best-heroes/"},
                         {"label": f"Best Gear Sets ({m['n_gear']}) & Pets ({m['n_pets']})", "href": f"{BASE}best-gear-and-pets/"},
                     ],
@@ -1700,12 +1936,13 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
         },
         "pages": [
             {"slug": "", "title": "Monster Survivors Best Guide & Meta Hub", "section": "home", "updated": upd},
-            {"slug": "best-weapons", "title": f"Best Weapons & Tier List ({m['n_weapons']} Ranked)", "section": "weapons", "footer": True, "updated": upd, "related": ["weapon-combos-tier-list", "best-builds", "best-heroes", "best-gear-and-pets"]},
-            {"slug": "weapon-combos-tier-list", "title": f"Weapon Combos Tier List ({m['n_combos']} Ranked)", "section": "weapons", "footer": True, "updated": upd, "related": ["best-weapons", "best-builds", "best-heroes", "best-gear-and-pets"]},
-            {"slug": "best-builds", "title": f"Best Builds & 4-Slot Checker ({m['n_builds']} Setups)", "section": "builds", "footer": True, "updated": upd, "related": ["weapon-combos-tier-list", "best-weapons", "best-heroes", "best-gear-and-pets"]},
-            {"slug": "best-heroes", "title": f"Best Heroes & Unlock Guide ({m['n_heroes']} Ranked)", "section": "heroes", "footer": True, "updated": upd, "related": ["weapon-combos-tier-list", "best-builds", "best-weapons", "beginner-tips-and-fixes"]},
-            {"slug": "best-gear-and-pets", "title": f"Best Gear Sets ({m['n_gear']}) & Pets ({m['n_pets']})", "section": "gear", "footer": True, "updated": upd, "related": ["weapon-combos-tier-list", "best-builds", "best-weapons", "beginner-tips-and-fixes"]},
-            {"slug": "beginner-tips-and-fixes", "title": "Beginner Tips, Dodge & Crash Fixes", "section": "tips", "footer": True, "updated": init_upd, "related": ["best-weapons", "weapon-combos-tier-list", "best-builds", "best-heroes"]},
+            {"slug": "best-weapons", "title": f"Best Weapons & Tier List ({m['n_weapons']} Ranked)", "section": "weapons", "footer": True, "updated": prev_upd, "related": ["weapon-combos-tier-list", "echo-build", "best-builds", "best-heroes"]},
+            {"slug": "weapon-combos-tier-list", "title": f"Weapon Combos Tier List ({m['n_combos']} Ranked)", "section": "weapons", "footer": True, "updated": prev_upd, "related": ["best-weapons", "echo-build", "best-builds", "best-heroes"]},
+            {"slug": "best-builds", "title": f"Best Builds & 4-Slot Checker ({m['n_builds']} Setups)", "section": "builds", "footer": True, "updated": upd, "related": ["echo-build", "weapon-combos-tier-list", "best-weapons", "best-heroes"]},
+            {"slug": "echo-build", "title": f"Echo Best Build ({m['n_echo_variants']} Variants)", "section": "builds", "footer": True, "updated": upd, "related": ["best-builds", "best-heroes", "best-weapons", "best-gear-and-pets"]},
+            {"slug": "best-heroes", "title": f"Best Heroes & Unlock Guide ({m['n_heroes']} Ranked)", "section": "heroes", "footer": True, "updated": upd, "related": ["echo-build", "best-builds", "weapon-combos-tier-list", "best-weapons"]},
+            {"slug": "best-gear-and-pets", "title": f"Best Gear Sets ({m['n_gear']}) & Pets ({m['n_pets']})", "section": "gear", "footer": True, "updated": prev_upd, "related": ["echo-build", "best-builds", "weapon-combos-tier-list", "best-weapons"]},
+            {"slug": "beginner-tips-and-fixes", "title": "Beginner Tips, Dodge & Crash Fixes", "section": "tips", "footer": True, "updated": init_upd, "related": ["best-weapons", "echo-build", "best-builds", "best-heroes"]},
             {"slug": "about", "title": "About Monster Survivors Best Guide", "section": "about", "plain": True, "updated": upd},
             {"slug": "contact", "title": "Contact & Corrections — Monster Survivors Best", "section": "about", "plain": True, "updated": init_upd},
         ],
@@ -1714,8 +1951,8 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
 
 def discovery_summary(data: dict, m: dict) -> str:
     return (
-        f"Patch v{data['ios_version']} rankings for {m['n_weapons']} weapons, {m['n_combos']} weapon combos, {m['n_heroes']} heroes, "
-        f"{m['n_builds']} 4-slot builds with synergy checker, {m['n_gear']} gear sets, {m['n_pets']} pets, and crash fixes."
+        f"Patch v{data['ios_version']} rankings for {m['n_weapons']} weapons, {m['n_combos']} weapon combos, Echo Plasma Beam build, "
+        f"{m['n_heroes']} heroes, {m['n_builds']} 4-slot builds with synergy checker, {m['n_gear']} gear sets, {m['n_pets']} pets, and crash fixes."
     )
 
 
@@ -1725,6 +1962,7 @@ def render_all(data: dict, email: str):
     w_html, w_faq = build_weapons(data, m)
     c_html, c_faq = build_weapon_combos(data, m)
     b_html, b_faq = build_builds(data, m)
+    e_html, e_faq = build_echo_build(data, m)
     h_html, h_faq = build_heroes(data, m)
     g_html, g_faq = build_gear_pets(data, m)
     t_html, t_faq = build_tips_fixes(data, m)
@@ -1737,6 +1975,7 @@ def render_all(data: dict, email: str):
         f"{GAME}/best-weapons/index.html": w_html,
         f"{GAME}/weapon-combos-tier-list/index.html": c_html,
         f"{GAME}/best-builds/index.html": b_html,
+        f"{GAME}/echo-build/index.html": e_html,
         f"{GAME}/best-heroes/index.html": h_html,
         f"{GAME}/best-gear-and-pets/index.html": g_html,
         f"{GAME}/beginner-tips-and-fixes/index.html": t_html,
@@ -1749,6 +1988,7 @@ def render_all(data: dict, email: str):
         f"{GAME}/best-weapons/index.html": w_faq,
         f"{GAME}/weapon-combos-tier-list/index.html": c_faq,
         f"{GAME}/best-builds/index.html": b_faq,
+        f"{GAME}/echo-build/index.html": e_faq,
         f"{GAME}/best-heroes/index.html": h_faq,
         f"{GAME}/best-gear-and-pets/index.html": g_faq,
         f"{GAME}/beginner-tips-and-fixes/index.html": t_faq,
@@ -1781,6 +2021,7 @@ def sync_integrations():
         f"{GAME}/best-weapons/index.html",
         f"{GAME}/weapon-combos-tier-list/index.html",
         f"{GAME}/best-builds/index.html",
+        f"{GAME}/echo-build/index.html",
         f"{GAME}/best-heroes/index.html",
         f"{GAME}/best-gear-and-pets/index.html",
         f"{GAME}/beginner-tips-and-fixes/index.html",
@@ -1835,7 +2076,7 @@ def sync_integrations():
     cur_ref = str(obj.get("change_reference", ""))
     cur_ref_date = cur_ref[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", cur_ref) else ""
     if not cur_ref_date or cur_ref_date < BUILD_DATE:
-        obj["change_reference"] = f"{BUILD_DATE} MSB-BUQUAN: add weapon-combos-tier-list (7 ordinary NitroPay Site 2373 + 5 local tools.js; About/Contact/404 0 ads)."
+        obj["change_reference"] = f"{BUILD_DATE} MSB-BUQUAN: add echo-build & 5th Rootsy build (8 ordinary NitroPay Site 2373 + 5 local tools.js; About/Contact/404 0 ads)."
     write_preserving_eol(p, json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
@@ -1872,6 +2113,7 @@ def sync_pages_list():
         f"{SITE}{BASE}best-weapons/",
         f"{SITE}{BASE}weapon-combos-tier-list/",
         f"{SITE}{BASE}best-builds/",
+        f"{SITE}{BASE}echo-build/",
         f"{SITE}{BASE}best-heroes/",
         f"{SITE}{BASE}best-gear-and-pets/",
         f"{SITE}{BASE}beginner-tips-and-fixes/",
@@ -1924,6 +2166,7 @@ def sync_game_seo(faqs_by_rel: dict, html_by_rel=None, apply_edit: bool = True):
             f"{GAME}/best-weapons/index.html",
             f"{GAME}/weapon-combos-tier-list/index.html",
             f"{GAME}/best-builds/index.html",
+            f"{GAME}/echo-build/index.html",
             f"{GAME}/best-heroes/index.html",
             f"{GAME}/best-gear-and-pets/index.html",
             f"{GAME}/beginner-tips-and-fixes/index.html",
@@ -2047,13 +2290,17 @@ def self_test():
     mut["gear_sets"] = [g for g in mut["gear_sets"] if g["slug"] != "guardian-set"]
     mut["pets"] = [p for p in mut["pets"] if p["slug"] != "boingwisp"]
     mut["builds"] = mut["builds"][:-1]
+    mut["echo_variants"] = mut["echo_variants"][:-1]
     mut["fixes"] = mut["fixes"][:-1]
     mut_out, _, m1 = render_all(mut, email)
 
     must(m1["n_weapons"] == m0["n_weapons"] - 1, "weapon count mutation setup")
     must(m1["n_combos"] == m0["n_combos"] - 1, "combo count mutation setup")
+    must(m1["n_echo_variants"] == m0["n_echo_variants"] - 1, "echo_variants count mutation setup")
     must(f"{m1['n_weapons']} ranked" in get_meta(mut_out[f"{GAME}/index.html"]).lower(), "hub meta description hardcoded weapon count")
-    must(f"{m1['n_combos']} weapon combos" in get_meta(mut_out[f"{GAME}/index.html"]).lower(), "hub meta description hardcoded combo count")
+    must(f"{m1['n_combos']} combos" in get_meta(mut_out[f"{GAME}/index.html"]).lower(), "hub meta description hardcoded combo count")
+    must(f"({m1['n_echo_variants']} variants)" in get_meta(mut_out[f"{GAME}/echo-build/index.html"]).lower(), "echo-build meta hardcoded variant count")
+    must(f"All {m1['n_echo_variants']} Echo Build Variants" in mut_out[f"{GAME}/echo-build/index.html"], "echo-build H2 hardcoded variant count")
     must(f"Showing {m1['n_weapons']} of {m1['n_weapons']} weapons" in get_block(mut_out[f"{GAME}/best-weapons/index.html"], r'data-role="status"[^>]*>.*?</p>', "weapon status"), "weapon status hardcoded")
     must(f"All ({m1['n_weapons']})" in mut_out[f"{GAME}/best-weapons/index.html"], "weapon chip hardcoded")
     must(f"Showing {m1['n_combos']} of {m1['n_combos']} weapon combos" in get_block(mut_out[f"{GAME}/weapon-combos-tier-list/index.html"], r'data-role="status"[^>]*>.*?</p>', "combo status"), "combo status hardcoded")
@@ -2065,7 +2312,7 @@ def self_test():
     must(f"{m1['n_fixes']} iPhone/Android" in get_meta(mut_out[f"{GAME}/beginner-tips-and-fixes/index.html"]), "tips meta hardcoded fix count")
     must(f"Best Weapons ({m1['n_weapons']} Ranked)" in mut_out[f"{GAME}/404.html"], "404 hardcoded weapon count")
     must(f"Weapon Combos ({m1['n_combos']} Ranked)" in mut_out[f"{GAME}/404.html"], "404 hardcoded combo count")
-    must(f"{m1['n_weapons']} weapons, {m1['n_combos']} weapon combos, {m1['n_heroes']} heroes" in discovery_summary(mut, m1), "discovery summary hardcoded")
+    must(f"{m1['n_weapons']} weapons, {m1['n_combos']} weapon combos, Echo Plasma Beam build, {m1['n_heroes']} heroes" in discovery_summary(mut, m1), "discovery summary hardcoded")
 
     # 3. Verify post-register_page.apply_page footer/crumbs + 404 shell sync under mutation
     import register_page
@@ -2074,9 +2321,11 @@ def self_test():
     reg_hub = register_page.apply_page(mut_out[f"{GAME}/index.html"], mut_manifest, "")
     reg_w = register_page.apply_page(mut_out[f"{GAME}/best-weapons/index.html"], mut_manifest, "best-weapons")
     reg_c = register_page.apply_page(mut_out[f"{GAME}/weapon-combos-tier-list/index.html"], mut_manifest, "weapon-combos-tier-list")
+    reg_e = register_page.apply_page(mut_out[f"{GAME}/echo-build/index.html"], mut_manifest, "echo-build")
     reg_404 = sync_404_shell_html(reg_hub, mut_out[f"{GAME}/404.html"])
     must(f"Best Weapons Tier List ({m1['n_weapons']} Ranked)" in reg_w, "post-register footer weapon count failed")
     must(f"Weapon Combos Tier List ({m1['n_combos']} Ranked)" in reg_c, "post-register footer combo count failed")
+    must(f"Echo Best Build ({m1['n_echo_variants']} Variants)" in reg_e, "post-register footer echo variant count failed")
     must(f"Best Heroes &amp; Unlocks ({m1['n_heroes']} Ranked)" in reg_404, "404 inherited footer hero count failed")
     must('aria-current="page"' not in reg_404, "404 nav leaked aria-current=page")
 
