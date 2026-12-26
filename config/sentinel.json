@@ -1415,6 +1415,33 @@
         "data/pokelike-pages.json",
         "scripts/build_pokelike.py"
       ]
+    },
+    {
+      "id": "pokemon-champions-appstore",
+      "name": "Pokémon Champions official App Store release version (Apple Lookup API, trackId 6741503079)",
+      "type": "json",
+      "url": "https://itunes.apple.com/lookup?id=6741503079&country=us",
+      "fields": [
+        "results.0.version",
+        "results.0.currentVersionReleaseDate"
+      ],
+      "monotonic_fields": [
+        "results.0.version"
+      ],
+      "note": "Notify only (PC-S1, DETECT_ONLY). Tracks The Pokémon Company's official Pokémon Champions iOS App Store release version and release timestamp via Apple iTunes Lookup JSON API (zero volatile counters, monotonic version guard). When a new client patch or Regulation Set / Ranked Season update lands, cross-check champions.pokemon.com, Serebii, and ChampTeams before updating data/pokemon-champions-data.json and data/pokemon-champions-codes.json and rebuilding /pokemon-champions/. Never auto-edits pages.",
+      "affected": [
+        "/pokemon-champions/ (hub version badge, Regulation Set & Season status, FAQ)",
+        "/pokemon-champions/tier-list/ (Reg M-D 86-Pokémon VGC Doubles & 3v3 Singles rankings)",
+        "/pokemon-champions/mega-evolutions/ (87 Mega Evolutions, 8 new Abilities & Stone acquisition)",
+        "/pokemon-champions/teams/ (top tournament teams, cores & held items)",
+        "/pokemon-champions/codes/ (Mystery Gift serial codes & Pokémon HOME deposit bonuses)",
+        "/pokemon-champions/vp-training/ (VP rewards, 32/66 Stat Points calculator & Starter Pack)",
+        "/pokemon-champions/about/",
+        "data/pokemon-champions-data.json",
+        "data/pokemon-champions-codes.json",
+        "data/pokemon-champions-pages.json",
+        "scripts/build_pokemon_champions.py"
+      ]
     }
   ]
 }
