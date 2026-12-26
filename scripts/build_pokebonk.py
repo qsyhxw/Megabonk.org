@@ -201,6 +201,8 @@ def build():
     apply_buquan_dec25(globals())
     from pokebonk_buquan_dec26 import apply_buquan_dec26
     apply_buquan_dec26(globals())
+    from pokebonk_ko_buquan import apply_ko_buquan
+    apply_ko_buquan(globals())
     from pokebonk_v320 import apply_v320
     apply_v320(globals())
     from pokebonk_theme import apply_theme
