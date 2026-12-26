@@ -40,7 +40,9 @@ jobs:
       - name: Rebuild PokeSurvivor from versioned source
         id: s03
         if: always()
-        run: python scripts/build_poke_survivor.py
+        run: |
+          python scripts/build_poke_survivor.py --as-of-updated
+          python -m unittest tests.test_poke_survivor_codes
       - name: Rebuild main-site longtail guides
         id: s04
         if: always()

@@ -62,8 +62,8 @@ def render(page):
         html=html.replace('<body class="',f'<body data-format="{page["format"]}" class="',1)
     return path,html
 
-def build():
-    pages=apply_v320(make_pages()) + make_buquan_pages()  # /xiufu 2026-11-16 + /buquan 2026-12-05
+def build(as_of=None):
+    pages=apply_v320(make_pages()) + make_buquan_pages(as_of=as_of)  # /xiufu 2026-11-16 + /buquan 2026-12-05
     for page in pages:
         path,html=render(page)
         file=ROOT/(path.lstrip('/')+'index.html') if page.get('kind')!='error' else ROOT/'poke-survivor/404.html'
@@ -86,4 +86,10 @@ def build():
         if n!=t:f.write_text(n,encoding='utf8',newline='\n')
     print(json.dumps([dict(slug=p['slug'],title_length=len(p['title']),description_length=len(p['desc']),kind=p.get('kind','content')) for p in pages],ensure_ascii=False,indent=2))
 
-if __name__=='__main__':build()
+if __name__=='__main__':
+    import argparse
+    ap=argparse.ArgumentParser(description='Build the PokéSurvivor guide section')
+    ap.add_argument('--as-of',default=None,help='ISO date/timestamp for dual-clock code filtering (default: current UTC time)')
+    ap.add_argument('--as-of-updated',action='store_true',help='Anchor dual clock to data/poke-survivor-codes.json updated date (CI zero-drift)')
+    args=ap.parse_args()
+    build(as_of='__UPDATED__' if args.as_of_updated else args.as_of)

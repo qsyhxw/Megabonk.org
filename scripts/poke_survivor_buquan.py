@@ -5,7 +5,7 @@ shinies, run events, weather, type multipliers, mastery milestones and upgrades 
 versioned JSON files in data/ (sourced from pokesurvivor.com and multi-source code trackers).
 Keep this module free of _private dependencies so CI and scheduled rule sync rebuilds remain deterministic.
 """
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from html import escape
 import json
 from pathlib import Path
@@ -17,31 +17,63 @@ ICONS = '/assets/poke-survivor/icons/'
 UPDATED = 'December 23, 2026'
 
 
+def _parse_utc_dt(raw, end_of_day=False):
+    s = str(raw).strip()
+    if len(s) == 10 and 'T' not in s and 't' not in s and ' ' not in s:
+        d = date.fromisoformat(s)
+        if end_of_day:
+            return datetime(d.year, d.month, d.day, 23, 59, 59, tzinfo=timezone.utc)
+        return datetime(d.year, d.month, d.day, 0, 0, 0, tzinfo=timezone.utc)
+    iso = s.replace(' ', 'T').replace('t', 'T')
+    if iso.endswith(('Z', 'z')):
+        iso = iso[:-1] + '+00:00'
+    dt = datetime.fromisoformat(iso)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def _parse_as_of(as_of, updated_iso):
+    if as_of is None:
+        return datetime.now(timezone.utc)
+    if as_of == '__UPDATED__':
+        return _parse_utc_dt(updated_iso, end_of_day=True)
+    return _parse_utc_dt(as_of, end_of_day=True)
+
+
 def _load_codes(as_of=None):
     data = json.loads((ROOT / 'data/poke-survivor-codes.json').read_text(encoding='utf-8'))
-    ref_iso = as_of or data['updated']
-    ref_dt = datetime.fromisoformat(ref_iso + 'T23:59:59+00:00') if len(ref_iso) == 10 else datetime.fromisoformat(ref_iso)
-    if ref_dt.tzinfo is None:
-        ref_dt = ref_dt.replace(tzinfo=timezone.utc)
+    ref_dt = _parse_as_of(as_of, data['updated'])
+    ref_date = ref_dt.date()
     active, older, expired = [], [], []
     for row in data['codes']:
-        if row['added'] > ref_iso[:10]:
-            continue
-        exp = row.get('expires_at')
-        is_exp = row.get('status') == 'expired'
-        if exp:
-            exp_dt = datetime.fromisoformat(exp)
-            if exp_dt.tzinfo is None:
-                exp_dt = exp_dt.replace(tzinfo=timezone.utc)
-            if exp_dt <= ref_dt:
-                is_exp = True
-        if is_exp:
-            expired.append(row)
-        elif row.get('status') == 'older':
-            older.append(row)
+        added_raw = str(row['added']).strip()
+        if len(added_raw) == 10 and 'T' not in added_raw and 't' not in added_raw and ' ' not in added_raw:
+            if date.fromisoformat(added_raw) > ref_date:
+                continue
         else:
-            active.append(row)
-    return data, active, older, expired
+            if _parse_utc_dt(added_raw) > ref_dt:
+                continue
+
+        exp = row.get('expires_at')
+        if exp:
+            is_exp = _parse_utc_dt(exp) <= ref_dt
+        else:
+            is_exp = row.get('status') == 'expired'
+
+        entry = dict(row)
+        entry['is_expired'] = is_exp
+        review_by = row.get('review_by')
+        needs_review = bool(not is_exp and review_by and date.fromisoformat(str(review_by)[:10]) < ref_date)
+        entry['needs_review'] = needs_review
+
+        if is_exp:
+            expired.append(entry)
+        elif row.get('status') == 'older':
+            older.append(entry)
+        else:
+            active.append(entry)
+    return data, active, older, expired, ref_date
 
 
 def _codes_table(rows, lang='en'):
@@ -52,8 +84,28 @@ def _codes_table(rows, lang='en'):
         'zh': ['兑换码 / 兌換碼', '公开奖励内容', '状态说明'],
         'es': ['Código', 'Recompensa listada', 'Estado / notas'],
     }[lang]
+    def _note_text(r):
+        if not r.get('is_expired') and r.get('expires_at') and r.get('status') == 'expired':
+            exp_iso = str(r['expires_at'])
+            txt = {
+                'en': f'Time-limited code · expires {exp_iso}',
+                'zh': f'限时兑换码 · 截止 {exp_iso}',
+                'es': f'Código temporal · expira el {exp_iso}',
+            }[lang]
+        else:
+            txt = r[nk]
+        if r.get('needs_review') and r.get('review_by'):
+            rb = str(r['review_by'])[:10]
+            suffix = {
+                'en': f' · Pending re-verification (past review date {rb})',
+                'zh': f' · 待复核（已过复核日 {rb}）',
+                'es': f' · Pendiente de verificación (fecha de revisión {rb})',
+            }[lang]
+            txt = f'{txt}{suffix}'
+        return txt
+
     return tbl(headers, [
-        [f'<code class="ps-code">{escape(r["code"])}</code>', escape(r[rk]), escape(r[nk])]
+        [f'<code class="ps-code">{escape(r["code"])}</code>', escape(r[rk]), escape(_note_text(r))]
         for r in rows
     ])
 
@@ -242,11 +294,27 @@ def _upgrades_full_table():
     return tbl(['Upgrade', 'Effect per level', 'Max', 'Price per level', 'Total cost'], rows)
 
 
-def extra_pages():
+def extra_pages(as_of=None):
     r = load_rules()
     held_tbl, single_tbl, orb_tbl = _items_tables()
-    codes_data, active_codes, older_codes, expired_codes = _load_codes()
+    codes_data, active_codes, older_codes, expired_codes, ref_date = _load_codes(as_of=as_of)
     codes_date = long_date(codes_data['updated'])
+    _cd = date.fromisoformat(codes_data['updated'])
+    _es_months = ['', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+    _es_short = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+    codes_date_iso = codes_data['updated']
+    codes_date_zh = f'{_cd.year} 年 {_cd.month} 月 {_cd.day} 日'
+    codes_date_zh_compact = f'{_cd.year}年{_cd.month}月{_cd.day}日'
+    codes_date_es = f'{_cd.day} de {_es_months[_cd.month]} de {_cd.year}'
+    codes_date_es_short = f'{_cd.day} {_es_short[_cd.month]} {_cd.year}'
+    ref_iso = ref_date.isoformat()
+    status_date_en = long_date(ref_iso) if ref_iso != codes_date_iso else codes_date
+    status_date_zh = f'{ref_date.year} 年 {ref_date.month} 月 {ref_date.day} 日' if ref_iso != codes_date_iso else codes_date_zh
+    status_date_es = f'{ref_date.day} de {_es_months[ref_date.month]} de {ref_date.year}' if ref_iso != codes_date_iso else codes_date_es
+    status_date_es_short = f'{ref_date.day} {_es_short[ref_date.month]} {ref_date.year}' if ref_iso != codes_date_iso else codes_date_es_short
+    en_lead_date = f'as of {status_date_en}, data checked {codes_date}' if ref_iso != codes_date_iso else f'checked {codes_date}'
+    zh_lead_date = f'截至 {ref_iso}，数据核对 {codes_date_iso}' if ref_iso != codes_date_iso else f'{codes_date_iso} 核对'
+    es_lead_date = f'al {status_date_es_short}, revisado {codes_date_es_short}' if ref_iso != codes_date_iso else codes_date_es_short
     ab_data, ab_table_html = _abilities_table_html()
     ab_total = len(ab_data['abilities'])
     ab_custom = sum(1 for x in ab_data['abilities'] if x['custom'])
@@ -275,7 +343,7 @@ def extra_pages():
         dict(
             slug='codes/',
             format='codes',
-            updated='December 26, 2026',
+            updated=codes_date,
             title='PokéSurvivor Codes (December 2026) – Active Gift Codes & How to Redeem',
             desc='Active PokéSurvivor gift codes for coins, gacha tickets and TMs, how to redeem them in Settings → Codes, December Advent calendar gifts and why codes expire.',
             h1='PokéSurvivor codes: gift codes and Advent calendar',
@@ -289,7 +357,7 @@ def extra_pages():
                 'Redeem them in Settings → Codes on pokesurvivor.com (online account required; once per account), or open the Communities menu button to claim weekly creator Codes of the week (and any extra creator code shown alongside them) with one tap.'
             ),
             lead=(
-                f'<p class="ps-lead-heading"><strong>Active PokéSurvivor codes ({len(active_codes)} listed, checked {codes_date})</strong></p>'
+                f'<p class="ps-lead-heading"><strong>Active PokéSurvivor codes ({len(active_codes)} listed, {en_lead_date})</strong></p>'
                 + _codes_table(active_codes, 'en')
                 + '<p>Milestone and community drops often carry a global claim cap or short time window, so redeem newer codes first. '
                   'Gifts sent directly by the team arrive in <strong>Settings → Mailbox</strong> without needing a code.</p>'
@@ -674,7 +742,7 @@ def extra_pages():
             slug='zh/codes/',
             format='codes',
             lang='zh-Hans',
-            updated='2026年12月26日',
+            updated=codes_date_zh_compact,
             title='PokéSurvivor 兑换码 / 兌換碼（12月最新）',
             desc=f'2026年12月最新 PokéSurvivor 兑换码与兌換碼汇总（共 {len(active_codes)} 个近期码），含 Settings → Codes 兑换步骤、社区每周码与圣诞日历。',
             h1='PokéSurvivor 兑换码（兌換碼）与 12 月圣诞日历奖励',
@@ -685,11 +753,11 @@ def extra_pages():
                 '<a href="/poke-survivor/zh/beginners-guide/">中文入门攻略</a></p>'
             ),
             answer=(
-                f'截至 2026 年 12 月 23 日，PokéSurvivor 共有 {len(active_codes)} 个近期公开兑换码（兌換碼），可领金币、普通与 ×10 抽卡券、招式学习器（TM）、特性胶囊与闪光宝可梦。'
+                f'截至 {status_date_zh}，PokéSurvivor 共有 {len(active_codes)} 个近期公开兑换码（兌換碼），可领金币、普通与 ×10 抽卡券、招式学习器（TM）、特性胶囊与闪光宝可梦。'
                 '在 pokesurvivor.com 登录云端账号后，点右上角 Settings（设置）→ Codes 即可兑换（每个码每账号限用一次）；也可在主菜单 Communities 加入最多 3 个创作者社区一键领取每周礼包码及旁边显示的创作者额外码。'
             ),
             lead=(
-                f'<p class="ps-lead-heading"><strong>最新 PokéSurvivor 兑换码 / 兌換碼（共 {len(active_codes)} 个，2026-12-23 核对）</strong></p>'
+                f'<p class="ps-lead-heading"><strong>最新 PokéSurvivor 兑换码 / 兌換碼（共 {len(active_codes)} 个，{zh_lead_date}）</strong></p>'
                 + _codes_table(active_codes, 'zh')
                 + '<p>提示：部分里程碑码和活动码设有全服限量或限时窗口，请优先兑换最新码并保留连字符。官方直接发放的补偿或奖励会进入 <strong>Settings → Mailbox（邮箱）</strong>，无需输入兑换码。</p>'
             ),
@@ -726,7 +794,7 @@ def extra_pages():
             slug='es/codes/',
             format='codes',
             lang='es',
-            updated='26 de diciembre de 2026',
+            updated=codes_date_es,
             title='Códigos de PokéSurvivor (Diciembre 2026) – Cómo Canjear',
             desc=f'Lista actualizada con {len(active_codes)} códigos de regalo de PokéSurvivor (diciembre 2026), pasos para canjear en Ajustes → Códigos, Comunidades y Calendario de Adviento.',
             h1='Códigos de PokéSurvivor: regalos activos y cómo canjearlos',
@@ -737,11 +805,11 @@ def extra_pages():
                 '<a href="/poke-survivor/es/mobile/">Jugar y descargar en móvil</a></p>'
             ),
             answer=(
-                f'Hay {len(active_codes)} códigos públicos listados para PokéSurvivor (revisados el 23 de diciembre de 2026) con PokéCoins, boletos de gacha, MT, Cápsulas de Habilidad y Pokémon variocolor. '
+                f'Hay {len(active_codes)} códigos públicos listados para PokéSurvivor (revisados el {status_date_es}) con PokéCoins, boletos de gacha, MT, Cápsulas de Habilidad y Pokémon variocolor. '
                 'Canjéalos en pokesurvivor.com dentro de Ajustes → Códigos con cuenta iniciada (un uso por cuenta) o reclama el código semanal (y el código extra del creador mostrado junto a él) en un toque desde el botón Comunidades.'
             ),
             lead=(
-                f'<p class="ps-lead-heading"><strong>Códigos activos de PokéSurvivor ({len(active_codes)} listados, 23 dic 2026)</strong></p>'
+                f'<p class="ps-lead-heading"><strong>Códigos activos de PokéSurvivor ({len(active_codes)} listados, {es_lead_date})</strong></p>'
                 + _codes_table(active_codes, 'es')
                 + '<p>Muchos códigos de hitos y eventos tienen límite global de canjes o fecha de cierre, así que conviene probar primero los más recientes. '
                   'Los regalos enviados directamente por el equipo llegan a <strong>Ajustes → Buzón</strong> sin necesidad de código.</p>'

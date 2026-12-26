@@ -198,7 +198,7 @@ def main():
     print(f'wrote {DATA.relative_to(ROOT)} ({len(changes)} changes)')
     if not a.no_build:
         before_html = snapshot_html(ROOT / 'poke-survivor')
-        subprocess.run([sys.executable, str(ROOT / 'scripts/build_poke_survivor.py')], check=True, stdout=subprocess.DEVNULL)
+        subprocess.run([sys.executable, str(ROOT / 'scripts/build_poke_survivor.py'), '--as-of-updated'], check=True, stdout=subprocess.DEVNULL)
         crlf()
         after_html = snapshot_html(ROOT / 'poke-survivor')
         changed_rel = sorted(rel for rel, raw in after_html.items() if before_html.get(rel) != raw)
