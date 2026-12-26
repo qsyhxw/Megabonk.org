@@ -100,7 +100,7 @@ def map_page(data, table):
     )
     hero = fig(
         '/assets/vampire-survivors/frames/otc-map-pickup.webp',
-        'Vampire Survivors Ode to Castlevania forest crossroads with Alucard holding Alucart Sworb, floor gems, and directional HUD arrows',
+        'Vampire Survivors Ode to Castlevania forest crossroads with a character, experience gems, and directional HUD arrows',
         eager=True,
     )
 
@@ -353,14 +353,14 @@ def evolutions_page(data, table):
             + evo_table
             + fig(
                 '/assets/vampire-survivors/frames/otc-evolutions-combat.webp',
-                'Ode to Castlevania forest gameplay showing Belnades Spellbook weapons in the HUD alongside the Behemoth boss trap pentagram and Rock Riot marker',
+                'Ode to Castlevania forest gameplay showing weapon icons in the HUD, a red boss pentagram on the ground, and an on-screen Rock Riot boss location caption',
                 eager=True,
             )
         ),
         (
             'update-114',
             'What Update 1.14 added: Pocket Knife & 15 catalogued Weapon Unions',
-            '<p>The free October 2025 Update 1.14 expansion for Ode to Castlevania added three new weapons—<strong>Anura</strong>, <strong>Kaiser Knuckle</strong>, and <strong>Pocket Knife</strong>—alongside one standard evolution (<strong>Pocket Knife + Max Torrona\'s Box → Claimh Solais</strong>) and <strong>15 catalogued crossover Weapon Unions</strong> (13 highlighted in poncle\'s announcement for the Master Librarian arsenal plus the Anura and Kaiser Knuckle crossover unions) that fuse Castlevania arms with already-evolved base-game weapons:</p>'
+            '<p>The free October 2025 Update 1.14 expansion for Ode to Castlevania added three new weapons—<strong>Anura</strong>, <strong>Kaiser Knuckle</strong>, and <strong>Pocket Knife</strong>—alongside one standard evolution (<strong>Pocket Knife + Max Torrona\'s Box → Claimh Solais</strong>) and <strong>15 catalogued Update 1.14 crossover Weapon Unions</strong> (13 were highlighted in the initial release notes, while all 15 verified recipes below combine Castlevania arms with already-evolved base-game weapons):</p>'
             + table(
                 ['Castlevania Weapon', 'Evolved Base Weapon', '1.14 Union Result'],
                 [(u['base'], u['requirement'].replace(' (All maxed)', ''), u['result']) for u in u114_unions]
@@ -560,7 +560,7 @@ def codes_page(data, table):
         (
             'all-characters',
             'All 96 Ode to Castlevania characters & spell codes',
-            '<p>The roster is split into four layers: <strong>20 Visible</strong> characters shown in Character Selection right away (each still requires completing its listed coffin, gate, or evolution unlock before purchase), <strong>20 Hidden</strong> characters revealed by the Black Disk, <strong>40 Launch Secrets</strong> unlocked via Pile of Secrets and Ebony &amp; Crimson Stones, and <strong>16 Update 1.14 Secrets</strong> added in October 2025. Because <code class="spell-code">twinnado</code> covers both Stella &amp; Loretta Lecarde and Stella Lecarde while <code class="spell-code">cooltwin</code> covers both Loretta &amp; Stella Lecarde and Loretta Lecarde, the 96 character rows correspond to <strong>94 unique character spells</strong> (plus 19 relic, weapon-family, and skin spells below for <strong>113 unique spells total</strong>).</p>'
+            '<p>The roster is split into four layers: <strong>20 Visible</strong> characters shown in Character Selection right away (each still requires completing its listed gameplay unlock—such as opening a coffin, collecting post-gate pickups, defeating a boss, evolving weapons, or clearing a stage—before purchase), <strong>20 Hidden</strong> characters revealed by the Black Disk, <strong>40 Launch Secrets</strong> unlocked via Pile of Secrets and Ebony &amp; Crimson Stones, and <strong>16 Update 1.14 Secrets</strong> added in October 2025. Because <code class="spell-code">twinnado</code> covers both Stella &amp; Loretta Lecarde and Stella Lecarde while <code class="spell-code">cooltwin</code> covers both Loretta &amp; Stella Lecarde and Loretta Lecarde, the 96 character rows correspond to <strong>94 unique character spells</strong> (plus 19 relic, weapon-family, and skin spells below for <strong>113 unique spells total</strong>).</p>'
             + char_toolbar
             + char_table
             + fig(
