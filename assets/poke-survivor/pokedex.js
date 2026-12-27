@@ -8,7 +8,8 @@
   var out = document.getElementById('ps-dex-count');
   var tbody = document.querySelector('#ps-pokedex-table tbody');
   if (!q || !tbody) return;
-  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var emptyRow = tbody.querySelector('tr[data-empty-row]');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr[data-idx]'));
   if (!rows.length) return;
 
   function applyParams() {
@@ -17,6 +18,7 @@
     var pg = params.get('gen') || '';
     var pt = params.get('type') || '';
     var pr = params.get('role') || (params.get('legendary') === '1' ? 'legendary' : '');
+    var ps = params.get('sort') || '';
     if (pq) q.value = pq;
     if (pg && g) {
       for (var i = 0; i < g.options.length; i++) {
@@ -42,6 +44,14 @@
         }
       }
     }
+    if (ps && sortSel) {
+      for (var m = 0; m < sortSel.options.length; m++) {
+        if (sortSel.options[m].value === ps.toLowerCase()) {
+          sortSel.value = sortSel.options[m].value;
+          break;
+        }
+      }
+    }
   }
 
   function applySort() {
@@ -49,10 +59,15 @@
     var mode = sortSel.value;
     rows.sort(function (a, b) {
       if (mode === 'name') return a.dataset.name.localeCompare(b.dataset.name);
+      if (mode === 'pa') return Number(b.dataset.pa || 0) - Number(a.dataset.pa || 0) || Number(a.dataset.idx) - Number(b.dataset.idx);
+      if (mode === 'sa') return Number(b.dataset.sa || 0) - Number(a.dataset.sa || 0) || Number(a.dataset.idx) - Number(b.dataset.idx);
+      if (mode === 'bst') return Number(b.dataset.bst || 0) - Number(a.dataset.bst || 0) || Number(a.dataset.idx) - Number(b.dataset.idx);
+      if (mode === 'spd') return Number(b.dataset.spd || 0) - Number(a.dataset.spd || 0) || Number(a.dataset.idx) - Number(b.dataset.idx);
       return Number(a.dataset.idx) - Number(b.dataset.idx);
     });
     var frag = document.createDocumentFragment();
     for (var i = 0; i < rows.length; i++) frag.appendChild(rows[i]);
+    if (emptyRow) frag.appendChild(emptyRow);
     tbody.appendChild(frag);
   }
 
@@ -77,10 +92,12 @@
       r.hidden = !ok;
       if (ok) shown++;
     }
+    if (emptyRow) emptyRow.hidden = shown > 0;
     if (out) out.textContent = 'Showing ' + shown + ' of ' + rows.length + ' Pokémon forms';
   }
 
   applyParams();
+  applySort();
   q.addEventListener('input', run);
   if (g) g.addEventListener('change', run);
   if (t) t.addEventListener('change', run);
