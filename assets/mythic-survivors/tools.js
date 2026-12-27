@@ -27,6 +27,7 @@
       var status = document.getElementById("copy-status");
       function done(ok) {
         if (!ok) {
+          btn.textContent = "Copy manually";
           if (status) status.textContent = "Copy unavailable in this browser; select and copy " + code + " manually.";
           return;
         }
@@ -36,7 +37,16 @@
         setTimeout(function () { btn.textContent = prev; }, 1600);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(function () { done(true); }).catch(function () { fallbackCopy(code, done); });
+        try {
+          var p = navigator.clipboard.writeText(code);
+          if (p && typeof p.then === "function") {
+            p.then(function () { done(true); }).catch(function () { fallbackCopy(code, done); });
+          } else {
+            fallbackCopy(code, done);
+          }
+        } catch (e) {
+          fallbackCopy(code, done);
+        }
       } else {
         fallbackCopy(code, done);
       }
@@ -52,9 +62,24 @@
     document.body.appendChild(ta);
     ta.select();
     var ok = false;
-    try { ok = Boolean(document.execCommand("copy")); } catch (e) { ok = false; }
+    try { ok = document.execCommand("copy") === true; } catch (e) { ok = false; }
     document.body.removeChild(ta);
     cb(ok);
+  }
+
+  function safeSelectByValue(sel, rawVal) {
+    if (!sel || !rawVal) return false;
+    var target = String(rawVal).trim().toLowerCase();
+    var aliasMap = { archer: "ranger", mage: "arcanist" };
+    if (aliasMap[target]) target = aliasMap[target];
+    var opts = Array.prototype.slice.call(sel.options);
+    for (var i = 0; i < opts.length; i++) {
+      if (opts[i].value.toLowerCase() === target) {
+        sel.value = opts[i].value;
+        return true;
+      }
+    }
+    return false;
   }
 
   // 3. Weapon Tier List Filter (/mythic-survivors/tier-list/)
@@ -74,7 +99,9 @@
       rows.forEach(function (tr) {
         var okC = cVal === "all" || tr.getAttribute("data-class") === cVal;
         var okG = gVal === "all" || tr.getAttribute("data-grade") === gVal;
-        var okQ = !q || (tr.textContent || "").toLowerCase().indexOf(q) !== -1;
+        var cellsText = Array.prototype.map.call(tr.cells, function (td) { return td.textContent || ""; }).join(" ");
+        var aliasText = tr.getAttribute("data-alias") || "";
+        var okQ = !q || (cellsText + " " + aliasText).toLowerCase().indexOf(q) !== -1;
         var vis = okC && okG && okQ;
         tr.hidden = !vis;
         if (vis) shown++;
@@ -88,15 +115,10 @@
     if (gradeSelect) gradeSelect.addEventListener("change", applyWeaponFilter);
     if (searchInput) searchInput.addEventListener("input", applyWeaponFilter);
 
-    // Support ?class= query deep-link
     try {
       var params = new URLSearchParams(window.location.search);
-      var qc = params.get("class");
-      if (qc && clsSelect) {
-        Array.prototype.slice.call(clsSelect.options).forEach(function (opt) {
-          if (opt.value.toLowerCase() === qc.toLowerCase()) clsSelect.value = opt.value;
-        });
-      }
+      safeSelectByValue(clsSelect, params.get("class"));
+      safeSelectByValue(gradeSelect, params.get("grade"));
     } catch (e) {}
     applyWeaponFilter();
   }
@@ -119,7 +141,7 @@
       head.className = "compare-head";
       var img = document.createElement("img");
       img.src = cls.icon;
-      img.alt = cls.name;
+      img.alt = "";
       img.width = 52;
       img.height = 52;
       img.className = "class-icon-sm";
@@ -181,6 +203,30 @@
     }
     runeSelect.addEventListener("change", updateRuneRank);
     updateRuneRank();
+
+    var runeSort = document.getElementById("rune-sort-select");
+    if (runeSort) {
+      var runeBody = runeTable.querySelector("tbody");
+      function applyRuneSort() {
+        if (!runeBody) return;
+        var mode = runeSort.value;
+        var list = Array.prototype.slice.call(runeBody.querySelectorAll("tr"));
+        list.sort(function (a, b) {
+          if (mode === "weight") {
+            return (parseFloat(b.getAttribute("data-weight") || "0") - parseFloat(a.getAttribute("data-weight") || "0")) ||
+              (parseInt(a.getAttribute("data-idx") || "0", 10) - parseInt(b.getAttribute("data-idx") || "0", 10));
+          }
+          if (mode === "ascmax") {
+            return (parseFloat(b.getAttribute("data-ascmax") || "0") - parseFloat(a.getAttribute("data-ascmax") || "0")) ||
+              (parseInt(a.getAttribute("data-idx") || "0", 10) - parseInt(b.getAttribute("data-idx") || "0", 10));
+          }
+          return parseInt(a.getAttribute("data-idx") || "0", 10) - parseInt(b.getAttribute("data-idx") || "0", 10);
+        });
+        list.forEach(function (tr) { runeBody.appendChild(tr); });
+      }
+      runeSort.addEventListener("change", applyRuneSort);
+      applyRuneSort();
+    }
   }
 
   var forgeSelect = document.getElementById("forge-level-select");
@@ -198,13 +244,119 @@
       var pct = parseFloat(String(row.exalted_chance).replace("%", "")) || 0;
       var avgCrafts = pct > 0 ? Math.round(100 / pct) : 0;
       var avgEmbers = avgCrafts * row.ember_cost;
-      forgeOut.innerHTML =
-        "<strong>Forge Level " + row.level + "</strong> — Cost: <strong>" + row.ember_cost + " Embers</strong> per craft · " +
-        "Craft Odds: <strong>" + row.odds + "</strong> · " +
-        "Post-Ch.35 Bonus Exalted Rune Chance: <strong>" + row.exalted_chance + "</strong> " +
-        "(expected ~" + avgCrafts.toLocaleString() + " crafts / ~" + avgEmbers.toLocaleString() + " Embers per Exalted roll).";
+      forgeOut.textContent =
+        "Forge Level " + row.level + " — Cost: " + row.ember_cost + " Embers per craft · " +
+        "Craft Odds: " + row.odds + " · " +
+        "Post-Ch.35 Bonus Exalted Rune Chance: " + row.exalted_chance +
+        " (expected ~" + avgCrafts.toLocaleString() + " crafts / ~" + avgEmbers.toLocaleString() + " Embers per Exalted roll).";
     }
     forgeSelect.addEventListener("change", updateForge);
     updateForge();
+  }
+
+  // 6. Skill & Ultimate Tier List Filter (/mythic-survivors/skills-tier-list/)
+  var skillTable = document.getElementById("skill-tier-table");
+  if (skillTable) {
+    var skCls = document.getElementById("filter-skill-class");
+    var skCat = document.getElementById("filter-skill-cat");
+    var skSearch = document.getElementById("filter-skill-search");
+    var skCount = document.getElementById("skill-filter-count");
+    var skEmpty = document.getElementById("skill-empty-msg");
+    var skRows = Array.prototype.slice.call(skillTable.querySelectorAll("tbody tr"));
+
+    function applySkillFilter() {
+      var cVal = skCls ? skCls.value : "all";
+      var catVal = skCat ? skCat.value : "all";
+      var q = skSearch ? skSearch.value.trim().toLowerCase() : "";
+      var shown = 0;
+      skRows.forEach(function (tr) {
+        var classes = (tr.getAttribute("data-classes") || "").split("|");
+        var okC = cVal === "all" || classes.indexOf("All") !== -1 || classes.indexOf(cVal) !== -1;
+        var okCat = catVal === "all" || tr.getAttribute("data-category") === catVal;
+        var rowText = Array.prototype.map.call(tr.cells, function (td) { return td.textContent || ""; }).join(" ");
+        var okQ = !q || rowText.toLowerCase().indexOf(q) !== -1;
+        var vis = okC && okCat && okQ;
+        tr.hidden = !vis;
+        if (vis) shown++;
+      });
+      if (skCount) {
+        skCount.textContent = "Showing " + shown + " of " + skRows.length + " abilities & ultimates";
+      }
+      if (skEmpty) {
+        skEmpty.hidden = shown > 0;
+      }
+    }
+
+    if (skCls) skCls.addEventListener("change", applySkillFilter);
+    if (skCat) skCat.addEventListener("change", applySkillFilter);
+    if (skSearch) skSearch.addEventListener("input", applySkillFilter);
+
+    // Unlock hidden filtered rows when jumping from top .tier-grid chips (03 §8)
+    document.querySelectorAll("[data-ms-jump]").forEach(function (link) {
+      link.addEventListener("click", function () {
+        var tid = link.getAttribute("data-ms-jump");
+        var target = tid ? document.getElementById(tid) : null;
+        if (target && target.hidden) {
+          if (skCls) skCls.value = "all";
+          if (skCat) skCat.value = "all";
+          if (skSearch) skSearch.value = "";
+          applySkillFilter();
+        }
+      });
+    });
+
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      safeSelectByValue(skCls, sp.get("class"));
+      safeSelectByValue(skCat, sp.get("category"));
+    } catch (e) {}
+    applySkillFilter();
+  }
+
+  // 7. 36-Point Talent Tree Preset Switcher (/reaver-build/ & /druid-build/)
+  var treeBox = document.querySelector("[data-ms-tree-box]");
+  var treeDataEl = document.getElementById("ms-tree-presets-json");
+  var treeTable = document.getElementById("tree-nodes-table");
+  if (treeBox && treeDataEl && treeTable) {
+    var presets = {};
+    try { presets = JSON.parse(treeDataEl.textContent || "{}"); } catch (e) {}
+    var treeBtns = treeBox.querySelectorAll("[data-ms-tree-preset]");
+    var treeSummary = document.getElementById("tree-preset-summary");
+    var tRows = Array.prototype.slice.call(treeTable.querySelectorAll("tbody tr"));
+
+    function applyTreePreset(key) {
+      var p = presets[key];
+      if (!p) return;
+      treeBtns.forEach(function (b) {
+        var active = b.getAttribute("data-ms-tree-preset") === key;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      var total = 0;
+      tRows.forEach(function (tr) {
+        var pts = parseInt(tr.getAttribute("data-pts-" + key) || "0", 10) || 0;
+        var maxR = tr.getAttribute("data-max-ranks") || "1";
+        total += pts;
+        tr.classList.toggle("is-picked", pts > 0);
+        tr.classList.toggle("is-skipped", pts === 0);
+        var cell = tr.querySelector(".tree-pts-cell");
+        if (cell) {
+          cell.textContent = "";
+          var span = document.createElement("span");
+          span.className = "badge " + (pts > 0 ? "badge-s" : "badge-c");
+          span.textContent = pts + "/" + maxR;
+          cell.appendChild(span);
+        }
+      });
+      if (treeSummary) {
+        treeSummary.textContent = p.label + " (" + total + "/36 pts): " + p.summary;
+      }
+    }
+
+    treeBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyTreePreset(btn.getAttribute("data-ms-tree-preset"));
+      });
+    });
   }
 })();

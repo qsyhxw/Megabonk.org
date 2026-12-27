@@ -19,6 +19,14 @@ from html import escape
 from pathlib import Path
 
 from live_versions import value as live_value, when as live_when
+from mythic_builds import (
+    build_archer_build,
+    build_beginners_guide,
+    build_druid_build,
+    build_mage_build,
+    build_reaver_build,
+    build_skills_tier_list,
+)
 from site_analytics import write_html
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,6 +81,10 @@ def clean_html(text):
 
 def load_data():
     return json.loads((ROOT / "data/mythic-survivors-data.json").read_text(encoding="utf-8"))
+
+
+def load_skills():
+    return json.loads((ROOT / "data/mythic-survivors-skills.json").read_text(encoding="utf-8"))
 
 
 def load_codes_data():
@@ -269,7 +281,7 @@ def shell(
         '  <div class="header-inner">\n'
         f'    <a class="brand" href="{BASE}">\n'
         '      <img src="/assets/mythic-survivors/logo.svg" width="36" height="36" alt="">\n'
-        '      <span class="brand-text"><span class="brand-name">Mythic Survivors</span><span class="brand-sub">Pixery v1.1.5 &middot; Wiki v1.1.6 Guide</span></span>\n'
+        '      <span class="brand-text"><span class="brand-name">Mythic Survivors</span><span class="brand-sub">Pixery Store &amp; Wiki v1.1.6 Guide</span></span>\n'
         "    </a>\n"
         '    <nav class="desktop-nav" aria-label="Primary navigation"></nav>\n'
         '    <details class="mobile-menu">\n'
@@ -302,15 +314,29 @@ def discovery_summary(data, st):
     )
 
 
-def build_home(data, pages_cfg, st):
+def build_home(data, pages_cfg, st, skills=None):
+    if skills is None:
+        skills = load_skills()
     n_cls = len(data["classes"])
     n_weap = len(data["weapons"])
     n_sets = len(data["armor_sets"])
     n_runes = len(data["runes"])
     n_forge = len(data["forge_levels"])
     n_active = len(st["active"])
+    n_skills = len(skills["normal_abilities"]) + len(skills["class_abilities"]) + len(skills["passive_abilities"])
+    n_ults = len(skills["ultimates"])
 
-    # 6 Core Entry Cards from manifest
+    # Dedicated class build URLs (4 dedicated guides + 2 base guides on /best-class/)
+    class_href_map = {
+        "ranger": f"{BASE}archer-build/",
+        "arcanist": f"{BASE}mage-build/",
+        "reaver": f"{BASE}reaver-build/",
+        "druid": f"{BASE}druid-build/",
+        "warlord": f"{BASE}best-class/#warlord",
+        "vanguard": f"{BASE}best-class/#vanguard",
+    }
+
+    # Core Entry Cards from manifest (all 12 indexable content pages reachable from hub)
     card_pages = sorted([p for p in pages_cfg["pages"] if p.get("card")], key=lambda x: x["card"])
     cards_html = []
     for idx, p in enumerate(card_pages):
@@ -321,6 +347,8 @@ def build_home(data, pages_cfg, st):
             title_label = f"Gift Codes ({n_active} Tracked)" if n_active else "Gift Codes (0 Active)"
         elif p["slug"] == "tier-list":
             title_label = f"Tier List ({n_cls} Classes & {n_weap} Weapons)"
+        elif p["slug"] == "skills-tier-list":
+            title_label = f"Skill Tier List ({n_skills} Skills & {n_ults} Ults)"
         elif p["slug"] == "best-class":
             title_label = f"Best Class & {n_cls} Builds"
         elif p["slug"] == "runes-forge":
@@ -334,7 +362,7 @@ def build_home(data, pages_cfg, st):
 
     # Roster strip inside Hero right panel
     roster_chips = "".join(
-        f'<a class="ms-roster-chip" href="{BASE}best-class/#{escape(c["id"])}">'
+        f'<a class="ms-roster-chip" href="{class_href_map.get(c["id"], BASE + "best-class/#" + c["id"])}">'
         f'{img_tag(c["icon"], "", eager=True)}'
         f'<span>{escape(c["name"])}</span></a>'
         for c in data["classes"]
@@ -359,7 +387,7 @@ def build_home(data, pages_cfg, st):
     finder_classes = "".join(
         f'<div class="ms-finder-item"><strong>{escape(c["name"])} &middot; {escape(c["tier_overall"])}-Tier</strong>'
         f'<p>{escape(c["role"])}. Mastery: {escape(c["mastery_100"])}</p>'
-        f'<a href="{BASE}best-class/#{escape(c["id"])}">Build &amp; Talents &rarr;</a></div>'
+        f'<a href="{class_href_map.get(c["id"], BASE + "best-class/#" + c["id"])}">Build &amp; Talents &rarr;</a></div>'
         for c in data["classes"]
     )
     top_weapons = [w for w in data["weapons"] if w["tier"] == "S+"]
@@ -375,12 +403,12 @@ def build_home(data, pages_cfg, st):
         f'<a href="{BASE}runes-forge/#exalted-runes">Exalted Rune Plan &rarr;</a></div>'
         for g in data["exalted_gates"]
     ) + (
-        f'<div class="ms-finder-item"><strong>Forge Level 25</strong>'
+        f'<div class="ms-finder-item"><strong>Forge Level {n_forge}</strong>'
         f'<p>605 Embers/craft &middot; 2% bonus Exalted roll &middot; 4% Divine craft chance</p>'
-        f'<a href="{BASE}runes-forge/#forge-table">Full Lv.1-25 Table &rarr;</a></div>'
+        f'<a href="{BASE}runes-forge/#forge-table">Full Lv.1-{n_forge} Table &rarr;</a></div>'
         f'<div class="ms-finder-item"><strong>Rune Socket Cap</strong>'
         f'<p>8 gear sockets + 1 shared skin socket; max 3 identical runes per set</p>'
-        f'<a href="{BASE}runes-forge/#rune-lookup">18-Rune Lookup &rarr;</a></div>'
+        f'<a href="{BASE}runes-forge/#rune-lookup">{n_runes}-Rune Lookup &rarr;</a></div>'
     )
     finder_unlocks = "".join(
         f'<div class="ms-finder-item"><strong>{escape(u["chapter"])}</strong>'
@@ -391,7 +419,7 @@ def build_home(data, pages_cfg, st):
 
     updates_html = "".join(
         f'<article class="ms-update-card"><div class="ms-update-meta"><span class="ver-pill">{escape(u["version"])}</span><span>{escape(u["date"])}</span></div>'
-        f'<h3>{escape(f"{n_cls} Classes, {n_weap} Weapons, {n_sets} Armor Sets & Forge Lv.{n_forge} Tables Verified" if idx == 0 else u["title"])}</h3><p>{escape(u["summary"])}</p>'
+        f'<h3>{escape(f"Full {n_skills} Abilities, {n_ults} Ultimates & {n_cls} Class Builds Verified" if idx == 1 else u["title"])}</h3><p>{escape(u["summary"])}</p>'
         f'<a href="{escape(u["href"])}">Open guide &rarr;</a></article>'
         for idx, u in enumerate(data["latest_updates"])
     )
@@ -407,6 +435,12 @@ def build_home(data, pages_cfg, st):
             "Start with Warlord (Greatsword) for Chapters 1-35 because all melee classes receive 30% less damage outside Arena and Guild Wars and Warlord gains built-in Life Steal. Once Class Trail opens after Chapter 10, unlock Reaver or Druid at 45,000 points for late-game Talent Trees.",
             f"{BASE}best-class/",
             "Read the Best Class & 6 Builds guide",
+        ),
+        (
+            "Which classes are Archer and Mage in Mythic Survivors?",
+            "Archer is the Ranger class (activated by equipping any Bow), and Mage is the Arcanist class (activated by equipping any Staff, with Druid as the Chapter 10+ advanced ranged caster). Both Ranger and Arcanist unlock exclusive +1 Extra Target and +1 Extra Ricochet passive evolutions in Campaign.",
+            f"{BASE}archer-build/",
+            "Open the Archer (Ranger) & Mage (Arcanist) build guides",
         ),
         (
             "Where do you redeem Mythic Survivors gift codes?",
@@ -441,11 +475,11 @@ def build_home(data, pages_cfg, st):
         "    <div>\n"
         '      <span class="ms-hero-kicker">Unofficial Fan Database &middot; Pixery Mobile Roguelite</span>\n'
         "      <h1>Mythic Survivors Guide &amp; Wiki (v1.1.6)</h1>\n"
-        f'      <p class="ms-hero-lead">Verified Pixery v{escape(data["wiki_version"])} guides for all {n_cls} classes, {n_weap} weapons, {n_sets} armor sets, {n_runes} runes, Forge Lv.1-{n_forge} odds, ultimate evolutions, and official gift code redemption.</p>\n'
+        f'      <p class="ms-hero-lead">Verified Pixery v{escape(data["wiki_version"])} guides for all {n_cls} classes (Archer, Mage, Reaver &amp; Druid builds), {n_weap} weapons, {n_skills} abilities &amp; {n_ults} ultimates, {n_sets} armor sets, {n_runes} runes, Forge Lv.1-{n_forge} odds, and gift code redemption.</p>\n'
         '      <div class="ms-status-strip">\n'
-        f'        <span>Store v{escape(data["store_version"])} (Guild Wars)</span>\n'
+        f'        <span>Store v{escape(data["store_version"])} (Ascension)</span>\n'
         f'        <span>Wiki v{escape(data["wiki_version"])} Data</span>\n'
-        f'        <span>{n_cls} Classes &middot; {n_weap} Weapons</span>\n'
+        f'        <span>{n_cls} Classes &middot; {n_weap} Weapons &middot; {n_skills} Skills</span>\n'
         f'        <span>Codes Checked {escape(st["updated"])}</span>\n'
         "      </div>\n"
         '      <div class="ms-hero-actions">\n'
@@ -462,14 +496,14 @@ def build_home(data, pages_cfg, st):
         "</section>\n"
         '<div class="ms-wrap">\n'
         '  <nav class="ms-quick-jump" aria-label="Quick section jump">\n'
-        '    <a href="#guides">6 Core Guides</a>\n'
+        f'    <a href="#guides">All {len(card_pages)} Guides</a>\n'
         '    <a href="#quick-finder">Quick Finder</a>\n'
-        '    <a href="#updates">v1.1.5-1.1.6 Updates</a>\n'
+        '    <a href="#updates">v1.1.6 Ascension Updates</a>\n'
         '    <a href="#chapter-unlocks">Chapter Unlocks</a>\n'
         '    <a href="#faq">FAQ</a>\n'
         "  </nav>\n"
         '  <section id="guides" data-hub-entries aria-labelledby="guides-h2">\n'
-        '    <h2 id="guides-h2">Core Mythic Survivors Guides</h2>\n'
+        '    <h2 id="guides-h2">Core Mythic Survivors Guides &amp; Class Builds</h2>\n'
         f'    <div class="ms-entries-grid">{"".join(cards_html)}</div>\n'
         "  </section>\n"
         '  <section id="quick-finder" aria-labelledby="finder-h2">\n'
@@ -543,7 +577,9 @@ def build_codes(data, st):
         desc = f"0 active Mythic Survivors gift codes on record as of {status_date}. Official redeem.mythicsurvivors.games portal steps, Player ID guide, and fake code checks."
         table_html = (
             '<div class="notice-box"><strong>No active promotional gift codes are on record</strong> as of '
-            f'{escape(status_date)}. Watch Pixery\'s official Discord announcements and Winter Festival / update notices for new drops.</div>'
+            f'{escape(status_date)}. Watch Pixery\'s official Discord announcements and update notices for new drops.</div>'
+            '<div class="table-wrap"><table><thead><tr><th>Status</th><th>Official Redeem Portal</th><th>Checked Date</th><th>Next Review</th></tr></thead>'
+            f'<tbody><tr><td><strong>0 active codes on record</strong></td><td><code>redeem.mythicsurvivors.games</code></td><td>{escape(status_date)}</td><td>{escape(st["review_by"] or "Next patch")}</td></tr></tbody></table></div>'
         )
         faq_active_answer = (
             f"There are 0 active gift codes on record as of {status_date}. Pixery does not keep permanent starter codes online; check official Discord announcements for limited drops."
@@ -662,17 +698,17 @@ def build_codes(data, st):
         '      <div class="info-card"><h3>No &ldquo;Mythic Survivors 2&rdquo; Sequel Exists</h3><p>Searches for <code>mythic survivors 2 codes</code> trace back to popular YouTube videos titled <em>&ldquo;Mythic Survivors 2 Free Gift Codes&rdquo;</em> (meaning two codes for the first game). Pixery has only released one Mythic Survivors title (Android <code>com.pixery.mythicsurvivors</code> / iOS <code>6775568333</code>).</p></div>\n'
         '      <div class="info-card"><h3>Do Not Use Mythic Heroes or Survivor.io Codes</h3><p>Many generic code sites copy <code>MH7777</code>, <code>MH8888</code>, or <code>EXTRA10</code> into Mythic Survivors pages. Those belong to the idle RPG <em>Mythic Heroes</em> and will always return an invalid code error on Pixery\'s portal.</p></div>\n'
         '    </div>\n'
-        '    <div class="prose-col"><p>If a real Mythic Survivors creator code fails, check three items: remove leading/trailing spaces on your Player ID, confirm you cleared <strong>Chapter 5</strong> (reported gate for certain creator bundles), and check whether you already redeemed it once on that account.</p></div>\n'
+        '    <div class="prose-col"><p>Community-circulated strings such as <code>ESCAYT</code> lack an official Pixery announcement or verifiable expiry window, so they are not listed as confirmed active codes here. If a newly announced official code fails on the portal, remove leading/trailing spaces on your Player ID, confirm you cleared <strong>Chapter 5</strong> (reported gate for certain creator bundles), and check whether you already redeemed it once on that account.</p></div>\n'
         "  </section>\n"
         '  <section id="free-gems">\n'
         '    <h2>Guaranteed Free Gems &amp; Keys Without Waiting for Codes</h2>\n'
         '    <div class="table-wrap"><table><thead><tr><th>Source</th><th>Free Reward</th><th>Requirement / Reset</th></tr></thead><tbody>\n'
-        '      <tr><td><strong>Friend Gifts</strong></td><td>Up to 100 Gems/day (20 Gems &times; 5 gifts received)</td><td>Add active friends; send 10 gifts daily</td></tr>\n'
-        '      <tr><td><strong>Invite Friends</strong></td><td>500 Gems each + Legendary Chest Keys + S-Tier Legendary item</td><td>Unlocks at Chapter 5; friend clears Chapter 10</td></tr>\n'
+        '      <tr><td><div class="item-cell">' + img_tag("/assets/mythic-survivors/art/hero-new-player.webp", "", cls="item-icon") + '<strong>Friend Gifts</strong></div></td><td>Up to 100 Gems/day (20 Gems &times; 5 gifts received)</td><td>Add active friends; send 10 gifts daily</td></tr>\n'
+        '      <tr><td><div class="item-cell">' + img_tag("/assets/mythic-survivors/art/hero-class-trail.webp", "", cls="item-icon") + '<strong>Invite Friends</strong></div></td><td>500 Gems each + Legendary Chest Keys + S-Tier Legendary item</td><td>Unlocks at Chapter 5; friend clears Chapter 10</td></tr>\n'
         '      <tr><td><strong>Class Trail Milestones</strong></td><td>3,500 Gems + 12 Legendary Chest Keys + Celestial Class Weapon</td><td>Chapter 10+; 28-day season dice board (free daily dice)</td></tr>\n'
         '      <tr><td><strong>Chapter Stars &amp; Daily Basics</strong></td><td>One-time star gems + scaled daily/weekly quest gems</td><td>Gem rewards scale +2% per chapter from Chapter 15 onward</td></tr>\n'
         '    </tbody></table></div>\n'
-        f'    <p class="prose-col">Ready to invest your free gems and keys? Compare every S-Tier drop in our <a href="{BASE}tier-list/">Mythic Survivors Tier List</a> or pick your main in the <a href="{BASE}best-class/">Best Class guide</a>.</p>\n'
+        f'    <p class="prose-col">Ready to invest your free gems and keys? Compare every S-Tier drop in our <a href="{BASE}tier-list/">Mythic Survivors Tier List</a>, follow our <a href="{BASE}beginners-guide/">Beginner &amp; Merging Guide</a>, or pick your main in the <a href="{BASE}best-class/">Best Class guide</a>.</p>\n'
         "  </section>\n"
         f"  {faq_section(faqs)}\n"
         "</article></div>\n"
@@ -710,9 +746,10 @@ def build_tier_list(data):
         for c in classes
     )
 
+    weap_alias = {"Ranger": "archer bow", "Arcanist": "mage staff", "Warlord": "greatsword melee", "Vanguard": "sword shield tank", "Reaver": "chain advanced", "Druid": "talismans caster advanced"}
     weap_rows = "".join(
-        f'<tr data-class="{escape(w["class"])}" data-grade="{escape(w["grade"])}">'
-        f'<td><div class="item-cell">{img_tag(w["icon"], w["name"] + " weapon icon", cls="item-icon")}<div><strong>{escape(w["name"])}</strong><div class="muted-note">{escape(w["source"])}</div></div></div></td>'
+        f'<tr data-class="{escape(w["class"])}" data-grade="{escape(w["grade"])}" data-alias="{escape(weap_alias.get(w["class"], ""))}">'
+        f'<td><div class="item-cell">{img_tag(w["icon"], "", cls="item-icon")}<div><strong>{escape(w["name"])}</strong><div class="muted-note">{escape(w["source"])}</div></div></div></td>'
         f'<td>{escape(w["class"])}</td>'
         f'<td>{escape(w["grade"])}</td>'
         f'<td>{tier_badge(w["tier"])}</td>'
@@ -802,7 +839,7 @@ def build_tier_list(data):
         '      <div class="filter-controls">\n'
         f'        <label>Class <select id="filter-weapon-class">{class_filter_opts}</select></label>\n'
         '        <label>Weapon Grade <select id="filter-weapon-grade"><option value="all">All Grades</option><option value="Ascended">Ascended (S+)</option><option value="S-Tier">S-Tier Challenge / Event</option><option value="Standard">Standard Drops</option></select></label>\n'
-        '        <label>Search Weapon / Effect <input type="search" id="filter-weapon-search" placeholder="e.g. Excalibur, wyrm, chain..."></label>\n'
+        '        <label>Search Weapon / Effect <input type="search" id="filter-weapon-search" placeholder="e.g. Excalibur, archer, mage, wyrm..."></label>\n'
         '      </div>\n'
         f'      <p id="weapon-filter-count" class="muted-note">Showing {n_weap} of {n_weap} weapons</p>\n'
         '      <div class="table-wrap"><table id="weapon-tier-table"><thead><tr><th>Weapon &amp; Source</th><th>Class</th><th>Grade</th><th>Tier</th><th>Legendary Effect</th><th>Exalted Divine Peak</th></tr></thead>'
@@ -822,7 +859,7 @@ def build_tier_list(data):
         '      <div class="info-card"><h3>2. Bosses Resist 95% of DoT</h3><p>Damage-over-time ticks deal only <strong>5% damage to bosses</strong> (35% to Paragons). Prioritize direct-hit S-Tier weapons and Crit/Final Damage runes for Boss Battle.</p></div>\n'
         '      <div class="info-card"><h3>3. Respect Stat Caps</h3><p>Dodge caps at <strong>50%</strong>, Crit Chance at <strong>100%</strong>, Move Speed at <strong>+100%</strong>, and Attack Speed past <strong>2.5&times;</strong> counts at only 25%. Switch sets once capped.</p></div>\n'
         '    </div>\n'
-        f'    <p class="prose-col">Need exact talent builds and Class Trail unlock order? Continue to our <a href="{BASE}best-class/">Best Class &amp; 6 Builds guide</a> or optimize late-game damage in <a href="{BASE}runes-forge/">Runes &amp; Forge</a>.</p>\n'
+        f'    <p class="prose-col">After Ascension (v1.1.6), S-Tier signature weapons and Ascended S weapons can ascend at Exalted Divine for <strong>30,000 Starshards</strong> (+50% base Damage, HP, and Armor). Continue to our <a href="{BASE}skills-tier-list/">Skill Tier List (37 abilities &amp; 34 ultimates)</a>, <a href="{BASE}archer-build/">Archer (Ranger) Build</a>, <a href="{BASE}mage-build/">Mage (Arcanist) Build</a>, or <a href="{BASE}best-class/">Best Class guide</a>.</p>\n'
         "  </section>\n"
         f"  {faq_section(faqs)}\n"
         "</article></div>\n"
@@ -855,6 +892,12 @@ def build_best_class(data):
     )
     options_b = options_html.replace('value="druid">', 'value="druid" selected>')
 
+    class_guide_links = {
+        "ranger": (f"{BASE}archer-build/", "Full Archer / Ranger Build (all 7 bows, 22 talents & skills)"),
+        "arcanist": (f"{BASE}mage-build/", "Full Mage / Arcanist Build (all 7 staves, 22 talents & AoE skills)"),
+        "reaver": (f"{BASE}reaver-build/", "Full Reaver 36-Point Talent Tree Build (Campaign & Boss presets)"),
+        "druid": (f"{BASE}druid-build/", "Full Druid 36-Point Talent Tree Build (Survival & Twin Maw presets)"),
+    }
     class_cards = []
     for c in classes:
         t_list = "".join(f"<li>{escape(t)}</li>" for t in c["key_talents"])
@@ -864,13 +907,18 @@ def build_best_class(data):
             wobj = by_wname.get(wn)
             if wobj:
                 w_icons.append(
-                    f'<span class="item-cell">{img_tag(wobj["icon"], wobj["name"] + " icon", cls="item-icon")}<strong>{escape(wobj["name"])}</strong> ({escape(wobj["tier"])})</span>'
+                    f'<span class="item-cell">{img_tag(wobj["icon"], "", cls="item-icon")}<strong>{escape(wobj["name"])}</strong> ({escape(wobj["tier"])})</span>'
                 )
+        deep_link = ""
+        if c["id"] in class_guide_links:
+            ghref, glbl = class_guide_links[c["id"]]
+            deep_link = f'<p><a class="btn-secondary" href="{ghref}">{escape(glbl)} &rarr;</a></p>'
+        alias_tag = " &middot; Alias: Archer" if c["id"] == "ranger" else (" &middot; Alias: Mage" if c["id"] == "arcanist" else "")
         class_cards.append(
             f'<article class="info-card" id="{escape(c["id"])}">'
-            f'<div class="compare-head">{img_tag(c["icon"], c["name"] + " class icon", cls="class-icon-sm")}<div>'
+            f'<div class="compare-head">{img_tag(c["icon"], "", cls="class-icon-sm")}<div>'
             f'<h3>{escape(c["name"])} {tier_badge(c["tier_overall"])}</h3>'
-            f'<div class="muted-note">{escape(c["type"])} &middot; {escape(c["role"])}</div></div></div>'
+            f'<div class="muted-note">{escape(c["type"])} &middot; {escape(c["role"])}{alias_tag}</div></div></div>'
             f'<p>{escape(c["verdict"])}</p>'
             f'<p><strong>Unlock:</strong> {escape(c["unlock"])}<br>'
             f'<strong>Lv.100 Global Mastery:</strong> {escape(c["mastery_100"])}<br>'
@@ -878,6 +926,7 @@ def build_best_class(data):
             f'<strong>Stat Scaling:</strong> {escape(c["base_stat_source"])}</p>'
             f'<p><strong>Core Talents / Build Path:</strong></p><ul>{t_list}</ul>'
             f'<p><strong>Recommended Weapons:</strong></p><div class="chip-row">{"".join(w_icons)}</div>'
+            f'{deep_link}'
             "</article>"
         )
 
@@ -960,7 +1009,9 @@ def build_best_class(data):
         '    </div>\n'
         '  </section>\n'
         '  <section id="all-builds">\n'
-        f'    <h2>All {n_cls} Class Builds, Key Talents &amp; Best Gear</h2>\n'
+        f'    <h2>All {n_cls} Class Builds, Archer/Mage Aliases &amp; Best Gear</h2>\n'
+        '    <div class="notice-box"><strong>Looking for Archer or Mage builds?</strong> In Pixery&rsquo;s Mythic Survivors, <strong>Archer = Ranger (Bow)</strong> and <strong>Mage = Arcanist (Staff)</strong> (with <strong>Druid</strong> as the advanced ranged caster). Open dedicated deep-dive guides for '
+        f'<a href="{BASE}archer-build/">Archer / Ranger</a>, <a href="{BASE}mage-build/">Mage / Arcanist</a>, <a href="{BASE}reaver-build/">Reaver (36-pt Tree)</a>, and <a href="{BASE}druid-build/">Druid (36-pt Tree)</a>, or follow the Warlord &amp; Vanguard builds below.</div>\n'
         f'    <div class="card-grid-2">{"".join(class_cards)}</div>\n'
         '  </section>\n'
         '  <section id="mastery-order">\n'
@@ -1019,14 +1070,39 @@ def build_runes_forge(data):
         ensure_ascii=False,
     ).replace("<", "\\u003c")
 
+    rune_icons = {
+        "Damage Rune": "/assets/mythic-survivors/skills/StatDamage.webp",
+        "Critical Chance Rune": "/assets/mythic-survivors/skills/StatCritChance.webp",
+        "Critical Damage Rune": "/assets/mythic-survivors/skills/StatCritDamage.webp",
+        "Attack Speed Rune": "/assets/mythic-survivors/skills/StatAttackSpeed.webp",
+        "Max HP Rune": "/assets/mythic-survivors/skills/StatMaxHp.webp",
+        "Armor Rune": "/assets/mythic-survivors/skills/StatArmor.webp",
+        "HP Regeneration Rune": "/assets/mythic-survivors/skills/StatHpRegen.webp",
+        "Life Steal Rune": "/assets/mythic-survivors/skills/StatLifesteal.webp",
+        "Dodge Chance Rune": "/assets/mythic-survivors/skills/StatDodge.webp",
+        "Move Speed Rune": "/assets/mythic-survivors/skills/StatMoveSpeed.webp",
+        "Ability Damage Rune": "/assets/mythic-survivors/skills/Kratos.webp",
+        "Ability Cooldown Rune": "/assets/mythic-survivors/skills/TimeBarrier.webp",
+        "Talent Damage Rune": "/assets/mythic-survivors/skills/EclipsePyre.webp",
+        "Fire Damage Rune": "/assets/mythic-survivors/skills/EternalFire.webp",
+        "Frost Damage Rune": "/assets/mythic-survivors/skills/Blizzard.webp",
+        "Poison Damage Rune": "/assets/mythic-survivors/skills/ArcherBackflip.webp",
+        "Lightning Damage Rune": "/assets/mythic-survivors/skills/QuantumBarrage.webp",
+        "Shadow Damage Rune": "/assets/mythic-survivors/skills/Dreadgaze.webp",
+    }
     rune_rows = []
-    for r in runes:
+    for idx_r, r in enumerate(runes):
         attrs = " ".join(
             f'data-rank-{re.sub(r"[^a-z0-9]+", "-", rk.lower())}="{escape(r["values"][rk])}"'
             for rk in ranks
         )
+        rico = rune_icons.get(r["name"], "/assets/mythic-survivors/art/hero-runes.webp")
+        w_num = re.sub(r"[^0-9.]", "", r["chance"]) or "0"
+        asc_max = re.findall(r"[0-9.]+", r["values"]["Ascended Divine"])
+        asc_num = asc_max[-1] if asc_max else "0"
         rune_rows.append(
-            f'<tr {attrs}><td><strong>{escape(r["name"])}</strong></td>'
+            f'<tr {attrs} data-idx="{idx_r}" data-weight="{w_num}" data-ascmax="{asc_num}">'
+            f'<td><div class="item-cell">{img_tag(rico, "", cls="item-icon")}<strong>{escape(r["name"])}</strong></div></td>'
             f'<td>{escape(r["group"])}</td>'
             f'<td>{escape(r["chance"])}</td>'
             f'<td class="rune-roll-val">{escape(r["values"]["Divine"])}</td>'
@@ -1094,6 +1170,7 @@ def build_runes_forge(data):
         f'    <p><strong>Interactive Rune Lookup (All {n_runes} Types &times; {n_ranks} Ranks):</strong> Pick any gear rank to inspect its 80%-120% roll range and salvage odds.</p>\n'
         '    <div class="filter-controls filter-bar">\n'
         f'      <label>Inspect Rune Roll Range by Rank <select id="rune-rank-select">{rank_options}</select></label>\n'
+        '      <label>Sort Runes <select id="rune-sort-select" data-sort="rune"><option value="default">Default Order</option><option value="weight">Roll Weight (High &rarr; Low)</option><option value="ascmax">Ascended Max Roll (High &rarr; Low)</option></select></label>\n'
         '    </div>\n'
         '    <p id="rune-drop-summary" class="muted-note"></p>\n'
         '    <div class="table-wrap"><table id="rune-values-table"><thead><tr><th>Rune Type</th><th>Group</th><th>Roll Weight</th><th>Selected Rank Range</th><th>Exalted Divine</th><th>Ascended Divine</th></tr></thead>'
@@ -1130,7 +1207,7 @@ def build_runes_forge(data):
         '    </div>\n'
         '    <div class="table-wrap"><table><thead><tr><th>Level</th><th>Ember Cost</th><th>Craft Odds</th><th>Exalted Roll (Ch.35+)</th><th>Epics / 1K Embers</th><th>Upgrade Gold</th><th>Build Time</th></tr></thead>'
         f'<tbody>{forge_rows}</tbody></table></div>\n'
-        f'    <p class="prose-col">Check which armor sets and weapons deserve your Divine merges in the <a href="{BASE}tier-list/">Mythic Survivors Tier List</a> or pick your main build in <a href="{BASE}best-class/">Best Class</a>.</p>\n'
+        f'    <p class="prose-col">Check which armor sets and weapons deserve your Divine merges in the <a href="{BASE}tier-list/">Mythic Survivors Tier List</a>, review the <a href="{BASE}beginners-guide/#merging">13-rank Merging &amp; Advanced Merge table</a>, or pick your main build in <a href="{BASE}best-class/">Best Class</a>.</p>\n'
         "  </section>\n"
         f"  {faq_section(faqs)}\n"
         "</article></div>\n"
@@ -1153,9 +1230,20 @@ def build_runes_forge(data):
     return html, [q for q, _, _, _ in faqs]
 
 
-def build_evolution(data):
-    """Preserve existing /mythic-survivors/evolution/ TDK, H1, canonical, and reviewed figure caption while upgrading to GAME_HUB shell."""
+def build_evolution(data, skills=None):
+    """Preserve existing /mythic-survivors/evolution/ TDK, H1, canonical, and reviewed figure caption while adding full 34-ultimate recipe table."""
+    if skills is None:
+        skills = load_skills()
     abilities = OFFICIAL + "wiki/abilities/"
+    ults = skills["ultimates"]
+    ult_rows = "".join(
+        f'<tr><td><div class="item-cell">{img_tag(u["icon"], "", cls="item-icon")}<strong>{escape(u["name"])}</strong></div></td>'
+        f'<td><strong>{escape(u["evolves_from"])}</strong></td>'
+        f'<td>{escape("All Classes" if u["classes"] == ["All"] else ", ".join(u["classes"]))}</td>'
+        f'<td>{escape(u["unlock"])}</td>'
+        f'<td>{escape(u["effect"])}</td></tr>'
+        for u in ults
+    )
     faqs = [
         (
             "Why are ultimate evolutions not appearing in Boss Battle or Eternal Tower?",
@@ -1187,7 +1275,7 @@ def build_evolution(data):
         '  <div class="answer"><p><strong>Check your mode first:</strong> Ultimates only appear in <strong>Campaign</strong> (5-star cap; Boss Battle caps at 2 stars, Tower/Raid/Maze at 3 stars).</p><ol><li>Confirm you are in <strong>Campaign</strong>.</li><li>Max every listed prerequisite ability to <strong>5 stars</strong>.</li><li>Keep leveling—maxing makes the ultimate eligible rather than guaranteed on the next roll.</li></ol></div>\n'
         '  <section id="mode">\n'
         '    <h2>Check the mode before spending more picks</h2>\n'
-        f'    {toc_bar([("mode", "Mode Star Caps"), ("recipe", "Ultimate Prerequisites"), ("report", "Missing-Pick Checklist"), ("faq", "FAQ")])}\n'
+        f'    {toc_bar([("mode", "Mode Star Caps"), ("recipe", "Ultimate Prerequisites"), ("all-recipes", f"All {len(ults)} Evolution Recipes"), ("report", "Missing-Pick Checklist"), ("faq", "FAQ")])}\n'
         f'    <div class="prose-col"><p>The {external(abilities, "Pixery abilities reference")} restricts ultimate evolutions to Campaign runs. Normal abilities reach 5 stars in Campaign, while Boss Battle caps them at 2 stars and Eternal Tower, Raid, Gold Mine, Mythic Maze, and Tower Defense cap them at 3 stars. Starting from Chapter 6, entering a Campaign run with 5 or more active class talent skills also lowers the run cap from Level 25 (5 active slots) to Level 20 (4 active slots).</p>'
         '    <p>Confirm the game mode first, then verify the target ultimate, its exact prerequisite abilities, and their current star counts before diagnosing a missing pick.</p></div>\n'
         '    <figure class="game-image portrait"><a href="/assets/mythic-survivors/abilities-original.webp"><img src="/assets/mythic-survivors/abilities-480.webp" width="480" height="853" loading="eager" fetchpriority="high" alt="Mythic Survivors skill selection showing Nightfall Flip, Astral Halo and Elemental Orbit"></a><figcaption>Pixery Google Play gameplay image, capture build unspecified. Checked 11 November 2026. This image illustrates the game; the evolution conditions below come from the developer’s 1.0.27 Wiki.</figcaption></figure>\n'
@@ -1195,18 +1283,24 @@ def build_evolution(data):
         '  <section id="recipe">\n'
         '    <h2>Check the intended ultimate&rsquo;s prerequisites</h2>\n'
         '    <div class="prose-col"><ol>\n'
-        f'      <li>Open the ultimate entry in the {external(abilities + "#ultimates", "developer’s ability list")} and verify the one or two base abilities required for it.</li>\n'
+        f'      <li>Open the ultimate entry in the {external(abilities + "#ultimates", "developer’s ability list")} or the complete v{escape(data["wiki_version"])} recipe table below and verify the one or two base abilities required for it.</li>\n'
         '      <li>In a Campaign run, raise every required base ability to <strong>5 stars</strong>.</li>\n'
         '      <li>Check subsequent level-up drafts for the ultimate. Reaching 5 stars makes the ultimate eligible in the pick pool rather than guaranteeing it on the very next roll.</li>\n'
         '      <li>If a base ability never appears, check whether it is restricted to a specific class or unlocks in a later chapter.</li>\n'
         '    </ol>\n'
         '    <p>For example, <strong>Eclipse Pyre &rarr; Tempest Avatar</strong> is a single-ingredient evolution available across classes, while <strong>Arcane Cut + Kratos &rarr; Dragon&rsquo;s Ashes</strong> requires both base abilities maxed to 5 stars and is restricted to Vanguard (because Arcane Cut is Vanguard-only). Ignore generic advice asking for passive catalysts and gold chests; rely on each ultimate&rsquo;s named base ability prerequisites. Permanent equipment merging is a separate out-of-run system.</p></div>\n'
         "  </section>\n"
+        '  <section id="all-recipes">\n'
+        f'    <h2>All {len(ults)} Ultimate Evolution Recipes (v{escape(data["wiki_version"])})</h2>\n'
+        f'    <p class="prose-col">Every ultimate below requires maxing its listed prerequisite ability (or pair of abilities) to 5 stars inside a Campaign run. Want interactive class filters and S/A/B rankings? Open our <a href="{BASE}skills-tier-list/">Skill Tier List &amp; 37-Ability Database</a>.</p>\n'
+        '    <div class="table-wrap"><table><thead><tr><th>Ultimate</th><th>Prerequisite (5-Star)</th><th>Class Scope</th><th>Chapter</th><th>Effect</th></tr></thead>'
+        f'<tbody>{ult_rows}</tbody></table></div>\n'
+        "  </section>\n"
         '  <section id="report">\n'
         '    <h2>If the requirements appear satisfied</h2>\n'
         '    <div class="prose-col"><p>If you hit 5 stars on every listed prerequisite inside Campaign and still never see the ultimate before reaching the run level cap, record these six details before contacting Pixery support:</p>\n'
         '    <ul><li>Installed app version and platform (Android/iOS)</li><li>Campaign chapter number and active class</li><li>Target ultimate name and each prerequisite ability&rsquo;s star count</li><li>Whether you started with 5+ active talent skills (20-level / 4-slot cap)</li><li>Screenshot of the level-up choices offered after maxing prerequisites</li><li>Your Player ID (Avatar &rarr; Player Info)</li></ul>\n'
-        f'    <p>Need to confirm which game build or installer you are running? Check our <a href="{BASE}download-mod/">Pixery download and mod identity checks</a> or compare class skills in <a href="{BASE}best-class/">Best Class &amp; Builds</a>.</p></div>\n'
+        f'    <p>Need to confirm which game build or installer you are running? Check our <a href="{BASE}download-mod/">Pixery download and mod identity checks</a> or compare class skills in <a href="{BASE}skills-tier-list/">Skill Tier List</a>.</p></div>\n'
         "  </section>\n"
         f"  {faq_section(faqs)}\n"
         "</article></div>\n"
@@ -1254,7 +1348,7 @@ def build_download_mod(data):
         '<tr><td>Android (Google Play)</td><td>Pixery Bilgi Teknolojileri</td><td><code>com.pixery.mythicsurvivors</code></td><td>Free (ads &amp; IAP)</td></tr>'
         '<tr><td>iOS (App Store)</td><td>Pixery Bilgi Teknolojileri</td><td><code>6775568333</code></td><td>Free (ads &amp; IAP)</td></tr>'
         '</tbody></table></div>\n'
-        f'  {toc_bar([("download", "Official Store Links"), ("identify", "Recognize Pixery App"), ("mod", "Mod Launcher Claims"), ("checks", "Before Switching"), ("faq", "FAQ")])}\n'
+        f'  {toc_bar([("download", "Official Store Links"), ("identify", "Recognize Pixery App"), ("platform-facts", "PC, Offline, Co-op & Ads"), ("mod", "Mod Launcher Claims"), ("checks", "Before Switching"), ("faq", "FAQ")])}\n'
         '  <section id="download">\n'
         '    <h2>Choose the right download</h2>\n'
         f'    <div class="prose-col"><p>For Pixery&rsquo;s Mythic Survivors, use {external(PLAY, "Google Play for Android")} or {external(APPLE, "the App Store for iPhone and iPad")}. The Android identifier is <code>com.pixery.mythicsurvivors</code>, and Apple&rsquo;s app ID is <code>6775568333</code>. The App Store currently lists version {live_value("mythic-ios")}, released {live_when("mythic-ios")}; Google Play versions can differ by device.</p>'
@@ -1265,6 +1359,15 @@ def build_download_mod(data):
         '    <h2>Recognize the Pixery game</h2>\n'
         '    <figure class="game-image portrait"><a href="/assets/mythic-survivors/store-original.webp"><img src="/assets/mythic-survivors/store-480.webp" srcset="/assets/mythic-survivors/store-320.webp 320w, /assets/mythic-survivors/store-480.webp 480w, /assets/mythic-survivors/store-800.webp 800w" sizes="(max-width:480px) calc(100vw - 64px), 396px" width="480" height="853" loading="eager" fetchpriority="high" alt="Pixery Mythic Survivors store screenshot showing a sword wielder surrounded by enemies and a circular blue attack"></a><figcaption>Pixery’s Google Play promotional gameplay screenshot. Capture build unspecified, checked 11 November 2026. Damage values in this image do not establish a mod feature.</figcaption></figure>\n'
         '    <div class="prose-col"><p>Match the gameplay style above alongside the developer name and package ID. Searches for Mythic Survivors also mix in Fortnite Save the World survivor squads, <em>Mythic Heroes</em>, and an unrelated anime app. Always verify the publisher before installing an APK or redeeming codes.</p></div>\n'
+        "  </section>\n"
+        '  <section id="platform-facts">\n'
+        '    <h2>PC Play, Offline Support, Multiplayer &amp; Ads</h2>\n'
+        '    <div class="table-wrap"><table><thead><tr><th>Question</th><th>Verified Status (v1.1.6)</th><th>What to Expect</th></tr></thead><tbody>\n'
+        '      <tr><td><strong>Can you play on PC?</strong></td><td>Via Google Play Games / Android emulator</td><td>No native Steam release exists for Pixery&rsquo;s Mythic Survivors (do not confuse with unrelated Steam titles). Play on Windows via Google Play Games on PC or an Android emulator signed into your Google account.</td></tr>\n'
+        '      <tr><td><strong>Is it offline?</strong></td><td>Online connection required</td><td>Account progression, 00:00 UTC daily resets, Guild Wars, World League, Arena, and gift code claims require an active internet connection.</td></tr>\n'
+        '      <tr><td><strong>Does it have multiplayer / co-op?</strong></td><td>Single-player runs + async Guild/Arena PvP</td><td>Core runs are solo. Social play comes from asynchronous Arena battles, Guild Research, Friday Guild Boss damage totals, and weekly Guild Wars (unlocks after Chapter 8).</td></tr>\n'
+        '      <tr><td><strong>Does it have a lot of ads?</strong></td><td>Free-to-play with optional reward ads &amp; IAP</td><td>Google Play discloses ads and in-app purchases. Rewarded ads (Ad Shop, Watch &amp; Win dice, &times;2 offers) are optional rather than mandatory for clearing chapters; avoid unverified &ldquo;no ads&rdquo; APK wrappers that risk account loss.</td></tr>\n'
+        '    </tbody></table></div>\n'
         "  </section>\n"
         '  <section id="mod">\n'
         '    <h2>What a &ldquo;mod download&rdquo; installs</h2>\n'
@@ -1298,12 +1401,16 @@ def build_download_mod(data):
     return html, [q for q, _, _, _ in faqs]
 
 
-def build_trust_and_404(data, email):
+def build_trust_and_404(data, email, skills=None):
+    if skills is None:
+        skills = load_skills()
     n_cls = len(data["classes"])
     n_weap = len(data["weapons"])
     n_sets = len(data["armor_sets"])
     n_runes = len(data["runes"])
     n_forge = len(data["forge_levels"])
+    n_skills = len(skills["normal_abilities"]) + len(skills["class_abilities"]) + len(skills["passive_abilities"])
+    n_ults = len(skills["ultimates"])
 
     about_main = (
         '<div class="ms-wrap ms-guide">\n'
@@ -1315,8 +1422,8 @@ def build_trust_and_404(data, email):
         '  <div class="prose-col">\n'
         '    <p>This Mythic Survivors section is an independent, unofficial fan guide published by <strong>Megabonk.org</strong>. It is not affiliated with, sponsored by, or endorsed by Pixery Bilgi Teknolojileri.</p>\n'
         f'    <h2>How We Compile &amp; Update Data</h2>\n'
-        f'    <p>Class talents, {n_cls}-class Mastery bonuses, {n_weap} weapon rank effects, {n_sets} armor sets, {n_runes} rune roll ranges, Forge Level 1-{n_forge} odds, and evolution rules are cross-checked against Pixery&rsquo;s official Wiki (v{escape(data["wiki_version"])}), live Apple App Store / Google Play listings (v{escape(data["store_version"])}), and the official gift code portal ({external(REDEEM, "redeem.mythicsurvivors.games")}).</p>\n'
-        '    <p>Gift code entries distinguish official expiry timestamps from unconfirmed creator codes and display review dates clearly. All interactive filters and calculators run locally in your browser without collecting personal data or game accounts.</p>\n'
+        f'    <p>Class talents, {n_cls}-class Mastery bonuses, {n_weap} weapon rank effects, {n_skills} abilities &amp; {n_ults} ultimate evolutions, {n_sets} armor sets, {n_runes} rune roll ranges, Forge Level 1-{n_forge} odds, and equipment merging tables are cross-checked against Pixery&rsquo;s official Wiki (v{escape(data["wiki_version"])}), live Apple App Store / Google Play listings (v{escape(data["store_version"])}), and the official gift code portal ({external(REDEEM, "redeem.mythicsurvivors.games")}).</p>\n'
+        '    <p>Gift code entries distinguish official expiry timestamps from unconfirmed creator codes and display review dates clearly. All interactive filters, talent tree presets, and calculators run locally in your browser without collecting personal data or game accounts.</p>\n'
         f'    <h2>Corrections &amp; Contact</h2>\n'
         f'    <p>Spotted a patch change, new code, or stat adjustment? Email <a href="mailto:{escape(email)}">{escape(email)}</a> or visit our <a href="{BASE}contact/">Contact page</a>.</p>\n'
         "  </div>\n"
@@ -1367,16 +1474,16 @@ def build_trust_and_404(data, email):
         f'    <div class="info-card"><h3><a href="{BASE}">Mythic Survivors Hub</a></h3><p>Full v1.1.6 overview, chapter unlocks, and quick finder.</p></div>\n'
         f'    <div class="info-card"><h3><a href="{BASE}codes/">Tracked Gift Codes</a></h3><p>Official redeem.mythicsurvivors.games steps and Player ID guide.</p></div>\n'
         f'    <div class="info-card"><h3><a href="{BASE}tier-list/">Tier List ({n_weap} Weapons)</a></h3><p>Filter all {n_cls} classes, S-Tier weapons, and {n_sets} armor sets.</p></div>\n'
-        f'    <div class="info-card"><h3><a href="{BASE}best-class/">Best Class &amp; Builds</a></h3><p>Compare Reaver vs Druid, Lv.100 Mastery order, and Transfer Class.</p></div>\n'
-        f'    <div class="info-card"><h3><a href="{BASE}runes-forge/">Runes &amp; Forge Lv.1-{n_forge}</a></h3><p>Salvage drop rates, {n_runes}-rune lookup, and Ch.40-45 Exalted gates.</p></div>\n'
-        f'    <div class="info-card"><h3><a href="{BASE}evolution/">Evolutions &amp; Download</a></h3><p>Campaign ultimate checks and <a href="{BASE}download-mod/">official store IDs</a>.</p></div>\n'
+        f'    <div class="info-card"><h3><a href="{BASE}skills-tier-list/">Skill Tier List ({n_skills} Skills)</a></h3><p>Filter {n_skills} abilities and {n_ults} ultimate evolutions by class.</p></div>\n'
+        f'    <div class="info-card"><h3><a href="{BASE}archer-build/">Archer &amp; Mage Builds</a></h3><p>Dedicated <a href="{BASE}archer-build/">Archer (Ranger)</a>, <a href="{BASE}mage-build/">Mage</a>, <a href="{BASE}reaver-build/">Reaver</a> &amp; <a href="{BASE}druid-build/">Druid</a> builds.</p></div>\n'
+        f'    <div class="info-card"><h3><a href="{BASE}runes-forge/">Runes &amp; Forge Lv.1-{n_forge}</a></h3><p>Salvage drop rates, {n_runes}-rune lookup, and <a href="{BASE}beginners-guide/">Merging &amp; Daily Routine</a>.</p></div>\n'
         "  </div>\n"
         "</div>\n"
     )
     e404_html = shell(
         f"{BASE}404.html",
         "Page Not Found — Mythic Survivors Guide",
-        "Requested Mythic Survivors page was not found. Browse verified v1.1.6 class, weapon, rune, and gift code guides.",
+        "Requested Mythic Survivors page was not found. Browse verified v1.1.6 class, weapon, skill, rune, and gift code guides.",
         e404_main,
         "/assets/mythic-survivors/promo/hero-main-800.webp",
         error=True,
@@ -1386,26 +1493,48 @@ def build_trust_and_404(data, email):
 
 def render_all(as_of_dt):
     data = load_data()
+    skills = load_skills()
     codes_payload = load_codes_data()
     pages_cfg = load_pages()
     email = load_contact_email()
     st = filter_codes(codes_payload, as_of_dt)
 
-    home_html, home_qs = build_home(data, pages_cfg, st)
+    helpers = {
+        "img_tag": img_tag,
+        "shot_figure": shot_figure,
+        "tier_badge": tier_badge,
+        "toc_bar": toc_bar,
+        "faq_section": faq_section,
+        "shell": shell,
+    }
+
+    home_html, home_qs = build_home(data, pages_cfg, st, skills)
     codes_html, codes_qs = build_codes(data, st)
     tier_html, tier_qs = build_tier_list(data)
+    skills_html, skills_qs = build_skills_tier_list(data, skills, helpers)
     class_html, class_qs = build_best_class(data)
     runes_html, runes_qs = build_runes_forge(data)
-    evo_html, evo_qs = build_evolution(data)
+    beg_html, beg_qs = build_beginners_guide(data, skills, helpers)
+    archer_html, archer_qs = build_archer_build(data, skills, helpers)
+    mage_html, mage_qs = build_mage_build(data, skills, helpers)
+    reaver_html, reaver_qs = build_reaver_build(data, skills, helpers)
+    druid_html, druid_qs = build_druid_build(data, skills, helpers)
+    evo_html, evo_qs = build_evolution(data, skills)
     dl_html, dl_qs = build_download_mod(data)
-    about_html, contact_html, e404_html = build_trust_and_404(data, email)
+    about_html, contact_html, e404_html = build_trust_and_404(data, email, skills)
 
     outputs = {
         "mythic-survivors/index.html": home_html,
         "mythic-survivors/codes/index.html": codes_html,
         "mythic-survivors/tier-list/index.html": tier_html,
+        "mythic-survivors/skills-tier-list/index.html": skills_html,
         "mythic-survivors/best-class/index.html": class_html,
         "mythic-survivors/runes-forge/index.html": runes_html,
+        "mythic-survivors/beginners-guide/index.html": beg_html,
+        "mythic-survivors/archer-build/index.html": archer_html,
+        "mythic-survivors/mage-build/index.html": mage_html,
+        "mythic-survivors/reaver-build/index.html": reaver_html,
+        "mythic-survivors/druid-build/index.html": druid_html,
         "mythic-survivors/evolution/index.html": evo_html,
         "mythic-survivors/download-mod/index.html": dl_html,
         "mythic-survivors/about/index.html": about_html,
@@ -1416,8 +1545,14 @@ def render_all(as_of_dt):
         "mythic-survivors/index.html": home_qs,
         "mythic-survivors/codes/index.html": codes_qs,
         "mythic-survivors/tier-list/index.html": tier_qs,
+        "mythic-survivors/skills-tier-list/index.html": skills_qs,
         "mythic-survivors/best-class/index.html": class_qs,
         "mythic-survivors/runes-forge/index.html": runes_qs,
+        "mythic-survivors/beginners-guide/index.html": beg_qs,
+        "mythic-survivors/archer-build/index.html": archer_qs,
+        "mythic-survivors/mage-build/index.html": mage_qs,
+        "mythic-survivors/reaver-build/index.html": reaver_qs,
+        "mythic-survivors/druid-build/index.html": druid_qs,
         "mythic-survivors/evolution/index.html": evo_qs,
         "mythic-survivors/download-mod/index.html": dl_qs,
         "mythic-survivors/about/index.html": [],
@@ -1434,17 +1569,20 @@ def patch_privacy():
     s = raw.decode("utf-8")
     block = (
         '<h2 id="mythic-survivors">Mythic Survivors guides and local tools</h2>'
-        "<p>Updated 23 Dec 2026. The Mythic Survivors Quick Finder, gift code copy helper, 32-weapon tier filter, "
-        "class comparison panel, rune rank lookup, and Forge calculator run locally in your browser in memory only. "
+        "<p>Updated 27 Dec 2026. The Mythic Survivors Quick Finder, gift code copy helper, 32-weapon and "
+        "71-ability/ultimate tier filters, class comparison panel, 36-point Reaver/Druid talent tree presets, "
+        "rune rank lookup, and Forge calculator run locally in your browser in memory only. "
         "They do not store personal data, write browser storage, transmit Player IDs, or connect to Pixery game accounts. "
-        "Ordinary Mythic Survivors guide pages inherit Megabonk.org's existing AdSense "
-        "(<code>ca-pub-8830315294299920</code>) and site-wide Umami services described above; section About, Contact, "
-        "and 404 pages carry no advertising. External links to Pixery's redeem portal, official Wiki, Google Play, and "
-        "Apple App Store open third-party services governed by their own policies.</p>"
+        "Ordinary Mythic Survivors guide pages load third-party display advertising served by NitroPay "
+        "(Site 2373, <code>s.nitropay.com</code>) alongside Megabonk.org's site-wide Umami analytics; "
+        "section About, Contact, and 404 pages carry no advertising. External links to Pixery's redeem portal, "
+        "official Wiki, Google Play, and Apple App Store open third-party services governed by their own policies.</p>"
     )
     pat = re.compile(r'<h2 id="mythic-survivors">.*?</h2><p>.*?</p>', re.S)
     if pat.search(s):
-        new_s = pat.sub(block, s, count=1)
+        new_s, n = pat.subn(block, s, count=1)
+        if n != 1:
+            raise RuntimeError("Failed to patch #mythic-survivors block in privacy-policy.html")
     else:
         marker = "</body>"
         if marker not in s:
@@ -1475,15 +1613,24 @@ def sync_integrations_tools_script():
         "mythic-survivors/index.html",
         "mythic-survivors/codes/index.html",
         "mythic-survivors/tier-list/index.html",
+        "mythic-survivors/skills-tier-list/index.html",
         "mythic-survivors/best-class/index.html",
         "mythic-survivors/runes-forge/index.html",
+        "mythic-survivors/reaver-build/index.html",
+        "mythic-survivors/druid-build/index.html",
     ]
     ordinary_pages = [
         "mythic-survivors/index.html",
         "mythic-survivors/codes/index.html",
         "mythic-survivors/tier-list/index.html",
+        "mythic-survivors/skills-tier-list/index.html",
         "mythic-survivors/best-class/index.html",
         "mythic-survivors/runes-forge/index.html",
+        "mythic-survivors/beginners-guide/index.html",
+        "mythic-survivors/archer-build/index.html",
+        "mythic-survivors/mage-build/index.html",
+        "mythic-survivors/reaver-build/index.html",
+        "mythic-survivors/druid-build/index.html",
         "mythic-survivors/evolution/index.html",
         "mythic-survivors/download-mod/index.html",
     ]
@@ -1491,7 +1638,7 @@ def sync_integrations_tools_script():
         "id": "mythic-survivors-tools",
         "kind": "functional",
         "enabled": True,
-        "authorization": "2026-12-23 Mythic Survivors /yanjiu GAME_HUB local Quick Finder, code copy, 32-weapon filter, class compare, rune lookup, and Forge calculator; no network or storage.",
+        "authorization": "2026-12-27 Mythic Survivors GAME_HUB & /buquan local Quick Finder, code copy, 32-weapon & 71-skill filters, class compare, 36-pt talent presets, rune lookup, and Forge calculator; no network or storage.",
         "include": tools_pages,
         "exclude": [],
         "checks": [
@@ -1505,8 +1652,8 @@ def sync_integrations_tools_script():
         ],
     }
     cur_ref = str(cfg.get("change_reference", ""))
-    if not cur_ref or cur_ref[:10] < "2026-12-23":
-        cfg["change_reference"] = "2026-12-23 mythic-survivors GAME_HUB (ROADMAP Mythic Survivors)"
+    if not cur_ref or cur_ref[:10] < "2026-12-27":
+        cfg["change_reference"] = "2026-12-27 mythic-survivors /buquan 6 new guides (ROADMAP Mythic Survivors)"
     svcs = cfg.get("integrations", [])
     for sv in svcs:
         if sv.get("id") in ("nitropay-stub", "nitropay-loader", "nitropay-units"):
@@ -1562,11 +1709,11 @@ def register_seo_and_pages_list(faq_map):
         seo["pages"][rel] = {
             "questions": qs,
             "faq_review": (
-                "Visible FAQ and FAQPage JSON-LD share one source in build_mythic_survivors.py (2026-12-23)."
+                "Visible FAQ and FAQPage JSON-LD share one source in build_mythic_survivors.py (2026-12-27)."
                 if qs
-                else "No FAQPage schema applied on this page (2026-12-23)."
+                else "No FAQPage schema applied on this page (2026-12-27)."
             ),
-            "language_review": "English-only GAME_HUB launch; no localized sibling pages mapped yet.",
+            "language_review": "English-only GAME_HUB section; no localized sibling pages mapped yet.",
             "reviewed_candidates": cands,
         }
     new_seo_bytes = (json.dumps(seo, ensure_ascii=False, indent=2) + "\n").replace("\n", eol).encode("utf-8")
@@ -1595,8 +1742,14 @@ def register_seo_and_pages_list(faq_map):
         f"{SITE}{BASE}",
         f"{SITE}{BASE}codes/",
         f"{SITE}{BASE}tier-list/",
+        f"{SITE}{BASE}skills-tier-list/",
         f"{SITE}{BASE}best-class/",
         f"{SITE}{BASE}runes-forge/",
+        f"{SITE}{BASE}beginners-guide/",
+        f"{SITE}{BASE}archer-build/",
+        f"{SITE}{BASE}mage-build/",
+        f"{SITE}{BASE}reaver-build/",
+        f"{SITE}{BASE}druid-build/",
         f"{SITE}{BASE}evolution/",
         f"{SITE}{BASE}download-mod/",
         f"{SITE}{BASE}about/",
@@ -1624,7 +1777,7 @@ def build(as_of_arg=None):
     sync_game_sections_card(data, st)
 
     subprocess.run(
-        [sys.executable, str(Path(__file__).resolve().parent / "register_page.py"), str(ROOT), "mythic-survivors"],
+        [sys.executable, str(Path(__file__).resolve().parent / "register_page.py"), str(ROOT), "mythic-survivors", "--sync-dates"],
         check=True,
     )
 
@@ -1644,8 +1797,9 @@ def build(as_of_arg=None):
 
     register_seo_and_pages_list(faq_map)
 
-    # Refresh root index.html More Games card so it points to /mythic-survivors/
+    # Refresh root index.html & /games/index.html discovery cards from data/game-sections.json
     subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "build_game_discovery.py")], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "build_games_index.py")], cwd=ROOT, check=True)
 
     print(
         f"Built {len(outputs)} Mythic Survivors pages "

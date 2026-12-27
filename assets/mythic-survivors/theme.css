@@ -274,6 +274,9 @@ nav.crumbs a:hover { text-decoration: underline; }
   text-underline-offset: 2px;
 }
 .ms-guide p a:hover, .ms-guide li a:hover { color: var(--ms-gold); }
+.ms-guide p a.btn-primary, .ms-guide p a.btn-secondary { text-decoration: none; }
+.ms-guide p a.btn-secondary { color: var(--ms-navy); }
+.ms-guide p a.btn-secondary:hover { color: #fff; }
 
 /* Figures & Real Game Media */
 figure.guide-shot {
@@ -770,3 +773,23 @@ footer.site-footer {
 @media (max-width: 780px) {
   .tier-grid, .loadout-grid { grid-template-columns: 1fr; }
 }
+
+/* Expansion build & skill helpers */
+.tier-chip-link {
+  text-decoration: none;
+  color: var(--ms-navy);
+  min-width: 0;
+  padding: 2px 6px 2px 2px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+.tier-chip-link:hover {
+  border-color: var(--ms-gold);
+  background: var(--ms-gold-pale);
+  color: var(--ms-navy);
+}
+#tree-nodes-table tbody tr.is-skipped { opacity: 0.72; }
+#tree-nodes-table tbody tr.is-picked { background: #fffdf7; }
+.loadout-pick .item-cell { min-width: 0; margin-bottom: 6px; }
+.loadout-pick .item-icon { width: 34px; height: 34px; max-width: 34px; max-height: 34px; }
+.ms-guide .ms-build-links a { text-decoration: none; }

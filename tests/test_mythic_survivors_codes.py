@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_mythic_survivors as ms  # noqa: E402
+import mythic_builds as mb  # noqa: E402
 
 
 class TestMythicSurvivorsDualClock(unittest.TestCase):
@@ -18,9 +19,25 @@ class TestMythicSurvivorsDualClock(unittest.TestCase):
         self.pages_cfg = ms.load_pages()
 
     def test_historical_replay_hides_future_codes(self):
-        # Before ESCAYT added date (2026-10-01), it must not appear in active or expired
+        sample = {
+            "updated": "2026-12-27",
+            "patch": "1.1.6",
+            "review_by": "2027-01-03",
+            "portal_url": "https://redeem.mythicsurvivors.games",
+            "codes": [
+                {
+                    "code": "FUTURECODE",
+                    "reward": "200 Gems",
+                    "category": "event",
+                    "added": "2026-10-01",
+                    "expires_at": None,
+                    "review_by": "2027-01-03",
+                    "disputed": False,
+                }
+            ],
+        }
         dt = datetime.datetime(2026, 9, 15, 12, 0, tzinfo=datetime.timezone.utc)
-        st = ms.filter_codes(self.payload, dt)
+        st = ms.filter_codes(sample, dt)
         self.assertEqual(len(st["active"]), 0)
         self.assertEqual(len(st["expired"]), 0)
 
@@ -51,13 +68,30 @@ class TestMythicSurvivorsDualClock(unittest.TestCase):
         self.assertEqual(st_exp["expired"][0]["code"], "WINTER2026")
 
     def test_overdue_review_by_flags_without_expiring(self):
-        on_day = datetime.datetime(2026, 12, 30, 12, 0, tzinfo=datetime.timezone.utc)
-        st_on = ms.filter_codes(self.payload, on_day)
+        sample = {
+            "updated": "2026-12-27",
+            "patch": "1.1.6",
+            "review_by": "2027-01-03",
+            "portal_url": "https://redeem.mythicsurvivors.games",
+            "codes": [
+                {
+                    "code": "SAMPLEEVENT",
+                    "reward": "300 Gems",
+                    "category": "event",
+                    "added": "2026-12-20",
+                    "expires_at": None,
+                    "review_by": "2027-01-03",
+                    "disputed": False,
+                }
+            ],
+        }
+        on_day = datetime.datetime(2027, 1, 3, 12, 0, tzinfo=datetime.timezone.utc)
+        st_on = ms.filter_codes(sample, on_day)
         self.assertFalse(st_on["needs_review"])
         self.assertEqual(len(st_on["active"]), 1)
 
-        next_day = datetime.datetime(2026, 12, 31, 12, 0, tzinfo=datetime.timezone.utc)
-        st_next = ms.filter_codes(self.payload, next_day)
+        next_day = datetime.datetime(2027, 1, 4, 12, 0, tzinfo=datetime.timezone.utc)
+        st_next = ms.filter_codes(sample, next_day)
         self.assertTrue(st_next["needs_review"])
         self.assertEqual(len(st_next["active"]), 1)
         html, _ = ms.build_codes(self.data, st_next)
@@ -158,19 +192,33 @@ class TestMythicSurvivorsDualClock(unittest.TestCase):
 
     def test_mixed_event_and_creator_codes_faq_and_community_scope(self):
         # B03: FAQ separates event/official vs creator codes and keeps community-reported Chapter 5 wording
-        mixed = json.loads(json.dumps(self.payload))
-        mixed["codes"].append(
-            {
-                "code": "WINTERFEST26",
-                "reward": "500 Gems",
-                "category": "event",
-                "added": "2026-12-15",
-                "expires_at": "2027-01-15T00:00:00+00:00",
-                "review_by": "2026-12-30",
-                "disputed": False,
-            }
-        )
-        dt = datetime.datetime(2026, 12, 23, 12, 0, tzinfo=datetime.timezone.utc)
+        mixed = {
+            "updated": "2026-12-27",
+            "patch": "1.1.6",
+            "review_by": "2027-01-03",
+            "portal_url": "https://redeem.mythicsurvivors.games",
+            "codes": [
+                {
+                    "code": "CREATORPACK",
+                    "reward": "Creator gift bundle",
+                    "category": "creator",
+                    "added": "2026-12-01",
+                    "expires_at": None,
+                    "review_by": "2027-01-03",
+                    "disputed": True,
+                },
+                {
+                    "code": "WINTERFEST26",
+                    "reward": "500 Gems",
+                    "category": "event",
+                    "added": "2026-12-15",
+                    "expires_at": "2027-01-15T00:00:00+00:00",
+                    "review_by": "2027-01-03",
+                    "disputed": False,
+                },
+            ],
+        }
+        dt = datetime.datetime(2026, 12, 27, 12, 0, tzinfo=datetime.timezone.utc)
         st = ms.filter_codes(mixed, dt)
         codes_html, _ = ms.build_codes(self.data, st)
         self.assertIn("2 codes are tracked (1 event/official code and 1 creator-shared code", codes_html)
@@ -191,9 +239,52 @@ class TestMythicSurvivorsDualClock(unittest.TestCase):
         self.assertIn("31 weapons", home_html)
         self.assertNotIn("32 Weapons", home_html)
         self.assertIn("31 Weapons &amp; 6 Sets", tier_html)
-        self.assertIn("31 weapon rank effects, 6 armor sets, 17 rune roll ranges", about_html)
+        self.assertIn("31 weapon rank effects", about_html)
+        self.assertIn("6 armor sets", about_html)
+        self.assertIn("17 rune roll ranges", about_html)
         self.assertIn("31 Weapons", e404_html)
         self.assertIn("17-rune lookup", e404_html)
+
+    def test_talent_tree_presets_sum_to_36_and_satisfy_prereqs(self):
+        skills = ms.load_skills()
+        for cls_key, presets in (("reaver", mb.REAVER_PRESETS), ("druid", mb.DRUID_PRESETS)):
+            nodes = skills["talent_trees"][cls_key]
+            by_id = {n["id"]: n for n in nodes}
+            by_name = {n["name"]: n for n in nodes}
+            for pkey, preset in presets.items():
+                pts = preset["points"]
+                self.assertEqual(sum(pts.values()), 36, f"{cls_key}.{pkey} must total 36 points")
+                for nid, val in pts.items():
+                    self.assertIn(nid, by_id, f"Unknown node {nid} in {cls_key}.{pkey}")
+                    node = by_id[nid]
+                    self.assertGreaterEqual(val, 1)
+                    self.assertLessEqual(val, node["max_ranks"])
+                    if node["needs"]:
+                        req = by_name[node["needs"]]
+                        self.assertGreater(pts.get(req["id"], 0), 0, f"{nid} requires {req['id']} in {cls_key}.{pkey}")
+
+    def test_expansion_pages_render_and_dynamic_skill_counts(self):
+        dt = ms.parse_as_of("__UPDATED__", self.payload["updated"])
+        outputs, _, _ = ms.render_all(dt)
+        self.assertEqual(len(outputs), 16)
+        for slug in ("archer-build", "mage-build", "reaver-build", "druid-build", "skills-tier-list", "beginners-guide"):
+            rel = f"mythic-survivors/{slug}/index.html"
+            self.assertIn(rel, outputs)
+            self.assertIn('id="faq"', outputs[rel])
+        self.assertIn("Archer = Ranger (Bow)", outputs["mythic-survivors/archer-build/index.html"])
+        self.assertIn("Mage = Arcanist (Staff)", outputs["mythic-survivors/mage-build/index.html"])
+
+        # In-memory mutation test on skills JSON
+        skills_mut = json.loads(json.dumps(ms.load_skills()))
+        skills_mut["ultimates"].pop()
+        helpers = {
+            "img_tag": ms.img_tag, "shot_figure": ms.shot_figure,
+            "tier_badge": ms.tier_badge, "toc_bar": ms.toc_bar,
+            "faq_section": ms.faq_section, "shell": ms.shell,
+        }
+        sk_html, _ = mb.build_skills_tier_list(self.data, skills_mut, helpers)
+        self.assertIn("37 Abilities &amp; 33 Ults", sk_html)
+        self.assertIn("Showing 70 of 70 abilities &amp; ultimates", sk_html)
 
 
 if __name__ == "__main__":
