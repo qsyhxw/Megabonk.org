@@ -187,7 +187,7 @@ PAGES['builds/'] = dict(
          tbl(['Partner', 'Strong side', 'December 2026 build &amp; TM setup'], [
              ['Mewtwo', 'Special (1.55 SA)', 'Psystrike + and Confusion +, Shadow Ball (+25% debuff) and Nasty Plot; Mega Mewtwo X or Y at minute 20; ban physical moves'],
              ['Deoxys', 'Mixed (1.52 PA/SA)', 'Psychic + and Confusion +, Shadow Ball / Energy Ball and Nasty Plot; pick form after 3rd rift (minute 12)'],
-             ['Mew', 'Balanced (1.25 PA/SA)', 'Damage: Psychic + Shadow Ball (+25% debuff) + Taunt (+30% debuff) + Charge / Swords Dance (Mist Ball removed Dec 11; Nasty Plot is not in Mew’s Dec 25 TM pool). Survival 40+: Quick Attack + U-Turn + Aqua Ring + ~30 Synthesis cards'],
+             ['Mew', 'Balanced (1.25 PA/SA)', 'Special Damage: Psychic + Shadow Ball (+25% debuff) + Taunt (+30% debuff) + Charge (Mist Ball removed Dec 11; Nasty Plot is not in Mew’s Dec 25 TM pool). Survival 40+: Quick Attack + U-Turn + Aqua Ring + ~30 Synthesis cards'],
              ['Solgaleo', 'Mixed (1.45 PA / 1.32 SA)', 'Sunsteel Strike / Psychic + with Rock Slide or Hyper Voice; durable 132 HP makes reaching minute 30 reliable'],
              ['Dialga', 'Special (1.52 SA)', 'Roar of Time + and Flash Cannon + with Aura Sphere / Ice Beam; Reflexes + Quick Claw for uptime'],
              ['Palkia', 'Special (1.52 SA)', 'Spacial Rend + (top post-Dec 14 single-target signature move) with Surf + and Ice Beam / Hyper Voice'],
@@ -207,7 +207,7 @@ PAGES['builds/'] = dict(
              ['Lucario / Dragonite / Zekrom / Metagross', 'Physical / Mixed', 'Lucario: Aura Sphere + Flash Cannon (Mega Lucario Z); Dragonite &amp; Zekrom: Dragon Dance + Rock Slide (Zekrom adds Charge); Metagross: Meteor Mash + Rock Slide + Shadow Ball'],
              ['Scorbunny (starter)', 'Physical (1.09→1.34 PA)', 'Embers early, then Flame Charge and Quick Attack into Cinderace; see all 29 starters in our ' + a('tier-list/#starters', 'starter tier list')],
          ])
-         + '<p>Type matchups are softened to ×1.6 super effective, ×0.6 not very effective and ×0.3 for classic immunities (dual types cap at ×2.4). Older videos that pair Swords Dance with Mewtwo’s Psychic or Confusion come from before the physical/special split (18 October 2026); in the current game only Nasty Plot raises special moves, and full S–C comparisons live on the ' + a('tier-list/', 'PokéSurvivor Tier List') + '.</p>'),
+         + '<p>Type matchups are softened to ×1.6 super effective, ×0.6 not very effective and ×0.3 for classic immunities (dual types cap at ×2.4). Older videos that pair Swords Dance with Mewtwo’s Psychic or Confusion come from before the physical/special split (18 October 2026); in the current game Swords Dance boosts physical moves while special moves scale with Nasty Plot or dual-stat ATK+SP.ATK buffs (Growth / Charge), and full S–C comparisons live on the ' + a('tier-list/', 'PokéSurvivor Tier List') + '.</p>'),
         ('bonds', 'Bonds: two moves from one slot',
          '<p>Every legendary you beat in a rift gives a bond: link two moves so they fire together from a single slot, up to four bonds. Rifts open at [[rift_main]] minutes; the minute-[[rift_last]] rift gives a bond only if you missed one, so the plan is to reach Eternatus with all [[rift_main_n]].</p>'
          + ul(['Bond your two strongest damaging moves of the same category first.',
