@@ -145,6 +145,8 @@ def compute_metrics(data: dict) -> dict:
         "checked_date_en": format_date_en(checked_date),
         "checked_date_es": format_date_es(checked_date),
         "bundle_hash": data["meta"]["bundle_hash"],
+        "spiremon_route_rule_en": data["meta"]["spiremon_route_rule_en"],
+        "spiremon_route_rule_es": data["meta"]["spiremon_route_rule_es"],
         "spiremon_l5_fallback_en": data["meta"]["spiremon_l5_fallback_en"],
         "spiremon_l5_fallback_es": data["meta"]["spiremon_l5_fallback_es"],
         "patch_title": data["meta"]["patch_title"],
@@ -361,7 +363,7 @@ def build_home(data: dict, m: dict, email: str) -> tuple:
         f'<section id="updates"><h2>Recent Pokelike updates (v{esc(ver)})</h2>'
         f"<p>Pokelike ships weekly updates—{m['patch_notes_total']} recorded patches from v1.1 (March 11, 2026) through <strong>v{esc(ver)} ({esc(m['patch_date'])})</strong>. Recent releases:</p>"
         f"<ul>{patch_list}</ul>"
-        f'<p>Check the <a href="/pokelike/regions-battle-tower/#updates">full v{esc(ver)} patch notes breakdown</a> for SpireMon Gen 2 rewards (shiny Ultra Beast at Level 5—{esc(m["spiremon_l5_fallback_en"])}—and shiny Celebi at Level 10) and Farewell / Clean Sweep weekly rules.</p>'
+        f'<p>Check the <a href="/pokelike/regions-battle-tower/#updates">full v{esc(ver)} patch notes breakdown</a> for SpireMon Gen 2 rules ({esc(m["spiremon_route_rule_en"])}; shiny Ultra Beast at Level 5—{esc(m["spiremon_l5_fallback_en"])}—and shiny Celebi at Level 10) and Farewell / Clean Sweep weekly rules.</p>'
         "</section>"
         '<section id="identity"><h2>Pokelike vs Pokelite, Pokelike2 &amp; PokéLit</h2>'
         "<p><strong>Pokelike</strong> (hosted at <strong>pokelike.xyz</strong>, developed by Beezy and team) is a turn-based/route-drafting Pokémon roguelike. Do not confuse it with similarly named fan games:</p>"
@@ -708,7 +710,7 @@ def build_regions(data: dict, m: dict) -> tuple:
     faqs = [
         (f"How many Story regions are playable in Pokelike v{ver}?", f"Story mode includes {m['regions_count']} playable regions—Kanto, Johto, Hoenn, Sinnoh, Unova, and Kalos—totaling {m['story_dex_total']} regional Pokédex entries and {m['story_ach_total']} regional achievements."),
         ("How do you unlock Johto, Hoenn, Sinnoh, Unova, and Kalos?", "Regions unlock sequentially: clear Kanto first to open Johto, then progress through each generation in order across Story and Main Battle Towers."),
-        (f"What is new in Pokelike v{ver} {m['patch_title']}?", f"Released {m['patch_date_en']}, v{ver} brings back SpireMon Gen 2 (a 10-level card-battler Challenge awarding a random shiny Ultra Beast at Level 5—{m['spiremon_l5_fallback_en']}—and a shiny Celebi at Level 10) plus the weekly Out With The Old challenge (Farewell removes 1 teammate after every boss and passes its types to the replacement; beating Farewell unlocks Clean Sweep, where 2 leave after every third boss)."),
+        (f"What is new in Pokelike v{ver} {m['patch_title']}?", f"Released {m['patch_date_en']}, v{ver} brings back SpireMon Gen 2 (a 10-level card-battler Challenge where {m['spiremon_route_rule_en']}, awarding a random shiny Ultra Beast at Level 5—{m['spiremon_l5_fallback_en']}—and a shiny Celebi at Level 10) plus the weekly Out With The Old challenge (Farewell removes 1 teammate after every boss and passes its types to the replacement; beating Farewell unlocks Clean Sweep, where 2 leave after every third boss)."),
     ]
 
     answer = (
@@ -747,7 +749,7 @@ def build_regions(data: dict, m: dict) -> tuple:
         )),
         ("updates", f"Patch v{ver} {m['patch_title']} & Recent History", (
             img_fig("/assets/pokelike/frames/patch-notes-800.webp", f"Pokelike v{ver} Patch Notes modal highlighting SpireMon Gen 2 and Out With The Old weekly")
-            + f"<p>Pokelike v{esc(ver)} ({esc(m['patch_date'])}) introduces <strong>SpireMon Gen 2</strong> (10-level card battle challenge with a shiny Ultra Beast at Level 5—{esc(m['spiremon_l5_fallback_en'])}—and shiny Celebi at Level 10) and the weekly <strong>Out With The Old</strong> challenge: on the first difficulty (<strong>Farewell</strong>), one teammate leaves after every boss and passes all of its types onto the replacement; clearing Farewell unlocks <strong>Clean Sweep</strong>, where two teammates leave after every third boss.</p>"
+            + f"<p>Pokelike v{esc(ver)} ({esc(m['patch_date'])}) introduces <strong>SpireMon Gen 2</strong> (10-level card battle challenge where {esc(m['spiremon_route_rule_en'])}, with a shiny Ultra Beast at Level 5—{esc(m['spiremon_l5_fallback_en'])}—and shiny Celebi at Level 10) and the weekly <strong>Out With The Old</strong> challenge: on the first difficulty (<strong>Farewell</strong>), one teammate leaves after every boss and passes all of its types onto the replacement; clearing Farewell unlocks <strong>Clean Sweep</strong>, where two teammates leave after every third boss.</p>"
             + '<div class="table-wrap" tabindex="0" role="region" aria-label="Recent Pokelike patch notes">'
             + f'<table><thead><tr><th>Version</th><th>Date</th><th>Release Title</th></tr></thead><tbody>{patch_rows}</tbody></table></div>'
         )),
@@ -817,7 +819,7 @@ def build_es(data: dict, m: dict, email: str) -> tuple:
             "<li><strong>Equilibra tu equipo desde el principio (4–6 Pokémon).</strong> Cubre Fuego, Agua y Planta/Tierra antes de perseguir sweepers tardíos; en Torre Batalla mejora solo entre 3 y 6 pilares para no diluir tus Pokéballs.</li>"
             f'<li><strong>Aprovecha los {m["traits_count"]} Traits en Torre Batalla.</strong> Los Pokémon de doble tipo (como Charizard, Gyarados o Dragonite) suman puntos a ambos tipos a la vez. Consulta la <a href="{BASE}traits/">base de datos completa de Traits (EN)</a>.</li>'
             f'<li><strong>Combina Reliquias y objetos equipables clave.</strong> Choice Band (+40% daño físico, −20% DEF), Choice Specs (+30% especial), Lucky Egg y Leftovers marcan la diferencia en pisos altos — filtra los {m["active_items_total"]} objetos en <a href="{BASE}items-relics/">Items &amp; Relics (EN)</a>.</li>'
-            f'<li><strong>Completa el Pokésort diario y el reto SpireMon Gen 2 (v{esc(ver)}).</strong> Pokésort otorga 500 Pokédólares al día y SpireMon Gen 2 premia el nivel 5 con un Ultraente variocolor ({esc(m["spiremon_l5_fallback_es"])}) y el nivel 10 con Celebi variocolor.</li>'
+            f'<li><strong>Completa el Pokésort diario y el reto SpireMon Gen 2 (v{esc(ver)}).</strong> Pokésort otorga 500 Pokédólares al día; en SpireMon Gen 2 {esc(m["spiremon_route_rule_es"])}, el nivel 5 premia con un Ultraente variocolor ({esc(m["spiremon_l5_fallback_es"])}) y el nivel 10 con Celebi variocolor.</li>'
             "</ol>"
         )),
         ("traits-es", "Mejores Traits para Torre Batalla (Tier Comunitario S y A)", (
@@ -1369,6 +1371,8 @@ def self_test() -> None:
     mut["meta"]["patch_date"] = "2027-01-02"
     mut["meta"]["checked_date"] = "2027-01-03"
     mut["meta"]["bundle_hash"] = "deadbeef00"
+    mut["meta"]["spiremon_route_rule_en"] = "MUTATED_SPIREMON_ROUTE_EN"
+    mut["meta"]["spiremon_route_rule_es"] = "MUTATED_SPIREMON_ROUTE_ES"
     mut["meta"]["spiremon_l5_fallback_en"] = "MUTATED_SPIREMON_EN"
     mut["meta"]["spiremon_l5_fallback_es"] = "MUTATED_SPIREMON_ES"
     mut["patch_notes"][0]["version"] = "9.99"
@@ -1400,6 +1404,8 @@ def self_test() -> None:
     must(f"Torre Batalla de {mm['traits_count']} Traits" in out_m[f"{GAME}/es/index.html"], "ES FAQ trait count not derived")
     must("18 Traits" not in out_m[f"{GAME}/es/index.html"], "stale literal 18 Traits leaked in ES page")
     must("deadbeef00" in out_m[f"{GAME}/about/index.html"], "mutated bundle_hash not derived on about page")
+    must("MUTATED_SPIREMON_ROUTE_EN" in out_m[f"{GAME}/index.html"] and "MUTATED_SPIREMON_ROUTE_EN" in out_m[f"{GAME}/regions-battle-tower/index.html"], "mutated spiremon EN route rule not derived")
+    must("MUTATED_SPIREMON_ROUTE_ES" in out_m[f"{GAME}/es/index.html"], "mutated spiremon ES route rule not derived")
     must("MUTATED_SPIREMON_EN" in out_m[f"{GAME}/index.html"] and "MUTATED_SPIREMON_EN" in out_m[f"{GAME}/regions-battle-tower/index.html"], "mutated spiremon EN fallback not derived")
     must("MUTATED_SPIREMON_ES" in out_m[f"{GAME}/es/index.html"], "mutated spiremon ES fallback not derived")
     must(f"All {mm['megas_count']} Mega" in out_m[f"{GAME}/404.html"], "404 count not derived")
