@@ -308,9 +308,8 @@ def _tier_list_page(tier_data):
             f'<div class="tier-chips">{"".join(chips)}</div></div>'
         )
     tier_grid_html = (
-        f'<p class="tier-meta-note">Patch {escape(tier_data["patch"])} · Community-Reported Rankings + live client stats '
-        f'(<code>{escape(tier_data["client_version"])}</code>) · ranked for Arceus damage, survival past 40:00 and consistent clears. '
-        f'Click any Pokémon below to jump to its exact client stats and December build.</p>'
+        f'<p class="tier-meta-note">Community-Reported Rankings · Patch {escape(tier_data["patch"])} · '
+        f'Live stats (<code>{escape(tier_data["client_version"])}</code>) · click any chip to jump to stats &amp; build.</p>'
         f'<div class="tier-grid" aria-label="PokéSurvivor S to C Tier List">{"".join(grid_rows)}</div>'
     )
 
@@ -415,8 +414,7 @@ def _tier_list_page(tier_data):
         desc=f'PokéSurvivor tier list updated for the Dec 2026 442-move rework: S to C rankings for {len(roster)} top Pokémon, all {len(starters)} starters, {len(megas)} Megas and best post-nerf moves.',
         h1='PokéSurvivor Tier List (December 2026): Best Pokémon, Starters & Megas',
         answer=(
-            f'Mewtwo, Deoxys, Mew, Solgaleo, Dialga, Spectrier, Espeon and Tyranitar lead S-tier after the December 442-move rework. '
-            f'Rankings combine leaderboard benchmarks with live client multipliers across {len(roster)} spotlight Pokémon, {len(starters)} starters and {len(megas)} Megas.'
+            f'Mewtwo, Deoxys, Mew, Solgaleo, Dialga, Spectrier, Espeon and Tyranitar lead S-tier ({len(roster)} spotlight Pokémon, {len(starters)} starters, {len(megas)} Megas) after the December 442-move rework.'
         ),
         lead=tier_grid_html,
         parts=[
@@ -430,10 +428,10 @@ def _tier_list_page(tier_data):
              f'<p>Your partner evolves at levels 20 and 40 during a run, so compare both Level 1 speed/attack and Level 40 final-stage multipliers plus minute-20 Mega access.</p>'
              + starters_tbl),
             ('megas', f'Mega &amp; Primal Evolution Tier List (Top {len(megas)})',
-             '<p>Defeating Eternamax Eternatus at minute 20 unlocks one power for the rest of the run (see ' + a('powers/', 'all four powers compared') + '). Ranged special Megas dominate Hall of Origin, while pure melee Megas like Mega Metagross, Mega Gyarados and standard Mega Garchomp drop sharply against Arceus.</p>'
+             '<p>Defeating Eternamax Eternatus at minute 20 unlocks one power for the rest of the run (see ' + a('powers/', 'all four powers compared') + '). Stats below come from the Dec 25 live client; Arceus benchmark scores come from Nov 22, 2026 community 35-Mega testing. Ranged special Megas dominate Hall of Origin, while pure melee Megas like Mega Metagross, Mega Gyarados and standard Mega Garchomp drop sharply against Arceus.</p>'
              + _megas_comparison_table(tier_data)),
             ('moves', f'Best Moves, Buffs &amp; Debuffs After the Dec 14 Patch ({len(moves)} Key Picks)',
-             '<p>Since December 11, every Pokémon only learns moves and TMs from the official Pokémon games, and since December 14 solo Nasty Plot / Swords Dance max out at ×2.14. Pairing a self-buff with a vulnerability debuff (<strong>Shadow Ball +25%</strong>, <strong>Smack Down +25%</strong>, <strong>Taunt +30%</strong>) or a dual-stat buff (<strong>Growth / Charge</strong>) multiplies your total damage. Browse all 442 recipes in the ' + a('moves/', 'moves database') + ' and full synergies in ' + a('builds/', 'physical, special and bond builds') + '.</p>'
+             '<p>Since December 11, every Pokémon only learns moves and TMs from the official Pokémon games, and since December 14 solo Nasty Plot / Swords Dance max out at ×2.14. Live client checks confirm three stacking rules: (1) <strong>self-buffs multiply with vulnerability debuffs</strong>; (2) <strong>Shadow Ball</strong> and <strong>Smack Down</strong> share the same <code>shredUntil</code> ×1.25 (+25%) timer (carrying both refreshes uptime rather than stacking twice), while <strong>Taunt</strong> adds a separate +30% multiplier; and (3) Dec 14 community code testing reports that a single-stat buff (<strong>Nasty Plot / Swords Dance</strong>) stacks multiplicatively with a dual-stat <code>ATK+SP.ATK</code> buff (<strong>Growth / Charge</strong>). Browse all 442 recipes in the ' + a('moves/', 'moves database') + ' and full synergies in ' + a('builds/', 'physical, special and bond builds') + '.</p>'
              + moves_tbl),
             ('shifts', 'December 2026 Patch Shifts: Who Rose &amp; Who Dropped',
              '<p>Older October and November tier lists still rank Mew with Mist Ball, Xerneas with Nasty Plot and Thundurus with pre-nerf Wildbolt Storm. Check these four December patches before copying an old build:</p>'
@@ -738,7 +736,7 @@ def extra_pages(as_of=None):
                      '<strong>Pick Dynamax / Gigantamax</strong> when you need an emergency double-HP shield plus +40% damage during dangerous waves or early Arceus phases.',
                  ]) + '<p>Since 23 November 2026, having Terastal or Mega active no longer pulls off-type moves into your level-up or Move Deleter pool.</p>'),
                 ('top-megas', f'Top {len(tier_data["megas"])} Mega &amp; Primal Evolutions (Live Client Multipliers)',
-                 '<p>Not every Mega with huge stats dominates Hall of Origin: ranged special Megas (Mega Mewtwo X/Y, Mega Alakazam, Mega Gengar) consistently outscore melee Megas (Mega Metagross, Mega Gyarados, standard Mega Garchomp). See the full rankings in our ' + a('tier-list/#megas', 'PokéSurvivor Tier List (Megas)') + '.</p>'
+                 '<p>Live client stats (Dec 25) paired with Nov 22, 2026 community 35-Mega Arceus benchmarks: ranged special Megas (Mega Mewtwo X/Y, Mega Alakazam, Mega Gengar) consistently outscore melee Megas (Mega Metagross, Mega Gyarados, standard Mega Garchomp). See the full rankings in our ' + a('tier-list/#megas', 'PokéSurvivor Tier List (Megas)') + '.</p>'
                  + _megas_comparison_table(tier_data)),
                 ('forms', 'The four types of Pokémon forms',
                  tbl(['Form category', 'Examples', 'How it works'], [
@@ -934,12 +932,10 @@ def extra_pages(as_of=None):
             desc=f'Search all {dex_total} playable PokéSurvivor forms ({dex_base} Pokémon + {dex_reg} regional forms) with types, {dex_starters} starters, {dex_legs} legendaries, abilities and rift arenas.',
             h1=f'PokéSurvivor Pokédex: all {dex_base:,} Pokémon, {dex_reg} regional forms and {dex_legs} legendaries',
             answer=(
-                f'PokéSurvivor has {dex_total:,} playable forms across all 9 regions ({dex_base:,} base Pokémon plus {dex_reg} regional forms), '
-                f'including {dex_starters} starters and {dex_legs} legendaries. Use the searchable table below to compare live client PA/SA multipliers, HP, Speed, BST, abilities and rift arenas.'
+                f'Search all {dex_total:,} playable forms across 9 regions ({dex_base:,} base + {dex_reg} regional, {dex_starters} starters, {dex_legs} legendaries) with Dec 25 live client PA/SA multipliers, HP, Speed, BST, abilities and rift arenas.'
             ),
             lead=(
-                f'<h2>Search all {dex_total:,} playable Pokémon forms &amp; live stats</h2>'
-                f'<p>Data: pokesurvivor.com Pokédex, Legendaries, Abilities and Dec 25 client stats ({dex_base:,} base Pokémon, {dex_reg} regional forms, {dex_legs} legendaries, {dex_starters} starters; checked 28 December 2026). Looking for S–C rankings? Open the '
+                f'<p class="tier-meta-note">Dec 25 client stats · checked 28 Dec 2026 · want S–C rankings? Open the '
                 + a('tier-list/', 'PokéSurvivor Tier List') + '.</p>'
                 + dex_table_html
             ),
