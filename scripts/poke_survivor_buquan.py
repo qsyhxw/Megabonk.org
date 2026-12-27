@@ -935,6 +935,7 @@ def extra_pages(as_of=None):
                 f'Search all {dex_total:,} playable forms across 9 regions ({dex_base:,} base + {dex_reg} regional, {dex_starters} starters, {dex_legs} legendaries) with Dec 25 live client PA/SA multipliers, HP, Speed, BST, abilities and rift arenas.'
             ),
             lead=(
+                f'<h2>Search all {dex_total:,} forms</h2>'
                 f'<p class="tier-meta-note">Dec 25 client stats · checked 28 Dec 2026 · want S–C rankings? Open the '
                 + a('tier-list/', 'PokéSurvivor Tier List') + '.</p>'
                 + dex_table_html
