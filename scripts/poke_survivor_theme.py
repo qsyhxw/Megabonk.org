@@ -23,7 +23,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 P = '/poke-survivor/'
 A = '/assets/poke-survivor/'
-THEME = A + 'theme.css'
+THEME = A + 'theme.css?v=20261228'
 HUB_CSS = A + 'hub.css'
 FONT = '<link rel="preload" href="/assets/fonts/pixelify-sans-700.woff2" as="font" type="font/woff2" crossorigin>'
 MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']

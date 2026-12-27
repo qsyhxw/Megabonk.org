@@ -170,6 +170,9 @@ def _pokedex_table_html():
             types.add(t)
     reg_opts = ''.join(f'<option value="{escape(r, quote=True)}">{escape(r)}</option>' for r in regions)
     type_opts = ''.join(f'<option value="{escape(t, quote=True)}">{escape(t)}</option>' for t in sorted(types))
+    starters_n = sum(1 for p in pokes if p['starter'])
+    legs_n = sum(1 for p in pokes if p['legendary'])
+    regs_n = sum(1 for p in pokes if p['regional'])
     rows = []
     for p in pokes:
         role_tags = []
@@ -182,7 +185,17 @@ def _pokedex_table_html():
         role_txt = ', '.join(role_tags) if role_tags else 'Standard'
         ab_txt = ', '.join(p['abilities']) if p['abilities'] else '—'
         arena_txt = ' / '.join(p['arenas']) if p['arenas'] else '—'
-        search = f"{p['num']} {p['name']} {p['region']} {' '.join(p['types'])} {role_txt} {ab_txt} {arena_txt}".lower()
+        pa = p.get('pa')
+        sa = p.get('sa')
+        hp = p.get('hp')
+        spd = p.get('spd')
+        bst = p.get('bst')
+        rar = p.get('rarity')
+        pa_sa_txt = f'{pa:.2f} / {sa:.2f}' if (pa is not None and sa is not None) else '—'
+        hp_spd_txt = f'{hp} / {spd}' if (hp is not None and spd is not None) else '—'
+        bst_txt = str(bst) if bst is not None else '—'
+        rar_txt = f'{rar}★' if rar is not None else '—'
+        search = f"{p['num']} {p['name']} {p['region']} {' '.join(p['types'])} {role_txt} {ab_txt} {arena_txt} {rar_txt}".lower()
         rows.append(
             f'<tr data-idx="{len(rows)}" data-name="{escape(p["name"].lower(), quote=True)}" '
             f'data-region="{escape(p["region"], quote=True)}" '
@@ -190,15 +203,23 @@ def _pokedex_table_html():
             f'data-starter="{"1" if p["starter"] else "0"}" '
             f'data-legendary="{"1" if p["legendary"] else "0"}" '
             f'data-regional="{"1" if p["regional"] else "0"}" '
+            f'data-pa="{pa if pa is not None else 0}" '
+            f'data-sa="{sa if sa is not None else 0}" '
+            f'data-bst="{bst if bst is not None else 0}" '
+            f'data-spd="{spd if spd is not None else 0}" '
             f'data-search="{escape(search, quote=True)}">'
             f'<td>{escape(p["num"])}</td>'
             f'<td><strong>{escape(p["name"])}</strong></td>'
             f'<td>{escape(p["region"])}</td>'
             f'<td>{escape(" / ".join(p["types"]))}</td>'
-            f'<td>{escape(role_txt)}</td>'
+            f'<td>{escape(rar_txt)}</td>'
+            f'<td>{escape(pa_sa_txt)}</td>'
+            f'<td>{escape(hp_spd_txt)}</td>'
+            f'<td>{escape(bst_txt)}</td>'
             f'<td>{escape(ab_txt)}</td>'
             f'<td>{escape(arena_txt)}</td></tr>'
         )
+    rows.append('<tr data-empty-row hidden><td colspan="10">No Pokémon forms match your filter.</td></tr>')
     controls = (
         '<div class="ps-filter-bar" role="search" aria-label="Filter PokéSurvivor Pokédex">'
         '<input id="ps-dex-q" type="search" placeholder="Search Pokémon, #number, ability or arena…" aria-label="Search Pokédex">'
@@ -206,25 +227,223 @@ def _pokedex_table_html():
         f'<select id="ps-dex-type" aria-label="Filter by type"><option value="">All {len(types)} types</option>{type_opts}</select>'
         '<select id="ps-dex-role" aria-label="Filter by category">'
         '<option value="">All Pokémon</option>'
-        '<option value="starter">Starters (29)</option>'
-        '<option value="legendary">Legendaries (97)</option>'
-        '<option value="regional">Regional forms (57)</option>'
+        f'<option value="starter">Starters ({starters_n})</option>'
+        f'<option value="legendary">Legendaries ({legs_n})</option>'
+        f'<option value="regional">Regional forms ({regs_n})</option>'
         '</select>'
         '<select id="ps-dex-sort" aria-label="Sort Pokédex">'
         '<option value="default">Sort: Pokédex #</option>'
+        '<option value="sa">Sort: Highest Sp.Atk (SA)</option>'
+        '<option value="pa">Sort: Highest Phys.Atk (PA)</option>'
+        '<option value="bst">Sort: Highest BST</option>'
+        '<option value="spd">Sort: Fastest Speed</option>'
         '<option value="name">Sort: Name (A–Z)</option>'
         '</select>'
         '</div>'
-        f'<p class="ps-filter-count" id="ps-dex-count">Showing {len(pokes)} of {len(pokes)} Pokémon forms</p>'
+        f'<p class="ps-filter-count" id="ps-dex-count" aria-live="polite">Showing {len(pokes)} of {len(pokes)} Pokémon forms</p>'
     )
     table = (
         '<div class="table-wrap"><table id="ps-pokedex-table"><thead><tr>'
         '<th scope="col">#</th><th scope="col">Pokémon</th><th scope="col">Region</th>'
-        '<th scope="col">Type</th><th scope="col">Category</th>'
+        '<th scope="col">Type</th><th scope="col">Rarity</th><th scope="col">PA / SA</th>'
+        '<th scope="col">HP / SPD</th><th scope="col">BST</th>'
         '<th scope="col">Abilities (H = hidden)</th><th scope="col">Rift arena</th>'
         '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>'
     )
     return data, controls + table + '<script defer src="/assets/poke-survivor/pokedex.js"></script>'
+
+
+def _pk_icon(dex, size=32, eager=False):
+    loading = '' if eager else ' loading="lazy"'
+    return (f'<img class="ps-pk-icon" src="{ICONS}p-{int(dex)}.webp" '
+            f'width="{size}" height="{size}"{loading} decoding="async" alt="">')
+
+
+def _tier_pill(tier):
+    t = str(tier).upper()
+    return f'<span class="ps-tier-pill ps-tier-pill-{t.lower()}">{escape(t)}</span>'
+
+
+def _load_tier_data():
+    return json.loads((ROOT / 'data/poke-survivor-tier-list.json').read_text(encoding='utf-8'))
+
+
+def _megas_comparison_table(tier_data, limit=None):
+    rows = []
+    megas = tier_data['megas'][:limit] if limit else tier_data['megas']
+    for m in megas:
+        rows.append([
+            _tier_pill(m['tier']),
+            f'<span class="ps-pk-cell">{_pk_icon(m["base_dex"], 28)}{escape(m["name"])}</span>',
+            f'{m["pa"]:.2f} / {m["sa"]:.2f}',
+            f'{m["hp"]} / {m["spd"]}',
+            escape(m['note']),
+        ])
+    return tbl(['Tier', 'Mega / Primal', 'PA / SA', 'HP / SPD', 'In-run strength & trade-off'], rows)
+
+
+def _tier_list_page(tier_data):
+    roster = tier_data['pokemon_tiers']
+    starters = tier_data['starters']
+    megas = tier_data['megas']
+    moves = tier_data['moves_tier']
+    shifts = tier_data['patch_shifts']
+    faqs = tier_data['faqs']
+
+    tier_order = [('S', 'Meta peaks'), ('A', 'Top picks'), ('B', 'Strong clears'), ('C', 'Situational')]
+    by_tier = {t: [p for p in roster if p['tier'] == t] for t, _ in tier_order}
+
+    grid_rows = []
+    for t, sub in tier_order:
+        chips = []
+        for p in by_tier[t]:
+            chips.append(
+                f'<a class="tier-chip" href="#mon-{escape(p["slug"], quote=True)}">'
+                f'{_pk_icon(p["dex"], 32, eager=(t in ("S", "A")))}'
+                f'<span>{escape(p["name"])}<small>{escape(p["attack_side"])} · {p["rarity"]}★</small></span></a>'
+            )
+        grid_rows.append(
+            f'<div class="tier-row tier-{t.lower()}">'
+            f'<div class="tier-label">{t}<small>{escape(sub)}</small></div>'
+            f'<div class="tier-chips">{"".join(chips)}</div></div>'
+        )
+    tier_grid_html = (
+        f'<p class="tier-meta-note">Patch {escape(tier_data["patch"])} · Community-Reported Rankings + live client stats '
+        f'(<code>{escape(tier_data["client_version"])}</code>) · ranked for Arceus damage, survival past 40:00 and consistent clears. '
+        f'Click any Pokémon below to jump to its exact client stats and December build.</p>'
+        f'<div class="tier-grid" aria-label="PokéSurvivor S to C Tier List">{"".join(grid_rows)}</div>'
+    )
+
+    goals_tbl = tbl(['Goal', 'Best picks', 'Why they win', 'Trade-off'], [
+        ['Arceus max damage', 'Mewtwo · Deoxys · Solgaleo · Dialga · Spectrier', '1.50+ live attack multipliers paired with homing Psychic moves, Shadow Ball (+25% debuff) or top signature moves', '5★ banner grind (70-pull regional pity); large sprites need tighter Hall of Origin movement'],
+        ['Survival past 40:00', 'Mew · Tapu Fini · Tentacruel', 'Wide TM access for Quick Attack + U-Turn dashes plus Aqua Ring & Synthesis heal stacking (immune to Arceus item breaks)', 'Mew lost Mist Ball on Dec 11; survival builds trade raw DPS for dash/heal safety'],
+        ['Best 4★ budget carries', 'Espeon · Kartana · Blacephalon · Xurkitree · Gengar', 'Easier 4★ gacha odds with compact hitboxes and 1.42–1.70 live multipliers that outscore many 5★ legendaries', 'Kartana (97 HP / 31 Sp.Def) and Blacephalon (94 HP) are glass cannons until upgraded'],
+        ['Best starters (of 29)', 'Scorbunny · Litten · Froakie · Charmander', 'Fastest early-wave clears (107–108 Lv1 speed) or high-ceiling Mega Charizard X/Y & Ash-Greninja scaling', 'Starters start at ~310 BST and need Lv20/40 evolutions before matching 4★/5★ pulls'],
+        ['Best Mega powers', 'Mega Mewtwo X/Y · Mega Alakazam · Mega Gengar · Mega Blastoise', '40 s of massive special multipliers (1.64–1.77 SA) and ranged kits that keep firing while kiting Arceus', 'Melee Megas (Metagross, Gyarados, Garchomp) struggle to stay close in Hall of Origin'],
+    ])
+
+    roster_rows = []
+    for idx, p in enumerate(roster):
+        t_str = ' / '.join(p['types'])
+        search = f"{p['name']} {p['tier']} {p['category']} {p['attack_side']} {t_str} {p['best_for']} {p['power_pick']} {p['dec_build']} {p['reason']}".lower()
+        roster_rows.append(
+            f'<tr id="mon-{escape(p["slug"], quote=True)}" data-idx="{idx}" '
+            f'data-slug="{escape(p["slug"], quote=True)}" '
+            f'data-name="{escape(p["name"].lower(), quote=True)}" '
+            f'data-tier="{escape(p["tier"], quote=True)}" '
+            f'data-cat="{escape(p["category"], quote=True)}" '
+            f'data-side="{escape(p["attack_side"], quote=True)}" '
+            f'data-mega="{"1" if p["has_mega"] else "0"}" '
+            f'data-pa="{p["pa"]}" data-sa="{p["sa"]}" data-bst="{p["bst"]}" data-spd="{p["spd"]}" '
+            f'data-search="{escape(search, quote=True)}">'
+            f'<td>{_tier_pill(p["tier"])}</td>'
+            f'<td><span class="ps-pk-cell">{_pk_icon(p["dex"], 28)}{escape(p["name"])}</span><br><small>{escape(t_str)} · {p["rarity"]}★</small></td>'
+            f'<td>{p["pa"]:.2f} / {p["sa"]:.2f}<br><small>HP {p["hp"]} · SPD {p["spd"]} · BST {p["bst"]}</small></td>'
+            f'<td><strong>{escape(p["best_for"])}</strong><br><small>{escape(p["power_pick"])}</small></td>'
+            f'<td>{escape(p["dec_build"])}</td>'
+            f'<td>{escape(p["reason"])}</td></tr>'
+        )
+    roster_rows.append('<tr data-empty-row hidden><td colspan="6">No ranked Pokémon match your current filters.</td></tr>')
+    leg_n = sum(1 for p in roster if p['category'] == 'legendary')
+    nonleg_n = sum(1 for p in roster if p['category'] == 'non-legendary')
+    mega_n = sum(1 for p in roster if p['has_mega'])
+    roster_controls = (
+        '<div class="ps-filter-bar" role="search" aria-label="Filter ranked PokéSurvivor Pokémon">'
+        '<input id="ps-tier-q" type="search" placeholder="Search Pokémon, move, debuff or role…" aria-label="Search ranked Pokémon">'
+        f'<select id="ps-tier-filter" aria-label="Filter by tier"><option value="">All tiers ({len(roster)})</option>'
+        f'<option value="S">S-Tier ({len(by_tier["S"])})</option>'
+        f'<option value="A">A-Tier ({len(by_tier["A"])})</option>'
+        f'<option value="B">B-Tier ({len(by_tier["B"])})</option>'
+        f'<option value="C">C-Tier ({len(by_tier["C"])})</option></select>'
+        f'<select id="ps-tier-cat" aria-label="Filter by pool"><option value="">All pools</option>'
+        f'<option value="legendary">5★ Legendaries ({leg_n})</option>'
+        f'<option value="non-legendary">4★ / Non-Legendaries ({nonleg_n})</option>'
+        f'<option value="mega">Has Mega / Primal ({mega_n})</option></select>'
+        '<select id="ps-tier-side" aria-label="Filter by attack side"><option value="">All attack sides</option>'
+        '<option value="Special">Special</option><option value="Physical">Physical</option><option value="Mixed">Mixed</option></select>'
+        '<select id="ps-tier-sort" aria-label="Sort ranked roster">'
+        '<option value="default">Sort: Tier order</option>'
+        '<option value="sa">Sort: Highest Sp.Atk (SA)</option>'
+        '<option value="pa">Sort: Highest Phys.Atk (PA)</option>'
+        '<option value="bst">Sort: Highest BST</option>'
+        '<option value="spd">Sort: Fastest Speed</option>'
+        '<option value="name">Sort: Name (A–Z)</option></select>'
+        '<button type="button" class="ps-reset-btn" id="ps-tier-reset">Reset</button>'
+        '</div>'
+        f'<p class="ps-filter-count" id="ps-tier-count" aria-live="polite">Showing {len(roster)} of {len(roster)} ranked Pokémon</p>'
+    )
+    roster_tbl = (
+        '<div class="table-wrap"><table id="ps-tier-table"><thead><tr>'
+        '<th scope="col">Tier</th><th scope="col">Pokémon</th><th scope="col">Live PA / SA &amp; Stats</th>'
+        '<th scope="col">Role &amp; Power</th><th scope="col">Dec 2026 Build &amp; TMs</th><th scope="col">Why it ranks here</th>'
+        '</tr></thead><tbody>' + ''.join(roster_rows) + '</tbody></table></div>'
+        '<script defer src="/assets/poke-survivor/tier-list.js"></script>'
+    )
+
+    starter_rows = []
+    for s in starters:
+        mega_tag = 'Yes' if s['has_mega'] else 'No'
+        starter_rows.append([
+            _tier_pill(s['tier']),
+            f'<span class="ps-pk-cell">{_pk_icon(s["dex"], 28)}{escape(s["name"])}</span><br><small>{escape(s["region"])} · {escape(" / ".join(s["types"]))}</small>',
+            f'{s["lv1_pa"]:.2f} / {s["lv1_sa"]:.2f} · SPD {s["lv1_spd"]}',
+            f'<strong>{escape(s["final_name"])}</strong><br><small>PA {s["final_pa"]:.2f} / SA {s["final_sa"]:.2f} · HP {s["final_hp"]} · SPD {s["final_spd"]}</small>',
+            mega_tag,
+            escape(s['note']),
+        ])
+    starters_tbl = tbl(['Tier', 'Starter', 'Lv 1 PA / SA & SPD', 'Lv 40 Final Form (Live Stats)', 'Mega?', 'Why pick it'], starter_rows)
+
+    moves_tbl = tbl(['Tier', 'Move / Buff / Debuff', 'Category', 'Type', 'Post-Dec 14 role'], [
+        [_tier_pill(m['tier']), f'<strong>{escape(m["name"])}</strong>', escape(m['category']), escape(m['type']), escape(m['why'])]
+        for m in moves
+    ])
+
+    shifts_tbl = tbl(['Patch date', 'What changed', 'Tier list impact'], [
+        [escape(s['date']), escape(s['change']), escape(s['impact'])] for s in shifts
+    ])
+
+    faq_html = ''.join(
+        f'<details class="ps-faq-item" open><summary>{escape(item["q"])}</summary><p>{escape(item["a"])}</p></details>'
+        for item in faqs
+    )
+
+    return dict(
+        slug='tier-list/',
+        format='tier',
+        updated='December 28, 2026',
+        title='PokéSurvivor Tier List (Dec 2026): Best Pokémon & Megas',
+        desc=f'PokéSurvivor tier list updated for the Dec 2026 442-move rework: S to C rankings for {len(roster)} top Pokémon, all {len(starters)} starters, {len(megas)} Megas and best post-nerf moves.',
+        h1='PokéSurvivor Tier List (December 2026): Best Pokémon, Starters & Megas',
+        answer=(
+            f'Mewtwo, Deoxys, Mew, Solgaleo, Dialga, Spectrier, Espeon and Tyranitar lead S-tier after the December 442-move rework. '
+            f'Rankings combine leaderboard benchmarks with live client multipliers across {len(roster)} spotlight Pokémon, {len(starters)} starters and {len(megas)} Megas.'
+        ),
+        lead=tier_grid_html,
+        parts=[
+            ('goals', 'Best Pokémon by goal',
+             '<p>Raw Base Stat Total does not decide Hall of Origin runs: smaller hitboxes, self-tracking attacks and post-Dec 11 Buff + Debuff stacking decide who out-damages and outlasts Arceus.</p>'
+             + goals_tbl),
+            ('rankings', f'Interactive Tier List & Live Client Stats ({len(roster)} Pokémon)',
+             f'<p>Every PA (physical attack multiplier), SA (special attack multiplier), HP, Speed and BST below comes directly from the December 25 live client. Want stats for all 1,082 playable forms? Open the ' + a('pokedex/', 'full PokéSurvivor Pokédex') + '.</p>'
+             + roster_controls + roster_tbl),
+            ('starters', f'Best Starters Ranked (All {len(starters)} Starters)',
+             f'<p>Your partner evolves at levels 20 and 40 during a run, so compare both Level 1 speed/attack and Level 40 final-stage multipliers plus minute-20 Mega access.</p>'
+             + starters_tbl),
+            ('megas', f'Mega &amp; Primal Evolution Tier List (Top {len(megas)})',
+             '<p>Defeating Eternamax Eternatus at minute 20 unlocks one power for the rest of the run (see ' + a('powers/', 'all four powers compared') + '). Ranged special Megas dominate Hall of Origin, while pure melee Megas like Mega Metagross, Mega Gyarados and standard Mega Garchomp drop sharply against Arceus.</p>'
+             + _megas_comparison_table(tier_data)),
+            ('moves', f'Best Moves, Buffs &amp; Debuffs After the Dec 14 Patch ({len(moves)} Key Picks)',
+             '<p>Since December 11, every Pokémon only learns moves and TMs from the official Pokémon games, and since December 14 solo Nasty Plot / Swords Dance max out at ×2.14. Pairing a self-buff with a vulnerability debuff (<strong>Shadow Ball +25%</strong>, <strong>Smack Down +25%</strong>, <strong>Taunt +30%</strong>) or a dual-stat buff (<strong>Growth / Charge</strong>) multiplies your total damage. Browse all 442 recipes in the ' + a('moves/', 'moves database') + ' and full synergies in ' + a('builds/', 'physical, special and bond builds') + '.</p>'
+             + moves_tbl),
+            ('shifts', 'December 2026 Patch Shifts: Who Rose &amp; Who Dropped',
+             '<p>Older October and November tier lists still rank Mew with Mist Ball, Xerneas with Nasty Plot and Thundurus with pre-nerf Wildbolt Storm. Check these four December patches before copying an old build:</p>'
+             + shifts_tbl + '<p>For full minute-20 Eternatus phases and minute-40+ Arceus survival routing, continue to ' + a('arceus-judgment/', 'Eternatus &amp; Judgment of Arceus guide') + '.</p>'),
+            ('faq', 'Frequently Asked Questions', faq_html),
+        ],
+        sources=[],
+        related=[('builds/', 'Builds: physical, special and bonds'), ('pokedex/', 'Pokédex: 1,082 forms & stats'), ('powers/', 'Mega, Dynamax, Z-Ring & Terastal'), ('arceus-judgment/', 'Eternatus & Judgment of Arceus')],
+        image='game/run-hud.webp',
+    )
 
 
 def _icon_label(icon, label):
@@ -296,6 +515,7 @@ def _upgrades_full_table():
 
 def extra_pages(as_of=None):
     r = load_rules()
+    tier_data = _load_tier_data()
     held_tbl, single_tbl, orb_tbl = _items_tables()
     codes_data, active_codes, older_codes, expired_codes, ref_date = _load_codes(as_of=as_of)
     codes_date = long_date(codes_data['updated'])
@@ -487,7 +707,7 @@ def extra_pages(as_of=None):
         dict(
             slug='powers/',
             format='other',
-            updated='December 26, 2026',
+            updated='December 28, 2026',
             title='PokéSurvivor Powers: Mega Evolution, Dynamax, Z-Moves & Terastal',
             desc='How to unlock and choose Mega Evolution, Dynamax, Gigantamax, Z-Power Ring and Terastal after beating Eternatus at minute 20, plus all four Pokémon form types.',
             h1='PokéSurvivor powers: Mega Evolution, Dynamax, Z-Moves and Terastal',
@@ -505,7 +725,7 @@ def extra_pages(as_of=None):
                 ('december-update', 'Choosing a power in Christmas Chase', '<p>Use the earlier rifts to fuse moves. The last rift into the North Pole Workshop offers Mega, Z-Move, Terastal or Dynamax/Gigantamax before the three-phase Santa Snorlax fight. You do not need to wait for the normal run clock here.</p>'),
                 ('unlock', 'How to get a power in a run',
                  ol([
-                     'Survive to minute [[et]] and enter the Top of the Tower arena to fight <strong>Eternamax Eternatus</strong>.',
+                     'Survive to minute [[et]] and enter the Top of the Tower arena to fight <strong>Eternamax Eternatus</strong> (see ' + a('arceus-judgment/#eternatus', 'all 4 Eternatus boss phases') + ').',
                      'Defeat Eternatus (falling against it grants no power; in co-op, teammates can revive each other and everyone picks their own power on a win).',
                      'Pick 1 of the 3 or 4 power cards offered: Mega Evolution (only if your partner has a Mega, Primal or Fusion form), Gigantamax (or Dynamax), Z-Power Ring and Terastal.',
                      'Watch the power bar under your HP: once it glows, press <strong>F</strong> (or tap the button on mobile) to trigger it.',
@@ -517,16 +737,19 @@ def extra_pages(as_of=None):
                      '<strong>Pick Z-Power Ring</strong> for frequent horde clears and rift/boss bursts thanks to its 60-second cooldown.',
                      '<strong>Pick Dynamax / Gigantamax</strong> when you need an emergency double-HP shield plus +40% damage during dangerous waves or early Arceus phases.',
                  ]) + '<p>Since 23 November 2026, having Terastal or Mega active no longer pulls off-type moves into your level-up or Move Deleter pool.</p>'),
+                ('top-megas', f'Top {len(tier_data["megas"])} Mega &amp; Primal Evolutions (Live Client Multipliers)',
+                 '<p>Not every Mega with huge stats dominates Hall of Origin: ranged special Megas (Mega Mewtwo X/Y, Mega Alakazam, Mega Gengar) consistently outscore melee Megas (Mega Metagross, Mega Gyarados, standard Mega Garchomp). See the full rankings in our ' + a('tier-list/#megas', 'PokéSurvivor Tier List (Megas)') + '.</p>'
+                 + _megas_comparison_table(tier_data)),
                 ('forms', 'The four types of Pokémon forms',
                  tbl(['Form category', 'Examples', 'How it works'], [
                      ['Regional forms (57)', 'Alolan Vulpix, Galarian Meowth, Hisuian Growlithe', 'Separate Pokémon pulled from the gacha with their own types and stats'],
                      ['Type &amp; stat changes', 'Deoxys, Rotom, Arceus, Shaymin, Hoopa, Oricorio', 'After the 3rd rift (minute 12), choose a form once for the rest of the run'],
                      ['Battle forms', 'Aegislash, Wishiwashi, Darmanitan, Mimikyu, Eiscue, Palafin', 'Switch automatically during combat based on battle conditions'],
                      ['Cosmetic forms', 'Unown letters, Vivillon patterns, Alcremie, female forms', 'Free in the Dressing Room; change appearance only'],
-                 ]) + '<p>Plan your minute-20 power together with ' + a('arceus-judgment/', 'Judgment of Arceus survival rules') + ' and ' + a('builds/', 'physical/special builds') + '.</p>'),
+                 ]) + '<p>Plan your minute-20 power together with ' + a('arceus-judgment/', 'Judgment of Arceus survival rules') + ', ' + a('tier-list/', 'the PokéSurvivor tier list') + ' and ' + a('builds/', 'physical/special builds') + '.</p>'),
             ],
             sources=[],
-            related=[('arceus-judgment/', 'Judgment of Arceus'), ('builds/', 'Builds: physical, special and bonds'), ('items/', 'Held items and orbs')],
+            related=[('tier-list/', 'PokéSurvivor Tier List'), ('arceus-judgment/', 'Judgment of Arceus'), ('builds/', 'Builds: physical, special and bonds'), ('items/', 'Held items and orbs')],
             image='game/run-hud.webp',
         ),
 
@@ -702,38 +925,38 @@ def extra_pages(as_of=None):
             image='game/upgrades.webp',
         ),
 
-        # 9. Full Pokédex (1,025 Pokémon + 57 Regional Forms + Abilities + 97 Legendaries) (08 F4 database)
+        # 9. Full Pokédex (1,025 Pokémon + 57 Regional Forms + Live Client Stats + Abilities + 97 Legendaries) (08 F4 database)
         dict(
             slug='pokedex/',
             format='database',
-            updated='December 23, 2026',
+            updated='December 28, 2026',
             title='PokéSurvivor Pokédex: All 1,025 Pokémon & 97 Legendaries',
             desc=f'Search all {dex_total} playable PokéSurvivor forms ({dex_base} Pokémon + {dex_reg} regional forms) with types, {dex_starters} starters, {dex_legs} legendaries, abilities and rift arenas.',
             h1=f'PokéSurvivor Pokédex: all {dex_base:,} Pokémon, {dex_reg} regional forms and {dex_legs} legendaries',
             answer=(
                 f'PokéSurvivor has {dex_total:,} playable forms across all 9 regions ({dex_base:,} base Pokémon plus {dex_reg} regional forms), '
-                f'including {dex_starters} starters and {dex_legs} legendaries. Unlock partners through the regional gacha banners (70-pull legendary pity per region), wild shinies or events, '
-                'and use the table below to check every Pokémon’s types, regular and hidden abilities, and rift arena.'
+                f'including {dex_starters} starters and {dex_legs} legendaries. Use the searchable table below to compare live client PA/SA multipliers, HP, Speed, BST, abilities and rift arenas.'
             ),
             lead=(
-                f'<h2>Search all {dex_total:,} playable Pokémon forms</h2>'
-                f'<p>Data: cross-indexed from pokesurvivor.com Pokédex, Legendaries and Abilities lists ({dex_base:,} base Pokémon, {dex_reg} regional forms, {dex_legs} legendaries, {dex_starters} starters; checked 23 December 2026). Filter by name, region, type or role.</p>'
+                f'<h2>Search all {dex_total:,} playable Pokémon forms &amp; live stats</h2>'
+                f'<p>Data: pokesurvivor.com Pokédex, Legendaries, Abilities and Dec 25 client stats ({dex_base:,} base Pokémon, {dex_reg} regional forms, {dex_legs} legendaries, {dex_starters} starters; checked 28 December 2026). Looking for S–C rankings? Open the '
+                + a('tier-list/', 'PokéSurvivor Tier List') + '.</p>'
                 + dex_table_html
             ),
             parts=[
                 ('regions', 'All 9 regions and form counts',
-                 '<p>Each region has its own banner and its own 70-pull Legendary pity counter in the ' + a('gacha/', 'gacha') + '. Regional forms (Alolan, Galarian, Hisuian and Paldean) are listed right after their base species and have their own types and stats.</p>'
+                 '<p>Each region has its own banner and its own 70-pull Legendary pity counter in the ' + a('gacha/', 'gacha') + '. Regional forms (Alolan, Galarian, Hisuian and Paldean) are listed right after their base species and carry their own live types and multipliers.</p>'
                  + gen_summary_tbl + fig('gacha')),
                 ('unlock', 'How to get more Pokémon and legendaries',
                  ol([
-                     '<strong>Pick a starter (29 options):</strong> answer the opening questions or press Change on the partner screen to pick any of the ' + str(dex_starters) + ' starters.',
+                     '<strong>Pick a starter (29 options):</strong> answer the opening questions or press Change on the partner screen to pick any of the ' + str(dex_starters) + ' starters (compare all 29 in our ' + a('tier-list/#starters', 'starter tier list') + ').',
                      '<strong>Focus one regional banner:</strong> spend ×10 tickets on the region containing the Pokémon or legendary you want until its 70-pull legendary pity triggers.',
                      '<strong>Clear rifts for ×10 tickets and eggs:</strong> beat the ' + str(dex_legs) + ' rift legendaries across the 18 type arenas (see ' + a('rifts/', 'rifts and 18 arenas') + ') to earn ×10 tickets and rift eggs.',
                      '<strong>Watch events &amp; codes:</strong> Lost Pokémon run events have a 1 in 5 chance to join your collection, defeating a wild shiny unlocks it permanently, and milestone ' + a('codes/', 'gift codes') + ' often grant random Pokémon or shinies.',
-                 ]) + fig('menu') + '<p>Once you unlock a partner, check its passive in ' + a('abilities/', 'all 293 abilities') + ' and plan its active slots with ' + a('builds/', 'physical and special builds') + '.</p>'),
+                 ]) + fig('menu') + '<p>Once you unlock a partner, see where it ranks in the ' + a('tier-list/', 'PokéSurvivor Tier List') + ', check its passive in ' + a('abilities/', 'all 293 abilities') + ' and plan its active slots with ' + a('builds/', 'physical and special builds') + '.</p>'),
             ],
             sources=[],
-            related=[('abilities/', 'All 293 abilities and capsules'), ('rifts/', 'Rifts and 97 legendaries'), ('builds/', 'Builds: physical, special and bonds'), ('gacha/', 'Tickets and gacha pulls')],
+            related=[('tier-list/', 'PokéSurvivor Tier List'), ('abilities/', 'All 293 abilities and capsules'), ('rifts/', 'Rifts and 97 legendaries'), ('builds/', 'Builds: physical, special and bonds')],
             image='game/gacha.webp',
         ),
 
@@ -841,6 +1064,9 @@ def extra_pages(as_of=None):
             related=[('es/mobile/', 'Español: jugar y descargar'), ('codes/', 'English gift codes'), ('gacha/', 'Tickets & gacha pulls')],
             image='game/account.webp',
         ),
+
+        # 12. Tier List (08 F3 tier, 2026-12-28 /buquan)
+        _tier_list_page(tier_data),
     ]
     for p in pages:
         p['answer'] = fill(p['answer'], r)
