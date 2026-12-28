@@ -1,0 +1,2787 @@
+{
+  "meta": {
+    "game_name": "Dreamland Survivors",
+    "creator": "Zadzi",
+    "publisher": "GameDistribution",
+    "gd_md5": "5b860c0a807f448795175900610f016c",
+    "embed_url": "https://html5.gamedistribution.com/5b860c0a807f448795175900610f016c/?gd_sdk_referrer_url=https%3A%2F%2Fmegabonk.org%2Fdreamland-survivors%2F",
+    "official_catalog_url": "https://gamedistribution.com/games/dreamland-survivors",
+    "client_version": "1.0.0",
+    "published_date": "2026-10-12",
+    "checked_date": "2026-12-28",
+    "languages": [
+      "English",
+      "French",
+      "German",
+      "Italian",
+      "Portuguese",
+      "Russian",
+      "Spanish"
+    ]
+  },
+  "rules": {
+    "weapon_max_slots": 4,
+    "weapon_max_level": 25,
+    "weapon_perk_levels": [
+      5,
+      10,
+      15,
+      20
+    ],
+    "weapon_cooldown_floor": 0.2,
+    "weapon_damage_line_growth": 0.1,
+    "tome_max_slots": 4,
+    "tome_max_level": 25,
+    "boss_time_sec": 600,
+    "portal_heal": 1,
+    "dash_iframes": 0.32,
+    "dash_cooldown": 1.5,
+    "dash_cooldown_min": 0.35,
+    "armor_scale": 12,
+    "armor_max_reduction": 0.9,
+    "crit_base_chance": 0.05,
+    "crit_base_damage": 2,
+    "crit_overflow": 1,
+    "chest_count": 30,
+    "chest_base_cost": 20,
+    "chest_cost_mult": 1.5,
+    "cursed_chance": 0.14,
+    "cursed_elites": 5,
+    "shrine_count": 9,
+    "shrine_charge_sec": 4,
+    "shrine_luck_bonus": 25,
+    "final_swarm": {
+      "step_sec": 60,
+      "hp_mult": 2.1,
+      "rate_mult": 1.3,
+      "speed_add": 0.07,
+      "dmg_mult": 1.15,
+      "max_stacks": 40
+    },
+    "rarities": [
+      {
+        "id": "common",
+        "mult": 1,
+        "effective_mult": 0.8,
+        "luck_coeff": 0,
+        "offer_weight": 100,
+        "chest_weight": 100,
+        "cursed_weight": 0
+      },
+      {
+        "id": "rare",
+        "mult": 1.75,
+        "effective_mult": 1.4,
+        "luck_coeff": 0.022,
+        "offer_weight": 30,
+        "chest_weight": 55,
+        "cursed_weight": 0
+      },
+      {
+        "id": "epic",
+        "mult": 2.75,
+        "effective_mult": 2.2,
+        "luck_coeff": 0.035,
+        "offer_weight": 9,
+        "chest_weight": 18,
+        "cursed_weight": 70
+      },
+      {
+        "id": "legendary",
+        "mult": 4.4,
+        "effective_mult": 3.52,
+        "luck_coeff": 0.05,
+        "offer_weight": 2.2,
+        "chest_weight": 5,
+        "cursed_weight": 30
+      }
+    ],
+    "luck_softcap": 100,
+    "silver": {
+      "perMinute": 14,
+      "perKill": 0.015,
+      "perLevel": 2,
+      "boss": 150,
+      "goldShare": 0.05,
+      "softCap": 300,
+      "softRate": 0.5
+    },
+    "rarity_power": 0.8
+  },
+  "characters": [
+    {
+      "id": "knight",
+      "name": "Knight",
+      "sheet": "hero_012",
+      "starting_weapon": "sword",
+      "starting_weapon_name": "Sword",
+      "cost": 0,
+      "base_bonuses": [
+        "+20 Max HP",
+        "+1 Armor"
+      ],
+      "per_level": [
+        "+1% Damage per level"
+      ],
+      "tier": "A",
+      "playstyle": "Free Starter Bruiser",
+      "summary": "Free from run 1 with +20 Max HP, +1 Armor, and +1% Damage per level. Safest hero for learning Dreamland Plains and earning early Silver.",
+      "sprite_path": "/assets/dreamland-survivors/icons/hero-knight.webp",
+      "weapon_icon": "/assets/dreamland-survivors/icons/w-sword.webp"
+    },
+    {
+      "id": "ranger",
+      "name": "Ranger",
+      "sheet": "hero_008",
+      "starting_weapon": "bow",
+      "starting_weapon_name": "Bow",
+      "cost": 0,
+      "base_bonuses": [
+        "+8% Crit chance"
+      ],
+      "per_level": [
+        "+0.5% Move speed per level"
+      ],
+      "tier": "B",
+      "playstyle": "Free Crit Kiter",
+      "summary": "Free starter with +8% Crit Chance and +0.5% Move Speed per level. Excels once Storm Bow, Tome of Precision, and crit items come online.",
+      "sprite_path": "/assets/dreamland-survivors/icons/hero-ranger.webp",
+      "weapon_icon": "/assets/dreamland-survivors/icons/w-bow.webp"
+    },
+    {
+      "id": "monk",
+      "name": "Monk",
+      "sheet": "hero_001",
+      "starting_weapon": "aura",
+      "starting_weapon_name": "Aura",
+      "cost": 150,
+      "base_bonuses": [
+        "+0.3/s Regen",
+        "+10% Area"
+      ],
+      "per_level": [
+        "+1% Area per level"
+      ],
+      "tier": "A",
+      "playstyle": "Zone Sustain",
+      "summary": "Cheapest unlock (150 Silver). Native +0.3/s Regen and uncapped +1% Area per level make Aura Sanctuary and Plague Flask cover the screen.",
+      "sprite_path": "/assets/dreamland-survivors/icons/hero-monk.webp",
+      "weapon_icon": "/assets/dreamland-survivors/icons/w-aura.webp"
+    },
+    {
+      "id": "guardian",
+      "name": "Guardian",
+      "sheet": "hero_017",
+      "starting_weapon": "orbit",
+      "starting_weapon_name": "Orbit axes",
+      "cost": 250,
+      "base_bonuses": [
+        "+2 Armor",
+        "+15% Duration"
+      ],
+      "per_level": [
+        "+0.25 Armor per level"
+      ],
+      "tier": "S",
+      "playstyle": "Hyperbolic Tank",
+      "summary": "+2 base Armor plus +0.25 Armor per level climbs the 0.90*A/(A+12) damage reduction curve automatically, while +15% Duration supercharges Orbit axes.",
+      "sprite_path": "/assets/dreamland-survivors/icons/hero-guardian.webp",
+      "weapon_icon": "/assets/dreamland-survivors/icons/w-orbit.webp"
+    },
+    {
+      "id": "rogue",
+      "name": "Rogue",
+      "sheet": "hero_004",
+      "starting_weapon": "boomerang",
+      "starting_weapon_name": "Boomerang",
+      "cost": 350,
+      "base_bonuses": [
+        "+10% Move speed",
+        "-20% Dash cooldown"
+      ],
+      "per_level": [
+        "+1% Attack speed per level"
+      ],
+      "tier": "A",
+      "playstyle": "Speed / Haste Kiter",
+      "summary": "-20% Dash Cooldown and +1% Attack Speed per level scale fast weapons toward the 0.2x cooldown floor while dodging Frost Titan and Void Lord charges.",
+      "sprite_path": "/assets/dreamland-survivors/icons/hero-rogue.webp",
+      "weapon_icon": "/assets/dreamland-survivors/icons/w-boomerang.webp"
+    },
+    {
+      "id": "mage",
+      "name": "Mage",
+      "sheet": "hero_020",
+      "starting_weapon": "lightning",
+      "starting_weapon_name": "Lightning",
+      "cost": 450,
+      "base_bonuses": [
+        "+10% Damage",
+        "+10 Luck"
+      ],
+      "per_level": [
+        "+2% XP gain per level"
+      ],
+      "tier": "S",
+      "playstyle": "XP & Rarity Snowball",
+      "summary": "Starts with Lightning (bypassing its 300 Silver shop lock) and gains +2% XP Gain every single level with no cap, reaching Lv.25 weapon evolutions fastest.",
+      "sprite_path": "/assets/dreamland-survivors/icons/hero-mage.webp",
+      "weapon_icon": "/assets/dreamland-survivors/icons/w-lightning.webp"
+    },
+    {
+      "id": "bomber",
+      "name": "Bomber",
+      "sheet": "hero_010",
+      "starting_weapon": "mines",
+      "starting_weapon_name": "Mines",
+      "cost": 550,
+      "base_bonuses": [
+        "+20% Area",
+        "+10 Max HP"
+      ],
+      "per_level": [
+        "+1.5 Luck per level"
+      ],
+      "tier": "S",
+      "playstyle": "Luck Engine / Late-Game",
+      "summary": "+1.5 Luck per level pushes rarity rolls toward Epic and Legendary cards across Frostlands and Forgotten Crypt, plus +20% Area for massive Mines/Aura coverage.",
+      "sprite_path": "/assets/dreamland-survivors/icons/hero-bomber.webp",
+      "weapon_icon": "/assets/dreamland-survivors/icons/w-mines.webp"
+    }
+  ],
+  "weapons": [
+    {
+      "id": "sword",
+      "name": "Sword",
+      "desc": "Slashes an arc at the nearest enemy. Big knockback.",
+      "cost": 0,
+      "icon": 9,
+      "tint": "#e8f1ff",
+      "base": {
+        "damage": 17.6,
+        "cooldown": 1.19,
+        "amount": 1,
+        "area": 1,
+        "duration": 1,
+        "speed": 1,
+        "pierce": 0,
+        "knockback": 130,
+        "range": 38,
+        "arc": 160,
+        "swingTime": 0.16,
+        "extraDelay": 0.09,
+        "aimReach": 1.5
+      },
+      "evo_name": "Moonblade",
+      "evo_desc": "Every slash also launches a piercing crescent wave.",
+      "evo_mults": {
+        "damage": 1.35,
+        "area": 1.2,
+        "waveDamage": 0.6,
+        "waveSpeed": 260,
+        "waveRange": 190
+      },
+      "perks": [
+        {
+          "id": "cleave",
+          "name": "Cleave",
+          "desc": "Every swing covers 80° more"
+        },
+        {
+          "id": "riposte",
+          "name": "Second Slash",
+          "desc": "Every swing is followed by a second slash (70% damage)"
+        },
+        {
+          "id": "execute",
+          "name": "Execute",
+          "desc": "+100% damage to enemies under 30% HP"
+        }
+      ],
+      "tier": "A",
+      "role": "Melee Cleave",
+      "best_perk": "Second Slash",
+      "why": "Reliable free starter (17.6 dmg); Moonblade adds piercing crescent waves that scale well with Area and Haste.",
+      "icon_path": "/assets/dreamland-survivors/icons/w-sword.webp"
+    },
+    {
+      "id": "bow",
+      "name": "Bow",
+      "desc": "Rapid arrows at the nearest enemy.",
+      "cost": 0,
+      "icon": 102,
+      "tint": "#ffd9a0",
+      "base": {
+        "damage": 12.1,
+        "cooldown": 1.19,
+        "amount": 1,
+        "area": 1,
+        "duration": 1,
+        "speed": 1,
+        "pierce": 0,
+        "knockback": 40,
+        "projSpeed": 330,
+        "life": 0.75,
+        "burstGap": 0.07,
+        "range": 150
+      },
+      "evo_name": "Storm Bow",
+      "evo_desc": "An arrow splits into three on its first hit.",
+      "evo_mults": {
+        "damage": 1.3,
+        "split": 3,
+        "splitDamage": 0.55
+      },
+      "perks": [
+        {
+          "id": "ricochet",
+          "name": "Ricochet",
+          "desc": "After its last hit, an arrow bounces to one more enemy"
+        },
+        {
+          "id": "heavy",
+          "name": "Heavy Arrows",
+          "desc": "+40% damage, +60% knockback, arrows fly 15% slower"
+        },
+        {
+          "id": "marksman",
+          "name": "Marksman",
+          "desc": "Arrows always crit far-away enemies"
+        }
+      ],
+      "tier": "A",
+      "role": "Ranged Crit",
+      "best_perk": "Ricochet",
+      "why": "Strong free single-target snipe; Storm Bow splits every arrow into 3 on first hit for huge wave clear.",
+      "icon_path": "/assets/dreamland-survivors/icons/w-bow.webp"
+    },
+    {
+      "id": "aura",
+      "name": "Aura",
+      "desc": "Burns and slows everything around you.",
+      "cost": 0,
+      "icon": 134,
+      "tint": "#9ff7ff",
+      "base": {
+        "damage": 6.6,
+        "cooldown": 0.69,
+        "amount": 1,
+        "area": 1,
+        "duration": 1,
+        "speed": 1,
+        "pierce": 0,
+        "knockback": 0,
+        "radius": 30,
+        "slow": 0.25
+      },
+      "evo_name": "Sanctuary",
+      "evo_desc": "Bigger, slows much harder, and kills inside it heal you.",
+      "evo_mults": {
+        "damage": 1.3,
+        "area": 1.3,
+        "slow": 0.2,
+        "healPerKill": 0.5,
+        "healCapPerSec": 3
+      },
+      "perks": [
+        {
+          "id": "siphon",
+          "name": "Siphon",
+          "desc": "Each pulse heals 0.25 HP per enemy hit (max 2)"
+        },
+        {
+          "id": "glacial",
+          "name": "Glacial",
+          "desc": "Slows 10% more; 10% chance a pulse freezes an enemy"
+        },
+        {
+          "id": "scorch",
+          "name": "Scorch",
+          "desc": "Pulses set enemies burning for 1.5 s"
+        }
+      ],
+      "tier": "S",
+      "role": "Zone / Heal",
+      "best_perk": "Siphon",
+      "why": "Constant 360-degree slow ring; Sanctuary adds heavy slow and kill healing that stabilizes Frostlands and Crypt waves.",
+      "icon_path": "/assets/dreamland-survivors/icons/w-aura.webp"
+    },
+    {
+      "id": "orbit",
+      "name": "Orbit axes",
+      "desc": "Axes circle around you in bursts.",
+      "cost": 0,
+      "icon": 88,
+      "tint": "#d6e0ff",
+      "base": {
+        "damage": 11,
+        "cooldown": 3.25,
+        "amount": 2,
+        "area": 1,
+        "duration": 1,
+        "speed": 1,
+        "pierce": 0,
+        "knockback": 80,
+        "radius": 34,
+        "spin": 3.4,
+        "uptime": 3.2,
+        "hitGap": 0.35
+      },
+      "evo_name": "Eternal Orbit",
+      "evo_desc": "Never stops spinning.",
+      "evo_mults": {
+        "damage": 1.25,
+        "speed": 1.3
+      },
+      "perks": [
+        {
+          "id": "sharp",
+          "name": "Sharpened",
+          "desc": "Blades hit the same enemy much more often"
+        },
+        {
+          "id": "grind",
+          "name": "Grinder",
+          "desc": "Blades slow what they hit by 35%"
+        },
+        {
+          "id": "long",
+          "name": "Long Spin",
+          "desc": "Blades stay out 50% longer"
+        }
+      ],
+      "tier": "S",
+      "role": "360 Defense",
+      "best_perk": "Grinder",
+      "why": "Knockback barrier around the hero; Eternal Orbit removes downtime completely so axes spin forever.",
+      "icon_path": "/assets/dreamland-survivors/icons/w-orbit.webp"
+    },
+    {
+      "id": "boomerang",
+      "name": "Boomerang",
+      "desc": "Flies out and back, cutting through all.",
+      "cost": 0,
+      "icon": 295,
+      "tint": "#ffc070",
+      "base": {
+        "damage": 13.2,
+        "cooldown": 1.94,
+        "amount": 1,
+        "area": 1,
+        "duration": 1,
+        "speed": 1,
+        "pierce": 0,
+        "knockback": 45,
+        "projSpeed": 230,
+        "reach": 120,
+        "spread": 22,
+        "hitGap": 0.4
+      },
+      "evo_name": "Cyclone",
+      "evo_desc": "Bigger, and it drags enemies into its path.",
+      "evo_mults": {
+        "damage": 1.3,
+        "area": 1.5,
+        "pull": 110,
+        "pullRadius": 34
+      },
+      "perks": [
+        {
+          "id": "blazing",
+          "name": "Blazing",
+          "desc": "Sets enemies burning for 2 s"
+        },
+        {
+          "id": "quick",
+          "name": "Quick Return",
+          "desc": "Comes back faster and hits the same enemy twice as often"
+        },
+        {
+          "id": "rebound",
+          "name": "Rebound",
+          "desc": "Caught on the way back, it flies out once more (60% damage)"
+        }
+      ],
+      "tier": "A",
+      "role": "Piercing Arc",
+      "best_perk": "Quick Return",
+      "why": "Free multi-hit return arc; Cyclone widens and pulls enemies into the path for safer kiting.",
+      "icon_path": "/assets/dreamland-survivors/icons/w-boomerang.webp"
+    },
+    {
+      "id": "dagger",
+      "name": "Dagger",
+      "desc": "Rapid stabs at the closest enemy. Crits often.",
+      "cost": 200,
+      "icon": 289,
+      "tint": "#dfe9ff",
+      "base": {
+        "damage": 7.7,
+        "cooldown": 0.48,
+        "amount": 1,
+        "area": 1,
+        "duration": 1,
+        "speed": 1,
+        "pierce": 0,
+        "knockback": 30,
+        "reach": 30,
+        "width": 8,
+        "stabGap": 0.07,
+        "critBonus": 0.1
+      },
+      "evo_name": "Assassin's Edge",
+      "evo_desc": "Stabs get +35% crit chance.",
+      "evo_mults": {
+        "damage": 1.3,
+        "critBonus": 0.35
+      },
+      "perks": [
+        {
+          "id": "envenom",
+          "name": "Envenom",
+          "desc": "Stabs poison for 3 s"
+        },
+        {
+          "id": "flurry",
+          "name": "Flurry",
+          "desc": "Every 4th attack stabs 3 more times"
+        },
+        {
+          "id": "lethal",
+          "name": "Lethal",
+          "desc": "+15% crit chance on stabs"
+        }
+      ],
+      "tier": "B",
+      "role": "Crit Melee",
+      "best_perk": "Lethal",
+      "why": "Fastest 0.48s base cooldown and +35% crit on Assassin's Edge, but short range requires high mobility or Armor.",
+      "icon_path": "/assets/dreamland-survivors/icons/w-dagger.webp"
+    },
+    {
+      "id": "knives",
+      "name": "Throwing Knives",
+      "desc": "Knives thrown straight at nearby enemies, flying on past them.",
+      "cost": 250,
+      "icon": 290,
+      "tint": "#c0d0f0",
+      "base": {
+        "damage": 8.8,
+        "cooldown": 1.06,
+        "amount": 2,
+        "area": 1,
+        "duration": 1,
+        "speed": 1,
+        "pierce": 0,
+        "knockback": 25,
+        "projSpeed": 290,
+        "turn": 9,
+        "life": 0.95,
+        "range": 150,
+        "burstGap": 0.05
+      },
+      "evo_name": "Fan of Knives",
+      "evo_desc": "Knives home in, and every throw also sprays a ring of 8.",
+      "evo_mults": {
+        "damage": 1.25,
+        "fan": 8,
+        "fanDamage": 0.6
+      },
+      "perks": [
+        {
+          "id": "ricochet",
+          "name": "Ricochet",
+          "desc": "After its last hit, a knife bounces to one more enemy"
+        },
+        {
+          "id": "serrated",
+          "name": "Serrated",
+          "desc": "+1 pierce, +15% damage"
+        },
+        {
+          "id": "homing",
+          "name": "Homing",
+          "desc": "Knives home in on their targets"
+        }
+      ],
+      "tier": "S",
+      "role": "Homing DPS",
+      "best_perk": "Homing",
+      "why": "Fast multi-projectile scaling; Fan of Knives adds homing plus an 8-knife ring every throw for both bosses and hordes.",
+      "icon_path": "/assets/dreamland-survivors/icons/w-knives.webp"
+    },
+    {
+      "id": "shotgun",
+      "name": "Shotgun",
+      "desc": "Blasts 3 pellets the way you face. Kicks back.",
+      "cost": 250,
+      "icon": 288,
+      "tint": "#d8b888",
+      "base": {
+        "damage": 9.9,
+        "cooldown": 1.56,
+        "amount": 3,
+        "area": 1,
+        "duration": 1,
+        "speed": 1,
+        "pierce": 0,
+        "knockback": 90,
+        "projSpeed": 320,
+        "life": 0.38,
+        "spread": 13,
+        "recoil": 45,
+        "aim": "facing"
+      },
+      "evo_name": "Scattergun",
+      "evo_desc": "+3 pellets that pierce 2 more enemies.",
+      "evo_mults": {
+        "damage": 1.25,
+        "extraPellets": 3,
+        "pierce": 2
+      },
+      "perks": [
+        {
+          "id": "pointblank",
+          "name": "Point Blank",
+          "desc": "+80% damage to enemies right next to you"
+        },
+        {
+          "id": "dragon",
+          "name": "Dragon's Breath",
+          "desc": "Pellets set enemies burning for 2 s"
+        },
+        {
+          "id": "kick",
+          "name": "Recoil Dash",
+          "desc": "Every shot takes 0.3 s off the dash cooldown"
+        }
+      ],
+      "tier": "A",
+      "role": "Burst Cone",
+      "best_perk": "Point Blank",
+      "why": "3-pellet burst (9.9 each) that shreds elites; Scattergun adds +3 pellets and +2 pierce.",
+      "icon_path": "/assets/dreamland-survivors/icons/w-shotgun.webp"
+    },
+    {
+      "id": "lightning",
+      "name": "Lightning",
+      "desc": "Strikes random enemies and chains.",
+      "cost": 300,
+      "icon": 77,
+      "tint": "#fff27a",
+      "base": {
+        "damage": 22,
+        "cooldown": 2.25,
+        "amount": 1,
+        "area": 1,
+        "duration": 1,
+        "speed": 1,
+        "pierce": 2,
+        "knockback": 20,
+        "range": 150,
+        "chainRange": 62,
+        "chainFalloff": 0.85,
+        "splash": 12
+      },
+      "evo_name": "Tempest",
+      "evo_desc": "Every strike explodes, and it chains two more times.",
+      "evo_mults": {
+        "damage": 1.3,
+        "blast": 34,
+        "blastDamage": 0.6,
+        "pierce": 2
+      },
+      "perks": [
+        {
+          "id": "arcmaster",
+          "name": "Arc Master",
+          "desc": "+2 chains, and the chain no longer weakens"
+        },
+        {
+          "id": "stun",
+          "name": "Stunning",
+          "desc": "Strikes stun for 0.4 s"
+        },
+        {
+          "id": "overcharge",
+          "name": "Overcharge",
+          "desc": "The first strike deals +60% damage and blasts around it"
+        }
+      ],
+      "tier": "S",
+      "role": "AoE Chain",
+      "best_perk": "Arc Master",
+      "why": "Highest base chain hit (22 dmg x3 targets) and Tempest turns every strike into an AoE blast with +2 chains.",
+      "icon_path": "/assets/dreamland-survivors/icons/w-lightning.webp"
+    },
+    {
+      "id": "shield",
+      "name": "Shield",
+      "desc": "Circles you. Blocks a hit or bashes an enemy, then regrows.",
+      "cost": 300,
+      "icon": 291,
+      "tint": "#8ab4ff",
+      "base": {
+        "damage": 24.2,
+        "cooldown": 5.63,
+        "amount": 1,
+        "area": 1,
+        "duration": 1,
+        "speed": 1,
+        "pierce": 0,
+        "knockback": 280,
+        "radius": 24,
+        "spin": 2.4,
+        "hitRadius": 7
+      },
+      "evo_name": "Aegis",
+      "evo_desc": "A breaking shield sends out a shockwave.",
+      "evo_mults": {
+        "damage": 1.3,
+        "shockwave": 42,
+        "shockDamage": 0.6
+      },
+      "perks": [
+        {
+          "id": "spiked",
+          "name": "Spiked Shield",
+          "desc": "The bash deals +60% damage and stuns for 0.6 s"
+        },
+        {
+          "id": "mend",
+          "name": "Quick Mend",
+          "desc": "Shields regrow 35% faster"
+        },
+        {
+          "id": "retaliate",
+          "name": "Retaliation",
+          "desc": "A breaking shield sends out a shockwave"
+        }
+      ],
+      "tier": "B",
+      "role": "Defensive",
+      "best_perk": "Quick Mend",
+      "why": "Safety net with Aegis shockwave on break, though its 5.63s cooldown limits raw DPS against Void Lord.",
+      "icon_path": "/assets/dreamland-survivors/icons/w-shield.webp"
+    },
+    {
+      "id": "fire_amulet",
+      "name": "Fire Amulet",
+      "desc": "Leaves rings of fire under you that set enemies ablaze.",
+      "cost": 350,
+      "icon": 293,
+      "tint": "#ff7a3a",
+      "base": {
+        "damage": 9,
+        "cooldown": 2.38,
+        "amount": 1,
+        "area": 1,
+        "duration": 1,
+        "speed": 1,
+        "pierce": 0,
+        "knockback": 0,
+        "radius": 26,
+        "life": 1.8,
+        "burn": 2,
+        "tick": 0.3,
+        "spread": 45
+      },
+      "evo_name": "Inferno",
+      "evo_desc": "Burning enemies leave a fire where they die.",
+      "evo_mults": {
+        "damage": 1.5,
+        "area": 1.25,
+        "deathFire": 18
+      },
+      "perks": [
+        {
+          "id": "wildfire",
+          "name": "Long Burn",
+          "desc": "Burning lasts 2x as long"
+        },
+        {
+          "id": "firewalker",
+          "name": "Firewalker",
+          "desc": "Leave small rings of fire as you walk"
+        },
+        {
+          "id": "whiteheat",
+          "name": "White Heat",
+          "desc": "+40% burn damage"
+        }
+      ],
+      "tier": "A",
+      "role": "Burn Zone",
+      "best_perk": "White Heat",
+      "why": "Persistent ground burn zones; Inferno spreads fire on kills and fuels Kindling + Thermal Shock.",
+      "icon_path": "/assets/dreamland-survivors/icons/w-fire_amulet.webp"
+    },
+    {
+      "id": "frost_amulet",
+      "name": "Frost Amulet",
+      "desc": "Leaves rings of frost under you that slow enemies.",
+      "cost": 350,
+      "icon": 294,
+      "tint": "#8ae0ff",
+      "base": {
+        "damage": 3.9,
+        "cooldown": 2.75,
+        "amount": 1,
+        "area": 1,
+        "duration": 1,
+        "speed": 1,
+        "pierce": 0,
+        "knockback": 0,
+        "radius": 30,
+        "life": 2,
+        "slow": 0.45,
+        "tick": 0.5,
+        "spread": 45
+      },
+      "evo_name": "Glacier",
+      "evo_desc": "Chilled enemies may freeze solid.",
+      "evo_mults": {
+        "damage": 1.5,
+        "area": 1.25,
+        "freezeChance": 0.2,
+        "freeze": 1
+      },
+      "perks": [
+        {
+          "id": "deepfreeze",
+          "name": "Deep Freeze",
+          "desc": "Enemies in the frost may freeze solid (12% a tick)"
+        },
+        {
+          "id": "brittle",
+          "name": "Brittle",
+          "desc": "Enemies in the frost take +25% damage from everything"
+        },
+        {
+          "id": "blizzard",
+          "name": "Blizzard",
+          "desc": "Rings 35% bigger and last 30% longer"
+        }
+      ],
+      "tier": "A",
+      "role": "Crowd Control",
+      "best_perk": "Brittle",
+      "why": "Reliable chill/freeze control that triggers Frostbite Rune, Shatter Core, and Thermal Shock combos.",
+      "icon_path": "/assets/dreamland-survivors/icons/w-frost_amulet.webp"
+    },
+    {
+      "id": "hammer",
+      "name": "Hammer",
+      "desc": "Slams the ground ahead; the crater keeps hurting.",
+      "cost": 400,
+      "icon": 292,
+      "tint": "#c8b090",
+      "base": {
+        "damage": 33,
+        "cooldown": 2.63,
+        "amount": 1,
+        "area": 1,
+        "duration": 1,
+        "speed": 1,
+        "pierce": 0,
+        "knockback": 200,
+        "reach": 30,
+        "radius": 26,
+        "zoneLife": 1.4,
+        "zoneDamage": 0.36,
+        "zoneTick": 0.5,
+        "swing": 0.13,
+        "aim": "facing"
+      },
+      "evo_name": "Earthshaker",
+      "evo_desc": "The slam stuns everything it hits.",
+      "evo_mults": {
+        "damage": 1.3,
+        "area": 1.2,
+        "stun": 0.6
+      },
+      "perks": [
+        {
+          "id": "aftershock",
+          "name": "Aftershock",
+          "desc": "The ground heaves again a moment later (60% damage)"
+        },
+        {
+          "id": "magma",
+          "name": "Magma Crater",
+          "desc": "The crater sets enemies burning"
+        },
+        {
+          "id": "wide",
+          "name": "Wide Swing",
+          "desc": "+30% slam size, +50% knockback"
+        }
+      ],
+      "tier": "B",
+      "role": "Heavy Stun",
+      "best_perk": "Magma Crater",
+      "why": "Huge 33 base slam and Earthshaker AoE stun, held back by its slow 2.63s base cooldown early on.",
+      "icon_path": "/assets/dreamland-survivors/icons/w-hammer.webp"
+    },
+    {
+      "id": "mines",
+      "name": "Mines",
+      "desc": "Drops mines behind you, and along every dash.",
+      "cost": 400,
+      "icon": 174,
+      "tint": "#ff8a6a",
+      "base": {
+        "damage": 33,
+        "cooldown": 2.13,
+        "amount": 1,
+        "area": 1,
+        "duration": 1,
+        "speed": 1,
+        "pierce": 0,
+        "knockback": 150,
+        "blast": 34,
+        "trigger": 12,
+        "arm": 0.35,
+        "life": 8,
+        "dropStep": 22,
+        "maxAlive": 14
+      },
+      "evo_name": "Cluster Mines",
+      "evo_desc": "A blast scatters three small mines that go off a moment later.",
+      "evo_mults": {
+        "damage": 1.25,
+        "cluster": 3,
+        "clusterDamage": 0.4
+      },
+      "perks": [
+        {
+          "id": "bigboom",
+          "name": "Big Boom",
+          "desc": "+35% blast size, +20% damage"
+        },
+        {
+          "id": "seeker",
+          "name": "Seeker Mines",
+          "desc": "Armed mines creep towards nearby enemies"
+        },
+        {
+          "id": "cryo",
+          "name": "Cryo Mines",
+          "desc": "Blasts freeze survivors for 1 s"
+        }
+      ],
+      "tier": "A",
+      "role": "Trap Burst",
+      "best_perk": "Seeker Mines",
+      "why": "High 33 base blast damage; Cluster Mines scatters 3 follow-up mines, especially strong with Bomber Area.",
+      "icon_path": "/assets/dreamland-survivors/icons/w-mines.webp"
+    },
+    {
+      "id": "wisps",
+      "name": "Wisps",
+      "desc": "Spirits hunt the nearest enemies, bite and come back.",
+      "cost": 300,
+      "icon": 130,
+      "tint": "#c0a8ff",
+      "base": {
+        "damage": 9.9,
+        "cooldown": 0.9,
+        "amount": 2,
+        "area": 1,
+        "duration": 1,
+        "speed": 1,
+        "pierce": 0,
+        "knockback": 40,
+        "flySpeed": 150,
+        "seek": 130,
+        "orbit": 20,
+        "biteR": 6
+      },
+      "evo_name": "Wraith Host",
+      "evo_desc": "Every bite jumps on to another enemy.",
+      "evo_mults": {
+        "damage": 1.3,
+        "speed": 1.25,
+        "chain": 1,
+        "chainDamage": 0.6,
+        "chainRange": 50
+      },
+      "perks": [
+        {
+          "id": "swarm",
+          "name": "Swarm",
+          "desc": "+2 wisps, but 20% less damage"
+        },
+        {
+          "id": "venom",
+          "name": "Venom Wisps",
+          "desc": "Bites poison for 3 s"
+        },
+        {
+          "id": "volatile",
+          "name": "Volatile",
+          "desc": "Bites burst around the target (50% damage)"
+        }
+      ],
+      "tier": "A",
+      "role": "Auto Seek",
+      "best_perk": "Venom Wisps",
+      "why": "Low 0.9s cooldown autonomous seekers (2 base); Wraith Host bounces bites onto extra enemies.",
+      "icon_path": "/assets/dreamland-survivors/icons/w-wisps.webp"
+    },
+    {
+      "id": "plague",
+      "name": "Plague Flask",
+      "desc": "Throws flasks that break into poison clouds.",
+      "cost": 300,
+      "icon": 157,
+      "tint": "#9aff6a",
+      "base": {
+        "damage": 7.6,
+        "cooldown": 2.4,
+        "amount": 1,
+        "area": 1,
+        "duration": 1,
+        "speed": 1,
+        "pierce": 0,
+        "knockback": 0,
+        "radius": 22,
+        "life": 1.9,
+        "poison": 2.5,
+        "range": 140,
+        "flight": 0.45,
+        "tick": 0.4
+      },
+      "evo_name": "Pandemic",
+      "evo_desc": "A poisoned enemy that dies passes the poison on.",
+      "evo_mults": {
+        "damage": 1.4,
+        "area": 1.25,
+        "spread": 3,
+        "spreadRange": 45
+      },
+      "perks": [
+        {
+          "id": "linger",
+          "name": "Lingering",
+          "desc": "Clouds and poison last 60% longer"
+        },
+        {
+          "id": "corrode",
+          "name": "Corrosive",
+          "desc": "Poisoned enemies take +20% damage from everything"
+        },
+        {
+          "id": "cluster",
+          "name": "Cluster Flask",
+          "desc": "Each flask breaks into 3 smaller clouds"
+        }
+      ],
+      "tier": "S",
+      "role": "DoT / Debuff",
+      "best_perk": "Corrosive",
+      "why": "Corrosive makes poisoned enemies take +20% damage from all weapons, and Pandemic spreads poison on death.",
+      "icon_path": "/assets/dreamland-survivors/icons/w-plague.webp"
+    },
+    {
+      "id": "sunbeam",
+      "name": "Sunbeam",
+      "desc": "A beam that follows enemies and burns down everything in its line.",
+      "cost": 350,
+      "icon": 74,
+      "tint": "#fff0a0",
+      "base": {
+        "damage": 5.5,
+        "cooldown": 2.6,
+        "amount": 1,
+        "area": 1,
+        "duration": 1,
+        "speed": 1,
+        "pierce": 0,
+        "knockback": 0,
+        "range": 150,
+        "width": 5,
+        "uptime": 1.4,
+        "tick": 0.12,
+        "turn": 3,
+        "spread": 0.5
+      },
+      "evo_name": "Solar Flare",
+      "evo_desc": "Everything the beam touches catches fire.",
+      "evo_mults": {
+        "damage": 1.3,
+        "area": 1.3,
+        "burn": 2,
+        "burnShare": 0.5
+      },
+      "perks": [
+        {
+          "id": "wide",
+          "name": "Wide Beam",
+          "desc": "The beam is 60% wider"
+        },
+        {
+          "id": "focus",
+          "name": "Long Focus",
+          "desc": "The beam stays on 60% longer"
+        },
+        {
+          "id": "sweep",
+          "name": "Sweep",
+          "desc": "The beam turns much faster and reaches 20% farther"
+        }
+      ],
+      "tier": "B",
+      "role": "Beam Burn",
+      "best_perk": "Wide Beam",
+      "why": "Continuous beam ticks that ignite everything once evolved into Solar Flare, but starts slower than Lightning.",
+      "icon_path": "/assets/dreamland-survivors/icons/w-sunbeam.webp"
+    }
+  ],
+  "generic_perks": [
+    {
+      "id": "honed",
+      "name": "Honed",
+      "desc": "+15% damage"
+    },
+    {
+      "id": "tempo",
+      "name": "Tempo",
+      "desc": "Attacks 15% faster"
+    },
+    {
+      "id": "reach",
+      "name": "Reach",
+      "desc": "+25% area"
+    },
+    {
+      "id": "twin",
+      "name": "Twin",
+      "desc": "+1 projectile / strike, but 10% less damage"
+    }
+  ],
+  "tomes": [
+    {
+      "id": "might",
+      "name": "Tome of Might",
+      "icon": 58,
+      "tint": "#ff6a5a",
+      "max_level": 25,
+      "weight": 1,
+      "fixed_values": false,
+      "common": "+6% Damage",
+      "rare": "+11% Damage",
+      "epic": "+18% Damage",
+      "legendary": "+28% Damage",
+      "icon_path": "/assets/dreamland-survivors/icons/t-might.webp"
+    },
+    {
+      "id": "haste",
+      "name": "Tome of Haste",
+      "icon": 266,
+      "tint": "#ffe066",
+      "max_level": 25,
+      "weight": 1,
+      "fixed_values": false,
+      "common": "+5% Attack speed",
+      "rare": "+9% Attack speed",
+      "epic": "+14% Attack speed",
+      "legendary": "+23% Attack speed",
+      "icon_path": "/assets/dreamland-survivors/icons/t-haste.webp"
+    },
+    {
+      "id": "quantity",
+      "name": "Tome of Plenty",
+      "icon": 126,
+      "tint": "#8affc1",
+      "max_level": 3,
+      "weight": 0.6,
+      "fixed_values": true,
+      "common": "+1 Projectiles",
+      "rare": "+1 Projectiles",
+      "epic": "+1 Projectiles",
+      "legendary": "+2 Projectiles",
+      "icon_path": "/assets/dreamland-survivors/icons/t-quantity.webp"
+    },
+    {
+      "id": "area",
+      "name": "Tome of Reach",
+      "icon": 135,
+      "tint": "#7cd4ff",
+      "max_level": 25,
+      "weight": 1,
+      "fixed_values": false,
+      "common": "+6% Area",
+      "rare": "+11% Area",
+      "epic": "+18% Area",
+      "legendary": "+28% Area",
+      "icon_path": "/assets/dreamland-survivors/icons/t-area.webp"
+    },
+    {
+      "id": "swift",
+      "name": "Tome of Wind",
+      "icon": 242,
+      "tint": "#9dff7a",
+      "max_level": 25,
+      "weight": 1,
+      "fixed_values": false,
+      "common": "+4% Move speed",
+      "rare": "+7% Move speed",
+      "epic": "+11% Move speed",
+      "legendary": "+18% Move speed",
+      "icon_path": "/assets/dreamland-survivors/icons/t-swift.webp"
+    },
+    {
+      "id": "vitality",
+      "name": "Tome of Vigor",
+      "icon": 249,
+      "tint": "#ff7aa8",
+      "max_level": 25,
+      "weight": 1,
+      "fixed_values": false,
+      "common": "+12 Max HP · +0.04/s Regen",
+      "rare": "+21 Max HP · +0.07/s Regen",
+      "epic": "+33 Max HP · +0.11/s Regen",
+      "legendary": "+53 Max HP · +0.18/s Regen",
+      "icon_path": "/assets/dreamland-survivors/icons/t-vitality.webp"
+    },
+    {
+      "id": "luck",
+      "name": "Tome of Fortune",
+      "icon": 236,
+      "tint": "#6affb4",
+      "max_level": 25,
+      "weight": 1,
+      "fixed_values": true,
+      "common": "+4 Luck",
+      "rare": "+5 Luck",
+      "epic": "+6 Luck",
+      "legendary": "+8 Luck",
+      "icon_path": "/assets/dreamland-survivors/icons/t-luck.webp"
+    },
+    {
+      "id": "growth",
+      "name": "Tome of Growth",
+      "icon": 253,
+      "tint": "#6ad0ff",
+      "max_level": 25,
+      "weight": 1,
+      "fixed_values": false,
+      "common": "+6% XP gain",
+      "rare": "+11% XP gain",
+      "epic": "+18% XP gain",
+      "legendary": "+28% XP gain",
+      "icon_path": "/assets/dreamland-survivors/icons/t-growth.webp"
+    },
+    {
+      "id": "magnet",
+      "name": "Tome of Pull",
+      "icon": 213,
+      "tint": "#ff9a4a",
+      "max_level": 25,
+      "weight": 1,
+      "fixed_values": false,
+      "common": "+16% Magnet",
+      "rare": "+28% Magnet",
+      "epic": "+44% Magnet",
+      "legendary": "+70% Magnet",
+      "icon_path": "/assets/dreamland-survivors/icons/t-magnet.webp"
+    },
+    {
+      "id": "precision",
+      "name": "Tome of Precision",
+      "icon": 116,
+      "tint": "#ffd23a",
+      "max_level": 25,
+      "weight": 1,
+      "fixed_values": false,
+      "common": "+3% Crit chance · +0.08x Crit damage",
+      "rare": "+6% Crit chance · +0.14x Crit damage",
+      "epic": "+9% Crit chance · +0.22x Crit damage",
+      "legendary": "+14% Crit chance · +0.35x Crit damage",
+      "icon_path": "/assets/dreamland-survivors/icons/t-precision.webp"
+    },
+    {
+      "id": "armor",
+      "name": "Tome of Iron",
+      "icon": 144,
+      "tint": "#b8c4d8",
+      "max_level": 25,
+      "weight": 1,
+      "fixed_values": true,
+      "common": "+1 Armor",
+      "rare": "+2 Armor",
+      "epic": "+3 Armor",
+      "legendary": "+5 Armor",
+      "icon_path": "/assets/dreamland-survivors/icons/t-armor.webp"
+    },
+    {
+      "id": "hourglass",
+      "name": "Tome of Time",
+      "icon": 252,
+      "tint": "#d0a8ff",
+      "max_level": 25,
+      "weight": 1,
+      "fixed_values": false,
+      "common": "+8% Duration · +6% Proj. speed",
+      "rare": "+14% Duration · +11% Proj. speed",
+      "epic": "+22% Duration · +18% Proj. speed",
+      "legendary": "+35% Duration · +28% Proj. speed",
+      "icon_path": "/assets/dreamland-survivors/icons/t-hourglass.webp"
+    }
+  ],
+  "shrine_blessings": [
+    {
+      "stat": "damage",
+      "icon": 58,
+      "common": "+10% Damage",
+      "rare": "+17% Damage",
+      "epic": "+26% Damage",
+      "legendary": "+42% Damage"
+    },
+    {
+      "stat": "attackSpeed",
+      "icon": 266,
+      "common": "+6% Attack speed",
+      "rare": "+11% Attack speed",
+      "epic": "+18% Attack speed",
+      "legendary": "+28% Attack speed"
+    },
+    {
+      "stat": "maxHp",
+      "icon": 249,
+      "common": "+16 Max HP",
+      "rare": "+28 Max HP",
+      "epic": "+44 Max HP",
+      "legendary": "+70 Max HP"
+    },
+    {
+      "stat": "moveSpeed",
+      "icon": 242,
+      "common": "+6% Move speed",
+      "rare": "+10% Move speed",
+      "epic": "+15% Move speed",
+      "legendary": "+25% Move speed"
+    },
+    {
+      "stat": "luck",
+      "icon": 236,
+      "common": "+10 Luck",
+      "rare": "+17 Luck",
+      "epic": "+26 Luck",
+      "legendary": "+42 Luck"
+    },
+    {
+      "stat": "area",
+      "icon": 135,
+      "common": "+8% Area",
+      "rare": "+14% Area",
+      "epic": "+22% Area",
+      "legendary": "+35% Area"
+    },
+    {
+      "stat": "critChance",
+      "icon": 116,
+      "common": "+4% Crit chance",
+      "rare": "+7% Crit chance",
+      "epic": "+11% Crit chance",
+      "legendary": "+18% Crit chance"
+    },
+    {
+      "stat": "critDamage",
+      "icon": 331,
+      "common": "+0.16x Crit damage",
+      "rare": "+0.28x Crit damage",
+      "epic": "+0.44x Crit damage",
+      "legendary": "+0.7x Crit damage"
+    },
+    {
+      "stat": "magnet",
+      "icon": 213,
+      "common": "+24% Magnet",
+      "rare": "+42% Magnet",
+      "epic": "+66% Magnet",
+      "legendary": "+106% Magnet"
+    },
+    {
+      "stat": "xpGain",
+      "icon": 253,
+      "common": "+10% XP gain",
+      "rare": "+17% XP gain",
+      "epic": "+26% XP gain",
+      "legendary": "+42% XP gain"
+    },
+    {
+      "stat": "regen",
+      "icon": 187,
+      "common": "+0.12/s Regen",
+      "rare": "+0.21/s Regen",
+      "epic": "+0.33/s Regen",
+      "legendary": "+0.53/s Regen"
+    },
+    {
+      "stat": "armor",
+      "icon": 144,
+      "common": "+1 Armor",
+      "rare": "+2 Armor",
+      "epic": "+3 Armor",
+      "legendary": "+4 Armor"
+    },
+    {
+      "stat": "amount",
+      "icon": 126,
+      "common": "+1 Projectiles",
+      "rare": "+1 Projectiles",
+      "epic": "+1 Projectiles",
+      "legendary": "+2 Projectiles"
+    }
+  ],
+  "items": [
+    {
+      "id": "whetstone",
+      "name": "Whetstone",
+      "rarity": "common",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 296,
+      "tint": "#d8e2f0",
+      "effect": "+10% Damage",
+      "stack2": null,
+      "category": "Offense / Scaling",
+      "icon_path": "/assets/dreamland-survivors/icons/it-whetstone.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "feather",
+      "name": "Feather",
+      "rarity": "common",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 168,
+      "tint": "#e8f4ff",
+      "effect": "-15% Dash cooldown",
+      "stack2": null,
+      "category": "Utility / Economy",
+      "icon_path": "/assets/dreamland-survivors/icons/it-feather.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "clover",
+      "name": "Clover",
+      "rarity": "common",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 171,
+      "tint": "#5aff7a",
+      "effect": "+10 Luck",
+      "stack2": null,
+      "category": "Utility / Economy",
+      "icon_path": "/assets/dreamland-survivors/icons/it-clover.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "oak_heart",
+      "name": "Oak Heart",
+      "rarity": "common",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 187,
+      "tint": "#ff6a8a",
+      "effect": "+20 Max HP · +0.15/s Regen",
+      "stack2": null,
+      "category": "Defense / Sustain",
+      "icon_path": "/assets/dreamland-survivors/icons/it-oak_heart.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "greed_coin",
+      "name": "Greedy Coin",
+      "rarity": "common",
+      "cost": 100,
+      "max_stack": null,
+      "icon": 267,
+      "tint": "#ffd23a",
+      "effect": "+30% Gold gain",
+      "stack2": null,
+      "category": "Utility / Economy",
+      "icon_path": "/assets/dreamland-survivors/icons/it-greed_coin.webp",
+      "unlock_type": "silver",
+      "unlock_text": "100 Silver"
+    },
+    {
+      "id": "vampire_fang",
+      "name": "Vampire Fang",
+      "rarity": "common",
+      "cost": 150,
+      "max_stack": null,
+      "icon": 297,
+      "tint": "#ff4a5a",
+      "effect": "2% chance to heal 4 HP on a kill",
+      "stack2": "4% chance to heal 4 HP on a kill",
+      "category": "Defense / Sustain",
+      "icon_path": "/assets/dreamland-survivors/icons/it-vampire_fang.webp",
+      "unlock_type": "silver",
+      "unlock_text": "150 Silver"
+    },
+    {
+      "id": "sprint_boots",
+      "name": "Sprint Boots",
+      "rarity": "common",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 241,
+      "tint": "#9dff7a",
+      "effect": "+8% Move speed",
+      "stack2": null,
+      "category": "Utility / Economy",
+      "icon_path": "/assets/dreamland-survivors/icons/it-sprint_boots.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "thunder_charm",
+      "name": "Thunder Charm",
+      "rarity": "rare",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 259,
+      "tint": "#fff27a",
+      "effect": "Every 10th hit calls lightning (18 dmg)",
+      "stack2": "Every 10th hit calls lightning (36 dmg)",
+      "category": "Elemental / Proc",
+      "icon_path": "/assets/dreamland-survivors/icons/it-thunder_charm.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "ember_boots",
+      "name": "Ember Boots",
+      "rarity": "rare",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 298,
+      "tint": "#ff7a3a",
+      "effect": "Dashing leaves a trail of fire (14 dmg/s)",
+      "stack2": "Dashing leaves a trail of fire (24 dmg/s)",
+      "category": "Elemental / Proc",
+      "icon_path": "/assets/dreamland-survivors/icons/it-ember_boots.webp",
+      "unlock_type": "achievement",
+      "unlock_text": "Achievement: Dash 300 times (+60 Silver)"
+    },
+    {
+      "id": "split_shot",
+      "name": "Split Shot",
+      "rarity": "rare",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 299,
+      "tint": "#8affc1",
+      "effect": "+1 Projectiles · -10% Damage",
+      "stack2": null,
+      "category": "Offense / Scaling",
+      "icon_path": "/assets/dreamland-survivors/icons/it-split_shot.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "frost_shard",
+      "name": "Frost Shard",
+      "rarity": "rare",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 234,
+      "tint": "#9fe8ff",
+      "effect": "8% chance for a hit to freeze the enemy",
+      "stack2": "12% chance for a hit to freeze the enemy",
+      "category": "Elemental / Proc",
+      "icon_path": "/assets/dreamland-survivors/icons/it-frost_shard.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "spiked_armor",
+      "name": "Spiked Armor",
+      "rarity": "rare",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 300,
+      "tint": "#c8d0e0",
+      "effect": "Enemies touching you lose 10% of their max HP (elites and bosses less) · +1 Armor",
+      "stack2": "Enemies touching you lose 16% of their max HP (elites and bosses less) · +2 Armor",
+      "category": "Offense / Scaling",
+      "icon_path": "/assets/dreamland-survivors/icons/it-spiked_armor.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "hunters_mark",
+      "name": "Hunter's Mark",
+      "rarity": "rare",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 131,
+      "tint": "#ff5a3a",
+      "effect": "+30% damage to elites and bosses",
+      "stack2": "+60% damage to elites and bosses",
+      "category": "Offense / Scaling",
+      "icon_path": "/assets/dreamland-survivors/icons/it-hunters_mark.webp",
+      "unlock_type": "achievement",
+      "unlock_text": "Achievement: Defeat 10 elites (+60 Silver)"
+    },
+    {
+      "id": "bomb_bag",
+      "name": "Bomb Bag",
+      "rarity": "rare",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 301,
+      "tint": "#ff9a4a",
+      "effect": "5% chance enemies explode on death",
+      "stack2": "8% chance enemies explode on death",
+      "category": "Utility / Economy",
+      "icon_path": "/assets/dreamland-survivors/icons/it-bomb_bag.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "volatile_crits",
+      "name": "Volatile Crits",
+      "rarity": "epic",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 133,
+      "tint": "#ffb03a",
+      "effect": "Crits explode for 45% of the hit",
+      "stack2": "Crits explode for 70% of the hit",
+      "category": "Offense / Scaling",
+      "icon_path": "/assets/dreamland-survivors/icons/it-volatile_crits.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "echo_stone",
+      "name": "Echo Stone",
+      "rarity": "epic",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 237,
+      "tint": "#c07aff",
+      "effect": "12% chance a weapon fires twice",
+      "stack2": "20% chance a weapon fires twice",
+      "category": "Elemental / Proc",
+      "icon_path": "/assets/dreamland-survivors/icons/it-echo_stone.webp",
+      "unlock_type": "achievement",
+      "unlock_text": "Achievement: Open 10 chests (+60 Silver)"
+    },
+    {
+      "id": "glass_cannon",
+      "name": "Glass Cannon",
+      "rarity": "epic",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 155,
+      "tint": "#9ff0ff",
+      "effect": "+35% Damage · -25% Max HP",
+      "stack2": null,
+      "category": "Offense / Scaling",
+      "icon_path": "/assets/dreamland-survivors/icons/it-glass_cannon.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "dash_nova",
+      "name": "Dash Nova",
+      "rarity": "epic",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 139,
+      "tint": "#7ce8ff",
+      "effect": "Dashing releases a shockwave (28 dmg)",
+      "stack2": "Dashing releases a shockwave (50 dmg)",
+      "category": "Elemental / Proc",
+      "icon_path": "/assets/dreamland-survivors/icons/it-dash_nova.webp",
+      "unlock_type": "achievement",
+      "unlock_text": "Achievement: Clear a boss as Bomber (+150 Silver)"
+    },
+    {
+      "id": "momentum_engine",
+      "name": "Momentum Engine",
+      "rarity": "epic",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 302,
+      "tint": "#6affd0",
+      "effect": "+15% max momentum; momentum also boosts damage",
+      "stack2": "+30% max momentum; momentum also boosts damage",
+      "category": "Offense / Scaling",
+      "icon_path": "/assets/dreamland-survivors/icons/it-momentum_engine.webp",
+      "unlock_type": "achievement",
+      "unlock_text": "Achievement: Clear a boss as Rogue (+150 Silver)"
+    },
+    {
+      "id": "crit_lens",
+      "name": "Crit Lens",
+      "rarity": "epic",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 239,
+      "tint": "#ffe066",
+      "effect": "+10% Crit chance · +0.5x Crit damage",
+      "stack2": null,
+      "category": "Offense / Scaling",
+      "icon_path": "/assets/dreamland-survivors/icons/it-crit_lens.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "berserker_mask",
+      "name": "Berserker Mask",
+      "rarity": "legendary",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 303,
+      "tint": "#ff3a3a",
+      "effect": "Up to +70% damage as your HP drops · +10% Attack speed",
+      "stack2": "Up to +120% damage as your HP drops · +20% Attack speed",
+      "category": "Offense / Scaling",
+      "icon_path": "/assets/dreamland-survivors/icons/it-berserker_mask.webp",
+      "unlock_type": "achievement",
+      "unlock_text": "Achievement: Clear a boss as Knight (+150 Silver)"
+    },
+    {
+      "id": "phoenix_feather",
+      "name": "Phoenix Feather",
+      "rarity": "legendary",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 304,
+      "tint": "#ff8a2a",
+      "effect": "Revive once with 60% HP",
+      "stack2": null,
+      "category": "Defense / Sustain",
+      "icon_path": "/assets/dreamland-survivors/icons/it-phoenix_feather.webp",
+      "unlock_type": "achievement",
+      "unlock_text": "Achievement: Defeat your first boss (+200 Silver)"
+    },
+    {
+      "id": "midas_idol",
+      "name": "Midas Idol",
+      "rarity": "legendary",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 305,
+      "tint": "#ffd23a",
+      "effect": "Every 30 gold collected: +1% damage",
+      "stack2": "Every 30 gold collected: +2% damage",
+      "category": "Offense / Scaling",
+      "icon_path": "/assets/dreamland-survivors/icons/it-midas_idol.webp",
+      "unlock_type": "achievement",
+      "unlock_text": "Achievement: Collect 300 Gold in one run (+100 Silver)"
+    },
+    {
+      "id": "iron_ring",
+      "name": "Iron Ring",
+      "rarity": "common",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 208,
+      "tint": "#b8c4d8",
+      "effect": "+1 Armor · +10 Max HP",
+      "stack2": null,
+      "category": "Defense / Sustain",
+      "icon_path": "/assets/dreamland-survivors/icons/it-iron_ring.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "war_horn",
+      "name": "War Horn",
+      "rarity": "common",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 224,
+      "tint": "#ffe066",
+      "effect": "+8% Attack speed",
+      "stack2": null,
+      "category": "Offense / Scaling",
+      "icon_path": "/assets/dreamland-survivors/icons/it-war_horn.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "blast_powder",
+      "name": "Blast Powder",
+      "rarity": "common",
+      "cost": 120,
+      "max_stack": null,
+      "icon": 186,
+      "tint": "#ff9a4a",
+      "effect": "+10% Area",
+      "stack2": null,
+      "category": "Utility / Economy",
+      "icon_path": "/assets/dreamland-survivors/icons/it-blast_powder.webp",
+      "unlock_type": "silver",
+      "unlock_text": "120 Silver"
+    },
+    {
+      "id": "venom_vial",
+      "name": "Venom Vial",
+      "rarity": "rare",
+      "cost": 220,
+      "max_stack": null,
+      "icon": 152,
+      "tint": "#8aff5a",
+      "effect": "20% chance a hit poisons for 30% of it per second (3 s)",
+      "stack2": "30% chance a hit poisons for 30% of it per second (3 s)",
+      "category": "Elemental / Proc",
+      "icon_path": "/assets/dreamland-survivors/icons/it-venom_vial.webp",
+      "unlock_type": "silver",
+      "unlock_text": "220 Silver"
+    },
+    {
+      "id": "second_wind",
+      "name": "Second Wind",
+      "rarity": "rare",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 153,
+      "tint": "#ff8ab4",
+      "effect": "Below 30% HP: heal 35 HP and a moment of safety (every 60 s)",
+      "stack2": "Below 30% HP: heal 55 HP and a moment of safety (every 60 s)",
+      "category": "Defense / Sustain",
+      "icon_path": "/assets/dreamland-survivors/icons/it-second_wind.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "guardian_star",
+      "name": "Guardian Star",
+      "rarity": "rare",
+      "cost": 250,
+      "max_stack": null,
+      "icon": 132,
+      "tint": "#fff0a0",
+      "effect": "1 star(s) circle you, 12 dmg each hit",
+      "stack2": "2 star(s) circle you, 16 dmg each hit",
+      "category": "Utility / Economy",
+      "icon_path": "/assets/dreamland-survivors/icons/it-guardian_star.webp",
+      "unlock_type": "silver",
+      "unlock_text": "250 Silver"
+    },
+    {
+      "id": "scholar_monocle",
+      "name": "Scholar Monocle",
+      "rarity": "rare",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 251,
+      "tint": "#6ad0ff",
+      "effect": "+20% XP gain · +10% Magnet",
+      "stack2": null,
+      "category": "Utility / Economy",
+      "icon_path": "/assets/dreamland-survivors/icons/it-scholar_monocle.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "chain_reaction",
+      "name": "Chain Reaction",
+      "rarity": "epic",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 79,
+      "tint": "#fff27a",
+      "effect": "15% chance a kill arcs lightning through 3 enemies (30 dmg)",
+      "stack2": "25% chance a kill arcs lightning through 3 enemies (30 dmg)",
+      "category": "Elemental / Proc",
+      "icon_path": "/assets/dreamland-survivors/icons/it-chain_reaction.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "black_hole",
+      "name": "Black Hole",
+      "rarity": "epic",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 309,
+      "tint": "#b450ff",
+      "effect": "Every 7 s a vortex pulls enemies in (25 dmg/s)",
+      "stack2": "Every 7 s a vortex pulls enemies in (40 dmg/s)",
+      "category": "Utility / Economy",
+      "icon_path": "/assets/dreamland-survivors/icons/it-black_hole.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "overclock",
+      "name": "Overclock",
+      "rarity": "epic",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 310,
+      "tint": "#ff6a5a",
+      "effect": "+25% Attack speed · -10% Move speed",
+      "stack2": null,
+      "category": "Offense / Scaling",
+      "icon_path": "/assets/dreamland-survivors/icons/it-overclock.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "blood_pact",
+      "name": "Blood Pact",
+      "rarity": "epic",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 178,
+      "tint": "#ff3a5a",
+      "effect": "Crits heal 1 HP (max 6 HP/s) · +5% Crit chance",
+      "stack2": "Crits heal 2 HP (max 6 HP/s) · +10% Crit chance",
+      "category": "Offense / Scaling",
+      "icon_path": "/assets/dreamland-survivors/icons/it-blood_pact.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "titan_heart",
+      "name": "Titan Heart",
+      "rarity": "legendary",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 308,
+      "tint": "#ff6a8a",
+      "effect": "Enemies touching you take 5% of your max HP · +100 Max HP · +1.0/s Regen · +3 Armor",
+      "stack2": "Enemies touching you take 10% of your max HP · +200 Max HP · +2.0/s Regen · +6 Armor",
+      "category": "Defense / Sustain",
+      "icon_path": "/assets/dreamland-survivors/icons/it-titan_heart.webp",
+      "unlock_type": "achievement",
+      "unlock_text": "Achievement: Clear a boss as Guardian (+150 Silver)"
+    },
+    {
+      "id": "storm_crown",
+      "name": "Storm Crown",
+      "rarity": "legendary",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 307,
+      "tint": "#fff27a",
+      "effect": "Every 1.2 s lightning strikes 3 enemies on screen (60 dmg)",
+      "stack2": "Every 1.2 s lightning strikes 3 enemies on screen (100 dmg)",
+      "category": "Elemental / Proc",
+      "icon_path": "/assets/dreamland-survivors/icons/it-storm_crown.webp",
+      "unlock_type": "achievement",
+      "unlock_text": "Achievement: Clear a boss as Mage (+150 Silver)"
+    },
+    {
+      "id": "chrono_shard",
+      "name": "Chrono Shard",
+      "rarity": "legendary",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 235,
+      "tint": "#9ad8ff",
+      "effect": "Every 20 s time stops for enemies on screen (2 s) · +40% Attack speed",
+      "stack2": "Every 20 s time stops for enemies on screen (3 s) · +80% Attack speed",
+      "category": "Offense / Scaling",
+      "icon_path": "/assets/dreamland-survivors/icons/it-chrono_shard.webp",
+      "unlock_type": "achievement",
+      "unlock_text": "Achievement: Clear a boss as Monk (+150 Silver)"
+    },
+    {
+      "id": "hydra_tooth",
+      "name": "Hydra Tooth",
+      "rarity": "legendary",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 306,
+      "tint": "#6affb4",
+      "effect": "+2 Projectiles",
+      "stack2": null,
+      "category": "Offense / Scaling",
+      "icon_path": "/assets/dreamland-survivors/icons/it-hydra_tooth.webp",
+      "unlock_type": "achievement",
+      "unlock_text": "Achievement: Clear a boss as Ranger (+150 Silver)"
+    },
+    {
+      "id": "dragon_soul",
+      "name": "Dragon Soul",
+      "rarity": "legendary",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 183,
+      "tint": "#ff7a2a",
+      "effect": "25% chance a kill bursts into flames (60 dmg, sets enemies on fire)",
+      "stack2": "40% chance a kill bursts into flames (60 dmg, sets enemies on fire)",
+      "category": "Elemental / Proc",
+      "icon_path": "/assets/dreamland-survivors/icons/it-dragon_soul.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "grand_magnet",
+      "name": "Grand Magnet",
+      "rarity": "legendary",
+      "cost": 0,
+      "max_stack": 5,
+      "icon": 312,
+      "tint": "#ffd23a",
+      "effect": "Every 50 s all XP and gold on the map flies to you",
+      "stack2": "Every 40 s all XP and gold on the map flies to you",
+      "category": "Utility / Economy",
+      "icon_path": "/assets/dreamland-survivors/icons/it-grand_magnet.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "masters_codex",
+      "name": "Master Codex",
+      "rarity": "legendary",
+      "cost": 0,
+      "max_stack": 1,
+      "icon": 250,
+      "tint": "#d0a8ff",
+      "effect": "Weapon upgrades carry +1 extra stat line",
+      "stack2": null,
+      "category": "Utility / Economy",
+      "icon_path": "/assets/dreamland-survivors/icons/it-masters_codex.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "keen_edge",
+      "name": "Keen Edge",
+      "rarity": "rare",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 332,
+      "tint": "#ffc04a",
+      "effect": "+0.35x Crit damage",
+      "stack2": null,
+      "category": "Offense / Scaling",
+      "icon_path": "/assets/dreamland-survivors/icons/it-keen_edge.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "executioner",
+      "name": "Executioner's Axe",
+      "rarity": "legendary",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 333,
+      "tint": "#ff4a3a",
+      "effect": "+1x Crit damage · +10% Crit chance",
+      "stack2": null,
+      "category": "Offense / Scaling",
+      "icon_path": "/assets/dreamland-survivors/icons/it-executioner.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "frostbite_rune",
+      "name": "Frostbite Rune",
+      "rarity": "rare",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 232,
+      "tint": "#9fe8ff",
+      "effect": "Frozen and slowed enemies take +30% damage",
+      "stack2": "Frozen and slowed enemies take +50% damage",
+      "category": "Elemental / Proc",
+      "icon_path": "/assets/dreamland-survivors/icons/it-frostbite_rune.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "kindling",
+      "name": "Kindling",
+      "rarity": "rare",
+      "cost": 150,
+      "max_stack": null,
+      "icon": 188,
+      "tint": "#ff8a3a",
+      "effect": "Burning enemies take +25% damage",
+      "stack2": "Burning enemies take +40% damage",
+      "category": "Elemental / Proc",
+      "icon_path": "/assets/dreamland-survivors/icons/it-kindling.webp",
+      "unlock_type": "silver",
+      "unlock_text": "150 Silver"
+    },
+    {
+      "id": "wildfire_brand",
+      "name": "Wildfire Brand",
+      "rarity": "rare",
+      "cost": 200,
+      "max_stack": null,
+      "icon": 175,
+      "tint": "#ff6a2a",
+      "effect": "A burning enemy that dies sets 2 others nearby on fire",
+      "stack2": "A burning enemy that dies sets 3 others nearby on fire",
+      "category": "Elemental / Proc",
+      "icon_path": "/assets/dreamland-survivors/icons/it-wildfire_brand.webp",
+      "unlock_type": "silver",
+      "unlock_text": "200 Silver"
+    },
+    {
+      "id": "toxic_bloom",
+      "name": "Toxic Bloom",
+      "rarity": "epic",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 169,
+      "tint": "#8aff5a",
+      "effect": "A poisoned enemy that dies leaves a poison cloud for 2.5 s",
+      "stack2": null,
+      "category": "Elemental / Proc",
+      "icon_path": "/assets/dreamland-survivors/icons/it-toxic_bloom.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "shatter_core",
+      "name": "Shatter Core",
+      "rarity": "epic",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 238,
+      "tint": "#bff0ff",
+      "effect": "A frozen enemy that dies shatters: 20 damage around it, and the rest freezes",
+      "stack2": "A frozen enemy that dies shatters: 35 damage around it, and the rest freezes",
+      "category": "Elemental / Proc",
+      "icon_path": "/assets/dreamland-survivors/icons/it-shatter_core.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "thermal_shock",
+      "name": "Thermal Shock",
+      "rarity": "epic",
+      "cost": 300,
+      "max_stack": null,
+      "icon": 140,
+      "tint": "#d0a0ff",
+      "effect": "Hitting a burning enemy that is also frozen or slowed sets off a blast for 40 damage (once per enemy every 3 s)",
+      "stack2": "Hitting a burning enemy that is also frozen or slowed sets off a blast for 65 damage (once per enemy every 3 s)",
+      "category": "Elemental / Proc",
+      "icon_path": "/assets/dreamland-survivors/icons/it-thermal_shock.webp",
+      "unlock_type": "silver",
+      "unlock_text": "300 Silver"
+    },
+    {
+      "id": "mastery_sigil",
+      "name": "Mastery Sigil",
+      "rarity": "epic",
+      "cost": 0,
+      "max_stack": null,
+      "icon": 141,
+      "tint": "#ffd23a",
+      "effect": "+4% damage for every weapon perk (now +0%)",
+      "stack2": "+7% damage for every weapon perk (now +0%)",
+      "category": "Offense / Scaling",
+      "icon_path": "/assets/dreamland-survivors/icons/it-mastery_sigil.webp",
+      "unlock_type": "free",
+      "unlock_text": "Default Pool"
+    },
+    {
+      "id": "elemental_prism",
+      "name": "Elemental Prism",
+      "rarity": "legendary",
+      "cost": 500,
+      "max_stack": 3,
+      "icon": 272,
+      "tint": "#ffb8f0",
+      "effect": "Every 4th hit burns, poisons or chills at random",
+      "stack2": "Every 3th hit burns, poisons or chills at random",
+      "category": "Elemental / Proc",
+      "icon_path": "/assets/dreamland-survivors/icons/it-elemental_prism.webp",
+      "unlock_type": "silver",
+      "unlock_text": "500 Silver"
+    }
+  ],
+  "meta_upgrades": [
+    {
+      "id": "might",
+      "name": "Might",
+      "icon": 58,
+      "tint": "#ff6a5a",
+      "max_level": 5,
+      "costs": [
+        60,
+        120,
+        200,
+        320,
+        480
+      ],
+      "total_cost": 1180,
+      "per_level": "+5% Damage",
+      "icon_path": "/assets/dreamland-survivors/icons/up-might.webp",
+      "priority": 3,
+      "tier": "S",
+      "note": "+5% Damage/lv (max +25%) applies across every weapon and speeds up early Crimson Demon kills."
+    },
+    {
+      "id": "vitality",
+      "name": "Vitality",
+      "icon": 249,
+      "tint": "#ff7aa8",
+      "max_level": 5,
+      "costs": [
+        50,
+        100,
+        170,
+        260,
+        380
+      ],
+      "total_cost": 960,
+      "per_level": "+10 Max HP",
+      "icon_path": "/assets/dreamland-survivors/icons/up-vitality.webp",
+      "priority": 10,
+      "tier": "B",
+      "note": "+10 Max HP/lv (max +50) cushions early hits before Aura Sanctuary or Vampire Fang sustain kicks in."
+    },
+    {
+      "id": "recovery",
+      "name": "Recovery",
+      "icon": 187,
+      "tint": "#ff9ab4",
+      "max_level": 3,
+      "costs": [
+        80,
+        160,
+        280
+      ],
+      "total_cost": 520,
+      "per_level": "+0.1/s Regen",
+      "icon_path": "/assets/dreamland-survivors/icons/up-recovery.webp",
+      "priority": 14,
+      "tier": "B",
+      "note": "+0.1/s Regen/lv (max +0.3/s) is useful early but outscaled by Sanctuary and Vampire Fang later."
+    },
+    {
+      "id": "armor",
+      "name": "Armor",
+      "icon": 144,
+      "tint": "#b8c4d8",
+      "max_level": 3,
+      "costs": [
+        120,
+        240,
+        400
+      ],
+      "total_cost": 760,
+      "per_level": "+1 Armor",
+      "icon_path": "/assets/dreamland-survivors/icons/up-armor.webp",
+      "priority": 9,
+      "tier": "A",
+      "note": "+1 Armor/lv (max +3) gives an immediate ~18% damage reduction at Lv.3 via 0.90*A/(A+12)."
+    },
+    {
+      "id": "swiftness",
+      "name": "Swiftness",
+      "icon": 313,
+      "tint": "#9dff7a",
+      "max_level": 3,
+      "costs": [
+        70,
+        150,
+        260
+      ],
+      "total_cost": 480,
+      "per_level": "+4% Move speed",
+      "icon_path": "/assets/dreamland-survivors/icons/up-swiftness.webp",
+      "priority": 13,
+      "tier": "B",
+      "note": "+4% Move Speed/lv helps circle herds and outrun Void Lord's 44 speed and 340px charge."
+    },
+    {
+      "id": "greed",
+      "name": "Greed",
+      "icon": 314,
+      "tint": "#ffd23a",
+      "max_level": 5,
+      "costs": [
+        40,
+        90,
+        150,
+        230,
+        330
+      ],
+      "total_cost": 840,
+      "per_level": "+10% Gold gain",
+      "icon_path": "/assets/dreamland-survivors/icons/up-greed.webp",
+      "priority": 1,
+      "tier": "S",
+      "note": "Cheapest economy boost (40 Silver start, +10% Gold/lv); funds more chests per run and feeds the 5% Gold-to-Silver payout."
+    },
+    {
+      "id": "growth",
+      "name": "Growth",
+      "icon": 315,
+      "tint": "#6ad0ff",
+      "max_level": 5,
+      "costs": [
+        60,
+        120,
+        200,
+        300,
+        420
+      ],
+      "total_cost": 1100,
+      "per_level": "+6% XP gain",
+      "icon_path": "/assets/dreamland-survivors/icons/up-growth.webp",
+      "priority": 2,
+      "tier": "S",
+      "note": "+6% XP Gain/lv (max +30%) accelerates weapon levels toward Lv.5/10/15/20 perks and Lv.25 evolutions."
+    },
+    {
+      "id": "magnet",
+      "name": "Magnet",
+      "icon": 213,
+      "tint": "#ff9a4a",
+      "max_level": 3,
+      "costs": [
+        50,
+        110,
+        190
+      ],
+      "total_cost": 350,
+      "per_level": "+15% Magnet",
+      "icon_path": "/assets/dreamland-survivors/icons/up-magnet.webp",
+      "priority": 12,
+      "tier": "B",
+      "note": "Cheap quality-of-life pickup radius (350 Silver total) so XP gems stay safely pulled in while kiting."
+    },
+    {
+      "id": "luck",
+      "name": "Luck",
+      "icon": 236,
+      "tint": "#6affb4",
+      "max_level": 5,
+      "costs": [
+        70,
+        140,
+        230,
+        340,
+        480
+      ],
+      "total_cost": 1260,
+      "per_level": "+5 Luck",
+      "icon_path": "/assets/dreamland-survivors/icons/up-luck.webp",
+      "priority": 4,
+      "tier": "S",
+      "note": "+5 Luck/lv (max +25) immediately boosts Rare/Epic/Legendary offer odds from level 2 onward."
+    },
+    {
+      "id": "crit",
+      "name": "Deadly Strikes",
+      "icon": 330,
+      "tint": "#ffb03a",
+      "max_level": 5,
+      "costs": [
+        80,
+        160,
+        260,
+        380,
+        520
+      ],
+      "total_cost": 1400,
+      "per_level": "+0.1x Crit damage",
+      "icon_path": "/assets/dreamland-survivors/icons/up-crit.webp",
+      "priority": 7,
+      "tier": "A",
+      "note": "+0.1x Crit Damage/lv (max +0.5x) scales exponentially once Ranger, Precision, or Executioner's Axe come online."
+    },
+    {
+      "id": "dash",
+      "name": "Dash",
+      "icon": 316,
+      "tint": "#e8f4ff",
+      "max_level": 3,
+      "costs": [
+        90,
+        180,
+        300
+      ],
+      "total_cost": 570,
+      "per_level": "-7% Dash cooldown",
+      "icon_path": "/assets/dreamland-survivors/icons/up-dash.webp",
+      "priority": 11,
+      "tier": "B",
+      "note": "-7% Dash Cooldown/lv gives more frequent 0.32s i-frame dodges against Boss charges."
+    },
+    {
+      "id": "altars",
+      "name": "Devotion",
+      "icon": 264,
+      "tint": "#7ce8ff",
+      "max_level": 3,
+      "costs": [
+        120,
+        240,
+        400
+      ],
+      "total_cost": 760,
+      "per_level": "+2 Dream Altars per map",
+      "icon_path": "/assets/dreamland-survivors/icons/up-altars.webp",
+      "priority": 8,
+      "tier": "A",
+      "note": "Devotion adds +2 Dream Altars per map per level (9 base up to 15 max); each altar grants a +25 Luck blessing."
+    },
+    {
+      "id": "reroll",
+      "name": "Reroll",
+      "icon": 239,
+      "tint": "#8affc1",
+      "max_level": 3,
+      "costs": [
+        100,
+        220,
+        380
+      ],
+      "total_cost": 700,
+      "per_level": "+1 Reroll per run",
+      "icon_path": "/assets/dreamland-survivors/icons/up-reroll.webp",
+      "priority": 5,
+      "tier": "A",
+      "note": "Adds up to +3 Rerolls per run to fix bad 3-card level-up hands and lock key weapons/tomes."
+    },
+    {
+      "id": "banish",
+      "name": "Banish",
+      "icon": 317,
+      "tint": "#ff8a8a",
+      "max_level": 3,
+      "costs": [
+        100,
+        220,
+        380
+      ],
+      "total_cost": 700,
+      "per_level": "+1 Banish per run",
+      "icon_path": "/assets/dreamland-survivors/icons/up-banish.webp",
+      "priority": 6,
+      "tier": "A",
+      "note": "Adds up to +3 Banishes per run to strip unwanted weapons/tomes from the level-up pool permanently."
+    }
+  ],
+  "maps": [
+    {
+      "stage": 1,
+      "id": "plains",
+      "name": "Dreamland Plains",
+      "next": "winter",
+      "color": "#9dff8a",
+      "background": "#1b3d2c",
+      "boss_id": "BOSS",
+      "boss_name": "Crimson Demon",
+      "boss_sprite": "boss_demon",
+      "boss_base_hp": 34000,
+      "boss_scale": 1,
+      "boss_effective_hp": 34000,
+      "boss_damage": 30,
+      "boss_speed": 36,
+      "boss_xp": 500,
+      "boss_phases": [
+        0.66,
+        0.33
+      ],
+      "boss_attack_gap": [
+        2.3,
+        1.8,
+        1.25
+      ],
+      "boss_slam": {
+        "telegraph": 0.95,
+        "radius": 50,
+        "damage": 36,
+        "jump": 0.38
+      },
+      "boss_burst": {
+        "telegraph": 0.75,
+        "count": 16,
+        "speed": 92,
+        "damage": 21,
+        "rings": [
+          1,
+          1,
+          2
+        ]
+      },
+      "boss_charge": {
+        "telegraph": 0.85,
+        "length": 290,
+        "width": 30,
+        "speed": 520,
+        "damage": 38
+      },
+      "boss_summon": {
+        "count": 6,
+        "type": "imp"
+      },
+      "boss_chest_drops": 1,
+      "boss_gold_burst": 80,
+      "boss_icon": "/assets/dreamland-survivors/icons/boss-plains.webp"
+    },
+    {
+      "stage": 2,
+      "id": "winter",
+      "name": "Frostlands",
+      "next": "crypt",
+      "color": "#9fe4ff",
+      "background": "#23344a",
+      "boss_id": "BOSS_FROST",
+      "boss_name": "Frost Titan",
+      "boss_sprite": "boss_frost",
+      "boss_base_hp": 34000,
+      "boss_scale": 8.196,
+      "boss_effective_hp": 278664,
+      "boss_damage": 32,
+      "boss_speed": 40,
+      "boss_xp": 1500,
+      "boss_phases": [
+        0.66,
+        0.33
+      ],
+      "boss_attack_gap": [
+        2,
+        1.6,
+        1.1
+      ],
+      "boss_slam": {
+        "telegraph": 0.95,
+        "radius": 58,
+        "damage": 40,
+        "jump": 0.38
+      },
+      "boss_burst": {
+        "telegraph": 0.75,
+        "count": 20,
+        "speed": 100,
+        "damage": 23,
+        "rings": [
+          1,
+          2,
+          2
+        ]
+      },
+      "boss_charge": {
+        "telegraph": 0.85,
+        "length": 290,
+        "width": 30,
+        "speed": 520,
+        "damage": 42
+      },
+      "boss_summon": {
+        "count": 7,
+        "type": "imp_ice"
+      },
+      "boss_chest_drops": 2,
+      "boss_gold_burst": 150,
+      "boss_icon": "/assets/dreamland-survivors/icons/boss-winter.webp"
+    },
+    {
+      "stage": 3,
+      "id": "crypt",
+      "name": "Forgotten Crypt",
+      "next": null,
+      "color": "#c89aff",
+      "background": "#0d0f18",
+      "boss_id": "BOSS_VOID",
+      "boss_name": "Void Lord",
+      "boss_sprite": "boss_void",
+      "boss_base_hp": 34000,
+      "boss_scale": 90.38,
+      "boss_effective_hp": 3072920,
+      "boss_damage": 34,
+      "boss_speed": 44,
+      "boss_xp": 4000,
+      "boss_phases": [
+        0.66,
+        0.33
+      ],
+      "boss_attack_gap": [
+        1.8,
+        1.4,
+        0.95
+      ],
+      "boss_slam": {
+        "telegraph": 0.95,
+        "radius": 62,
+        "damage": 45,
+        "jump": 0.38
+      },
+      "boss_burst": {
+        "telegraph": 0.75,
+        "count": 24,
+        "speed": 108,
+        "damage": 25,
+        "rings": [
+          1,
+          2,
+          3
+        ]
+      },
+      "boss_charge": {
+        "telegraph": 0.85,
+        "length": 340,
+        "width": 30,
+        "speed": 520,
+        "damage": 47
+      },
+      "boss_summon": {
+        "count": 6,
+        "type": "fiend"
+      },
+      "boss_chest_drops": 3,
+      "boss_gold_burst": 250,
+      "boss_icon": "/assets/dreamland-survivors/icons/boss-crypt.webp"
+    }
+  ],
+  "builds": [
+    {
+      "id": "starter-plains-clear",
+      "name": "Zero-Unlock Dreamland Plains Clear",
+      "goal": "First 10:00 Crimson Demon Kill (0 Silver Needed)",
+      "hero": "knight",
+      "weapons": [
+        "sword",
+        "orbit",
+        "aura",
+        "bow"
+      ],
+      "tomes": [
+        "might",
+        "haste",
+        "quantity",
+        "vitality"
+      ],
+      "priority_items": [
+        "whetstone",
+        "split_shot",
+        "oak_heart",
+        "vampire_fang"
+      ],
+      "summary": "Uses only the 2 free heroes and 5 free starter weapons. Sword + Bow melt Crimson Demon (34,000 HP) while Orbit axes and Aura keep imps off your back.",
+      "phases": [
+        "00:00–03:30: Grab Orbit axes or Aura as your second slot for 360-degree safety, then lock Tome of Might and Tome of Haste early.",
+        "03:30–07:30: Charge nearby Dream Altars (4s stand, +25 Luck bonus) and pick Tome of Plenty whenever it appears (max Lv.3).",
+        "07:30–10:00: Push Sword or Bow toward Lv.25 evolution before Crimson Demon arrives; save Dash (0.32s i-frames) for its 520 px/s charge."
+      ]
+    },
+    {
+      "id": "mage-tempest-snowball",
+      "name": "Tempest Snowball (Fastest Crypt Clear)",
+      "goal": "Beating Frost Titan (278k HP) & Void Lord (3.07M HP)",
+      "hero": "mage",
+      "weapons": [
+        "lightning",
+        "plague",
+        "knives",
+        "aura"
+      ],
+      "tomes": [
+        "haste",
+        "might",
+        "precision",
+        "quantity"
+      ],
+      "priority_items": [
+        "masters_codex",
+        "executioner",
+        "toxic_bloom",
+        "thunder_charm"
+      ],
+      "summary": "Mage's +2% XP Gain per level accelerates weapon levels into Tempest, Pandemic, Fan of Knives, and Sanctuary well before Frostlands ends. Plague Flask's Corrosive perk adds +20% global damage.",
+      "phases": [
+        "Stage 1 (Plains): Level Lightning to Lv.5 (Arc Master) and grab Plague Flask (Corrosive) plus Haste/Might tomes.",
+        "Stage 2 (Frostlands): Enter the portal for a full 100% heal; prioritize cursed chests once Sanctuary heals reliably to hunt Legendary items.",
+        "Stage 3 (Forgotten Crypt): Stack Precision for Overcrit (>100% crit chance overflows cleanly) and kite Void Lord's 3-ring bursts."
+      ]
+    },
+    {
+      "id": "bomber-thermal-luck",
+      "name": "Bomber Thermal Shock & Luck Engine",
+      "goal": "Epic/Legendary Card Flooding & Elemental Explosions",
+      "hero": "bomber",
+      "weapons": [
+        "mines",
+        "fire_amulet",
+        "frost_amulet",
+        "aura"
+      ],
+      "tomes": [
+        "area",
+        "luck",
+        "haste",
+        "might"
+      ],
+      "priority_items": [
+        "thermal_shock",
+        "frostbite_rune",
+        "kindling",
+        "shatter_core"
+      ],
+      "summary": "Bomber gains +1.5 Luck every level to push toward the 100 Luck softcap, while Fire Amulet + Frost Amulet constantly trigger Thermal Shock blasts, Kindling (+25% dmg), and Frostbite Rune (+30% dmg).",
+      "phases": [
+        "Early Run: Pair Mines with Frost Amulet (Brittle) and Fire Amulet (White Heat) so chilled+burning enemies detonate on contact.",
+        "Mid Run: Take Tome of Reach to overlap amulet rings and Cluster Mines across entire waves.",
+        "Late Run: High Luck turns Dream Altars (+25 Luck) and level-ups into frequent 2–3 line Epic/Legendary offers."
+      ]
+    },
+    {
+      "id": "guardian-immortal-orbit",
+      "name": "Guardian Immortal Armor Tank",
+      "goal": "Safe Final Swarm & High-Damage Crypt Survival",
+      "hero": "guardian",
+      "weapons": [
+        "orbit",
+        "aura",
+        "plague",
+        "hammer"
+      ],
+      "tomes": [
+        "armor",
+        "vitality",
+        "area",
+        "haste"
+      ],
+      "priority_items": [
+        "spiked_armor",
+        "titan_heart",
+        "second_wind",
+        "phoenix_feather"
+      ],
+      "summary": "Guardian scales +0.25 Armor per level on top of +2 base Armor and Tome of Iron, climbing rapidly along the 0.90*A/(A+12) damage reduction curve while Eternal Orbit and Earthshaker stun-lock swarms.",
+      "phases": [
+        "Early Run: Lock Orbit axes + Aura and take Tome of Iron early; 12 Armor already cuts all incoming damage by 45%.",
+        "Mid Run: Add Hammer (Earthshaker AoE stun) and Plague Flask so enemies die inside your knockback ring.",
+        "Final Swarm: At 60 Armor you hit 75% mitigation (90% hard cap), letting you survive multiple 60-second Final Swarm waves."
+      ]
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-12-28",
+      "title": "Full v1.0.0 Client Database & Click-to-Play Hub Launched",
+      "summary": "Added interactive Play window plus verified v1.0.0 databases covering all 7 heroes, 17 weapons & Lv.25 evolutions, 51 weapon perks, 12 tomes, 51 items, 3 bosses, and 14 Silver upgrades.",
+      "href": "/dreamland-survivors/"
+    },
+    {
+      "date": "2026-12-28",
+      "title": "All 17 Lv.25 Weapon Evolutions & 51 Perks Cataloged",
+      "summary": "Mapped exact base damage, cooldowns, 0.2x cooldown floor, Lv.5/10/15/20 perk branches, and Moonblade-to-Solar-Flare evolutions.",
+      "href": "/dreamland-survivors/weapons-evolutions/"
+    },
+    {
+      "date": "2026-12-28",
+      "title": "4-Weapon + 4-Tome Loadout Builder & Silver Payout Calculator",
+      "summary": "Added interactive build validator with duplicate-slot guards, Luck softcap (100) rarity simulator, and integer-exact Silver payout calculator.",
+      "href": "/dreamland-survivors/heroes-builds/"
+    }
+  ]
+}
