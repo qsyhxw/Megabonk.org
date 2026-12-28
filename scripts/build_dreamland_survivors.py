@@ -3,9 +3,11 @@
 import copy
 import hashlib
 import html as H
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -325,7 +327,7 @@ def build_hub_page(data: dict, m: dict):
             "Heroes Tier List & 4-Slot Build Validator",
             f"{BASE}heroes-builds/",
             f"/assets/{GAME}/icons/hero-mage.webp",
-            f"Compare all {m['heroes_count']} heroes' uncapped per-level passives, copy {m['builds_count']} verified clears, and test 4-weapon + 4-tome setups.",
+            f"Compare all {m['heroes_count']} heroes' uncapped per-level passives, review {m['builds_count']} formula-checked editorial builds, and validate 4-weapon + 4-tome setups.",
             "Compare heroes & builds",
             True,
         ),
@@ -349,7 +351,7 @@ def build_hub_page(data: dict, m: dict):
             "Cursed Chests & Dream Altars Rules",
             f"{BASE}items-tomes/#luck-calculator",
             f"/assets/{GAME}/icons/t-luck.webp",
-            f"14% cursed chest rate (70% Epic / 30% Legendary + 5 elites) and {data['rules']['shrine_count']} Dream Altars per map (+{data['rules']['shrine_luck_bonus']} Luck).",
+            f"14% cursed chest rate (70% Epic / 30% Legendary initial roll at 0 Luck, Luck-shifted, eligible-pool fallback + 5 elites) and {data['rules']['shrine_count']} Dream Altars per map (+{data['rules']['shrine_luck_bonus']} Luck).",
             "Calculate rarity odds",
             False,
         ),
@@ -686,8 +688,8 @@ def build_heroes_builds_page(data: dict, m: dict):
     rel_url = f"{BASE}heroes-builds/"
     title = "Dreamland Survivors Best Heroes & Builds (4-Slot Guide)"
     desc = (
-        f"All {m['heroes_count']} Dreamland Survivors heroes ranked with uncapped per-level passives, "
-        f"{m['builds_count']} verified clears for Plains to Forgotten Crypt, and a 4-weapon loadout builder."
+        f"All {m['heroes_count']} Dreamland Survivors heroes ranked with Lv.1 HP/speed and uncapped per-level passives, "
+        f"{m['builds_count']} formula-checked editorial builds, and a 4-weapon loadout validator."
     )
     weapons_by_id = {w["id"]: w for w in data["weapons"]}
     tomes_by_id = {t["id"]: t for t in data["tomes"]}
@@ -705,6 +707,7 @@ def build_heroes_builds_page(data: dict, m: dict):
             f'<td><a class="ds-loadout-chip" href="{BASE}weapons-evolutions/#weapon-{esc(c["starting_weapon"])}">'
             f'<img src="{esc(c["weapon_icon"])}" width="24" height="24" alt="" loading="lazy">'
             f'<span>{esc(c["starting_weapon_name"])}</span></a></td>'
+            f'<td>{c["base_hp"]} HP &middot; {esc(c["base_speed"])}</td>'
             f'<td>{esc(" · ".join(c["base_bonuses"]))}</td>'
             f'<td><strong>{esc(" · ".join(c["per_level"]))}</strong></td>'
             f'<td>{esc(c["summary"])}</td>'
@@ -714,6 +717,13 @@ def build_heroes_builds_page(data: dict, m: dict):
     build_cards = []
     for b in data["builds"]:
         h = heroes_by_id[b["hero"]]
+        core_cost = h["cost"] + sum(weapons_by_id[wid]["cost"] for wid in b["weapons"] if wid != h["starting_weapon"])
+        opt_item_cost = sum(items_by_id[iid]["cost"] for iid in b["priority_items"])
+        cost_summary = f"Core unlock: {core_cost:,} Silver (Hero + non-starting weapons)"
+        if opt_item_cost > 0:
+            cost_summary += f" · Optional listed shop items: +{opt_item_cost:,} Silver"
+        else:
+            cost_summary += " · Listed shop item cost: 0 Silver"
         w_chips = "".join(
             f'<a class="ds-loadout-chip" href="{BASE}weapons-evolutions/#weapon-{esc(wid)}">'
             f'<img src="{esc(weapons_by_id[wid]["icon_path"])}" width="24" height="24" alt="" loading="lazy">'
@@ -729,7 +739,9 @@ def build_heroes_builds_page(data: dict, m: dict):
         it_chips = "".join(
             f'<a class="ds-loadout-chip" href="{BASE}items-tomes/#item-{esc(iid)}">'
             f'<img src="{esc(items_by_id[iid]["icon_path"])}" width="24" height="24" alt="" loading="lazy">'
-            f'<span>{esc(items_by_id[iid]["name"])}</span></a>'
+            f'<span>{esc(items_by_id[iid]["name"])}'
+            + (f' ({items_by_id[iid]["cost"]} Silver)' if items_by_id[iid]["cost"] > 0 else (' (Achievement)' if items_by_id[iid].get("unlock_type") == "achievement" else ''))
+            + '</span></a>'
             for iid in b["priority_items"]
         )
         phases_li = "".join(f"<li>{esc(p)}</li>" for p in b["phases"])
@@ -739,6 +751,7 @@ def build_heroes_builds_page(data: dict, m: dict):
             f'<div><span class="ds-pill ds-pill--gold">{esc(b["goal"])}</span>'
             f'<h3>{esc(b["name"])}</h3></div></div>'
             f'<p>{esc(b["summary"])}</p>'
+            f'<p class="ds-entity-sub"><strong>Unlock Budget:</strong> {esc(cost_summary)}</p>'
             f'<p><strong>4 Weapons:</strong></p><div class="ds-loadout-strip">{w_chips}</div>'
             f'<p><strong>4 Tomes:</strong></p><div class="ds-loadout-strip">{t_chips}</div>'
             f'<p><strong>Key Chest Items:</strong></p><div class="ds-loadout-strip">{it_chips}</div>'
@@ -814,7 +827,7 @@ def build_heroes_builds_page(data: dict, m: dict):
         f'<p class="ds-byline"><span>Megabonk.org</span><span>Updated {esc(m["updated_en"])}</span>'
         f'<span class="ds-pill">Client v{esc(m["version"])}</span>'
         f'<span class="ds-pill ds-pill--gold">{m["heroes_count"]} Heroes &middot; {m["builds_count"]} Builds</span></p>'
-        f'<p class="ds-lead">Every hero carries two base bonuses plus an <strong>uncapped per-level passive</strong> that scales for the entire run. Compare all {m["heroes_count"]} heroes ({m["char_silver"]:,} Silver to unlock all {m["heroes_count"] - m["free_heroes_count"]} locked characters), copy proven 4-weapon + 4-tome builds, or validate custom loadouts below.</p>'
+        f'<p class="ds-lead">Every hero starts with a bound signature weapon, 1–2 starting stat modifiers (Ranger begins with +8% Crit Chance only), and an <strong>uncapped per-level passive</strong> that scales for the entire run. Compare all {m["heroes_count"]} heroes ({m["char_silver"]:,} Silver to unlock all {m["heroes_count"] - m["free_heroes_count"]} locked characters), review {m["builds_count"]} editorial 4-weapon + 4-tome setups, or validate custom loadouts below.</p>'
         f"</div>"
         f'<nav class="ds-toc" aria-label="Page sections">'
         f'<a href="#heroes-table">All {m["heroes_count"]} Heroes</a>'
@@ -824,9 +837,9 @@ def build_heroes_builds_page(data: dict, m: dict):
         f"</nav>"
         f'<section id="heroes-table">'
         f"<h2>All {m['heroes_count']} Playable Heroes &amp; Uncapped Per-Level Passives</h2>"
-        f'<p>Client v{esc(m["version"])} &middot; Data-backed hero rankings based on per-level scaling across 30-minute multi-map runs.</p>'
+        f'<p>Client v{esc(m["version"])} &middot; Base HP and Move Speed reflect <strong>Lv.1 with 0 Silver upgrades</strong> (baseline 100 HP / 92 px/s; Rogue&#39;s +10% Move Speed soft-caps from 101.2 to 101.0 px/s). Tier placements are editorial rankings derived from per-level scaling against multi-map boss HP.</p>'
         f'<div class="table-wrap"><table class="ds-table">'
-        f"<thead><tr><th>Hero</th><th>Tier</th><th>Starting Weapon</th><th>Base Passive</th><th>Uncapped Per-Level Bonus</th><th>Why Pick</th></tr></thead>"
+        f"<thead><tr><th>Hero</th><th>Tier</th><th>Starting Weapon</th><th>Lv.1 HP / Speed (0 Upgrades)</th><th>Starting Modifiers</th><th>Uncapped Per-Level Bonus</th><th>Why Pick</th></tr></thead>"
         f'<tbody>{"".join(hero_rows)}</tbody>'
         f"</table></div>"
         f"{menu_fig}"
@@ -947,7 +960,7 @@ def build_items_tomes_page(data: dict, m: dict):
         ),
         (
             "What are Cursed Chest odds compared to normal Gold Chests?",
-            f"Each map spawns {data['rules']['chest_count']} chests with a {int(data['rules']['cursed_chance'] * 100)}% chance to be Cursed. Normal chests use 100/55/18/5 rarity weights (Common/Rare/Epic/Legendary), whereas Cursed Chests remove Common and Rare completely—rolling 70% Epic and 30% Legendary base weight—at the cost of waking {data['rules']['cursed_elites']} elites.",
+            f"Each map spawns {data['rules']['chest_count']} chests with a {int(data['rules']['cursed_chance'] * 100)}% chance to be Cursed (waking {data['rules']['cursed_elites']} elites). Normal chests start at 100/55/18/5 rarity weights (Common/Rare/Epic/Legendary), whereas Cursed Chests roll 0/0/70/30 initial weights—70% Epic / 30% Legendary at 0 Luck, shifting to 64.7% Epic / 35.3% Legendary at 100 Luck. If no eligible unlocked Epic or Legendary item remains in your pool, the client's chestItem(true) logic falls back to the remaining eligible pool (which can return a Common item).",
         ),
         (
             "Why do Tome of Plenty and Tome of Fortune scale differently from other tomes?",
@@ -1000,7 +1013,7 @@ def build_items_tomes_page(data: dict, m: dict):
         f"</section>"
         f'<section id="tomes">'
         f"<h2>All {m['tomes_count']} Tomes (Exact Common to Legendary Values)</h2>"
-        f'<p>You can carry up to {data["rules"]["tome_max_slots"]} tomes per run. Values below include the client&#39;s exact <code>RarityData.POWER = {data["rules"]["rarity_power"]}</code> scaling.</p>'
+        f'<p>You can carry up to {data["rules"]["tome_max_slots"]} tomes per run. Values below follow the client&#39;s <code>RarityData.POWER = {data["rules"]["rarity_power"]}</code> scaling and match the in-game rounded UI readout; internally the engine applies full floating-point values (for example, Tome of Might adds 6.4% / 11.2% / 17.6% / 28.16% internally).</p>'
         f'<div class="table-wrap"><table class="ds-table">'
         f"<thead><tr><th>Tome</th><th>Common (1.0x)</th><th>Rare (1.75x)</th><th>Epic (2.75x)</th><th>Legendary (4.4x)</th></tr></thead>"
         f'<tbody>{"".join(tome_rows)}</tbody>'
@@ -1009,7 +1022,7 @@ def build_items_tomes_page(data: dict, m: dict):
         f"</section>"
         f'<section id="luck-calculator" class="ds-tool-box">'
         f"<h2>Luck Soft-Cap ({data['rules']['luck_softcap']}) &amp; Chest Rarity Calculator</h2>"
-        f'<p>Enter your current Luck stat to compute exact roll odds using <code>Effective Luck = L / (1 + L / {data["rules"]["luck_softcap"]})</code> and each tier&#39;s weight formula <code>base &times; (1 + L_eff &times; coeff)</code>.</p>'
+        f'<p>Enter your current Luck stat (clamped to 0–1,000) to compute initial rarity roll weights using <code>Effective Luck = L / (1 + L / {data["rules"]["luck_softcap"]})</code> and <code>base &times; (1 + L_eff &times; coeff)</code>. For chests, actual drops also depend on eligible unlocked items not yet at max stack—if no Epic/Legendary item is eligible in a Cursed Chest, the client falls back to remaining eligible items.</p>'
         f'<div class="ds-tool-grid">'
         f'<div class="filter-field"><label for="lc-luck">Current Luck Stat (0–1000)</label><input id="lc-luck" type="number" min="0" max="1000" step="5" value="25"></div>'
         f'<div class="filter-field"><label for="lc-source">Roll Source</label><select id="lc-source">'
@@ -1194,9 +1207,10 @@ def build_maps_upgrades_page(data: dict, m: dict):
         f"</section>"
         f'<section id="silver-calculator" class="ds-tool-box">'
         f"<h2>Exact End-of-Run Silver Payout Calculator</h2>"
-        f'<p>Computes exact integer Silver using v{esc(m["version"])} weights ({sil["perMinute"]}/min, {sil["perKill"]}/kill, {sil["perLevel"]}/level, {sil["boss"]}/boss, {int(sil["goldShare"] * 100)}% gold) and the {sil["softCap"]}-Silver soft cap ({int(sil["softRate"] * 100)}% above {sil["softCap"]}).</p>'
+        f'<p>Matches client <code>MetaSystem.silverFor</code> down to the second: <code>(elapsedSec / 60) &times; {sil["perMinute"]}</code> + {sil["perKill"]}/kill + {sil["perLevel"]}/level + {sil["boss"]}/boss + {int(sil["goldShare"] * 100)}% gold, applying the {sil["softCap"]}-Silver soft cap ({int(sil["softRate"] * 100)}% above {sil["softCap"]}) before flooring to an integer.</p>'
         f'<div class="ds-tool-grid">'
-        f'<div class="filter-field"><label for="sc-minutes">Minutes Survived (0–120)</label><input id="sc-minutes" type="number" min="0" max="120" value="10"></div>'
+        f'<div class="filter-field"><label for="sc-minutes">Minutes Survived (0–120)</label><input id="sc-minutes" type="number" min="0" max="120" step="any" value="10"></div>'
+        f'<div class="filter-field"><label for="sc-seconds">Extra Seconds (0–59)</label><input id="sc-seconds" type="number" min="0" max="59" step="1" value="0"></div>'
         f'<div class="filter-field"><label for="sc-kills">Enemies Killed</label><input id="sc-kills" type="number" min="0" max="500000" value="2500"></div>'
         f'<div class="filter-field"><label for="sc-level">Final Level</label><input id="sc-level" type="number" min="1" max="500" value="35"></div>'
         f'<div class="filter-field"><label for="sc-boss">Bosses Defeated (0–3)</label><input id="sc-boss" type="number" min="0" max="3" value="1"></div>'
@@ -1581,7 +1595,7 @@ def sync_integrations() -> None:
 def build_privacy_block(m: dict) -> str:
     return (
         f'<h2 id="{GAME}">Dreamland Survivors browser embed and local tools</h2>'
-        f'<p>Updated {esc(m["updated_en"])}. Clicking Play on /dreamland-survivors/ loads the official HTML5 game from html5.gamedistribution.com; before you click Play, no game iframe or GameDistribution request is made. Once launched, GameDistribution and its partners receive technical request data, may serve in-game pre-roll ads, and store game progress locally in your browser under their own privacy policy. '
+        f'<p>Updated {esc(m["updated_en"])}. On /dreamland-survivors/, the initial HTML includes a hidden placeholder <code>&lt;iframe&gt;</code> with no <code>src</code> attribute, so no GameDistribution request is made on page load. Only when you click <strong>Play Dreamland Survivors</strong> or <strong>Fullscreen</strong> does the page assign the official HTML5 embed URL on html5.gamedistribution.com and load the third-party game. Once launched, GameDistribution and its partners receive technical request data, may serve in-game pre-roll ads, and store game progress locally in your browser under their own privacy policy. '
         f'The local {m["weapons_count"]}-weapon and {m["items_count"]}-item table filters, 4-slot build validator, Luck soft-cap calculator, and Silver payout calculator run entirely in browser memory with zero network calls and zero browser storage writes. '
         f"Ordinary Dreamland Survivors guide pages inherit Megabonk.org's site-wide NitroPay advertising (Site 2373) and Umami analytics described above; section About, Contact, and 404 pages carry no advertising. External links to gamedistribution.com open third-party sites governed by their own policies.</p>"
     )
@@ -1768,12 +1782,23 @@ def self_test() -> None:
         if not cond:
             raise RuntimeError(f"SELF-TEST FAILED: {msg}")
 
+    class _FrameParser(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.frames = []
+        def handle_starttag(self, tag, attrs):
+            if tag == "iframe":
+                self.frames.append(dict(attrs))
+
+    ids_by_url = {}
     for rel, html_s in outputs.items():
         must("<figcaption" not in html_s, f"unreviewed figcaption in {rel}")
         id_list = re.findall(r'(?<![A-Za-z0-9_-])id="([^"]+)"', html_s)
         dupes = sorted({i for i in id_list if id_list.count(i) > 1})
         must(not dupes, f"duplicate DOM id(s) {dupes} in {rel}")
         ids = set(id_list)
+        url_key = BASE if rel == f"{GAME}/index.html" else "/" + rel.replace("/index.html", "/").replace("404.html", "404.html")
+        ids_by_url[url_key] = ids
         for frag in re.findall(r'href="#([^"]+)"', html_s):
             must(frag in ids, f"broken in-page anchor #{frag} in {rel}")
         if rel in (f"{GAME}/about/index.html", f"{GAME}/contact/index.html", f"{GAME}/404.html"):
@@ -1783,11 +1808,111 @@ def self_test() -> None:
             must("ads-2373.js" in html_s, f"missing NitroPay loader on {rel}")
             must("tools.js" in html_s, f"missing tools.js on {rel}")
 
-    # Verify Click-to-Play iframe has NO pre-filled src attribute on hub
-    hub = outputs[f"{GAME}/index.html"]
-    must('data-game-frame' in hub and 'data-game-frame src=' not in hub, "hub iframe must not pre-fill src")
+        # Visible section#faq vs FAQPage JSON-LD 1:1 check
+        if faqs.get(rel):
+            m_faq = re.search(r'<section id="faq"[^>]*>(.*?)</section>', html_s, re.S)
+            must(m_faq is not None, f"missing visible section#faq in {rel}")
+            sec_tag = re.search(r'<section id="faq"[^>]*>', html_s).group(0)
+            must("hidden" not in sec_tag and 'aria-hidden="true"' not in sec_tag, f"hidden section#faq in {rel}")
+            vis_qs = [H.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<h3>(.*?)</h3>", m_faq.group(1), re.S)]
+            vis_as = [H.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<p>(.*?)</p>", m_faq.group(1), re.S)]
+            must(len(vis_qs) == len(faqs[rel]) and len(vis_as) == len(faqs[rel]), f"FAQ count mismatch in {rel}")
+            for idx, item in enumerate(faqs[rel]):
+                must(vis_qs[idx] == item[0], f"FAQ Q mismatch #{idx} in {rel}")
+                must(vis_as[idx] == item[1], f"FAQ A mismatch #{idx} in {rel}")
 
-    # In-memory mutation test
+    # Cross-page fragment check within section
+    for rel, html_s in outputs.items():
+        for raw_target, frag in re.findall(r'href="(/dreamland-survivors/[^"#]*)#([^"]+)"', html_s):
+            target_path = raw_target.split("?", 1)[0]
+            must(target_path in ids_by_url, f"unknown section link {target_path} in {rel}")
+            must(frag in ids_by_url[target_path], f"broken cross-page anchor {target_path}#{frag} from {rel}")
+
+    # Parse <iframe data-game-frame> attributes directly (order-independent)
+    fp = _FrameParser()
+    fp.feed(outputs[f"{GAME}/index.html"])
+    game_frames = [a for a in fp.frames if "data-game-frame" in a]
+    must(len(game_frames) == 1, f"expected 1 game iframe on hub, got {len(game_frames)}")
+    must("src" not in game_frames[0], "hub game iframe must not have pre-filled src attribute")
+    must("hidden" in game_frames[0], "hub game iframe must start hidden")
+
+    # Verify tools.js B01 (10:30 Lv.1 -> 149), B02 (missing starter -> Invalid), A01 (prototype preset guard) via Node if available
+    node_exe = shutil.which("node")
+    if node_exe:
+        tools_path = ROOT / f"assets/{GAME}/tools.js"
+        js_probe = r"""
+const fs = require('fs'), vm = require('vm');
+const code = fs.readFileSync(process.argv[1], 'utf8');
+const bvJson = process.argv[2];
+function mkEl(id, val, opts) {
+  return {
+    id, value: val ?? '', textContent: '', hidden: false,
+    options: (opts || []).map(v => ({ value: v })),
+    listeners: {},
+    attrs: {},
+    addEventListener(ev, fn) { this.listeners[ev] = fn; },
+    getAttribute(k) { return this.attrs[k] ?? null; },
+    setAttribute(k, v) { this.attrs[k] = String(v); },
+    querySelectorAll() { return []; },
+    querySelector() { return null; }
+  };
+}
+function runCase(searchStr, mutateFn) {
+  const els = {};
+  const heroes = ['knight','ranger','monk','guardian','rogue','mage','bomber'];
+  const weapons = ['sword','bow','aura','orbit','boomerang','lightning','mines','knives','plague','fire_amulet','frost_amulet'];
+  const tomes = ['might','haste','precision','quantity','vitality','armor','area','luck'];
+  els['bv-hero'] = mkEl('bv-hero', 'knight', heroes);
+  for (let i=1;i<=4;i++) els['bv-w'+i] = mkEl('bv-w'+i, 'sword', weapons);
+  for (let i=1;i<=4;i++) els['bv-t'+i] = mkEl('bv-t'+i, 'might', tomes);
+  ['bv-out-hero','bv-out-silver','bv-out-rating','bv-out-evos','bv-out-warn'].forEach(k => els[k] = mkEl(k, ''));
+  els['ds-build-data'] = mkEl('ds-build-data', ''); els['ds-build-data'].textContent = bvJson;
+  els['ds-build-validator'] = { querySelector: s => els[s.replace('#','')] || null, querySelectorAll: () => [] };
+  els['sc-minutes'] = mkEl('sc-minutes', '10');
+  els['sc-seconds'] = mkEl('sc-seconds', '30');
+  els['sc-kills'] = mkEl('sc-kills', '0');
+  els['sc-level'] = mkEl('sc-level', '1');
+  els['sc-boss'] = mkEl('sc-boss', '0');
+  els['sc-gold'] = mkEl('sc-gold', '0');
+  ['sc-raw','sc-final','sc-cap-note'].forEach(k => els[k] = mkEl(k, ''));
+  els['silver-calculator'] = { querySelector: s => els[s.replace('#','')] || null };
+  let readyFn = null;
+  const ctx = {
+    URLSearchParams, Number, Math, isFinite, isNaN, Object, Array, JSON,
+    window: { location: { search: searchStr, hash: '' }, addEventListener(){} },
+    document: {
+      addEventListener(ev, fn) { if (ev === 'DOMContentLoaded') readyFn = fn; },
+      querySelector() { return null; },
+      getElementById(id) { return els[id] || null; }
+    }
+  };
+  vm.runInNewContext(code, ctx);
+  readyFn();
+  if (mutateFn) mutateFn(els);
+  return els;
+}
+// 1. B01: 10:30 Lv.1 -> 149 Silver; A01: empty query auto-initializes valid loadout
+let r1 = runCase('');
+if (r1['sc-final'].textContent !== '149 Silver') throw new Error('B01 failed: ' + r1['sc-final'].textContent);
+if (r1['bv-out-rating'].textContent.startsWith('Invalid')) throw new Error('A01 default invalid: ' + r1['bv-out-rating'].textContent);
+// 2. B02: Knight without Sword -> Invalid (never S-Tier)
+let r2 = runCase('?preset=starter-plains-clear', els => {
+  els['bv-w1'].value = 'knives';
+  els['bv-w1'].listeners.change();
+});
+if (!r2['bv-out-rating'].textContent.startsWith('Invalid')) throw new Error('B02 failed: ' + r2['bv-out-rating'].textContent);
+// 3. A01: prototype pollution query params must not throw or crash
+for (const bad of ['?preset=constructor', '?preset=__proto__']) {
+  let rb = runCase(bad);
+  if (rb['bv-out-rating'].textContent.startsWith('Invalid')) throw new Error('A01 bad preset fallback invalid: ' + bad);
+}
+"""
+        m_bv = re.search(r'<script type="application/json" id="ds-build-data">(.*?)</script>', outputs[f"{GAME}/heroes-builds/index.html"], re.S)
+        must(m_bv is not None, "missing ds-build-data JSON payload")
+        res = subprocess.run([node_exe, "-e", js_probe, str(tools_path), m_bv.group(1)], capture_output=True, text=True, check=False)
+        must(res.returncode == 0, f"tools.js logic self-test failed: {res.stderr or res.stdout}")
+
+    # In-memory mutation test (version, date, counts, boss HP)
     mut = copy.deepcopy(data)
     mut["meta"]["client_version"] = "2.5.0"
     mut["meta"]["checked_date"] = "2027-01-05"
@@ -1797,21 +1922,24 @@ def self_test() -> None:
     mut["maps"][2]["boss_effective_hp"] = 9999999
     out_m, _f_m, mm = render_all(mut, email)
     must(mm["version"] == "2.5.0", "version mutation mismatch")
+    must(mm["updated_en"] == "January 5, 2027", "date mutation mismatch")
     must(mm["weapons_count"] == m0["weapons_count"] - 1, "weapons_count mutation mismatch")
     must(mm["items_count"] == m0["items_count"] - 1, "items_count mutation mismatch")
     must(mm["heroes_count"] == m0["heroes_count"] - 1, "heroes_count mutation mismatch")
     for rel_m, h_m in out_m.items():
         must("v2.5.0" in h_m, f"mutated version missing in {rel_m}")
+        if rel_m != f"{GAME}/404.html":
+            must("January 5, 2027" in h_m, f"mutated date missing in {rel_m}")
     must("9,999,999" in out_m[f"{GAME}/maps-bosses-upgrades/index.html"], "mutated boss HP not derived")
     must(f"All {mm['weapons_count']} Weapons" in out_m[f"{GAME}/weapons-evolutions/index.html"], "mutated weapon count not derived")
     must(f"All {mm['items_count']} Items" in out_m[f"{GAME}/items-tomes/index.html"], "mutated item count not derived")
 
     priv_m = build_privacy_block(mm)
-    must(f"{mm['weapons_count']}-weapon" in priv_m and f"{mm['items_count']}-item" in priv_m, "privacy block not derived")
+    must(f"{mm['weapons_count']}-weapon" in priv_m and f"{mm['items_count']}-item" in priv_m and "January 5, 2027" in priv_m, "privacy block not derived")
     disc_m = build_discovery_entry(mut, mm)
     must(f"v2.5.0" in disc_m["summary"] and f"{mm['items_count']} items" in disc_m["summary"], "discovery entry not derived")
 
-    print(f"SELF-TEST PASS ({GAME}): {len(outputs)} pages + dynamic mutation assertions OK.")
+    print(f"SELF-TEST PASS ({GAME}): {len(outputs)} pages + FAQ/anchor/iframe/tools.js + dynamic mutation assertions OK.")
 
 
 if __name__ == "__main__":

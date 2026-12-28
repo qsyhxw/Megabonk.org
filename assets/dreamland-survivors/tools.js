@@ -266,14 +266,15 @@
       });
 
       var warnings = [];
+      var missingStarter = !!(hero && uniqW.indexOf(hero.starting_weapon) === -1);
       if (dupW.length > 0) {
-        warnings.push("Duplicate weapon slot detected (" + dupW.map(function (id) { return cfg.weapons[id].name; }).join(", ") + "): Dreamland Survivors allows 4 distinct weapons only. Duplicate slots are ignored in scoring.");
+        warnings.push("Duplicate weapon slot detected (" + dupW.map(function (id) { return cfg.weapons[id].name; }).join(", ") + "): Dreamland Survivors allows 4 distinct weapons only. Fix duplicate slots to evaluate this build.");
       }
       if (dupT.length > 0) {
         warnings.push("Duplicate tome slot detected (" + dupT.map(function (id) { return cfg.tomes[id].name; }).join(", ") + "): Pick 4 distinct tomes.");
       }
-      if (hero && uniqW.indexOf(hero.starting_weapon) === -1) {
-        warnings.push(hero.name + " always begins the run with " + cfg.weapons[hero.starting_weapon].name + " in Slot 1. Include it for an accurate in-run 4-slot plan.");
+      if (missingStarter) {
+        warnings.push(hero.name + " always begins the run with " + cfg.weapons[hero.starting_weapon].name + " in Slot 1. Add " + cfg.weapons[hero.starting_weapon].name + " back into your 4 weapon slots for a valid in-run loadout.");
       }
 
       // Silver unlock cost (remember: hero's starting weapon is usable even if not bought in shop!)
@@ -290,13 +291,15 @@
       var hasSustain = uniqW.indexOf("aura") !== -1 || uniqW.indexOf("orbit") !== -1 || uniqT.indexOf("armor") !== -1 || uniqT.indexOf("vitality") !== -1;
       var hasScale = uniqT.indexOf("might") !== -1 || uniqT.indexOf("haste") !== -1 || uniqT.indexOf("precision") !== -1 || uniqT.indexOf("quantity") !== -1;
 
-      var rating = "B-Tier (Plains Ready)";
+      var rating = "B-Tier (Plains Ready — Editorial)";
       if (dupW.length > 0 || dupT.length > 0) {
         rating = "Invalid — Fix Duplicate Slots";
+      } else if (missingStarter) {
+        rating = "Invalid — Missing Hero Starting Weapon";
       } else if (uniqW.length === 4 && wSum >= 10 && hasSustain && hasScale) {
-        rating = "S-Tier (Crypt 3.07M HP Ready)";
+        rating = "S-Tier (Crypt 3.07M HP Scaling — Editorial)";
       } else if (uniqW.length === 4 && wSum >= 8 && (hasSustain || hasScale)) {
-        rating = "A-Tier (Frostlands Ready)";
+        rating = "A-Tier (Frostlands Scaling — Editorial)";
       }
 
       outHero.textContent = hero ? hero.name + " (" + hero.per_level + ")" : "-";
@@ -313,9 +316,13 @@
       }
     }
 
+    function hasPreset(key) {
+      return !!(key && cfg.presets && Object.prototype.hasOwnProperty.call(cfg.presets, key));
+    }
+
     function applyPreset(pId) {
+      if (!hasPreset(pId)) return;
       var p = cfg.presets[pId];
-      if (!p) return;
       setSelectSafe(heroSel, p.hero);
       p.weapons.forEach(function (w, i) { if (wSels[i]) setSelectSafe(wSels[i], w); });
       p.tomes.forEach(function (t, i) { if (tSels[i]) setSelectSafe(tSels[i], t); });
@@ -329,12 +336,29 @@
       b.addEventListener("click", function () { applyPreset(b.getAttribute("data-bv-preset")); });
     });
 
+    function slotsNeedInit() {
+      var ws = wSels.map(function (s) { return s.value; });
+      var ts = tSels.map(function (s) { return s.value; });
+      var uw = ws.filter(function (v, idx) { return ws.indexOf(v) === idx; });
+      var ut = ts.filter(function (v, idx) { return ts.indexOf(v) === idx; });
+      return uw.length < 4 || ut.length < 4;
+    }
+
     try {
       var pParam = new URLSearchParams(window.location.search).get("preset");
-      if (pParam && cfg.presets[pParam]) applyPreset(pParam);
-      else evaluate();
+      if (hasPreset(pParam)) {
+        applyPreset(pParam);
+      } else if (slotsNeedInit() && hasPreset("mage-tempest-snowball")) {
+        applyPreset("mage-tempest-snowball");
+      } else {
+        evaluate();
+      }
     } catch (e) {
-      evaluate();
+      if (slotsNeedInit() && hasPreset("mage-tempest-snowball")) {
+        applyPreset("mage-tempest-snowball");
+      } else {
+        evaluate();
+      }
     }
   }
 
@@ -380,11 +404,12 @@
     calc();
   }
 
-  /* 5. Maps & Upgrades: Integer-Exact Silver Payout & Armor Mitigation Calculator (03 §8) */
+  /* 5. Maps & Upgrades: Integer-Exact Second-Precision Silver Payout Calculator (03 §8) */
   function initSilverCalculator() {
     var box = document.getElementById("silver-calculator");
     if (!box) return;
     var inMin = box.querySelector("#sc-minutes");
+    var inSec = box.querySelector("#sc-seconds");
     var inKills = box.querySelector("#sc-kills");
     var inLevel = box.querySelector("#sc-level");
     var inBoss = box.querySelector("#sc-boss");
@@ -394,38 +419,50 @@
     var outCapNote = box.querySelector("#sc-cap-note");
 
     function clampInt(el, minV, maxV) {
+      if (!el) return minV;
       var n = Math.floor(Number(el.value) || 0);
       if (n < minV) n = minV;
       if (n > maxV) n = maxV;
       return n;
     }
 
+    function clampMinutes(el) {
+      if (!el) return 0;
+      var n = Number(el.value);
+      if (!isFinite(n) || n < 0) n = 0;
+      if (n > 120) n = 120;
+      return n;
+    }
+
     function calc() {
-      // Exact milli-unit integer math: 1 Silver = 1000 milli-Silver (avoids IEEE-754 floor drift)
-      // perMinute: 14 (14000), perKill: 0.015 (15), perLevel: 2 (2000), boss: 150 (150000), goldShare: 0.05 (50)
-      var mins = clampInt(inMin, 0, 120);
+      // Exact 1/60000-Silver integer arithmetic matching client MetaSystem.silverFor(r):
+      // raw = (elapsedSec / 60) * 14 + kills * 0.015 + level * 2 + bossKills * 150 + gold * 0.05
+      // Multiply by 60000:
+      // 1 sec => 14000, 1 kill => 900, 1 level => 120000, 1 boss => 9000000, 1 gold => 3000
+      // Soft cap 300 => 18000000; above soft cap: floor(300 + (raw - 300) * 0.5) = floor((18000000 + raw60k) / 120000)
+      var mins = clampMinutes(inMin);
+      var extraSecs = clampInt(inSec, 0, 59);
+      var totalSec = Math.round(mins * 60) + extraSecs;
       var kills = clampInt(inKills, 0, 500000);
       var lvl = clampInt(inLevel, 1, 500);
       var bosses = clampInt(inBoss, 0, 3);
       var gold = clampInt(inGold, 0, 500000);
 
-      var rawMilli = mins * 14000 + kills * 15 + lvl * 2000 + bosses * 150000 + gold * 50;
-      var softCapMilli = 300000;
+      var raw60k = totalSec * 14000 + kills * 900 + lvl * 120000 + bosses * 9000000 + gold * 3000;
+      var softCap60k = 18000000;
       var finalSilver;
-      if (rawMilli <= softCapMilli) {
-        finalSilver = Math.floor(rawMilli / 1000);
+      if (raw60k <= softCap60k) {
+        finalSilver = Math.floor(raw60k / 60000);
         outCapNote.textContent = "Below 300 soft cap (100% rate)";
       } else {
-        // 300 + (raw - 300) * 0.5 => (300000 + floor((rawMilli - 300000) / 2)) / 1000
-        var finalMilli = softCapMilli + Math.floor((rawMilli - softCapMilli) / 2);
-        finalSilver = Math.floor(finalMilli / 1000);
+        finalSilver = Math.floor((softCap60k + raw60k) / 120000);
         outCapNote.textContent = "Above 300 soft cap (excess taxed at 50%)";
       }
-      outRaw.textContent = (rawMilli / 1000).toFixed(1) + " Silver";
+      outRaw.textContent = (raw60k / 60000).toFixed(2) + " Silver";
       outFinal.textContent = finalSilver.toLocaleString() + " Silver";
     }
 
-    [inMin, inKills, inLevel, inBoss, inGold].forEach(function (el) {
+    [inMin, inSec, inKills, inLevel, inBoss, inGold].forEach(function (el) {
       if (el) el.addEventListener("input", calc);
     });
     calc();
