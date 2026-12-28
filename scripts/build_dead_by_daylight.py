@@ -766,7 +766,7 @@ def build_survivor_perks(data):
         f'<nav class="crumbs" aria-label="Breadcrumb"></nav>'
         f'<div class="page-head">'
         f'<h1>Dead by Daylight Survivor Perks Database: All {n_perks} Perks</h1>'
-        f'<p class="meta-line"><span class="badge">Patch {escape(data["patch"])}</span><span>Data: Official Dead by Daylight Wiki Datatable (17 Dec 2026) · Community-Reported Meta Tiers · {n_perks} Active Entries</span><span>Megabonk.org · Updated 21 Dec 2026</span></p>'
+        f'<p class="meta-line"><span class="badge">Patch {escape(data["patch"])}</span><span>Data: Official Dead by Daylight Wiki Datatable (27 Dec 2026) · Community-Reported Meta Tiers · {n_perks} Active Entries</span><span>Megabonk.org · Updated 28 Dec 2026</span></p>'
         f'<p class="lead">Search all {n_perks} active Survivor perk entries by name, owning Survivor, role category, or community-reported meta tier. Every character-specific perk links directly to its owning Survivor in our <a href="{BASE}best-survivors/">Best Survivors Tier List</a>.</p>'
         f'</div>'
         f'<section id="perks-table" class="section-block">'
