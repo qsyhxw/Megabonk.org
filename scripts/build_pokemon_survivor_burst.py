@@ -365,9 +365,11 @@ def build_home(data, active_passwords, shell):
     g = data["game"]
     by_id = {r["id"]: r for r in data["roster"]}
     n_roster = len(data["roster"])
+    n_regional = sum(1 for r in data["roster"] if r["unlock_tag"] == "Regional Form")
     n_patches = len(data["patches"])
     n_pw = len(active_passwords)
     latest = data["patches"][0]
+    oldest = data["patches"][-1]
     pw_tags = format_pw_code_tags(active_passwords)
     pw_plain = format_pw_inline(active_passwords)
 
@@ -389,7 +391,7 @@ def build_home(data, active_passwords, shell):
 
     cards = [
         (BASE + "codes/", by_id["PSYDUCK"]["icon"], "Codes & Secret Passwords", pw_card_blurb),
-        (BASE + "updates/", by_id["MEWTWO"]["icon"], f"{g['current_version']} Patch Notes", f"Arceus Mode, Retro Forms, Raid lobby filters, and {n_patches} official updates back to v2.0."),
+        (BASE + "updates/", by_id["MEWTWO"]["icon"], f"{g['current_version']} Patch Notes", f"New Year Event, Event Certificates, Raid Banners, Cloud Save fix, and {n_patches} official updates back to v2.0."),
         (BASE + "download/", by_id["ROTOM"]["icon"], "Download & Platforms", "Official Windows, macOS, Linux, and Android launchers, iOS status, and save migration."),
         (BASE + "tier-list/", by_id["KYOGRE"]["icon"], "5-Mode Tier List", "Official leaderboard rankings for Classic, Rush, Tower, Endless, and Seasonal Breach."),
         (BASE + "pokemon/", by_id["BULBASAUR"]["icon"], f"All {n_roster} Ranked Pokémon", f"Filterable roster of all {n_roster} leaderboard-ranked playable Pokémon with icons and records."),
@@ -429,11 +431,11 @@ def build_home(data, active_passwords, shell):
 
     faqs = [
         ("Does Pokémon Survivor Burst have gift codes like DISCORD-43K?", faq_codes_ans),
-        ("What is the latest version of Pokémon Survivor Burst?", f"The latest release is {g['current_version']} ({g['current_patch_name']}, {g['current_patch_date']}), which added Arceus Mode, a dedicated Arceus Leaderboard, Retro Forms for non-Prestige Pokémon, Retro Chests in Raid Shops, and Global/Regional Raid lobby filters."),
+        ("What is the latest version of Pokémon Survivor Burst?", f"The latest release is {g['current_version']} ({g['current_patch_name']}, {g['current_patch_date']}), which added the New Year Event, a dedicated New Year Event Leaderboard, exclusive Event Certificates for obtaining past event Pokémon, Raid Banners for Player Profiles, new Prestige Forms, a new playable Pokémon, and a Retro Forms Cloud Save synchronization fix."),
         ("Can you play Pokémon Survivor Burst on Android, iOS, or in a browser?", "Windows, macOS, Linux, and Android have official dedicated launchers on Clessio's itch.io page and Eevee Expo. There is no native iOS version due to Apple licensing restrictions, no official browser build is distributed, and it is not a GBA ROM."),
-        ("How many playable Pokémon are tracked on the official leaderboard?", f"Our 19 Dec 2026 snapshot of the official leaderboard records {n_roster} distinct playable Pokémon across Classic, Rush, Tower, Endless, and Seasonal Breach (Seasons 1–3 combined), including 6 regional forms."),
-        ("Which Pokémon dominate the current leaderboards?", "Top picks depend on the mode: Kyogre holds 26/100 Top Classic runs, Axew leads Rush (39/100) and ties Gastly in Tower (8/100), Type: Null and Gastly share 6/43 Endless entries while Mew owns the #1 Endless score (651,877,123), and Mewtwo leads Seasonal Breach (30/100 across Seasons 1–3)."),
-        ("How do you keep your save file when switching to the v11.4.0+ launcher?", "Keep your previous Pokémon Survivor Burst installation on your device before running the new dedicated launcher so it migrates your save automatically. If you already deleted the old folder, log in to restore from Cloud Save if you made a backup."),
+        ("How many playable Pokémon are tracked on the official leaderboard?", f"Our {data['updated_display']} snapshot of the official leaderboard records {n_roster} distinct playable Pokémon across Classic, Rush, Tower, Endless, and Seasonal Breach (Seasons 1–3 combined), including {n_regional} regional forms."),
+        ("Which Pokémon dominate the current leaderboards?", "Top picks depend on the mode: Kyogre leads Classic (35/100), Rush (42/100), and Tower (10/100) by Top-100 volume, Axew holds the #1 scores in Rush (6,376,802 in 42s) and Tower (4,715,610, Floor 50), Mew dominates Endless (15/97 entries and #1 score 1,315,370,443), and Mewtwo leads Seasonal Breach (26/100 across Seasons 1–3)."),
+        ("How do you keep your save file when switching to the v11.4.0+ launcher?", "Keep your previous Pokémon Survivor Burst installation on your device before running the new dedicated launcher so it migrates your save automatically. In Ver 11.6.0+, if you own Retro Forms, upload your save containing those Retro Forms to the Cloud before restoring it on another device."),
     ]
 
     hw, hh = img_dims("/assets/pokemon-survivor-burst/promo/hero-burst-1280.webp")
@@ -442,7 +444,7 @@ def build_home(data, active_passwords, shell):
     <div>
       <p class="hero-kicker"><span class="psb-arcade-tag">{escape(g["current_version"])} LIVE</span><span>GODOT 4.7 SURVIVOR ROGUELIKE · UPDATED {escape(data["updated_display"]).upper()}</span></p>
       <h1>Pokémon Survivor Burst Guide &amp; Wiki</h1>
-      <p class="hero-sub">Check community-reported unlock passwords, track {g["current_version"]} Arceus &amp; Retro Forms changes, install the right platform launcher, and filter all {n_roster} leaderboard-ranked playable Pokémon.</p>
+      <p class="hero-sub">Check community-reported unlock passwords, track {g["current_version"]} New Year Event &amp; Event Certificates changes, install the right platform launcher, and filter all {n_roster} leaderboard-ranked playable Pokémon.</p>
       <div class="status-strip">
         <span class="status-pill">Win · macOS · Linux · Android</span>
         <span class="status-pill">Free Fan Game</span>
@@ -455,7 +457,7 @@ def build_home(data, active_passwords, shell):
       </div>
     </div>
     <div class="hero-media">
-      <div class="psb-screen-bar"><span>BURST TERMINAL // ARCEUS &amp; RETRO FORMS</span><span class="psb-led">● LIVE</span></div>
+      <div class="psb-screen-bar"><span>BURST TERMINAL // NEW YEAR EVENT</span><span class="psb-led">● LIVE</span></div>
       <img src="/assets/pokemon-survivor-burst/promo/hero-burst-1280.webp" srcset="/assets/pokemon-survivor-burst/promo/hero-burst-800.webp 800w, /assets/pokemon-survivor-burst/promo/hero-burst-1280.webp 1280w" sizes="(max-width:900px) calc(100vw - 24px), 460px" width="{hw}" height="{hh}" loading="eager" alt="Lucario firing an expanding blue Burst ring against a swarm on Floor 28 of Tower Mode in Pokémon Survivor Burst">
     </div>
   </div>
@@ -516,7 +518,7 @@ def build_home(data, active_passwords, shell):
         <h3>Codes, Downloads &amp; Patch Tracking</h3>
         <ul>
           <li><a href="{BASE}codes/">Codes &amp; Secret Passwords</a> — {escape(pw_group_desc)}</li>
-          <li><a href="{BASE}updates/">Ver 11.5.0 Updates &amp; Changelog</a> — Filterable archive from v11.5.0 back to v2.0.</li>
+          <li><a href="{BASE}updates/">{escape(g["current_version"])} Updates &amp; Changelog</a> — Filterable archive from v{escape(latest["version"])} back to v{escape(oldest["version"])}.</li>
           <li><a href="{BASE}download/">Download &amp; Platform Setup</a> — Windows, macOS, Linux, Android, Steam Deck Linux setup, iOS status, and save migration.</li>
         </ul>
       </div>
@@ -533,7 +535,7 @@ def build_home(data, active_passwords, shell):
 
   <section class="hub-section" id="about-game">
     <h2>About Pokémon Survivor Burst</h2>
-    <p><strong>Pokémon Survivor Burst</strong> (also listed as <em>PokéSurvivor Burst</em> on itch.io) is a free, non-commercial Pokémon fan game created by <strong>Clessio (ClessioTV)</strong> and rebuilt in <strong>Godot 4.7</strong> (v10.0.1 onward). You control a Pokémon directly against escalating waves across Classic, Rush, 50-floor Tower, Endless, seasonal Breach/Titan/Distortion, Challenge, 2–4 player Raid, and Ver 11.5.0 Arceus Mode, with 9-language support and a live global leaderboard.</p>
+    <p><strong>Pokémon Survivor Burst</strong> (also listed as <em>PokéSurvivor Burst</em> on itch.io) is a free, non-commercial Pokémon fan game created by <strong>Clessio (ClessioTV)</strong> and rebuilt in <strong>Godot 4.7</strong> (v10.0.1 onward). You control a Pokémon directly against escalating waves across Classic, Rush, 50-floor Tower, Endless, seasonal Breach/Titan/Distortion, Challenge, 2–4 player Raid, Ver 11.5.0 Arceus Mode, and the Ver 11.6.0 New Year Event, with 9-language support and a live global leaderboard.</p>
   </section>
 
   <div class="hub-section">{faq_block(faqs)}</div>
@@ -541,9 +543,9 @@ def build_home(data, active_passwords, shell):
 
     title = "Pokémon Survivor Burst Guide & Wiki: Codes, Updates & Roster"
     desc = (
-        f"Pokémon Survivor Burst {g['current_version']} guide: community-reported passwords ({pw_plain}), Arceus update notes, PC/Mac/Linux/Android downloads, and {n_roster} ranked Pokémon."
+        f"Pokémon Survivor Burst {g['current_version']} guide: secret passwords ({pw_plain}), New Year Event notes, PC/Mac/Linux/Android downloads, and {n_roster} ranked Pokémon."
         if n_pw else
-        f"Pokémon Survivor Burst {g['current_version']} guide: code status, Arceus update notes, PC/Mac/Linux/Android downloads, and all {n_roster} ranked Pokémon."
+        f"Pokémon Survivor Burst {g['current_version']} guide: code status, New Year Event notes, PC/Mac/Linux/Android downloads, and all {n_roster} ranked Pokémon."
     )
     return shell(BASE, title, desc, main, "/assets/pokemon-survivor-burst/promo/hero-burst-1280.webp", fmt="hub", home=True), [q for q, _ in faqs]
 
@@ -573,11 +575,11 @@ def build_codes(data, active_passwords, review_overdue, shell):
         )
         step3 = "Type one of the listed passwords (" + " or ".join(f'<code>{escape(p["code"])}</code> for {escape(p["unlock_target"])}' for p in active_passwords) + ") in uppercase with no extra spaces."
         faq1_ans = (
-            f"No. As of {g['current_version']} ({data['updated_display']}), Pokémon Survivor Burst has no gift-box redemption menu for coins or gacha tickets. Ver 8.0 added a special-code Pokémon unlock feature, and community reports list {n_pw} select-screen unlock passwords ({pw_plain}) alongside Ver 10.0.1 account-name password protection."
+            f"No. As of {g['current_version']} ({data['updated_display']}), Pokémon Survivor Burst has no gift-box redemption menu for coins or gacha tickets. Ver 8.0 added a special-code Pokémon unlock feature, and {n_pw} select-screen unlock passwords ({pw_plain}) are tracked alongside Ver 10.0.1 account-name password protection."
         )
-        faq3_q = "Where do you enter community-reported unlock passwords in Pokémon Survivor Burst?"
+        faq3_q = "Where do you enter secret unlock passwords in Pokémon Survivor Burst?"
         faq3_ans = (
-            f"Community guides report entering unlock passwords ({pw_plain}) on the Choose a Pokémon selection screen in uppercase with no leading or trailing spaces. Because the developer has not published the exact strings in forum patch notes, availability can change with updates."
+            f"Enter unlock passwords ({pw_plain}) on the Choose a Pokémon selection screen in uppercase with no leading or trailing spaces. Because the developer has not published the exact strings in official patch notes, availability can change with updates."
         )
         desc = f"Community-reported Pokémon Survivor Burst secret unlock passwords ({pw_plain}), {g['current_version']} status, name passwords, and why PokéSurvivor gift codes fail."
     else:
@@ -692,10 +694,10 @@ def build_updates(data, shell):
         )
 
     faqs = [
-        ("What did the Pokémon Survivor Burst Ver 11.5.0 update add?", "Released on 18 Dec 2026, Ver 11.5.0 (Arceus & Retro Forms Update) added Arceus Mode with new boss projectile mechanics and a dedicated Arceus Leaderboard, Retro Forms for all non-Prestige Pokémon, Retro Chests in Raid Shops, Global and Regional Raid lobby filters, new Achievements, and a redesigned Game Mode Selection Menu."),
-        ("How do I update Pokémon Survivor Burst safely without losing my save?", "Use the dedicated platform launcher introduced in Ver 11.4.0 (Windows, macOS, Linux, or Android) and keep your previous game installation on disk until migration completes. On Android, if an older launcher reports update channel unavailable, download the latest APK directly without wiping data."),
+        ("What did the Pokémon Survivor Burst Ver 11.6.0 update add?", "Released on 27 Dec 2026, Ver 11.6.0 (New Year Event Update) added the New Year Event with a dedicated New Year Event Leaderboard, new cosmetic rewards, new Prestige Forms, a new playable Pokémon, Raid Banners for Player Profiles, exclusive Event Certificates for obtaining Pokémon from previous events, and a Cloud Save synchronization fix for Retro Forms."),
+        ("How do I update Pokémon Survivor Burst safely without losing my save?", "Use the dedicated platform launcher introduced in Ver 11.4.0 (Windows, macOS, Linux, or Android) and keep your previous game installation on disk until migration completes. In Ver 11.6.0+, if you own Retro Forms, upload your save containing those Retro Forms to the Cloud before restoring it on another device."),
         ("When did Pokémon Survivor Burst switch to the Godot Engine?", "The full rewrite to Godot Engine (currently Godot 4.7) shipped in Ver 10.0.1 (The Godot Evolution Update) on 30 Oct 2026, bringing 90+ procedural maps, the Weather and Shield systems, redesigned UI, and cross-platform launchers."),
-        ("Does Pokémon Survivor Burst have online multiplayer and Raids?", "Yes. Ver 11.0.1 (21 Nov 2026) launched multiplayer for Classic, Rush, Tower, and 2–4 player Raid Mode, and Ver 11.5.0 added Global and Regional Raid lobby filters (Regional by default)."),
+        ("Does Pokémon Survivor Burst have online multiplayer and Raids?", "Yes. Ver 11.0.1 (21 Nov 2026) launched multiplayer for Classic, Rush, Tower, and 2–4 player Raid Mode, Ver 11.5.0 added Global and Regional Raid lobby filters (Regional by default), and Ver 11.6.0 added Raid Banners for Player Profiles."),
     ]
 
     main = f'''<main class="wrap" id="main">
@@ -706,7 +708,7 @@ def build_updates(data, shell):
   </header>
 
   <div class="quick-answer">
-    <p><strong>Latest patch: Ver {escape(latest["version"])} — {escape(latest["title"])} ({escape(latest["date"])}).</strong> Added <strong>Arceus Mode</strong>, Arceus Leaderboard, <strong>Retro Forms</strong>, Retro Chests in Raid Shops, and Global/Regional Raid filters. Upgrading from pre-v11.4.0? Follow the <a href="{BASE}download/#migration">Save Migration guide</a> first.</p>
+    <p><strong>Latest patch: Ver {escape(latest["version"])} — {escape(latest["title"])} ({escape(latest["date"])}).</strong> Added the <strong>New Year Event</strong> &amp; Leaderboard, exclusive <strong>Event Certificates</strong> (past event Pokémon), <strong>Raid Banners</strong>, a new playable Pokémon, new Prestige Forms, and a <strong>Retro Forms Cloud Save</strong> sync fix. Own Retro Forms? Follow the <a href="{BASE}download/#migration">Cloud Save &amp; Migration guide</a> before restoring on another device.</p>
   </div>
 
   <article class="prose">
@@ -714,7 +716,7 @@ def build_updates(data, shell):
       <h2>Filterable Patch History (Ver {escape(latest["version"])} to Ver {escape(patches[-1]["version"])})</h2>
       <div class="filter-bar">
         <label>Search patch notes
-          <input id="psb-patch-q" type="search" placeholder="e.g. Arceus, Raid, Godot, Launcher, Tower...">
+          <input id="psb-patch-q" type="search" placeholder="e.g. New Year, Event Certificates, Arceus, Raid, Godot...">
         </label>
         <label>Update type
           <select id="psb-patch-cat">
@@ -736,17 +738,18 @@ def build_updates(data, shell):
       <ol>
         <li><strong>Windows / macOS / Linux (v11.4.0+):</strong> Open your dedicated platform launcher from {ext(g["itch_url"], "Clessio's itch.io page")} to pull Ver {escape(latest["version"])} automatically. Keep your older install directory intact during the first launch so local progress migrates.</li>
         <li><strong>Android:</strong> Update through the dedicated Android launcher. If an older Android build shows <em>update channel is unavailable</em>, download the latest APK directly from {ext(g["eevee_url"], "Eevee Expo")}—your save data stays intact.</li>
-        <li><strong>Cloud backup check:</strong> Log in to your in-game account (reworked in v10.5.0) before changing devices so your Cloud Save is current. See <a href="{BASE}download/">Download &amp; Troubleshooting</a> for full steps.</li>
+        <li><strong>Cloud backup &amp; Retro Forms check (Ver 11.6.0):</strong> Log in to your in-game account (reworked in v10.5.0) before changing devices. If you own <strong>Retro Forms</strong>, upload your save containing those Retro Forms to the Cloud before restoring it on another device. See <a href="{BASE}download/">Download &amp; Troubleshooting</a> for full steps.</li>
       </ol>
       {fig("frames/rush-dialga", "Rush Mode Boss 4/4 Dialga encounter with Garchomp showing Godot 4.7 HUD, timer, KO counter, and minimap shortcuts", eager=True, caption="Rush Mode Boss 4/4 (Dialga) in the Godot 4.7 engine—reworked across v11.4.0 and v11.4.1.")}
     </section>
 
     <section id="milestones">
-      <h2>Three Turning Points That Reshaped the Meta</h2>
+      <h2>Four Turning Points That Reshaped the Meta</h2>
       <ul>
         <li><strong>Ver 10.0.1 (Godot Evolution, 30 Oct 2026):</strong> Replaced the legacy RPG Maker runtime with Godot, adding 90+ procedural maps, Weather, Shields, and combo multipliers.</li>
         <li><strong>Ver 11.0.1–11.4.1 (Multiplayer, Raids &amp; Rebalance):</strong> Opened 2–4 player co-op, Raid Shops, tighter Endless/Tower scaling, and dedicated launchers for Android, macOS, and Linux. Check how these shifts affect top performers on the <a href="{BASE}tier-list/">5-Mode Tier List</a>.</li>
-        <li><strong>Ver 11.5.0 (Arceus &amp; Retro Forms, 18 Dec 2026):</strong> Added the newest endgame mode, Retro cosmetic forms across non-Prestige species, and Regional Raid matchmaking.</li>
+        <li><strong>Ver 11.5.0 (Arceus &amp; Retro Forms, 18 Dec 2026):</strong> Added Arceus Mode, Retro cosmetic forms across non-Prestige species, and Regional Raid matchmaking.</li>
+        <li><strong>Ver 11.6.0 (New Year Event &amp; Event Certificates, 27 Dec 2026):</strong> Launched the New Year Event with its own leaderboard, Raid Banners, new Prestige Forms, a new playable Pokémon, Event Certificates to obtain past event species, and a Retro Forms Cloud Save sync fix.</li>
       </ul>
       {fig("frames/breach-darkrai", "Breach Room 100/100 Darkrai boss fight with Gliscor at x103 combo score multiplier", caption="Breach Room 100/100 (Darkrai) with the x103 score combo multiplier and Shield indicator.")}
       {fig("frames/achievement-medals", "Achievement Medals screen tracking 58 of 259 medals including Untouched Summit for Tower Mode", caption="Achievement Medals gallery tracking 259 milestones—new Achievements were added in Ver 11.5.0.")}
@@ -757,7 +760,7 @@ def build_updates(data, shell):
 </main>'''
 
     title = f"Pokémon Survivor Burst Updates & Ver {latest['version']} Changelog"
-    desc = f"Full Pokémon Survivor Burst changelog through Ver {latest['version']} (Arceus Mode & Retro Forms, 18 Dec 2026), v11.4.0 launcher save migration, and update steps."
+    desc = f"Full Pokémon Survivor Burst changelog through Ver {latest['version']} (New Year Event & Event Certificates, 27 Dec 2026), Cloud Save fix, and update steps."
     return shell(BASE + "updates/", title, desc, main, "/assets/pokemon-survivor-burst/frames/rush-dialga-1280.webp", fmt="other", tools=True), [q for q, _ in faqs]
 
 
@@ -825,6 +828,7 @@ def build_download(data, shell):
         <strong>Do not delete your old installation first:</strong> In Ver 11.4.0, ClessioTV warned that the new dedicated launchers automatically migrate your local save only if your previous Pokémon Survivor Burst installation is still present on disk.
       </div>
       <ul>
+        <li><strong>Ver 11.6.0 Retro Forms Cloud Save rule:</strong> Ver 11.6.0 fixed Cloud Save synchronization issues affecting Retro Forms. If you own Retro Forms, upload your save containing those Retro Forms to the Cloud first before restoring your save on another device.</li>
         <li><strong>Already deleted the old folder?</strong> Sign in to your in-game account to pull your progress from the <strong>Cloud Save System</strong> (overhauled in Ver 10.5.0), provided you enabled cloud backup previously.</li>
         <li><strong>Legacy Rotom Launcher uninstall caution:</strong> Keep any launcher executable in an empty dedicated directory—never drop it directly inside a shared root folder full of other fan games before running uninstall.</li>
         <li><strong>Track every launcher change:</strong> Review the <a href="{BASE}updates/">Updates &amp; Changelog page</a> for version-specific compatibility notes.</li>
@@ -837,9 +841,10 @@ def build_download(data, shell):
         <table>
           <thead><tr><th>Symptom</th><th>Likely Cause</th><th>Fix</th></tr></thead>
           <tbody>
+            <tr><td>Retro Forms missing after Cloud Save restore</td><td>Cloud Save sync order before Ver 11.6.0</td><td>Update to <strong>Ver 11.6.0+</strong>, upload the save containing your Retro Forms to the Cloud on the original device first, then restore on the target device.</td></tr>
             <tr><td>Android says <em>update channel unavailable</em></td><td>Outdated Android launcher version</td><td>Download and install the newest official Android APK directly; your existing save data stays intact.</td></tr>
             <tr><td>Lag or FPS drops in late waves</td><td>High projectile VFX density or CRT filter enabled</td><td>Open <strong>Performance Options</strong>, toggle <strong>Reduced VFX</strong> on, disable <strong>Screen Shake</strong> and <strong>CRT Filter</strong>, and lower resolution if needed.</td></tr>
-            <tr><td>Breach or Raid won't connect</td><td>Offline state or Regional lobby mismatch</td><td>Breach Mode requires a permanent internet connection; in Ver 11.5.0 Raid Mode, switch lobby filter between <strong>Regional</strong> and <strong>Global</strong>.</td></tr>
+            <tr><td>Breach or Raid won't connect</td><td>Offline state or Regional lobby mismatch</td><td>Breach Mode requires a permanent internet connection; in Ver 11.5.0+ Raid Mode, switch lobby filter between <strong>Regional</strong> and <strong>Global</strong>.</td></tr>
             <tr><td>Game won't open in RetroArch / Delta / ArkOS</td><td>Wrong runtime assumption</td><td>Pokémon Survivor Burst is a compiled Godot 4.7 app, not a console ROM. Use the native Windows, macOS, Linux, or Android build.</td></tr>
           </tbody>
         </table>
@@ -853,7 +858,7 @@ def build_download(data, shell):
 </main>'''
 
     title = "Pokémon Survivor Burst Download: PC, Mac, Android & iOS"
-    desc = "Download Pokémon Survivor Burst (Ver 11.5.0) officially on Windows, macOS, Linux, and Android (plus Steam Deck Linux setup, iOS status, and save migration)."
+    desc = f"Download Pokémon Survivor Burst ({g['current_version']}) on Windows, macOS, Linux, and Android, plus Steam Deck setup, iOS status, and Cloud Save migration."
     return shell(BASE + "download/", title, desc, main, "/assets/pokemon-survivor-burst/frames/performance-options-1280.webp", fmt="platform", tools=False), [q for q, _ in faqs]
 
 
@@ -923,12 +928,14 @@ def build_tier_list(data, shell):
             f'<tbody>{"".join(run_rows)}</tbody></table></div></div>'
         )
 
+    endless_win = int(lt["endless"]["top_window"])
+    n_roster = len(data["roster"])
     goal_rows = [
-        ("Classic 15-Minute High Score", "Kyogre, Zeraora, Magnemite, Xerneas", f"{fmt_int(lt['classic']['top_runs'][0]['score'])} (#1 Kyogre)", "Kyogre holds 26/100 Top Classic slots; Zeraora (6/100) and Magnemite (5/100) scale reliably across dense late swarms."),
-        ("Rush Boss Speedclear", "Axew, Zeraora, Mewtwo, Snorunt", f"{fmt_int(lt['rush']['top_runs'][0]['score'])} (#1 Axew, 42s)", "Axew commands 39/100 Top Rush entries thanks to fast burst boss deletion."),
-        ("Tower 50-Floor Climb", "Axew, Gastly, Charmander, Mewtwo", f"{fmt_int(lt['tower']['top_runs'][0]['score'])} (#1 Axew, Floor 50)", "Axew and Gastly tie at 8/100 each, backed by strong multi-target clear and boss scaling."),
-        ("Endless Scaling (43-run sample)", "Type: Null, Gastly, Mew, Mewtwo", f"{fmt_int(lt['endless']['top_runs'][0]['score'])} (#1 Mew, Lv. 1,470)", "Type: Null and Gastly lead at 6/43 (14.0%) each, while Mew (4/43) holds the #1 score."),
-        ("Seasonal Breach (Seasons 1–3)", "Mewtwo, Honedge, Gastly, Darkrai", f"{fmt_int(lt['season']['top_runs'][0]['score'])} (#1 Mewtwo, Threat 17,360)", "Across all-seasons Breach runs, Mewtwo holds 30/100 entries; Honedge, Gastly, and Darkrai hold 11/100 each."),
+        ("Classic 15-Minute High Score", "Kyogre, Rotom, Zeraora, Ponyta (Galarian)", f"{fmt_int(lt['classic']['top_runs'][0]['score'])} (#1 Kyogre)", "Kyogre holds 35/100 Top Classic slots; Rotom surged to 18/100 (#3 score 209,589,162) alongside Zeraora (5/100) and Galarian Ponyta (4/100)."),
+        ("Rush Boss Speedclear", "Kyogre, Axew, Zeraora, Groudon", f"{fmt_int(lt['rush']['top_runs'][0]['score'])} (#1 Axew, 42s)", "Kyogre leads Rush volume at 42/100, while Axew (37/100) retains the fastest #1 Rush score at 42s."),
+        ("Tower 50-Floor Climb", "Kyogre, Axew, Groudon, Kyurem", f"{fmt_int(lt['tower']['top_runs'][0]['score'])} (#1 Axew, Floor 50)", "Kyogre (10/100) edges out Axew (9/100), Groudon (8/100), and Kyurem (7/100), while Axew keeps the #1 Floor 50 score."),
+        (f"Endless Scaling ({endless_win}-run sample)", "Mew, Gastly, Zeraora, Mudkip", f"{fmt_int(lt['endless']['top_runs'][0]['score'])} (#1 Mew, Lv. {fmt_int(lt['endless']['top_runs'][0]['level'])})", f"Mew dominates Endless at 15/{endless_win} (15.5%) and the #1 score, ahead of Gastly (9/{endless_win}), Zeraora (7/{endless_win}), and Mudkip (7/{endless_win})."),
+        ("Seasonal Breach (Seasons 1–3)", "Mewtwo, Gastly, Honedge, Darkrai", f"{fmt_int(lt['season']['top_runs'][0]['score'])} (#1 Mewtwo, Threat 17,360)", "Across all-seasons Breach runs, Mewtwo holds 26/100 entries; Gastly (11/100), Honedge (10/100), and Darkrai (10/100) follow."),
     ]
     goal_html = "".join(
         f'<tr><td><strong>{escape(a)}</strong></td><td>{escape(b)}</td><td>{escape(c)}</td><td>{escape(d)}</td></tr>'
@@ -936,10 +943,10 @@ def build_tier_list(data, shell):
     )
 
     faqs = [
-        ("How is this Pokémon Survivor Burst tier list ranked?", "Each mode's S/A/B grid is computed deterministically from our 19 Dec 2026 official leaderboard snapshot (443 combined Top-window slots: Top 100 in Classic, Rush, Tower, and combined Seasons 1–3 Breach, plus all 43 Endless runs). Species are ordered by Top-window appearances descending, with ties broken by highest recorded score in that mode (S = ranks 1–4, A = ranks 5–10, B = ranks 11–16)."),
-        ("Who is the best Pokémon overall across multiple modes?", "Axew (52/443 combined Top-window slots), Mewtwo (48/443), Kyogre (36/443), Zeraora (27/443), and Gastly (25/443) lead multi-mode consistency across the official tables."),
-        ("Why is Arceus Mode not listed in this tier snapshot?", "Arceus Mode shipped in Ver 11.5.0 on 18 Dec 2026, and our 19 Dec 2026 public web leaderboard snapshot covers only the five tables published on the web board (Classic, Rush, Tower, Endless, and Seasonal Breach)."),
-        ("How do I inspect all 119 ranked Pokémon and peak levels?", "Click any Pokémon chip in the tier grid above or open the All 119 Ranked Pokémon database to filter by mode, unlock group, Top-window slots, and peak level."),
+        ("How is this Pokémon Survivor Burst tier list ranked?", f"Each mode's S/A/B grid is computed deterministically from our {data['updated_display']} official leaderboard snapshot ({data['leaderboard_window_total']} combined Top-window slots: Top 100 in Classic, Rush, Tower, and combined Seasons 1–3 Breach, plus all {endless_win} Endless runs). Species are ordered by Top-window appearances descending, with ties broken by highest recorded score in that mode (S = ranks 1–4, A = ranks 5–10, B = ranks 11–16)."),
+        ("Who is the best Pokémon overall across multiple modes?", f"Kyogre (96/{data['leaderboard_window_total']} combined Top-window slots), Axew (54/{data['leaderboard_window_total']}), Mewtwo (35/{data['leaderboard_window_total']}), Zeraora (33/{data['leaderboard_window_total']}), and Gastly (23/{data['leaderboard_window_total']}) lead multi-mode consistency across the official tables, with Rotom (20/{data['leaderboard_window_total']}) surging in Classic and Mew (17/{data['leaderboard_window_total']}) dominating Endless."),
+        ("Why are Arceus Mode and the New Year Event Leaderboard not listed in this tier snapshot?", f"Arceus Mode shipped in Ver 11.5.0 (18 Dec 2026) and the New Year Event Leaderboard shipped in Ver 11.6.0 (27 Dec 2026), while our {data['updated_display']} public web leaderboard snapshot covers only the five tables published on the web board (Classic, Rush, Tower, Endless, and Seasonal Breach)."),
+        (f"How do I inspect all {n_roster} ranked Pokémon and peak levels?", f"Click any Pokémon chip in the tier grid above or open the All {n_roster} Ranked Pokémon database to filter by mode, unlock group, Top-window slots, and peak level."),
     ]
 
     main = f'''<main class="wrap" id="main">
@@ -950,7 +957,7 @@ def build_tier_list(data, shell):
   </header>
 
   <div class="quick-answer">
-    <p><strong>Leaders:</strong> <strong>Kyogre</strong> (Classic 26/100), <strong>Axew</strong> (Rush 39/100, Tower 8/100), <strong>Type: Null &amp; Gastly</strong> (Endless 6/43 each; Mew #1 score), <strong>Mewtwo</strong> (Breach 30/100).</p>
+    <p><strong>Leaders:</strong> <strong>Kyogre</strong> (Classic 35/100, Rush 42/100, Tower 10/100), <strong>Axew</strong> (#1 Rush &amp; Tower scores), <strong>Mew</strong> (Endless 15/{endless_win} &amp; #1 score), <strong>Mewtwo</strong> (Breach 26/100).</p>
   </div>
 
   <div id="tier-board">
@@ -962,7 +969,7 @@ def build_tier_list(data, shell):
     <section id="top-runs">
       <h2>Top 5 Recorded Runs by Mode</h2>
       {"".join(runs_panels_html)}
-      <p><strong>Tier cutoff &amp; tie-break rule:</strong> Within each mode's Top window (<code>min(100, sampled runs)</code>, so Endless uses <code>/43</code>), Pokémon are sorted by appearance count descending and ties are broken by highest score in that mode: <strong>S</strong> = ranks 1–4, <strong>A</strong> = ranks 5–10, <strong>B</strong> = ranks 11–16. This leaderboard snapshot includes historical runs from multiple client versions.</p>
+      <p><strong>Tier cutoff &amp; tie-break rule:</strong> Within each mode's Top window (<code>min(100, sampled runs)</code>, so Endless uses <code>/{endless_win}</code>), Pokémon are sorted by appearance count descending and ties are broken by highest score in that mode: <strong>S</strong> = ranks 1–4, <strong>A</strong> = ranks 5–10, <strong>B</strong> = ranks 11–16. This leaderboard snapshot includes historical runs from multiple client versions.</p>
     </section>
 
     <section id="by-goal">
@@ -976,13 +983,13 @@ def build_tier_list(data, shell):
     </section>
 
     <section id="patch-shifts">
-      <h2>Recent Balance Shifts (Ver 11.4.0 – Ver 11.5.0)</h2>
+      <h2>Recent Balance Shifts (Ver 11.4.0 – Ver 11.6.0)</h2>
       <ul>
-        <li><strong>Endless &amp; Tower tightened (Ver 11.4.1):</strong> Difficulty increased to reduce late-run power creep, favoring high-ceiling scaling picks such as Mew, Type: Null, Gastly, and Mewtwo.</li>
-        <li><strong>Rush &amp; Raid reworked (Ver 11.4.0–11.4.1):</strong> Rush generation was rebuilt and Raid/Event Pokémon gained dedicated Skill upgrades, while Ver 11.5.0 fixed Galarian Ponyta's Burst.</li>
-        <li><strong>New endgame target (Ver 11.5.0):</strong> Arceus Mode launched on 18 Dec 2026 with new boss projectile patterns and its own leaderboard (not yet covered by the five public web tables in this 19 Dec snapshot).</li>
+        <li><strong>Endless &amp; Tower tightened (Ver 11.4.1):</strong> Difficulty increased to reduce late-run power creep, with Mew surging to 15/{endless_win} Endless entries and a 1,315,370,443 #1 score in v11.5.5–v11.6.0 runs.</li>
+        <li><strong>Rush, Raid &amp; Burst fixes (Ver 11.4.0–11.5.0):</strong> Rush generation was rebuilt, Raid/Event Pokémon gained dedicated Skill upgrades, and Ver 11.5.0 fixed Galarian Ponyta's Burst (now 4/100 in Classic S-Tier) alongside Arceus Mode.</li>
+        <li><strong>New Year Event &amp; Event Certificates (Ver 11.6.0):</strong> Launched on 27 Dec 2026 with a new playable Pokémon, new Prestige Forms, Event Certificates for past event species, and a dedicated New Year Event Leaderboard (neither Arceus nor New Year Event tables are published on the 5-mode web board as of {escape(data["updated_display"])}).</li>
       </ul>
-      <p>Need unlock routes or sprite lookup for every ranked species? Open the <a href="{BASE}pokemon/">All {len(data["roster"])} Ranked Playable Pokémon Database</a>.</p>
+      <p>Need unlock routes or sprite lookup for every ranked species? Open the <a href="{BASE}pokemon/">All {n_roster} Ranked Playable Pokémon Database</a>.</p>
     </section>
 
     <section id="leaderboard-ui">
@@ -996,7 +1003,7 @@ def build_tier_list(data, shell):
 </main>'''
 
     title = "Pokémon Survivor Burst Tier List: Best Pokémon (5 Modes)"
-    desc = "Data-driven Pokémon Survivor Burst tier list from the official leaderboard (19 Dec 2026): S/A/B picks across 443 Top-window slots in 5 modes."
+    desc = f"Data-driven Pokémon Survivor Burst tier list from the official leaderboard ({data['updated_display']}): S/A/B picks across {data['leaderboard_window_total']} Top-window slots in 5 modes."
     return shell(BASE + "tier-list/", title, desc, main, "/assets/pokemon-survivor-burst/frames/leaderboard-classic-1280.webp", fmt="tier", tools=True), [q for q, _ in faqs]
 
 
@@ -1054,11 +1061,11 @@ def build_pokemon_db(data, active_passwords, shell):
         "MUDKIP": "Starter pick with Ground zone slowdowns (v7.5) and Damp Recovery sustain for forgiving beginner runs.",
         "PSYDUCK": psy_note,
         "WHISMUR": whi_note,
-        "KYOGRE": f"Classic Mode leader: holds 26/100 Classic slots, #1 Classic score ({fmt_int(by_id['KYOGRE']['best_score'])}), and peak Lv. {fmt_int(by_id['KYOGRE']['best_level'])}.",
-        "AXEW": f"Rush and Tower powerhouse: {by_id['AXEW']['top_slots_total']}/{data['leaderboard_window_total']} combined Top-window slots, 42s #1 Rush clear, and peak Lv. {fmt_int(by_id['AXEW']['best_level'])}.",
-        "MEWTWO": f"Seasonal Breach leader (30/100 across Seasons 1–3, {fmt_int(by_id['MEWTWO']['best_score'])} #1 score) and top contender in Rush, Tower, and Endless.",
-        "MEW": f"Endless Mode record holder at {fmt_int(by_id['MEW']['best_score'])} score (Lv. {fmt_int(by_id['MEW']['best_level'])}) in the 19 Dec 2026 snapshot.",
-        "GASTLY": f"Top non-legendary all-rounder across Tower (8/100), Endless (6/43), and Seasonal Breach (11/100).",
+        "KYOGRE": f"Multi-mode volume leader: holds {by_id['KYOGRE']['top_slots_total']}/{data['leaderboard_window_total']} combined Top-window slots (35/100 Classic, 42/100 Rush, 10/100 Tower), #1 Classic score ({fmt_int(by_id['KYOGRE']['best_score'])}), and peak Lv. {fmt_int(by_id['KYOGRE']['best_level'])}.",
+        "AXEW": f"Rush and Tower record holder: {by_id['AXEW']['top_slots_total']}/{data['leaderboard_window_total']} combined Top-window slots, 42s #1 Rush clear, #1 Floor 50 Tower score, and peak Lv. {fmt_int(by_id['AXEW']['best_level'])}.",
+        "MEWTWO": f"Seasonal Breach leader (26/100 across Seasons 1–3, {fmt_int(by_id['MEWTWO']['best_score'])} #1 score) and consistent Endless contender.",
+        "MEW": f"Endless Mode leader at 15/{data['leaderboard_tiers']['endless']['top_window']} entries and {fmt_int(by_id['MEW']['best_score'])} #1 score (Lv. {fmt_int(by_id['MEW']['best_level'])}) in the {data['updated_display']} snapshot.",
+        "GASTLY": f"Top non-legendary all-rounder across Endless (9/{data['leaderboard_tiers']['endless']['top_window']}), Seasonal Breach (11/100), and Tower (3/100).",
         "MAGIKARP": "High-difficulty challenge run until Gyarados evolution. Train base stats first and use Burst on the first miniboss for an early TM drop.",
         "GROWLITHE_1": "Hisuian regional form ranked on the official leaderboard. Note: its table icon reuses the official base Growlithe sprite because the leaderboard host has no separate GROWLITHE_1 image.",
     }
@@ -1084,14 +1091,14 @@ def build_pokemon_db(data, active_passwords, shell):
         f'<li><strong>Secret Passwords:</strong> Check the <a href="{BASE}codes/">Codes &amp; Secret Passwords page</a> for any newly announced select-screen unlock codes.</li>'
     )
     faq_pw_ans = (
-        "Community reports list " + " and ".join(f'{p["code"]} ({p["unlock_target"]})' for p in active_passwords)
-        + " on the Choose a Pokémon select screen. Check the Codes & Secret Passwords page for current evidence status and copy buttons."
+        "Enter " + " or ".join(f'{p["code"]} ({p["unlock_target"]})' for p in active_passwords)
+        + " on the Choose a Pokémon select screen. Check the Codes & Secret Passwords page for current status and copy buttons."
         if n_pw else
         "No active select-screen unlock passwords are listed for this date; check the Codes & Secret Passwords page or official Discord for new announcements."
     )
 
     faqs = [
-        ("How many playable Pokémon are in Pokémon Survivor Burst?", f"The store description lists 88+ playable Pokémon, and continual updates through Ver 11.5.0 have expanded the live leaderboard roster to {n_roster} distinct playable species and regional forms ({n_regional} regional variants)."),
+        ("How many playable Pokémon are in Pokémon Survivor Burst?", f"The store description lists 88+ playable Pokémon, and continual updates through {g['current_version']} have expanded the live leaderboard roster to {n_roster} distinct playable species and regional forms ({n_regional} regional variants)."),
         ("Which Pokémon do you start with in Pokémon Survivor Burst?", "New players begin with Bulbasaur, Cyndaquil, and Mudkip, then unlock additional playable Pokémon by completing run challenges, Achievements, free Battle Pass Tomes, events, and special unlock codes."),
         ("How do you unlock secret-password Pokémon like Psyduck and Whismur?", faq_pw_ans),
         ("How do you evolve Magikarp safely in Pokémon Survivor Burst?", "Level up Magikarp's base stats in the Training menu before attempting a full clear, then trigger your Burst on the first miniboss to roll an early attack TM that carries you until evolution."),
@@ -1108,7 +1115,7 @@ def build_pokemon_db(data, active_passwords, shell):
   </header>
 
   <div class="quick-answer">
-    <p>Filter all <strong>{n_roster} leaderboard-ranked playable Pokémon</strong> (3 starters, {n_pw} community-reported password unlocks, and {n_regional} regional forms). Top Slots sums all 5 modes ({data["leaderboard_window_total"]} exact slots: 100 each in Classic/Rush/Tower/Breach S1–3 and 43 in Endless); Peak Level reflects the highest level across all sampled runs. This leaderboard snapshot includes historical runs from multiple client versions.</p>
+    <p>Filter all <strong>{n_roster} leaderboard-ranked playable Pokémon</strong> (3 starters, {n_pw} community-reported password unlocks, and {n_regional} regional forms). Top Slots sums all 5 modes ({data["leaderboard_window_total"]} exact slots: 100 each in Classic/Rush/Tower/Breach S1–3 and {data["leaderboard_tiers"]["endless"]["top_window"]} in Endless); Peak Level reflects the highest level across all sampled runs. This leaderboard snapshot includes historical runs from multiple client versions.</p>
   </div>
 
   <div class="filter-bar" id="roster-table">
@@ -1172,7 +1179,7 @@ def build_pokemon_db(data, active_passwords, shell):
       <ul>
         <li><strong>Default Starters (3):</strong> Bulbasaur, Cyndaquil, and Mudkip are playable immediately.</li>
         <li><strong>In-Run Challenges &amp; Star Pieces:</strong> Complete specific run objectives with existing Pokémon to unlock new lines and fill the Star Piece slots shown on every portrait.</li>
-        <li><strong>Free Battle Pass Tomes &amp; Events:</strong> Activate one Tome at a time (Tomes 1–7 and Infinite Tome) to earn milestone unlocks, Mega Stones (e.g., Sceptilite in Tome 2), and seasonal Event Pokémon.</li>
+        <li><strong>Free Battle Pass Tomes, Events &amp; Event Certificates:</strong> Activate one Tome at a time (Tomes 1–7 and Infinite Tome) to earn milestone unlocks, Mega Stones (e.g., Sceptilite in Tome 2), and seasonal Event Pokémon; Ver 11.6.0 also added exclusive <strong>Event Certificates</strong> allowing players to obtain Pokémon from previous events.</li>
         {pw_unlock_li}
       </ul>
     </section>
@@ -1335,7 +1342,7 @@ def build_trust_and_404(data, email, active_passwords, shell):
     </section>
     <section id="methodology">
       <h2>How Facts &amp; Leaderboard Data Are Verified</h2>
-      <p>Patch notes, platform availability, and control changes are verified directly against ClessioTV's official {ext(g["itch_url"], "itch.io page")} and {ext(g["eevee_url"], "Eevee Expo thread")}. Roster counts, peak levels, and mode tier grids are derived from a dated read-only snapshot of the {ext(g["leaderboard_url"], "official leaderboard")} (covering Classic, Rush, Tower, Endless, and combined Seasons 1–3 Breach; Arceus Mode is not yet included in that web snapshot). {pw_method_note}</p>
+      <p>Patch notes, platform availability, and control changes are verified directly against ClessioTV's official {ext(g["itch_url"], "itch.io page")} and {ext(g["eevee_url"], "Eevee Expo thread")}. Roster counts, peak levels, and mode tier grids are derived from a dated read-only snapshot of the {ext(g["leaderboard_url"], "official leaderboard")} (covering Classic, Rush, Tower, Endless, and combined Seasons 1–3 Breach; Ver 11.5.0 Arceus Mode and the Ver 11.6.0 New Year Event Leaderboard are not yet included in that web snapshot). {pw_method_note}</p>
       <p><strong>Visual assets:</strong> In-game screenshots come from Clessio's official itch.io gallery (Godot 4.7 build), and {n_roster} species pixel icons are stored locally from the official leaderboard icon set (with Growlithe (Hisuian) reusing the official base Growlithe sprite where no separate regional file is hosted).</p>
     </section>
     <section id="disambiguation">
@@ -1389,7 +1396,7 @@ def patch_privacy(data):
         '<h2 id="pokemon-survivor-burst">Pokémon Survivor Burst guides and local tools</h2>'
         f'<p>Updated {escape(data["updated_display"])}. The Pokémon Survivor Burst copy buttons, patch filters, mode tabs, and roster table run locally in your browser. '
         'They do not store selections, transmit input, connect to game servers, or modify game saves. '
-        "Ordinary Pokémon Survivor Burst guide pages inherit Megabonk.org's existing AdSense and site-wide Umami services described above; "
+        "Ordinary Pokémon Survivor Burst guide pages inherit Megabonk.org's site-wide NitroPay advertising (Site 2373) and Umami analytics services described above; "
         'section About, Contact, and 404 pages carry no advertising. External links to itch.io, Eevee Expo, Discord, and the official leaderboard connect you to those third-party services when opened.</p>'
     )
     pattern = r'<h2 id="pokemon-survivor-burst">.*?</h2><p>.*?</p>'
@@ -1462,8 +1469,8 @@ def sync_game_seo_json(outputs):
         seo["pages"][rel] = {
             "questions": qs,
             "faq_review": (
-                "Visible FAQ and FAQPage JSON-LD share one source in build_pokemon_survivor_burst.py (2026-12-19)."
-                if qs else "No FAQPage schema applied on this page (2026-12-19)."
+                "Visible FAQ and FAQPage JSON-LD share one source in build_pokemon_survivor_burst.py (2026-12-29)."
+                if qs else "No FAQPage schema applied on this page (2026-12-29)."
             ),
             "language_review": "English-only initial launch; no localized sibling pages mapped yet.",
             "reviewed_candidates": cands,
