@@ -1660,7 +1660,12 @@
         "vampire-survivors/arcanas/index.html",
         "vampire-survivors/powerups/index.html",
         "vampire-survivors/relics/index.html",
-        "vampire-survivors/stages/index.html"
+        "vampire-survivors/stages/index.html",
+        "dreamland-survivors/index.html",
+        "dreamland-survivors/weapons-evolutions/index.html",
+        "dreamland-survivors/heroes-builds/index.html",
+        "dreamland-survivors/items-tomes/index.html",
+        "dreamland-survivors/maps-bosses-upgrades/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -2565,7 +2570,12 @@
         "vampire-survivors/arcanas/index.html",
         "vampire-survivors/powerups/index.html",
         "vampire-survivors/relics/index.html",
-        "vampire-survivors/stages/index.html"
+        "vampire-survivors/stages/index.html",
+        "dreamland-survivors/index.html",
+        "dreamland-survivors/weapons-evolutions/index.html",
+        "dreamland-survivors/heroes-builds/index.html",
+        "dreamland-survivors/items-tomes/index.html",
+        "dreamland-survivors/maps-bosses-upgrades/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -3472,7 +3482,12 @@
         "vampire-survivors/arcanas/index.html",
         "vampire-survivors/powerups/index.html",
         "vampire-survivors/relics/index.html",
-        "vampire-survivors/stages/index.html"
+        "vampire-survivors/stages/index.html",
+        "dreamland-survivors/index.html",
+        "dreamland-survivors/weapons-evolutions/index.html",
+        "dreamland-survivors/heroes-builds/index.html",
+        "dreamland-survivors/items-tomes/index.html",
+        "dreamland-survivors/maps-bosses-upgrades/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -12022,6 +12037,33 @@
           "count": 1
         }
       ]
+    },
+    {
+      "id": "dreamland-survivors-tools",
+      "kind": "functional",
+      "enabled": true,
+      "authorization": "2026-12-28 DS-EXEC local read-only Click-to-Play launcher, weapons/items filters, 4-slot build validator, Luck calculator, and Silver payout calculator; zero network or storage.",
+      "include": [
+        "dreamland-survivors/index.html",
+        "dreamland-survivors/weapons-evolutions/index.html",
+        "dreamland-survivors/heroes-builds/index.html",
+        "dreamland-survivors/items-tomes/index.html",
+        "dreamland-survivors/maps-bosses-upgrades/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "tag": "script",
+          "attrs": {
+            "src": "/assets/dreamland-survivors/tools.js?v=b61df869"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "location": "head",
+          "count": 1
+        }
+      ]
     }
   ],
   "change_reference": "2026-12-28 azeroth-survivors + vampire-survivors VS-BUQUAN-20261228 (ROADMAP)",
@@ -12143,6 +12185,22 @@
           "allow": "autoplay; fullscreen; gamepad",
           "allowfullscreen": null,
           "referrerpolicy": "strict-origin-when-cross-origin",
+          "hidden": null
+        },
+        "location": "body"
+      }
+    ],
+    "dreamland-survivors/index.html": [
+      {
+        "tag": "iframe",
+        "attrs": {
+          "id": "game-frame",
+          "class": "ds-play-iframe",
+          "data-game-frame": null,
+          "title": "Dreamland Survivors HTML5 game",
+          "allow": "autoplay; fullscreen",
+          "referrerpolicy": "strict-origin-when-cross-origin",
+          "allowfullscreen": null,
           "hidden": null
         },
         "location": "body"

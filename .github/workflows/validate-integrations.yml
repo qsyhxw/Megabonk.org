@@ -437,6 +437,16 @@ jobs:
           python scripts/register_page.py . pokemon-champions --check
           python scripts/content_gate.py --theme . pokemon-champions
           python scripts/content_gate.py . pokemon-champions/index.html pokemon-champions/tier-list/index.html pokemon-champions/mega-evolutions/index.html pokemon-champions/teams/index.html pokemon-champions/codes/index.html pokemon-champions/vp-training/index.html
+      - name: Rebuild Dreamland Survivors guides
+        id: s29_dreamland_survivors
+        if: always()
+        run: |
+          python scripts/build_dreamland_survivors.py --self-test
+          python scripts/build_dreamland_survivors.py
+          git diff --ignore-cr-at-eol --exit-code -- dreamland-survivors/ data/dreamland-survivors-data.json data/dreamland-survivors-pages.json data/game-sections.json data/games-index-groups.json games/index.html data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . dreamland-survivors --check
+          python scripts/content_gate.py --theme . dreamland-survivors
+          python scripts/content_gate.py . dreamland-survivors/index.html dreamland-survivors/weapons-evolutions/index.html dreamland-survivors/heroes-builds/index.html dreamland-survivors/items-tomes/index.html dreamland-survivors/maps-bosses-upgrades/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()
