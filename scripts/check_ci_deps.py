@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import json
 import re
 import sys
 import tempfile
@@ -1040,6 +1041,62 @@ def check_release_entry(entry_path: Path, root: Path, game_filter: str = "") -> 
     return len(scripts), findings
 
 
+def check_pages_routes_guard(root: Path) -> list[str]:
+    """Enforce scoped allowlist _routes.json whenever _worker.js or functions/ exists (SOP v3.125).
+
+    Prevents public pages and static assets from invoking Cloudflare Pages Functions
+    and burning the account's 100k/day free tier quota.
+    """
+    has_worker = (root / "_worker.js").is_file()
+    has_functions = (root / "functions").is_dir() and any((root / "functions").rglob("*"))
+    if not has_worker and not has_functions:
+        return []
+
+    routes_path = root / "_routes.json"
+    if not routes_path.is_file():
+        return [
+            "[pages-routes] Found _worker.js or functions/ without root _routes.json "
+            "(Cloudflare Pages defaults to include=['/*'], causing every static asset to consume Functions quota; "
+            "add a scoped allowlist _routes.json per SOP 00 §2.0 / 模板/_routes.example.json)."
+        ]
+
+    try:
+        data = json.loads(routes_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return [f"[pages-routes] Invalid JSON in _routes.json: {exc}"]
+
+    if not isinstance(data, dict):
+        return ["[pages-routes] _routes.json top-level value must be a JSON object"]
+
+    findings: list[str] = []
+    if data.get("version") != 1:
+        findings.append(f"[pages-routes] _routes.json version must be 1, got {data.get('version')!r}")
+
+    inc = data.get("include")
+    exc_rules = data.get("exclude", [])
+    if not isinstance(inc, list) or not inc:
+        findings.append("[pages-routes] _routes.json 'include' must be a non-empty list")
+        return findings
+    if not isinstance(exc_rules, list):
+        findings.append("[pages-routes] _routes.json 'exclude' must be a list")
+        return findings
+
+    if len(inc) + len(exc_rules) > 100:
+        findings.append(f"[pages-routes] _routes.json combined include+exclude rules ({len(inc) + len(exc_rules)}) exceed Cloudflare Pages limit of 100")
+
+    for bucket_name, bucket in (("include", inc), ("exclude", exc_rules)):
+        for rule in bucket:
+            if not isinstance(rule, str) or not rule.startswith("/") or len(rule) > 100:
+                findings.append(f"[pages-routes] _routes.json {bucket_name} rule invalid (must start with '/' and <=100 chars): {rule!r}")
+            elif bucket_name == "include" and rule.strip() in ("/*", "*"):
+                findings.append(
+                    "[pages-routes] _routes.json forbids catch-all include '/*' "
+                    "(unlisted paths and 404 probes still burn Pages Functions daily quota; "
+                    "use scoped internal/dynamic include rules instead)."
+                )
+    return findings
+
+
 def run_self_test() -> int:
     with tempfile.TemporaryDirectory(prefix="check_ci_deps_test_") as td:
         root = Path(td)
@@ -1257,7 +1314,53 @@ def run_self_test() -> int:
             if len(res) != 1 or "remove-then-append" not in res[0]:
                 raise RuntimeError(f"{fn} expected remove-then-append error, got {res}")
 
-    print("SELF_TEST_PASS: check_ci_deps.py (duplicate step id, release-entry JS->Python scan, --game filter, direct --script, change_reference strict '<' guard, privacy-policy scoped guard, games-index-groups in-place guard)")
+        # 9. Cloudflare Pages _routes.json scoped allowlist guard (SOP v3.125)
+        r_static = root / "pages_static"
+        r_static.mkdir()
+        if check_pages_routes_guard(r_static):
+            raise RuntimeError("Pure static site without _worker.js/functions should pass pages-routes guard")
+
+        r_missing = root / "pages_missing"
+        r_missing.mkdir()
+        (r_missing / "_worker.js").write_text("export default {};", encoding="utf-8")
+        res_m = check_pages_routes_guard(r_missing)
+        if len(res_m) != 1 or "without root _routes.json" not in res_m[0]:
+            raise RuntimeError(f"Expected missing _routes.json failure, got {res_m}")
+
+        r_catchall = root / "pages_catchall"
+        r_catchall.mkdir()
+        (r_catchall / "_worker.js").write_text("export default {};", encoding="utf-8")
+        (r_catchall / "_routes.json").write_text(
+            json.dumps({"version": 1, "include": ["/*"], "exclude": ["/assets/*"]}),
+            encoding="utf-8",
+        )
+        res_c = check_pages_routes_guard(r_catchall)
+        if len(res_c) != 1 or "forbids catch-all include '/*'" not in res_c[0]:
+            raise RuntimeError(f"Expected catch-all '/*' failure, got {res_c}")
+
+        r_badrule = root / "pages_badrule"
+        (r_badrule / "functions").mkdir(parents=True)
+        (r_badrule / "functions" / "_middleware.js").write_text("export function onRequest(c){return c.next();}", encoding="utf-8")
+        (r_badrule / "_routes.json").write_text(
+            json.dumps({"version": 1, "include": ["scripts/*"], "exclude": []}),
+            encoding="utf-8",
+        )
+        res_b = check_pages_routes_guard(r_badrule)
+        if len(res_b) != 1 or "must start with '/'" not in res_b[0]:
+            raise RuntimeError(f"Expected invalid rule failure, got {res_b}")
+
+        r_ok = root / "pages_ok"
+        r_ok.mkdir()
+        (r_ok / "_worker.js").write_text("export default {};", encoding="utf-8")
+        (r_ok / "_routes.json").write_text(
+            json.dumps({"version": 1, "include": ["/ads.txt", "/_private/*", "/*.md"], "exclude": []}),
+            encoding="utf-8",
+        )
+        res_ok = check_pages_routes_guard(r_ok)
+        if res_ok:
+            raise RuntimeError(f"Expected valid scoped _routes.json pass, got {res_ok}")
+
+    print("SELF_TEST_PASS: check_ci_deps.py (duplicate step id, release-entry JS->Python scan, --game filter, direct --script, change_reference strict '<' guard, privacy-policy scoped guard, games-index-groups in-place guard, pages _routes.json allowlist guard)")
     return 0
 
 
@@ -1299,11 +1402,18 @@ def main(argv: list[str] | None = None) -> int:
                 wf_paths = sorted(list(wf_dir.glob("*.yml")) + list(wf_dir.glob("*.yaml")))
 
     if not wf_paths and not explicit_non_wf:
-        print("CI_DEPS_SKIP: no workflow files found.")
+        routes_finds = check_pages_routes_guard(root)
+        if routes_finds:
+            print(f"CI_DEPS_FAIL: {len(routes_finds)} Cloudflare Pages _routes.json issue(s):", file=sys.stderr)
+            for item in routes_finds:
+                print("  -", item, file=sys.stderr)
+            return 1
+        print("CI_DEPS_SKIP: no workflow files found (pages _routes.json guard passed).")
         return 0
 
     total_entries = 0
     all_findings: list[str] = []
+    all_findings.extend(check_pages_routes_guard(root))
     for wf in wf_paths:
         if not wf.is_file():
             all_findings.append(f"Missing workflow file: {wf}")
