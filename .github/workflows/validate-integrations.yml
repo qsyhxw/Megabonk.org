@@ -447,6 +447,17 @@ jobs:
           python scripts/register_page.py . dreamland-survivors --check
           python scripts/content_gate.py --theme . dreamland-survivors
           python scripts/content_gate.py . dreamland-survivors/index.html dreamland-survivors/weapons-evolutions/index.html dreamland-survivors/heroes-builds/index.html dreamland-survivors/items-tomes/index.html dreamland-survivors/maps-bosses-upgrades/index.html
+      - name: Rebuild Snipe for Anime guides
+        id: s29_snipe_for_anime
+        if: always()
+        run: |
+          python -m unittest tests.test_snipe_for_anime_codes
+          python scripts/build_snipe_for_anime.py --self-test
+          python scripts/build_snipe_for_anime.py --as-of-updated
+          git diff --ignore-cr-at-eol --exit-code -- snipe-for-anime/ data/snipe-for-anime-data.json data/snipe-for-anime-codes.json data/snipe-for-anime-pages.json data/game-sections.json data/games-index-groups.json games/index.html data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . snipe-for-anime --check
+          python scripts/content_gate.py --theme . snipe-for-anime
+          python scripts/content_gate.py . snipe-for-anime/index.html snipe-for-anime/codes/index.html snipe-for-anime/beginner-guide/index.html snipe-for-anime/classes-and-pvp/index.html snipe-for-anime/gamepasses-and-upgrades/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()

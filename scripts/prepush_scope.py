@@ -92,6 +92,7 @@ GAMES = {
     'pokemon-best-starter': {'dirs': ['pokemon-best-starter/', 'assets/pokemon-best-starter/'], 'files': ['data/pokemon-best-starter-'], 'scripts': ['build_pokemon_best_starter.py']},
     'pokemon-champions': {'dirs': ['pokemon-champions/', 'assets/pokemon-champions/'], 'files': ['data/pokemon-champions-', 'tests/test_pokemon_champions_codes.py'], 'scripts': ['build_pokemon_champions.py']},
     'dreamland-survivors': {'dirs': ['dreamland-survivors/', 'assets/dreamland-survivors/'], 'files': ['data/dreamland-survivors-'], 'scripts': ['build_dreamland_survivors.py']},
+    'snipe-for-anime': {'dirs': ['snipe-for-anime/', 'assets/snipe-for-anime/'], 'files': ['data/snipe-for-anime-', 'tests/test_snipe_for_anime_codes.py'], 'scripts': ['build_snipe_for_anime.py']},
 }
 
 _SCRIPT_RE = re.compile(r'scripts/([A-Za-z0-9_]+\.py)')
