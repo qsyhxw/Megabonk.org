@@ -404,7 +404,7 @@
     calc();
   }
 
-  /* 5. Maps & Upgrades: Integer-Exact Second-Precision Silver Payout Calculator (03 §8) */
+  /* 5. Maps & Upgrades: Exact Client-Parity Silver Payout Calculator (matches MetaSystem.silverFor) */
   function initSilverCalculator() {
     var box = document.getElementById("silver-calculator");
     if (!box) return;
@@ -426,39 +426,34 @@
       return n;
     }
 
-    function clampMinutes(el) {
-      if (!el) return 0;
+    function clampFloat(el, minV, maxV) {
+      if (!el) return minV;
       var n = Number(el.value);
-      if (!isFinite(n) || n < 0) n = 0;
-      if (n > 120) n = 120;
+      if (!isFinite(n) || n < minV) n = minV;
+      if (n > maxV) n = maxV;
       return n;
     }
 
     function calc() {
-      // Exact 1/60000-Silver integer arithmetic matching client MetaSystem.silverFor(r):
-      // raw = (elapsedSec / 60) * 14 + kills * 0.015 + level * 2 + bossKills * 150 + gold * 0.05
-      // Multiply by 60000:
-      // 1 sec => 14000, 1 kill => 900, 1 level => 120000, 1 boss => 9000000, 1 gold => 3000
-      // Soft cap 300 => 18000000; above soft cap: floor(300 + (raw - 300) * 0.5) = floor((18000000 + raw60k) / 120000)
-      var mins = clampMinutes(inMin);
-      var extraSecs = clampInt(inSec, 0, 59);
-      var totalSec = Math.round(mins * 60) + extraSecs;
+      // Exact IEEE-754 parity with client js_Systems_MetaSystem.js MetaSystem.silverFor(r):
+      // raw = r.time / 60 * 14 + r.kills * 0.015 + r.level * 2 + r.bossKills * 150 + r.gold * 0.05;
+      // return Math.floor(raw <= 300 ? raw : 300 + (raw - 300) * 0.5);
+      var mins = clampFloat(inMin, 0, 120);
+      var extraSecs = clampFloat(inSec, 0, 59.999);
+      var totalSec = mins * 60 + extraSecs;
       var kills = clampInt(inKills, 0, 500000);
       var lvl = clampInt(inLevel, 1, 500);
       var bosses = clampInt(inBoss, 0, 3);
       var gold = clampInt(inGold, 0, 500000);
 
-      var raw60k = totalSec * 14000 + kills * 900 + lvl * 120000 + bosses * 9000000 + gold * 3000;
-      var softCap60k = 18000000;
-      var finalSilver;
-      if (raw60k <= softCap60k) {
-        finalSilver = Math.floor(raw60k / 60000);
+      var raw = totalSec / 60 * 14 + kills * 0.015 + lvl * 2 + bosses * 150 + gold * 0.05;
+      var finalSilver = Math.floor(raw <= 300 ? raw : 300 + (raw - 300) * 0.5);
+      if (raw <= 300) {
         outCapNote.textContent = "Below 300 soft cap (100% rate)";
       } else {
-        finalSilver = Math.floor((softCap60k + raw60k) / 120000);
         outCapNote.textContent = "Above 300 soft cap (excess taxed at 50%)";
       }
-      outRaw.textContent = (raw60k / 60000).toFixed(2) + " Silver";
+      outRaw.textContent = raw.toFixed(2) + " Silver";
       outFinal.textContent = finalSilver.toLocaleString() + " Silver";
     }
 

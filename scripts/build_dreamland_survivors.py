@@ -707,8 +707,7 @@ def build_heroes_builds_page(data: dict, m: dict):
             f'<td><a class="ds-loadout-chip" href="{BASE}weapons-evolutions/#weapon-{esc(c["starting_weapon"])}">'
             f'<img src="{esc(c["weapon_icon"])}" width="24" height="24" alt="" loading="lazy">'
             f'<span>{esc(c["starting_weapon_name"])}</span></a></td>'
-            f'<td>{c["base_hp"]} HP &middot; {esc(c["base_speed"])}</td>'
-            f'<td>{esc(" · ".join(c["base_bonuses"]))}</td>'
+            f'<td><strong>{c["base_hp"]} HP &middot; {esc(c["base_speed"])}</strong><span class="ds-entity-sub">{esc(" · ".join(c["base_bonuses"]))}</span></td>'
             f'<td><strong>{esc(" · ".join(c["per_level"]))}</strong></td>'
             f'<td>{esc(c["summary"])}</td>'
             f"</tr>"
@@ -839,7 +838,7 @@ def build_heroes_builds_page(data: dict, m: dict):
         f"<h2>All {m['heroes_count']} Playable Heroes &amp; Uncapped Per-Level Passives</h2>"
         f'<p>Client v{esc(m["version"])} &middot; Base HP and Move Speed reflect <strong>Lv.1 with 0 Silver upgrades</strong> (baseline 100 HP / 92 px/s; Rogue&#39;s +10% Move Speed soft-caps from 101.2 to 101.0 px/s). Tier placements are editorial rankings derived from per-level scaling against multi-map boss HP.</p>'
         f'<div class="table-wrap"><table class="ds-table">'
-        f"<thead><tr><th>Hero</th><th>Tier</th><th>Starting Weapon</th><th>Lv.1 HP / Speed (0 Upgrades)</th><th>Starting Modifiers</th><th>Uncapped Per-Level Bonus</th><th>Why Pick</th></tr></thead>"
+        f"<thead><tr><th>Hero</th><th>Tier</th><th>Starting Weapon</th><th>Lv.1 Stats &amp; Modifiers</th><th>Per-Level Bonus</th><th>Why Pick</th></tr></thead>"
         f'<tbody>{"".join(hero_rows)}</tbody>'
         f"</table></div>"
         f"{menu_fig}"
@@ -1210,7 +1209,7 @@ def build_maps_upgrades_page(data: dict, m: dict):
         f'<p>Matches client <code>MetaSystem.silverFor</code> down to the second: <code>(elapsedSec / 60) &times; {sil["perMinute"]}</code> + {sil["perKill"]}/kill + {sil["perLevel"]}/level + {sil["boss"]}/boss + {int(sil["goldShare"] * 100)}% gold, applying the {sil["softCap"]}-Silver soft cap ({int(sil["softRate"] * 100)}% above {sil["softCap"]}) before flooring to an integer.</p>'
         f'<div class="ds-tool-grid">'
         f'<div class="filter-field"><label for="sc-minutes">Minutes Survived (0–120)</label><input id="sc-minutes" type="number" min="0" max="120" step="any" value="10"></div>'
-        f'<div class="filter-field"><label for="sc-seconds">Extra Seconds (0–59)</label><input id="sc-seconds" type="number" min="0" max="59" step="1" value="0"></div>'
+        f'<div class="filter-field"><label for="sc-seconds">Extra Seconds (0–59)</label><input id="sc-seconds" type="number" min="0" max="59.999" step="any" value="0"></div>'
         f'<div class="filter-field"><label for="sc-kills">Enemies Killed</label><input id="sc-kills" type="number" min="0" max="500000" value="2500"></div>'
         f'<div class="filter-field"><label for="sc-level">Final Level</label><input id="sc-level" type="number" min="1" max="500" value="35"></div>'
         f'<div class="filter-field"><label for="sc-boss">Bosses Defeated (0–3)</label><input id="sc-boss" type="number" min="0" max="3" value="1"></div>'
@@ -1891,10 +1890,22 @@ function runCase(searchStr, mutateFn) {
   if (mutateFn) mutateFn(els);
   return els;
 }
-// 1. B01: 10:30 Lv.1 -> 149 Silver; A01: empty query auto-initializes valid loadout
+// 1. B01: exact IEEE-754 client parity checks + A01 empty query auto-initializes valid loadout
 let r1 = runCase('');
-if (r1['sc-final'].textContent !== '149 Silver') throw new Error('B01 failed: ' + r1['sc-final'].textContent);
+if (r1['sc-final'].textContent !== '149 Silver') throw new Error('B01 10:30 failed: ' + r1['sc-final'].textContent);
 if (r1['bv-out-rating'].textContent.startsWith('Invalid')) throw new Error('A01 default invalid: ' + r1['bv-out-rating'].textContent);
+let r1b = runCase('', els => {
+  els['sc-minutes'].value = '1'; els['sc-seconds'].value = '9'; els['sc-kills'].value = '60';
+  els['sc-level'].value = '1'; els['sc-boss'].value = '0'; els['sc-gold'].value = '0';
+  els['sc-seconds'].listeners.input();
+});
+if (r1b['sc-final'].textContent !== '18 Silver') throw new Error('B01 1:09+60k failed: ' + r1b['sc-final'].textContent);
+let r1c = runCase('', els => {
+  els['sc-minutes'].value = '10'; els['sc-seconds'].value = '29.99'; els['sc-kills'].value = '0';
+  els['sc-level'].value = '1'; els['sc-boss'].value = '0'; els['sc-gold'].value = '0';
+  els['sc-seconds'].listeners.input();
+});
+if (r1c['sc-final'].textContent !== '148 Silver') throw new Error('B01 629.99s failed: ' + r1c['sc-final'].textContent);
 // 2. B02: Knight without Sword -> Invalid (never S-Tier)
 let r2 = runCase('?preset=starter-plains-clear', els => {
   els['bv-w1'].value = 'knives';
