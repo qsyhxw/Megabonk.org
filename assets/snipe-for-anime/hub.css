@@ -1,0 +1,427 @@
+/* Snipe for Anime GAME_HUB homepage layout (Edge-to-Edge Manga Crosshair Hero + Asymmetric 2+4 Hub) */
+
+body.snipe-for-anime-hub main {
+  max-width: none;
+  margin: 0;
+  padding: 0 0 40px;
+}
+
+/* Full-bleed dark manga crosshair Hero */
+.sfa-hero {
+  background:
+    radial-gradient(circle at 78% 36%, rgba(56, 189, 248, 0.24) 0%, rgba(12, 25, 56, 0) 48%),
+    repeating-linear-gradient(-16deg, rgba(255, 255, 255, 0.03) 0 18px, transparent 18px 36px),
+    linear-gradient(135deg, #09142e 0%, #0f2350 58%, #1a1033 100%);
+  color: #f8fafc;
+  border-bottom: 4px solid #0f172a;
+  padding: 28px 20px 30px;
+}
+
+.sfa-hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+  gap: 26px;
+  align-items: center;
+}
+
+.sfa-hero-kicker {
+  display: inline-block;
+  background: #facc15;
+  color: #0f172a;
+  font-weight: 900;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 2px solid #0f172a;
+  margin-bottom: 10px;
+}
+
+body.snipe-for-anime-hub .sfa-hero h1 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.6vw, 3.35rem);
+  letter-spacing: 0.03em;
+  line-height: 1.04;
+  color: #ffffff;
+}
+
+.sfa-hero-status {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.sfa-hero-status span {
+  white-space: nowrap;
+}
+
+.sfa-hero-lead {
+  margin: 0 0 16px;
+  color: #f1f5f9;
+  font-size: 1rem;
+  max-width: 58ch;
+}
+
+.sfa-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+body.snipe-for-anime-hub .sfa-hero .btn-hero-red {
+  background: #d91e36;
+  color: #ffffff;
+  border: 2px solid #facc15;
+}
+
+body.snipe-for-anime-hub .sfa-hero .btn-hero-red:hover {
+  background: #b91c1c;
+  color: #ffffff;
+}
+
+body.snipe-for-anime-hub .sfa-hero .btn-hero-light {
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #facc15;
+}
+
+body.snipe-for-anime-hub .sfa-hero .btn-hero-light:hover {
+  background: #fef3c7;
+  color: #0f172a;
+}
+
+/* Hero live active codes quick strip */
+.sfa-hero-codes {
+  background: rgba(9, 20, 46, 0.84);
+  border: 2px solid #facc15;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.sfa-hero-codes-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #facc15;
+}
+
+.sfa-hero-codes-head h2 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #facc15;
+  border: none;
+  padding: 0;
+}
+
+.sfa-hero-codes-head a {
+  color: #ffffff;
+  text-decoration: underline;
+  font-size: 0.85rem;
+}
+
+.sfa-hero-code-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sfa-hero-code-btn {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88rem;
+  font-weight: 800;
+  background: #152854;
+  color: #ffffff;
+  border: 2px solid #38bdf8;
+  border-radius: 6px;
+  padding: 6px 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.sfa-hero-code-btn:hover {
+  background: #1d4ed8;
+  border-color: #facc15;
+}
+
+.sfa-hero-code-btn.is-copied {
+  background: #166534;
+  border-color: #86efac;
+}
+
+/* Right media column */
+.sfa-hero-media {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sfa-hero-frame {
+  border: 3px solid #facc15;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #09142e;
+  box-shadow: 6px 6px 0 #d91e36;
+}
+
+.sfa-hero-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sfa-hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sfa-metric-chip {
+  background: #152854;
+  border: 2px solid #38bdf8;
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.sfa-metric-val {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #facc15;
+  line-height: 1.15;
+}
+
+.sfa-metric-lbl {
+  display: block;
+  font-size: 0.78rem;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+/* Hub Content Shell */
+.sfa-hub-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 26px 20px 0;
+}
+
+/* Asymmetric 2 + 4 Task Entry Grid */
+.sfa-hub-entries-top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.sfa-hub-entries-sub {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sfa-entry-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #0f172a;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 4px 4px 0 #0f172a;
+  text-decoration: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: transform 0.1s ease, background 0.1s ease;
+}
+
+.sfa-entry-card:hover {
+  transform: translate(-2px, -2px);
+  background: #fefce8;
+  color: #0f172a;
+}
+
+.sfa-entry-card--feature {
+  border-left: 8px solid #d91e36;
+  padding: 18px 20px;
+}
+
+.sfa-entry-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sfa-entry-title {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  letter-spacing: 0.03em;
+  color: #0f172a;
+  line-height: 1.1;
+}
+
+.sfa-entry-card--feature .sfa-entry-title {
+  font-size: 1.55rem;
+}
+
+.sfa-entry-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #334155;
+  font-weight: 500;
+}
+
+.sfa-entry-cta {
+  margin-top: auto;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #1d4ed8;
+}
+
+/* Official Badge Progress Visualizer */
+.sfa-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.sfa-badge-card {
+  background: #ffffff;
+  border: 2px solid #0f172a;
+  border-radius: 10px;
+  padding: 14px 12px;
+  box-shadow: 3px 3px 0 #0f172a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.sfa-badge-name {
+  font-weight: 900;
+  font-size: 0.96rem;
+  color: #0f172a;
+}
+
+.sfa-badge-goal {
+  font-size: 0.82rem;
+  color: #334155;
+  margin: 0;
+}
+
+.sfa-badge-bar {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border: 1px solid #0f172a;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.sfa-badge-fill {
+  height: 100%;
+  background: #1d4ed8;
+}
+
+.sfa-badge-stat {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #166534;
+}
+
+/* Update timeline */
+.sfa-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.sfa-event-card {
+  background: #ffffff;
+  border: 2px solid #0f172a;
+  border-top: 5px solid #1d4ed8;
+  border-radius: 8px;
+  padding: 12px 14px;
+  box-shadow: 3px 3px 0 #0f172a;
+}
+
+.sfa-event-card--next {
+  border-top-color: #d91e36;
+  background: #fffbeb;
+}
+
+.sfa-event-date {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #334155;
+}
+
+.sfa-event-title {
+  font-weight: 900;
+  font-size: 0.98rem;
+  color: #0f172a;
+  margin: 4px 0;
+}
+
+.sfa-event-note {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #334155;
+}
+
+@media (max-width: 960px) {
+  .sfa-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .sfa-hub-entries-sub {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sfa-badge-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sfa-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .sfa-hero {
+    padding: 18px 14px 20px;
+  }
+  .sfa-hub-shell {
+    padding: 18px 14px 0;
+  }
+  .sfa-hub-entries-top,
+  .sfa-hub-entries-sub,
+  .sfa-badge-grid,
+  .sfa-timeline {
+    grid-template-columns: 1fr;
+  }
+  .sfa-hero-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .sfa-hero-actions .btn {
+    flex: 1 1 auto;
+  }
+}
