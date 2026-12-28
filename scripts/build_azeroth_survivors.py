@@ -27,6 +27,7 @@ from azeroth_buquan_1221 import apply_buquan_1221, patch_buquan_1221
 from azeroth_buquan_1224 import apply_buquan_1224, patch_buquan_1224
 from azeroth_buquan_1225 import apply_buquan_1225, patch_buquan_1225
 from azeroth_buquan_1228 import apply_buquan_1228, patch_buquan_1228
+from azeroth_buquan_1228_classes import apply_buquan_1228_classes
 from azeroth_v320 import present
 from azeroth_theme import apply as apply_theme, trust_pages, privacy as theme_privacy
 from azeroth_survivors_content import P,SOURCES,CLASSES,ref,a,ext,para,steps,table,articles,russian
@@ -122,6 +123,7 @@ def build():
  content=apply_buquan_1224(content)
  content=apply_buquan_1225(content)
  content=apply_buquan_1228(content)
+ content=apply_buquan_1228_classes(content)
  path,html=home()
  html=html.replace('A separate Diablo II survivors project, not an alternative name for the Aethus client.', 'A separate Diablo II survivors project, not an alternative name for the Aethus client. <a href="/d2-survivors/">D2 Survivors guides →</a> · <a href="/d2-survivors/play/">Play D2 Survivors →</a> · <a href="/d2-survivors/zh/localization/" lang="zh-Hant">繁體中文化與備份 →</a>')
  html=html.replace('<section class="section" id="start">',home_search(content)+'<section class="section" id="start">',1)

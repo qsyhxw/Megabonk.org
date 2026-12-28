@@ -461,7 +461,7 @@ NEW_PAGES = [
         ],
     ),
     dict(
-        slug='runewords', updated='2026-12-25', patch='20261224.1',
+        slug='runewords', updated='2026-12-28', patch='20261224.1',
         fmt='entry',
         tag='Items & Runewords · Patch 20261224.1',
         title='D2 Survivors Runewords & Items: Drops, Sockets, Jewels & Loot Filter',
@@ -519,7 +519,7 @@ NEW_PAGES = [
 </tbody>
 </table></div>
 <ul>
-<li><strong>Drop rate &amp; floor visibility:</strong> Roughly 1 in 139 drops is a charm (equal chance of Small, Large, or Grand; never sold or gambled). Magic charms show an <strong>orange name</strong> on the floor and an orange tablet icon on the automap so they never blend into blue gear.</li>
+<li><strong>Drop rate, rarity rule &amp; floor visibility:</strong> Official desktop-app charms roll <strong>Magic or Unique only—never Rare</strong>, and there is <strong>no Orb of Ascension</strong> charm crafting (ignore non-official clone lists that claim rare charms or crafting orbs). Roughly 1 in 139 drops is a charm (equal chance of Small, Large, or Grand; never sold or gambled). Magic charms show an <strong>orange name</strong> on the floor and an orange tablet icon on the automap so they never blend into blue gear.</li>
 <li><strong>Sunder Charms (Patch 20261216.2–20261224.1):</strong> All six D2R Sunder Charms are ilvl 75 Grand Charms that drop in <strong>Hell and Terror tiers</strong> (in every game, no Warlock files required). While placed in your Charm Window, a Sunder Charm breaks its element’s immunity to <strong>95%</strong> (your mercenary and summons benefit too; duplicates do not stack). Once broken, <strong>Amplify Damage</strong>, <strong>Decrepify</strong>, and your <strong>-% to Enemy Resistance</strong> take full effect (Conviction and Lower Resist apply at one-fifth).</li>
 </ul>
 <div class="table-wrap" tabindex="0"><table>
