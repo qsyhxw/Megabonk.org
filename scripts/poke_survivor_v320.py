@@ -431,7 +431,7 @@ PAGES['save-and-sync/'] = dict(
 # ---------------------------------------------------------------- multiplayer (08 F7)
 PAGES['multiplayer/'] = dict(
     format='platform', h1='PokéSurvivor multiplayer: co-op with friends',
-    updated_iso='2026-12-26',
+    updated_iso='2026-12-28',
     desc='Play PokéSurvivor co-op with up to [[coop]] friends: account requirement, adding friends and rooms, co-op rules for rifts, bosses and Arceus, and fixing lag with the ping display.',
     answer=('Yes: PokéSurvivor has online co-op for up to [[coop]] players. Everyone needs an account on pokesurvivor.com; add friends in the Friends menu, '
             'invite them to a room and the host starts the run. A downed teammate can be revived.'),
@@ -457,6 +457,7 @@ PAGES['multiplayer/'] = dict(
              ['Judgment of Arceus', 'The first fall can be revived; a second fall means you are judged and out. In groups the server still runs Judgment (unlike solo, which returned to local device execution on 17 December 2026) so one player’s connection does not slow Arceus down for everyone else; since 25 December 2026, brief host connection drops that pause the game no longer let Arceus pile up attacks that land all at once on reconnect'],
              ['Munchlax event', 'Its gift appears at each player’s feet, one each'],
              ['Upgrades', 'Everyone brings their own Pokémon’s upgrades'],
+             ['Wardrobe auras', 'Since 28 December 2026, each Pokémon’s aura setting in the Wardrobe (default, prestige only or mastery only) is also visible to your co-op group'],
          ])),
         ('lag', 'Fix lag and stuck rooms',
          fig('graphics')
@@ -472,7 +473,7 @@ PAGES['multiplayer/'] = dict(
 # ---------------------------------------------------------------- troubleshooting (08 F6)
 PAGES['troubleshooting/'] = dict(
     format='fix', h1='PokéSurvivor not working: freezes, lag and loading',
-    updated_iso='2026-12-26',
+    updated_iso='2026-12-28',
     desc='Fix PokéSurvivor not loading, freezing or lagging: graphics settings that cut stutter, phone orientation, co-op ping, and what to try when a run or room gets stuck.',
     answer='Most stutter and freezes go away with lower graphics settings. Reload pokesurvivor.com in its own tab, then set Quality to Low and Pokémon effects to “Only my partner”.',
     lead=ol([
@@ -501,6 +502,8 @@ PAGES['troubleshooting/'] = dict(
              ['Damage numbers look lower than before (or spiked to millions in co-op)', '3 December 2026 real-damage counting', 'Pause and end-of-run Damage now counts only HP actually taken off enemies (no overkill), and the host counts hit-by-hit damage for every co-op player; reload if an older tab still shows inflated co-op totals'],
              ['Advent calendar shows only day numbers (missing gift boxes)', 'Ad blocker hiding calendar boxes (fixed 2 December 2026)', 'Reload pokesurvivor.com to load the 2 December fix (since 18 December the Advent calendar is the gift icon in the top bar next to What’s new); if boxes still fail to appear, pause ad-blocking extensions on pokesurvivor.com'],
              ['Run ended, choice skipped or picked itself, pause resumed or join asked for a code in a Creator tournament', '18–25 December 2026 Creator tournament rules', 'Tier 3 tournaments can require a stream join code; starting a tournament ends and saves any other active run; level-up cards and items pick one at random after 5 s; since 25 December, fusions, powers, evolutions, forms and the Move Deleter also get 5 s (down from 10) and give nothing if you do not choose (fusion and power are lost, evolution and form stay as they are, Move Deleter changes nothing), and pausing ends after 30 s; falling switches to spectating survivors (◀ ▶ or list, summary anytime); last survivor wins automatically, and creator-cancelled runs still save and pay out'],
+             ['Creator’s extra code missing in the Communities window', 'Communities display bug (fixed 28 December 2026)', 'Reload pokesurvivor.com: a creator’s extra code now appears inside the game’s Communities window next to the weekly Code of the week'],
+             ['Golden Mastery aura hides a Pokémon’s Prestige colours', 'Default combined aura display (selector added 28 December 2026)', 'Open the Wardrobe to choose which aura each Pokémon shows—default, prestige only or mastery only; your co-op group sees your choice too'],
              ['Enemies freeze at the screen edge', 'Very unusual window shape', 'Return the window to a normal size'],
          ]) + fig('graphics')),
         ('stuck', 'Stuck runs and rooms',
