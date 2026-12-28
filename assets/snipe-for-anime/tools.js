@@ -2,12 +2,13 @@
 (function () {
   "use strict";
 
-  function safeCopyText(text, btn, sourceEl) {
+  function safeCopyText(text, btn, sourceEl, statusEl) {
     function markCopied() {
       var orig = btn.getAttribute("data-orig-label") || btn.textContent;
       if (!btn.getAttribute("data-orig-label")) btn.setAttribute("data-orig-label", orig);
       btn.textContent = "Copied";
       btn.classList.add("is-copied");
+      if (statusEl) statusEl.textContent = "Copied " + text + " to clipboard.";
       setTimeout(function () {
         btn.textContent = orig;
         btn.classList.remove("is-copied");
@@ -19,6 +20,7 @@
       if (!btn.getAttribute("data-orig-label")) btn.setAttribute("data-orig-label", orig);
       btn.textContent = "Copy manually";
       btn.classList.remove("is-copied");
+      if (statusEl) statusEl.textContent = "Clipboard blocked. Select and copy: " + text;
       if (sourceEl && window.getSelection && document.createRange) {
         try {
           var range = document.createRange();
@@ -79,8 +81,10 @@
         btn.addEventListener("click", function () {
           var code = btn.getAttribute("data-copy-code") || "";
           var targetId = btn.getAttribute("data-copy-target");
+          var statusId = btn.getAttribute("data-copy-status");
           var srcEl = targetId ? document.getElementById(targetId) : null;
-          safeCopyText(code, btn, srcEl);
+          var stEl = statusId ? document.getElementById(statusId) : null;
+          safeCopyText(code, btn, srcEl, stEl);
         });
       })(btns[i]);
     }
@@ -249,6 +253,30 @@
     }
   }
 
+  function parseBudgetInput(raw) {
+    var s = String(raw == null ? "" : raw).trim();
+    if (!s) return { value: 0, note: "Enter a whole non-negative Robux amount (0-100,000).", valid: false };
+    // Reject scientific notation (1e2), stray letters, or multiple dots
+    if (!/^[+-]?\d+(?:\.\d+)?$/.test(s)) {
+      return { value: 0, note: "Invalid budget input. Enter a whole non-negative Robux amount (0-100,000).", valid: false };
+    }
+    if (s.charAt(0) === "-") {
+      return { value: 0, note: "Negative budget clamped to 0 R$.", valid: false };
+    }
+    var hasDecimal = s.indexOf(".") !== -1;
+    var intPart = parseInt(s.split(".")[0], 10);
+    if (!isFinite(intPart) || isNaN(intPart) || intPart < 0) {
+      return { value: 0, note: "Invalid budget input. Enter a whole non-negative Robux amount (0-100,000).", valid: false };
+    }
+    if (intPart > 100000) {
+      return { value: 100000, note: "Budget clamped to 100,000 R$ max.", valid: true };
+    }
+    if (hasDecimal) {
+      return { value: intPart, note: "Decimal input floored to " + intPart + " R$.", valid: true };
+    }
+    return { value: intPart, note: "", valid: true };
+  }
+
   function initRobuxCalculator() {
     var box = document.getElementById("robux-budget-planner");
     if (!box) return;
@@ -261,15 +289,9 @@
     var outRem = document.getElementById("gp-out-remaining");
     var outNote = document.getElementById("gp-out-note");
 
-    function clampBudget(raw) {
-      var n = parseInt(String(raw || "0").replace(/[^0-9]/g, ""), 10);
-      if (isNaN(n) || n < 0) return 0;
-      if (n > 100000) return 100000;
-      return n;
-    }
-
-    function update() {
-      var budget = clampBudget(budgetInput ? budgetInput.value : 0);
+    function update(overrideNotice) {
+      var parsed = parseBudgetInput(budgetInput ? budgetInput.value : "0");
+      var budget = parsed.value;
       var total = 0;
       var names = [];
       for (var i = 0; i < checks.length; i++) {
@@ -286,48 +308,48 @@
         outRem.textContent = diff >= 0 ? diff.toLocaleString("en-US") + " R$ left" : Math.abs(diff).toLocaleString("en-US") + " R$ over";
       }
       if (outNote) {
+        var prefix = overrideNotice || parsed.note;
         if (!names.length) {
-          outNote.textContent = "Select any official GamePass or enter a Robux budget and click Pick Best Combo.";
+          outNote.textContent = prefix || "Select any official GamePass or enter a Robux budget and click Pick Best Combo.";
         } else {
-          outNote.textContent = "Selected: " + names.join(", ") + " (" + total + " R$ total).";
+          outNote.textContent = (prefix ? prefix + " " : "") + "Selected: " + names.join(", ") + " (" + total + " R$ total).";
         }
       }
     }
 
     for (var i = 0; i < checks.length; i++) {
-      checks[i].addEventListener("change", update);
+      checks[i].addEventListener("change", function () { update(""); });
     }
     if (budgetInput) {
-      budgetInput.addEventListener("input", update);
+      budgetInput.addEventListener("input", function () { update(""); });
     }
     if (recBtn) {
       recBtn.addEventListener("click", function () {
-        var budget = clampBudget(budgetInput ? budgetInput.value : 0);
-        if (budgetInput) budgetInput.value = String(budget);
-        // Priority order by verified progression ROI: x2 Range (9) -> Class Auto Roll (39) -> x3 Range (59) -> Extra Class Slot (99) -> x2 Cash (199) -> x4 Range (129) -> Premium Pass (99)
+        var parsed = parseBudgetInput(budgetInput ? budgetInput.value : "0");
+        var budget = parsed.value;
         var ordered = checks.slice().sort(function (a, b) {
           return parseInt(a.getAttribute("data-gp-rank") || "99", 10) - parseInt(b.getAttribute("data-gp-rank") || "99", 10);
         });
         var spent = 0;
         for (var k = 0; k < ordered.length; k++) {
           var price = parseInt(ordered[k].getAttribute("data-gp-price") || "0", 10);
-          if (spent + price <= budget) {
+          if (parsed.valid && spent + price <= budget) {
             ordered[k].checked = true;
             spent += price;
           } else {
             ordered[k].checked = false;
           }
         }
-        update();
+        update(parsed.note);
       });
     }
     if (clearBtn) {
       clearBtn.addEventListener("click", function () {
         for (var k = 0; k < checks.length; k++) checks[k].checked = false;
-        update();
+        update("");
       });
     }
-    update();
+    update("");
   }
 
   document.addEventListener("DOMContentLoaded", function () {

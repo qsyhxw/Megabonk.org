@@ -141,27 +141,58 @@ body.snipe-for-anime-hub .sfa-hero .btn-hero-light:hover {
   gap: 8px;
 }
 
-.sfa-hero-code-btn {
+.sfa-hero :focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+
+.sfa-hero-code-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #152854;
+  border: 2px solid #38bdf8;
+  border-radius: 6px;
+  padding: 3px 4px 3px 10px;
+}
+
+.sfa-hero-code-text {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.88rem;
   font-weight: 800;
-  background: #152854;
   color: #ffffff;
-  border: 2px solid #38bdf8;
-  border-radius: 6px;
-  padding: 6px 10px;
-  min-height: 44px;
+  user-select: all;
+}
+
+.sfa-hero-code-btn {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: 1.5px solid #facc15;
+  border-radius: 5px;
+  padding: 6px 9px;
+  min-height: 36px;
   cursor: pointer;
 }
 
 .sfa-hero-code-btn:hover {
-  background: #1d4ed8;
+  background: #d91e36;
   border-color: #facc15;
 }
 
 .sfa-hero-code-btn.is-copied {
   background: #166534;
   border-color: #86efac;
+}
+
+.sfa-hero-copy-status {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fef08a;
+  min-height: 1.2em;
 }
 
 /* Right media column */

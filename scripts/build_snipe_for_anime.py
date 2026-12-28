@@ -114,17 +114,17 @@ def load_contact_email() -> str:
 
 
 def partition_codes(codes_data: dict, as_of: dt.date) -> tuple:
-    """Dual-clock split: expires_at marks expiry; review_by flags stale verification."""
+    """Dual-clock split: filter future added dates; expired_observed/expires_at marks expiry; review_by flags stale."""
     active, expired = [], []
     for item in codes_data.get("codes", []):
-        exp_str = item.get("expires_at")
-        is_exp = item.get("status") == "expired"
+        added_str = item.get("added")
+        if added_str and as_of < parse_iso_date(added_str):
+            continue
+        exp_str = item.get("expires_at") or item.get("expired_observed")
         if exp_str:
-            exp_date = parse_iso_date(exp_str)
-            if as_of > exp_date:
-                is_exp = True
-            elif item.get("status") != "expired":
-                is_exp = False
+            is_exp = as_of >= parse_iso_date(exp_str)
+        else:
+            is_exp = item.get("status") == "expired"
         if is_exp:
             expired.append(item)
         else:
@@ -269,14 +269,21 @@ def render_hub(data: dict, m: dict) -> tuple:
     hero_w, hero_h = image_dims(f"/assets/{GAME}/promo/hero-sniper-768.webp")
     if m["active_codes_count"] > 0:
         code_btns = "".join(
-            f'<button type="button" class="sfa-hero-code-btn" data-copy-code="{esc(c["code"])}">{esc(c["code"])}</button>'
-            for c in m["active_codes"]
+            f'<span class="sfa-hero-code-item"><code id="hub-code-{idx}" class="sfa-hero-code-text">{esc(c["code"])}</code>'
+            f'<button type="button" class="sfa-hero-code-btn" data-copy-code="{esc(c["code"])}" data-copy-target="hub-code-{idx}" data-copy-status="hub-copy-status">Copy</button></span>'
+            for idx, c in enumerate(m["active_codes"])
+        )
+        strip_title = (
+            f'Verification due ({m["active_codes_count"]} listed codes · last checked {esc(m["codes_updated_en"])})'
+            if m["codes_stale"]
+            else f'{m["active_codes_count"]} Listed Codes (2 gameplay-checked, 3 community-listed · {esc(m["codes_updated_en"])})'
         )
         codes_strip = (
             '<div class="sfa-hero-codes" data-hub-entries>'
-            f'<div class="sfa-hero-codes-head"><h2>{m["active_codes_count"]} Active Codes ({esc(m["codes_updated_en"])}) · Click to copy</h2>'
+            f'<div class="sfa-hero-codes-head"><h2>{strip_title}</h2>'
             f'<a href="{BASE}codes/">Rewards &amp; Redeem Guide →</a></div>'
             f'<div class="sfa-hero-code-pills">{code_btns}</div>'
+            '<p id="hub-copy-status" class="sfa-hero-copy-status" aria-live="polite"></p>'
             "</div>"
         )
     else:
@@ -297,7 +304,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         f'<span>Roblox · Free</span><span>{esc(m["update_label"])}</span>'
         f'<span>Updated {esc(m["updated_en"])}</span></p>'
         '<p class="sfa-hero-lead">Complete guide to YWD Games\' <strong>[PVP] Snipe For Anime</strong>: '
-        f'all {m["active_codes_count"]} active codes, beginner Range and dummy progression, Classes and 20-fight PVP Battle, '
+        f'{m["active_codes_count"]} listed codes (2 gameplay-checked, 3 community-listed), beginner Range and dummy progression, Classes and PVP Battle (20 fights shown on unlock), '
         f'all {m["badges_count"]} official badges, and the {m["gamepasses_count"]}-pass Robux value calculator.</p>'
         '<div class="sfa-hero-actions">'
         f'<a class="btn btn-hero-red" href="{BASE}codes/">Get Active Codes</a>'
@@ -326,20 +333,20 @@ def render_hub(data: dict, m: dict) -> tuple:
         '<div class="sfa-hub-entries-top">'
         f'<a class="sfa-entry-card sfa-entry-card--feature" href="{BASE}codes/">'
         f'<div class="sfa-entry-head">{icon_slot(f"/assets/{GAME}/icons/badge-lucky-shot.webp", large=True)}'
-        f'<span class="sfa-entry-title">Active Codes ({m["active_codes_count"]} Live)</span></div>'
-        '<p class="sfa-entry-desc">Copy all active codes for free Gems, Lucky Snipes, and 2x Range Training boosts, see where the Codes bar hides inside the Shop menu, and avoid expired codes like RELEASE.</p>'
+        f'<span class="sfa-entry-title">Codes ({m["active_codes_count"]} Listed)</span></div>'
+        '<p class="sfa-entry-desc">Copy 2 gameplay-checked and 3 community-listed codes for free Gems, Lucky Snipes, and 2x Range Training boosts, see where the Codes bar hides inside the Shop menu, and avoid expired codes like RELEASE.</p>'
         '<span class="sfa-entry-cta">Open Codes &amp; Redeem Steps →</span></a>'
         f'<a class="sfa-entry-card sfa-entry-card--feature" href="{BASE}beginner-guide/">'
         f'<div class="sfa-entry-head">{icon_slot(f"/assets/{GAME}/icons/badge-rookie-sniper.webp", large=True)}'
         '<span class="sfa-entry-title">Beginner Guide: Range, Guns &amp; Cash</span></div>'
-        '<p class="sfa-entry-desc">First 30-minute route: dummy upgrade prices ($2.5K to $100K), base slot scaling, free Santa Egg 70% income copy, 30-minute AFK cap, and official game disambiguation.</p>'
+        '<p class="sfa-entry-desc">First 30-minute route: dummy upgrade prices ($2.5K to $100K), base slot scaling, free Santa Egg 70% income copy, ~30-minute AFK diminishing returns, and official game disambiguation.</p>'
         '<span class="sfa-entry-cta">Read Beginner Walkthrough →</span></a>'
         "</div>"
         '<div class="sfa-hub-entries-sub">'
         f'<a class="sfa-entry-card" href="{BASE}classes-and-pvp/">'
         f'<div class="sfa-entry-head">{icon_slot(f"/assets/{GAME}/icons/gp-class-auto-roll.webp")}'
         '<span class="sfa-entry-title">Classes &amp; PVP Battle</span></div>'
-        '<p class="sfa-entry-desc">Observed class drop rates (Nine Tails 1.85%, Demon Mark 8%), 20-fight PVP manual sniper assist, and Goblin Rush rewards.</p>'
+        '<p class="sfa-entry-desc">Observed class drop rates (Nine Tails 1.85%, Demon Mark 8%), PVP manual sniper assist (20 fights left on unlock), and Goblin Rush rewards.</p>'
         '<span class="sfa-entry-cta">Explore Classes &amp; PVP →</span></a>'
         f'<a class="sfa-entry-card" href="{BASE}gamepasses-and-upgrades/">'
         f'<div class="sfa-entry-head">{icon_slot(f"/assets/{GAME}/icons/gp-x2-range.webp")}'
@@ -429,7 +436,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         ),
         (
             "How does PVP Battle work in Snipe for Anime?",
-            "Added in the December 26 update, PVP Battle unlocks on the left HUD with 20 fights per cycle. Your strongest base lineup battles a matched rival automatically, and you can fire your sniper rifle during the match to focus down the opponent's highest-HP unit.",
+            "Added in the December 26 update, PVP Battle unlocks on the left HUD showing 20 fights left in gameplay. Your strongest base lineup battles a matched rival automatically, and you can fire your sniper rifle during the match to focus down the opponent's highest-HP unit.",
         ),
         (
             "Which Snipe for Anime GamePass gives the best Robux value?",
@@ -557,7 +564,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         "</ol>"
         + img_figure(
             f"/assets/{GAME}/frames/shop-codes-redeem.webp",
-            "Snipe for Anime Shop popup scrolled to the bottom Codes input field with the green REDEEM button and blue JOIN US button",
+            "Snipe for Anime Shop popup scrolled to the bottom Codes input field with the green REDEEM button and dark gray JOIN US button",
             eager=True,
         )
         + "</section>"
@@ -572,7 +579,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         "</div>"
         + img_figure(
             f"/assets/{GAME}/frames/hud-aim-start.webp",
-            "Main Snipe for Anime HUD showing the left Shop button and top-right LUCKY SNIPE toggle during an active aiming session",
+            "Main Snipe for Anime HUD showing the left Shop and Index buttons and top-right LUCKY SNIPE toggle during an active aiming session",
         )
         + "</section>"
         '<section id="expired-codes" class="sfa-section">'
@@ -582,8 +589,8 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         "</section>"
         '<section id="where-codes-drop" class="sfa-section">'
         "<h2>Where New Codes Are Posted</h2>"
-        '<p class="prose-block">YWD Games releases milestone codes around Likes, Visits, Favorites, CCU records, and weekly Saturday <strong>Admin Abuse</strong> updates. '
-        f'Check the <a href="{esc(m["official_url"])}" target="_blank" rel="noopener noreferrer">official Roblox experience page</a> and the in-game <strong>JOIN US</strong> group button inside the Shop menu every Saturday at 19:00 UTC. '
+        '<p class="prose-block">YWD Games releases milestone codes around Likes, Visits, Favorites, CCU records, and Saturday <strong>Admin Abuse</strong> updates. '
+        f'Check the <a href="{esc(m["official_url"])}" target="_blank" rel="noopener noreferrer">official Roblox experience page</a> and the in-game <strong>JOIN US</strong> group button inside the Shop menu on Saturdays (past Virtual Events began at 23:00, 21:00, and 19:00 UTC; the next event is scheduled for January 2, 2027 at 19:00 UTC). '
         f'Need more free boosts between code drops? Farm <a href="{BASE}classes-and-pvp/#events">Goblin Rush</a> for Goblin Coins or follow our <a href="{BASE}beginner-guide/">Beginner Guide</a>.</p>'
         + img_figure(
             f"/assets/{GAME}/frames/goblin-rush-upgrades.webp",
@@ -668,12 +675,12 @@ def render_beginner(data: dict, m: dict) -> tuple:
         "Use your mouse scroll wheel or zoom keys while aiming downrange to inspect distant spawns cleanly, and note that catching an already-owned common unit skips the long reveal animation while new rare or size-rolled catches play the full size ladder.</p>"
         + img_figure(
             f"/assets/{GAME}/frames/hud-aim-start.webp",
-            "Snipe for Anime gameplay HUD showing SHOOT A CHARACTER prompt, left Shop/Index/Battle menu, and right Lucky Snipe/Event/Anime controls",
+            "Snipe for Anime gameplay HUD showing SHOOT A CHARACTER prompt, left Shop and Index buttons, and right Lucky Snipe, Event, and Anime controls",
             eager=True,
         )
         + img_figure(
             f"/assets/{GAME}/frames/dummy-range-training.webp",
-            "Player training Range on a base dummy stand with the top RANGE 1160 bar and green LEAVE button visible",
+            "Player training Range on a base dummy stand with the top RANGE: 1.16B progress bar and red LEAVE button visible",
         )
         + "</section>"
         '<section id="range-and-base" class="sfa-section">'
@@ -702,7 +709,7 @@ def render_beginner(data: dict, m: dict) -> tuple:
         f"<tbody>{gun_rows}</tbody></table></div>"
         + img_figure(
             f"/assets/{GAME}/frames/far-zone-sniping.webp",
-            "Long-range aiming across distant Snipe for Anime spawn zones using an upgraded rifle to target higher-rarity anime units",
+            "Close-up gameplay view of a player aiming an upgraded rifle inside the Snipe for Anime arena",
         )
         + "</section>"
         '<section id="santa-egg-afk" class="sfa-section">'
@@ -866,7 +873,7 @@ def render_classes_pvp(data: dict, m: dict) -> tuple:
         '<section id="pvp-battle" class="sfa-section">'
         "<h2>How the [PVP] Battle Mode Works (Dec 26 Update)</h2>"
         '<p class="prose-block">Once you advance past early progression, a green <strong>BATTLE UNLOCKED!</strong> notification opens the left-side <strong>Battle</strong> menu. '
-        "Each cycle grants <strong>20 fights</strong> against matched rivals. Your strongest equipped base lineup enters the arena automatically—so always press <strong>Equip Best</strong> before queuing—and you can actively snipe rival units during the brawl. "
+        "Observed gameplay shows <strong>20 fights left</strong> on the battle counter against matched rivals. Your strongest equipped base lineup enters the arena automatically—so always press <strong>Equip Best</strong> before queuing—and you can actively snipe rival units during the brawl. "
         "Focus-firing the opponent's tankiest Divine or Secret unit while your own top-rarity fighters soak damage turns close matchups into consistent wins.</p>"
         + img_figure(
             f"/assets/{GAME}/frames/pvp-battle-unlocked.webp",
@@ -959,7 +966,7 @@ def render_gamepasses(data: dict, m: dict) -> tuple:
         "</div>"
         '<div id="robux-budget-planner" class="calc-box" data-sfa-filter-table>'
         "<h2>Official GamePass Table &amp; Robux Budget Planner</h2>"
-        "<p>Tick passes directly in the table or enter a Robux budget and click <strong>Pick Best Combo</strong> to select the highest-ROI permanent upgrades within your exact budget.</p>"
+        "<p>Tick passes directly in the table or enter a whole Robux budget and click <strong>Pick Best Combo</strong> to select the highest-ROI passes within your budget (permanent Range, Class, and Cash passes are prioritized first; the seasonal Christmas Premium Pass is only added last if budget remains).</p>"
         '<div class="calc-controls">'
         '<div class="filter-field"><label for="gp-budget-input">Your Robux Budget (R$)</label><input id="gp-budget-input" type="number" min="0" max="100000" step="1" value="100"></div>'
         '<button type="button" id="gp-recommend-btn" class="btn btn-primary">Pick Best Combo</button>'
@@ -1012,7 +1019,7 @@ def render_gamepasses(data: dict, m: dict) -> tuple:
         )
         + img_figure(
             f"/assets/{GAME}/frames/far-zone-sniping.webp",
-            "Sniping deep-zone anime units after balancing dummy Range upgrades with mid-to-late rifles",
+            "Close-up gameplay view of a player holding an upgraded rifle after balancing dummy Range upgrades with mid-to-late weapons",
         )
         + "</section>"
         + render_faq_section(faqs)
@@ -1045,7 +1052,7 @@ def render_about(data: dict, m: dict, email: str) -> str:
         "<p>This guide section is published by <strong>Megabonk.org</strong>. We are not affiliated with, endorsed by, or sponsored by YWD Games, Roblox Corporation, or any anime license holder. Official icons, thumbnails, and gameplay captures are used strictly for identification and player reference.</p>"
         "<h2>How Data Is Verified</h2>"
         f'<p>Core experience details (Place ID <code>119411665146303</code>, Universe ID <code>10780419410</code>, live snapshot counts, all {m["badges_count"]} official badges, all {m["gamepasses_count"]} active GamePasses totaling {m["gamepasses_total_robux"]} R$, and Virtual Events schedule) are queried directly from public Roblox APIs. '
-        "In-game mechanics—including Shop-bottom code redemption, dummy pad costs, Santa Egg 70% income copying, Classes drop rates, Goblin Rush rewards, and 20-fight PVP Battle—are cross-checked across multiple recent gameplay recordings and clearly separated from official API metrics.</p>"
+        "In-game mechanics—including Shop-bottom code redemption, dummy pad costs, Santa Egg 70% income copying, Classes drop rates, Goblin Rush rewards, and PVP Battle (showing 20 fights left on unlock)—are cross-checked across multiple recent gameplay recordings and clearly separated from official API metrics.</p>"
         "<h2>Clone &amp; Sister Game Disambiguation</h2>"
         "<p>This hub covers only YWD Games' <strong>[PVP] Snipe For Anime</strong> (Place <code>119411665146303</code>). We explicitly exclude clone listings such as <em>Scope for Anime!</em> (<code>108022672764813</code>) and separate titles like <em>Snipe For Animals</em> or <em>Snipe For Baddies</em> so codes and mechanics never mix.</p>"
         "<h2>Corrections &amp; Contact</h2>"
@@ -1107,7 +1114,7 @@ def render_404(m: dict) -> str:
         "<h2>Popular Snipe for Anime Pages</h2>"
         "<ul>"
         f'<li><a href="{BASE}">Snipe for Anime Guide &amp; Wiki Home</a></li>'
-        f'<li><a href="{BASE}codes/">Active Codes ({m["active_codes_count"]} Live) &amp; Shop Redeem Steps</a></li>'
+        f'<li><a href="{BASE}codes/">Listed Codes ({m["active_codes_count"]} Active) &amp; Shop Redeem Steps</a></li>'
         f'<li><a href="{BASE}beginner-guide/">Beginner Guide: Range, Guns &amp; Santa Egg</a></li>'
         f'<li><a href="{BASE}classes-and-pvp/">Classes, PVP Battle, Goblin Rush &amp; Badges</a></li>'
         f'<li><a href="{BASE}gamepasses-and-upgrades/">Official GamePasses &amp; Robux Value Calculator</a></li>'
