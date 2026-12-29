@@ -271,10 +271,12 @@ def build_home(data, codes_state, versions):
         )
 
     # S-Tier preview strip (8 picks)
+    featured_build_slugs = {"mega-raichu-y", "mega-floette", "mega-charizard-y"}
     stier_cards = []
     for p in s_tier:
+        card_href = f"{BASE}{p['slug']}-build/" if p["slug"] in featured_build_slugs else f"{BASE}tier-list/?pokemon={escape(p['slug'], quote=True)}#pk-{escape(p['slug'], quote=True)}"
         stier_cards.append(
-            f'<a class="pc-stier-card" href="{BASE}tier-list/#pk-{escape(p["slug"], quote=True)}">'
+            f'<a class="pc-stier-card" href="{card_href}">'
             f'<img src="{escape(p["icon"], quote=True)}" width="48" height="48" loading="lazy" alt="">'
             f'<span class="st-body"><span class="st-name">{escape(p["name"])}</span>'
             f'<span class="st-role">{escape(p["role"])} · {p["score"]:.1f}</span></span></a>'
@@ -758,6 +760,7 @@ def build_mega_evolutions(data, versions):
             f'<p>{escape(ab["effect"])}</p></div>'
         )
 
+    featured_build_slugs = {"mega-raichu-y", "mega-floette", "mega-charizard-y"}
     rows = []
     for m in megas:
         st = m["stats"]
@@ -766,13 +769,18 @@ def build_mega_evolutions(data, versions):
         b_cls = "badge-new" if m["is_reg_md"] else ("badge-za" if m["is_za_new"] else "badge-classic")
         ab_html = f'<strong>{escape(m["ability"])}</strong> <span class="badge badge-new">New</span>' if m["is_new_ability"] else escape(m["ability"])
         tier_html = f'<span class="badge badge-tier-{escape(m["tier"], quote=True)}">{escape(m["tier"])}</span>'
+        name_html = (
+            f'<a href="{BASE}{escape(m["slug"], quote=True)}-build/"><strong>{escape(m["name"])}</strong></a> <small>· Build Guide</small>'
+            if m["slug"] in featured_build_slugs
+            else f'<span>{escape(m["name"])}</span>'
+        )
         rows.append(
             f'<tr id="mega-{escape(m["slug"], quote=True)}" data-slug="{escape(m["slug"], quote=True)}" '
             f'data-dex="{m["dex"]}" data-name="{escape(m["name"], quote=True)}" data-bst="{m["bst"]}" '
             f'data-spe="{spe}" data-types="{escape(",".join(m["types"]), quote=True)}" '
             f'data-za="{"1" if m["is_za_new"] else "0"}" data-regmd="{"1" if m["is_reg_md"] else "0"}" '
             f'data-new-ab="{"1" if m["is_new_ability"] else "0"}">'
-            f'<td><div class="entity-cell"><img src="{escape(m["icon"], quote=True)}" width="40" height="40" loading="lazy" alt=""><span>{escape(m["name"])}</span></div></td>'
+            f'<td><div class="entity-cell"><img src="{escape(m["icon"], quote=True)}" width="40" height="40" loading="lazy" alt="">{name_html}</div></td>'
             f'<td>{type_pills(m["types"])}</td>'
             f'<td>{ab_html}</td>'
             f'<td><strong>{m["bst"]}</strong><br><small>{stat_str}</small></td>'
@@ -812,6 +820,7 @@ def build_mega_evolutions(data, versions):
         </p>
         <div class="quick-answer">
           <p><strong>All {len(megas)} Omni Ring Megas:</strong> Filter by type, Legends: Z-A newcomers, Reg M-D debuts (<strong>Mega Heatran, Latias, Latios, Tatsugiri</strong>), and the <strong>8 new Abilities</strong>. Stats show HP/Atk/Def/SpA/SpD/Spe.</p>
+          <p style="margin-top:8px;"><strong>Top Mega Build Guides:</strong> <a href="{BASE}mega-raichu-y-build/">Mega Raichu Y (S-Tier)</a> · <a href="{BASE}mega-floette-build/">Mega Floette (S-Tier)</a> · <a href="{BASE}mega-charizard-y-build/">Mega Charizard Y (#1 Sun Core)</a></p>
         </div>
         <nav class="toc" aria-label="On this page">
           <span class="toc-label">Jump to:</span>
@@ -912,14 +921,16 @@ def build_teams(data, versions):
     cores = data["top_cores"]
     new_items = data["reg_md"]["new_items"]
 
+    featured_build_slugs = {"mega-raichu-y", "mega-floette", "mega-charizard-y"}
     loadout_cards = []
     for t in featured:
         slots = []
         for m in t["members"]:
             cls = "roster-slot is-mega" if m["is_mega"] else "roster-slot"
+            slot_href = f"{BASE}{m['slug']}-build/" if m["slug"] in featured_build_slugs else f"{BASE}tier-list/?pokemon={escape(m['slug'], quote=True)}#pk-{escape(m['slug'], quote=True)}"
             slots.append(
-                f'<div class="{cls}"><img src="{escape(m["icon"], quote=True)}" width="48" height="48" loading="eager" alt="">'
-                f'<span>{escape(m["name"])}</span></div>'
+                f'<a class="{cls}" href="{slot_href}"><img src="{escape(m["icon"], quote=True)}" width="48" height="48" loading="eager" alt="">'
+                f'<span>{escape(m["name"])}</span></a>'
             )
         loadout_cards.append(
             f'<div class="loadout">'
@@ -1396,6 +1407,209 @@ def build_vp_training(data, as_of_str, versions):
     return html, [f[0] for f in faqs]
 
 
+def build_mega_entity_page(data, mega_slug, versions):
+    """Single-entity Reg M-D Mega Build Guide derived 100% from data/pokemon-champions-data.json."""
+    meta = data["meta"]
+    tl_item = next((p for p in data["tier_list"] if p["slug"] == mega_slug), data["tier_list"][0])
+    mg_item = next((m for m in data["megas"] if m["slug"] == mega_slug), data["megas"][0])
+    st = mg_item["stats"] if len(mg_item.get("stats") or []) == 6 else [0, 0, 0, 0, 0, 0]
+    vp = data["vp_rules"]
+
+    matching_teams = [t for t in data["top_teams"] if any(m["slug"] == mega_slug for m in t["members"])]
+    matching_cores = [c for c in data["top_cores"] if any(m["slug"] == mega_slug for m in c["members"])]
+    featured_build_slugs = {"mega-raichu-y", "mega-floette", "mega-charizard-y"}
+
+    team_cards = []
+    for t in matching_teams[:4]:
+        slots = []
+        for m in t["members"]:
+            cls = "roster-slot is-mega" if m["is_mega"] else "roster-slot"
+            href = (
+                f"{BASE}{m['slug']}-build/"
+                if m["slug"] in featured_build_slugs
+                else f"{BASE}tier-list/?pokemon={escape(m['slug'], quote=True)}#pk-{escape(m['slug'], quote=True)}"
+            )
+            slots.append(
+                f'<a class="{cls}" href="{href}"><img src="{escape(m["icon"], quote=True)}" width="48" height="48" loading="lazy" alt="">'
+                f'<span>{escape(m["name"])}</span></a>'
+            )
+        team_cards.append(
+            f'<div class="loadout">'
+            f'<div class="loadout-head"><h3>#{t["rank"]} {escape(t["archetype"])}</h3>'
+            f'<div class="loadout-stats"><span class="badge badge-active">{t["win_rate"]:.1f}% WR</span>'
+            f'<span class="badge badge-tier-A">{t["sample_teams"]} teams</span></div></div>'
+            f'<div class="roster-six">{"".join(slots)}</div>'
+            f'<p><strong>Default Leads:</strong> {escape(t["lead_pair"])}</p>'
+            f'<p>{escape(t["strategy"])}</p>'
+            f'<p><strong>Matchup Swap:</strong> {escape(t["swap_note"])}</p>'
+            f'</div>'
+        )
+
+    core_rows = []
+    for c in matching_cores:
+        pair_html = " + ".join(
+            f'<span class="entity-cell"><img src="{escape(m["icon"], quote=True)}" width="32" height="32" loading="lazy" alt=""><span>{escape(m["name"])}</span></span>'
+            for m in c["members"]
+        )
+        core_rows.append(
+            f'<tr><td><strong>#{c["rank"]}</strong></td><td>{pair_html}</td>'
+            f'<td><strong>{c["win_rate"]:.1f}%</strong></td><td>{c["play_rate"]:.1f}% ({c["sample_teams"]})</td>'
+            f'<td>{escape(c["synergy"])}</td></tr>'
+        )
+
+    peer_megas = [p for p in data["tier_list"] if p.get("is_mega") and p["slug"] != mega_slug][:6]
+    peer_rows = []
+    for p in peer_megas:
+        p_mg = next((m for m in data["megas"] if m["slug"] == p["slug"]), None)
+        ab = p_mg["ability"] if p_mg else "—"
+        bst = p_mg["bst"] if p_mg else "—"
+        p_href = (
+            f"{BASE}{p['slug']}-build/"
+            if p["slug"] in featured_build_slugs
+            else f"{BASE}mega-evolutions/?mega={escape(p['slug'], quote=True)}#mega-{escape(p['slug'], quote=True)}"
+        )
+        peer_rows.append(
+            f'<tr><td><a class="entity-cell" href="{p_href}"><img src="{escape(p["icon"], quote=True)}" width="36" height="36" loading="lazy" alt=""><span>{escape(p["name"])}</span></a></td>'
+            f'<td><span class="badge badge-tier-{escape(p["tier"], quote=True)}">{escape(p["tier"])} (#{p["rank"]})</span></td>'
+            f'<td>{type_pills(p["types"])}</td><td><strong>{bst}</strong></td><td>{escape(ab)}</td><td>{escape(p["role"])}</td></tr>'
+        )
+
+    best_wr_team = max(matching_teams, key=lambda x: float(x["win_rate"])) if matching_teams else data["top_teams"][0]
+    faqs = [
+        (
+            f"What tier is {mg_item['name']} in Pokémon Champions Regulation M-D?",
+            f"{mg_item['name']} ranks #{tl_item['rank']} overall ({tl_item['tier']} Tier, {tl_item['score']:.1f} score) as a {tl_item['role']} in Regulation M-D (v{meta['version']}). {tl_item['reason']}",
+        ),
+        (
+            f"What are {mg_item['name']}'s exact stats and Mega Ability?",
+            f"{mg_item['name']} has {mg_item['bst']} BST (HP {st[0]} / Atk {st[1]} / Def {st[2]} / SpA {st[3]} / SpD {st[4]} / Spe {st[5]}) with the {mg_item['ability']} Ability.",
+        ),
+        (
+            f"How do you unlock {mg_item['name']}'s Mega Stone in Pokémon Champions?",
+            f"{mg_item['obtain_note']}. Trigger Mega Evolution once per match via the Omni Ring while holding the matching Mega Stone.",
+        ),
+        (
+            f"How much VP does it take to train {mg_item['name']} to 66 Stat Points?",
+            f"Maxing {vp['stat_point_cap_total']} Stat Points (capped at {vp['stat_point_cap_single']} per stat) costs {vp['stat_point_cap_total'] * vp['cost_per_stat_point']} VP at {vp['cost_per_stat_point']} VP per point, plus {vp['cost_nature']} VP to change Nature and {vp['cost_move']} VP per move swap.",
+        ),
+    ]
+
+    cores_section = ""
+    if core_rows:
+        cores_section = f"""
+        <h2 id="best-partners">Top Tournament Partner Cores ({len(core_rows)} Verified Pairs)</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Rank</th><th>Partner Core</th><th>Win Rate</th><th>Share (Teams)</th><th>Why It Wins</th></tr></thead>
+            <tbody>{''.join(core_rows)}</tbody>
+          </table>
+        </div>
+        """
+
+    main_html = f"""
+    <div class="wrap">
+      <div class="guide-head">
+        <div class="entity-cell" style="margin-bottom:8px;">
+          <img src="{escape(mg_item['icon'], quote=True)}" width="64" height="64" loading="eager" alt="{escape(mg_item['name'], quote=True)} icon">
+          <div>
+            <h1 style="margin:0;">{escape(mg_item['name'])} Build Guide (Reg M-D)</h1>
+            <p class="page-meta" style="margin:6px 0 0;">
+              <span class="meta-pill">Patch v{escape(meta['version'])} · Reg M-D</span>
+              <span class="meta-pill crimson">Tier {escape(tl_item['tier'])} · Rank #{tl_item['rank']} ({tl_item['score']:.1f})</span>
+              <span>Megabonk.org · Updated {escape(meta['updated_human'])}</span>
+            </p>
+          </div>
+        </div>
+        <div class="quick-answer">
+          <p><strong>{escape(mg_item['name'])}</strong> ({type_pills(mg_item['types'])}) sits at <strong>Rank #{tl_item['rank']} ({escape(tl_item['tier'])} Tier)</strong> with <strong>{mg_item['bst']} BST</strong> and <strong>{escape(mg_item['ability'])}</strong>. {escape(tl_item['reason'])} Appears on <strong>{len(matching_teams)}</strong> ranked tournament rosters (led by <strong>#{best_wr_team['rank']} {escape(best_wr_team['archetype'])}</strong> at <strong>{best_wr_team['win_rate']:.1f}% WR</strong>).</p>
+          <div class="pc-hero-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
+            <a class="btn-primary" href="{BASE}tier-list/?pokemon={escape(mega_slug, quote=True)}#pk-{escape(mega_slug, quote=True)}">Inspect in Reg M-D Tier List</a>
+            <a class="btn-secondary" href="{BASE}mega-evolutions/?mega={escape(mega_slug, quote=True)}#mega-{escape(mega_slug, quote=True)}">Open in 87-Mega Database</a>
+            <a class="btn-secondary" href="{BASE}vp-training/#vp-calc">Plan 32/66 Stat Points &amp; VP</a>
+          </div>
+        </div>
+        <nav class="toc" aria-label="On this page">
+          <span class="toc-label">Jump to:</span>
+          <a href="#stats-ability">Stats &amp; Mega Stone</a>
+          <a href="#tournament-teams">Top Tournament Teams ({len(matching_teams)})</a>
+          {"<a href=\"#best-partners\">Best Partner Cores</a>" if core_rows else ""}
+          <a href="#training-plan">32/66 Stat Points &amp; Singles Role</a>
+          <a href="#mega-compare">Compare Top Reg M-D Megas</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+
+      <article class="prose">
+        <h2 id="stats-ability">{escape(mg_item['name'])} Base Stats, Ability &amp; Unlock Path</h2>
+        {fig("/assets/pokemon-champions/frames/mega-evolution-800.webp", f"Pokémon Champions Omni Ring Mega Evolution showcase featuring {mg_item['name']} and Regulation M-D forms", eager=True, src_1280="/assets/pokemon-champions/frames/mega-evolution-1280.webp")}
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Types</th><th>Mega Ability</th><th>BST</th><th>HP</th><th>Atk</th><th>Def</th><th>SpA</th><th>SpD</th><th>Spe</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>{type_pills(mg_item['types'])}</td>
+                <td><strong>{escape(mg_item['ability'])}</strong></td>
+                <td><strong>{mg_item['bst']}</strong></td>
+                <td>{st[0]}</td><td>{st[1]}</td><td>{st[2]}</td><td>{st[3]}</td><td>{st[4]}</td><td>{st[5]}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Mega Stone Unlock:</strong> {escape(mg_item['obtain_note'])} ({escape(mg_item['batch'])}).</li>
+          <li><strong>Doubles Role ({escape(tl_item['role'])}):</strong> {escape(tl_item['reason'])}</li>
+          <li><strong>3v3 Singles Role:</strong> {escape(tl_item.get('singles_note') or tl_item['reason'])}</li>
+        </ul>
+
+        <h2 id="tournament-teams">Best {escape(mg_item['name'])} Teams in Regulation M-D ({len(matching_teams)} Proven Rosters)</h2>
+        <p>Every 6-Pokémon team below is taken from verified Regulation M-D tournament rosters on our <a href="{BASE}teams/">Best Reg M-D Teams hub</a>. Click any teammate to jump straight to their Tier List breakdown or Mega Build guide:</p>
+        <div class="loadouts-grid" aria-label="{escape(mg_item['name'], quote=True)} tournament team loadouts">
+          {''.join(team_cards)}
+        </div>
+        {fig("/assets/pokemon-champions/frames/team-preview-800.webp", f"Pokémon Champions Team Preview screen for selecting a Bring-4 or Bring-3 lead pair around {mg_item['name']}", src_1280="/assets/pokemon-champions/frames/team-preview-1280.webp")}
+
+        {cores_section}
+
+        <h2 id="training-plan">32/66 Stat Points Training &amp; Dual-Mega Pairing</h2>
+        <ul>
+          <li><strong>Stat Point Budget ({vp['stat_point_cap_single']}/{vp['stat_point_cap_total']}):</strong> Offensive special Megas typically invest <strong>{vp['stat_point_cap_single']} SpA / {vp['stat_point_cap_single']} Spe / 2 HP</strong> (or shave 4–6 Speed points into HP/Def to survive Choice Specs spread moves). Calculate exact VP cost ({vp['stat_point_cap_total'] * vp['cost_per_stat_point']} VP for 66 points) in our <a href="{BASE}vp-training/#vp-calc">VP &amp; Stat Points Calculator</a>.</li>
+          <li><strong>Dual-Mega Flexibility:</strong> Because the Omni Ring allows only one Mega Evolution per match, pair {escape(mg_item['name'])} with a second complementary Mega on your 6-slot team—check our <a href="{BASE}mega-raichu-y-build/">Mega Raichu Y</a>, <a href="{BASE}mega-floette-build/">Mega Floette</a>, and <a href="{BASE}mega-charizard-y-build/">Mega Charizard Y</a> guides to compare complementary weather and terrain leads.</li>
+          <li><strong>Zero-Waste Testing:</strong> Use your free 7-day Trial Recruitment at Roster Ranch before paying {vp['cost_permanent_recruit']:,} VP for permanent recruitment.</li>
+        </ul>
+
+        <h2 id="mega-compare">Compare {escape(mg_item['name'])} vs Other Top Reg M-D Megas</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Mega Pokémon</th><th>Reg M-D Tier</th><th>Types</th><th>BST</th><th>Ability</th><th>Role</th></tr></thead>
+            <tbody>{''.join(peer_rows)}</tbody>
+          </table>
+        </div>
+
+        <section id="faq">
+          <h2>{escape(mg_item['name'])} FAQ</h2>
+          {faq_block(faqs)}
+        </section>
+      </article>
+      <p class="back-top"><a href="#main">Back to top ↑</a></p>
+    </div>
+    """
+
+    html = shell(
+        title=f"{mg_item['name']} Build Guide (Reg M-D): Stats, Teams & Counters",
+        desc=f"Complete Pokémon Champions v{meta['version']} {mg_item['name']} guide: {mg_item['bst']} BST stats, {mg_item['ability']} ability, {len(matching_teams)} Reg M-D tournament teams, and 32/66 VP training.",
+        canonical_path=f"{BASE}{mega_slug}-build/",
+        og_image="/assets/pokemon-champions/frames/mega-evolution-800.webp",
+        body_class="guide-layout pokemon-champions-theme pokemon-champions-guide",
+        data_format="build",
+        main_html=main_html,
+        include_ads=True,
+        include_tools_js=False,
+        theme_v=versions["theme"],
+        tools_v=versions["tools"],
+    )
+    return html, [f[0] for f in faqs]
+
+
 def build_trust_and_404(data, email, versions):
     meta = data["meta"]
     about_main = f"""
@@ -1663,6 +1877,9 @@ def register_seo_and_pages_list(faq_map):
         f"{SITE}{BASE}teams/",
         f"{SITE}{BASE}codes/",
         f"{SITE}{BASE}vp-training/",
+        f"{SITE}{BASE}mega-raichu-y-build/",
+        f"{SITE}{BASE}mega-floette-build/",
+        f"{SITE}{BASE}mega-charizard-y-build/",
         f"{SITE}{BASE}about/",
         f"{SITE}{BASE}contact/",
     ]
@@ -1682,6 +1899,9 @@ def render_all(data, codes_raw, as_of_str, email, versions):
     tm_html, tm_qs = build_teams(data, versions)
     cd_html, cd_qs = build_codes(data, codes_raw, codes_state, versions)
     vp_html, vp_qs = build_vp_training(data, as_of_str, versions)
+    mry_html, mry_qs = build_mega_entity_page(data, "mega-raichu-y", versions)
+    mfl_html, mfl_qs = build_mega_entity_page(data, "mega-floette", versions)
+    mcy_html, mcy_qs = build_mega_entity_page(data, "mega-charizard-y", versions)
     ab_html, ct_html, e404_html = build_trust_and_404(data, email, versions)
     return [
         ("pokemon-champions/index.html", home_html, home_qs),
@@ -1690,6 +1910,9 @@ def render_all(data, codes_raw, as_of_str, email, versions):
         ("pokemon-champions/teams/index.html", tm_html, tm_qs),
         ("pokemon-champions/codes/index.html", cd_html, cd_qs),
         ("pokemon-champions/vp-training/index.html", vp_html, vp_qs),
+        ("pokemon-champions/mega-raichu-y-build/index.html", mry_html, mry_qs),
+        ("pokemon-champions/mega-floette-build/index.html", mfl_html, mfl_qs),
+        ("pokemon-champions/mega-charizard-y-build/index.html", mcy_html, mcy_qs),
         ("pokemon-champions/about/index.html", ab_html, []),
         ("pokemon-champions/contact/index.html", ct_html, []),
         ("pokemon-champions/404.html", e404_html, []),

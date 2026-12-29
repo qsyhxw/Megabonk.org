@@ -316,6 +316,9 @@ def build_home(data: dict, m: dict, email: str) -> tuple:
         f'<a class="pk-deck-card m-patch" href="{BASE}regions-battle-tower/#updates"><img class="pk-icon" src="/assets/pokelike/icons/pokesort.webp" width="{iw}" height="{ih}" alt="" loading="eager"><div class="pk-deck-body"><strong>v{esc(ver)} Patch &amp; Pokésort</strong><span>SpireMon Gen 2, weekly Out With The Old &amp; daily Pokésort.</span></div></a>'
         "</div>"
         '<div class="pk-quick-grid">'
+        f'<a href="{BASE}dragon-trait-build/">Dragon Trait Build</a>'
+        f'<a href="{BASE}fire-trait-build/">Fire Trait Build</a>'
+        f'<a href="{BASE}mega-rayquaza-build/">Mega Rayquaza Build</a>'
         f'<a href="{BASE}traits/?tier=S">S-Tier Traits</a>'
         f'<a href="{BASE}mega-evolutions/?starter=yes">Starter Megas ({m["starter_megas_count"]})</a>'
         f'<a href="{BASE}items-relics/?cat=Held">{m["held_count"]} Held Items</a>'
@@ -345,10 +348,10 @@ def build_home(data: dict, m: dict, email: str) -> tuple:
         '<div class="pk-wrap">'
         '<div class="pk-preview-band">'
         '<div class="pk-preview-head">'
-        f'<h2>Top Battle Tower Traits Preview ({m["traits_count"]} Types)</h2>'
+        f'<h2>Top Battle Tower Traits &amp; Featured Deep Builds ({m["traits_count"]} Types)</h2>'
         f'<a href="{BASE}traits/">Open full {m["traits_count"]}-type Tier 1–{max_t} table →</a>'
         "</div>"
-        f'<p class="pk-preview-note">S/A badges below are editorial <strong>Community Tier</strong> ratings; numeric tier effects come directly from the live Pokelike v{esc(ver)} client.</p>'
+        f'<p class="pk-preview-note">S/A badges below are editorial <strong>Community Tier</strong> ratings; numeric tier effects come directly from the live Pokelike v{esc(ver)} client. Jump straight into a full synergy breakdown for <a href="{BASE}dragon-trait-build/">Dragon Trait Build</a>, <a href="{BASE}fire-trait-build/">Fire Trait Build</a>, or <a href="{BASE}mega-rayquaza-build/">Mega Rayquaza</a>.</p>'
         f'<div class="pk-trait-strip">{trait_cards}</div>'
         "</div>"
         '<div class="article-layout"><article class="prose">'
@@ -411,11 +414,19 @@ def build_traits(data: dict, m: dict) -> tuple:
             f'<details class="tier-all"><summary>All {len(tiers)} tiers (T1–T{len(tiers)})</summary>'
             f'<ol class="tier-steps">{steps_li}</ol></details>'
         )
+        deep_links = []
+        if sl == "dragon":
+            deep_links.append(f'<a href="{BASE}dragon-trait-build/">Full Dragon Build</a>')
+        elif sl == "fire":
+            deep_links.append(f'<a href="{BASE}fire-trait-build/">Full Fire Build</a>')
+        deep_links.append(f'<a href="{BASE}mega-evolutions/?type={esc(t["name"])}">Filter Megas</a>')
+        deep_links.append(f'<a href="{BASE}items-relics/?type={esc(t["name"])}">Filter Relics</a>')
+        deep_meta = f'<span class="sub-meta">{" · ".join(deep_links)}</span>'
         search = f"{t['name']} {t['tier']} {t['summary']} {' '.join(tiers)}"
         rows.append(
             f'<tr id="trait-{sl}" data-filter-item data-slug="{sl}" data-name="{esc(t["name"])}" '
             f'data-tier="{esc(t["tier"])}" data-rank="{tier_order.get(t["tier"], 1)}" data-search="{esc(search)}">'
-            f'<td><strong>{esc(t["name"])}</strong><span class="sub-meta">{esc(t["summary"])}</span>{details_html}</td>'
+            f'<td><strong>{esc(t["name"])}</strong><span class="sub-meta">{esc(t["summary"])}</span>{deep_meta}{details_html}</td>'
             f'<td>{tier_badge(t["tier"])}</td>'
             f'<td>{esc(t1)}</td>'
             f'<td>{esc(t3)}</td>'
@@ -461,11 +472,12 @@ def build_traits(data: dict, m: dict) -> tuple:
         )),
         ("best-combos", "Top Trait combinations for Battle Tower & Hardcore", (
             '<div class="pk-card-grid">'
-            '<div class="pk-card"><h3>Fire + Flying + Dragon (Speed Sweep)</h3><p>Combine Flying turn-1 Speed stages with Fire turn-1 Attack/Sp.Attack stages and Dragon KO snowballing. Pairs cleanly with Charizard (Fire/Flying) and Dragonite (Dragon/Flying) to cover all three traits efficiently.</p></div>'
-            '<div class="pk-card"><h3>Electric + Dark (Multi-Hit Crit Engine)</h3><p>Electric adds extra hits per attack (up to +2 extra hits +40% at Tier 12) while Dark stacks up to +300% crit chance, multiplying on-hit Relics and crit Mega Abilities like Winning Streak.</p></div>'
-            '<div class="pk-card"><h3>Steel + Ghost + Normal (Hardcore Wall)</h3><p>Steel reduces incoming damage up to 90% with damage reflect, Normal boosts max HP up to +300%, and Ghost executes stalled bosses below 50% HP while healing your active wall.</p></div>'
+            f'<div class="pk-card"><h3>Fire + Flying + Dragon (Speed Sweep)</h3><p>Combine Flying turn-1 Speed stages with Fire turn-1 Attack/Sp.Attack stages and Dragon KO snowballing. Pairs cleanly with Charizard (Fire/Flying) and Dragonite (Dragon/Flying) to cover all three traits efficiently. See <a href="{BASE}dragon-trait-build/">Dragon Trait Build</a> and <a href="{BASE}fire-trait-build/">Fire Trait Build</a>.</p></div>'
+            f'<div class="pk-card"><h3>Electric + Dark (Multi-Hit Crit Engine)</h3><p>Electric adds extra hits per attack (up to +2 extra hits +40% at Tier 12) while Dark stacks up to +300% crit chance, multiplying on-hit Relics and crit Mega Abilities like Winning Streak. <a href="{BASE}items-relics/?type=Electric">Inspect Electric Relics →</a></p></div>'
+            f'<div class="pk-card"><h3>Steel + Ghost + Normal (Hardcore Wall)</h3><p>Steel reduces incoming damage up to 90% with damage reflect, Normal boosts max HP up to +300%, and Ghost executes stalled bosses below 50% HP while healing your active wall. <a href="{BASE}items-relics/?type=Steel">Inspect Steel Relics →</a></p></div>'
             "</div>"
             + img_fig("/assets/pokelike/frames/battle-tower-800.webp", "Pokelike Battle Tower Normal and Hardcore screen showing Kanto and Johto staged towers")
+            + img_fig("/assets/pokelike/frames/story-regions-800.webp", "Pokelike Story regions selector where Kanto through Kalos unlock regional starter pools for Battle Tower")
         )),
         ("synergy-relics", "Boosting Trait points & pairing Relics", (
             f"<p>Dual-type Pokémon count toward both of their types simultaneously, making dual-type sweepers like Charizard, Gyarados, Kingdra, and Dragonite the fastest way to reach Tier 6+ thresholds. "
@@ -504,11 +516,18 @@ def build_megas(data: dict, m: dict) -> tuple:
         t_attr = "|".join(mg["types"])
         st_flag = "yes" if mg.get("starter") else "no"
         search = f"{mg['mega_name']} {mg['stone_name']} {' '.join(mg['types'])} {mg['ability_name_en']} {mg['ability_desc_en']} {'starter' if mg.get('starter') else ''}"
+        name_extra = ""
+        if sl == "mega-rayquaza":
+            name_extra = f' · <a href="{BASE}mega-rayquaza-build/">Full Build Guide</a>'
+        elif "Dragon" in mg["types"]:
+            name_extra = f' · <a href="{BASE}traits/?trait=dragon">Dragon Trait</a>'
+        elif "Fire" in mg["types"]:
+            name_extra = f' · <a href="{BASE}traits/?trait=fire">Fire Trait</a>'
         rows.append(
             f'<tr id="mega-{sl}" data-filter-item data-slug="{sl}" data-name="{esc(mg["mega_name"])}" '
             f'data-type="{esc(t_attr)}" data-tier="{mg["tier"]}" data-starter="{st_flag}" '
             f'data-bst="{mg["bst"]}" data-spe="{st["spe"]}" data-atk="{max(st["atk"], st["spa"])}" data-search="{esc(search)}">'
-            f'<td><strong>{esc(mg["mega_name"])}</strong><span class="sub-meta">{esc(mg["stone_name"])} · Tier {mg["tier"]}{" · Starter" if mg.get("starter") else ""}</span></td>'
+            f'<td><strong>{esc(mg["mega_name"])}</strong><span class="sub-meta">{esc(mg["stone_name"])} · Tier {mg["tier"]}{" · Starter" if mg.get("starter") else ""}{name_extra}</span></td>'
             f'<td>{type_pills(mg["types"])}</td>'
             f'<td><strong>{mg["bst"]}</strong><span class="sub-meta">HP {st["hp"]} / Atk {st["atk"]} / Def {st["def"]} / SpA {st["spa"]} / SpD {st["spd"]} / Spe {st["spe"]}</span></td>'
             f'<td><strong>{esc(mg["ability_name_en"])}:</strong> {esc(mg["ability_desc_en"])}</td></tr>'
@@ -558,16 +577,18 @@ def build_megas(data: dict, m: dict) -> tuple:
 
     sections = [
         ("all-megas", f"All {m['megas_count']} Mega Evolutions & Abilities", (
-            f"<p>Every Mega Stone below replaces or adds a dedicated Mega Ability from Pokelike v{esc(ver)}. Pair Mega typing with matching <a href=\"{BASE}traits/\">Battle Tower Traits</a> for compounded scaling.</p>"
+            img_fig("/assets/pokelike/frames/battle-tower-800.webp", "Pokelike Battle Tower Normal and Hardcore selector where Stage 6 Hardcore awards a Mega Token", eager=True)
+            + f'<p>Every Mega Stone below replaces or adds a dedicated Mega Ability from Pokelike v{esc(ver)}. Pair Mega typing with matching <a href="{BASE}traits/">Battle Tower Traits</a> for compounded scaling, or jump to our deep breakdowns for <a href="{BASE}mega-rayquaza-build/">Mega Rayquaza</a>, <a href="{BASE}dragon-trait-build/">Dragon Trait Megas</a>, and <a href="{BASE}fire-trait-build/">Fire Trait Megas</a>.</p>'
             f"{filter_ui}"
         )),
         ("top-megas", "Standout Mega Evolutions by playstyle", (
             '<div class="pk-card-grid">'
-            '<div class="pk-card"><h3>Mega Blastoise (Double Barrel)</h3><p>On-hit effects trigger twice—turning Water Trait debuffs, Poison stacks, and proc-based Relics into double value every turn.</p></div>'
-            '<div class="pk-card"><h3>Mega Venusaur (Verdant Heart)</h3><p>Drains 10% of its max HP from the enemy at the end of every turn and heals itself for the same amount, excelling in attrition Hardcore floors.</p></div>'
-            '<div class="pk-card"><h3>Mega Charizard Y &amp; Mega Blaziken</h3><p>High-BST Fire sweepers that pair naturally with Fire and Flying S-tier Traits to sweep Steel and Dragon walls before taking return damage.</p></div>'
+            f'<div class="pk-card"><h3>Mega Rayquaza (Earth\'s Protector)</h3><p>Leads raw BST at 780 while canceling weaknesses/resistances and boosting Flying moves by +30%—fueling both <a href="{BASE}traits/?trait=dragon">Dragon</a> and <a href="{BASE}traits/?trait=flying">Flying</a> S-tier Traits. <a href="{BASE}mega-rayquaza-build/">Read Mega Rayquaza Build →</a></p></div>'
+            f'<div class="pk-card"><h3>Mega Blastoise (Double Barrel)</h3><p>On-hit effects trigger twice—turning <a href="{BASE}traits/?trait=water">Water Trait</a> debuffs, Poison stacks, and proc-based Relics into double value every turn. <a href="{BASE}items-relics/?type=Water">Water Relics →</a></p></div>'
+            f'<div class="pk-card"><h3>Mega Charizard Y &amp; Mega Blaziken</h3><p>High-BST Fire sweepers that pair naturally with <a href="{BASE}fire-trait-build/">Fire</a> and Flying S-tier Traits to sweep Steel and Dragon walls before taking return damage.</p></div>'
             "</div>"
             + img_fig("/assets/pokelike/frames/patch-notes-800.webp", f"Pokelike v{ver} Patch Notes screen detailing SpireMon Gen 2 and seasonal events")
+            + img_fig("/assets/pokelike/frames/item-guide-800.webp", "Pokelike Item Guide listing Relics that pair with Mega Evolutions and type Traits")
         )),
         ("faq", "Frequently asked questions", faq_html(faqs)),
     ]
@@ -655,6 +676,7 @@ def build_items(data: dict, m: dict) -> tuple:
     sections = [
         ("all-items", f"All {m['active_items_total']} active Relics, Held Items & Usables", (
             img_fig("/assets/pokelike/frames/item-guide-800.webp", f"Pokelike in-game Item Guide displaying {m['relics_count']} Relics with type badges and descriptions", eager=True)
+            + f'<p>Quick filter presets: <a href="{BASE}items-relics/?type=Dragon">Dragon Relics</a> · <a href="{BASE}items-relics/?type=Fire">Fire Relics</a> · <a href="{BASE}items-relics/?type=Flying">Flying Relics</a> · <a href="{BASE}items-relics/?cat=Held">Held Items</a> · <a href="{BASE}items-relics/?cat=Usable">Usables</a>.</p>'
             + filter_ui
         )),
         ("priority-picks", "Highest-impact Held Items & Usables", (
@@ -663,6 +685,8 @@ def build_items(data: dict, m: dict) -> tuple:
             '<div class="pk-card"><h3>Tempo &amp; Coverage</h3><p><strong>Lucky Egg</strong> (30% chance for +1 extra level after battles) prevents falling behind regional bosses, while <strong>Metronome</strong> lets dual-types attack with their secondary type at +20% damage.</p></div>'
             f'<div class="pk-card"><h3>{m["usable_count"]} Usable Consumables</h3><p><strong>Sacred Ash</strong> (full revive/heal), <strong>Rare Candy</strong> (+3 levels), <strong>Moon Stone</strong> (force-evolve regardless of level), and <strong>TM</strong> (+1 move tier upgrade).</p></div>'
             "</div>"
+            + img_fig("/assets/pokelike/frames/battle-tower-800.webp", "Pokelike Battle Tower run modes where Relics stack passively across stages")
+            + img_fig("/assets/pokelike/frames/patch-notes-800.webp", f"Pokelike v{ver} Patch Notes documenting active Relics and item balance updates")
         )),
         ("faq", "Frequently asked questions", faq_html(faqs)),
     ]
@@ -869,7 +893,8 @@ def build_about(data: dict, m: dict, email: str) -> str:
     max_t = m["max_trait_tiers"]
     sections = [
         ("who", "About this Pokelike guide hub", (
-            f"<p>This Pokelike section on Megabonk.org is an independent fan reference covering <strong>pokelike.xyz</strong> (developed by Beezy and team). "
+            img_fig("/assets/pokelike/promo/home-hero-800.webp", f"Pokelike v{ver} browser game title screen covering Story, Battle Tower, Challenges, and Pokésort", eager=True)
+            + f"<p>This Pokelike section on Megabonk.org is an independent fan reference covering <strong>pokelike.xyz</strong> (developed by Beezy and team). "
             "It is not affiliated with, endorsed by, or sponsored by Pokelike, Nintendo, Creatures, GAME FREAK, or The Pokémon Company.</p>"
         )),
         ("data", "How our Pokelike tables are maintained", (
@@ -903,7 +928,8 @@ def build_contact(data: dict, m: dict, email: str) -> str:
     ver = m["version"]
     sections = [
         ("email", "Report Pokelike updates or data corrections", (
-            f'<p>Email <a href="mailto:{esc(email)}">{esc(email)}</a> with the subject line <strong>Pokelike v{esc(ver)} Correction</strong> to report:</p>'
+            img_fig("/assets/pokelike/frames/patch-notes-800.webp", f"Pokelike v{ver} Patch Notes screen used to track weekly Friday updates", eager=True)
+            + f'<p>Email <a href="mailto:{esc(email)}">{esc(email)}</a> with the subject line <strong>Pokelike v{esc(ver)} Correction</strong> to report:</p>'
             "<ul>"
             "<li>New or rebalanced Battle Tower Traits and Mega Abilities after weekly updates.</li>"
             "<li>Newly added or retired Relics, Held Items, or Story regions.</li>"
@@ -952,6 +978,235 @@ def build_404(data: dict, m: dict) -> str:
     )
 
 
+def build_trait_build_page(data: dict, m: dict, trait_name: str, slug: str, pair_types: list) -> tuple:
+    """Single-entity deep Trait Build guide derived 100% from data/pokelike-data.json."""
+    ver = m["version"]
+    max_t = m["max_trait_tiers"]
+    tr = next((t for t in data["traits"] if t["name"].lower() == trait_name.lower()), data["traits"][0])
+    t_name = tr["name"]
+    t_slug = slugify(t_name)
+    tiers = tr.get("all_tiers") or [tr["t1"], tr["t3"], tr["t6"], tr["t12"]]
+    t1 = tiers[0]
+    t6 = tiers[5] if len(tiers) > 5 else tiers[-1]
+    t12 = tiers[-1]
+
+    matching_megas = sorted(
+        [mg for mg in data["megas"] if t_name in (mg.get("types") or [])],
+        key=lambda x: (-int(x.get("bst") or 0), x["mega_name"]),
+    )
+    matching_relics = [r for r in data["relics"] if t_name in (r.get("types") or [])]
+
+    tier_rows = "".join(
+        f'<tr><td><strong>Tier {idx}</strong></td><td>{esc(val)}</td></tr>'
+        for idx, val in enumerate(tiers, 1)
+    )
+    mega_rows = "".join(
+        f'<tr><td><strong>{esc(mg["mega_name"])}</strong><span class="sub-meta">{esc(mg["stone_name"])} · Tier {mg["tier"]}'
+        + (f' · <a href="{BASE}mega-rayquaza-build/">Full Guide</a>' if slugify(mg["mega_name"]) == "mega-rayquaza" else f' · <a href="{BASE}mega-evolutions/?mega={slugify(mg["mega_name"])}">Inspect in DB</a>')
+        + f'</span></td><td>{type_pills(mg["types"])}</td>'
+        + f'<td><strong>{mg["bst"]}</strong><span class="sub-meta">HP {mg["stats"]["hp"]} / Atk {mg["stats"]["atk"]} / SpA {mg["stats"]["spa"]} / Spe {mg["stats"]["spe"]}</span></td>'
+        + f'<td><strong>{esc(mg["ability_name_en"])}:</strong> {esc(mg["ability_desc_en"])}</td></tr>'
+        for mg in matching_megas
+    )
+    relic_rows = "".join(
+        f'<tr><td><strong>{esc(r["name"])}</strong><span class="sub-meta"><a href="{BASE}items-relics/?item={slugify(r["id"] or r["name"])}">Filter in Item DB</a></span></td>'
+        f'<td>{type_pills(r["types"])}</td><td>{esc(r["desc"])}</td></tr>'
+        for r in matching_relics
+    )
+
+    lead_mega = matching_megas[0] if matching_megas else data["megas"][0]
+    pair_links = " and ".join(
+        f'<a href="{BASE}traits/?trait={slugify(pt)}">{esc(pt)} Trait</a>' for pt in pair_types
+    )
+    pair_names = " + ".join(pair_types)
+    faqs = [
+        (
+            f"What does the {t_name} Trait do at max Tier {len(tiers)} in Pokelike v{ver}?",
+            f"At Tier 1 the {t_name} Trait grants {t1}; by Tier 6 it scales to {t6}; and at max Tier {len(tiers)} it reaches {t12}. {tr['summary']}",
+        ),
+        (
+            f"Which Mega Evolution is strongest for a {t_name} Trait team?",
+            f"In v{ver}, {len(matching_megas)} Mega Evolutions carry {t_name} typing, led in raw BST by {lead_mega['mega_name']} ({lead_mega['bst']} BST, {lead_mega['stone_name']}, {lead_mega['ability_name_en']}).",
+        ),
+        (
+            f"How many {t_name}-synergy Relics exist in Pokelike v{ver}?",
+            f"The live v{ver} Item Guide lists {len(matching_relics)} active Relics tagged with {t_name} synergy. You can filter every one directly in our Items & Relics database with ?type={t_name}.",
+        ),
+        (
+            f"Which secondary Traits pair best with {t_name} in Battle Tower?",
+            f"Dual-type {t_name} sweepers pair cleanly with {pair_names} Traits so a single party slot advances two Tier tracks at once without diluting Pokéball upgrades.",
+        ),
+    ]
+
+    answer = (
+        f'<p>The <strong>{esc(t_name)} Trait</strong> is rated <strong>Community {esc(tr["tier"])}-Tier</strong> in Pokelike v{esc(ver)}: '
+        f'{esc(tr["summary"])} Scaling from <strong>{esc(t1)}</strong> (Tier 1) up to <strong>{esc(t12)}</strong> (Tier {len(tiers)}), '
+        f'it connects with <strong>{len(matching_megas)} {esc(t_name)} Mega Evolutions</strong> (led by <strong>{esc(lead_mega["mega_name"])}</strong> at {lead_mega["bst"]} BST) '
+        f'and <strong>{len(matching_relics)} {esc(t_name)}-tagged Relics</strong>.</p>'
+        f'<div class="answer-actions">'
+        f'<a class="pk-btn" href="{BASE}traits/?trait={esc(t_slug)}">Open {esc(t_name)} in Trait Table</a>'
+        f'<a class="pk-btn-sec" href="{BASE}mega-evolutions/?type={esc(t_name)}">Filter {len(matching_megas)} {esc(t_name)} Megas</a>'
+        f'<a class="pk-btn-sec" href="{BASE}items-relics/?type={esc(t_name)}">Filter {len(matching_relics)} {esc(t_name)} Relics</a>'
+        f'</div>'
+    )
+
+    sections = [
+        ("breakpoints", f"{t_name} Trait Tier 1–{len(tiers)} Exact Breakpoints (v{ver})", (
+            img_fig("/assets/pokelike/frames/battle-tower-800.webp", f"Pokelike Battle Tower run screen where {t_name} Trait stacks up to Tier {len(tiers)}", eager=True)
+            + f'<p>Every tier value below comes directly from the live Pokelike v{esc(ver)} client. Dual-type {esc(t_name)} Pokémon contribute points toward both types at once—pair with {pair_links} to hit high thresholds quickly.</p>'
+            + f'<div class="table-wrap" tabindex="0" role="region" aria-label="{esc(t_name)} Trait tiers">'
+            + f'<table><thead><tr><th>Trait Tier</th><th>Exact In-Game Effect (v{esc(ver)})</th></tr></thead><tbody>{tier_rows}</tbody></table></div>'
+        )),
+        ("megas", f"All {len(matching_megas)} {t_name} Mega Evolutions & Abilities", (
+            img_fig("/assets/pokelike/frames/story-regions-800.webp", f"Pokelike Story regions selector for catching {t_name} starters and Mega candidates")
+            + f'<p>All {len(matching_megas)} Mega Evolutions carrying the {esc(t_name)} type in v{esc(ver)}, sorted by Base Stat Total (BST). Open the <a href="{BASE}mega-evolutions/?type={esc(t_name)}">interactive Mega Evolutions filter pre-set to {esc(t_name)}</a> to sort by Speed or Stone Tier:</p>'
+            + f'<div class="table-wrap" tabindex="0" role="region" aria-label="{esc(t_name)} Mega Evolutions">'
+            + f'<table><thead><tr><th>Mega &amp; Stone</th><th>Types</th><th>BST &amp; Key Stats</th><th>Mega Ability (v{esc(ver)})</th></tr></thead><tbody>{mega_rows}</tbody></table></div>'
+        )),
+        ("relics", f"All {len(matching_relics)} {t_name}-Synergy Relics & Held Staples", (
+            img_fig("/assets/pokelike/frames/item-guide-800.webp", f"Pokelike Item Guide listing {t_name} synergy Relics and passive triggers")
+            + f'<p>Stacking {esc(t_name)}-tagged Relics multiplies your Trait tempo across multi-wave Battle Tower floors. Pair these {len(matching_relics)} passives with <a href="{BASE}items-relics/?cat=Held">Held Items</a> like Choice Band, Choice Specs, Scope Lens, or Leftovers:</p>'
+            + f'<div class="table-wrap" tabindex="0" role="region" aria-label="{esc(t_name)} Relics">'
+            + f'<table><thead><tr><th>Relic</th><th>Synergy Types</th><th>Exact Effect (v{esc(ver)})</th></tr></thead><tbody>{relic_rows}</tbody></table></div>'
+        )),
+        ("team-plan", f"Recommended {t_name} Battle Tower Pairings", (
+            '<div class="pk-card-grid">'
+            f'<div class="pk-card"><h3>Dual-Type Core ({esc(pair_names)})</h3><p>Anchor your 4–6 Pokémon roster with dual-type {esc(t_name)} sweepers so each slot advances {esc(t_name)} alongside {pair_links} simultaneously.</p></div>'
+            f'<div class="pk-card"><h3>Mega Spike Timing</h3><p>Prioritize Stage 6 Hardcore for the guaranteed Mega Token (<a href="{BASE}regions-battle-tower/#tower-rewards">Hardcore reward table</a>), targeting <strong>{esc(lead_mega["mega_name"])}</strong> ({esc(lead_mega["stone_name"])}) or your highest-tier {esc(t_name)} Mega.</p></div>'
+            f'<div class="pk-card"><h3>Related Deep Builds</h3><p>Compare this synergy against <a href="{BASE}dragon-trait-build/">Dragon Trait Build</a>, <a href="{BASE}fire-trait-build/">Fire Trait Build</a>, and our <a href="{BASE}mega-rayquaza-build/">Mega Rayquaza Guide</a>.</p></div>'
+            "</div>"
+        )),
+        ("faq", "Frequently asked questions", faq_html(faqs)),
+    ]
+
+    main_html = render_guide_main(
+        eyebrow=f"POKELIKE · PATCH v{ver} SYNERGY BUILD",
+        h1=f"Pokelike {t_name} Trait Build Guide (v{ver}): Best Megas & Relics",
+        byline=f"Megabonk.org · Updated {m['checked_date_en']} · Patch v{ver}",
+        answer_html=answer,
+        sections=sections,
+    )
+    html_out = render_shell(
+        rel_url=f"{BASE}{slug}/",
+        title=f"Pokelike {t_name} Trait Build Guide (v{ver}): {len(matching_megas)} Megas & {len(matching_relics)} Relics",
+        desc=f"Complete Pokelike v{ver} {t_name} Trait build guide: all {len(tiers)} exact tiers, all {len(matching_megas)} {t_name} Mega Evolutions, {len(matching_relics)} synergy Relics, and Battle Tower pairings.",
+        body_html=main_html,
+        version=ver,
+        format_name="other",
+        with_tools=False,
+    )
+    return html_out, faqs
+
+
+def build_mega_rayquaza_page(data: dict, m: dict) -> tuple:
+    """Single-entity deep Mega Rayquaza guide derived 100% from data/pokelike-data.json."""
+    ver = m["version"]
+    ray = next((mg for mg in data["megas"] if slugify(mg["mega_name"]) == "mega-rayquaza"), data["megas"][0])
+    st = ray["stats"]
+    ray_types = ray.get("types") or ["Dragon", "Flying"]
+    trait_objs = [t for t in data["traits"] if t["name"] in ray_types]
+    if not trait_objs:
+        trait_objs = data["traits"][:2]
+    relics_both = [r for r in data["relics"] if any(tp in (r.get("types") or []) for tp in ray_types)]
+    peers = sorted(data["megas"], key=lambda x: (-int(x.get("bst") or 0), x["mega_name"]))[:6]
+
+    trait_cards = "".join(
+        f'<div class="pk-card"><h3>{esc(t["name"])} Trait ({esc(t["tier"])}-Tier)</h3>'
+        f'<p>{esc(t["summary"])} <strong>T1:</strong> {esc((t.get("all_tiers") or [t["t1"]])[0])} · '
+        f'<strong>T6:</strong> {esc((t.get("all_tiers") or [t["t6"]]*6)[5])} · '
+        f'<strong>Max:</strong> {esc((t.get("all_tiers") or [t["t12"]])[-1])}. '
+        f'<a href="{BASE}traits/?trait={slugify(t["name"])}">Full {esc(t["name"])} tiers →</a></p></div>'
+        for t in trait_objs
+    )
+    relic_rows = "".join(
+        f'<tr><td><strong>{esc(r["name"])}</strong><span class="sub-meta"><a href="{BASE}items-relics/?item={slugify(r["id"] or r["name"])}">Inspect in Item DB</a></span></td>'
+        f'<td>{type_pills(r["types"])}</td><td>{esc(r["desc"])}</td></tr>'
+        for r in relics_both[:16]
+    )
+    peer_rows = "".join(
+        f'<tr><td><strong>{esc(mg["mega_name"])}</strong><span class="sub-meta">{esc(mg["stone_name"])} · Tier {mg["tier"]}</span></td>'
+        f'<td>{type_pills(mg["types"])}</td><td><strong>{mg["bst"]}</strong> (Atk {mg["stats"]["atk"]} / SpA {mg["stats"]["spa"]} / Spe {mg["stats"]["spe"]})</td>'
+        f'<td><strong>{esc(mg["ability_name_en"])}:</strong> {esc(mg["ability_desc_en"])}</td></tr>'
+        for mg in peers
+    )
+
+    faqs = [
+        (
+            f"What is {ray['mega_name']}'s Mega Stone and Mega Ability in Pokelike v{ver}?",
+            f"{ray['mega_name']} uses {ray['stone_name']} (Stone Tier {ray['tier']}) and gains the unique ability {ray['ability_name_en']}: {ray['ability_desc_en']}",
+        ),
+        (
+            f"What are {ray['mega_name']}'s exact stats in Pokelike v{ver}?",
+            f"{ray['mega_name']} reaches {ray['bst']} BST with HP {st['hp']}, Attack {st['atk']}, Defense {st['def']}, Sp.Attack {st['spa']}, Sp.Defense {st['spd']}, and Speed {st['spe']}.",
+        ),
+        (
+            f"Which Traits and Relics work best with {ray['mega_name']}?",
+            f"Because {ray['mega_name']} is {'/'.join(ray_types)}, every slot advances both traits simultaneously—combining {len(relics_both)} active {'/'.join(ray_types)} Relics across Battle Tower runs.",
+        ),
+        (
+            f"How do you get Mega Stones like {ray['stone_name']} in Pokelike?",
+            f"Clear Stage 6 of Battle Tower Hardcore for a guaranteed Mega Token and watch Mega Weekend or seasonal events; see our Regions & Battle Tower guide for all {m['tower_stages_count']} Hardcore milestones.",
+        ),
+    ]
+
+    answer = (
+        f'<p><strong>{esc(ray["mega_name"])}</strong> sits at the top of Pokelike v{esc(ver)} raw power with <strong>{ray["bst"]} BST</strong> '
+        f'(<strong>{st["atk"]} Atk / {st["spa"]} SpA / {st["spe"]} Spe</strong>), unlocked via <strong>{esc(ray["stone_name"])}</strong> (Tier {ray["tier"]}). '
+        f'Its Mega Ability <strong>{esc(ray["ability_name_en"])}</strong>—{esc(ray["ability_desc_en"])}—turns dual {"/".join(ray_types)} scaling into an unresisted Battle Tower sweeper.</p>'
+        f'<div class="answer-actions">'
+        f'<a class="pk-btn" href="{BASE}mega-evolutions/?mega={slugify(ray["mega_name"])}">Inspect in Mega DB</a>'
+        f'<a class="pk-btn-sec" href="{BASE}dragon-trait-build/">Dragon Trait Build</a>'
+        f'<a class="pk-btn-sec" href="{BASE}items-relics/?type=Flying">Filter Flying Relics</a>'
+        f'</div>'
+    )
+
+    sections = [
+        ("stats-ability", f"{ray['mega_name']} Stats, Stone & Mega Ability (v{ver})", (
+            img_fig("/assets/pokelike/promo/home-hero-800.webp", f"Pokelike v{ver} hub highlighting Battle Tower and Ranked modes where {ray['mega_name']} excels", eager=True)
+            + '<div class="table-wrap" tabindex="0" role="region" aria-label="Mega Rayquaza full stat profile">'
+            + '<table><thead><tr><th>Stone &amp; Tier</th><th>Types</th><th>BST</th><th>HP</th><th>Atk</th><th>Def</th><th>SpA</th><th>SpD</th><th>Spe</th></tr></thead>'
+            + f'<tbody><tr><td><strong>{esc(ray["stone_name"])}</strong> (Tier {ray["tier"]})</td><td>{type_pills(ray_types)}</td>'
+            + f'<td><strong>{ray["bst"]}</strong></td><td>{st["hp"]}</td><td>{st["atk"]}</td><td>{st["def"]}</td><td>{st["spa"]}</td><td>{st["spd"]}</td><td>{st["spe"]}</td></tr></tbody></table></div>'
+            + f'<p><strong>{esc(ray["ability_name_en"])} (v{esc(ver)}):</strong> {esc(ray["ability_desc_en"])}</p>'
+        )),
+        ("trait-synergy", "Dual S-Tier Trait Scaling (Dragon + Flying)", (
+            img_fig("/assets/pokelike/frames/battle-tower-800.webp", "Pokelike Battle Tower Normal and Hardcore screen for stacking Dragon and Flying Traits")
+            + f'<div class="pk-card-grid">{trait_cards}</div>'
+            + f'<p>Because {esc(ray["mega_name"])} carries both {" and ".join(ray_types)} types, it advances both S-tier Battle Tower tracks at the same time. Combine with <a href="{BASE}fire-trait-build/">Fire Trait</a> (e.g. Mega Charizard Y) for turn-1 Attack/Sp.Attack stages plus turn-1 Speed stages.</p>'
+        )),
+        ("best-relics", f"Top {len(relics_both[:16])} Dragon & Flying Relics (of {len(relics_both)} Matching)", (
+            img_fig("/assets/pokelike/frames/item-guide-800.webp", "Pokelike Item Guide showcasing Dragon and Flying synergy Relics")
+            + f'<p>Filter the complete list in our <a href="{BASE}items-relics/?type=Dragon">Dragon Relics filter</a> or <a href="{BASE}items-relics/?type=Flying">Flying Relics filter</a>. Top synergies for {esc(ray["mega_name"])}:</p>'
+            + '<div class="table-wrap" tabindex="0" role="region" aria-label="Best Relics for Mega Rayquaza">'
+            + f'<table><thead><tr><th>Relic</th><th>Synergy Types</th><th>Exact Effect (v{esc(ver)})</th></tr></thead><tbody>{relic_rows}</tbody></table></div>'
+        )),
+        ("bst-comparison", "Top High-BST Mega Comparison", (
+            f'<p>How {esc(ray["mega_name"])} compares against the highest-BST Mega Evolutions in Pokelike v{esc(ver)} (<a href="{BASE}mega-evolutions/?sort=bst">sort all {m["megas_count"]} Megas by BST →</a>):</p>'
+            + '<div class="table-wrap" tabindex="0" role="region" aria-label="Top BST Mega Evolutions comparison">'
+            + f'<table><thead><tr><th>Mega &amp; Stone</th><th>Types</th><th>BST &amp; Offenses</th><th>Mega Ability (v{esc(ver)})</th></tr></thead><tbody>{peer_rows}</tbody></table></div>'
+        )),
+        ("faq", "Frequently asked questions", faq_html(faqs)),
+    ]
+
+    main_html = render_guide_main(
+        eyebrow=f"POKELIKE · PATCH v{ver} MEGA BUILD",
+        h1=f"Pokelike {ray['mega_name']} Build Guide (v{ver}): Stone, Traits & Relics",
+        byline=f"Megabonk.org · Updated {m['checked_date_en']} · Patch v{ver}",
+        answer_html=answer,
+        sections=sections,
+    )
+    html_out = render_shell(
+        rel_url=f"{BASE}mega-rayquaza-build/",
+        title=f"Pokelike {ray['mega_name']} Build Guide (v{ver}): {ray['bst']} BST, Traits & Relics",
+        desc=f"Complete Pokelike v{ver} {ray['mega_name']} guide: {ray['stone_name']} unlock path, {ray['ability_name_en']} mechanics, Dragon & Flying Trait scaling, and top Relics.",
+        body_html=main_html,
+        version=ver,
+        format_name="other",
+        with_tools=False,
+    )
+    return html_out, faqs
+
+
 def build_manifest_dict(data: dict, m: dict) -> dict:
     ver = m["version"]
     max_t = m["max_trait_tiers"]
@@ -991,6 +1246,9 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
                     "sections": [],
                     "links": [
                         {"label": "Pokelike Starting Hub", "href": BASE},
+                        {"label": "Dragon Trait Build", "href": f"{BASE}dragon-trait-build/"},
+                        {"label": "Fire Trait Build", "href": f"{BASE}fire-trait-build/"},
+                        {"label": "Mega Rayquaza Build", "href": f"{BASE}mega-rayquaza-build/"},
                         {"label": "Guía en Español (ES)", "href": f"{BASE}es/"},
                         {"label": f"v{ver} Patch Notes", "href": f"{BASE}regions-battle-tower/#updates"},
                         {"label": "Hardcore Tower Rewards", "href": f"{BASE}regions-battle-tower/#tower-rewards"},
@@ -1014,6 +1272,9 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
             {"slug": "mega-evolutions", "title": f"All {m['megas_count']} Mega Evolutions", "section": "megas", "nav_label": "Megas", "updated": BUILD_DATE, "related": ["traits", "items-relics", "regions-battle-tower", "es"]},
             {"slug": "items-relics", "title": f"{m['active_items_total']} Items & Relics", "section": "items", "nav_label": "Items & Relics", "updated": BUILD_DATE, "related": ["traits", "mega-evolutions", "regions-battle-tower", "es"]},
             {"slug": "regions-battle-tower", "title": f"{m['regions_count']} Regions & Battle Tower", "section": "regions", "nav_label": "Regions & Tower", "updated": m["checked_date"], "related": ["traits", "mega-evolutions", "items-relics", "es"]},
+            {"slug": "dragon-trait-build", "title": f"Dragon Trait Build Guide (v{ver})", "section": "traits", "nav_label": "Dragon Build", "updated": m["checked_date"], "related": ["traits", "mega-rayquaza-build", "fire-trait-build", "mega-evolutions", "items-relics"]},
+            {"slug": "fire-trait-build", "title": f"Fire Trait Build Guide (v{ver})", "section": "traits", "nav_label": "Fire Build", "updated": m["checked_date"], "related": ["traits", "dragon-trait-build", "mega-evolutions", "items-relics"]},
+            {"slug": "mega-rayquaza-build", "title": f"Mega Rayquaza Build Guide (v{ver})", "section": "megas", "nav_label": "Mega Rayquaza", "updated": m["checked_date"], "related": ["mega-evolutions", "dragon-trait-build", "traits", "items-relics"]},
             {"slug": "es", "title": "Guía de Pokelike en Español", "section": "es", "nav_label": "Español", "updated": m["checked_date"], "related": ["traits", "mega-evolutions", "items-relics", "regions-battle-tower"]},
             {"slug": "about", "title": "About Pokelike Guide Hub", "section": "about", "plain": True, "updated": m["checked_date"]},
             {"slug": "contact", "title": "Contact Pokelike Guide Team", "section": "about", "plain": True, "updated": BUILD_DATE},
@@ -1050,6 +1311,18 @@ def render_all(data: dict, email: str) -> tuple:
     outputs[f"{GAME}/regions-battle-tower/index.html"] = h_rg
     faqs[f"{GAME}/regions-battle-tower/index.html"] = f_rg
 
+    h_drg, f_drg = build_trait_build_page(data, m, "Dragon", "dragon-trait-build", ["Flying", "Fire"])
+    outputs[f"{GAME}/dragon-trait-build/index.html"] = h_drg
+    faqs[f"{GAME}/dragon-trait-build/index.html"] = f_drg
+
+    h_fir, f_fir = build_trait_build_page(data, m, "Fire", "fire-trait-build", ["Flying", "Dragon"])
+    outputs[f"{GAME}/fire-trait-build/index.html"] = h_fir
+    faqs[f"{GAME}/fire-trait-build/index.html"] = f_fir
+
+    h_ray, f_ray = build_mega_rayquaza_page(data, m)
+    outputs[f"{GAME}/mega-rayquaza-build/index.html"] = h_ray
+    faqs[f"{GAME}/mega-rayquaza-build/index.html"] = f_ray
+
     h_es, f_es = build_es(data, m, email)
     outputs[f"{GAME}/es/index.html"] = h_es
     faqs[f"{GAME}/es/index.html"] = f_es
@@ -1083,6 +1356,9 @@ def sync_integrations() -> None:
         f"{GAME}/mega-evolutions/index.html",
         f"{GAME}/items-relics/index.html",
         f"{GAME}/regions-battle-tower/index.html",
+        f"{GAME}/dragon-trait-build/index.html",
+        f"{GAME}/fire-trait-build/index.html",
+        f"{GAME}/mega-rayquaza-build/index.html",
         f"{GAME}/es/index.html",
     ]
     tool_pages = [
@@ -1176,6 +1452,9 @@ def sync_pages_list() -> None:
         f"{SITE}{BASE}mega-evolutions/",
         f"{SITE}{BASE}items-relics/",
         f"{SITE}{BASE}regions-battle-tower/",
+        f"{SITE}{BASE}dragon-trait-build/",
+        f"{SITE}{BASE}fire-trait-build/",
+        f"{SITE}{BASE}mega-rayquaza-build/",
         f"{SITE}{BASE}es/",
         f"{SITE}{BASE}about/",
         f"{SITE}{BASE}contact/",
@@ -1243,6 +1522,9 @@ def sync_game_seo(faqs_by_rel: dict, html_by_rel=None, apply_edit: bool = True) 
             f"{GAME}/mega-evolutions/index.html",
             f"{GAME}/items-relics/index.html",
             f"{GAME}/regions-battle-tower/index.html",
+            f"{GAME}/dragon-trait-build/index.html",
+            f"{GAME}/fire-trait-build/index.html",
+            f"{GAME}/mega-rayquaza-build/index.html",
             f"{GAME}/es/index.html",
             f"{GAME}/about/index.html",
             f"{GAME}/contact/index.html",

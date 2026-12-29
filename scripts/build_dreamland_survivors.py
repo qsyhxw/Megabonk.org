@@ -464,7 +464,7 @@ def build_hub_page(data: dict, m: dict):
         f'<div class="ds-answer-box">'
         f'<p><strong>Top S-Tier Lv.25 Evolutions:</strong> Every run caps at {data["rules"]["weapon_max_slots"]} weapons and {data["rules"]["tome_max_slots"]} tomes. Push one carry weapon to Level {data["rules"]["weapon_max_level"]} quickly—no pairing tome is required.</p>'
         f'<div class="ds-loadout-strip">{s_preview}</div>'
-        f'<p><a href="{BASE}weapons-evolutions/?tier=S#weapons-db">Filter all S-tier weapons &rarr;</a> &middot; <a href="{BASE}items-tomes/?rarity=legendary#items-db">Filter all {m["items_legendary"]} Legendary items &rarr;</a></p>'
+        f'<p><a href="{BASE}weapons-evolutions/?tier=S#weapons-db">Filter all S-tier weapons &rarr;</a> &middot; <a href="{BASE}items-tomes/?rarity=legendary#items-db">Filter all {m["items_legendary"]} Legendary items &rarr;</a> &middot; <a href="{BASE}heroes-builds/?preset=mage-tempest-snowball#ds-build-validator">Open Crypt Mage Preset in 4-Slot Builder &rarr;</a> &middot; <a href="{BASE}heroes-builds/?preset=starter-plains-clear#ds-build-validator">0-Silver Starter Preset &rarr;</a></p>'
         f"</div>"
         f'<div class="ds-preview-grid">{"".join(realm_cards)}</div>'
         f"</section>"
@@ -704,7 +704,7 @@ def build_heroes_builds_page(data: dict, m: dict):
             f'<td><div class="ds-entity-cell">{sprite_slot(c["sprite_path"], large=True)}'
             f'<div><strong>{esc(c["name"])}</strong><span class="ds-entity-sub">{esc(cost_lbl)} &middot; {esc(c["playstyle"])}</span></div></div></td>'
             f'<td>{tier_badge(c["tier"])}</td>'
-            f'<td><a class="ds-loadout-chip" href="{BASE}weapons-evolutions/#weapon-{esc(c["starting_weapon"])}">'
+            f'<td><a class="ds-loadout-chip" href="{BASE}weapons-evolutions/?weapon={esc(c["starting_weapon"])}#weapon-{esc(c["starting_weapon"])}">'
             f'<img src="{esc(c["weapon_icon"])}" width="24" height="24" alt="" loading="lazy">'
             f'<span>{esc(c["starting_weapon_name"])}</span></a></td>'
             f'<td><strong>{c["base_hp"]} HP &middot; {esc(c["base_speed"])}</strong><span class="ds-entity-sub">{esc(" · ".join(c["base_bonuses"]))}</span></td>'
@@ -724,7 +724,7 @@ def build_heroes_builds_page(data: dict, m: dict):
         else:
             cost_summary += " · Listed shop item cost: 0 Silver"
         w_chips = "".join(
-            f'<a class="ds-loadout-chip" href="{BASE}weapons-evolutions/#weapon-{esc(wid)}">'
+            f'<a class="ds-loadout-chip" href="{BASE}weapons-evolutions/?weapon={esc(wid)}#weapon-{esc(wid)}">'
             f'<img src="{esc(weapons_by_id[wid]["icon_path"])}" width="24" height="24" alt="" loading="lazy">'
             f'<span>{esc(weapons_by_id[wid]["name"])}</span></a>'
             for wid in b["weapons"]
@@ -736,7 +736,7 @@ def build_heroes_builds_page(data: dict, m: dict):
             for tid in b["tomes"]
         )
         it_chips = "".join(
-            f'<a class="ds-loadout-chip" href="{BASE}items-tomes/#item-{esc(iid)}">'
+            f'<a class="ds-loadout-chip" href="{BASE}items-tomes/?item={esc(iid)}#item-{esc(iid)}">'
             f'<img src="{esc(items_by_id[iid]["icon_path"])}" width="24" height="24" alt="" loading="lazy">'
             f'<span>{esc(items_by_id[iid]["name"])}'
             + (f' ({items_by_id[iid]["cost"]} Silver)' if items_by_id[iid]["cost"] > 0 else (' (Achievement)' if items_by_id[iid].get("unlock_type") == "achievement" else ''))
@@ -755,6 +755,7 @@ def build_heroes_builds_page(data: dict, m: dict):
             f'<p><strong>4 Tomes:</strong></p><div class="ds-loadout-strip">{t_chips}</div>'
             f'<p><strong>Key Chest Items:</strong></p><div class="ds-loadout-strip">{it_chips}</div>'
             f'<ol>{phases_li}</ol>'
+            f'<p style="margin-top:10px;"><a class="ds-play-mini-btn" href="{BASE}heroes-builds/?preset={esc(b["id"])}#ds-build-validator">Load in 4-Slot Builder &rarr;</a></p>'
             f'</div>'
         )
 
@@ -1172,6 +1173,11 @@ def build_maps_upgrades_page(data: dict, m: dict):
         f"<h2>All {m['maps_count']} Maps &amp; 10:00 Boss Mechanics</h2>"
         f'<div class="ds-answer-box">'
         f'<p><strong>Quick Survival Rule:</strong> Boss HP jumps <strong>8.2x</strong> from Plains to Frostlands and <strong>90.4x</strong> in Forgotten Crypt. Step through the post-boss portal with <code>E</code> for a full 100% heal while keeping all 4 weapons, 4 tomes, items, and altar blessings.</p>'
+        f'<p style="margin-top:8px;"><strong>Recommended Boss Presets in 4-Slot Builder:</strong> '
+        f'<a href="{BASE}heroes-builds/?preset=starter-plains-clear#ds-build-validator">Plains Starter (Knight)</a> &middot; '
+        f'<a href="{BASE}heroes-builds/?preset=bomber-thermal-luck#ds-build-validator">Frostlands (Bomber)</a> &middot; '
+        f'<a href="{BASE}heroes-builds/?preset=mage-tempest-snowball#ds-build-validator">Crypt DPS (Mage)</a> &middot; '
+        f'<a href="{BASE}heroes-builds/?preset=guardian-immortal-orbit#ds-build-validator">Crypt Tank (Guardian)</a></p>'
         f"</div>"
         f'<div class="table-wrap"><table class="ds-table">'
         f"<thead><tr><th>Map &amp; 10:00 Boss</th><th>Effective Boss HP</th><th>Attack Cadence</th><th>Boss Move Kit</th><th>Kill Drops &amp; Portal</th></tr></thead>"
