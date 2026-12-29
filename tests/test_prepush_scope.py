@@ -757,7 +757,8 @@ class AllGamesManifestAndHelperOwnershipTests(unittest.TestCase):
     def test_no_ambiguous_ownership_and_shared_files_stay_unowned(self):
         for rel in [
             'data/content-dates.json', 'data/game-seo.json', 'data/guide-images.json',
-            'data/game-sections.json', 'data/play-games.json', 'data/live-versions.json',
+            'data/game-sections.json', 'data/games-index-groups.json',
+            'data/play-games.json', 'data/live-versions.json',
             'scripts/register_page.py', 'scripts/build_game_discovery.py', 'scripts/verify_integrations.py',
             'scripts/check_guide_layout.py', 'scripts/check_guide_images.py',
         ]:
@@ -874,6 +875,31 @@ class NewGameSectionScopedTests(unittest.TestCase):
         # grid 内夹带非卡片文本必须回退全量
         tampered_extra = head + c1 + '<div>extra</div>' + c2 + tail
         self.assertEqual(S.expand_registry(['index.html'], lambda p: old_html, lambda p: tampered_extra), ['index.html'])
+
+        # 真实 #more-games 带总计数字（all N games / View all N games →）同步递增时仍保持单专区
+        def with_heading(n1, n2, cards):
+            return (
+                '<html><head><title>Megabonk</title></head><body>'
+                '<section id="more-games" class="section section-alt game-discovery" aria-labelledby="game-discovery-title">'
+                '<div class="container"><span id="pokebonk-guide"></span>'
+                f'<div class="section-heading"><h2 id="game-discovery-title">More games</h2>'
+                f'<p>Featured &amp; newly added guide hubs. Browse the full directory for all {n1} games.</p>'
+                f'<p class="game-discovery-all"><a href="/games/">View all {n2} games →</a></p></div>'
+                f'<div class="game-discovery-grid">{cards}</div></div></section></body></html>'
+            )
+
+        old_h = with_heading(54, 54, c1)
+        new_h_ok = with_heading(55, 55, c1 + c2)
+        self.assertEqual(
+            S.touched_games(S.expand_registry(['index.html'], lambda p: old_h, lambda p: new_h_ok)),
+            {'lexicon-virus'},
+        )
+        # 两处总计数字不一致必须回退全量
+        bad_mismatch = with_heading(55, 54, c1 + c2)
+        self.assertEqual(S.expand_registry(['index.html'], lambda p: old_h, lambda p: bad_mismatch), ['index.html'])
+        # 仅改数字无任何卡片变动必须回退全量
+        bad_count_only = with_heading(55, 55, c1)
+        self.assertEqual(S.expand_registry(['index.html'], lambda p: old_h, lambda p: bad_count_only), ['index.html'])
 
     def test_privacy_policy_single_section_positive_and_negative(self):
         old_p = '<html><body><h1>Privacy</h1>\n<p>Site-wide policy.</p>\n</body></html>\n'
@@ -1324,6 +1350,214 @@ class WatchConfigScopeTests(unittest.TestCase):
             'files': ['data/watch-config-'],
             'scripts': ['build_watch_config.py'],
         }))
+
+
+class GamesIndexGroupsAndHtmlScopedTests(unittest.TestCase):
+    """新增/更新单专区时 data/games-index-groups.json 与 games/index.html 按条目归属缩范围，任何越界回退全量（2026-12-29）。"""
+
+    @staticmethod
+    def _groups_json(groups, note='grouping note'):
+        import json
+        return json.dumps({'_note': note, 'groups': groups}, ensure_ascii=False)
+
+    @staticmethod
+    def _games_html(count, grid_a, grid_b, title='All Games Covered on Megabonk.org', intro_a='Intro A'):
+        return (
+            f'<!doctype html><html lang="en"><head><title>{title}</title></head><body class="games-index">'
+            f'<main id="main"><header><h1>Games covered on Megabonk.org</h1>'
+            f'<p class="lead">Megabonk.org is an independent guide site. Besides Megabonk itself, '
+            f'it has start pages for {count} related games. Each card opens that game&#x27;s own start page on this site.</p>'
+            f'</header><section id="survivors-roguelike"><h2>Survivors</h2><p class="group-intro">{intro_a}</p>'
+            f'<div class="games-grid">{grid_a}</div></section>'
+            f'<section id="action-survival"><h2>Action</h2><p class="group-intro">Intro B</p>'
+            f'<div class="games-grid">{grid_b}</div></section></main></body></html>'
+        )
+
+    @staticmethod
+    def _card(slug, extra_links=''):
+        return (
+            f'<article class="game-card" data-game="{slug}" id="game-{slug}">'
+            f'<a class="game-card-main" href="/{slug}/">'
+            f'<img src="/assets/game-discovery/{slug}-320.webp" '
+            f'srcset="/assets/game-discovery/{slug}-320.webp 320w, /assets/game-discovery/{slug}-480.webp 480w">'
+            f'<div><h3>{slug}</h3><p>Desc</p><span>Guides →</span></div></a>{extra_links}</article>'
+        )
+
+    def test_games_index_groups_positive_and_negative(self):
+        base_groups = [
+            {'id': 'survivors-roguelike', 'title': 'Survivors', 'intro': 'Intro A', 'ids': ['brotato', 'korridor']},
+            {'id': 'action-survival', 'title': 'Action', 'intro': 'Intro B', 'ids': ['dead-by-daylight']},
+        ]
+        old = self._groups_json(base_groups)
+        # 正例 1：在既有分组追加单专区
+        new_add = self._groups_json([
+            base_groups[0],
+            {'id': 'action-survival', 'title': 'Action', 'intro': 'Intro B', 'ids': ['dead-by-daylight', 'meme-defense']},
+        ])
+        out = S.expand_registry(['data/games-index-groups.json'], lambda p: old, lambda p: new_add)
+        self.assertEqual(S.touched_games(out), {'meme-defense'})
+        steps = fake_steps() + [step('Rebuild Meme Defense guides', 'python scripts/build_meme_defense.py')]
+        kept, note = S.select_steps(out, steps)
+        self.assertIn('Rebuild Meme Defense guides', names(kept))
+        self.assertIn('Build and verify game-scoped discovery', names(kept))
+        self.assertNotIn('Rebuild PokeBonk from versioned source', names(kept))
+        self.assertIn('meme-defense', note)
+
+        # 正例 2：单专区跨已有分组移动仍归属该单专区
+        moved = self._groups_json([
+            {'id': 'survivors-roguelike', 'title': 'Survivors', 'intro': 'Intro A', 'ids': ['brotato']},
+            {'id': 'action-survival', 'title': 'Action', 'intro': 'Intro B', 'ids': ['dead-by-daylight', 'korridor']},
+        ])
+        self.assertEqual(
+            S.touched_games(S.expand_registry(['data/games-index-groups.json'], lambda p: old, lambda p: moved)),
+            {'korridor'},
+        )
+
+        # 反例：修改 _note / 分组标题 / 新增分组 / 跨组重复 id / 纯重排 / 损坏 JSON → 全部回退全量
+        for bad in (
+            self._groups_json(base_groups, note='changed note'),
+            self._groups_json([
+                {'id': 'survivors-roguelike', 'title': 'Renamed', 'intro': 'Intro A', 'ids': ['brotato', 'korridor']},
+                base_groups[1],
+            ]),
+            self._groups_json(base_groups + [{'id': 'extra', 'title': 'Extra', 'intro': 'X', 'ids': ['meme-defense']}]),
+            self._groups_json([
+                base_groups[0],
+                {'id': 'action-survival', 'title': 'Action', 'intro': 'Intro B', 'ids': ['dead-by-daylight', 'brotato']},
+            ]),
+            self._groups_json([
+                {'id': 'survivors-roguelike', 'title': 'Survivors', 'intro': 'Intro A', 'ids': ['korridor', 'brotato']},
+                base_groups[1],
+            ]),
+            '{broken',
+        ):
+            self.assertEqual(
+                S.expand_registry(['data/games-index-groups.json'], lambda p: old, lambda p: bad),
+                ['data/games-index-groups.json'],
+                bad[:80],
+            )
+
+        # 反例：非专区 slug（如未登记的 vampire-survivors） → touched_games 返回 None 强制全量
+        unknown_slug = self._groups_json([
+            {'id': 'survivors-roguelike', 'title': 'Survivors', 'intro': 'Intro A',
+             'ids': ['brotato', 'korridor', 'vampire-survivors']},
+            base_groups[1],
+        ])
+        self.assertIsNone(
+            S.touched_games(S.expand_registry(['data/games-index-groups.json'], lambda p: old, lambda p: unknown_slug))
+        )
+
+        # 反例：禁止任意专区在 GAMES['files'] 中声称拥有 data/games-index-groups
+        self.assertFalse(S._validate_game_spec('nova-quest', {
+            'dirs': ['nova-quest/'],
+            'files': ['data/games-index-groups'],
+            'scripts': ['build_nova_quest.py'],
+        }))
+
+    def test_games_index_html_positive_and_negative(self):
+        c_brotato = self._card('brotato')
+        c_pokerogue = self._card(
+            'pokerogue',
+            '<div class=game-card-tasks><a href="/pokerogue/dark-deal/">Dark Deal</a></div>',
+        )
+        c_dbd = self._card('dead-by-daylight')
+        c_meme = self._card('meme-defense')
+        old_html = self._games_html(3, c_brotato + c_pokerogue, c_dbd)
+        new_html = self._games_html(4, c_brotato + c_pokerogue, c_dbd + c_meme)
+
+        # 正例 1：追加单专区卡片并同步递增 lead 计数
+        out = S.expand_registry(['games/index.html'], lambda p: old_html, lambda p: new_html)
+        self.assertEqual(S.touched_games(out), {'meme-defense'})
+
+        # 正例 2：更新带同专区子链接的任务卡片
+        upd_pokerogue = self._card(
+            'pokerogue',
+            '<div class=game-card-tasks><a href="/pokerogue/dark-deal/">Dark Deal</a>'
+            '<a href="/pokerogue/trash-to-treasure/">Trash</a></div>',
+        )
+        upd_html = self._games_html(3, c_brotato + upd_pokerogue, c_dbd)
+        self.assertEqual(
+            S.touched_games(S.expand_registry(['games/index.html'], lambda p: old_html, lambda p: upd_html)),
+            {'pokerogue'},
+        )
+
+        # 反例：lead 计数与实际卡片数不符
+        bad_count = self._games_html(99, c_brotato + c_pokerogue, c_dbd + c_meme)
+        self.assertEqual(S.expand_registry(['games/index.html'], lambda p: old_html, lambda p: bad_count), ['games/index.html'])
+
+        # 反例：改动 <title> 或分组文案
+        bad_title = self._games_html(4, c_brotato + c_pokerogue, c_dbd + c_meme, title='Tampered')
+        self.assertEqual(S.expand_registry(['games/index.html'], lambda p: old_html, lambda p: bad_title), ['games/index.html'])
+        bad_intro = self._games_html(4, c_brotato + c_pokerogue, c_dbd + c_meme, intro_a='Changed intro')
+        self.assertEqual(S.expand_registry(['games/index.html'], lambda p: old_html, lambda p: bad_intro), ['games/index.html'])
+
+        # 反例：卡片夹带脚本 / 外域 href / 跨专区 href / 跨专区图片 / 多余标签 / 重复卡片 / 纯重排
+        bad_cases = [
+            self._games_html(4, c_brotato + c_pokerogue, c_dbd + c_meme.replace('</h3>', '</h3><script>x()</script>')),
+            self._games_html(4, c_brotato + c_pokerogue, c_dbd + c_meme.replace('/meme-defense/', 'https://evil.test/')),
+            self._games_html(4, c_brotato + c_pokerogue, c_dbd + c_meme.replace('/meme-defense/', '/brotato/')),
+            self._games_html(4, c_brotato + c_pokerogue, c_dbd + c_meme.replace('meme-defense-480.webp', 'brotato-480.webp')),
+            self._games_html(4, c_brotato + c_pokerogue, c_dbd + '<div>extra</div>' + c_meme),
+            self._games_html(4, c_brotato + c_pokerogue, c_dbd + c_brotato),
+            self._games_html(3, c_pokerogue + c_brotato, c_dbd),
+        ]
+        for idx, bad_html in enumerate(bad_cases):
+            self.assertEqual(
+                S.expand_registry(['games/index.html'], lambda p: old_html, lambda p: bad_html),
+                ['games/index.html'],
+                f'bad_case[{idx}]',
+            )
+
+    def test_end_to_end_new_game_with_groups_and_games_index(self):
+        src_old = (ROOT / 'scripts/prepush_scope.py').read_text(encoding='utf-8')
+        old_entry = (
+            "    'meme-defense': {'dirs': ['meme-defense/', 'assets/meme-defense/'], "
+            "'files': ['data/meme-defense-', 'tests/test_meme_defense_codes.py'], 'scripts': ['build_meme_defense.py']},\n"
+        )
+        new_entry = old_entry + (
+            "    'nova-quest': {'dirs': ['nova-quest/', 'assets/nova-quest/'], "
+            "'files': ['data/nova-quest-'], 'scripts': ['build_nova_quest.py']},\n"
+        )
+        self.assertIn(old_entry, src_old)
+        src_new = src_old.replace(old_entry, new_entry, 1)
+
+        old_groups = self._groups_json([
+            {'id': 'action-survival', 'title': 'Action', 'intro': 'Intro', 'ids': ['meme-defense']},
+        ])
+        new_groups = self._groups_json([
+            {'id': 'action-survival', 'title': 'Action', 'intro': 'Intro', 'ids': ['meme-defense', 'nova-quest']},
+        ])
+        c_meme = self._card('meme-defense')
+        c_nova = self._card('nova-quest')
+        old_ghtml = self._games_html(1, '', c_meme)
+        new_ghtml = self._games_html(2, '', c_meme + c_nova)
+
+        files_old = {
+            'scripts/prepush_scope.py': src_old,
+            'data/games-index-groups.json': old_groups,
+            'games/index.html': old_ghtml,
+        }
+        files_new = {
+            'scripts/prepush_scope.py': src_new,
+            'data/games-index-groups.json': new_groups,
+            'games/index.html': new_ghtml,
+        }
+        changed = [
+            'scripts/prepush_scope.py',
+            'data/games-index-groups.json',
+            'games/index.html',
+            'nova-quest/index.html',
+            'assets/game-discovery/nova-quest-320.webp',
+        ]
+        gmap = S.effective_games(changed, files_old.get, files_new.get)
+        scoped = S.expand_registry(changed, files_old.get, files_new.get, games=gmap)
+        self.assertEqual(S.touched_games(scoped, games=gmap), {'nova-quest'})
+        steps = fake_steps() + [step('Rebuild Nova Quest guides', 'python scripts/build_nova_quest.py')]
+        kept, note = S.select_steps(scoped, steps, games=gmap)
+        self.assertIn('Rebuild Nova Quest guides', names(kept))
+        self.assertIn('Build and verify game-scoped discovery', names(kept))
+        self.assertNotIn('Rebuild PokeBonk from versioned source', names(kept))
+        self.assertIn('nova-quest', note)
 
 
 if __name__ == '__main__':

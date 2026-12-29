@@ -114,8 +114,8 @@ WATCH_CONFIG_FILES = frozenset({'config/sentinel.json', 'config/competitor-watch
 WATCH_CONFIG_TOKEN = 'watch-config'
 _FORBIDDEN_FILE_PREFIXES = frozenset({
     '', '/', 'assets/', 'data/', 'scripts/', 'tests/', 'config/', '.github/', '.githooks/',
-    'data/content-dates', 'data/game-seo', 'data/game-sections', 'data/guide-images',
-    'data/game-image-captions', 'data/play-games', 'data/live-versions',
+    'data/content-dates', 'data/game-seo', 'data/game-sections', 'data/games-index-groups',
+    'data/guide-images', 'data/game-image-captions', 'data/play-games', 'data/live-versions',
 })
 _CORE_SHARED_SCRIPTS = frozenset({
     'register_page.py', 'prepush_scope.py', 'prepush_ci.py', 'verify_integrations.py',
@@ -232,12 +232,14 @@ REGISTRY_FILES = (
     'data/content-dates.json',
     'data/game-seo.json',
     'data/game-sections.json',
+    'data/games-index-groups.json',
     'data/guide-images.json',
     'data/game-image-captions.json',
     'config/integrations.json',
     'config/sentinel.json',
     'config/competitor-watch.json',
     'index.html',
+    'games/index.html',
     'privacy-policy.html',
     'scripts/prepush_scope.py',
     '.github/workflows/validate-integrations.yml',
@@ -247,6 +249,18 @@ _URL_BLOCK_RE = re.compile(r'<url>.*?</url>', re.S)
 _LOC_RE = re.compile(r'<loc>\s*([^<]+?)\s*</loc>')
 _DISCOVERY_SECTION_RE = re.compile(
     r'(<section\s+id="more-games"\s+class="section section-alt game-discovery"\s+aria-labelledby="game-discovery-title">.*?<div\s+class="game-discovery-grid">)(.*?)(</div></div></section>)',
+    re.S,
+)
+_DISCOVERY_HEADING_COUNTS_RE = re.compile(
+    r'(<div\s+class="section-heading"><h2\s+id="game-discovery-title">More games</h2>'
+    r'<p>Featured &amp; newly added guide hubs\. Browse the full directory for all )(\d+)( games\.</p>'
+    r'<p\s+class="game-discovery-all"><a\s+href="/games/">View all )(\d+)( games →</a></p></div>)'
+)
+_GAMES_INDEX_LEAD_RE = re.compile(
+    r'(<p\s+class="lead">Megabonk\.org is an independent guide site\. Besides Megabonk itself, it has start pages for )(\d+)( related games\. Each card opens that game(?:&#x27;|\')s own start page on this site\.</p>)'
+)
+_GAMES_INDEX_GRID_RE = re.compile(
+    r'(<section\s+id="([a-z0-9-]+)"><h2>[^<]+</h2><p\s+class="group-intro">[^<]+</p><div\s+class="games-grid">)(.*?)(</div></section>)',
     re.S,
 )
 _GAME_CARD_RE = re.compile(
@@ -626,30 +640,140 @@ def _game_sections_entries(old, new, gmap):
     return entries
 
 
+def _games_index_groups_entries(old, new):
+    """校验 data/games-index-groups.json 仅在既有分组的 ids 列表中增删归属明确专区的条目。"""
+    o, n = json.loads(old), json.loads(new)
+    if not isinstance(o, dict) or not isinstance(n, dict):
+        return None
+    if {k: v for k, v in o.items() if k != 'groups'} != {k: v for k, v in n.items() if k != 'groups'}:
+        return None
+    og, ng = o.get('groups'), n.get('groups')
+    if not isinstance(og, list) or not isinstance(ng, list) or not og or len(og) != len(ng):
+        return None
+
+    def parse_groups(groups):
+        seen_group_ids = set()
+        seen_game_ids = set()
+        parsed = []
+        for grp in groups:
+            if not isinstance(grp, dict) or set(grp.keys()) != {'id', 'title', 'intro', 'ids'}:
+                return None
+            gid, title, intro, ids = grp['id'], grp['title'], grp['intro'], grp['ids']
+            if not isinstance(gid, str) or not _SLUG_RE.match(gid) or gid in seen_group_ids:
+                return None
+            if not isinstance(title, str) or not isinstance(intro, str) or not isinstance(ids, list):
+                return None
+            seen_group_ids.add(gid)
+            for slug in ids:
+                if not isinstance(slug, str) or not _SLUG_RE.match(slug) or slug in seen_game_ids:
+                    return None
+                seen_game_ids.add(slug)
+            parsed.append((gid, title, intro, ids))
+        return parsed
+
+    po, pn = parse_groups(og), parse_groups(ng)
+    if po is None or pn is None:
+        return None
+
+    entries = set()
+    order_changed_without_diff = False
+    for (ogid, otitle, ointro, oids), (ngid, ntitle, nintro, nids) in zip(po, pn):
+        if (ogid, otitle, ointro) != (ngid, ntitle, nintro):
+            return None
+        diff = set(oids) ^ set(nids)
+        if diff:
+            for slug in diff:
+                entries.add(f'{slug}/')
+        elif oids != nids:
+            order_changed_without_diff = True
+    if order_changed_without_diff and not entries:
+        return None
+    return entries
+
+
+def _validate_discovery_card(gid, card, gmap, allow_subpaths=False):
+    """校验单张发现页卡片安全且所有链接与图片均归属 gid。"""
+    if _UNSAFE_HTML_RE.search(card):
+        return False
+    hrefs = re.findall(r'href="([^"]+)"', card)
+    if not hrefs:
+        return False
+    for h in hrefs:
+        if '..' in h or '://' in h:
+            return False
+        if allow_subpaths:
+            if not (h == f'/{gid}/' or h.startswith(f'/{gid}/')):
+                return False
+        elif h != f'/{gid}/':
+            return False
+    for src in re.findall(r'src="([^"]+)"', card):
+        rel_src = src.lstrip('/')
+        if owner_of(rel_src, games=gmap) != gid:
+            return False
+    for srcset in re.findall(r'srcset="([^"]+)"', card):
+        for part in srcset.split(','):
+            tok = part.strip().split()
+            if not tok or owner_of(tok[0].lstrip('/'), games=gmap) != gid:
+                return False
+    return True
+
+
+def _parse_card_grid(grid_html):
+    """把紧密拼接的 <article class="game-card"> 网格解析为 [(slug, html), ...]；含多余内容返回 None。"""
+    items = []
+    reconstructed = []
+    for m in _GAME_CARD_RE.finditer(grid_html):
+        items.append((m.group(1), m.group(0)))
+        reconstructed.append(m.group(0))
+    if ''.join(reconstructed) != grid_html:
+        return None
+    return items
+
+
 def _index_discovery_entries(old, new, gmap):
-    """校验 index.html 仅改动 #more-games .game-discovery-grid 内的单专区卡片，页面其余字节 100% 不变。"""
+    """校验 index.html 仅改动 #more-games .game-discovery-grid 内的单专区卡片（及同步总计数字），页面其余字节 100% 不变。"""
     o_norm = old.replace('\r\n', '\n')
     n_norm = new.replace('\r\n', '\n')
     mo = list(_DISCOVERY_SECTION_RE.finditer(o_norm))
     mn = list(_DISCOVERY_SECTION_RE.finditer(n_norm))
     if len(mo) != 1 or len(mn) != 1:
         return None
-    ph = '__DISCOVERY_GRID_PLACEHOLDER__'
-    if (_DISCOVERY_SECTION_RE.sub(r'\1' + ph + r'\3', o_norm, count=1)
-            != _DISCOVERY_SECTION_RE.sub(r'\1' + ph + r'\3', n_norm, count=1)):
+
+    def normalize_heading_counts(prefix):
+        hits = list(_DISCOVERY_HEADING_COUNTS_RE.finditer(prefix))
+        if not hits:
+            return prefix, None
+        if len(hits) != 1:
+            return None, None
+        c1, c2 = int(hits[0].group(2)), int(hits[0].group(4))
+        if c1 != c2 or c1 <= 0:
+            return None, None
+        norm_prefix = _DISCOVERY_HEADING_COUNTS_RE.sub(
+            r'\1__DISCOVERY_COUNT__\3__DISCOVERY_COUNT__\5', prefix, count=1,
+        )
+        return norm_prefix, c1
+
+    o_prefix_norm, o_count = normalize_heading_counts(mo[0].group(1))
+    n_prefix_norm, n_count = normalize_heading_counts(mn[0].group(1))
+    if o_prefix_norm is None or n_prefix_norm is None:
+        return None
+    if (o_count is None) != (n_count is None):
+        return None
+
+    o_skel = o_norm[:mo[0].start()] + o_prefix_norm + '__DISCOVERY_GRID_PLACEHOLDER__' + mo[0].group(3) + o_norm[mo[0].end():]
+    n_skel = n_norm[:mn[0].start()] + n_prefix_norm + '__DISCOVERY_GRID_PLACEHOLDER__' + mn[0].group(3) + n_norm[mn[0].end():]
+    if o_skel != n_skel:
         return None
 
     def parse_cards(grid_html):
+        items = _parse_card_grid(grid_html)
+        if items is None:
+            return None
         cards = {}
-        reconstructed = []
-        for m in _GAME_CARD_RE.finditer(grid_html):
-            gid = m.group(1)
+        for gid, card_html in items:
             if gid in cards:
                 return None
-            cards[gid] = m.group(0)
-            reconstructed.append(m.group(0))
-        if ''.join(reconstructed) != grid_html:
-            return None
+            cards[gid] = card_html
         return cards
 
     oc = parse_cards(mo[0].group(2))
@@ -661,21 +785,69 @@ def _index_discovery_entries(old, new, gmap):
         for card in (oc.get(gid), nc.get(gid)):
             if card is None:
                 continue
-            if _UNSAFE_HTML_RE.search(card):
+            if not _validate_discovery_card(gid, card, gmap, allow_subpaths=False):
                 return None
-            hrefs = re.findall(r'href="([^"]+)"', card)
-            if not hrefs or any(h != f'/{gid}/' for h in hrefs):
-                return None
-            for src in re.findall(r'src="([^"]+)"', card):
-                rel_src = src.lstrip('/')
-                if owner_of(rel_src, games=gmap) != gid:
-                    return None
-            for srcset in re.findall(r'srcset="([^"]+)"', card):
-                for part in srcset.split(','):
-                    tok = part.strip().split()
-                    if not tok or owner_of(tok[0].lstrip('/'), games=gmap) != gid:
-                        return None
         entries.add(f'{gid}/')
+    # 若仅改动总计数而未改动任何卡片，回退全量
+    if not entries and o_count != n_count:
+        return None
+    return entries
+
+
+def _games_index_html_entries(old, new, gmap):
+    """校验 games/index.html 仅改动分组网格内单专区卡片与同步的总计数字，其余字节 100% 不变。"""
+    o_norm = old.replace('\r\n', '\n')
+    n_norm = new.replace('\r\n', '\n')
+    lo = list(_GAMES_INDEX_LEAD_RE.finditer(o_norm))
+    ln = list(_GAMES_INDEX_LEAD_RE.finditer(n_norm))
+    if len(lo) != 1 or len(ln) != 1:
+        return None
+    go = list(_GAMES_INDEX_GRID_RE.finditer(o_norm))
+    gn = list(_GAMES_INDEX_GRID_RE.finditer(n_norm))
+    if not go or len(go) != len(gn):
+        return None
+
+    def skeleton(text):
+        t = _GAMES_INDEX_LEAD_RE.sub(r'\1__GAMES_COUNT__\3', text, count=1)
+        return _GAMES_INDEX_GRID_RE.sub(r'\1__GAMES_GRID__\4', t)
+
+    if skeleton(o_norm) != skeleton(n_norm):
+        return None
+
+    def extract_cards(matches):
+        by_id = {}
+        orders = {}
+        for m in matches:
+            grp_id = m.group(2)
+            items = _parse_card_grid(m.group(3))
+            if items is None:
+                return None, None
+            grp_order = []
+            for gid, card_html in items:
+                if gid in by_id:
+                    return None, None
+                by_id[gid] = (grp_id, card_html)
+                grp_order.append(gid)
+            orders[grp_id] = grp_order
+        return by_id, orders
+
+    oc, o_orders = extract_cards(go)
+    nc, n_orders = extract_cards(gn)
+    if oc is None or nc is None:
+        return None
+    if int(lo[0].group(2)) != len(oc) or int(ln[0].group(2)) != len(nc):
+        return None
+
+    entries = set()
+    for gid in _changed_keys(oc, nc):
+        for pair in (oc.get(gid), nc.get(gid)):
+            if pair is None:
+                continue
+            if not _validate_discovery_card(gid, pair[1], gmap, allow_subpaths=True):
+                return None
+        entries.add(f'{gid}/')
+    if not entries and o_orders != n_orders:
+        return None
     return entries
 
 
@@ -883,12 +1055,16 @@ def registry_entries(path, old, new, games=None):
             return entries
         if path == 'data/game-sections.json':
             return _game_sections_entries(old, new, gmap)
+        if path == 'data/games-index-groups.json':
+            return _games_index_groups_entries(old, new)
         if path == 'data/guide-images.json':
             return _guide_images_entries(old, new, gmap)
         if path == 'data/game-image-captions.json':
             return _game_image_captions_entries(old, new, gmap)
         if path == 'index.html':
             return _index_discovery_entries(old, new, gmap)
+        if path == 'games/index.html':
+            return _games_index_html_entries(old, new, gmap)
         if path == 'privacy-policy.html':
             return _privacy_policy_entries(old, new)
         if path == 'scripts/prepush_scope.py':
