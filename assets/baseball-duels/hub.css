@@ -1,0 +1,441 @@
+/* Baseball Duels Hub-specific layout — Edge-to-Edge Ballpark Scoreboard Hero & Asymmetric Entries */
+
+.bd-hub-main {
+  width: 100%;
+  padding-bottom: 24px;
+}
+
+/* Full-bleed ballpark diamond hero band (breaks out of boxed-card formula) */
+.bd-hero-band {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(3, 105, 161, 0.28), transparent 45%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0,
+      rgba(255, 255, 255, 0.03) 48px,
+      transparent 48px,
+      transparent 96px
+    ),
+    linear-gradient(155deg, #0d2f20 0%, #14452f 58%, #103624 100%);
+  color: #fbf6ec;
+  border-bottom: 3px solid var(--ink);
+  padding: 28px 20px 36px;
+}
+
+.bd-hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 26px;
+  align-items: center;
+}
+
+.bd-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.bd-badge-unofficial {
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 2px solid var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.bd-status-line {
+  font-size: 0.88rem;
+  color: #e2f1e8;
+  font-weight: 600;
+}
+
+.bd-status-line span {
+  white-space: nowrap;
+}
+
+.bd-hero-band h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+  color: #ffffff;
+  line-height: 1.12;
+}
+
+.bd-hero-lead {
+  margin: 0 0 18px;
+  font-size: 1.03rem;
+  color: #e7f3ec;
+  max-width: 58ch;
+}
+
+.bd-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.bd-hero-actions .btn-primary {
+  background: var(--stitch);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.bd-hero-actions .btn-secondary {
+  background: #fbf6ec;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Scoreboard live metrics strip inside hero */
+.bd-scoreboard {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  background: rgba(13, 47, 32, 0.88);
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.bd-score-cell {
+  min-width: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  padding-right: 8px;
+}
+
+.bd-score-cell:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.bd-score-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: #fde68a;
+  line-height: 1.15;
+}
+
+.bd-score-lbl {
+  display: block;
+  font-size: 0.74rem;
+  color: #d3e5da;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Right hero artwork frame */
+.bd-hero-art {
+  position: relative;
+}
+
+.bd-hero-art img {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+  border: 3px solid #ffffff;
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 var(--ink);
+  display: block;
+}
+
+.bd-hero-art-tag {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: #d3e5da;
+  text-align: center;
+}
+
+/* Main hub content width */
+.bd-hub-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px 10px;
+}
+
+/* Asymmetric Task Hub Entries (2 featured lead cards + 4 compact cards) */
+.bd-entries-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 26px;
+}
+
+.bd-entry-card {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 15px 16px;
+  text-decoration: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: transform 0.12s ease;
+}
+
+.bd-entry-card:hover {
+  transform: translate(-2px, -2px);
+  background: #fffdf7;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.bd-entry-card--lead {
+  grid-column: span 6;
+  background: var(--pale);
+  border-left: 6px solid var(--stitch);
+}
+
+.bd-entry-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bd-entry-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin: 0;
+}
+
+.bd-entry-desc {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.bd-entry-cta {
+  margin-top: auto;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--trace);
+}
+
+/* Split live preview band: Active Codes + Rarity Odds */
+.bd-preview-split {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.bd-preview-card {
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 20px;
+  min-width: 0;
+}
+
+.bd-preview-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.32rem;
+  border-bottom: 3px solid var(--turf);
+  padding-bottom: 8px;
+}
+
+/* Odds visual bars */
+.odds-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+
+.odds-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.odds-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.odds-track {
+  height: 10px;
+  background: var(--pale);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.odds-fill {
+  height: 100%;
+  background: var(--turf);
+}
+
+.odds-fill--rare { background: #0284c7; }
+.odds-fill--legendary { background: #dc2626; }
+.odds-fill--godly { background: #d97706; }
+.odds-fill--doom { background: #171c19; }
+
+/* Updates & Grouped Directory */
+.bd-updates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.bd-update-item {
+  background: var(--pale);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 14px 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bd-update-date {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--stitch);
+  text-transform: uppercase;
+}
+
+.bd-update-item h3 {
+  margin: 4px 0 6px;
+  font-size: 1.02rem;
+}
+
+.bd-update-item h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.bd-update-item h3 a:hover {
+  color: var(--trace);
+  text-decoration: underline;
+}
+
+.bd-update-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Gallery strip for official ballpark views */
+.bd-gallery-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 0;
+}
+
+.bd-gallery-3 img {
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  display: block;
+}
+
+@media (max-width: 960px) {
+  .bd-hero-inner,
+  .bd-preview-split {
+    grid-template-columns: 1fr;
+  }
+  .bd-entry-card,
+  .bd-entry-card--lead {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .bd-hero-band {
+    padding: 14px 14px 16px;
+  }
+  .bd-hero-inner {
+    gap: 12px;
+  }
+  .bd-kicker-row {
+    margin-bottom: 6px;
+    gap: 6px;
+  }
+  .bd-status-line {
+    font-size: 0.8rem;
+  }
+  .bd-hero-band h1 {
+    font-size: 1.55rem;
+    margin-bottom: 6px;
+  }
+  .bd-hero-lead {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+  .bd-hero-actions {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .bd-hero-actions .btn-primary,
+  .bd-hero-actions .btn-secondary {
+    padding: 8px 12px;
+    font-size: 0.84rem;
+    min-height: 44px;
+  }
+  .bd-hero-art img {
+    max-height: 142px;
+    width: 100%;
+    object-fit: contain;
+    background: #c7ddff;
+  }
+  .bd-hero-art-tag {
+    display: none;
+  }
+  .bd-scoreboard {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 8px 8px;
+  }
+  .bd-score-num {
+    font-size: 0.96rem;
+    white-space: nowrap;
+  }
+  .bd-score-lbl {
+    font-size: 0.64rem;
+    white-space: nowrap;
+  }
+  .bd-score-cell {
+    border-right: 0;
+    padding-right: 0;
+  }
+  .bd-hub-container {
+    padding: 14px 12px 10px;
+  }
+  .bd-entries-grid {
+    grid-template-columns: 1fr;
+  }
+  .bd-entry-card,
+  .bd-entry-card--lead {
+    grid-column: span 1;
+  }
+  .bd-updates-grid,
+  .bd-gallery-3 {
+    grid-template-columns: 1fr;
+  }
+}
