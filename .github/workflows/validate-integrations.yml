@@ -468,6 +468,17 @@ jobs:
           python scripts/register_page.py . meme-defense --check
           python scripts/content_gate.py --theme . meme-defense
           python scripts/content_gate.py . meme-defense/index.html meme-defense/codes/index.html meme-defense/tier-list/index.html meme-defense/units-evolutions/index.html meme-defense/traits-farming/index.html meme-defense/beginners-guide/index.html
+      - name: Rebuild MECHA guides
+        id: s29_mecha
+        if: always()
+        run: |
+          python -m unittest tests.test_mecha_codes
+          python scripts/build_mecha.py --self-test
+          python scripts/build_mecha.py --as-of-updated
+          git diff --ignore-cr-at-eol --exit-code -- mecha/ data/mecha-data.json data/mecha-codes.json data/mecha-pages.json data/game-sections.json data/games-index-groups.json games/index.html data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . mecha --check
+          python scripts/content_gate.py --theme . mecha
+          python scripts/content_gate.py . mecha/index.html mecha/codes/index.html mecha/mechs-and-maps/index.html mecha/survival-guide/index.html mecha/badges/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()

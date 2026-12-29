@@ -1,0 +1,996 @@
+/* MECHA [REBALANCED] Field Manual Theme — Industrial Night-Ops Cockpit + High-Contrast Tactical Manual */
+@font-face {
+  font-family: "Goldman";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/goldman-700-latin.woff2") format("woff2");
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:where(body.mecha-theme) {
+  --mc-canvas: #eceff2;
+  --mc-surface: #ffffff;
+  --mc-surface-alt: #e3e8ee;
+  --mc-dark: #10151b;
+  --mc-dark-panel: #19212a;
+  --mc-ink: #141a21;
+  --mc-muted: #445160;
+  --mc-line: #b9c4cf;
+  --mc-line-strong: #5c6b7a;
+  --mc-amber: #f59e0b;
+  --mc-amber-ink: #9a4708;
+  --mc-amber-hover: #78350f;
+  --mc-radar: #1b4d5c;
+  --mc-radar-dark: #133945;
+  --mc-danger: #991b1b;
+  --mc-ok: #166534;
+  --paper: var(--mc-canvas);
+  --ink: var(--mc-ink);
+  --line: var(--mc-line);
+  --pale: var(--mc-surface-alt);
+  --muted: var(--mc-muted);
+  margin: 0;
+  background: var(--mc-canvas);
+  color: var(--mc-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(body.mecha-theme) *,
+:where(body.mecha-theme) *::before,
+:where(body.mecha-theme) *::after {
+  box-sizing: border-box;
+}
+
+:where(body.mecha-theme) h1,
+:where(body.mecha-theme) h2,
+:where(body.mecha-theme) h3 {
+  font-family: "Goldman", "Segoe UI", Arial, sans-serif;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--mc-ink);
+}
+
+:where(body.mecha-theme) main a {
+  color: var(--mc-amber-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:where(body.mecha-theme) main a:hover {
+  color: var(--mc-amber-hover);
+}
+
+:where(body.mecha-theme) a:focus-visible,
+:where(body.mecha-theme) button:focus-visible,
+:where(body.mecha-theme) summary:focus-visible,
+:where(body.mecha-theme) input:focus-visible,
+:where(body.mecha-theme) select:focus-visible {
+  outline: 3px solid var(--mc-amber);
+  outline-offset: 2px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--mc-amber);
+  color: var(--mc-dark);
+  padding: 10px 16px;
+  font-weight: 700;
+  z-index: 1000;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+/* Header & Navigation */
+body.mecha-theme .site-header {
+  background: var(--mc-dark);
+  color: #f1f5f9;
+  border-bottom: 4px solid var(--mc-amber);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+body.mecha-theme .header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+body.mecha-theme .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f8fafc;
+  text-decoration: none;
+  font-family: "Goldman", "Segoe UI", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+body.mecha-theme .brand img {
+  width: 36px;
+  height: 36px;
+  display: block;
+  flex-shrink: 0;
+}
+
+body.mecha-theme .brand-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body.mecha-theme .brand-title {
+  color: #ffffff;
+}
+
+body.mecha-theme .brand-sub {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: #22303c;
+  color: #fbbf24;
+  border: 1px solid #475569;
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+
+body.mecha-theme .desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body.mecha-theme .desktop-nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 9px 13px;
+  border-radius: 2px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+body.mecha-theme .desktop-nav a:hover {
+  background: #1e2935;
+  color: #fbbf24;
+  border-color: #475569;
+}
+
+body.mecha-theme .desktop-nav a[aria-current="page"] {
+  background: var(--mc-amber);
+  color: var(--mc-dark);
+  font-weight: 700;
+}
+
+body.mecha-theme .mobile-nav {
+  display: none;
+  position: relative;
+}
+
+body.mecha-theme .mobile-nav summary {
+  list-style: none;
+  cursor: pointer;
+  background: #1d2732;
+  color: #f8fafc;
+  border: 1px solid #64748b;
+  border-radius: 2px;
+  padding: 8px 14px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+body.mecha-theme .mobile-nav summary::-webkit-details-marker {
+  display: none;
+}
+
+body.mecha-theme .mobile-links {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 220px;
+  background: var(--mc-dark-panel);
+  border: 2px solid var(--mc-amber);
+  border-radius: 2px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  z-index: 60;
+}
+
+body.mecha-theme .mobile-links a {
+  color: #f1f5f9;
+  text-decoration: none;
+  padding: 10px 12px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+body.mecha-theme .mobile-links a[aria-current="page"] {
+  background: var(--mc-amber);
+  color: var(--mc-dark);
+  font-weight: 700;
+}
+
+/* Guide Main Container */
+body.mecha-guide main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+/* Breadcrumbs (register_page.py .crumbs) */
+body.mecha-theme .crumbs {
+  font-size: 0.88rem;
+  color: var(--mc-muted);
+  margin: 0 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+body.mecha-theme .crumbs a {
+  color: var(--mc-radar);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+body.mecha-theme .crumbs a:hover {
+  text-decoration: underline;
+}
+
+/* Guide Hero Band (.article-head for register_page.py crumbs placement) */
+body.mecha-guide .article-head {
+  background: var(--mc-dark);
+  color: #f1f5f9;
+  border: 2px solid #2b3744;
+  border-left: 6px solid var(--mc-amber);
+  border-radius: 2px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  max-width: none;
+  width: 100%;
+}
+
+body.mecha-guide .article-head h1 {
+  color: #ffffff;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  margin: 0 0 10px;
+}
+
+body.mecha-guide .guide-meta {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  margin: 0 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+body.mecha-guide .guide-lead {
+  color: #e2e8f0;
+  margin: 0;
+  max-width: 72ch;
+}
+
+body.mecha-guide .article-head a {
+  color: #fbbf24;
+}
+
+/* Direct Answer Box */
+body.mecha-theme .answer-box {
+  background: var(--mc-surface);
+  border: 2px solid var(--mc-ink);
+  border-top: 5px solid var(--mc-amber);
+  border-radius: 2px;
+  padding: 20px 22px;
+  margin: 0 0 24px;
+  box-shadow: 4px 4px 0 rgba(20, 26, 33, 0.12);
+}
+
+body.mecha-theme .answer-box h2,
+body.mecha-theme .answer-box .answer-title {
+  margin: 0 0 12px;
+  font-family: "Goldman", "Segoe UI", Arial, sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  color: var(--mc-ink);
+}
+
+body.mecha-theme .answer-box p:last-child,
+body.mecha-theme .answer-box ol:last-child {
+  margin-bottom: 0;
+}
+
+/* Quick Jump TOC Bar */
+body.mecha-theme .toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 12px 14px;
+  background: var(--mc-surface-alt);
+  border: 1px solid var(--mc-line);
+  border-radius: 2px;
+}
+
+body.mecha-theme .toc-bar a {
+  text-decoration: none;
+  color: var(--mc-ink);
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-line-strong);
+  border-radius: 2px;
+  padding: 7px 12px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+body.mecha-theme .toc-bar a:hover {
+  background: var(--mc-dark);
+  color: #fbbf24;
+  border-color: var(--mc-dark);
+}
+
+/* Section Panels */
+body.mecha-theme .panel {
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-line);
+  border-radius: 2px;
+  padding: 22px 24px;
+  margin: 0 0 22px;
+}
+
+body.mecha-theme .panel h2 {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--mc-ink);
+  font-size: 1.3rem;
+}
+
+body.mecha-theme .panel h3 {
+  margin: 18px 0 8px;
+  font-size: 1.05rem;
+}
+
+/* Badges & Tags */
+.mc-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: var(--mc-radar);
+  color: #ffffff;
+  vertical-align: middle;
+}
+
+.mc-tag--warn {
+  background: var(--mc-amber-ink);
+  color: #ffffff;
+}
+
+.mc-tag--ok {
+  background: var(--mc-ok);
+  color: #ffffff;
+}
+
+.mc-tag--danger {
+  background: var(--mc-danger);
+  color: #ffffff;
+}
+
+/* Buttons */
+body.mecha-theme .mc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  white-space: nowrap;
+}
+
+body.mecha-theme .mc-btn--primary {
+  background: var(--mc-amber);
+  color: var(--mc-dark);
+  border-color: var(--mc-amber);
+}
+
+body.mecha-theme .mc-btn--primary:hover {
+  background: #fbbf24;
+  color: var(--mc-dark);
+}
+
+body.mecha-theme .mc-btn--ghost {
+  background: transparent;
+  color: #f8fafc;
+  border-color: #94a3b8;
+}
+
+body.mecha-theme .mc-btn--ghost:hover {
+  background: #1e293b;
+  color: #fbbf24;
+  border-color: #fbbf24;
+}
+
+body.mecha-theme .mc-btn--dark {
+  background: var(--mc-dark);
+  color: #f8fafc;
+  border-color: var(--mc-dark);
+}
+
+body.mecha-theme .mc-btn--dark:hover {
+  background: var(--mc-radar);
+  color: #ffffff;
+  border-color: var(--mc-radar);
+}
+
+/* Tables */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border: 1px solid var(--mc-line);
+  border-radius: 2px;
+}
+
+body.mecha-theme table.mc-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--mc-surface);
+  font-size: 0.94rem;
+}
+
+body.mecha-theme table.mc-table thead th {
+  background: var(--mc-dark);
+  color: #f8fafc;
+  text-align: left;
+  padding: 11px 12px;
+  font-family: "Goldman", "Segoe UI", sans-serif;
+  font-size: 0.86rem;
+  letter-spacing: 0.03em;
+  border-bottom: 3px solid var(--mc-amber);
+}
+
+body.mecha-theme table.mc-table tbody td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--mc-line);
+  vertical-align: top;
+}
+
+body.mecha-theme table.mc-table tbody tr:nth-child(even) {
+  background: #f6f8fa;
+}
+
+body.mecha-theme table.mc-table tbody tr.is-flash {
+  outline: 3px solid var(--mc-amber);
+  background: #fef3c7;
+}
+
+.cell-entity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 150px;
+}
+
+.cell-entity img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 1px solid var(--mc-line-strong);
+  background: var(--mc-dark);
+  flex-shrink: 0;
+}
+
+/* Filters & Calculators */
+.tool-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  padding: 14px;
+  background: var(--mc-surface-alt);
+  border: 1px solid var(--mc-line-strong);
+  border-radius: 2px;
+  margin: 14px 0;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.filter-field label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--mc-ink);
+}
+
+.filter-field input,
+.filter-field select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 0.95rem;
+  color: var(--mc-ink);
+  background: var(--mc-surface);
+  border: 2px solid var(--mc-line-strong);
+  border-radius: 2px;
+}
+
+.tool-status {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--mc-radar);
+  margin: 8px 0 12px;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.calc-stat {
+  background: var(--mc-dark);
+  color: #f8fafc;
+  border-left: 4px solid var(--mc-amber);
+  padding: 14px 16px;
+  border-radius: 2px;
+  min-width: 0;
+}
+
+.calc-stat strong {
+  display: block;
+  font-family: "Goldman", "Segoe UI", sans-serif;
+  font-size: 1.35rem;
+  color: #fbbf24;
+  margin-top: 4px;
+}
+
+.calc-stat span {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+/* Chips for anchor links */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+body.mecha-theme .mc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  min-height: 40px;
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-line-strong);
+  border-radius: 2px;
+  text-decoration: none;
+  color: var(--mc-ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+body.mecha-theme .mc-chip:hover {
+  background: var(--mc-dark);
+  color: #fbbf24;
+  border-color: var(--mc-dark);
+}
+
+body.mecha-theme .mc-chip img {
+  width: 24px;
+  height: 24px;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+/* Media Frames */
+body.mecha-theme .media-frame {
+  margin: 18px 0;
+  background: var(--mc-dark);
+  border: 2px solid #2b3744;
+  border-radius: 2px;
+  padding: 8px;
+  text-align: center;
+}
+
+body.mecha-theme .media-frame img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(65vh, 480px);
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+/* Copy Button */
+.copy-btn {
+  min-height: 40px;
+  padding: 6px 12px;
+  background: var(--mc-dark);
+  color: #fbbf24;
+  border: 1px solid var(--mc-dark);
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: var(--mc-amber);
+  color: var(--mc-dark);
+}
+
+/* Multi-column Info Cards (use div/article inside single section) */
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 14px 0;
+}
+
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 14px 0;
+}
+
+.info-card {
+  background: var(--mc-surface-alt);
+  border: 1px solid var(--mc-line-strong);
+  border-top: 3px solid var(--mc-radar);
+  border-radius: 2px;
+  padding: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.info-card h3 {
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05rem;
+}
+
+.info-card h3 img {
+  width: 40px;
+  height: 40px;
+  border-radius: 2px;
+  object-fit: cover;
+  border: 1px solid var(--mc-line-strong);
+  flex-shrink: 0;
+}
+
+/* FAQ Block */
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--mc-surface-alt);
+  border-left: 4px solid var(--mc-radar);
+  padding: 14px 16px;
+  border-radius: 2px;
+}
+
+.faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+}
+
+.faq-item p {
+  margin: 0;
+  color: var(--mc-ink);
+}
+
+.faq-item .faq-more {
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+/* Related Tasks (register_page.py .related-tasks) */
+body.mecha-theme .related-tasks {
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-line);
+  border-radius: 2px;
+  padding: 22px 24px;
+  margin: 22px 0 0;
+}
+
+body.mecha-theme .related-tasks h2 {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--mc-ink);
+  font-size: 1.25rem;
+}
+
+body.mecha-theme .related-tasks ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+body.mecha-theme .related-tasks li a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  background: var(--mc-surface-alt);
+  border: 1px solid var(--mc-line-strong);
+  border-left: 4px solid var(--mc-amber-ink);
+  padding: 12px 14px;
+  border-radius: 2px;
+  text-decoration: none;
+  color: var(--mc-ink);
+  font-weight: 700;
+}
+
+body.mecha-theme .related-tasks li a:hover {
+  background: var(--mc-dark);
+  color: #fbbf24;
+  border-color: var(--mc-amber);
+}
+
+/* Site Footer (register_page.py classes) */
+body.mecha-theme .site-footer {
+  background: var(--mc-dark);
+  color: #e2e8f0;
+  border-top: 5px solid var(--mc-amber);
+  margin-top: 40px;
+  padding: 34px 20px 26px;
+}
+
+body.mecha-theme .site-footer .footer-grid {
+  max-width: 1180px;
+  margin: 0 auto 24px;
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(4, minmax(130px, 1fr));
+  gap: 24px;
+}
+
+body.mecha-theme .site-footer .footer-brand strong,
+body.mecha-theme .site-footer .footer-brand a {
+  display: inline-block;
+  font-family: "Goldman", "Segoe UI", sans-serif;
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+body.mecha-theme .site-footer .footer-brand a:hover {
+  color: #fbbf24;
+  text-decoration: underline;
+}
+
+body.mecha-theme .site-footer .footer-brand p {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
+body.mecha-theme .site-footer .footer-version {
+  font-size: 0.8rem;
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+body.mecha-theme .site-footer .footer-col h2 {
+  font-family: "Goldman", "Segoe UI", sans-serif;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fbbf24;
+  margin: 0 0 10px;
+  border: none;
+  padding: 0;
+}
+
+body.mecha-theme .site-footer .footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+body.mecha-theme .site-footer .footer-col a {
+  display: block;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 4px 0;
+}
+
+body.mecha-theme .site-footer .footer-col a:hover {
+  color: #fbbf24;
+  text-decoration: underline;
+}
+
+body.mecha-theme .site-footer .footer-info {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-top: 16px;
+  border-top: 1px solid #334155;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+}
+
+body.mecha-theme .site-footer .footer-info .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+}
+
+body.mecha-theme .site-footer .footer-info-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+body.mecha-theme .site-footer .footer-info a {
+  color: #fbbf24;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+body.mecha-theme .site-footer .footer-info a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  body.mecha-theme .desktop-nav {
+    display: none;
+  }
+  body.mecha-theme .mobile-nav {
+    display: block;
+  }
+  .card-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  body.mecha-theme .site-footer .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .card-grid-2,
+  .card-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  body.mecha-theme .header-inner {
+    padding: 8px 14px;
+  }
+  body.mecha-theme .brand-sub {
+    display: none;
+  }
+  body.mecha-guide main {
+    padding: 16px 14px 36px;
+  }
+  body.mecha-guide .article-head {
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  body.mecha-theme .panel,
+  body.mecha-theme .answer-box,
+  body.mecha-theme .related-tasks {
+    padding: 12px 14px;
+  }
+  body.mecha-guide .article-head h1 {
+    font-size: 1.38rem;
+    margin-bottom: 5px;
+  }
+  body.mecha-guide .guide-meta {
+    margin-bottom: 6px;
+    font-size: 0.82rem;
+  }
+  body.mecha-guide .guide-lead {
+    font-size: 0.89rem;
+    line-height: 1.42;
+  }
+  body.mecha-theme .answer-box {
+    margin-bottom: 12px;
+  }
+  body.mecha-theme .answer-box p {
+    font-size: 0.89rem;
+    line-height: 1.45;
+    margin: 0 0 8px;
+  }
+  body.mecha-theme .tool-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 8px 10px;
+    margin: 8px 0 6px;
+  }
+  body.mecha-theme .tool-status {
+    margin: 6px 0 2px;
+    font-size: 0.84rem;
+  }
+  body.mecha-theme .filter-field label {
+    font-size: 0.78rem;
+  }
+  body.mecha-theme .filter-field input,
+  body.mecha-theme .filter-field select,
+  body.mecha-theme .tool-controls .mc-btn {
+    min-height: 44px;
+    padding: 6px 8px;
+    font-size: 0.88rem;
+  }
+  body.mecha-theme table.mc-table thead th,
+  body.mecha-theme table.mc-table tbody td {
+    padding: 9px 8px;
+    font-size: 0.88rem;
+  }
+}

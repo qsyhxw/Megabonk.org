@@ -1,0 +1,382 @@
+/* MECHA Hub Layout — Full-Bleed Night Cockpit Hero + Tactical Hazard Band + Asymmetric Intel Grid */
+body.mecha-hub main.hub-main {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Edge-to-Edge Cockpit Hero */
+.mc-hero {
+  position: relative;
+  background:
+    radial-gradient(circle at 78% 35%, rgba(245, 158, 11, 0.22), transparent 52%),
+    linear-gradient(108deg, #0b0f14 0%, #121a24 54%, #182530 100%);
+  color: #f8fafc;
+  border-bottom: 6px solid transparent;
+  border-image: repeating-linear-gradient(
+    -45deg,
+    #f59e0b 0,
+    #f59e0b 12px,
+    #10151b 12px,
+    #10151b 24px
+  ) 1;
+}
+
+.mc-hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 34px 20px 38px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.mc-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: #23303d;
+  color: #fbbf24;
+  border: 1px solid #64748b;
+  padding: 4px 10px;
+  border-radius: 2px;
+  margin-bottom: 12px;
+}
+
+.mc-hero h1 {
+  color: #ffffff;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  margin: 0 0 12px;
+}
+
+.mc-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  margin: 0 0 14px;
+}
+
+.mc-status-strip span {
+  white-space: nowrap;
+}
+
+.mc-hero-copy {
+  color: #e2e8f0;
+  margin: 0 0 18px;
+  max-width: 60ch;
+}
+
+.mc-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.mc-telemetry-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mc-stat-box {
+  background: rgba(16, 21, 27, 0.85);
+  border: 1px solid #3c4d5e;
+  border-top: 3px solid #f59e0b;
+  padding: 10px 12px;
+  border-radius: 2px;
+  min-width: 0;
+}
+
+.mc-stat-box strong {
+  display: block;
+  font-family: "Goldman", "Segoe UI", sans-serif;
+  font-size: 1.1rem;
+  color: #fbbf24;
+}
+
+.mc-stat-box span {
+  display: block;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+}
+
+.mc-hero-visual {
+  background: #0a0e13;
+  border: 2px solid #475569;
+  border-radius: 2px;
+  padding: 8px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+.mc-hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Hub Content Wrap */
+.hub-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 20px;
+}
+
+/* Priority Task Entries Grid (6 cards, overlapping asymmetric top pair) */
+.hub-entries-section {
+  margin-bottom: 28px;
+}
+
+.hub-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.hub-section-head h2 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.hub-section-head p {
+  margin: 0;
+  color: var(--mc-muted);
+  font-size: 0.92rem;
+}
+
+.hub-entries-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+body.mecha-hub .hub-entry-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--mc-surface);
+  border: 2px solid var(--mc-ink);
+  border-radius: 2px;
+  padding: 15px 16px;
+  text-decoration: none;
+  color: var(--mc-ink);
+  box-shadow: 3px 3px 0 rgba(20, 26, 33, 0.14);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body.mecha-hub .hub-entry-card:hover {
+  background: var(--mc-dark);
+  color: #f8fafc;
+  border-color: var(--mc-amber);
+}
+
+body.mecha-hub .hub-entry-card img {
+  width: 54px;
+  height: 54px;
+  border-radius: 2px;
+  object-fit: cover;
+  border: 1px solid var(--mc-line-strong);
+  background: var(--mc-dark);
+  flex-shrink: 0;
+}
+
+body.mecha-hub .hub-entry-body {
+  min-width: 0;
+}
+
+body.mecha-hub .hub-entry-body strong {
+  display: block;
+  font-family: "Goldman", "Segoe UI", sans-serif;
+  font-size: 1.02rem;
+  margin-bottom: 4px;
+}
+
+body.mecha-hub .hub-entry-body span {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--mc-muted);
+  line-height: 1.45;
+}
+
+body.mecha-hub .hub-entry-card:hover .hub-entry-body span {
+  color: #cbd5e1;
+}
+
+/* Signature 3-Mech Preview Strip */
+.mech-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.mech-card {
+  background: var(--mc-dark);
+  color: #f1f5f9;
+  border: 2px solid #334155;
+  border-top: 4px solid var(--mc-amber);
+  border-radius: 2px;
+  padding: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mech-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.mech-card-top img {
+  width: 60px;
+  height: 60px;
+  border-radius: 2px;
+  object-fit: cover;
+  border: 2px solid #f59e0b;
+  flex-shrink: 0;
+}
+
+.mech-card-top h3 {
+  color: #ffffff;
+  margin: 0 0 2px;
+  font-size: 1.1rem;
+}
+
+.mech-card-role {
+  display: block;
+  font-size: 0.8rem;
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.mech-card p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: #dbe3ec;
+}
+
+body.mecha-hub .mech-card a {
+  color: #fbbf24;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+body.mecha-hub .mech-card a:hover {
+  text-decoration: underline;
+}
+
+/* Updates Timeline */
+.updates-list {
+  display: grid;
+  gap: 12px;
+}
+
+.update-row {
+  background: var(--mc-surface-alt);
+  border-left: 4px solid var(--mc-amber-ink);
+  padding: 12px 16px;
+  border-radius: 2px;
+}
+
+.update-row time {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--mc-radar);
+  margin-right: 8px;
+}
+
+.update-row strong {
+  font-family: "Goldman", "Segoe UI", sans-serif;
+}
+
+.update-row p {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 960px) {
+  .mc-hero-inner {
+    grid-template-columns: 1fr;
+    padding: 24px 16px 28px;
+  }
+  .hub-entries-grid,
+  .mech-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .mc-hero-inner {
+    padding: 14px 14px 16px;
+    gap: 12px;
+  }
+  .mc-eyebrow {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    margin-bottom: 8px;
+  }
+  .mc-hero h1 {
+    font-size: 1.55rem;
+    margin-bottom: 6px;
+  }
+  .mc-status-strip {
+    gap: 4px 10px;
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+  }
+  .mc-hero-copy {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+  .mc-hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .mc-hero-actions .mc-btn {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+  .mc-telemetry-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .mc-stat-box {
+    padding: 6px 8px;
+  }
+  .mc-stat-box strong {
+    font-size: 0.95rem;
+  }
+  .mc-stat-box span {
+    font-size: 0.7rem;
+  }
+  .mc-hero-visual {
+    padding: 4px;
+  }
+  .mc-hero-visual img {
+    max-height: 132px;
+  }
+  .hub-entries-grid,
+  .mech-preview-grid {
+    grid-template-columns: 1fr;
+  }
+  .hub-wrap {
+    padding: 14px 14px 16px;
+  }
+}
