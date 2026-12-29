@@ -190,6 +190,35 @@ def christmas_status_label(xmas, as_of_date):
     return f'No Code Box · Natal 2026 Event Concluded ({xmas["grace_to"]})'
 
 
+def christmas_home_copy(xmas, as_of_date):
+    p_from = datetime.date.fromisoformat(xmas["party_from"])
+    p_to = datetime.date.fromisoformat(xmas["party_to"])
+    g_to = datetime.date.fromisoformat(xmas["grace_to"])
+    if p_from <= as_of_date <= p_to:
+        return (
+            "Christmas Party: Dec 22–25",
+            "Christmas Party &amp; Iron Bundle (Dec 22–25)",
+            "Double presents drop in every run through December 25 (Brasília time) while an Iron Bundle boss crashes at minute 6. Two separate December 25 prizes unlock: Delibird’s Chalet Golden Box (Dragonite Courier cosmetic, claimable until Jan 4) and the Community Tree goal (playable shiny Iron Bundle for everyone). There is no redeem-code box.",
+        )
+    if p_to < as_of_date <= g_to:
+        return (
+            "Chalet Grace: Through Jan 4 · Dec 28 Fixes",
+            "Christmas Chalet Grace Window &amp; Iron Bundle (Through Jan 4)",
+            "The Dec 22–25 double-present Christmas Party has wrapped up, and the holiday grace period runs through January 4, 2027: uncollected Delibird’s Chalet boxes plus the Dec 25 Golden Box (Dragonite Courier cosmetic) remain open, and playable shiny Iron Bundle unlocks via the Community Tree. There is no redeem-code box.",
+        )
+    if as_of_date < p_from:
+        return (
+            "Christmas Party: Starts Dec 22",
+            "Christmas Party &amp; Iron Bundle (Dec 22–25)",
+            "Delibird’s Chalet daily boxes are open, with the Dec 22–25 Christmas Party bringing double run presents, the 6-minute Iron Bundle boss, the Dec 25 Golden Box, and the Community Tree shiny Iron Bundle unlock. There is no redeem-code box.",
+        )
+    return (
+        "Natal 2026 Archived · No Code Box",
+        "Natal 2026 Holiday Archive &amp; Free Rewards",
+        "The Natal 2026 Delibird’s Chalet grace window ended on January 4, 2027. Pokémon Survivors still has no redeem-code box—review the archived 15 fixed Chalet rewards, Iron Bundle event notes, and permanent free ₽ progression below.",
+    )
+
+
 def shell(path, title, desc, main_html, og_img, *, fmt="other", hub=False, tools=False, trust=False, error=False):
     theme_v = asset_hash("assets/pokemon-survivors/theme.css")
     layout_v = asset_hash("assets/guide-article-layout.css")
@@ -261,9 +290,12 @@ def shell(path, title, desc, main_html, og_img, *, fmt="other", hub=False, tools
     return clean_html(html_doc)
 
 
-def build_home(data, pages_manifest):
+def build_home(data, pages_manifest, as_of_date=None):
     meta = data["meta"]
     c = compute_counts(data)
+    if as_of_date is None:
+        as_of_date = parse_as_of_date("__UPDATED__", meta["checked_date"])
+    hero_xmas_pill, event_band_h2, event_band_p = christmas_home_copy(data["christmas"], as_of_date)
     s_tier = [r for r in data["tier_list"] if r["tier"] == "S"]
     hero_w, hero_h = image_dims("/assets/pokemon-survivors/promo/hero-aurora.webp")
 
@@ -344,7 +376,7 @@ def build_home(data, pages_manifest):
         '<div class="ps-hero-copy">'
         '<div class="ps-status-strip">'
         '<span class="meta-pill">Free Browser · PC &amp; Mobile</span>'
-        '<span class="meta-pill gold">Chalet Grace: Through Jan 4 · Dec 28 Fixes</span>'
+        f'<span class="meta-pill gold">{escape(hero_xmas_pill)}</span>'
         f'<span class="meta-pill">Updated {meta["checked_date"]} · Unofficial</span>'
         '</div>'
         '<h1>Pokémon Survivors Guide &amp; Wiki</h1>'
@@ -372,8 +404,8 @@ def build_home(data, pages_manifest):
         '</section>'
         '<section class="ps-event-band">'
         '<div>'
-        '<h2>Christmas Chalet Grace Window &amp; Iron Bundle (Through Jan 4)</h2>'
-        '<p>The Dec 22–25 double-present Christmas Party has wrapped up, and the holiday grace period runs through January 4, 2027: uncollected Delibird’s Chalet boxes plus the Dec 25 Golden Box (Dragonite Courier cosmetic) remain open, and playable shiny Iron Bundle unlocks via the Community Tree. There is no redeem-code box.</p>'
+        f'<h2>{event_band_h2}</h2>'
+        f'<p>{event_band_p}</p>'
         f'<a class="ps-btn ps-btn-primary" href="{BASE}codes/">See All {c["chalet_box_count"]} Fixed Chalet Gifts</a>'
         '</div>'
         '<div class="ps-event-pills">'
@@ -1369,17 +1401,20 @@ def self_test():
     cm = compute_counts(mut)
     as_of_d = parse_as_of_date("__UPDATED__", mut["meta"]["checked_date"])
 
-    home_mut, _ = build_home(mut, pages_manifest)
+    home_mut, _ = build_home(mut, pages_manifest, as_of_d)
+    home_archived, _ = build_home(mut, pages_manifest, datetime.date(2027, 1, 5))
     tl_html, _ = build_tier_list(mut)
     ev_html, _ = build_evolutions(mut)
     mg_html, _ = build_legendaries_megas(mut)
     cd_party, _ = build_codes(mut, datetime.date(2026, 12, 24))
     cd_after, _ = build_codes(mut, datetime.date(2026, 12, 29))
+    cd_concluded, _ = build_codes(mut, datetime.date(2027, 1, 5))
     about_html, _, e404_html = build_trust_and_404(mut, email)
 
     # Scoped assertions in homepage FAQ/hero, meta description, H1, filter dropdowns, counter, status, and trust/404 pages
     check(f'Across all {cm["ranked_runs_sum"]:,} tracked standard runs' in home_mut, "Home FAQ total_runs failed dynamic mutation (B07)")
     check(f'({cm["ranked_count"]} ranked families from {cm["ranked_runs_sum"]:,} runs)' in home_mut, "Home hero runs failed dynamic mutation")
+    check("Chalet Grace: Through Jan 4" in home_mut and "Natal 2026 Archived" in home_archived, "Home Christmas archive switch failed (2027-01-05)")
     check(f'({cm["ranked_count"]} Ranked)' in tl_html, "Tier list H1/title failed dynamic mutation")
     check(f'Starters + Eggs ({cm["ranked_count"]})' in tl_html, "Tier list dropdown failed dynamic mutation")
     check(f'Showing {cm["ranked_count"]} of {cm["ranked_count"]} ranked families' in tl_html, "Tier list counter failed mutation")
@@ -1390,7 +1425,7 @@ def self_test():
     check(f'All {cm["mega_count"]} Megas' in mg_html, "Megas dropdown failed dynamic mutation (B07)")
     check(f'Dual-Mega Families ({cm["dual_mega_count"]} forms)' in mg_html, "Dual-Mega count failed mutation")
     check(f'({cm["chalet_box_count"]} Fixed Boxes)' in cd_party, "Codes H1 failed mutation")
-    check("Christmas Party Active" in cd_party and "Chalet Grace Window" in cd_after, "Christmas status date switch failed (A01)")
+    check("Christmas Party Active" in cd_party and "Chalet Grace Window" in cd_after and "Natal 2026 Event Concluded" in cd_concluded, "Christmas status date switch failed (A01)")
     check(f'({cm["ranked_count"]} ranked families)' in about_html, "About page count failed dynamic mutation")
     check(f'Tier List ({cm["ranked_count"]})' in e404_html, "404 page count failed dynamic mutation")
     print(f"SELF-TEST PASS: all 5 list mutations & date switch verified ({c0['ranked_count']}->{cm['ranked_count']} ranked, {c0['move_evo_count']}->{cm['move_evo_count']} evos, {c0['held_item_count']}->{cm['held_item_count']} items, {c0['mega_count']}->{cm['mega_count']} megas, {c0['chalet_box_count']}->{cm['chalet_box_count']} boxes).")
@@ -1403,7 +1438,7 @@ def build(as_of_arg="__UPDATED__"):
     as_of_date = parse_as_of_date(as_of_arg, data["meta"]["checked_date"])
     faq_map = {}
 
-    home_html, home_qs = build_home(data, pages_manifest)
+    home_html, home_qs = build_home(data, pages_manifest, as_of_date)
     tl_html, tl_qs = build_tier_list(data)
     ev_html, ev_qs = build_evolutions(data)
     bl_html, bl_qs = build_builds(data)
