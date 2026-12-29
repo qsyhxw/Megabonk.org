@@ -413,7 +413,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         f'<span>{esc(m["update_label"])}</span>'
         f'<span>Updated {esc(m["updated_en"])}</span>'
         '</div>'
-        '<p class="mc-hero-copy">Complete guide to <strong>MECHA [REBALANCED]</strong> by Unbound Archives: Annihilator, Riot &amp; Prowler counters, Radio Tower &amp; map-chest overhaul, live badges, and codes status.</p>'
+        '<p class="mc-hero-copy">Complete guide to <strong>MECHA [REBALANCED]</strong> by Unbound Archives: Annihilator, Riot &amp; Prowler counters, Radio Tower &amp; map-chest overhaul, badge API rates, and codes status.</p>'
         '<div class="mc-hero-actions">'
         f'<a class="mc-btn mc-btn--primary" href="{BASE}survival-guide/">Survival Guide</a>'
         f'<a class="mc-btn mc-btn--ghost" href="{esc(m["official_url"])}" rel="noopener noreferrer" target="_blank">Play on Roblox</a>'
@@ -497,14 +497,14 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         codes_table = (
             '<div class="table-scroll"><table class="mc-table">'
             '<thead><tr><th>Code</th><th>Status</th><th>Last Checked</th><th>Official Source</th></tr></thead>'
-            '<tbody><tr><td><code>None active</code></td>'
-            '<td><span class="mc-tag mc-tag--warn">No code system yet</span></td>'
+            '<tbody><tr><td><code>None listed</code></td>'
+            '<td><span class="mc-tag mc-tag--warn">No official codes listed</span></td>'
             f'<td>{esc(m["codes_updated_en"])}</td>'
-            '<td>Unbound Archives Roblox page &amp; lobby menu</td></tr></tbody></table></div>'
+            '<td>Unbound Archives Roblox description &amp; update notes</td></tr></tbody></table></div>'
         )
         lead_answer = (
             f'<strong>0 active codes</strong> as of {esc(m["codes_updated_en"])}. '
-            'MECHA [REBALANCED] by Unbound Archives currently has no in-game code redemption box—use the free Cash/XP bonuses below or compare the 299 Robux VIP pass.'
+            'No official MECHA [REBALANCED] promo codes are listed in Unbound Archives\' Roblox description or update announcements—use the free Cash/XP bonuses below or compare the 299 Robux VIP pass.'
         )
 
     expired_html = ""
@@ -601,7 +601,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         '<div class="filter-field"><label for="vip-cash">Avg Base Cash per Round</label><input id="vip-cash" type="text" inputmode="numeric" value="120"></div>'
         '<div class="filter-field"><label for="vip-xp">Avg Base XP per Round</label><input id="vip-xp" type="text" inputmode="numeric" value="200"></div>'
         '</div>'
-        '<p id="vip-status" class="tool-status" aria-live="polite">Calculating exact +50% VIP returns...</p>'
+        '<p id="vip-status" class="tool-status" aria-live="polite">Formula estimate (+50% integer floor per day x 7; official per-round odd-number rounding is unpublished).</p>'
         '<div class="calc-grid">'
         '<div class="calc-stat"><span>Extra Cash / Day (+50%)</span><strong id="vip-out-day-cash">+600 Cash</strong></div>'
         '<div class="calc-stat"><span>Extra Cash / Week (+50%)</span><strong id="vip-out-week-cash">+4,200 Cash</strong></div>'
@@ -862,7 +862,7 @@ def render_survival_guide(data: dict, m: dict) -> tuple:
         '<li><strong>Start in Free Sandbox for 3 minutes:</strong> test Annihilator, Riot, and Prowler so you recognize their footsteps, attack reach, and turning blind spots.</li>'
         '<li><strong>Never camp inside houses:</strong> mechs smash walls and collapse roofs—rotate across open back-lanes and solid terrain instead.</li>'
         '<li><strong>Spot the Radio Tower immediately:</strong> follow its cables to repair three radios (-20s rescue timer per radio, instant call at 3/3).</li>'
-        '<li><strong>Loot map chests along cable routes:</strong> the old lobby Armory is gone; chests drop Cash and XP immediately, plus persistent tools (Shovels, Electric Pads, and Med Kits) that stay across rounds until used up.</li>'
+        '<li><strong>Loot map chests along cable routes:</strong> the old lobby Armory is gone; chests drop Cash and XP, plus tools (Shovels, Electric Pads, and Med Kits) that stay across rounds until used up.</li>'
         '<li><strong>Toggle your flashlight at night:</strong> darker Rebalancing nights require light to navigate, but mechs see active beams from afar—flash briefly, then cut the light.</li>'
         '<li><strong>Spam Jump if grabbed &amp; board early:</strong> mashing Jump breaks you out of a mech\'s hand, and damaged helicopters can launch early without waiting.</li>'
         '</ol>'
@@ -1025,9 +1025,13 @@ def render_badges(data: dict, m: dict) -> tuple:
         + '</article>'
     )
 
+    badges_desc = (
+        f'All {m["badges_count"]} official MECHA [REBALANCED] Roblox badges from the {m["updated_en"]} API snapshot, '
+        'rarest unlock routes (No One Left Behind, No Survivors Left, Grounded) & filters.'
+    )
     html_s = render_shell(
         title="MECHA Badges Guide: All 9 Unlocks & API Rarity Rates",
-        desc="All 9 official MECHA [REBALANCED] Roblox badges from the Dec 29 API snapshot, rarest unlock routes (No One Left Behind, No Survivors Left, Grounded) & filters.",
+        desc=badges_desc,
         canonical=f"{SITE}{BASE}badges/",
         og_image="/assets/mecha/frames/annihilator-helicopter-battle.webp",
         body_classes=f"{GAME}-guide",
@@ -1372,7 +1376,7 @@ def build_privacy_block(m: dict) -> str:
         f'<h2 id="{GAME}">MECHA guides and local tools</h2>'
         f'<p>Updated {esc(m["updated_en"])}. The MECHA code copy helpers, VIP 299-Robux bonus calculator, Radio Tower rescue timer calculator, Mechs and Maps database filter, and 9-badge sorter run strictly in browser memory with zero network calls and zero browser storage writes. '
         "Optional URL parameters such as ?cat=, ?role=, or ?entity= pre-select local table rows without storing personal data or connecting to Roblox accounts. "
-        "Ordinary MECHA guide pages inherit Megabonk.org's site-wide NitroPay advertising (Site 2373), while all MECHA pages (including section About, Contact, and 404 pages) inherit the site-wide Umami and Google Analytics 4 (GA4) telemetry disclosed above; section About, Contact, and 404 pages carry no advertising. "
+        "Ordinary MECHA guide pages inherit Megabonk.org's site-wide NitroPay advertising (Site 2373), while all MECHA pages (including section About, Contact, and 404 pages) inherit the site-wide Umami analytics (loaded from stats.megabonk.org) and Google Analytics 4 (GA4) telemetry disclosed above; section About, Contact, and 404 pages carry no advertising. "
         "External links to roblox.com open Roblox under its own terms and privacy policy.</p>"
     )
 
