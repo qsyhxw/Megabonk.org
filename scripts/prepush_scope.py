@@ -93,6 +93,7 @@ GAMES = {
     'pokemon-champions': {'dirs': ['pokemon-champions/', 'assets/pokemon-champions/'], 'files': ['data/pokemon-champions-', 'tests/test_pokemon_champions_codes.py'], 'scripts': ['build_pokemon_champions.py']},
     'dreamland-survivors': {'dirs': ['dreamland-survivors/', 'assets/dreamland-survivors/'], 'files': ['data/dreamland-survivors-'], 'scripts': ['build_dreamland_survivors.py']},
     'snipe-for-anime': {'dirs': ['snipe-for-anime/', 'assets/snipe-for-anime/'], 'files': ['data/snipe-for-anime-', 'tests/test_snipe_for_anime_codes.py'], 'scripts': ['build_snipe_for_anime.py']},
+    'meme-defense': {'dirs': ['meme-defense/', 'assets/meme-defense/'], 'files': ['data/meme-defense-', 'tests/test_meme_defense_codes.py'], 'scripts': ['build_meme_defense.py']},
 }
 
 _SCRIPT_RE = re.compile(r'scripts/([A-Za-z0-9_]+\.py)')

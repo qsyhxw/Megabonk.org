@@ -1,0 +1,416 @@
+/* Meme Defense hub.css — Edge-to-edge Pop Comic Hero + Asymmetric Task Board */
+
+body.meme-defense-hub main.md-hub-main {
+  max-width: none;
+  padding: 0 0 56px;
+}
+
+/* Full-bleed Comic Hero (breaks out of boxed 1180px rectangle) */
+.md-hero {
+  position: relative;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(232, 60, 232, 0.22), transparent 44%),
+    radial-gradient(circle at 86% 20%, rgba(250, 204, 21, 0.16), transparent 42%),
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    #120b22;
+  background-size: auto, auto, 18px 18px, auto;
+  border-bottom: 4px solid var(--accent);
+  padding: 28px 18px 34px;
+}
+
+.md-hero-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 26px;
+  align-items: center;
+}
+
+.hero-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.hero-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.hero-pill-main {
+  background: var(--magenta);
+  color: #12061c;
+}
+
+.hero-pill-meta {
+  background: #23173d;
+  color: #e6ddf8;
+  border: 1px solid var(--line-strong);
+}
+
+.md-hero h1 {
+  font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 0 10px;
+  text-shadow: 3px 3px 0 #07030f;
+}
+
+.md-hero-sub {
+  margin: 0 0 14px;
+  color: #e4dbf7;
+  font-size: 1.03rem;
+  max-width: 56ch;
+}
+
+.hero-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 8px 12px;
+  background: rgba(15, 10, 27, 0.85);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.hero-status-strip span {
+  white-space: nowrap;
+}
+
+.hero-status-strip strong {
+  color: var(--accent);
+}
+
+/* Above-the-fold Live Codes Strip inside Hero */
+.hero-codes-strip {
+  background: #1a112e;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.hero-codes-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.86rem;
+}
+
+.hero-codes-head h2,
+.hero-codes-head strong {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hero-codes-head a {
+  color: var(--cyan);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.hero-code-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-code-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  background: #271947;
+  border: 1px solid var(--magenta);
+  border-radius: 3px;
+  font-size: 0.84rem;
+  color: #ffffff;
+}
+
+.hero-code-pill code {
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-art-card {
+  position: relative;
+  background: #1b1130;
+  border: 3px solid var(--magenta);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--accent);
+  overflow: hidden;
+}
+
+.hero-art-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.hero-art-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #120a22;
+  border-top: 2px solid var(--line-strong);
+  padding: 10px 12px;
+  gap: 8px;
+  text-align: center;
+}
+
+.hero-art-bar div strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--accent);
+}
+
+.hero-art-bar div span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* Hub Content Wrapper */
+.hub-wrap {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 28px 18px 0;
+}
+
+/* Asymmetric Task Hub Board (data-hub-entries): 2 featured + 4 balanced second row */
+.hub-board {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 30px;
+}
+
+.task-card {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  color: var(--ink);
+  text-decoration: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.task-card.is-featured {
+  grid-column: span 6;
+  flex-direction: row;
+  background: linear-gradient(135deg, #271645 0%, #19102c 100%);
+  border-color: var(--accent);
+}
+
+.task-card:hover,
+.task-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--magenta);
+}
+
+.task-icon-box {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #0d0818;
+}
+
+.task-icon-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.task-card-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.task-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cyan);
+  margin-bottom: 3px;
+}
+
+.task-card h3 {
+  margin: 0 0 5px;
+  font-size: 1.32rem;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.task-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Meta Preview Band */
+.meta-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 28px;
+}
+
+.meta-unit-card {
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-top: 4px solid var(--magenta);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.meta-unit-card .meta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.meta-unit-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  color: #ffffff;
+}
+
+.meta-unit-card p {
+  margin: 0 0 10px;
+  font-size: 0.89rem;
+  color: var(--muted);
+}
+
+.meta-unit-card a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+/* Updates Strip */
+.updates-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 28px;
+}
+
+.update-item {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.update-date {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--cyan);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.update-item a {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--accent);
+  text-decoration: none;
+  margin-bottom: 4px;
+}
+
+.update-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* Mobile 390px Hero & Grid Discipline */
+@media (max-width: 960px) {
+  .md-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .meta-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .updates-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .md-hero {
+    padding: 18px 14px 22px;
+  }
+  .hero-art-card img {
+    max-height: 210px;
+  }
+  .hub-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .task-card,
+  .task-card.is-featured {
+    grid-column: span 1;
+    flex-direction: column;
+    padding: 12px;
+  }
+  .task-icon-box {
+    width: 44px;
+    height: 44px;
+  }
+  .meta-preview-grid {
+    grid-template-columns: 1fr;
+  }
+}
