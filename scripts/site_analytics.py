@@ -10,7 +10,7 @@ GA4_INLINE = (
     f"gtag('js',new Date());gtag('config','{GA4_ID}');</script>"
 )
 GA4_TAG = GA4_LOADER + '\n' + GA4_INLINE
-NOTICE = '<h2 id="umami-analytics">Site-wide Umami analytics</h2><p>Updated 3 November 2026. All Megabonk.org pages, including guide sections, privacy and contact pages, and error pages, load Umami from umami-nine-rust.vercel.app to measure website usage. Your browser connects to that service and sends page-view information such as the page URL, referrer and browser/device details. This site-wide service also applies to sections described below as adding no separate analytics tag.</p>'
+NOTICE = '<h2 id="umami-analytics">Site-wide Umami analytics</h2><p>Updated 29 December 2026. All Megabonk.org pages, including guide sections, privacy and contact pages, and error pages, load Umami from stats.megabonk.org to measure website usage. Your browser connects to that service and sends page-view information such as the page URL, referrer and browser/device details. This site-wide service also applies to sections described below as adding no separate analytics tag.</p>'
 
 
 def inject(html):
