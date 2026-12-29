@@ -147,6 +147,7 @@ def derive_metrics(data: dict, codes_data: dict, as_of: dt.date) -> dict:
     rarest_badge = min(badges, key=lambda b: b["awarded_total"])
     vip = data["gamepasses"][0]
     holiday_active = parse_iso_date(meta["holiday_map_end_date"]) >= as_of
+    active_maps_count = len(maps) if holiday_active else sum(1 for mp in maps if mp["availability"].startswith("Permanent"))
     return {
         "active_codes": active,
         "expired_codes": expired,
@@ -159,11 +160,13 @@ def derive_metrics(data: dict, codes_data: dict, as_of: dt.date) -> dict:
         "codes_review_by_en": format_date_en(codes_data["review_by"]),
         "checked_date": meta["checked_date"],
         "updated_en": format_date_en(meta["checked_date"]),
+        "snapshot_utc": meta.get("snapshot_utc", f"{meta['checked_date']} UTC"),
         "update_label": meta["update_label"],
         "official_url": meta["official_url"],
         "group_url": meta["group_url"],
         "mechs_count": len(mechs),
         "maps_count": len(maps),
+        "active_maps_count": active_maps_count,
         "permanent_maps_count": sum(1 for mp in maps if mp["availability"].startswith("Permanent")),
         "modes_count": len(modes),
         "badges_count": len(badges),
@@ -302,11 +305,22 @@ def render_hub(data: dict, m: dict) -> tuple:
         else f'Verified {m["codes_updated_en"]} · Free Cash/XP & VIP calculator'
     )
 
+    maps_card_title = (
+        f"All {m['mechs_count']} Mechs & {m['active_maps_count']} Maps"
+        if m["holiday_active"]
+        else f"All {m['mechs_count']} Mechs & {m['active_maps_count']} Core Maps"
+    )
+    maps_stat_sub = (
+        f"{m['permanent_maps_count']} rebuilt +40% & 1 holiday"
+        if m["holiday_active"]
+        else f"{m['permanent_maps_count']} rebuilt +40% (holiday ended)"
+    )
+
     entry_cards = [
         (f"{BASE}codes/", "/assets/mecha/icons/vip-crown.webp", f"Codes & VIP ({codes_label})", codes_sub),
-        (f"{BASE}mechs-and-maps/", "/assets/mecha/icons/mech-annihilator.webp", f"All {m['mechs_count']} Mechs & {m['maps_count']} Maps", "Annihilator, Riot, Prowler, +40% rebuilt maps, Infection & Sandbox."),
+        (f"{BASE}mechs-and-maps/", "/assets/mecha/icons/mech-annihilator.webp", maps_card_title, "Annihilator, Riot, Prowler, +40% rebuilt maps, Infection & Sandbox."),
         (f"{BASE}survival-guide/", "/assets/mecha/icons/radio-tower.webp", "Rebalancing Survival Guide", "Radio Tower -20s timer calculator, map chests, Shovel, Electric Pad & escape."),
-        (f"{BASE}badges/", "/assets/mecha/icons/badge-no-one-left-behind.webp", f"All {m['badges_count']} Official Badges", f"Live completion rates and routes for rarest badge {m['rarest_badge']['name']}."),
+        (f"{BASE}badges/", "/assets/mecha/icons/badge-no-one-left-behind.webp", f"All {m['badges_count']} Official Badges", f"API snapshot rates and routes for rarest badge {m['rarest_badge']['name']}."),
         (f"{BASE}survival-guide/#rebalancing-tools", "/assets/mecha/icons/mech-riot.webp", "Chest Tools & Grab Escape", "Why the old lobby Armory is gone and how to escape mech grabs."),
         (f"{BASE}mechs-and-maps/#modes", "/assets/mecha/icons/badge-nobody-escaped.webp", "Infection & Free Sandbox", "Practice every mech for free or survive multi-mech Infection waves."),
     ]
@@ -349,12 +363,12 @@ def render_hub(data: dict, m: dict) -> tuple:
             (
                 f'There are currently {m["active_codes_count"]} active promo codes for MECHA [REBALANCED] as of {m["codes_updated_en"]}.'
                 if m["active_codes_count"] > 0
-                else f'No. As of {m["codes_updated_en"]}, MECHA [REBALANCED] by Unbound Archives has no active promo codes and no in-game code redemption button. Codes for Break Apart: Mech Battles or Mechs vs Kaiju do not work here.'
+                else f'No. As of {m["codes_updated_en"]}, no active promo codes are listed in Unbound Archives\' official Roblox description or update announcements. Codes for Break Apart: Mech Battles or Mechs vs Kaiju do not work here.'
             ),
         ),
         (
             "How many mechs are in MECHA [REBALANCED]?",
-            "MECHA [REBALANCED] features three playable mechs—Annihilator (heavy dual-cannon ranged pressure), Riot (close-quarters wall breacher and grabber), and Prowler (quieter blade ambush hunter)—all playable for free in Sandbox mode.",
+            "MECHA [REBALANCED] features three playable mechs—Annihilator (heavy dual-cannon ranged pressure), Riot (close-quarters wall breacher and grabber), and Prowler (blade-armed melee hunter)—all playable for free in Sandbox mode.",
         ),
         (
             "How do Radio Towers and radios work after the Rebalancing update?",
@@ -406,8 +420,8 @@ def render_hub(data: dict, m: dict) -> tuple:
         '</div>'
         '<div class="mc-telemetry-row">'
         f'<div class="mc-stat-box"><strong>{m["mechs_count"]} Mechs</strong><span>Annihilator · Riot · Prowler</span></div>'
-        f'<div class="mc-stat-box"><strong>{m["maps_count"]} Maps</strong><span>4 rebuilt +40% &amp; 1 holiday</span></div>'
-        f'<div class="mc-stat-box"><strong>{m["badges_count"]} Badges</strong><span>Live API unlock rates</span></div>'
+        f'<div class="mc-stat-box"><strong>{m["active_maps_count"]} Maps</strong><span>{esc(maps_stat_sub)}</span></div>'
+        f'<div class="mc-stat-box"><strong>{m["badges_count"]} Badges</strong><span>{esc(m["updated_en"])} API snapshot</span></div>'
         f'<div class="mc-stat-box"><strong>{snap["like_ratio_pct"]}% Liked</strong><span>{snap["visits"]:,} visits · 16p servers</span></div>'
         '</div>'
         '</div>'
@@ -517,8 +531,12 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
 
     faqs = [
         (
-            "Does MECHA on Roblox have a codes button?",
-            f'No. As of {m["codes_updated_en"]}, the MECHA lobby sidebar only displays SHOP, BACKPACK, EMOTES, and INVITE with no promo code redemption box.',
+            "Does MECHA on Roblox have any official promo codes right now?",
+            (
+                f'Yes—{m["active_codes_count"]} code(s) are currently listed as of {m["codes_updated_en"]}.'
+                if m["active_codes_count"] > 0
+                else f'No. As of {m["codes_updated_en"]}, neither the official Roblox experience description nor any of Unbound Archives\' 5 official update announcements list promo codes or a code redemption menu. Pre-Rebalancing lobby footage showed only SHOP, BACKPACK, EMOTES, and INVITE.'
+            ),
         ),
         (
             "Why did XMAS or BREAK APART fail in MECHA?",
@@ -535,7 +553,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         '<header class="article-head">'
         '<h1>MECHA Codes (Dec 2026) &amp; VIP Value Calculator</h1>'
         f'<div class="guide-meta"><span>Megabonk.org</span><span>Updated {esc(m["codes_updated_en"])}</span><span>{esc(m["update_label"])}</span></div>'
-        f'<p class="guide-lead">Verified MECHA [REBALANCED] promo code status, why third-party mech codes fail, free Cash/XP routes, and an exact +50% VIP calculator.</p>'
+        f'<p class="guide-lead">Verified MECHA [REBALANCED] promo code status, why third-party mech codes fail, free Cash/XP routes, and a +50% VIP bonus calculator.</p>'
         '</header>'
         '<div class="answer-box">'
         f'<p>{lead_answer} {stale_badge}</p>'
@@ -550,10 +568,10 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         '</nav>'
         '<section id="lobby-check" class="panel">'
         '<h2>How to Check for Future MECHA Codes</h2>'
-        '<p>When Unbound Archives adds a redemption menu, it will appear inside the lobby sidebar or the official Roblox experience description. Right now, the lobby menu contains four buttons—<strong>SHOP</strong>, <strong>BACKPACK</strong>, <strong>EMOTES</strong>, and <strong>INVITE</strong>—with no code entry field.</p>'
+        '<p>If Unbound Archives adds a promo code system in a future patch, announcements will appear on the official Roblox experience page or inside the lobby menu. Pre-Rebalancing lobby footage below shows the sidebar holding <strong>SHOP</strong>, <strong>BACKPACK</strong>, <strong>EMOTES</strong>, and <strong>INVITE</strong>, and the Dec 28 Rebalancing patch notes did not announce any codes feature.</p>'
         + render_media_frame(
             "/assets/mecha/frames/lobby-menu-intermission.webp",
-            "MECHA Roblox lobby screen during intermission showing SHOP, BACKPACK, EMOTES, and INVITE buttons on the left",
+            "Pre-Rebalancing MECHA lobby screen during intermission showing SHOP, BACKPACK, EMOTES, and INVITE buttons on the left",
             eager=True,
         )
         + f'<p>Check the <a href="{esc(m["official_url"])}" rel="noopener noreferrer" target="_blank">official MECHA Roblox experience page</a> and the <a href="{esc(m["group_url"])}" rel="noopener noreferrer" target="_blank">Unbound Archives Roblox community</a> whenever a major update drops.</p>'
@@ -566,7 +584,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         f'<tbody>{free_rows}</tbody></table></div>'
         '</section>'
         '<section id="vip-calculator" class="panel">'
-        f'<h2>VIP GamePass ({vip["price_robux"]} Robux) Exact Bonus Calculator</h2>'
+        f'<h2>VIP GamePass ({vip["price_robux"]} Robux) +50% Bonus Calculator</h2>'
         '<div class="card-grid-2">'
         '<div class="info-card">'
         f'<h3><img src="{esc(vip["icon"])}" width="40" height="40" alt="" loading="lazy" decoding="async">VIP Pass ({vip["price_robux"]} R$)</h3>'
@@ -601,9 +619,13 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         + '</article>'
     )
 
+    codes_desc = (
+        f'MECHA [REBALANCED] Roblox codes ({m["active_codes_count"]} active as of {m["codes_updated_en"]}): '
+        f'official status check, free 2x XP/Cash routes, and {m["vip_price"]}-Robux VIP bonus calculator.'
+    )
     html_s = render_shell(
         title="MECHA Codes (Dec 2026): Status, Free Cash & VIP Math",
-        desc="Current MECHA [REBALANCED] Roblox codes status (0 active as of Dec 29, 2026), lobby check, free 2x XP/Cash methods, and 299 Robux VIP bonus calculator.",
+        desc=codes_desc,
         canonical=f"{SITE}{BASE}codes/",
         og_image="/assets/mecha/frames/lobby-menu-intermission.webp",
         body_classes=f"{GAME}-guide",
@@ -634,6 +656,9 @@ def render_mechs_maps(data: dict, m: dict) -> tuple:
         })
     for mp in data["maps"]:
         order += 1
+        avail = mp["availability"]
+        if mp["slug"] == "new-years-town" and not m["holiday_active"]:
+            avail = f'Seasonal rotation ended {m["holiday_end_en"]}'
         db_entries.append({
             "order": order,
             "slug": mp["slug"],
@@ -641,8 +666,8 @@ def render_mechs_maps(data: dict, m: dict) -> tuple:
             "cat": "map",
             "cat_label": "Map",
             "icon": mp["icon"],
-            "role": mp["availability"],
-            "trait": f'Escape: {mp["escape_vehicle"]}',
+            "role": avail,
+            "trait": f'Extraction: {mp["escape_vehicle"]}',
             "tactic": mp["tactical_note"],
             "profile_href": "#maps-detail",
         })
@@ -702,8 +727,8 @@ def render_mechs_maps(data: dict, m: dict) -> tuple:
 
     faqs = [
         (
-            "Which MECHA is the quietest?",
-            "Prowler is the stealth ambush chassis armed with melee knives—unlike the heavier ground-shaking steps of Annihilator and Riot, watch your flanks and keep your flashlight off at night when facing Prowler.",
+            "Which MECHA is quieter in MECHA [REBALANCED]?",
+            "The official Roblox description confirms that most mechs shake the ground with every step while one of them is much quieter, though it does not name that chassis in writing. Prowler is the slim blade-armed melee mech confirmed in the Dec 23 patch notes—test all three audio profiles for free in Sandbox mode.",
         ),
         (
             "Which MECHA is best for destroying rescue helicopters?",
@@ -711,19 +736,28 @@ def render_mechs_maps(data: dict, m: dict) -> tuple:
         ),
         (
             "How long is New Year's Town in the map vote?",
-            f'Unbound Archives confirmed in the December 28 Rebalancing patch notes that New Year\'s Town remains in the map vote until {m["holiday_end_en"]}.',
+            (
+                f'Unbound Archives confirmed in the December 28 Rebalancing patch notes that New Year\'s Town remains in the map vote until {m["holiday_end_en"]}.'
+                if m["holiday_active"]
+                else f'New Year\'s Town was a limited-time map vote scheduled through {m["holiday_end_en"]}; check the lobby map vote to see whether a new seasonal map replaced it.'
+            ),
         ),
     ]
 
+    maps_intro_line = (
+        f'seasonal <strong>New Year\'s Town</strong> (until {m["holiday_end_en"]})'
+        if m["holiday_active"]
+        else f'archived seasonal <strong>New Year\'s Town</strong> (ended {m["holiday_end_en"]})'
+    )
     main_html = (
         '<article>'
         '<header class="article-head">'
         '<h1>MECHA Mechs, Maps &amp; Modes Database</h1>'
         f'<div class="guide-meta"><span>Megabonk.org</span><span>Updated {esc(m["updated_en"])}</span><span>{esc(m["update_label"])}</span></div>'
-        f'<p class="guide-lead">Filter all {m["mechs_count"]} rebalanced mechs, {m["maps_count"]} maps (4 rebuilt +40% larger plus seasonal New Year\'s Town), and {m["modes_count"]} game modes.</p>'
+        f'<p class="guide-lead">Filter all {m["mechs_count"]} rebalanced mechs, {m["maps_count"]} tracked maps ({m["permanent_maps_count"]} rebuilt +40% larger plus seasonal rotation), and {m["modes_count"]} game modes.</p>'
         '</header>'
         '<div class="answer-box">'
-        '<p>MECHA [REBALANCED] includes <strong>3 playable mechs</strong> (Annihilator, Riot, Prowler), <strong>4 permanent maps rebuilt 40% larger</strong> (Town, Factory, Forest, Moon Base), seasonal <strong>New Year\'s Town</strong> (until January 8, 2027), plus Standard 1 vs All, Infection, and Free Sandbox.</p>'
+        f'<p>MECHA [REBALANCED] includes <strong>3 playable mechs</strong> (Annihilator, Riot, Prowler), <strong>4 permanent maps rebuilt 40% larger</strong> (Town, Factory, Forest, Moon Base), {maps_intro_line}, plus Standard 1 vs All, Infection, and Free Sandbox.</p>'
         '<div class="tool-controls">'
         '<div class="filter-field"><label for="mm-search">Search Mech, Map, or Mode</label><input id="mm-search" type="search" placeholder="e.g. Prowler, Moon Base, Infection"></div>'
         '<div class="filter-field"><label for="mm-cat">Filter Category</label>'
@@ -828,7 +862,7 @@ def render_survival_guide(data: dict, m: dict) -> tuple:
         '<li><strong>Start in Free Sandbox for 3 minutes:</strong> test Annihilator, Riot, and Prowler so you recognize their footsteps, attack reach, and turning blind spots.</li>'
         '<li><strong>Never camp inside houses:</strong> mechs smash walls and collapse roofs—rotate across open back-lanes and solid terrain instead.</li>'
         '<li><strong>Spot the Radio Tower immediately:</strong> follow its cables to repair three radios (-20s rescue timer per radio, instant call at 3/3).</li>'
-        '<li><strong>Loot map chests along cable routes:</strong> the old lobby Armory is gone; chests now supply Shovels, Electric Pads, Med Kits, Cash, and XP that carry across rounds.</li>'
+        '<li><strong>Loot map chests along cable routes:</strong> the old lobby Armory is gone; chests drop Cash and XP immediately, plus persistent tools (Shovels, Electric Pads, and Med Kits) that stay across rounds until used up.</li>'
         '<li><strong>Toggle your flashlight at night:</strong> darker Rebalancing nights require light to navigate, but mechs see active beams from afar—flash briefly, then cut the light.</li>'
         '<li><strong>Spam Jump if grabbed &amp; board early:</strong> mashing Jump breaks you out of a mech\'s hand, and damaged helicopters can launch early without waiting.</li>'
         '</ol>'
@@ -849,7 +883,7 @@ def render_survival_guide(data: dict, m: dict) -> tuple:
             eager=True,
         )
         + '<div class="tool-controls">'
-        '<div class="filter-field"><label for="radio-base-sec">Baseline Rescue Wait (seconds, 20-600)</label><input id="radio-base-sec" type="text" inputmode="numeric" value="180" aria-describedby="radio-status"></div>'
+        '<div class="filter-field"><label for="radio-base-sec">Baseline Rescue Wait (seconds, 0-600)</label><input id="radio-base-sec" type="text" inputmode="numeric" value="180" aria-describedby="radio-status"></div>'
         '<div class="filter-field"><label for="radio-fixed-count">Radios Fixed (0 to 3)</label>'
         '<select id="radio-fixed-count"><option value="0">0 Radios Fixed</option><option value="1">1 Radio Fixed (-20s)</option><option value="2" selected>2 Radios Fixed (-40s)</option><option value="3">3 Radios Fixed (Instant Call)</option></select></div>'
         '</div>'
@@ -937,7 +971,7 @@ def render_badges(data: dict, m: dict) -> tuple:
         ),
         (
             "Why do some sites claim Welcome to MECHA has a 0% unlock rate?",
-            "Welcome to MECHA was added on December 25, 2026 and temporarily showed 1 unlock on early scraper caches. Live Roblox badge telemetry on December 29, 2026 shows 90,760 unlocks in 24 hours (100.0% win rate)—it unlocks automatically when you join.",
+            f'Welcome to MECHA was added on December 25, 2026 and temporarily showed 1 unlock on early scraper caches. Our {m["updated_en"]} Roblox Badges API snapshot shows 90,760 unlocks in 24 hours (100.0% win rate)—it unlocks automatically when you join.',
         ),
         (
             "Which mech is easiest for unlocking Grounded?",
@@ -948,9 +982,9 @@ def render_badges(data: dict, m: dict) -> tuple:
     main_html = (
         '<article>'
         '<header class="article-head">'
-        '<h1>All 9 MECHA Badges: Live Rates &amp; Unlock Guide</h1>'
-        f'<div class="guide-meta"><span>Megabonk.org</span><span>Updated {esc(m["updated_en"])}</span><span>Roblox Badges API Snapshot</span></div>'
-        '<p class="guide-lead">Filter and sort every official MECHA [REBALANCED] badge by role, daily win rate, and total unlocks, with practical unlock routes for the rarest achievements.</p>'
+        '<h1>All 9 MECHA Badges: API Snapshot Rates &amp; Unlocks</h1>'
+        f'<div class="guide-meta"><span>Megabonk.org</span><span>Updated {esc(m["updated_en"])}</span><span>Roblox Badges API Snapshot ({esc(m["snapshot_utc"])})</span></div>'
+        '<p class="guide-lead">Filter and sort every official MECHA [REBALANCED] badge by role, daily win rate, and total unlocks from our verified Roblox API snapshot, with unlock routes for the rarest achievements.</p>'
         '</header>'
         '<div class="answer-box">'
         f'<p>MECHA has <strong>{m["badges_count"]} official Roblox badges</strong> (5 Survivor, 3 MECHA, 1 General). The rarest overall unlock is <strong>No One Left Behind</strong> (962 total), while <strong>Welcome to MECHA</strong> is an automatic join badge with 90,760 daily unlocks.</p>'
@@ -965,10 +999,10 @@ def render_badges(data: dict, m: dict) -> tuple:
         '<p id="badge-count" class="tool-status" aria-live="polite">Showing 9 of 9 badges</p>'
         '</div>'
         '<section id="badges-database" class="panel">'
-        '<h2>Complete MECHA Badges Table (Dec 29, 2026)</h2>'
+        f'<h2>Complete MECHA Badges Table (Snapshot: {esc(m["updated_en"])})</h2>'
         f'<div class="chip-row" aria-label="Quick jump to badge row">{chips_html}</div>'
         '<div class="table-scroll"><table id="badges-table" class="mc-table">'
-        '<thead><tr><th>Badge</th><th>Official Requirement</th><th>Live Unlock Stats</th><th>How to Unlock Faster</th></tr></thead>'
+        '<thead><tr><th>Badge</th><th>Official Requirement</th><th>API Snapshot Stats</th><th>How to Unlock Faster</th></tr></thead>'
         f'<tbody>{rows_html}'
         '<tr id="badges-empty" hidden><td colspan="4">No badges match your filter. Click Reset to view all 9 badges.</td></tr>'
         '</tbody></table></div>'
@@ -992,8 +1026,8 @@ def render_badges(data: dict, m: dict) -> tuple:
     )
 
     html_s = render_shell(
-        title="MECHA Badges Guide: All 9 Unlocks & Live Rarity Rates",
-        desc="All 9 official MECHA [REBALANCED] Roblox badges with live Dec 29 unlock rates, rarest badge routes (No One Left Behind, No Survivors Left, Grounded) & filters.",
+        title="MECHA Badges Guide: All 9 Unlocks & API Rarity Rates",
+        desc="All 9 official MECHA [REBALANCED] Roblox badges from the Dec 29 API snapshot, rarest unlock routes (No One Left Behind, No Survivors Left, Grounded) & filters.",
         canonical=f"{SITE}{BASE}badges/",
         og_image="/assets/mecha/frames/annihilator-helicopter-battle.webp",
         body_classes=f"{GAME}-guide",
@@ -1157,7 +1191,7 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
             "all": ["nitropay-stub", "nitropay-loader", "nitropay-units"],
         },
         "footer": {
-            "tagline": f'Unofficial Roblox field guide for MECHA [REBALANCED]: all {m["mechs_count"]} mechs, {m["maps_count"]} maps, Radio Tower timer, chest tools, {m["badges_count"]} live badges & VIP math.',
+            "tagline": f'Unofficial Roblox field guide for MECHA [REBALANCED]: all {m["mechs_count"]} mechs, {m["maps_count"]} tracked maps, Radio Tower timer, chest tools, {m["badges_count"]} badges & VIP math.',
             "disclaimer": "Unofficial fan guide by Megabonk.org. Not affiliated with Unbound Archives or Roblox; game names, badges, and artwork belong to their owners.",
             "version": f'Updated {m["updated_en"]} · {m["update_label"]}',
             "columns": [
@@ -1230,7 +1264,7 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
             },
             {
                 "slug": "badges",
-                "title": "MECHA Badges Guide: All 9 Unlocks & Live Rarity Rates",
+                "title": "MECHA Badges Guide: All 9 Unlocks & API Rarity Rates",
                 "short": "Badges",
                 "section": "badges",
                 "footer": True,
@@ -1338,7 +1372,7 @@ def build_privacy_block(m: dict) -> str:
         f'<h2 id="{GAME}">MECHA guides and local tools</h2>'
         f'<p>Updated {esc(m["updated_en"])}. The MECHA code copy helpers, VIP 299-Robux bonus calculator, Radio Tower rescue timer calculator, Mechs and Maps database filter, and 9-badge sorter run strictly in browser memory with zero network calls and zero browser storage writes. '
         "Optional URL parameters such as ?cat=, ?role=, or ?entity= pre-select local table rows without storing personal data or connecting to Roblox accounts. "
-        "Ordinary MECHA guide pages inherit Megabonk.org's site-wide NitroPay advertising (Site 2373) and Umami analytics described above; section About, Contact, and 404 pages carry no advertising. "
+        "Ordinary MECHA guide pages inherit Megabonk.org's site-wide NitroPay advertising (Site 2373), while all MECHA pages (including section About, Contact, and 404 pages) inherit the site-wide Umami and Google Analytics 4 (GA4) telemetry disclosed above; section About, Contact, and 404 pages carry no advertising. "
         "External links to roblox.com open Roblox under its own terms and privacy policy.</p>"
     )
 
@@ -1389,7 +1423,7 @@ def build_discovery_entry(data: dict, m: dict) -> dict:
         "url": BASE,
         "image": f"/assets/game-discovery/{GAME}",
         "alt": "Official MECHA Roblox cockpit key art shining a night spotlight onto fleeing survivors",
-        "summary": f'Roblox 1 vs All mech survival horror guide ({m["update_label"]}): Annihilator, Riot & Prowler counters, Radio Tower -20s timer, chest tools, {m["badges_count"]} live badges & VIP math.',
+        "summary": f'Roblox 1 vs All mech survival horror guide ({m["update_label"]}): Annihilator, Riot & Prowler counters, Radio Tower -20s timer, chest tools, {m["badges_count"]} official badges & VIP math.',
         "credit": "Official Roblox artwork © Unbound Archives.",
         "action": "Mechs & Survival",
         "sizes": [320, 480],

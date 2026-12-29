@@ -44,19 +44,22 @@
   }
 
   function legacyExecCopy(text) {
+    var ta = null;
     try {
-      var ta = document.createElement("textarea");
+      ta = document.createElement("textarea");
       ta.value = text;
       ta.setAttribute("readonly", "");
       ta.style.position = "fixed";
       ta.style.left = "-9999px";
       document.body.appendChild(ta);
       ta.select();
-      var ok = document.execCommand("copy") === true;
-      document.body.removeChild(ta);
-      return ok;
+      return document.execCommand("copy") === true;
     } catch (_err) {
       return false;
+    } finally {
+      if (ta && ta.parentNode) {
+        ta.parentNode.removeChild(ta);
+      }
     }
   }
 
@@ -137,7 +140,7 @@
         ? formatInt(totalWeeklyRounds) + " boosted rounds/wk"
         : "0 rounds/wk";
       statusEl.textContent =
-        "Exact +50% VIP bonus across " + r.val + " round(s)/day (299 R$ one-time pass; First Round 2x XP applies to all players).";
+        "Formula estimate (+50% integer floor per day x 7) across " + r.val + " round(s)/day (299 R$ one-time pass; official per-round odd-number rounding is unpublished).";
     }
 
     [roundsEl, cashEl, xpEl].forEach(function (el) {
@@ -158,10 +161,10 @@
     var outTrigger = document.getElementById("radio-out-trigger");
 
     function update() {
-      var b = parseStrictInt(baseEl.value, 20, 600);
+      var b = parseStrictInt(baseEl.value, 0, 600);
       var f = parseStrictInt(fixedEl.value, 0, 3);
       if (!b.ok || !f.ok) {
-        statusEl.textContent = "Enter a whole baseline timer between 20 and 600 seconds, and 0 to 3 fixed radios.";
+        statusEl.textContent = "Enter a whole baseline timer between 0 and 600 seconds, and 0 to 3 fixed radios.";
         outSaved.textContent = "--";
         outRemain.textContent = "--";
         outTrigger.textContent = "--";

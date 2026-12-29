@@ -82,6 +82,16 @@ class TestMechaCodes(unittest.TestCase):
         self.assertIn('data-copy-code="PROWLER100"', outputs["mecha/codes/index.html"])
         self.assertIn("1 Active Codes", outputs["mecha/index.html"])
 
+    def test_holiday_map_expiry_switches_copy(self):
+        out_active, _f1, m1 = bm.render_all(self.data, self.codes, self.email, dt.date(2027, 1, 8))
+        out_ended, _f2, m2 = bm.render_all(self.data, self.codes, self.email, dt.date(2027, 1, 9))
+        self.assertTrue(m1["holiday_active"])
+        self.assertEqual(m1["active_maps_count"], 5)
+        self.assertFalse(m2["holiday_active"])
+        self.assertEqual(m2["active_maps_count"], 4)
+        self.assertIn("4 Maps", out_ended["mecha/index.html"])
+        self.assertIn("Seasonal rotation ended January 8, 2027", out_ended["mecha/mechs-and-maps/index.html"])
+
     def test_self_test_passes(self):
         bm.self_test()
 
