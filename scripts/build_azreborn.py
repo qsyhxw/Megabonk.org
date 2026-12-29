@@ -2,7 +2,7 @@
 """Build the Azeroth Survivors Reborn (AzReborn) GAME_HUB on Megabonk.org.
 
 Single source of truth:
-- Game data: data/azreborn-data.json (derived from official azreborn.com/data/v1/ v0.8.29 + 200-run Mythic snapshot)
+- Game data: data/azreborn-data.json (derived from official azreborn.com/data/v1/ v0.8.30 + 200-run Mythic snapshot)
 - Page manifest: data/azreborn-pages.json (synced via scripts/register_page.py)
 - Public contact: config/site-contact.json
 Zero third-party dependencies (Python stdlib + local repo scripts only).
@@ -28,8 +28,10 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = "azreborn"
 BASE = f"/{GAME}/"
 SITE = "https://megabonk.org"
-BUILD_DATE = "2026-12-25"
-DISPLAY_DATE = "25 Dec 2026"
+BUILD_DATE = "2026-12-29"
+DISPLAY_DATE = "29 Dec 2026"
+LEADERBOARD_DATE = "25 Dec 2026"
+INITIAL_BUILD_DATE = "2026-12-25"
 AD = (
     '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){'
     'return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},'
@@ -260,8 +262,8 @@ def render_hub(data: dict, m: dict):
             None,
         ),
         (
-            "Which class is strongest in Patch v0.8.29 Mythic runs?",
-            f"In our {DISPLAY_DATE} snapshot of {m['n_lb']} official Mythic Top 50 clears (post-v0.8.25 reset), Warrior ({by_mythic[0]['mythic_count']}/{m['n_lb']}) and Druid ({by_mythic[1]['mythic_count']}/{m['n_lb']}) lead overall clears, while Patch v0.8.29 heavily buffed Monk, Demon Hunter, Survival Hunter, and healer damage specs.",
+            f"Which class is strongest in Patch v{ver} Mythic runs?",
+            f"In our {LEADERBOARD_DATE} snapshot of {m['n_lb']} official Mythic Top 50 clears (post-v0.8.25 reset), Warrior ({by_mythic[0]['mythic_count']}/{m['n_lb']}) and Druid ({by_mythic[1]['mythic_count']}/{m['n_lb']}) lead overall clears. Patch v0.8.30 trimmed Warrior Exotic (-7%) and Paladin Elementium/Consecration, restored Druid Mythic Insect Swarm to last until death (10 boss stacks), raised Priest Shadow Weaving to 0.25% max HP, and reworked Shaman Earth Shield into a cheat-death save.",
             ("Open the 12-class Tier List", f"{BASE}tier-list/"),
         ),
         (
@@ -323,12 +325,12 @@ def render_hub(data: dict, m: dict):
 <section class="wrap azr-section" id="guides">
   <div class="azr-section-head">
     <h2>Core Guides &amp; Databases</h2>
-    <p>Every guide is built from official v{escape(ver)} JSON files ({m['n_spells']} spells, {m['n_talents']} talents) and our {DISPLAY_DATE} 4-zone Mythic leaderboard snapshot (editorial rankings by Megabonk.org).</p>
+    <p>Every guide is built from official v{escape(ver)} JSON files ({m['n_spells']} spells, {m['n_talents']} talents) and our {LEADERBOARD_DATE} 4-zone Mythic leaderboard snapshot (editorial rankings by Megabonk.org).</p>
   </div>
   <div class="azr-board" data-hub-entries>
     <a class="azr-task-card is-wide" href="{BASE}tier-list/">
       <div class="azr-task-top">{icon_img("inv_misc_trophy_argent", "entity-icon-lg", 36)}<h3>12-Class Tier List &amp; Best Class</h3></div>
-      <p>S/A/B rankings combining {m['n_lb']} post-reset Mythic leaderboard clears with Patch {escape(ver)} buffs to Monk, Demon Hunter, Survival Hunter, and healers.</p>
+      <p>S/A/B rankings combining {m['n_lb']} post-reset Mythic leaderboard clears with Patch {escape(ver)} balance changes to Priest, Shaman, Druid, Paladin, and Warrior.</p>
       <span class="azr-task-cta">Filter all {m['n_classes']} classes &rarr;</span>
     </a>
     <a class="azr-task-card is-wide" href="{BASE}builds/">
@@ -362,17 +364,17 @@ def render_hub(data: dict, m: dict):
 <section class="wrap azr-section" id="meta-snapshot">
   <div class="azr-split">
     <div class="azr-panel">
-      <h2>Mythic Leaderboard Snapshot ({m['n_lb']} Runs, {DISPLAY_DATE})</h2>
-      <p>Sampled {DISPLAY_DATE} across Top 50 Solo Mythic wins in Elwynn Forest, Naxxramas, Shadowmoon Valley, and Icecrown Citadel (boards reset in v0.8.25 on 20 Dec 2026; static snapshot synthesized by Megabonk.org).</p>
+      <h2>Mythic Leaderboard Snapshot ({m['n_lb']} Runs, {LEADERBOARD_DATE})</h2>
+      <p>Sampled {LEADERBOARD_DATE} across Top 50 Solo Mythic wins in Elwynn Forest, Naxxramas, Shadowmoon Valley, and Icecrown Citadel (boards reset in v0.8.25 on 20 Dec 2026; static snapshot synthesized by Megabonk.org).</p>
       <div class="azr-bar-list">{"".join(top_bars)}</div>
       <p><a href="{BASE}tier-list/">View full {m['n_classes']}-class breakdown &rarr;</a></p>
     </div>
     <div class="azr-panel">
       <h2>Latest Patch &amp; Season Notes</h2>
       <ul class="azr-update-list">
+        <li><span class="azr-update-date">28 Dec 2026 &middot; v0.8.30</span><strong>Sockets, Gems, Relics &amp; Workshop Crafting</strong> added (Blood Forge sockets &amp; free gem swaps; Trophy bosses drop gems; campaign final bosses drop expansion relics); Shaman Earth Shield reworked into a 1-min cheat-death save (30%+ max HP); Priest Shadow Weaving buffed to 0.25% max HP; Druid Mythic Insect Swarm lasts until death again (10 boss stacks); Paladin Consecration -8% &amp; Elementium 6pc 50%/75%; Warrior Exotic -7%; leaving a campaign run early now keeps earned gear; older Windows CPU crash fixed.</li>
         <li><span class="azr-update-date">23 Dec 2026 &middot; v0.8.29</span>Heals cast on cooldown and strike enemies within 12 yd (Priest/Paladin/Shaman); Monk skills buffed 2x&ndash;3x; DH Void Ray &amp; Collapsing Star 2.5x; Survival Hunter Demolitionist buffed to 70%/105%; Mythic damage cut 20% with single-hit cap; mobile browser full-screen UI overhaul.</li>
         <li><span class="azr-update-date">22 Dec 2026 &middot; v0.8.28</span>Blood Forge 5-segment upgrade bar, Season 2 Tier 30 grants all Challenge Mode armor sets, and Account Redeem Code box added for supporter Game Pass gifts.</li>
-        <li><span class="azr-update-date">20 Dec 2026 &middot; v0.8.25</span>All zone, Endless, Torghast, Daily, and Rating leaderboards reset; major browser VRAM reductions and Demon Hunter Sigil of Flame reworked into a 6s DoT.</li>
         <li><span class="azr-update-date">25 Jan 2027</span>Game Pass Season 3 (<strong>Call of the Crusade</strong>) launches at 00:00 UTC.</li>
       </ul>
     </div>
@@ -393,7 +395,7 @@ def render_hub(data: dict, m: dict):
 </main>"""
 
     html = shell_page(
-        title="Azeroth Survivors Reborn (AzReborn) Guide & Wiki (v0.8.29)",
+        title=f"Azeroth Survivors Reborn (AzReborn) Guide & Wiki (v{ver})",
         description=f"Azeroth Survivors Reborn (AzReborn) v{ver} guide: {m['n_classes']}-class tier list, Mythic builds, DK/Monk/DH unlocks, {m['n_legends']} legends, {m['n_sets']} sets, and {m['n_zones']} zones.",
         canonical=f"{SITE}{BASE}",
         og_image=f"/assets/{GAME}/promo/hero-party-800.webp",
@@ -452,7 +454,7 @@ def render_tier_list(data: dict, m: dict):
     reasons = []
     for tkey, heading in [
         ("S", "S-Tier — Proven Mythic Speedrun & Endgame Carries"),
-        ("A", "A-Tier — High-Ceiling Contenders, Safest Starters & v0.8.29 Buff Winners"),
+        ("A", "A-Tier — High-Ceiling Contenders, Safest Starters & Patch Buff Winners"),
         ("B", "B-Tier — Strong Specialists With Higher Gear or Positioning Needs"),
     ]:
         cards = []
@@ -472,8 +474,8 @@ def render_tier_list(data: dict, m: dict):
             None,
         ),
         (
-            "Which class holds the most Mythic Top 50 clears in Patch v0.8.29?",
-            f"In the {m['n_lb']}-run post-reset Mythic snapshot sampled on {DISPLAY_DATE}, Warrior leads with 70/200 (35.0%) followed closely by Druid with 65/200 (32.5%), with Druid holding #1 on Icecrown Citadel Mythic (24/50, 2:47).",
+            f"Which class holds the most Mythic Top 50 clears in Patch v{ver}?",
+            f"In the {m['n_lb']}-run post-reset Mythic snapshot sampled on {LEADERBOARD_DATE}, Warrior leads with 70/200 (35.0%) followed closely by Druid with 65/200 (32.5%), with Druid holding #1 on Icecrown Citadel Mythic (24/50, 2:47). Patch v0.8.30 trimmed Warrior Exotic (-7%) and Paladin Elementium/Consecration while restoring Druid Mythic Insect Swarm to last until death (10 boss stacks).",
             None,
         ),
         (
@@ -499,7 +501,7 @@ def render_tier_list(data: dict, m: dict):
   <h1>Azeroth Survivors Reborn Tier List &amp; Best Class (All {m['n_classes']} Classes)</h1>
   <p class="meta">Megabonk.org &middot; Updated {DISPLAY_DATE} &middot; Patch {escape(ver)} &middot; Community-Reported Rankings &middot; ranked for Solo Mythic &amp; Campaign progression</p>
   <div class="answer">
-    <p><strong>Patch {escape(ver)} S-Tier:</strong> <strong>{escape(s_names)}</strong> ({s_total} of {m['n_lb']}, {s_pct}% in our {DISPLAY_DATE} Mythic snapshot). Pick <strong>Paladin</strong> for the safest first clear, or <strong>Monk</strong>, <strong>Demon Hunter</strong>, and <strong>Survival Hunter</strong> for v{escape(ver)}&#39;s largest buffs.</p>
+    <p><strong>Patch {escape(ver)} S-Tier:</strong> <strong>{escape(s_names)}</strong> ({s_total} of {m['n_lb']}, {s_pct}% in our {LEADERBOARD_DATE} Mythic snapshot). Pick <strong>Paladin</strong> for the safest first clear, <strong>Priest</strong> or <strong>Shaman</strong> for v0.8.30 buffs (0.25% Shadow Weaving / Earth Shield cheat-death), or <strong>Monk</strong> and <strong>Demon Hunter</strong> for high melee/caster multipliers.</p>
   </div>
 </header>
 <div class="article-layout">
@@ -515,7 +517,7 @@ def render_tier_list(data: dict, m: dict):
     <div class="tier-grid" aria-label="Class tier grid">{"".join(tier_rows)}</div>
     <section id="compare-table" data-azr-filter data-slug-param="class">
       <h2>All {m['n_classes']} Classes: Stats, Mythic Share &amp; Patch {escape(ver)} Status</h2>
-      <p>Rankings combine {m['n_lb']} post-reset official Mythic leaderboard clears sampled on {DISPLAY_DATE}, official base class stats from <code>classes.json</code>, and Patch {escape(ver)} balance changes.</p>
+      <p>Rankings combine {m['n_lb']} post-reset official Mythic leaderboard clears sampled on {LEADERBOARD_DATE}, official base class stats from <code>classes.json</code>, and Patch {escape(ver)} balance changes.</p>
       <div class="tool-panel">
         <div class="filter-bar">
           <div class="filter-field"><label for="tl-q">Search class or buff</label><input id="tl-q" type="search" placeholder="e.g. Druid, Death Knight, buffed" data-filter-search></div>
@@ -543,11 +545,11 @@ def render_tier_list(data: dict, m: dict):
         <table>
           <thead><tr><th>Player Goal</th><th>Best Picks</th><th>Why They Win</th><th>Main Trade-off</th></tr></thead>
           <tbody>
-            <tr><td><strong>First Campaign Clear (Zones 1&ndash;36)</strong></td><td>Paladin, Warrior</td><td>Highest base HP (245 / 230), built-in mitigation, and effortless early AoE with Consecration or Cleave.</td><td>Paladin Elementium set was trimmed 140% &rarr; 100% in v0.8.29.</td></tr>
-            <tr><td><strong>Icecrown Citadel Mythic Speedruns</strong></td><td>Druid (10/31/11 or 31/21/0)</td><td>Holds 24 of 50 ICC Mythic Top 50 clears and the fastest 2:47 ICC win.</td><td>Mythic set Insect Swarm stacks now expire after 18 seconds.</td></tr>
-            <tr><td><strong>Shadowmoon &amp; Naxxramas Mythic</strong></td><td>Warrior, Mage</td><td>Warrior owns 31/50 Shadowmoon &amp; 21/50 Naxxramas spots; Mage holds #1 Naxx Mythic at 2:35.</td><td>Mage needs Ice Barrier timing; Warrior Exotic Fury lost 10% damage in v0.8.29.</td></tr>
-            <tr><td><strong>Endless Mode Endurance</strong></td><td>Priest (18/0/34), Paladin</td><td>Priest holds #1 Elwynn Endless at 1:02:42 (187,031 kills) with Power Word: Shield scaling.</td><td>Shadow Weaving % HP damage dropped from 0.5% to 0.15% in v0.8.29.</td></tr>
-            <tr><td><strong>Patch {escape(ver)} Biggest Rising Picks</strong></td><td>Monk, Demon Hunter, Survival Hunter</td><td>Monk core skills jumped 2x&ndash;3x, DH Void Ray/Collapsing Star jumped 2.5x, Hunter Thermal Bomb hit 70%/105%.</td><td>Monk and DH require clearing Classic / TBC first to unlock.</td></tr>
+            <tr><td><strong>First Campaign Clear (Zones 1&ndash;36)</strong></td><td>Paladin, Warrior</td><td>Highest base HP (245 / 230), built-in mitigation, and effortless early AoE with Consecration or Cleave.</td><td>v0.8.30 trimmed Consecration -8% (44 base hit) &amp; Paladin Elementium rings to 50% (75% empowered).</td></tr>
+            <tr><td><strong>Icecrown Citadel Mythic Speedruns</strong></td><td>Druid (10/31/11 or 31/21/0)</td><td>Holds 24 of 50 ICC Mythic Top 50 clears and the fastest 2:47 ICC win.</td><td>v0.8.30 restored Mythic Insect Swarm to last until death, with boss stacks capped at 10 (down from 12).</td></tr>
+            <tr><td><strong>Shadowmoon &amp; Naxxramas Mythic</strong></td><td>Warrior, Mage</td><td>Warrior owns 31/50 Shadowmoon &amp; 21/50 Naxxramas spots; Mage holds #1 Naxx Mythic at 2:35.</td><td>Mage needs Ice Barrier timing; Warrior Exotic Fury lost another 7% damage in v0.8.30.</td></tr>
+            <tr><td><strong>Endless Mode Endurance</strong></td><td>Priest (18/0/34), Shaman</td><td>Priest holds #1 Elwynn Endless at 1:02:42 (187,031 kills); Shaman Earth Shield now saves from death (30%+ HP, 1m CD) in v0.8.30.</td><td>Priest Shadow Weaving was raised back to 0.25% max HP in v0.8.30; Earth Shield CD cannot be shortened.</td></tr>
+            <tr><td><strong>Recent Buff Winners (v0.8.29&ndash;v0.8.30)</strong></td><td>Monk, Demon Hunter, Priest, Shaman</td><td>Monk (2x&ndash;3x), DH Void Ray/Collapsing Star (2.5x), Priest Shadow Weaving (0.25%), and AoE scaling on all heal-to-damage effects.</td><td>Monk and DH require clearing Classic / TBC first to unlock.</td></tr>
           </tbody>
         </table>
       </div>
@@ -756,6 +758,7 @@ def render_builds(data: dict, m: dict):
         <li><strong>Over-capping CDR or Crit:</strong> Wasting cards past 80% CDR or 100% Crit adds zero DPS unless a class talent explicitly lifts that cap.</li>
         <li><strong>Ignoring Monk stance exclusivity:</strong> Choosing Fierce Tiger, Sturdy Ox, or Wise Serpent locks the other two stances and controls which spells enter your card pool.</li>
         <li><strong>Forgetting Account Talent &amp; Racial slots:</strong> Your account equips one active and one passive racial from any unlocked race across every hero&mdash;swap off starter Darkflight/Treasure Finding as you level toward Account Level 30.</li>
+        <li><strong>Patch v0.8.30 build rules:</strong> All heal-to-damage effects (Tranquility, Jade Serpent&#39;s Gift, Sanctified Light, Spiritual Healing, Healing Way, and Priest&#39;s full Mythic set) now scale damage reach with AoE bonuses; Paladin&#39;s Divine Storm heal no longer triggers Sanctified Light; Rogue&#39;s 6-piece Black Conrad&#39;s Legacy now allows shields (healing remains blocked); and Blood Forge sockets let you slot or swap gems on helmets, chests, legs, and weapons without losing them.</li>
       </ul>
     </section>
 
@@ -1008,8 +1011,8 @@ def render_items_and_sets(data: dict, m: dict):
             None,
         ),
         (
-            "What changed for armor sets in Patch v0.8.29?",
-            "Incomplete specialization sets now scale much faster from early pieces and stars (4 pieces at 1 star deal roughly 40% more damage than before), and the bag/bank gained a Sort by Stars option.",
+            "How do Sockets, Gems, Relics, and Workshop Crafting work in Patch v0.8.30?",
+            "Helmets, chest pieces, leg armor, and weapons can hold gems—open extra sockets and insert or remove gems freely in the Blood Forge without losing them. Trophy bosses drop gems (which have separate weapon vs. armor effects and upgrade in the Workshop), while each campaign zone's final boss drops expansion Relics used with Trophies in the Workshop to craft gear by chosen slot and rarity.",
             None,
         ),
     ]
@@ -1029,6 +1032,7 @@ def render_items_and_sets(data: dict, m: dict):
     <a href="#legends-db">Legendary Amulets ({m['n_legends']})</a>
     <a href="#sets-db">Set Bonuses ({m['n_sets']})</a>
     <a href="#stat-caps">Stat Caps ({m['n_caps']})</a>
+    <a href="#workshop-gems">Sockets, Gems &amp; Workshop</a>
     <a href="#jewelry-db">Rings, Trinkets &amp; Amulets ({m['n_jewelry'] + m['n_amulets']})</a>
     <a href="#faq">FAQ</a>
   </aside>
@@ -1058,7 +1062,7 @@ def render_items_and_sets(data: dict, m: dict):
 
     <section id="sets-db" data-azr-filter>
       <h2>All {m['n_sets']} Armor Set Bonuses</h2>
-      <p>Equip 4 pieces at 1&#9733;+ for the 4-piece bonus, 6 pieces at 3&#9733;+ for the 6-piece bonus, and 6 pieces at 5&#9733; to empower the 6-piece bonus by +50%. In Patch {escape(ver)}, partial 1&#9733; sets grant ~40% more damage early.</p>
+      <p>Equip 4 pieces at 1&#9733;+ for the 4-piece bonus, 6 pieces at 3&#9733;+ for the 6-piece bonus, and 6 pieces at 5&#9733; to empower the 6-piece bonus by +50%. Partial 1&#9733; sets grant ~40% more early damage (since v0.8.29), and Patch v0.8.30 updated Monk Exotic (6s vs 9s text), Druid Mythic Eternal Brood (lasts until death, 10 boss stacks), Paladin Elementium (50% / 75% empowered rings), and Rogue Black Conrad&#39;s Legacy (allows shields).</p>
       <div class="tool-panel">
         <div class="filter-bar">
           <div class="filter-field"><label for="set-q">Search set effect</label><input id="set-q" type="search" placeholder="e.g. Whirlwind, Explosive Trap, Insect Swarm" data-filter-search></div>
@@ -1087,6 +1091,23 @@ def render_items_and_sets(data: dict, m: dict):
         <table>
           <thead><tr><th>Stat</th><th>Base Cap</th><th>Rule</th><th>Talents That Raise Cap</th></tr></thead>
           <tbody>{"".join(cap_rows)}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="workshop-gems">
+      <h2>Sockets, Gems, Relics &amp; Workshop Crafting (Patch v0.8.30)</h2>
+      <p>Patch v0.8.30 added permanent gem socketing and deterministic slot/rarity crafting on top of the Blood Forge star upgrade system:</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Sockets, gems, relics, and Workshop crafting rules">
+        <table>
+          <thead><tr><th>System</th><th>Where It Drops / Opens</th><th>How It Works</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Sockets</strong></td><td>Blood Forge</td><td>Helmets, chest pieces, leg armor, and weapons can hold gems; open additional sockets and insert or remove gems without ever losing them.</td></tr>
+            <tr><td><strong>Gems</strong></td><td>Trophy-dropping bosses</td><td>Each gem grants one effect in a weapon and a different effect in armor; combine lower-quality gems into higher qualities inside the <strong>Workshop</strong>.</td></tr>
+            <tr><td><strong>Relics</strong></td><td>Campaign zone final bosses</td><td>Each campaign zone&#39;s 5th boss drops expansion-specific Relics stored alongside Trophies in your bag.</td></tr>
+            <tr><td><strong>Workshop Crafting</strong></td><td>Workshop</td><td>Combine Trophies and expansion Relics to craft gear—you pick the exact equipment slot and rarity, while the item rolls randomly.</td></tr>
+            <tr><td><strong>Bag Safety</strong></td><td>Class Bag / Salvage</td><td>Selling or salvaging any selection that includes Legendary items or set pieces now asks for confirmation first, and leaving a campaign run early keeps earned gear.</td></tr>
+          </tbody>
         </table>
       </div>
     </section>
@@ -1245,16 +1266,16 @@ def render_zones_and_bosses(data: dict, m: dict):
         <table>
           <thead><tr><th>Mode</th><th>Players</th><th>Leaderboards</th><th>How It Plays</th></tr></thead>
           <tbody>
-            <tr><td><strong>Campaign</strong></td><td>1&ndash;5</td><td>Yes</td><td>Standard {m['n_zones']}-zone progression with Heroic/Mythic tiers and Endless continuation after victory.</td></tr>
+            <tr><td><strong>Campaign</strong></td><td>1&ndash;5</td><td>Yes</td><td>Standard {m['n_zones']}-zone progression with Heroic/Mythic tiers, Endless continuation, expansion Relic drops from final bosses, and v0.8.30 early-leave loot retention.</td></tr>
             <tr><td><strong>Swarm</strong></td><td>1&ndash;5</td><td>No</td><td>Much denser, frailer hordes and faster level-ups across campaign zones.</td></tr>
             <tr><td><strong>Warband</strong></td><td>2&ndash;10</td><td>No</td><td>Two 5-hero raid groups tackling scaled hordes together.</td></tr>
-            <tr><td><strong>Proving Grounds</strong></td><td>1</td><td>No</td><td>Free sandbox with training dummies, unlimited legendaries/spells, no death, and Simulation tab.</td></tr>
+            <tr><td><strong>Proving Grounds</strong></td><td>1</td><td>No</td><td>Free sandbox with immortal pullable/knockback dummies (v0.8.30), custom enemy HP/damage &amp; pull-radius rings, unlimited legendaries/spells, and Simulation tab.</td></tr>
             <tr><td><strong>Daily Challenge</strong></td><td>1</td><td>Daily Board</td><td>Resets 00:00 UTC; identical hero, zone, affix, and card offers for everyone (no gear/talents; first run counts).</td></tr>
             <tr><td><strong>Hub</strong></td><td>Up to 16</td><td>No</td><td>Social square (Dalaran &amp; 7 other spots) with emotes, wardrobe keepers, and dummies; no combat timer.</td></tr>
           </tbody>
         </table>
       </div>
-      <p><strong>Opt-In Run Challenges</strong> (raise gold &amp; XP per handicap, host-controlled in co-op): Hardcore, One Life, Speed Up, Half XP, Half Damage, Glass Cannon, No Healing (shields still work), and No Dash.</p>
+      <p><strong>Opt-In Run Challenges</strong> (raise gold &amp; XP per handicap, host-controlled in co-op): Hardcore, One Life, Speed Up, Half XP, Half Damage, Glass Cannon, No Healing (shields still work), and No Dash. In Patch v0.8.30, Goblin Treasury treasure goblins also display as green goblin heads (with edge arrows) on the minimap.</p>
     </section>
 
     <section id="upcoming">
@@ -1373,6 +1394,7 @@ def render_download_mods_saves(data: dict, m: dict):
         <li><strong>Manual Folder Import:</strong> Drop a locked mod folder (containing <code>profile.json</code> with BLAKE3 hashes) into <code>UserData\\mods\\import\\</code>, press <strong>Import</strong> in <strong>MENU &rarr; Mods</strong>, choose it, and restart (up to 32 mods kept).</li>
         <li><strong>Official Modding SDK (GitHub):</strong> Grab starter profiles, content references, and releases from the official <a href="https://github.com/Syiana/azs-mods" target="_blank" rel="noopener noreferrer">Syiana/azs-mods GitHub repository &#8599;</a>.</li>
         <li><strong>Toggle AddOns safely:</strong> Open <strong>MENU &rarr; AddOns</strong> to disable misbehaving UI addons and restart without deleting folders.</li>
+        <li><strong>Patch v0.8.30 mod engine additions:</strong> Content mods can now position companions/totems/set models in formation around the hero, swap companion forms after attack counts, pull or push enemies, teleport heroes or images to targets, tint/outline models, align flat runes/rings to slopes and stairs, and merge set projectiles on one damage-meter line.</li>
       </ol>
       {frame_fig(f"/assets/{GAME}/frames/shop-cosmetics.webp", "In-game Azeroth Survivors Reborn Shop window displaying account gold, wings, mounts, and cosmetic tabs")}
     </section>
@@ -1383,6 +1405,7 @@ def render_download_mods_saves(data: dict, m: dict):
         <table>
           <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
           <tbody>
+            <tr><td><strong>Instant close on older Windows CPUs</strong></td><td>Legacy processor crash (e.g. Core 2 Quad)</td><td>Update to Patch v0.8.30 (28 Dec 2026), which fixed immediate launch crashes on older Windows CPUs.</td></tr>
             <tr><td><strong>1 FPS stuck on start (AMD GPU)</strong></td><td>Vulkan stall on specific AMD drivers</td><td>Update to v0.8.29 (auto-switches Vulkan/DX12 on stall) or set Graphics API manually under <em>Options &rarr; Video &rarr; General</em>.</td></tr>
             <tr><td><strong>&ldquo;Could not sign in&rdquo; at launch</strong></td><td>Local WoW private server/repack occupying port 3724 or 8085</td><td>Close the other server process and restart Azeroth Survivors Reborn.</td></tr>
             <tr><td><strong>Low FPS or heavy stutter</strong></td><td>Heavy lighting/water/fog presets</td><td>Lower Water Quality to Classic, set Painted Look &amp; Ambient Occlusion to 0%, keep Shorter View in Fog enabled, and disable Show Blood.</td></tr>
@@ -1430,7 +1453,7 @@ def render_about(data: dict, m: dict, email: str) -> str:
   <section id="methodology">
     <h2>Data Verification and Leaderboard Methodology</h2>
     <p>Class stats, {m['n_spells']} spells, {m['n_talents']} talents, {m['n_legends']} legendary amulets, {m['n_sets']} armor set bonuses, {m['n_jewelry']} rings/trinkets, {m['n_amulets']} general amulets, {m['n_caps']} stat caps, and {m['n_zones']} playable campaign zones ({m['n_bosses']} bosses) are compiled directly from the official public JSON files published at <code>azreborn.com/data/v1/</code> (content hash <code>{escape(chash)}</code>, checked {DISPLAY_DATE} on Patch {escape(ver)}).</p>
-    <p>Tier list placements and build recommendations combine those official patch rules with a {m['n_lb']}-run snapshot of live Solo Mythic Top 50 leaderboards sampled on {DISPLAY_DATE} across Elwynn Forest, Naxxramas, Shadowmoon Valley, and Icecrown Citadel (following the v0.8.25 board reset on 20 Dec 2026). The {m['n_upcoming']} Cataclysm and Pandaria records present in raw data files are explicitly separated as upcoming or placeholder zones rather than currently playable content.</p>
+    <p>Tier list placements and build recommendations combine those official patch rules with a {m['n_lb']}-run snapshot of live Solo Mythic Top 50 leaderboards sampled on {LEADERBOARD_DATE} across Elwynn Forest, Naxxramas, Shadowmoon Valley, and Icecrown Citadel (following the v0.8.25 board reset on 20 Dec 2026). The {m['n_upcoming']} Cataclysm and Pandaria records present in raw data files are explicitly separated as upcoming or placeholder zones rather than currently playable content.</p>
   </section>
   <section id="media-attribution">
     <h2>Visual Assets and Icon Attribution</h2>
@@ -1608,12 +1631,12 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
             {"slug": "", "title": "AzReborn Guide & Wiki", "section": "home", "updated": BUILD_DATE},
             {"slug": "tier-list", "title": "Tier List", "section": "tier", "footer": True, "updated": BUILD_DATE, "related": ["builds", "unlock-classes", "items-and-sets"]},
             {"slug": "builds", "title": "Builds", "section": "builds", "footer": True, "updated": BUILD_DATE, "related": ["tier-list", "items-and-sets", "unlock-classes"]},
-            {"slug": "unlock-classes", "title": "Unlock Classes", "section": "unlock", "footer": True, "updated": BUILD_DATE, "related": ["zones-and-bosses", "builds", "tier-list"]},
+            {"slug": "unlock-classes", "title": "Unlock Classes", "section": "unlock", "footer": True, "updated": INITIAL_BUILD_DATE, "related": ["zones-and-bosses", "builds", "tier-list"]},
             {"slug": "items-and-sets", "title": "Items & Sets", "section": "items", "footer": True, "updated": BUILD_DATE, "related": ["builds", "tier-list", "zones-and-bosses"]},
             {"slug": "zones-and-bosses", "title": "Zones & Mythic", "section": "zones", "footer": True, "updated": BUILD_DATE, "related": ["unlock-classes", "tier-list", "builds"]},
             {"slug": "download-mods-and-saves", "title": "Download, Mods & Saves", "section": "setup", "footer": True, "updated": BUILD_DATE, "related": ["unlock-classes", "builds", "zones-and-bosses"]},
             {"slug": "about", "title": "About AzReborn Guide", "section": "about", "plain": True, "updated": BUILD_DATE},
-            {"slug": "contact", "title": "Contact — AzReborn Guide", "section": "about", "plain": True, "updated": BUILD_DATE},
+            {"slug": "contact", "title": "Contact — AzReborn Guide", "section": "about", "plain": True, "updated": INITIAL_BUILD_DATE},
         ],
     }
 
@@ -1673,7 +1696,7 @@ def sync_integrations():
         "id": tool_id,
         "kind": "local-script",
         "enabled": True,
-        "authorization": f"{BUILD_DATE} AZR-EXEC local read-only table filters, 12-class build switcher, and 52-point/stat-cap checker for Azeroth Survivors Reborn; zero network or storage.",
+        "authorization": f"{INITIAL_BUILD_DATE} AZR-EXEC local read-only table filters, 12-class build switcher, and 52-point/stat-cap checker for Azeroth Survivors Reborn; zero network or storage.",
         "include": tool_pages,
         "exclude": [],
         "checks": [
@@ -1694,12 +1717,12 @@ def sync_integrations():
         ints[first_tool_idx] = tool_entry
 
     cur_rev = str(obj.get("review_date", ""))
-    if not cur_rev or cur_rev < BUILD_DATE:
-        obj["review_date"] = BUILD_DATE
+    if not cur_rev or cur_rev < INITIAL_BUILD_DATE:
+        obj["review_date"] = INITIAL_BUILD_DATE
     cur_ref = str(obj.get("change_reference", ""))
     cur_ref_date = cur_ref[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", cur_ref) else ""
-    if not cur_ref_date or cur_ref_date < BUILD_DATE:
-        obj["change_reference"] = f"{BUILD_DATE} AZR-EXEC: add Azeroth Survivors Reborn (AzReborn) GAME_HUB (7 ordinary NitroPay Site 2373 + 4 local tools.js; About/Contact/404 0 ads)."
+    if not cur_ref_date or cur_ref_date < INITIAL_BUILD_DATE:
+        obj["change_reference"] = f"{INITIAL_BUILD_DATE} AZR-EXEC: add Azeroth Survivors Reborn (AzReborn) GAME_HUB (7 ordinary NitroPay Site 2373 + 4 local tools.js; About/Contact/404 0 ads)."
     write_preserving_eol(p, json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 

@@ -2,10 +2,10 @@
   "meta": {
     "game": "Azeroth Survivors Reborn",
     "short_name": "AzReborn",
-    "version": "0.8.29",
-    "version_date": "2026-12-23",
-    "checked_date": "2026-12-25",
-    "data_content_hash": "1a7e6aa6c2730972",
+    "version": "0.8.30",
+    "version_date": "2026-12-28",
+    "checked_date": "2026-12-29",
+    "data_content_hash": "7186fccba35c4151",
     "official_site": "https://azreborn.com/",
     "play_url": "https://play.azreborn.com/",
     "discord_url": "https://discord.gg/PAkjPpryPP",
@@ -81,7 +81,7 @@
       ],
       "tier": "S",
       "role": "Melee AoE / Boss Carry",
-      "patch_status": "Slightly tuned (v0.8.29 Fury Exotic -10%)",
+      "patch_status": "Trimmed again (v0.8.30 Fury Exotic -7% after v0.8.29 -10%)",
       "unlock": "Available from start",
       "unlock_zone": "Starter (9 base classes)",
       "mythic_count": 70,
@@ -197,7 +197,7 @@
       ],
       "tier": "A",
       "role": "Safest Starter / Holy Tank & Retribution",
-      "patch_status": "Mixed (v0.8.29 Sanctified Light AoE heal-dmg; Elementium 140%->100%)",
+      "patch_status": "Nerfed in v0.8.30 (Consecration -8%; Elementium 50%/75%; Divine Storm heal no longer triggers Sanctified Light)",
       "unlock": "Available from start",
       "unlock_zone": "Starter (9 base classes)",
       "mythic_count": 14,
@@ -220,7 +220,7 @@
           "icon": "spell_holy_innerfire",
           "cooldown": 8,
           "range": 0,
-          "hit": 48
+          "hit": 44
         },
         {
           "key": "divine_storm",
@@ -267,7 +267,7 @@
       "key_legend_icon": "inv_jewelry_necklace_ahnqiraj_03",
       "key_legend_effect": "+60% area; +35% dmg; stun (chance: 1, secs: 1.5)",
       "best_set": "Elementium (Storm of the Crusade) or Mythic",
-      "why": "Highest base HP (245) plus +5% damage and 14/200 Mythic placements. v0.8.29 added Flash of Light, Beacon of Light, and 12 yd Holy damage on every Sanctified Light heal.",
+      "why": "Highest base HP (245) plus +5% damage and 14/200 Mythic placements. v0.8.30 trimmed Consecration by 8% (48->44 base hit), stopped Divine Storm's heal from proccing Sanctified Light, and halved Storm of the Crusade 6pc rings (50% / 75% empowered), while Sanctified Light heal-strikes now scale radius with AoE bonuses.",
       "build_summary": "Combine Retribution's Divine Storm capstone with Holy sustain and Consecration; stack Damage Reduction toward the 60% cap to safely unlock all 36 zones."
     },
     {
@@ -429,7 +429,7 @@
       ],
       "tier": "B",
       "role": "Melee Crit / Single-Target Burst",
-      "patch_status": "Stable (2/200 Mythic; high crit/haste gear dependent)",
+      "patch_status": "QoL buff in v0.8.30 (Black Conrad 6pc now allows shields; 2/200 Mythic)",
       "unlock": "Available from start",
       "unlock_zone": "Starter (9 base classes)",
       "mythic_count": 2,
@@ -545,7 +545,7 @@
       ],
       "tier": "A",
       "role": "Endless Endurance & v0.8.29 Heal-Damage",
-      "patch_status": "Reworked (v0.8.29 Spiritual Healing 12 yd Holy blast; Shadow Weaving 0.5%->0.15%)",
+      "patch_status": "Buffed in v0.8.30 (Shadow Weaving 0.15%->0.25% max HP; heal-dmg scales with AoE)",
       "unlock": "Available from start",
       "unlock_zone": "Starter (9 base classes)",
       "mythic_count": 4,
@@ -615,7 +615,7 @@
       "key_legend_icon": "inv_jewelry_necklace_28naxxramas",
       "key_legend_effect": "+3 targets; +90% dmg; dot burst (radius: 7, share: 0.2)",
       "best_set": "Mythic Holy or Shadow set",
-      "why": "Dominates Endless survival (1:02:42 #1 on Elwynn Endless with 18/0/34) and received a huge Holy rework in v0.8.29 where every heal triggers 12 yd Holy damage even at full HP.",
+      "why": "Dominates Endless survival (1:02:42 #1 on Elwynn Endless with 18/0/34). Patch v0.8.30 lifted Shadow Weaving back from 0.15% to 0.25% max HP, added a visible Shadowform aura, and let Spiritual Healing and the full Mythic heal-damage set scale reach with AoE bonuses.",
       "build_summary": "Use 18/0/34 Discipline/Shadow for Endless survivability with Power Word: Shield, or test v0.8.29 Holy with Spiritual Healing — Radiance (+60% heal-strike damage)."
     },
     {
@@ -777,7 +777,7 @@
       ],
       "tier": "B",
       "role": "Elemental Chain & Totem Utility",
-      "patch_status": "Buffed (v0.8.29 Chain Heal/Earth Shield/Earthliving added; Resto heal-dmg)",
+      "patch_status": "Reworked in v0.8.30 (Earth Shield cheat-death 30% HP / 60s CD; heal-dmg scales with AoE)",
       "unlock": "Available from start",
       "unlock_zone": "Starter (9 base classes)",
       "mythic_count": 5,
@@ -847,7 +847,7 @@
       "key_legend_icon": "inv_jewelry_necklace_30naxxramas",
       "key_legend_effect": "+4 targets; +20% dmg; jump gain +3%",
       "best_set": "Exotic or Mythic Elemental set",
-      "why": "Solid crowd clear (5/200 Mythic appearances) with unique Call of Flame passive (+all spell hits) and Bloodlust/Heroism faction spell; Restoration gained 3 spells and 12 yd Nature heal-strikes in v0.8.29.",
+      "why": "Solid crowd clear (5/200 Mythic appearances) with unique Call of Flame passive (+all spell hits) and Bloodlust/Heroism faction spell. Patch v0.8.30 reworked Earth Shield into a 1-minute cheat-death save (leaves bearer at 30%+ max HP; 2% max HP on hit every 3s) and scaled Healing Way damage reach with AoE.",
       "build_summary": "Focus Elemental Mastery (31) with Chain Lightning, Magma Totem, and Call of Flame; prioritize extra targets and Echo chance toward the 100% cap."
     },
     {
@@ -1127,7 +1127,7 @@
       ],
       "tier": "S",
       "role": "Hybrid Speedrun / DoT & Feral",
-      "patch_status": "Mixed (v0.8.29 Tranquility buffed; Mythic Insect Swarm 18s)",
+      "patch_status": "Adjusted in v0.8.30 (Mythic Insect Swarm lasts until death again, 10 boss stacks; Tranquility dmg scales AoE)",
       "unlock": "Available from start",
       "unlock_zone": "Starter (9 base classes)",
       "mythic_count": 65,
@@ -5103,7 +5103,7 @@
       "icon": "classicon_monk",
       "tier": "exotic",
       "pieces": 4,
-      "text": "Leg Sweep's radius is increased by 32%. Its base cooldown is 6 seconds instead of 18 seconds. It no longer stuns."
+      "text": "Leg Sweep's radius is increased by 32%. Its base cooldown is 6 seconds instead of 9 seconds. It no longer stuns."
     },
     {
       "key": "paladin_exotic_4",
@@ -5373,7 +5373,7 @@
       "icon": "classicon_druid",
       "tier": "mythic",
       "pieces": 4,
-      "text": "The Eternal Brood: You start each run with Insect Swarm. Each cast applies one stack to up to 3 enemies below their stack limit. Each stack deals as much Nature damage per second as Insect Swarm normally deals over its full base duration. Normal enemies can carry up to 3 stacks, elites up to 6, guardians up to 9, and bosses up to 12. Insect Swarm’s bonus duration and additional targets are converted into damage. Every 30% bonus duration grants 5% increased damage. Each additional target grants 10% increased damage."
+      "text": "The Eternal Brood: You start each run with Insect Swarm. Each cast applies one stack to up to 3 enemies below their stack limit. Each stack deals as much Nature damage per second as Insect Swarm normally deals over its full base duration. Normal enemies can carry up to 3 stacks, elites up to 6, guardians up to 9, and bosses up to 10. Insect Swarm’s bonus duration and additional targets are converted into damage. Every 30% bonus duration grants 5% increased damage. Each additional target grants 10% increased damage."
     },
     {
       "key": "druid_mythic_8",
@@ -5382,7 +5382,7 @@
       "icon": "classicon_druid",
       "tier": "mythic",
       "pieces": 6,
-      "text": "The Eternal Brood: Your Insect Swarm stacks last 18 sec each. When an enemy reaches its stack limit, it releases swarms once. The number is 1 for normal enemies, 2 more for elites, 4 more for guardians, and 6 more for bosses. When an enemy afflicted by your Insect Swarm dies, it releases one swarm per active stack. Each swarm jumps to a different enemy and applies one stack. Afflicted enemies below their stack limit take priority over unaffected enemies. If 5 sec pass without a successful jump, the remaining swarms disperse."
+      "text": "The Eternal Brood: Your Insect Swarm lasts until the enemy dies. When an enemy reaches its stack limit, it releases swarms once. The number is 1 for normal enemies, 2 more for elites, 4 more for guardians, and 6 more for bosses. When an enemy afflicted by your Insect Swarm dies, it releases one swarm per active stack. Each swarm jumps to a different enemy and applies one stack. Afflicted enemies below their stack limit take priority over unaffected enemies. If 5 sec pass without a successful jump, the remaining swarms disperse."
     },
     {
       "key": "hunter_mythic_8",
@@ -5679,7 +5679,7 @@
       "icon": "classicon_paladin",
       "tier": "elementium",
       "pieces": 6,
-      "text": "Storm of the Crusade: Divine Storm also releases 3 rings of light that expand one after another to 30 m around you. Each ring strikes every enemy once for 100% of Divine Storm's damage."
+      "text": "Storm of the Crusade: Divine Storm also releases 3 rings of light that expand one after another to 30 m around you. Each ring strikes every enemy once for 50% of Divine Storm's damage."
     },
     {
       "key": "priest_elementium_4",
@@ -5715,7 +5715,7 @@
       "icon": "classicon_rogue",
       "tier": "elementium",
       "pieces": 6,
-      "text": "Black Conrad's Legacy: You cannot be healed or gain shields. Below 50% health, 2 cursed pirates fight at your side; below 25% health, 4. They attack only with your Sinister Strike and its improvements, dealing 50% of its damage. If your Sinister Strike hits while you are below 10% health, you become Captain of the Cursed Pirates for 10 sec. As Captain you are untouchable, all cursed pirates deal 100% more damage, and a broadside strikes the largest group of enemies at once and every 2 sec after, dealing 300% of Sinister Strike's damage to the enemies there. Afterwards you return at full health. This can happen at most once every 20 sec."
+      "text": "Black Conrad's Legacy: You cannot be healed. Below 50% health, 2 cursed pirates fight at your side; below 25% health, 4. They attack only with your Sinister Strike and its improvements, dealing 50% of its damage. If your Sinister Strike hits while you are below 10% health, you become Captain of the Cursed Pirates for 10 sec. As Captain you are untouchable, all cursed pirates deal 100% more damage, and a broadside strikes the largest group of enemies at once and every 2 sec after, dealing 300% of Sinister Strike's damage to the enemies there. Afterwards you return at full health. This can happen at most once every 20 sec."
     },
     {
       "key": "shaman_elementium_4",

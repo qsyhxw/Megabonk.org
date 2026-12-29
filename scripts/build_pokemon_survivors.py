@@ -344,7 +344,7 @@ def build_home(data, pages_manifest):
         '<div class="ps-hero-copy">'
         '<div class="ps-status-strip">'
         '<span class="meta-pill">Free Browser · PC &amp; Mobile</span>'
-        '<span class="meta-pill gold">Christmas Party: Dec 22–25</span>'
+        '<span class="meta-pill gold">Chalet Grace: Through Jan 4 · Dec 28 Fixes</span>'
         f'<span class="meta-pill">Updated {meta["checked_date"]} · Unofficial</span>'
         '</div>'
         '<h1>Pokémon Survivors Guide &amp; Wiki</h1>'
@@ -372,8 +372,8 @@ def build_home(data, pages_manifest):
         '</section>'
         '<section class="ps-event-band">'
         '<div>'
-        '<h2>Christmas Party &amp; Iron Bundle (Dec 22–25)</h2>'
-        '<p>Double presents drop in every run through December 25 (Brasília time) while an Iron Bundle boss crashes at minute 6. Two separate December 25 prizes unlock: Delibird’s Chalet Golden Box (Dragonite Courier cosmetic, claimable until Jan 4) and the Community Tree goal (playable shiny Iron Bundle for everyone). There is no redeem-code box.</p>'
+        '<h2>Christmas Chalet Grace Window &amp; Iron Bundle (Through Jan 4)</h2>'
+        '<p>The Dec 22–25 double-present Christmas Party has wrapped up, and the holiday grace period runs through January 4, 2027: uncollected Delibird’s Chalet boxes plus the Dec 25 Golden Box (Dragonite Courier cosmetic) remain open, and playable shiny Iron Bundle unlocks via the Community Tree. There is no redeem-code box.</p>'
         f'<a class="ps-btn ps-btn-primary" href="{BASE}codes/">See All {c["chalet_box_count"]} Fixed Chalet Gifts</a>'
         '</div>'
         '<div class="ps-event-pills">'
@@ -889,7 +889,7 @@ def build_legendaries_megas(data):
         '</section>'
         f'<section id="legendaries-db" class="wide-block" data-filter-widget data-deeplink-param="legend" data-count-unit="Legend Mode entries">'
         f'<h2>All {c["legendary_count"]} Legend Mode Boss Captures &amp; Ultra Beasts</h2>'
-        '<p>Legend Mode Pokémon do not evolve; instead, they awaken twice during a run (gaining an Ability pick, stat boost, forget charge, and alternate form where applicable). Note: <code>src/data/legends.ts</code> contains 63 total entries including Cresselia alongside the 62 rows documented in the official English guide table.</p>'
+        '<p>Legend Mode Pokémon do not evolve; instead, they awaken twice during a run (gaining an Ability pick, stat boost, forget charge, and alternate form where applicable). Note: <code>src/data/legends.ts</code> contains 63 total entries including Cresselia alongside the 62 rows documented in the official English guide table. As of the Dec 28, 2026 Year-end fixes, Mine Dig’s 10-wall guaranteed missing fossil always fits even when that wall also contains Meltan’s Mystery Box or Diancie’s Pink Diamond.</p>'
         '<div class="filter-bar">'
         '<div class="filter-field"><label for="lg-q">Search Legendary or Move</label><input id="lg-q" type="search" data-filter-search placeholder="e.g. Mewtwo, Kartana, Arceus, Rayquaza..."></div>'
         f'<div class="filter-field"><label for="lg-grp">Unlock Category</label><select id="lg-grp" data-filter-key="group"><option value="all">All Categories</option>{leg_grp_opts}</select></div>'
@@ -987,11 +987,11 @@ def build_codes(data, as_of_date):
         '<section id="christmas-party" class="prose">'
         '<h2>Christmas Party Schedule &amp; Iron Bundle Boss (Dec 22–25)</h2>'
         '<ol>'
-        '<li><strong>Double Run Presents (Dec 22–25, Brasília time):</strong> Every wrapped present dropped by fainted Pokémon or Blizzard Bosses counts double toward holiday rewards.</li>'
-        '<li><strong>Minute-6 Iron Bundle Boss Crash:</strong> During all four Christmas Party days, Iron Bundle (the game’s first Paradox Pokémon) crashes standard runs around the 6-minute mark—defeating it drops more presents than standard Blizzard Bosses.</li>'
-        '<li><strong>December 25 Community Unlock:</strong> Open the Golden Box in Delibird’s Chalet for the Dragonite Courier cosmetic and claim playable Iron Bundle (shiny included) once the 17-ornament community tree finishes.</li>'
-        '<li><strong>Grace Period (Dec 29 – Jan 4, 2027):</strong> Delibird’s stall, winter decorations, and uncollected Chalet boxes remain accessible through January 4, 2027.</li>'
-        '<li><strong>Dec 23–25 Lobby Holiday Ad (No In-Game Reward):</strong> Through the end of December 25 (Brasília time), Santa and Delibird stand in the lobby with a tap-to-open external ad for a third-party site that creates a living-room Santa photo (picture free, AI video paid). It never appears during runs, closes in one tap, opens automatically at most twice per day, and changes nothing in your runs or Christmas event—it does not grant a redeem code or in-game bonus.</li>'
+        '<li><strong>Double Run Presents (Dec 22–25, Brasília time — ended):</strong> During the four-day party, every wrapped present dropped by fainted Pokémon or Blizzard Bosses counted double toward holiday rewards.</li>'
+        '<li><strong>Minute-6 Iron Bundle Boss Crash (Dec 22–25):</strong> Iron Bundle (the game’s first Paradox Pokémon) crashed standard runs around the 6-minute mark and dropped more presents than Blizzard Bosses.</li>'
+        '<li><strong>December 25 Unlocks (Live Now):</strong> Open the Golden Box in Delibird’s Chalet for the Dragonite Courier cosmetic and claim playable Iron Bundle (shiny included) from the completed 17-ornament community tree.</li>'
+        '<li><strong>Grace Period (Dec 29 – Jan 4, 2027 — Active):</strong> Delibird’s stall, winter decorations, and any uncollected Chalet boxes remain accessible through January 4, 2027.</li>'
+        '<li><strong>Dec 23–25 Lobby Holiday Ad (Ended, No In-Game Reward):</strong> Through the end of December 25 (Brasília time), Santa and Delibird stood in the lobby with a tap-to-open external ad for a third-party site that creates a living-room Santa photo (picture free, AI video paid). It never appeared during runs, closed in one tap, opened automatically at most twice per day, and gave no redeem code or in-game bonus.</li>'
         '</ol>'
         f'{frame_fig("/assets/pokemon-survivors/frames/christmas-sleigh-intro.webp", "Pokémon Survivors winter aurora scene showing Delibird flying its sleigh overhead and the decorated holiday shop stall", "Delibird flying its sleigh over the aurora snowfield during the December 2026 holiday event.")}'
         '</section>'
@@ -1091,6 +1091,7 @@ def build_beginners_guide(data):
         '<section id="modes">'
         '<h2>All 7 Game Modes &amp; Poké Realm Overview</h2>'
         '<p>Poké Realm places signed-in players into four town channels (Pallet Town, Cerulean City, Goldenrod City, Jubilife City—up to 40 trainers each) with quick-chat/emotes only, 12×9 Secret Bases (up to 60 pieces from Bibarel’s Carpentry’s 167 catalog items: 121 for ₽, 46 for Gems), Fishing, Arcade, Café tables, Safari Zone, and Delibird’s Chalet.</p>'
+        '<p><strong>Dec 28, 2026 Year-end fixes:</strong> Opening a move-choice or evolution screen while walking over a <strong>Tera Shard</strong> now resets the shard timer with a brief walk-off buffer instead of switching your Tera type (stand still until the ring fills to switch). In <strong>Mine Dig</strong>, after 10 walls without a missing fossil, the guaranteed fossil on the next wall now always fits even when that wall also holds Meltan’s Mystery Box or Diancie’s Pink Diamond (dig it out completely before the wall collapses, or the next wall spawns another). In <strong>Express Delivery</strong>, chimney spacing from Delibird now stays consistent across portrait, landscape, tablet, and desktop screens.</p>'
         '<div class="table-wrap"><table class="data-table"><thead><tr><th>Mode</th><th>Account</th><th>What You Do</th></tr></thead>'
         f'<tbody>{mode_rows}</tbody></table></div>'
         '</section>'
@@ -1114,6 +1115,7 @@ def build_beginners_guide(data):
         '<tr><td><strong>iPhone / iPad (iOS)</strong></td><td>Official Web / PWA</td><td>Open pokemonsurvivors.com in Safari → Share → <em>Add to Home Screen</em> for full-screen play.</td></tr>'
         '<tr><td><strong>Steam / Switch / 3DS / ROM</strong></td><td>Not Available</td><td>Browser-only fan game; no console port, Steam store page, or downloadable ROM exists.</td></tr>'
         '</tbody></table></div>'
+        '<p><strong>Embedded-site sign-in &amp; crash-notice fixes (Dec 28, 2026):</strong> If you play inside a third-party site and your browser (such as Firefox) blocks the sign-in tab, the game now displays a direct link to sign in on pokemonsurvivors.com and carries your local progress over when tapped (if the host site also blocks taps, long-press to open in a new tab—though progress does not transfer that way). False “game closed by itself” prompts when switching tabs or closing the browser are also fixed, and optional crash reports now include anonymous session duration, Pokémon memory use, and tab-return state for review before sending.</p>'
         f'{frame_fig("/assets/pokemon-survivors/frames/christmas-sleigh-intro.webp", "Rotom welcoming a new player on the snowfield map with Delibird flying overhead", "First-run Rotom introduction lets you take a 2-minute tutorial or jump straight into standard mode.")}'
         '</section>'
         '<section id="comparison">'
@@ -1371,8 +1373,8 @@ def self_test():
     tl_html, _ = build_tier_list(mut)
     ev_html, _ = build_evolutions(mut)
     mg_html, _ = build_legendaries_megas(mut)
-    cd_html, _ = build_codes(mut, as_of_d)
-    cd_after, _ = build_codes(mut, datetime.date(2026, 12, 27))
+    cd_party, _ = build_codes(mut, datetime.date(2026, 12, 24))
+    cd_after, _ = build_codes(mut, datetime.date(2026, 12, 29))
     about_html, _, e404_html = build_trust_and_404(mut, email)
 
     # Scoped assertions in homepage FAQ/hero, meta description, H1, filter dropdowns, counter, status, and trust/404 pages
@@ -1387,8 +1389,8 @@ def self_test():
     check(f'Mega Evolutions ({cm["mega_count"]})' in mg_html, "Megas H1/title failed mutation")
     check(f'All {cm["mega_count"]} Megas' in mg_html, "Megas dropdown failed dynamic mutation (B07)")
     check(f'Dual-Mega Families ({cm["dual_mega_count"]} forms)' in mg_html, "Dual-Mega count failed mutation")
-    check(f'({cm["chalet_box_count"]} Fixed Boxes)' in cd_html, "Codes H1 failed mutation")
-    check("Christmas Party Active" in cd_html and "Chalet Grace Window" in cd_after, "Christmas status date switch failed (A01)")
+    check(f'({cm["chalet_box_count"]} Fixed Boxes)' in cd_party, "Codes H1 failed mutation")
+    check("Christmas Party Active" in cd_party and "Chalet Grace Window" in cd_after, "Christmas status date switch failed (A01)")
     check(f'({cm["ranked_count"]} ranked families)' in about_html, "About page count failed dynamic mutation")
     check(f'Tier List ({cm["ranked_count"]})' in e404_html, "404 page count failed dynamic mutation")
     print(f"SELF-TEST PASS: all 5 list mutations & date switch verified ({c0['ranked_count']}->{cm['ranked_count']} ranked, {c0['move_evo_count']}->{cm['move_evo_count']} evos, {c0['held_item_count']}->{cm['held_item_count']} items, {c0['mega_count']}->{cm['mega_count']} megas, {c0['chalet_box_count']}->{cm['chalet_box_count']} boxes).")
