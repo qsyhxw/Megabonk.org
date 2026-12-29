@@ -479,6 +479,17 @@ jobs:
           python scripts/register_page.py . mecha --check
           python scripts/content_gate.py --theme . mecha
           python scripts/content_gate.py . mecha/index.html mecha/codes/index.html mecha/mechs-and-maps/index.html mecha/survival-guide/index.html mecha/badges/index.html
+      - name: Rebuild Baseball Duels guides
+        id: s29_baseball_duels
+        if: always()
+        run: |
+          python -m unittest tests.test_baseball_duels_codes
+          python scripts/build_baseball_duels.py --self-test
+          python scripts/build_baseball_duels.py --as-of-updated
+          git diff --ignore-cr-at-eol --exit-code -- baseball-duels/ data/baseball-duels-data.json data/baseball-duels-codes.json data/baseball-duels-pages.json data/game-sections.json data/games-index-groups.json games/index.html data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . baseball-duels --check
+          python scripts/content_gate.py --theme . baseball-duels
+          python scripts/content_gate.py . baseball-duels/index.html baseball-duels/codes/index.html baseball-duels/abilities-and-spins/index.html baseball-duels/beginners-guide/index.html baseball-duels/cases-and-shop/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()
