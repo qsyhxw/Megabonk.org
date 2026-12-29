@@ -308,7 +308,7 @@ def build_home(data, similar):
 
     league_cards = [
         ("master", "Master League", "Uncapped CP · Open & Mega", "/pokemon-go/master-league-tier-list/", ml_open[0], f'{ml_open[0]["score"]:.1f}'),
-        ("great", "Great League", "1,500 CP · Open & Holiday", "/pokemon-go/great-league-tier-list/", gl_open[0], f'{gl_open[0]["score"]:.1f}'),
+        ("great", "Great League", "1,500 CP · Open & Fighting", "/pokemon-go/great-league-tier-list/", gl_open[0], f'{gl_open[0]["score"]:.1f}'),
         ("ultra", "Ultra League", "2,500 CP · XL & Mega", "/pokemon-go/ultra-league-tier-list/", ul_open[0], f'{ul_open[0]["score"]:.1f}'),
         ("raid", "PvE Raid Attackers", f"All {n_types} Types · eDPS/TDO", "/pokemon-go/tier-list/", pve_top[0], f'{pve_top[0].get("score", pve_top[0].get("edps", ""))}'),
     ]
@@ -324,7 +324,7 @@ def build_home(data, similar):
     task_cards = [
         ("/pokemon-go/master-league-tier-list/", "/assets/pokemon-go/icons/p-382.webp", "Master League Tier List", "Open, Mega Edition & Premier rankings + 3 teams", "master"),
         ("/pokemon-go/tier-list/", "/assets/pokemon-go/icons/p-384.webp", "Overall & Raid Tier List", f"All {n_types} PvE Raid types (eDPS/TDO) + PvP split", "raid"),
-        ("/pokemon-go/great-league-tier-list/", "/assets/pokemon-go/icons/p-809.webp", "Great League Tier List", "1,500 CP Open, Mega Edition & Holiday Cup", "great"),
+        ("/pokemon-go/great-league-tier-list/", "/assets/pokemon-go/icons/p-809.webp", "Great League Tier List", "1,500 CP Open, Mega Edition & Fighting Cup", "great"),
         ("/pokemon-go/ultra-league-tier-list/", "/assets/pokemon-go/icons/p-959.webp", "Ultra League Tier List", "2,500 CP Open & Mega Edition + XL filter", "ultra"),
         ("/pokemon-go/#schedule", "/assets/pokemon-go/icons/p-484.webp", "Daydream GBL Schedule", f"{n_weeks}-week rotation & 4x Stardust dates", "schedule"),
         ("/pokemon-go/#move-changes", "/assets/pokemon-go/icons/p-36.webp", "Dec 2026 Move Changes", "Buffs, nerfs & new move pool winners", "moves"),
@@ -378,7 +378,7 @@ def build_home(data, similar):
     faqs = [
         (
             "When does Master League: Mega Edition start in Daydream Destinations?",
-            "Master League: Mega Edition is live December 22–29, 2026 (starting 1:00 p.m. PST) with 4x Stardust win rewards, then repeats alongside Great and Ultra Mega Editions from December 29 to January 5.",
+            "Master League: Mega Edition ran December 22–29 and is live now alongside Great and Ultra Mega Editions from December 29, 2026 to January 5, 2027 (starting 1:00 p.m. PST) with 4x Stardust win rewards.",
         ),
         (
             "What is the best Pokémon in Pokémon GO Master League right now?",
@@ -398,7 +398,7 @@ def build_home(data, similar):
         ),
         (
             "Are these Pokémon GO rankings official?",
-            "No. Megabonk.org is an unofficial fan guide. PvP scores are compiled from PvPoke open-source simulations (24 Dec 2026), PvE eDPS/TDO numbers come from the Pokémon GO Hub database (19 Dec 2026), and schedule rules come directly from the official Daydream Destinations announcement.",
+            "No. Megabonk.org is an unofficial fan guide. PvP scores are compiled from PvPoke open-source simulations (29 Dec 2026), PvE eDPS/TDO numbers come from the Pokémon GO Hub database (19 Dec 2026), and schedule rules come directly from the official Daydream Destinations announcement.",
         ),
         (
             "What are the best active games like Pokémon GO in 2026?",
@@ -416,7 +416,7 @@ def build_home(data, similar):
   <section class="hub-hero">
     <div class="wrap hub-hero-grid">
       <div>
-        <p class="hub-kicker"><span class="pgo-season-pill">{escape(meta["season"])}</span><span>UNOFFICIAL FAN GUIDE · UPDATED 25 DEC 2026</span></p>
+        <p class="hub-kicker"><span class="pgo-season-pill">{escape(meta["season"])}</span><span>UNOFFICIAL FAN GUIDE · UPDATED 30 DEC 2026</span></p>
         <h1>Pokémon GO Guide &amp; Tier Lists</h1>
         <p class="hub-sub">Filterable GO Battle League tier lists (Master, Great, Ultra &amp; Mega Editions), all {n_types}-type PvE Raid attacker rankings, and verified Daydream Destinations rotations.</p>
         <div class="status-strip">
@@ -449,7 +449,7 @@ def build_home(data, similar):
 
     <section id="meta-snapshot" class="section-block">
       <h2>Current Meta Snapshot (Daydream Destinations)</h2>
-      <p>Top 5 community-reported rankings across all four major formats as of December 25, 2026. Master League: Mega Edition and Holiday Cup are live December 22–29 with 4× Stardust win rewards (Morpeko, Mimikyu, Cramorant, and Minior are temporarily banned from Holiday Cup as of Dec 24).</p>
+      <p>Top 5 community-reported rankings across all four major formats as of December 30, 2026. Great, Ultra, and Master League: Mega Editions are live December 29–January 5 with 4× Stardust win rewards, followed by Great League: Mega Edition and Fighting Cup on January 5–12.</p>
       <div class="snapshot-grid">
         <article class="snap-card">
           <h3>Master League: Mega</h3>
@@ -464,7 +464,7 @@ def build_home(data, similar):
         <article class="snap-card">
           <h3>Great League (1,500)</h3>
           <ol class="snap-list">{snap_items(gl_open)}</ol>
-          <a class="snap-more" href="/pokemon-go/great-league-tier-list/">Great &amp; Holiday Cup →</a>
+          <a class="snap-more" href="/pokemon-go/great-league-tier-list/">Great &amp; Fighting Cup →</a>
         </article>
         <article class="snap-card">
           <h3>Ultra League (2,500)</h3>
@@ -498,6 +498,7 @@ def build_home(data, similar):
     <section id="latest-updates" class="section-block">
       <h2>Latest Updates</h2>
       <ul class="updates-list">
+        <li><time datetime="2026-12-30">30 Dec 2026</time>Synced <a href="/pokemon-go/great-league-tier-list/">Fighting Cup: Great League Edition</a> (Jan 5–12, 1,500 CP Fighting-only with Flying/Psychic/Ghost &amp; Mega banned) to PvPoke commit 6dff1dbd (29 Dec 2026)—Shadow Machamp (#1), Throh (#2), and Hakamo-o (#3) lead the cup—and advanced the active GBL schedule to the Dec 29–Jan 5 All-Mega 4× Stardust week. Open/Mega/Ultra/Master rankings and Dec move balance are unchanged.</li>
         <li><time datetime="2026-12-25">25 Dec 2026</time>Synced <a href="/pokemon-go/great-league-tier-list/">Holiday Cup: Great League Edition</a> to PvPoke commit 2b9adddd (24 Dec 2026) after temporary Holiday Cup bans on Morpeko, Mimikyu, Cramorant, and Minior—Annihilape (#1), Shadow Sableye (#2), and Lopunny (#3) now lead the cup, with an updated Holiday Cup team. Open/Mega/Ultra/Master rankings and Dec move balance are unchanged.</li>
         <li><time datetime="2026-12-23">23 Dec 2026</time>Synced <a href="/pokemon-go/master-league-tier-list/?mode=mega">Master</a>, <a href="/pokemon-go/great-league-tier-list/">Great</a> &amp; <a href="/pokemon-go/ultra-league-tier-list/">Ultra Mega Edition</a> rankings to PvPoke commit 0af1aa78 (Mega Metagross #12 ML Mega, Mega Mewtwo X #14, Florges #5 UL Mega) and switched the active Dec 22–29 GBL rotation.</li>
         <li><time datetime="{escape(similar["updated"])}">{escape(similar["updated_display"])}</time><a href="/pokemon-go/games-like-pokemon-go/">{n_sim_active} Fun Games Like Pokémon GO</a> added with filterable GPS, step-counter, and offline rankings plus a {n_sim_dead}-app shutdown tracker (including Peridot and Pocket Mortys).</li>
@@ -603,11 +604,11 @@ def build_master_league(data):
   <header class="article-head">
     <p class="eyebrow">GO Battle League · No CP Cap</p>
     <h1>Pokémon GO Master League Tier List (Open, Mega &amp; Premier)</h1>
-    <p class="byline">Megabonk.org · Updated 23 Dec 2026 · Daydream Destinations Season</p>
-    <p class="lead">Compare all three Master League formats in one place. <strong>Origin Palkia</strong> (#1 Open, 98.3) and <strong>Crowned Sword Zacian</strong> (#2 Open, 97.1) lead standard play, while <strong>Primal Kyogre</strong> (#1 Mega, 99.5) headlines Master League: Mega Edition running December 22–29, 2026.</p>
+    <p class="byline">Megabonk.org · Updated 30 Dec 2026 · Daydream Destinations Season</p>
+    <p class="lead">Compare all three Master League formats in one place. <strong>Origin Palkia</strong> (#1 Open, 98.3) and <strong>Crowned Sword Zacian</strong> (#2 Open, 97.1) lead standard play, while <strong>Primal Kyogre</strong> (#1 Mega, 99.5) headlines Master League: Mega Edition live December 29, 2026–January 5, 2027.</p>
   </header>
 
-  <p class="meta-strip"><strong>Daydream Destinations · Community-Reported Rankings</strong> · Ranked for GO Battle League Open Master ({len(open_rows)} Pokémon), Mega Edition ({len(mega_rows)} Pokémon), and Master Premier ({len(prem_rows)} Pokémon) using PvPoke open-source simulations (23 Dec 2026). Click any Pokémon chip below to jump straight to its full moveset and checks.</p>
+  <p class="meta-strip"><strong>Daydream Destinations · Community-Reported Rankings</strong> · Ranked for GO Battle League Open Master ({len(open_rows)} Pokémon), Mega Edition ({len(mega_rows)} Pokémon), and Master Premier ({len(prem_rows)} Pokémon) using PvPoke open-source simulations (verified 29 Dec 2026). Click any Pokémon chip below to jump straight to its full moveset and checks.</p>
 
   {render_pvp_tier_grid(open_rows, "open")}
 
@@ -621,7 +622,7 @@ def build_master_league(data):
 
   <section id="rankings" class="section-block">
     <h2>Interactive Master League Rankings (Open, Mega &amp; Premier)</h2>
-    <p>Switch between <strong>Open Master League</strong>, <strong>Master League: Mega Edition</strong> (active Dec 22–29 and Dec 29–Jan 5 with 4× win Stardust), and <strong>Master Premier</strong>. Use the sort menu to compare Overall, Lead, Switch, and Closer scores, or filter out Legendaries to find accessible builds.</p>
+    <p>Switch between <strong>Open Master League</strong>, <strong>Master League: Mega Edition</strong> (live Dec 29–Jan 5 with 4× win Stardust), and <strong>Master Premier</strong>. Use the sort menu to compare Overall, Lead, Switch, and Closer scores, or filter out Legendaries to find accessible builds.</p>
     {render_pvp_tool(modes, include_roles=True)}
   </section>
 
@@ -873,7 +874,7 @@ def build_great_league(data):
     gl = data["great_league"]
     open_rows = gl["open"]
     mega_rows = gl["mega"]
-    hol_rows = gl["holiday"]
+    fight_rows = gl["fighting"]
 
     faqs = [
         (
@@ -885,12 +886,12 @@ def build_great_league(data):
             "The December 1, 2026 Daydream Destinations move update gave Clefable Mystical Fire, letting it threaten Steel switch-ins while lowering enemy Attack and keeping Moonblast for Dragons and Dark types.",
         ),
         (
-            "What are the best Pokémon for Holiday Cup: Great League Edition (Dec 15–29)?",
-            f"Holiday Cup restricts entries to Normal, Grass, Electric, Flying, Ice, and Ghost types at 1,500 CP or lower, and as of December 24 temporarily bans Morpeko, Mimikyu, Cramorant, and Minior. Top legal picks are {hol_rows[0]['name']} ({hol_rows[0]['score']:.1f}), {hol_rows[1]['name']} ({hol_rows[1]['score']:.1f}), {hol_rows[2]['name']} ({hol_rows[2]['score']:.1f}), {hol_rows[3]['name']}, and {hol_rows[4]['name']}.",
+            "What are the best Pokémon for Fighting Cup: Great League Edition (Jan 5–12)?",
+            f"Fighting Cup restricts entries to Fighting-type Pokémon at 1,500 CP or lower while banning Flying, Psychic, Ghost, and Mega Pokémon. Top PvPoke picks are {fight_rows[0]['name']} ({fight_rows[0]['score']:.1f}), {fight_rows[1]['name']} ({fight_rows[1]['score']:.1f}), {fight_rows[2]['name']} ({fight_rows[2]['score']:.1f}), {fight_rows[3]['name']}, and {fight_rows[4]['name']}.",
         ),
         (
             "Why does Mimikyu (Busted) have an asterisk in the table?",
-            "Mimikyu debuted in Pokémon GO in 2026 and appears in Daydream Destinations GBL reward encounters, though it was temporarily banned from Holiday Cup on December 24 alongside Morpeko, Cramorant, and Minior. PvPoke models its Busted combat form separately in Open/Mega simulation data; double-check in-game eligibility and moves before investing Stardust.",
+            "Mimikyu debuted in Pokémon GO in 2026 and appears in Daydream Destinations GBL reward encounters. PvPoke models its Busted combat form separately in Open/Mega simulation data; double-check in-game eligibility and moves before investing Stardust.",
         ),
     ]
 
@@ -898,7 +899,7 @@ def build_great_league(data):
         ("Best Open Great League Core", "Melmetal · Cramorant · Quagsire", "Melmetal (#1, 94.1) pairs fast Double Iron Bash pressure with Cramorant (#3) and Quagsire (#5) for balanced coverage.", "Needs Mystery Box Meltan farming for Melmetal."),
         ("Best Mega Edition Slot", "Mega Sableye", "Ranks #1 in Great League: Mega Edition (94.2) with rare Ghost/Dark bulk under 1,500 CP.", "Uses your single Mega slot and requires Mega Energy."),
         ("Best Dec 2026 Buffed Risers", "Clefable · Lopunny · Abomasnow", "Clefable gained Mystical Fire (#4 Mega / #7 Open); Lopunny (#9 Open) benefits from cheaper Triple Axel; Abomasnow gained Chilling Water.", "Clefable still wants a Water or Ground partner for Fire leads."),
-        ("Best Holiday Cup Picks (Dec 15–29)", f"{hol_rows[0]['name']} · {hol_rows[1]['name']} · {hol_rows[2]['name']} · {hol_rows[3]['name']}", "Lead the post-Dec 24 Holiday Cup meta after Morpeko, Mimikyu, Cramorant, and Minior were temporarily banned.", "Holiday Cup ends December 29 at 1:00 p.m. PST."),
+        ("Best Fighting Cup Picks (Jan 5–12)", f"{fight_rows[0]['name']} · {fight_rows[1]['name']} · {fight_rows[2]['name']} · {fight_rows[4]['name']}", "Lead the 1,500 CP Fighting Cup meta where only Fighting types enter and Flying, Psychic, Ghost, and Mega Pokémon are banned.", "Shadow Machamp is glassy; pair it with a safe swap like Hisuian Decidueye or Throh."),
     ]
     goals_html = "".join(
         f'<tr><td><strong>{escape(g)}</strong></td><td>{escape(p)}</td><td>{escape(w)}</td><td>{escape(tr)}</td></tr>'
@@ -908,19 +909,19 @@ def build_great_league(data):
     modes = [
         {"key": "open", "label": "Open Great League", "rows": open_rows},
         {"key": "mega", "label": "Great League: Mega Edition", "rows": mega_rows},
-        {"key": "holiday", "label": "Holiday Cup (Dec 15–29)", "rows": hol_rows},
+        {"key": "fighting", "label": "Fighting Cup (Jan 5–12)", "rows": fight_rows},
     ]
 
     main_html = f'''<main class="wrap" id="main">
   <nav class="breadcrumbs" aria-label="Breadcrumb"></nav>
   <header class="article-head">
     <p class="eyebrow">GO Battle League · 1,500 CP Cap</p>
-    <h1>Pokémon GO Great League Tier List (Open, Mega &amp; Holiday Cup)</h1>
-    <p class="byline">Megabonk.org · Updated 25 Dec 2026 · Daydream Destinations Season</p>
-    <p class="lead"><strong>Melmetal</strong> (#1 Open, 94.1), <strong>Cramorant</strong> (#3 Open), <strong>Quagsire</strong> (#4–5), and newly buffed <strong>Mystical Fire Clefable</strong> (#7 Open, #4 Mega) shape Great League in Daydream Destinations, with <strong>Mega Sableye</strong> leading Mega Edition (94.2) and <strong>{escape(hol_rows[0]['name'])}</strong> (#1, {hol_rows[0]['score']:.1f}) leading Holiday Cup after the Dec 24 temporary bans.</p>
+    <h1>Pokémon GO Great League Tier List (Open, Mega &amp; Fighting Cup)</h1>
+    <p class="byline">Megabonk.org · Updated 30 Dec 2026 · Daydream Destinations Season</p>
+    <p class="lead"><strong>Melmetal</strong> (#1 Open, 94.1), <strong>Cramorant</strong> (#3 Open), <strong>Quagsire</strong> (#4–5), and newly buffed <strong>Mystical Fire Clefable</strong> (#7 Open, #4 Mega) shape Great League in Daydream Destinations, with <strong>Mega Sableye</strong> leading Great League: Mega Edition (94.2, live Dec 29–Jan 5) and <strong>{escape(fight_rows[0]['name'])}</strong> (#1, {fight_rows[0]['score']:.1f}) leading Fighting Cup (Jan 5–12).</p>
   </header>
 
-  <p class="meta-strip"><strong>Daydream Destinations · Community-Reported Rankings</strong> · Covers Open Great League ({len(open_rows)} Pokémon), Mega Edition ({len(mega_rows)} Pokémon), and active Holiday Cup ({len(hol_rows)} Pokémon, excluding temporarily banned Morpeko, Mimikyu, Cramorant &amp; Minior) from PvPoke simulations (24 Dec 2026). Entries marked with * reflect PvPoke combat-form modeling.</p>
+  <p class="meta-strip"><strong>Daydream Destinations · Community-Reported Rankings</strong> · Covers Open Great League ({len(open_rows)} Pokémon), active Great League: Mega Edition ({len(mega_rows)} Pokémon), and upcoming Fighting Cup ({len(fight_rows)} Pokémon, Fighting-only with Flying/Psychic/Ghost &amp; Mega banned) from PvPoke simulations (commit 6dff1dbd, 29 Dec 2026). Entries marked with * reflect PvPoke combat-form modeling.</p>
 
   {render_pvp_tier_grid(open_rows, "open")}
 
@@ -933,8 +934,8 @@ def build_great_league(data):
   </nav>
 
   <section id="rankings" class="section-block">
-    <h2>Interactive Great League Rankings (Open, Mega &amp; Holiday)</h2>
-    <p>Toggle between <strong>Open Great League</strong>, <strong>Great League: Mega Edition</strong>, and <strong>Holiday Cup: Great League Edition</strong> (live Dec 15–29). Use the Roster filter to isolate <strong>No XL Candy</strong> options for low-cost builds.</p>
+    <h2>Interactive Great League Rankings (Open, Mega &amp; Fighting Cup)</h2>
+    <p>Toggle between <strong>Open Great League</strong>, <strong>Great League: Mega Edition</strong> (live Dec 29–Jan 5 with 4× win Stardust), and <strong>Fighting Cup: Great League Edition</strong> (next up Jan 5–12). Use the Roster filter to isolate <strong>No XL Candy</strong> options for low-cost builds.</p>
     {render_pvp_tool(modes, include_roles=True)}
   </section>
 
@@ -948,18 +949,18 @@ def build_great_league(data):
 
   <section id="teams" class="section-block">
     <h2>Recommended Great League Teams</h2>
-    <p>Choose the Open balanced core for standard sets, the Mega Sableye lineup during Mega Edition weeks, or the Holiday Cup trio through December 29.</p>
+    <p>Choose the Open balanced core for standard sets, the Mega Sableye lineup during Mega Edition weeks (live Dec 29–Jan 12), or the Fighting Cup trio ready for January 5–12.</p>
     {render_teams(gl["teams"])}
   </section>
 
   <section id="meta-shifts" class="section-block prose">
-    <h2>December 2026 Great League Balance Shifts</h2>
+    <h2>December 2026 Great League &amp; Fighting Cup Shifts</h2>
     <ul>
-      <li><strong>Dec 24 Holiday Cup temporary bans:</strong> Morpeko, Mimikyu, Cramorant, and Minior were temporarily banned from 1,500 CP Holiday Cup due to battle form-change issues, lifting <strong>{escape(hol_rows[0]['name'])}</strong> (#1, {hol_rows[0]['score']:.1f}), <strong>{escape(hol_rows[1]['name'])}</strong> (#2, {hol_rows[1]['score']:.1f}), and <strong>{escape(hol_rows[2]['name'])}</strong> (#3, {hol_rows[2]['score']:.1f}) to the top of the cup.</li>
+      <li><strong>Fighting Cup rotation (Jan 5–12):</strong> Following the end of Holiday Cup on December 29, Fighting Cup returns at 1,500 CP restricted to Fighting types with Flying, Psychic, Ghost, and Mega Pokémon banned. <strong>{escape(fight_rows[0]['name'])}</strong> (#1, {fight_rows[0]['score']:.1f}), <strong>{escape(fight_rows[1]['name'])}</strong> (#2, {fight_rows[1]['score']:.1f}), and <strong>{escape(fight_rows[2]['name'])}</strong> (#3, {fight_rows[2]['score']:.1f}) top the PvPoke meta alongside Aerial Ace switch <strong>{escape(fight_rows[4]['name'])}</strong> (#5).</li>
       <li><strong>Clefable gains Mystical Fire:</strong> Previously walled by Steel types, Clefable now punishes Melmetal, Corviknight, and Tinkaton while debuffing enemy Attack.</li>
       <li><strong>Triple Axel energy cut:</strong> Propels <strong>Lopunny</strong> (#9 Open Great League, Low Kick / Triple Axel + Thunder Punch) into serious meta viability alongside Starmie and Flamigo.</li>
-      <li><strong>Chilling Water distribution:</strong> Abomasnow, Avalugg, and Palossand all gained Chilling Water on December 1, giving Ice and Ground cores consistent Attack-debuff shield pressure in both Open and Holiday Cup.</li>
-      <li><strong>Mega Edition rotation:</strong> Great League: Mega Edition returns December 29–January 5 with 4× win Stardust and again January 5–12 alongside Fighting Cup.</li>
+      <li><strong>Chilling Water distribution:</strong> Abomasnow, Avalugg, and Palossand all gained Chilling Water on December 1, giving Ice and Ground cores consistent Attack-debuff shield pressure in Open and Mega Great League.</li>
+      <li><strong>Mega Edition rotation:</strong> Great League: Mega Edition is live December 29–January 5 with 4× win Stardust and stays active January 5–12 alongside Fighting Cup.</li>
     </ul>
   </section>
 
@@ -969,8 +970,8 @@ def build_great_league(data):
 
     html = shell(
         BASE + "great-league-tier-list/",
-        "Pokémon GO Great League Tier List (Open, Mega & Holiday)",
-        "Daydream Destinations Pokémon GO Great League tier list (1,500 CP): compare Open, Mega Edition, and Holiday Cup rankings with Lead/Switch/Closer scores, No-XL filters, and teams.",
+        "Pokémon GO Great League Tier List (Open, Mega & Fighting)",
+        "Pokémon GO Great League tier list (1,500 CP): Open, Mega Edition & Fighting Cup rankings with Lead/Switch/Closer scores, No-XL filters & teams.",
         main_html,
         "/assets/pokemon-go/promo/hero-daydream-800.webp",
         fmt="tier",
@@ -991,7 +992,7 @@ def build_ultra_league(data):
         ),
         (
             "Is Ultra League: Mega Edition active right now?",
-            "Ultra League: Mega Edition ran December 15–22, 2026 and returns December 29–January 5 (with 4x win Stardust), then rotates back January 12–19, January 26–February 2, February 9–16, and February 23–March 2.",
+            "Yes. Ultra League: Mega Edition is live December 29, 2026–January 5, 2027 (with 4x win Stardust), then rotates back January 12–19, January 26–February 2, February 9–16, and February 23–March 2.",
         ),
         (
             "Which Ultra League Pokémon do not need XL Candy?",
@@ -1024,11 +1025,11 @@ def build_ultra_league(data):
   <header class="article-head">
     <p class="eyebrow">GO Battle League · 2,500 CP Cap</p>
     <h1>Pokémon GO Ultra League Tier List (Open &amp; Mega Edition)</h1>
-    <p class="byline">Megabonk.org · Updated 23 Dec 2026 · Daydream Destinations Season</p>
+    <p class="byline">Megabonk.org · Updated 30 Dec 2026 · Daydream Destinations Season</p>
     <p class="lead"><strong>Tinkaton</strong> (#1 Open 94.9, #1 Mega 95.6), <strong>Corviknight</strong> (#2 Open), and <strong>Mystical Fire Clefable</strong> (#3 Open, #2 Mega) lead the December 2026 Ultra League meta, while buffed <strong>Alolan Muk</strong> rises to #4 in Ultra League: Mega Edition.</p>
   </header>
 
-  <p class="meta-strip"><strong>Daydream Destinations · Community-Reported Rankings</strong> · Covers Open Ultra League ({len(open_rows)} Pokémon) and Ultra League: Mega Edition ({len(mega_rows)} Pokémon) using PvPoke simulations (23 Dec 2026). Use the Roster filter below to hide XL Candy builds.</p>
+  <p class="meta-strip"><strong>Daydream Destinations · Community-Reported Rankings</strong> · Covers Open Ultra League ({len(open_rows)} Pokémon) and active Ultra League: Mega Edition ({len(mega_rows)} Pokémon) using PvPoke simulations (verified 29 Dec 2026). Use the Roster filter below to hide XL Candy builds.</p>
 
   {render_pvp_tier_grid(open_rows, "open")}
 
@@ -1042,7 +1043,7 @@ def build_ultra_league(data):
 
   <section id="rankings" class="section-block">
     <h2>Interactive Ultra League Rankings (Open &amp; Mega Edition)</h2>
-    <p>Ultra League: Mega Edition returns December 29–January 5 (4× win Stardust) and rotates in every two weeks through March 2, 2027. Switch formats below, sort by Lead/Switch/Closer score, or pick <strong>No XL Candy required</strong> to build a fast budget team.</p>
+    <p>Ultra League: Mega Edition is live December 29–January 5 (4× win Stardust) and rotates in every two weeks through March 2, 2027. Switch formats below, sort by Lead/Switch/Closer score, or pick <strong>No XL Candy required</strong> to build a fast budget team.</p>
     {render_pvp_tool(modes, include_roles=True)}
   </section>
 
@@ -1374,7 +1375,7 @@ def build_trust_and_404(data, email, similar):
   <header class="article-head">
     <p class="eyebrow">Pokémon GO Section · Editorial Scope</p>
     <h1>About This Pokémon GO Guide</h1>
-    <p class="byline">Megabonk.org · Updated 25 Dec 2026</p>
+    <p class="byline">Megabonk.org · Updated 30 Dec 2026</p>
   </header>
   <article class="prose">
     <section class="section-block">
@@ -1384,7 +1385,7 @@ def build_trust_and_404(data, email, similar):
     <section class="section-block">
       <h2>How Rankings and Data Are Compiled</h2>
       <ul>
-        <li><strong>GO Battle League PvP Rankings:</strong> Compiled from {escape(meta["pvp_data_source"])}, covering Open Master, Master Mega Edition, Master Premier, Open Great, Great Mega Edition, Holiday Cup, Open Ultra, and Ultra Mega Edition.</li>
+        <li><strong>GO Battle League PvP Rankings:</strong> Compiled from {escape(meta["pvp_data_source"])}, covering Open Master, Master Mega Edition, Master Premier, Open Great, Great Mega Edition, Fighting Cup, Open Ultra, and Ultra Mega Edition.</li>
         <li><strong>PvE Raid Attackers:</strong> Compiled from {escape(meta["pve_data_source"])} across all 18 elemental types (180 attacker rows) plus overall top 30 raid score rankings.</li>
         <li><strong>Season Rules &amp; Move Changes:</strong> Verified directly against the official {ext(meta["official_announcement"], "GO Battle League: Daydream Destinations announcement")} (GBL season window {escape(meta["gbl_season_dates"])}; overall Daydream Destinations Season runs {escape(meta["game_season_dates"])}).</li>
         <li><strong>Scope Boundary:</strong> Rankings represent simulated and database-modeled performance rather than live personal leaderboard win-rate testing. Team recommendations focus on type synergy, shield pressure, and accessible alternatives.</li>
@@ -1625,6 +1626,25 @@ def build():
         ("pokemon-go/contact/index.html", contact_html, []),
         ("pokemon-go/404.html", e404_html, []),
     ]
+    import game_seo
+    seo_file = ROOT / "data/game-seo.json"
+    raw_seo = seo_file.read_bytes()
+    seo_eol = "\r\n" if b"\r\n" in raw_seo else "\n"
+    seo_cfg = json.loads(raw_seo.decode("utf-8"))
+    for rel, html, qs in outputs:
+        cands = list(game_seo.candidates(html))
+        seo_cfg["pages"][rel] = {
+            "questions": [q for q in qs if q in cands],
+            "faq_review": (
+                "Visible FAQ and FAQPage JSON-LD share one source in build_pokemon_go.py (2026-12-19)."
+                if qs else "No FAQPage schema applied on this page (2026-12-19)."
+            ),
+            "language_review": "English-only initial launch; no localized sibling pages mapped yet.",
+            "reviewed_candidates": cands,
+        }
+    seo_file.write_bytes((json.dumps(seo_cfg, ensure_ascii=False, indent=2) + "\n").replace("\n", seo_eol).encode("utf-8"))
+    game_seo.settings.cache_clear()
+
     for rel, html, qs in outputs:
         fp = ROOT / rel
         fp.parent.mkdir(parents=True, exist_ok=True)
@@ -1635,7 +1655,7 @@ def build():
     sync_integrations_tools_script()
 
     subprocess.run(
-        [sys.executable, str(Path(__file__).resolve().parent / "register_page.py"), str(ROOT), "pokemon-go"],
+        [sys.executable, str(Path(__file__).resolve().parent / "register_page.py"), str(ROOT), "pokemon-go", "--sync-dates"],
         check=True,
     )
 
