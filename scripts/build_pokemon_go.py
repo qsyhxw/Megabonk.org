@@ -74,8 +74,85 @@ def load_data():
     return json.loads((ROOT / "data/pokemon-go-data.json").read_text(encoding="utf-8"))
 
 
+def load_builds_data():
+    return json.loads((ROOT / "data/pokemon-go-builds.json").read_text(encoding="utf-8"))
+
+
 def load_similar_data():
     return json.loads((ROOT / "data/pokemon-go-similar.json").read_text(encoding="utf-8"))
+
+
+ENTITY_BUILD_LINKS = {
+    "kyogre_primal": "/pokemon-go/primal-kyogre-build/",
+    "kyogre": "/pokemon-go/primal-kyogre-build/",
+    "zacian_crowned_sword": "/pokemon-go/crowned-sword-zacian-build/",
+    "palkia_origin": "/pokemon-go/origin-palkia-build/",
+}
+
+ENTITY_NAME_LINKS = {
+    "primal kyogre": "/pokemon-go/primal-kyogre-build/",
+    "kyogre (primal)": "/pokemon-go/primal-kyogre-build/",
+    "shadow kyogre": "/pokemon-go/primal-kyogre-build/",
+    "crowned sword zacian": "/pokemon-go/crowned-sword-zacian-build/",
+    "zacian (crowned sword)": "/pokemon-go/crowned-sword-zacian-build/",
+    "palkia (origin)": "/pokemon-go/origin-palkia-build/",
+}
+
+
+def render_action_strip(links, label="Next actions"):
+    items = "".join(
+        f'<a href="{escape(it["href"], quote=True)}">{escape(it["label"])}</a>'
+        for it in links
+    )
+    return f'<div class="action-strip" aria-label="{escape(label, quote=True)}"><span class="action-strip-label">{escape(label)}</span>{items}</div>'
+
+
+def _resolve_team_builder_href(team, league_key, data):
+    if team.get("builder_href"):
+        return team["builder_href"]
+    sec_map = {
+        "master-open": data["master_league"]["open"],
+        "master-mega": data["master_league"]["mega"],
+        "master-premier": data["master_league"]["premier"],
+        "great-open": data["great_league"]["open"],
+        "great-mega": data["great_league"]["mega"],
+        "great-fighting": data["great_league"]["fighting"],
+        "ultra-open": data["ultra_league"]["open"],
+        "ultra-mega": data["ultra_league"]["mega"],
+    }
+    fmt_low = (team.get("format") or "").lower()
+    lk = league_key or "master-open"
+    if "mega" in fmt_low and "master" in fmt_low:
+        lk = "master-mega"
+    elif "premier" in fmt_low:
+        lk = "master-premier"
+    elif "fighting" in fmt_low:
+        lk = "great-fighting"
+    elif "mega" in fmt_low and "great" in fmt_low:
+        lk = "great-mega"
+    elif "mega" in fmt_low and "ultra" in fmt_low:
+        lk = "ultra-mega"
+    rows = sec_map.get(lk, [])
+    by_name = {r["name"].lower(): r["speciesId"] for r in rows}
+    ids = []
+    for m in team.get("members", [])[:3]:
+        nm = m["name"].lower()
+        sid = by_name.get(nm)
+        if not sid:
+            for r in rows:
+                if r["dex"] == m["dex"] and (("shadow" in nm) == bool(r.get("shadow"))) and (("mega" in nm or "primal" in nm) == bool(r.get("mega"))):
+                    sid = r["speciesId"]
+                    break
+        if not sid:
+            for r in rows:
+                if r["dex"] == m["dex"]:
+                    sid = r["speciesId"]
+                    break
+        if sid:
+            ids.append(sid)
+    if len(ids) == 3:
+        return f"{BASE}team-builder/?league={lk}&p1={ids[0]}&p2={ids[1]}&p3={ids[2]}"
+    return f"{BASE}team-builder/?league={lk}"
 
 
 def load_contact_email():
@@ -230,6 +307,8 @@ def render_pvp_tool(modes, include_roles=True):
             )
             counters_disp = ", ".join(r.get("counters") or []) or "—"
             note_flag = " *" if r.get("simulated_form") else ""
+            b_href = ENTITY_BUILD_LINKS.get(r["speciesId"])
+            b_link = f'<a class="inline-build-link" href="{b_href}">Build →</a>' if b_href else ""
             rows_html.append(
                 f'<tr id="{escape(rid)}" data-mode="{escape(mk)}" data-rank="{r["rank"]}" '
                 f'data-score="{r["score"]}" data-lead="{lead_v}" data-switch="{sw_v}" data-closer="{cl_v}" '
@@ -238,7 +317,7 @@ def render_pvp_tool(modes, include_roles=True):
                 f'data-xl="{1 if r["xl"] else 0}"{" hidden" if i > 0 else ""}>'
                 f'<td><span class="tier-pill {tier_pill_cls(r["tier"])}">{escape(r["tier"])}</span></td>'
                 f'<td>#{r["rank"]}</td>'
-                f'<td><span class="pkm-cell">{icon_img(r["icon"], 28, "pkm-icon-sm")}<span>{escape(r["name"])}{note_flag}{tags_html(r)}</span></span></td>'
+                f'<td><span class="pkm-cell">{icon_img(r["icon"], 28, "pkm-icon-sm")}<span>{escape(r["name"])}{note_flag}{tags_html(r)}{b_link}</span></span></td>'
                 f'<td>{escape(types_disp)}</td>'
                 f'<td><strong>{r["score"]:.1f}</strong></td>'
                 f'{role_cells}'
@@ -264,7 +343,7 @@ def render_pvp_tool(modes, include_roles=True):
         f'<label>Sort by<select data-filter-sort>{sort_opts}</select></label>'
         f'</div>'
         f'<div class="filter-status-row"><span data-filter-status aria-live="polite">Showing {len(modes[0]["rows"])} of {len(modes[0]["rows"])} ranked Pokémon in this format.</span>'
-        f'<button type="button" class="btn-reset" data-filter-reset>Reset filters</button></div>'
+        f'<div class="filter-actions"><button type="button" class="btn-share" data-filter-share>Copy Filter Link</button><button type="button" class="btn-reset" data-filter-reset>Reset filters</button></div></div>'
         f'<div class="table-scroll"><table class="data-table"><thead><tr>'
         f'<th>Tier</th><th>#</th><th>Pokémon</th><th>Type</th><th>Score</th>{role_heads}<th>Recommended Moveset</th><th>Key Checks</th>'
         f'</tr></thead><tbody data-pvp-body>{"".join(rows_html)}'
@@ -273,7 +352,7 @@ def render_pvp_tool(modes, include_roles=True):
     )
 
 
-def render_teams(team_list):
+def render_teams(team_list, default_league=None, data=None):
     cards = []
     for t in team_list:
         mems = "".join(
@@ -282,11 +361,13 @@ def render_teams(team_list):
             f'<span>{escape(m["moves"])}</span></div></li>'
             for m in t["members"]
         )
+        tb_href = _resolve_team_builder_href(t, default_league, data) if data else t.get("builder_href", f"{BASE}team-builder/")
         cards.append(
-            f'<article class="team-card"><h3>{escape(t["name"])}</h3>'
+            f'<div class="team-card"><h3>{escape(t["name"])}</h3>'
             f'<p class="team-meta">{escape(t["format"])} · Investment: {escape(t["budget"])}</p>'
             f'<ul class="team-members">{mems}</ul>'
-            f'<p>{escape(t["plan"])}</p></article>'
+            f'<p>{escape(t["plan"])}</p>'
+            f'<a class="team-cta-link" href="{escape(tb_href, quote=True)}">Open this exact team in Team Builder →</a></div>'
         )
     return f'<div class="team-grid">{"".join(cards)}</div>'
 
@@ -326,8 +407,8 @@ def build_home(data, similar):
         ("/pokemon-go/tier-list/", "/assets/pokemon-go/icons/p-384.webp", "Overall & Raid Tier List", f"All {n_types} PvE Raid types (eDPS/TDO) + PvP split", "raid"),
         ("/pokemon-go/great-league-tier-list/", "/assets/pokemon-go/icons/p-809.webp", "Great League Tier List", "1,500 CP Open, Mega Edition & Fighting Cup", "great"),
         ("/pokemon-go/ultra-league-tier-list/", "/assets/pokemon-go/icons/p-959.webp", "Ultra League Tier List", "2,500 CP Open & Mega Edition + XL filter", "ultra"),
-        ("/pokemon-go/#schedule", "/assets/pokemon-go/icons/p-484.webp", "Daydream GBL Schedule", f"{n_weeks}-week rotation & 4x Stardust dates", "schedule"),
-        ("/pokemon-go/#move-changes", "/assets/pokemon-go/icons/p-36.webp", "Dec 2026 Move Changes", "Buffs, nerfs & new move pool winners", "moves"),
+        ("/pokemon-go/team-builder/", "/assets/pokemon-go/icons/p-483.webp", "GBL Team Builder & Calculator", "Build 3-Pokémon teams, check 18-type weaknesses & share URLs", "builder"),
+        ("/pokemon-go/gbl-schedule-and-move-changes/", "/assets/pokemon-go/icons/p-36.webp", "GBL Schedule & Move Changes", f"{n_weeks}-week 4x Stardust rotation & Dec 2026 buff winners", "schedule"),
         (
             "/pokemon-go/games-like-pokemon-go/",
             "/assets/pokemon-go/similar/monster-hunter-now.webp",
@@ -447,6 +528,46 @@ def build_home(data, similar):
       <div class="pgo-tools-grid">{tasks_html}</div>
     </section>
 
+    <section id="featured-builds" class="section-block">
+      <h2>Featured Meta Build &amp; Raid Counter Guides</h2>
+      <p>Deep single-Pokémon loadouts covering PvP &amp; PvE moveset splits, Elite TM rules, Raid Boss counters, and one-click presets wired straight into the <a href="/pokemon-go/team-builder/">GBL Team Builder</a>.</p>
+      <div class="pgo-builds-grid">
+        <article class="pgo-build-card is-water">
+          <div class="pgo-build-head">
+            <img src="/assets/pokemon-go/icons/p-382.webp" width="48" height="48" alt="" loading="lazy">
+            <div><small>#1 Master Mega · #1 Water Raid</small><h3>Primal Kyogre Build</h3></div>
+          </div>
+          <p>Waterfall + Avalanche/Thunder for Mega Master PvP (99.5), Origin Pulse for #1 Water Raid DPS (28.96 eDPS), Primal boost rules &amp; Grass/Electric raid counters.</p>
+          <div class="pgo-build-links">
+            <a class="is-primary" href="/pokemon-go/primal-kyogre-build/">Full Build Guide →</a>
+            <a class="is-ghost" href="/pokemon-go/team-builder/?league=master-mega&amp;p1=kyogre_primal&amp;p2=zacian_crowned_sword&amp;p3=dialga_origin">Open Team</a>
+          </div>
+        </article>
+        <article class="pgo-build-card is-steel">
+          <div class="pgo-build-head">
+            <img src="/assets/pokemon-go/icons/p-888.webp" width="48" height="48" alt="" loading="lazy">
+            <div><small>#2 Open Master · #1 Steel Raid</small><h3>Crowned Sword Zacian Build</h3></div>
+          </div>
+          <p>Metal Claw + Behemoth Blade/Close Combat (97.1 Open ML, 32.95 Steel eDPS), 1,000 Energy form-change steps, +10% Raid ATK Adventure Effect &amp; Fire/Ground counters.</p>
+          <div class="pgo-build-links">
+            <a class="is-primary" href="/pokemon-go/crowned-sword-zacian-build/">Full Build Guide →</a>
+            <a class="is-ghost" href="/pokemon-go/team-builder/?league=master-open&amp;p1=palkia_origin&amp;p2=zacian_crowned_sword&amp;p3=ho_oh">Open Team</a>
+          </div>
+        </article>
+        <article class="pgo-build-card is-dragon">
+          <div class="pgo-build-head">
+            <img src="/assets/pokemon-go/icons/p-484.webp" width="48" height="48" alt="" loading="lazy">
+            <div><small>#1 Open Master · 100.0 Switch</small><h3>Origin Forme Palkia Build</h3></div>
+          </div>
+          <p>Dragon Breath + Aqua Tail/Spacial Rend (98.3 Open ML, #2 Mega Master), Spacial Rend Adventure Effect, Origin vs Altered stats &amp; Dragon/Fairy raid counters.</p>
+          <div class="pgo-build-links">
+            <a class="is-primary" href="/pokemon-go/origin-palkia-build/">Full Build Guide →</a>
+            <a class="is-ghost" href="/pokemon-go/team-builder/?league=master-open&amp;p1=palkia_origin&amp;p2=zacian_crowned_sword&amp;p3=ho_oh">Open Team</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="meta-snapshot" class="section-block">
       <h2>Current Meta Snapshot (Daydream Destinations)</h2>
       <p>Top 5 community-reported rankings across all four major formats as of December 30, 2026. Great, Ultra, and Master League: Mega Editions are live December 29–January 5 with 4× Stardust win rewards, followed by Great League: Mega Edition and Fighting Cup on January 5–12.</p>
@@ -498,6 +619,7 @@ def build_home(data, similar):
     <section id="latest-updates" class="section-block">
       <h2>Latest Updates</h2>
       <ul class="updates-list">
+        <li><time datetime="2026-12-30">30 Dec 2026</time>Launched the interactive <a href="/pokemon-go/team-builder/">GBL Team Builder &amp; 18-Type Weakness Calculator</a> (zero-storage shareable URL presets), dedicated <a href="/pokemon-go/gbl-schedule-and-move-changes/">Daydream Destinations GBL Schedule &amp; Move Changes</a> tracker, and three deep build &amp; counter pages for <a href="/pokemon-go/primal-kyogre-build/">Primal Kyogre</a>, <a href="/pokemon-go/crowned-sword-zacian-build/">Crowned Sword Zacian</a>, and <a href="/pokemon-go/origin-palkia-build/">Origin Forme Palkia</a>.</li>
         <li><time datetime="2026-12-30">30 Dec 2026</time>Synced <a href="/pokemon-go/great-league-tier-list/">Fighting Cup: Great League Edition</a> (Jan 5–12, 1,500 CP Fighting-only with Flying/Psychic/Ghost &amp; Mega banned) to PvPoke commit 6dff1dbd (29 Dec 2026)—Shadow Machamp (#1), Throh (#2), and Hakamo-o (#3) lead the cup—and advanced the active GBL schedule to the Dec 29–Jan 5 All-Mega 4× Stardust week. Open/Mega/Ultra/Master rankings and Dec move balance are unchanged.</li>
         <li><time datetime="2026-12-25">25 Dec 2026</time>Synced <a href="/pokemon-go/great-league-tier-list/">Holiday Cup: Great League Edition</a> to PvPoke commit 2b9adddd (24 Dec 2026) after temporary Holiday Cup bans on Morpeko, Mimikyu, Cramorant, and Minior—Annihilape (#1), Shadow Sableye (#2), and Lopunny (#3) now lead the cup, with an updated Holiday Cup team. Open/Mega/Ultra/Master rankings and Dec move balance are unchanged.</li>
         <li><time datetime="2026-12-23">23 Dec 2026</time>Synced <a href="/pokemon-go/master-league-tier-list/?mode=mega">Master</a>, <a href="/pokemon-go/great-league-tier-list/">Great</a> &amp; <a href="/pokemon-go/ultra-league-tier-list/">Ultra Mega Edition</a> rankings to PvPoke commit 0af1aa78 (Mega Metagross #12 ML Mega, Mega Mewtwo X #14, Florges #5 UL Mega) and switched the active Dec 22–29 GBL rotation.</li>
@@ -510,7 +632,7 @@ def build_home(data, similar):
 
     <section id="schedule" class="section-block">
       <h2>GO Battle League: Daydream Destinations Schedule ({n_weeks} Weeks)</h2>
-      <p>All weekly rotations switch on Tuesdays at 1:00 p.m. PST (GMT −8). Thursdays feature GO Battle Thursday with up to 10 daily sets (50 battles) and up to 4× win Stardust outside Pokémon GO Tour: Global week. Full official rules are published in the {ext(meta["official_announcement"], "Daydream Destinations GBL announcement")}.</p>
+      <p>All weekly rotations switch on Tuesdays at 1:00 p.m. PST (GMT −8). Thursdays feature GO Battle Thursday with up to 10 daily sets (50 battles) and up to 4× win Stardust outside Pokémon GO Tour: Global week. Filter 4× Stardust and Mega weeks interactively in our dedicated <a href="/pokemon-go/gbl-schedule-and-move-changes/">GBL Schedule &amp; Move Changes guide</a>, or view official rules in the {ext(meta["official_announcement"], "Daydream Destinations GBL announcement")}.</p>
       <div class="table-scroll"><table class="data-table">
         <thead><tr><th>Week (1:00 p.m. PST)</th><th>Active Leagues &amp; Cups</th><th>Win Reward Bonus</th></tr></thead>
         <tbody>{"".join(sched_rows)}</tbody>
@@ -611,6 +733,14 @@ def build_master_league(data):
   <p class="meta-strip"><strong>Daydream Destinations · Community-Reported Rankings</strong> · Ranked for GO Battle League Open Master ({len(open_rows)} Pokémon), Mega Edition ({len(mega_rows)} Pokémon), and Master Premier ({len(prem_rows)} Pokémon) using PvPoke open-source simulations (verified 29 Dec 2026). Click any Pokémon chip below to jump straight to its full moveset and checks.</p>
 
   {render_pvp_tier_grid(open_rows, "open")}
+  {render_action_strip([
+      {"label": "Open Team Builder (Mega ML)", "href": "/pokemon-go/team-builder/?league=master-mega&p1=kyogre_primal&p2=zacian_crowned_sword&p3=dialga_origin"},
+      {"label": "Primal Kyogre #1 Build", "href": "/pokemon-go/primal-kyogre-build/"},
+      {"label": "Origin Palkia #1 Build", "href": "/pokemon-go/origin-palkia-build/"},
+      {"label": "Crowned Sword Zacian Build", "href": "/pokemon-go/crowned-sword-zacian-build/"},
+      {"label": "4× Stardust GBL Schedule", "href": "/pokemon-go/gbl-schedule-and-move-changes/?filter=4x"},
+      {"label": "PvE Raid Tier List", "href": "/pokemon-go/tier-list/?type=Dragon"},
+  ], "Next Master League tools")}
 
   <nav class="toc" aria-label="On this page">
     <a href="#rankings">Full Interactive Rankings</a>
@@ -637,7 +767,7 @@ def build_master_league(data):
   <section id="teams" class="section-block">
     <h2>Recommended Master League Teams (Daydream Destinations)</h2>
     <p>Each lineup balances a high-pressure lead, a neutral safe swap, and a shields-down closer. In Mega Edition, keep strictly one Mega or Primal Pokémon per party.</p>
-    {render_teams(ml["teams"])}
+    {render_teams(ml["teams"], "master-open", data)}
     {frame_html}
   </section>
 
@@ -653,7 +783,7 @@ def build_master_league(data):
   </section>
 
   {faq_section(faqs)}
-  <section class="related-guides"></section>
+  <article class="related-guides" aria-label="Related guides"></article>
 </main>'''
 
     html = shell(
@@ -721,13 +851,15 @@ def build_overall_tier_list(data):
     all_pve_rows = []
     for tname in ALL_TYPES:
         for r in pve_by_type[tname]:
+            b_href = ENTITY_NAME_LINKS.get(r["name"].lower())
+            b_link = f'<a class="inline-build-link" href="{b_href}">Build →</a>' if b_href else ""
             all_pve_rows.append(
                 f'<tr data-type="{escape(tname)}" data-rank="{r["rank"]}" data-edps="{r["edps"]}" '
                 f'data-tdo="{r["tdo"]}" data-mega="{1 if r["mega"] else 0}" data-shadow="{1 if r["shadow"] else 0}"'
                 f'{" hidden" if tname != "Dragon" else ""}>'
                 f'<td><span class="tier-pill {tier_pill_cls(r["tier"])}">{escape(r["tier"])}</span></td>'
                 f'<td>{escape(tname)} #{r["rank"]}</td>'
-                f'<td><span class="pkm-cell">{icon_img(r["icon"], 28, "pkm-icon-sm")}<span>{escape(r["name"])}{tags_html(r)}</span></span></td>'
+                f'<td><span class="pkm-cell">{icon_img(r["icon"], 28, "pkm-icon-sm")}<span>{escape(r["name"])}{tags_html(r)}{b_link}</span></span></td>'
                 f'<td>{escape(r["fast"])}</td>'
                 f'<td>{escape(r["charged"])}</td>'
                 f'<td><strong>{r["edps"]:.2f}</strong></td>'
@@ -736,11 +868,15 @@ def build_overall_tier_list(data):
             )
 
     # Overall Top 30 Raid table
+    def _ov_build_link(name):
+        h = ENTITY_NAME_LINKS.get(name.lower())
+        return f'<a class="inline-build-link" href="{h}">Build →</a>' if h else ""
+
     overall_rows_html = "".join(
         f'<tr id="overall-{escape(r["speciesId"])}">'
         f'<td><span class="tier-pill {tier_pill_cls(r["tier"])}">{escape(r["tier"])}</span></td>'
         f'<td>#{r["rank"]}</td>'
-        f'<td><span class="pkm-cell">{icon_img(r["icon"], 28, "pkm-icon-sm")}<span>{escape(r["name"])}{tags_html(r)}</span></span></td>'
+        f'<td><span class="pkm-cell">{icon_img(r["icon"], 28, "pkm-icon-sm")}<span>{escape(r["name"])}{tags_html(r)}{_ov_build_link(r["name"])}</span></span></td>'
         f'<td><strong>{r["score"]:,}</strong></td>'
         f'<td>{r["num1_counters"]}</td>'
         f'<td>{escape(r["top10_pct"])}</td></tr>'
@@ -789,6 +925,14 @@ def build_overall_tier_list(data):
   <p class="meta-strip"><strong>Daydream Destinations · Community-Reported Rankings</strong> · PvE Raid rankings cover top {len(pve_overall)} overall attackers and all {n_types} elemental types ({n_type_entries} entries, Pokémon GO Hub eDPS/TDO snapshot 19 Dec 2026). PvP links use PvPoke simulations (23 Dec 2026).</p>
 
   {tier_grid_html}
+  {render_action_strip([
+      {"label": "Non-Mega Budget Raid Filter", "href": "/pokemon-go/tier-list/?type=ALL&filter=budget#by-type"},
+      {"label": "Primal Kyogre (#1 Water)", "href": "/pokemon-go/primal-kyogre-build/"},
+      {"label": "Crowned Sword Zacian (#1 Steel)", "href": "/pokemon-go/crowned-sword-zacian-build/"},
+      {"label": "Origin Palkia Build", "href": "/pokemon-go/origin-palkia-build/"},
+      {"label": "GBL Team Builder", "href": "/pokemon-go/team-builder/"},
+      {"label": "Master League PvP", "href": "/pokemon-go/master-league-tier-list/"},
+  ], "Jump to top builds & filters")}
 
   <nav class="toc" aria-label="On this page">
     <a href="#best-per-type">Best #1 Attacker per Type</a>
@@ -826,7 +970,7 @@ def build_overall_tier_list(data):
         </select></label>
       </div>
       <div class="filter-status-row"><span data-pve-status aria-live="polite">Showing 10 raid attackers (Dragon-type).</span>
-        <button type="button" class="btn-reset" data-pve-reset>Show all {n_type_entries}</button></div>
+        <div class="filter-actions"><button type="button" class="btn-share" data-pve-share>Copy Filter Link</button><button type="button" class="btn-reset" data-pve-reset>Show all {n_type_entries}</button></div></div>
       <div class="table-scroll"><table class="data-table">
         <thead><tr><th>Tier</th><th>Type Rank</th><th>Pokémon</th><th>Fast Attack</th><th>Charged Attack</th><th>eDPS</th><th>DPS</th><th>TDO</th></tr></thead>
         <tbody data-pve-body>{"".join(all_pve_rows)}
@@ -855,7 +999,7 @@ def build_overall_tier_list(data):
   </section>
 
   {faq_section(faqs)}
-  <section class="related-guides"></section>
+  <article class="related-guides" aria-label="Related guides"></article>
 </main>'''
 
     html = shell(
@@ -924,6 +1068,13 @@ def build_great_league(data):
   <p class="meta-strip"><strong>Daydream Destinations · Community-Reported Rankings</strong> · Covers Open Great League ({len(open_rows)} Pokémon), active Great League: Mega Edition ({len(mega_rows)} Pokémon), and upcoming Fighting Cup ({len(fight_rows)} Pokémon, Fighting-only with Flying/Psychic/Ghost &amp; Mega banned) from PvPoke simulations (commit 6dff1dbd, 29 Dec 2026). Entries marked with * reflect PvPoke combat-form modeling.</p>
 
   {render_pvp_tier_grid(open_rows, "open")}
+  {render_action_strip([
+      {"label": "Fighting Cup (Jan 5–12) Filter", "href": "/pokemon-go/great-league-tier-list/?mode=fighting#rankings"},
+      {"label": "No-XL Budget Great League", "href": "/pokemon-go/great-league-tier-list/?mode=open&filter=no-xl#rankings"},
+      {"label": "Build Fighting Cup Team", "href": "/pokemon-go/team-builder/?preset=gl-fighting"},
+      {"label": "Build Mega Sableye Team", "href": "/pokemon-go/team-builder/?preset=gl-mega-sableye"},
+      {"label": "GBL Schedule & Move Buffs", "href": "/pokemon-go/gbl-schedule-and-move-changes/"},
+  ], "Next Great League tools")}
 
   <nav class="toc" aria-label="On this page">
     <a href="#rankings">Full Interactive Rankings</a>
@@ -950,7 +1101,7 @@ def build_great_league(data):
   <section id="teams" class="section-block">
     <h2>Recommended Great League Teams</h2>
     <p>Choose the Open balanced core for standard sets, the Mega Sableye lineup during Mega Edition weeks (live Dec 29–Jan 12), or the Fighting Cup trio ready for January 5–12.</p>
-    {render_teams(gl["teams"])}
+    {render_teams(gl["teams"], "great-open", data)}
   </section>
 
   <section id="meta-shifts" class="section-block prose">
@@ -965,7 +1116,7 @@ def build_great_league(data):
   </section>
 
   {faq_section(faqs)}
-  <section class="related-guides"></section>
+  <article class="related-guides" aria-label="Related guides"></article>
 </main>'''
 
     html = shell(
@@ -1032,6 +1183,13 @@ def build_ultra_league(data):
   <p class="meta-strip"><strong>Daydream Destinations · Community-Reported Rankings</strong> · Covers Open Ultra League ({len(open_rows)} Pokémon) and active Ultra League: Mega Edition ({len(mega_rows)} Pokémon) using PvPoke simulations (verified 29 Dec 2026). Use the Roster filter below to hide XL Candy builds.</p>
 
   {render_pvp_tier_grid(open_rows, "open")}
+  {render_action_strip([
+      {"label": "Ultra Mega Edition Filter", "href": "/pokemon-go/ultra-league-tier-list/?mode=mega#rankings"},
+      {"label": "No-XL Budget Ultra Filter", "href": "/pokemon-go/ultra-league-tier-list/?mode=open&filter=no-xl#rankings"},
+      {"label": "Build Tinkaton Ultra Team", "href": "/pokemon-go/team-builder/?preset=ul-tinkaton"},
+      {"label": "Build No-XL Budget Team", "href": "/pokemon-go/team-builder/?preset=ul-budget"},
+      {"label": "4× Stardust GBL Schedule", "href": "/pokemon-go/gbl-schedule-and-move-changes/?filter=4x"},
+  ], "Next Ultra League tools")}
 
   <nav class="toc" aria-label="On this page">
     <a href="#rankings">Full Interactive Rankings</a>
@@ -1058,7 +1216,7 @@ def build_ultra_league(data):
   <section id="teams" class="section-block">
     <h2>Recommended Ultra League Teams</h2>
     <p>Pair Tinkaton with Water and Fire-coverage teammates to stop Ground and Steel answers, or run the No-XL budget trio built around Florges, Alolan Muk, and Empoleon.</p>
-    {render_teams(ul["teams"])}
+    {render_teams(ul["teams"], "ultra-open", data)}
   </section>
 
   <section id="xl-guide" class="section-block prose">
@@ -1072,7 +1230,7 @@ def build_ultra_league(data):
   </section>
 
   {faq_section(faqs)}
-  <section class="related-guides"></section>
+  <article class="related-guides" aria-label="Related guides"></article>
 </main>'''
 
     html = shell(
@@ -1369,6 +1527,603 @@ def build_similar_games(similar):
     return html, [q for q, _ in faqs]
 
 
+def build_entity_guide(b, data):
+    slots_html = "".join(
+        f'<div class="loadout-slot">{icon_img(s["icon"], 38, "pkm-icon")}'
+        f'<div><div class="slot-k">{escape(s["k"])}</div>'
+        f'<div class="slot-v">{escape(s["v"])}</div>'
+        f'<div class="slot-n">{escape(s["n"])}</div></div></div>'
+        for s in b["loadout_slots"]
+    )
+    forms_html = "".join(
+        f'<tr><td><strong>{escape(f["form"])}</strong></td><td>{escape(f["typing"])}</td>'
+        f'<td>{escape(f["stats"])}</td><td>{escape(f["pvp_rank"])}</td>'
+        f'<td>{escape(f["pve_rank"])}</td><td>{escape(f["note"])}</td></tr>'
+        for f in b["forms_compare"]
+    )
+    moves_html = "".join(
+        f'<tr><td><strong>{escape(m["mode"])}</strong></td><td>{escape(m["fast"])}</td>'
+        f'<td><strong>{escape(m["charged"])}</strong></td><td>{escape(m["elite_tm"])}</td>'
+        f'<td>{escape(m["why"])}</td></tr>'
+        for m in b["moveset_rows"]
+    )
+
+    open_names = {r["name"].lower() for r in data["master_league"]["open"]}
+    mega_names = {r["name"].lower() for r in data["master_league"]["mega"]}
+
+    def _pvp_query_link(name):
+        clean = re.sub(r"\s*\([^)]*\)", "", name).strip()
+        low = name.lower()
+        prefer = "mega" if b["speciesId"] == "kyogre_primal" else "open"
+        if prefer == "mega":
+            mode = "mega" if low in mega_names else ("open" if low in open_names else "mega")
+        else:
+            mode = "open" if low in open_names else ("mega" if low in mega_names else "open")
+        return f'<a href="{BASE}master-league-tier-list/?mode={mode}&amp;q={escape(clean, quote=True)}#rankings">{escape(name)}</a>'
+
+    wins_html = "".join(_pvp_query_link(n) for n in b["matchups"]["beats"])
+    checks_html = "".join(_pvp_query_link(n) for n in b["matchups"]["checks"])
+
+    # Pull live Raid Boss counters from data/pokemon-go-data.json by weakness types
+    counter_rows = []
+    for ctype in b["raid_counter_types"]:
+        for r in data["pve"]["by_type"].get(ctype, [])[:5]:
+            b_href = ENTITY_NAME_LINKS.get(r["name"].lower())
+            b_link = f'<a class="inline-build-link" href="{b_href}">Build →</a>' if b_href else ""
+            counter_rows.append(
+                f'<tr><td><a href="{BASE}tier-list/?type={escape(ctype)}#by-type"><strong>{escape(ctype)} #{r["rank"]}</strong></a></td>'
+                f'<td><span class="pkm-cell">{icon_img(r["icon"], 28, "pkm-icon-sm")}<span>{escape(r["name"])}{tags_html(r)}{b_link}</span></span></td>'
+                f'<td>{escape(r["fast"])} / {escape(r["charged"])}</td>'
+                f'<td><strong>{r["edps"]:.2f}</strong></td>'
+                f'<td>{r["tdo"]:.2f}</td></tr>'
+            )
+
+    alt_html = "".join(
+        f'<tr><td><strong>{escape(a["missing"])}</strong></td><td>{escape(a["swap"])}</td><td>{escape(a["tradeoff"])}</td></tr>'
+        for a in b["alternatives"]
+    )
+    mistakes_html = "".join(f'<li>{escape(m)}</li>' for m in b["mistakes"])
+    frame_html = fig(b["frame"], b["frame_alt"])
+    faqs = [(q, a) for q, a in b["faqs"]]
+
+    main_html = f'''<main class="wrap" id="main">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <header class="article-head">
+    <p class="eyebrow">{escape(b["eyebrow"])}</p>
+    <h1>{escape(b["h1"])}</h1>
+    <p class="byline">Megabonk.org · Updated 30 Dec 2026 · Daydream Destinations Season</p>
+    <p class="lead">{b["lead"]}</p>
+  </header>
+
+  <p class="meta-strip"><strong>{escape(b["meta_strip"])}</strong></p>
+
+  <section class="loadout loadout-card" aria-label="{escape(b["loadout_title"], quote=True)}">
+    <div class="loadout-head">
+      <span class="loadout-title">{escape(b["loadout_title"])}</span>
+      <span class="loadout-pill">{escape(b["loadout_pill"])}</span>
+    </div>
+    <div class="loadout-grid">{slots_html}</div>
+    <p class="loadout-summary">{escape(b["loadout_summary"])}</p>
+    <a class="loadout-cta" href="{escape(b["builder_preset_href"], quote=True)}">{escape(b["builder_preset_label"])}</a>
+    {render_action_strip(b["action_strip"], "Next build actions")}
+  </section>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#forms">Form &amp; Stat Comparison</a>
+    <a href="#movesets">Best PvP &amp; PvE Movesets</a>
+    <a href="#matchups">PvP Matchups &amp; Checks</a>
+    <a href="#raid-counters">Raid Boss Weaknesses &amp; Counters</a>
+    <a href="#teams">Recommended 3-Pokémon Teams</a>
+    <a href="#alternatives">Alternatives &amp; Mistakes</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <section id="forms" class="section-block">
+    <h2>Form &amp; Base Stat Comparison</h2>
+    <p>Compare base stats, typing, and Daydream Destinations rankings before spending Elite TMs, Raid Passes, or Candy XL.</p>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th>Form</th><th>Typing</th><th>Base Stats</th><th>PvP Standing</th><th>PvE Raid Role</th><th>Key Requirement</th></tr></thead>
+      <tbody>{forms_html}</tbody>
+    </table></div>
+  </section>
+
+  <section id="movesets" class="section-block">
+    <h2>Best Movesets for PvP &amp; PvE Raids</h2>
+    <p>Select your moveset based on whether you are pushing GO Battle League Master League or optimizing short-man PvE raid DPS.</p>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th>Format / Role</th><th>Fast Attack</th><th>Charged Attack</th><th>TM / Unlock Cost</th><th>Why It Wins</th></tr></thead>
+      <tbody>{moves_html}</tbody>
+    </table></div>
+    {frame_html}
+  </section>
+
+  <section id="matchups" class="section-block">
+    <h2>Master League Key Wins &amp; Checks</h2>
+    <p>Click any matchup chip below to inspect that Pokémon's exact Master League moveset and Lead/Switch/Closer scores.</p>
+    <div class="matchup-grid">
+      <div class="matchup-box is-wins">
+        <h3>Key Meta Wins</h3>
+        <div class="matchup-tags">{wins_html}</div>
+      </div>
+      <div class="matchup-box is-checks">
+        <h3>Top Checks &amp; Counters</h3>
+        <div class="matchup-tags">{checks_html}</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="raid-counters" class="section-block">
+    <h2>Raid Boss Weaknesses &amp; Top Counters ({escape(" / ".join(b["raid_weaknesses"]))})</h2>
+    <p>{escape(b["raid_counter_note"])}</p>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th>Type Rank</th><th>Counter Pokémon</th><th>Optimal Moveset</th><th>eDPS</th><th>TDO</th></tr></thead>
+      <tbody>{"".join(counter_rows)}</tbody>
+    </table></div>
+  </section>
+
+  <section id="teams" class="section-block">
+    <h2>Recommended 3-Pokémon Teams</h2>
+    <p>Open any team below directly in the <a href="{BASE}team-builder/">GBL Team Builder</a> to test all 18 defensive type matchups and swap teammates with shareable URL links.</p>
+    {render_teams(b["teams"], "master-open", data)}
+  </section>
+
+  <section id="alternatives" class="section-block">
+    <h2>Budget Alternatives &amp; Common Mistakes</h2>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th>Missing Resource / Situation</th><th>Best Replacement</th><th>Trade-Off</th></tr></thead>
+      <tbody>{alt_html}</tbody>
+    </table></div>
+    <div class="prose" style="margin-top:16px;">
+      <h3>Common Mistakes to Avoid</h3>
+      <ul>{mistakes_html}</ul>
+    </div>
+  </section>
+
+  {faq_section(faqs)}
+  <article class="related-guides" aria-label="Related guides"></article>
+</main>'''
+
+    html = shell(
+        f'{BASE}{b["slug"]}/',
+        b["title"],
+        b["meta_desc"],
+        main_html,
+        b["frame"],
+        fmt="build",
+        tools=True,
+    )
+    return html, [q for q, _ in faqs]
+
+
+def build_team_builder(data):
+    league_defs = [
+        ("master-mega", "Master: Mega Edition", True, f"{BASE}master-league-tier-list/?mode=mega", data["master_league"]["mega"], ["kyogre_primal", "dialga_origin", "zacian_crowned_sword"]),
+        ("master-open", "Open Master League", False, f"{BASE}master-league-tier-list/?mode=open", data["master_league"]["open"], ["palkia_origin", "ho_oh", "zacian_crowned_sword"]),
+        ("master-premier", "Master Premier", False, f"{BASE}master-league-tier-list/?mode=premier", data["master_league"]["premier"], ["metagross", "florges", "primarina"]),
+        ("great-open", "Open Great League", False, f"{BASE}great-league-tier-list/?mode=open", data["great_league"]["open"], ["melmetal", "cramorant", "quagsire"]),
+        ("great-mega", "Great: Mega Edition", True, f"{BASE}great-league-tier-list/?mode=mega", data["great_league"]["mega"], ["sableye_mega", "clefable", "quagsire_shadow"]),
+        ("great-fighting", "Fighting Cup (Jan 5–12)", False, f"{BASE}great-league-tier-list/?mode=fighting", data["great_league"]["fighting"], ["machamp_shadow", "decidueye_hisuian", "pawmot"]),
+        ("ultra-open", "Open Ultra League", False, f"{BASE}ultra-league-tier-list/?mode=open", data["ultra_league"]["open"], ["tinkaton", "feraligatr_shadow", "clefable"]),
+        ("ultra-mega", "Ultra: Mega Edition", True, f"{BASE}ultra-league-tier-list/?mode=mega", data["ultra_league"]["mega"], ["tinkaton", "clefable", "muk_alolan"]),
+    ]
+
+    leagues_payload = {}
+    for key, label, allow_mega, turl, rows, defaults in league_defs:
+        compact = [
+            {
+                "speciesId": r["speciesId"],
+                "dex": r["dex"],
+                "name": r["name"],
+                "rank": r["rank"],
+                "icon": r["icon"],
+                "types": r["types"],
+                "score": r["score"],
+                "lead": r.get("lead"),
+                "switch": r.get("switch"),
+                "closer": r.get("closer"),
+                "moves": r["moves"],
+                "mega": bool(r.get("mega")),
+                "shadow": bool(r.get("shadow")),
+                "xl": bool(r.get("xl")),
+            }
+            for r in rows
+        ]
+        # Verify defaults exist in rows
+        valid_ids = {r["speciesId"] for r in compact}
+        clean_defs = [d for d in defaults if d in valid_ids]
+        while len(clean_defs) < 3 and len(compact) > len(clean_defs):
+            cand = compact[len(clean_defs)]["speciesId"]
+            if cand not in clean_defs:
+                clean_defs.append(cand)
+        leagues_payload[key] = {
+            "label": label,
+            "allow_mega": allow_mega,
+            "tier_url": turl,
+            "default_picks": clean_defs[:3],
+            "rows": compact,
+        }
+
+    presets = {
+        "ml-mega-kyogre": {"label": "Primal Kyogre Mega ML", "league": "master-mega", "picks": leagues_payload["master-mega"]["default_picks"]},
+        "ml-open-palkia": {"label": "Origin Palkia + Zacian", "league": "master-open", "picks": leagues_payload["master-open"]["default_picks"]},
+        "ml-premier": {"label": "Master Premier Budget", "league": "master-premier", "picks": leagues_payload["master-premier"]["default_picks"]},
+        "gl-fighting": {"label": "Fighting Cup (Jan 5–12)", "league": "great-fighting", "picks": leagues_payload["great-fighting"]["default_picks"]},
+        "gl-mega-sableye": {"label": "Mega Sableye + Clefable", "league": "great-mega", "picks": leagues_payload["great-mega"]["default_picks"]},
+        "ul-tinkaton": {"label": "Ultra Tinkaton Core", "league": "ultra-open", "picks": leagues_payload["ultra-open"]["default_picks"]},
+        "ul-mega": {"label": "Ultra Mega Core", "league": "ultra-mega", "picks": leagues_payload["ultra-mega"]["default_picks"]},
+        "ul-budget": {"label": "Ultra No-XL Budget", "league": "ultra-open", "picks": [sid for sid in ["florges", "muk_alolan", "empoleon"] if any(r["speciesId"] == sid for r in leagues_payload["ultra-open"]["rows"])] or leagues_payload["ultra-open"]["default_picks"]},
+    }
+
+    payload_json = safe_json_ld({"leagues": leagues_payload, "presets": presets})
+
+    tabs_html = "".join(
+        f'<button type="button" class="mode-tab{" is-active" if key == "master-mega" else ""}" '
+        f'data-tb-league="{escape(key)}" aria-pressed="{"true" if key == "master-mega" else "false"}">{escape(label)}</button>'
+        for key, label, _am, _tu, _rw, _df in league_defs
+    )
+    preset_btns_html = "".join(
+        f'<button type="button" class="tb-preset-btn{" is-active" if pk == "ml-mega-kyogre" else ""}" '
+        f'data-tb-preset="{escape(pk)}">{escape(pv["label"])}</button>'
+        for pk, pv in presets.items()
+    )
+
+    # Server-rendered initial option list for default league (master-mega) so no-JS & first paint are rich
+    def_rows = leagues_payload["master-mega"]["rows"]
+    def_picks = leagues_payload["master-mega"]["default_picks"]
+    slot_labels = ["Slot 1 · Lead", "Slot 2 · Safe Switch", "Slot 3 · Closer"]
+    slots_html = []
+    for idx in range(3):
+        opts = "".join(
+            f'<option value="{escape(r["speciesId"])}"{" selected" if r["speciesId"] == def_picks[idx] else ""}>'
+            f'#{r["rank"]} {escape(r["name"])} ({r["score"]:.1f})</option>'
+            for r in def_rows
+        )
+        cur = next((r for r in def_rows if r["speciesId"] == def_picks[idx]), def_rows[idx])
+        slots_html.append(
+            f'<div class="tb-slot">'
+            f'<label>{slot_labels[idx]}<select data-tb-slot="{idx}">{opts}</select></label>'
+            f'<div data-tb-card="{idx}">'
+            f'<div class="tb-card-head">{icon_img(cur["icon"], 44, "pkm-icon")}<div><strong>#{cur["rank"]} {escape(cur["name"])}</strong>'
+            f'<small>{escape(" / ".join(cur["types"]))}</small></div></div>'
+            f'<div class="tb-moves">{escape(" · ".join(cur["moves"]))}</div>'
+            f'</div></div>'
+        )
+
+    gbl_banner = fig(
+        "/assets/pokemon-go/promo/gbl-daydream-800.webp",
+        "Pokémon GO Battle League Daydream Destinations featuring Great League, Ultra League, and Master League",
+    )
+
+    faqs = [
+        (
+            "How does the Pokémon GO GBL Team Builder check type weaknesses?",
+            "It evaluates all 18 attacking types against your three selected Pokémon using Pokémon GO's exact multipliers (1.6× super effective, 2.56× double weakness, 0.625× resistance, 0.390625× double resistance) and flags any unresisted shared weaknesses as Core Breakers.",
+        ),
+        (
+            "How do I share my custom Pokémon GO battle team link?",
+            "Pick your league and three Pokémon, then click Copy Share Link. Your exact league and three species IDs are encoded directly into the URL query string (?league=...&p1=...&p2=...&p3=...) with zero cookies or account login required.",
+        ),
+        (
+            "How many Mega or Primal Pokémon can I put on one GBL Mega Edition team?",
+            "Only one Mega-Evolved or Primal Pokémon is allowed per three-Pokémon party in Great, Ultra, or Master League: Mega Edition. The Team Builder automatically flags an illegal party if you select two or more Megas.",
+        ),
+        (
+            "Should I build an ABC or ABB team for Daydream Destinations?",
+            "ABC teams cover each member's weaknesses across three distinct typings (such as Primal Kyogre + Origin Dialga + Crowned Sword Zacian). ABB teams run two backline Pokémon sharing a weakness behind a lead that hard-counters that threat—like Mega Gyarados + Origin Palkia + Metagross.",
+        ),
+    ]
+
+    main_html = f'''<main class="wrap" id="main">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <header class="article-head">
+    <p class="eyebrow">Interactive GBL Tool · Zero-Storage Shareable URLs</p>
+    <h1>Pokémon GO GBL Team Builder &amp; Weakness Calculator</h1>
+    <p class="byline">Megabonk.org · Updated 30 Dec 2026 · Daydream Destinations Season</p>
+    <p class="lead">Build and stress-test 3-Pokémon parties across <strong>8 core Daydream Destinations GBL formats</strong> (Open &amp; Mega Master, Master Premier, Open/Mega Great, Fighting Cup, and Open/Mega Ultra). Check <strong>18-type defensive coverage</strong>, Species Clause &amp; Mega legality, XL cost, and copy a direct shareable URL.</p>
+  </header>
+
+  <section id="builder" class="section-block" style="margin-top:12px;">
+    <h2>Interactive 3-Pokémon Team &amp; Coverage Calculator</h2>
+    <div class="tool-panel" data-team-builder>
+      <div class="mode-tabs" role="group" aria-label="Select GBL format">{tabs_html}</div>
+      <div class="tb-preset-bar" aria-label="Quick meta presets">
+        <span class="action-strip-label">Presets:</span>
+        {preset_btns_html}
+      </div>
+      <div class="filter-status-row">
+        <span data-tb-warnings aria-live="polite">Checking all 18 attacking types against your 3-Pokémon party.</span>
+        <div class="filter-actions">
+          <button type="button" class="btn-share" data-tb-share>Copy Share Link</button>
+          <button type="button" class="btn-reset" data-tb-reset>Reset to #1 Mega ML</button>
+        </div>
+      </div>
+      <div class="tb-slots filter-bar">{"".join(slots_html)}</div>
+      <div class="tb-summary-bar" data-tb-summary></div>
+      <h3 style="margin:10px 0 6px;">18-Type Defensive Coverage Matrix</h3>
+      <p class="sim-note" style="margin:0 0 10px;">Red cells mark <strong>Core Breakers</strong> (2+ Pokémon weak with 0 resistances). Green cells mark fully resisted attacking types.</p>
+      <div class="tb-matrix-grid" data-tb-matrix></div>
+      <script id="pgo-builder-data" type="application/json">{payload_json}</script>
+    </div>
+  </section>
+
+  {render_action_strip([
+      {"label": "Master League Rankings", "href": "/pokemon-go/master-league-tier-list/"},
+      {"label": "Great League & Fighting Cup", "href": "/pokemon-go/great-league-tier-list/?mode=fighting"},
+      {"label": "Ultra League Rankings", "href": "/pokemon-go/ultra-league-tier-list/"},
+      {"label": "Primal Kyogre Build", "href": "/pokemon-go/primal-kyogre-build/"},
+      {"label": "Crowned Sword Zacian Build", "href": "/pokemon-go/crowned-sword-zacian-build/"},
+      {"label": "13-Week GBL Schedule", "href": "/pokemon-go/gbl-schedule-and-move-changes/"},
+  ], "Jump from Team Builder")}
+
+  <section id="team-structures" class="section-block">
+    <h2>How to Structure Winning GBL Teams (ABC vs. ABB)</h2>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th>Structure</th><th>How It Works</th><th>Daydream Destinations Example</th><th>Best Preset</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ABC Balanced Core</strong></td><td>Three distinct typings where every teammate covers the others' primary weaknesses.</td><td>Primal Kyogre (Water) + Origin Dialga (Steel/Dragon) + Crowned Sword Zacian (Fairy/Steel)</td><td><a href="{BASE}team-builder/?preset=ml-mega-kyogre">Load Mega ML Core →</a></td></tr>
+        <tr><td><strong>ABB Bait &amp; Sweep</strong></td><td>Pair two similar backline threats behind a lead that crushes their shared counter; swap early to lure the counter out.</td><td>Mega Gyarados + Origin Palkia + Primarina (double Water/Dragon pressure into Fairy closer)</td><td><a href="{BASE}team-builder/?league=master-mega&amp;p1=gyarados_mega&amp;p2=palkia_origin&amp;p3=primarina">Load ABB Core →</a></td></tr>
+        <tr><td><strong>Specialty Cup Core</strong></td><td>Prioritize secondary typings that resist the cup's dominant fast moves (such as Aerial Ace &amp; Wild Charge in Fighting Cup).</td><td>Shadow Machamp + Hisuian Decidueye + Pawmot (Jan 5–12 Fighting Cup)</td><td><a href="{BASE}team-builder/?preset=gl-fighting">Load Fighting Cup →</a></td></tr>
+      </tbody>
+    </table></div>
+    {gbl_banner}
+  </section>
+
+  {faq_section(faqs)}
+  <article class="related-guides" aria-label="Related guides"></article>
+</main>'''
+
+    html = shell(
+        BASE + "team-builder/",
+        "Pokémon GO GBL Team Builder & Weakness Calculator (2026)",
+        "Free Pokémon GO Battle League Team Builder for Daydream Destinations: test Master, Great, Ultra, Mega Edition & Fighting Cup lineups, 18-type weakness coverage & shareable URLs.",
+        main_html,
+        "/assets/pokemon-go/promo/gbl-daydream-800.webp",
+        fmt="database",
+        tools=True,
+    )
+    return html, [q for q, _ in faqs]
+
+
+def build_schedule_and_moves(data):
+    meta = data["meta"]
+    sched = data["schedule"]
+    moves = data["move_changes"]
+    n_weeks = len(sched)
+    n_4x = sum(1 for w in sched if w["stardust_4x"])
+    n_mega = sum(1 for w in sched if any("Mega" in lg for lg in w["leagues"]))
+
+    active_wk = next((w for w in sched if w.get("status") == "active"), sched[0])
+    next_wk = next((w for w in sched if w.get("status") == "next"), sched[min(1, len(sched) - 1)])
+
+    def league_link(lg):
+        low = lg.lower()
+        if "fighting cup" in low:
+            return f'<a href="{BASE}great-league-tier-list/?mode=fighting#rankings">{escape(lg)}</a>'
+        if "holiday cup" in low:
+            return f'{escape(lg)} <span class="sim-note" style="display:inline">(Ended Dec 29)</span>'
+        if "master league: mega" in low:
+            return f'<a href="{BASE}master-league-tier-list/?mode=mega#rankings">{escape(lg)}</a>'
+        if "master premier" in low:
+            return f'<a href="{BASE}master-league-tier-list/?mode=premier#rankings">{escape(lg)}</a>'
+        if "master league" in low:
+            return f'<a href="{BASE}master-league-tier-list/?mode=open#rankings">{escape(lg)}</a>'
+        if "great league: mega" in low:
+            return f'<a href="{BASE}great-league-tier-list/?mode=mega#rankings">{escape(lg)}</a>'
+        if "great league" in low:
+            return f'<a href="{BASE}great-league-tier-list/?mode=open#rankings">{escape(lg)}</a>'
+        if "ultra league: mega" in low:
+            return f'<a href="{BASE}ultra-league-tier-list/?mode=mega#rankings">{escape(lg)}</a>'
+        if "ultra league" in low:
+            return f'<a href="{BASE}ultra-league-tier-list/?mode=open#rankings">{escape(lg)}</a>'
+        return escape(lg)
+
+    def week_builder_href(w):
+        joined = " ".join(w["leagues"]).lower()
+        if "fighting cup" in joined:
+            return f"{BASE}team-builder/?preset=gl-fighting"
+        if "master league: mega" in joined:
+            return f"{BASE}team-builder/?preset=ml-mega-kyogre"
+        if "master league" in joined:
+            return f"{BASE}team-builder/?preset=ml-open-palkia"
+        if "ultra league: mega" in joined:
+            return f"{BASE}team-builder/?preset=ul-mega"
+        if "ultra league" in joined:
+            return f"{BASE}team-builder/?preset=ul-tinkaton"
+        return f"{BASE}team-builder/?preset=gl-mega-sableye"
+
+    sched_rows = []
+    for w in sched:
+        tags = ["all"]
+        if w["stardust_4x"]:
+            tags.append("4x")
+        joined = " ".join(w["leagues"]).lower()
+        if "mega" in joined:
+            tags.append("mega")
+        if "master" in joined:
+            tags.append("master")
+        if "great" in joined or "cup" in joined:
+            tags.append("great")
+        if "ultra" in joined:
+            tags.append("ultra")
+
+        st = w.get("status", "")
+        badge = ""
+        if st == "active":
+            badge = ' <span class="tag tag-buff">Active Now</span>'
+        elif st == "next":
+            badge = ' <span class="tag tag-mega">Next Up</span>'
+        dust = '<span class="tag tag-buff">4× Win Stardust</span>' if w["stardust_4x"] else "Standard"
+        lgs_html = " · ".join(league_link(lg) for lg in w["leagues"])
+        sched_rows.append(
+            f'<tr data-sched-tags="{",".join(tags)}">'
+            f'<td><strong>{escape(w["dates"])}</strong>{badge}</td>'
+            f'<td>{lgs_html}</td>'
+            f'<td>{dust}</td>'
+            f'<td><a href="{week_builder_href(w)}">Build Team →</a></td></tr>'
+        )
+
+    winner_links = {
+        "Clefable (+Mystical Fire)": (36, "Clefable", f"{BASE}great-league-tier-list/?mode=mega&amp;q=Clefable#rankings"),
+        "Brutal Swing": (89, "Alolan Muk", f"{BASE}ultra-league-tier-list/?mode=mega&amp;q=Muk#rankings"),
+        "Dig & Triple Axel": (428, "Lopunny", f"{BASE}great-league-tier-list/?mode=open&amp;q=Lopunny#rankings"),
+        "Abomasnow / Avalugg / Palossand (+Chilling Water)": (460, "Abomasnow", f"{BASE}great-league-tier-list/?mode=mega&amp;q=Abomasnow#rankings"),
+        "Sandsear / Wildbolt / Bleakwind Storm": (645, "Therian Landorus", f"{BASE}master-league-tier-list/?mode=open&amp;q=Landorus#rankings"),
+        "Psystrike": (150, "Mega Mewtwo Y", f"{BASE}master-league-tier-list/?mode=mega&amp;q=Mewtwo#rankings"),
+        "Cross Chop": (68, "Shadow Machamp", f"{BASE}great-league-tier-list/?mode=fighting&amp;q=Machamp#rankings"),
+        "Rock Slide": (288, "Vigoroth", f"{BASE}great-league-tier-list/?mode=open&amp;q=Vigoroth#rankings"),
+        "Mud Bomb": (618, "Stunfisk", f"{BASE}great-league-tier-list/?mode=open&amp;q=Stunfisk#rankings"),
+        "Synchronoise": (282, "Mega Gardevoir", f"{BASE}master-league-tier-list/?mode=mega&amp;q=Gardevoir#rankings"),
+    }
+
+    mc_rows = []
+    for mc in moves:
+        d = mc["direction"]
+        cls = "tag-buff" if d in ("Buff", "Move Pool") else ("tag-nerf" if d == "Nerf" else "tag-rework")
+        w_info = winner_links.get(mc["move"])
+        if w_info:
+            dex, wname, whref = w_info
+            w_cell = f'<a class="pkm-cell" href="{whref}">{icon_img(f"/assets/pokemon-go/icons/p-{dex}.webp", 28, "pkm-icon-sm")}<span>{escape(wname)} →</span></a>'
+        else:
+            w_cell = f'<a href="{BASE}great-league-tier-list/#rankings">Check GL Rankings →</a>'
+        mc_rows.append(
+            f'<tr><td><strong>{escape(mc["move"])}</strong></td>'
+            f'<td><span class="tag {cls}">{escape(d)}</span></td>'
+            f'<td>{escape(mc["change"])}</td>'
+            f'<td>{escape(mc["impact"])}</td>'
+            f'<td>{w_cell}</td></tr>'
+        )
+
+    gbl_banner = fig(
+        "/assets/pokemon-go/promo/gbl-daydream-800.webp",
+        "Pokémon GO Battle League Daydream Destinations season banner showing Great, Ultra, and Master League badges",
+    )
+    frame_html = fig(
+        "/assets/pokemon-go/frames/mega-master-garchomp-lugia.webp",
+        "Pokémon GO Master League: Mega Edition battle featuring Mega Garchomp facing Lugia",
+    )
+
+    faqs = [
+        (
+            "What GBL leagues are active right now in Daydream Destinations?",
+            f"During {active_wk['dates']}, {' and '.join(active_wk['leagues'])} are live with 4× Stardust from win rewards. The next rotation ({next_wk['dates']}) switches to {' and '.join(next_wk['leagues'])}.",
+        ),
+        (
+            "When do Pokémon GO Battle League weekly rotations switch?",
+            "Every weekly rotation switches on Tuesdays at 1:00 p.m. PST (GMT −8). Daydream Destinations runs 13 weeks total from December 1, 2026 through March 2, 2027.",
+        ),
+        (
+            "When are the 4× Stardust weeks in Daydream Destinations?",
+            f"{n_4x} of the {n_weeks} weekly rotations award 4× Stardust from win rewards (outside end-of-set bonuses), and GO Battle Thursdays add up to 10 daily sets (50 battles) with up to 4× win Stardust outside Pokémon GO Tour: Global week.",
+        ),
+        (
+            "Which Pokémon benefited most from the December 2026 move update?",
+            "Clefable gained Mystical Fire and jumped to #2 Ultra Mega / #4 Great Mega; Alolan Muk rose to #4 Ultra Mega after the Brutal Swing buff (55→60 power); Lopunny surged in Great League from cheaper Triple Axel; and Shadow Machamp leads Fighting Cup with buffed Cross Chop (55→60).",
+        ),
+    ]
+
+    main_html = f'''<main class="wrap" id="main">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <header class="article-head">
+    <p class="eyebrow">GO Battle League · 13-Week Rotation &amp; Patch Notes</p>
+    <h1>Pokémon GO GBL Schedule &amp; Move Changes (Daydream Destinations)</h1>
+    <p class="byline">Megabonk.org · Updated 30 Dec 2026 · Dec 1, 2026 – Mar 2, 2027</p>
+    <p class="lead">Track all <strong>{n_weeks} weekly rotations</strong>, <strong>{n_4x} weeks of 4× Win Stardust</strong>, <strong>{n_mega} Mega Edition windows</strong>, and every December 2026 Trainer Battle move buff with direct links into each cup's tier list and Team Builder.</p>
+  </header>
+
+  <div class="sched-highlight-grid">
+    <div class="sched-now-card is-active">
+      <span class="tag tag-buff">Active Week (as of {escape(meta["updated"])}) · {escape(active_wk["dates"])}</span>
+      <h2>{escape(" · ".join(active_wk["leagues"]))}</h2>
+      <p>{"4× Win Stardust bonus active. " if active_wk["stardust_4x"] else "Standard win rewards. "}{"Bring at most one Mega-Evolved or Primal Pokémon per three-Pokémon party." if any("Mega" in lg for lg in active_wk["leagues"]) else "Compare Open & specialty cup rankings below."}</p>
+      <a class="team-cta-link" href="{week_builder_href(active_wk)}">Open Active Week in Team Builder →</a>
+    </div>
+    <div class="sched-now-card is-next">
+      <span class="tag tag-mega">Next Rotation · {escape(next_wk["dates"])}</span>
+      <h2>{escape(" · ".join(next_wk["leagues"]))}</h2>
+      <p>{"Includes Fighting Cup (1,500 CP Fighting-only; Flying, Psychic, Ghost & Mega banned)—Shadow Machamp (#1) and Throh (#2) lead." if any("Fighting Cup" in lg for lg in next_wk["leagues"]) else ("4× Win Stardust bonus scheduled." if next_wk["stardust_4x"] else "Standard win rewards scheduled.")}</p>
+      <a class="team-cta-link" href="{BASE}great-league-tier-list/?mode=fighting#rankings">{"Open Fighting Cup Tier List →" if any("Fighting Cup" in lg for lg in next_wk["leagues"]) else "Open Great League Tier List →"}</a>
+    </div>
+  </div>
+
+  {render_action_strip([
+      {"label": "Filter 4× Stardust Weeks", "href": "/pokemon-go/gbl-schedule-and-move-changes/?filter=4x#full-schedule"},
+      {"label": "Filter Mega Edition Weeks", "href": "/pokemon-go/gbl-schedule-and-move-changes/?filter=mega#full-schedule"},
+      {"label": "Build Fighting Cup Team", "href": "/pokemon-go/team-builder/?preset=gl-fighting"},
+      {"label": "Primal Kyogre Mega ML Build", "href": "/pokemon-go/primal-kyogre-build/"},
+      {"label": "Origin Palkia Open ML Build", "href": "/pokemon-go/origin-palkia-build/"},
+      {"label": "18-Type PvE Raid Tier List", "href": "/pokemon-go/tier-list/"},
+  ], "Quick schedule actions")}
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#full-schedule">Interactive 13-Week Schedule</a>
+    <a href="#thursday">GO Battle Thursday Rules</a>
+    <a href="#move-changes">Dec 2026 Move Balance &amp; Winners</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <section id="full-schedule" class="section-block">
+    <h2>Interactive Daydream Destinations GBL Schedule ({n_weeks} Weeks)</h2>
+    <p>Filter the schedule by <strong>4× Stardust</strong>, <strong>Mega Edition</strong>, or league cap. Click any cup name to open its pre-filtered Tier List, or jump straight into the Team Builder.</p>
+    <div class="tool-panel" data-schedule-tool>
+      <div class="mode-tabs" role="group" aria-label="Filter GBL weeks">
+        <button type="button" class="mode-tab is-active" data-sched-filter="all" aria-pressed="true">All {n_weeks} Weeks</button>
+        <button type="button" class="mode-tab" data-sched-filter="4x" aria-pressed="false">4× Stardust ({n_4x})</button>
+        <button type="button" class="mode-tab" data-sched-filter="mega" aria-pressed="false">Mega Edition ({n_mega})</button>
+        <button type="button" class="mode-tab" data-sched-filter="master" aria-pressed="false">Master League</button>
+        <button type="button" class="mode-tab" data-sched-filter="great" aria-pressed="false">Great &amp; Cups</button>
+        <button type="button" class="mode-tab" data-sched-filter="ultra" aria-pressed="false">Ultra League</button>
+      </div>
+      <div class="filter-bar">
+        <label>Search cup, league, or date<input type="search" data-sched-search placeholder="e.g. Fighting Cup, Mega, Premier, Jan"></label>
+      </div>
+      <div class="filter-status-row">
+        <span data-sched-status aria-live="polite">Showing {n_weeks} of {n_weeks} Daydream Destinations GBL weeks.</span>
+        <button type="button" class="btn-share" data-sched-share>Copy Filter Link</button>
+      </div>
+      <div class="table-scroll"><table class="data-table">
+        <thead><tr><th>Week (Tuesdays 1:00 p.m. PST)</th><th>Active Leagues &amp; Cups</th><th>Stardust Bonus</th><th>Team Tool</th></tr></thead>
+        <tbody>{"".join(sched_rows)}</tbody>
+      </table></div>
+    </div>
+    {gbl_banner}
+  </section>
+
+  <section id="thursday" class="section-block prose">
+    <h2>GO Battle Thursday &amp; Season Rewards</h2>
+    <p>Full official rotation rules and rank encounter pools are published in the {ext(meta["official_announcement"], "Daydream Destinations GBL announcement")}. Key farming rules for this season:</p>
+    <ul>
+      <li><strong>GO Battle Thursday (Weekly):</strong> Every Thursday during Daydream Destinations (except Pokémon GO Tour: Global week) expands your daily cap from 5 sets (25 battles) to <strong>10 sets (50 battles)</strong> with up to <strong>4× Stardust from win rewards</strong>.</li>
+      <li><strong>Mega Edition Party Limit:</strong> Whenever Great, Ultra, or Master League: Mega Edition is live, each three-Pokémon party can include at most <strong>one Mega-Evolved or Primal Pokémon</strong>.</li>
+      <li><strong>Key Rank &amp; Pool Encounters:</strong> Guaranteed rank-up milestones feature Altaria, Alolan Golem, Drampa, Duraludon, and Pikachu Libre, while standard reward encounters include Mimikyu, Cramorant, Morpeko, Honedge, Beldum, and Legendary surprises past Rank 20.</li>
+    </ul>
+  </section>
+
+  <section id="move-changes" class="section-block">
+    <h2>December 2026 Move Balance &amp; Pool Winners</h2>
+    <p>Daydream Destinations updated 13 Trainer Battle attacks and expanded move pools across 28 Pokémon. Click any key beneficiary on the right to jump directly to its pre-filtered Tier List entry.</p>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th>Move / Update</th><th>Type</th><th>Adjustment</th><th>Meta Impact</th><th>Top Beneficiary</th></tr></thead>
+      <tbody>{"".join(mc_rows)}</tbody>
+    </table></div>
+    {frame_html}
+  </section>
+
+  {faq_section(faqs)}
+  <article class="related-guides" aria-label="Related guides"></article>
+</main>'''
+
+    html = shell(
+        BASE + "gbl-schedule-and-move-changes/",
+        "Pokémon GO GBL Schedule & Move Changes (Daydream Destinations)",
+        "Full 13-week Pokémon GO Battle League Daydream Destinations schedule: active Mega Editions, Fighting Cup (Jan 5-12), 4x Stardust farming weeks & Dec 2026 move buffs.",
+        main_html,
+        "/assets/pokemon-go/promo/gbl-daydream-800.webp",
+        fmt="database",
+        tools=True,
+    )
+    return html, [q for q, _ in faqs]
+
+
 def build_trust_and_404(data, email, similar):
     meta = data["meta"]
     about_main = f'''<main class="wrap" id="main">
@@ -1393,7 +2148,7 @@ def build_trust_and_404(data, email, similar):
     </section>
     <section class="section-block">
       <h2>What This Section Covers</h2>
-      <p>The Pokémon GO section focuses on filterable tier lists, battle preparation tools, and live alternative directories: <a href="{BASE}master-league-tier-list/">Master League</a>, <a href="{BASE}tier-list/">Overall &amp; 18-Type Raid Attackers</a>, <a href="{BASE}great-league-tier-list/">Great League</a>, <a href="{BASE}ultra-league-tier-list/">Ultra League</a>, and our <a href="{BASE}games-like-pokemon-go/">{len(similar["active_games"])} Fun Games Like Pokémon GO</a> database. To report outdated movesets, shutdowns, or seasonal changes, use our <a href="{BASE}contact/">Contact page</a>.</p>
+      <p>The Pokémon GO section focuses on filterable tier lists, interactive battle preparation tools, single-Pokémon build guides, and live alternative directories: <a href="{BASE}master-league-tier-list/">Master League</a>, <a href="{BASE}tier-list/">Overall &amp; 18-Type Raid Attackers</a>, <a href="{BASE}great-league-tier-list/">Great League</a>, <a href="{BASE}ultra-league-tier-list/">Ultra League</a>, <a href="{BASE}team-builder/">GBL Team Builder</a>, <a href="{BASE}gbl-schedule-and-move-changes/">GBL Schedule &amp; Move Changes</a>, build guides for <a href="{BASE}primal-kyogre-build/">Primal Kyogre</a>, <a href="{BASE}crowned-sword-zacian-build/">Crowned Sword Zacian</a>, and <a href="{BASE}origin-palkia-build/">Origin Forme Palkia</a>, plus our <a href="{BASE}games-like-pokemon-go/">{len(similar["active_games"])} Fun Games Like Pokémon GO</a> database. To report outdated movesets, shutdowns, or seasonal changes, use our <a href="{BASE}contact/">Contact page</a>.</p>
     </section>
   </article>
 </main>'''
@@ -1465,9 +2220,9 @@ def patch_privacy():
     s = raw.decode("utf-8")
     block = (
         '<h2 id="pokemon-go">Pokémon GO tier lists and local filters</h2>'
-        '<p>Updated 23 December 2026. The Pokémon GO cross-mode rank lookup, GBL league filters, 18-type Raid attacker tables, and Games Like Pokémon GO filters run locally in your browser. '
-        'They do not store personal data, transmit input, connect to Niantic/Scopely accounts, or access Pokémon GO game data. '
-        'Ordinary Pokémon GO guide pages inherit Megabonk.org\'s existing AdSense and site-wide Umami services described above; '
+        '<p>Updated 30 December 2026. The Pokémon GO cross-mode rank lookup, GBL Team Builder, 13-week schedule filter, league tier filters, 18-type Raid attacker tables, and Games Like Pokémon GO filters run locally in your browser. '
+        'Optional shareable links encode selected league, Pokémon, or filter parameters in the URL query string only; they do not use cookies or localStorage, transmit input, connect to Niantic/Scopely accounts, or access Pokémon GO game data. '
+        'Ordinary Pokémon GO guide pages inherit Megabonk.org\'s existing NitroPay and site-wide Umami/GA services described above; '
         'section About, Contact, and 404 pages carry no advertising. External links to pokemongo.com or third-party game sites open external websites governed by their own policies.</p>'
     )
     pat = re.compile(r'<h2 id="pokemon-go">.*?</h2>\s*<p>.*?</p>', re.S)
@@ -1496,13 +2251,18 @@ def sync_integrations_tools_script():
         "pokemon-go/tier-list/index.html",
         "pokemon-go/great-league-tier-list/index.html",
         "pokemon-go/ultra-league-tier-list/index.html",
+        "pokemon-go/team-builder/index.html",
+        "pokemon-go/gbl-schedule-and-move-changes/index.html",
+        "pokemon-go/primal-kyogre-build/index.html",
+        "pokemon-go/crowned-sword-zacian-build/index.html",
+        "pokemon-go/origin-palkia-build/index.html",
         "pokemon-go/games-like-pokemon-go/index.html",
     ]
     entry = {
         "id": "pokemon-go-tools",
         "kind": "functional",
         "enabled": True,
-        "authorization": "2026-12-23 Pokémon GO /yanjiu local cross-mode lookup, GBL league filters, 18-type Raid attacker filters, and Games Like Pokémon GO filters; no network or storage.",
+        "authorization": "2026-12-30 Pokémon GO /buquan local cross-mode lookup, GBL Team Builder, 13-week schedule filter, league & Raid filters, and Games Like Pokémon GO filters; zero storage, URL-param sharing only.",
         "include": tools_pages,
         "exclude": [],
         "checks": [
@@ -1531,8 +2291,8 @@ def sync_integrations_tools_script():
         svcs.append(entry)
         changed = True
     cur_ref = str(cfg.get("change_reference", ""))
-    if changed and (not cur_ref or cur_ref[:10] < "2026-12-23"):
-        cfg["change_reference"] = "2026-12-23 Pokémon GO (/yanjiu): add /pokemon-go/games-like-pokemon-go/ to AdSense & local tools.js."
+    if changed and (not cur_ref or cur_ref[:10] <= "2026-12-30"):
+        cfg["change_reference"] = "2026-12-30 Pokémon GO (/buquan): add 3 entity builds, /team-builder/, /gbl-schedule-and-move-changes/ to NitroPay & local tools.js."
     new_text = json.dumps(cfg, ensure_ascii=False, indent=2) + "\n"
     new_bytes = new_text.replace("\n", eol).encode("utf-8")
     if new_bytes != raw:
@@ -1589,6 +2349,11 @@ def register_seo_and_pages_list(faq_map):
         f"{SITE}{BASE}tier-list/",
         f"{SITE}{BASE}great-league-tier-list/",
         f"{SITE}{BASE}ultra-league-tier-list/",
+        f"{SITE}{BASE}team-builder/",
+        f"{SITE}{BASE}gbl-schedule-and-move-changes/",
+        f"{SITE}{BASE}primal-kyogre-build/",
+        f"{SITE}{BASE}crowned-sword-zacian-build/",
+        f"{SITE}{BASE}origin-palkia-build/",
         f"{SITE}{BASE}games-like-pokemon-go/",
         f"{SITE}{BASE}about/",
         f"{SITE}{BASE}contact/",
@@ -1603,6 +2368,7 @@ def register_seo_and_pages_list(faq_map):
 
 def build():
     data = load_data()
+    builds_data = load_builds_data()
     similar = load_similar_data()
     email = load_contact_email()
     faq_map = {}
@@ -1612,6 +2378,8 @@ def build():
     tl_html, tl_qs = build_overall_tier_list(data)
     gl_html, gl_qs = build_great_league(data)
     ul_html, ul_qs = build_ultra_league(data)
+    tb_html, tb_qs = build_team_builder(data)
+    sched_html, sched_qs = build_schedule_and_moves(data)
     sim_html, sim_qs = build_similar_games(similar)
     about_html, contact_html, e404_html = build_trust_and_404(data, email, similar)
 
@@ -1621,11 +2389,16 @@ def build():
         ("pokemon-go/tier-list/index.html", tl_html, tl_qs),
         ("pokemon-go/great-league-tier-list/index.html", gl_html, gl_qs),
         ("pokemon-go/ultra-league-tier-list/index.html", ul_html, ul_qs),
+        ("pokemon-go/team-builder/index.html", tb_html, tb_qs),
+        ("pokemon-go/gbl-schedule-and-move-changes/index.html", sched_html, sched_qs),
         ("pokemon-go/games-like-pokemon-go/index.html", sim_html, sim_qs),
         ("pokemon-go/about/index.html", about_html, []),
         ("pokemon-go/contact/index.html", contact_html, []),
         ("pokemon-go/404.html", e404_html, []),
     ]
+    for b in builds_data["builds"]:
+        b_html, b_qs = build_entity_guide(b, data)
+        outputs.append((f'pokemon-go/{b["slug"]}/index.html', b_html, b_qs))
     import game_seo
     seo_file = ROOT / "data/game-seo.json"
     raw_seo = seo_file.read_bytes()
@@ -1713,7 +2486,63 @@ def run_self_test():
     about_html, _, _ = build_trust_and_404(data, email, similar)
     _check_similar_counts(sim_html, home_html, about_html, n_a, n_d, "baseline")
 
-    # Verify all icon files exist on disk and 100% row icon coverage
+    # Verify all icon & frame assets exist on disk for similar games + new entity build pages
+    from urllib.parse import parse_qs, urlparse
+    builds_data = load_builds_data()
+    tb_html, _ = build_team_builder(data)
+    sched_html, _ = build_schedule_and_moves(data)
+    if "pgo-builder-data" not in tb_html or "data-schedule-tool" not in sched_html:
+        raise RuntimeError("Team Builder or Schedule page missing core interactive hooks")
+
+    # Parse Team Builder payload and strictly validate every /team-builder/? link across generated pages
+    tb_json_m = re.search(r'<script id="pgo-builder-data" type="application/json">(.*?)</script>', tb_html, re.S)
+    tb_payload = json.loads(tb_json_m.group(1))
+    all_generated_htmls = [home_html, tb_html, sched_html, build_master_league(data)[0], build_great_league(data)[0], build_ultra_league(data)[0], build_overall_tier_list(data)[0]]
+    ml_open_hay = [r["name"].lower() for r in data["master_league"]["open"]]
+    ml_mega_hay = [r["name"].lower() for r in data["master_league"]["mega"]]
+    for b in builds_data["builds"]:
+        b_html, b_qs = build_entity_guide(b, data)
+        all_generated_htmls.append(b_html)
+        if "loadout-card" not in b_html or len(b_qs) < 3:
+            raise RuntimeError(f"Entity build page incomplete: {b['slug']}")
+        for rel_img in [b["icon"], b["frame"]] + [s["icon"] for s in b["loadout_slots"]]:
+            if not (ROOT / rel_img.lstrip("/")).exists():
+                raise RuntimeError(f"Missing build image: {rel_img}")
+        # Ensure every matchup link resolves to >=1 row in its target mode
+        for m_mode, m_q in re.findall(r'/pokemon-go/master-league-tier-list/\?mode=(open|mega)&amp;q=([^"#]+)', b_html):
+            hay = ml_open_hay if m_mode == "open" else ml_mega_hay
+            ql = m_q.replace("%20", " ").lower()
+            if not any(ql in nm for nm in hay):
+                raise RuntimeError(f"Empty matchup link in {b['slug']}: mode={m_mode} q={m_q}")
+
+    for html_doc in all_generated_htmls:
+        for raw_href in re.findall(r'href="(/pokemon-go/team-builder/\?[^"]+)"', html_doc):
+            href = raw_href.replace("&amp;", "&")
+            qs = parse_qs(urlparse(href).query)
+            if "preset" in qs:
+                pk = qs["preset"][0]
+                if pk not in tb_payload["presets"]:
+                    raise RuntimeError(f"Invalid Team Builder preset link: {href}")
+                lg = tb_payload["presets"][pk]["league"]
+                picks = tb_payload["presets"][pk]["picks"]
+            else:
+                lg = qs.get("league", [""])[0]
+                if lg not in tb_payload["leagues"]:
+                    raise RuntimeError(f"Invalid Team Builder league link: {href}")
+                picks = [qs.get(k, [""])[0] for k in ("p1", "p2", "p3")]
+            if all(picks):
+                info = tb_payload["leagues"][lg]
+                by_id = {r["speciesId"]: r for r in info["rows"]}
+                missing = [pid for pid in picks if pid not in by_id]
+                if missing:
+                    raise RuntimeError(f"Team Builder link {href} has species absent from {lg}: {missing}")
+                dexes = [by_id[pid]["dex"] for pid in picks]
+                if len(set(dexes)) < 3:
+                    raise RuntimeError(f"Team Builder link {href} violates Species Clause (dex={dexes})")
+                megas = sum(1 for pid in picks if by_id[pid]["mega"])
+                if (info["allow_mega"] and megas > 1) or ((not info["allow_mega"]) and megas > 0):
+                    raise RuntimeError(f"Team Builder link {href} violates Mega rule (megas={megas})")
+
     for g in similar["active_games"]:
         ic = ROOT / g["icon"].lstrip("/")
         if not ic.exists():
