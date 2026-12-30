@@ -821,14 +821,15 @@
     if (!root) return;
 
     var TC_PRESETS = {
-      "armament-dump": { checks: ["armament-pro", "armament-pro-2", "speed-boost"], superstar: true },
-      "f2p-hoard": { checks: ["speed-boost", "hero-enhancement", "troop-training", "effective-cleanup"], superstar: true },
-      "full-hoard": { checks: ["speed-boost", "hero-enhancement", "troop-training", "workshop-specialist", "armament-pro", "armament-pro-2", "greatest-hunter", "effective-cleanup"], superstar: true }
+      "armament-dump": { checks: ["armament-pro", "armament-pro-2", "speed-boost"], superstar: true, tcwindow: "early" },
+      "f2p-hoard": { checks: ["speed-boost", "hero-enhancement", "troop-training", "effective-cleanup"], superstar: true, tcwindow: "early" },
+      "full-hoard": { checks: ["speed-boost", "hero-enhancement", "troop-training", "workshop-specialist", "armament-pro", "armament-pro-2", "greatest-hunter", "effective-cleanup"], superstar: true, tcwindow: "early" }
     };
     var SUPERSTAR_CAP = 3000000;
 
     var boxes = Array.from(root.querySelectorAll('input[type="checkbox"][data-tc-id]'));
     var chkSuper = document.getElementById("tc-superstar");
+    var selWindow = document.getElementById("tc-window");
     var outBase = document.getElementById("tc-out-base");
     var outBonus = document.getElementById("tc-out-bonus");
     var outTotal = document.getElementById("tc-out-total");
@@ -837,29 +838,33 @@
     var shareBtn = document.getElementById("tc-copy-link");
     var presetBtns = Array.from(root.querySelectorAll("[data-tc-preset]"));
 
-    function applyChecks(list, sup) {
+    function applyChecks(list, sup, winMode) {
       var set = {};
       list.forEach(function (id) { set[id] = true; });
       boxes.forEach(function (cb) {
         cb.checked = !!set[cb.getAttribute("data-tc-id")];
       });
       if (chkSuper) chkSuper.checked = !!sup;
+      if (selWindow && winMode) safeSelectByValue(selWindow, winMode);
     }
 
     function applyUrlParams() {
       var params = new URLSearchParams(window.location.search);
       var pk = (params.get("tcpreset") || "").toLowerCase().trim();
       if (pk && Object.prototype.hasOwnProperty.call(TC_PRESETS, pk)) {
-        applyChecks(TC_PRESETS[pk].checks, TC_PRESETS[pk].superstar);
+        applyChecks(TC_PRESETS[pk].checks, TC_PRESETS[pk].superstar, TC_PRESETS[pk].tcwindow);
       }
       if (params.has("tasks")) {
         var rawTasks = String(params.get("tasks") || "").trim();
         var parts = rawTasks ? rawTasks.split(",").map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean) : [];
-        applyChecks(parts, chkSuper ? chkSuper.checked : true);
+        applyChecks(parts, chkSuper ? chkSuper.checked : true, selWindow ? selWindow.value : "early");
       }
       if (params.has("superstar") && chkSuper) {
         var sv = (params.get("superstar") || "").toLowerCase();
         chkSuper.checked = sv === "1" || sv === "true";
+      }
+      if (params.has("tcwindow") && selWindow) {
+        safeSelectByValue(selWindow, params.get("tcwindow"));
       }
     }
 
@@ -867,14 +872,21 @@
       var base = 0;
       var eligibleBase = 0;
       var phase56Base = 0;
+      var flexSelected = [];
       var selected = [];
+      var winMode = selWindow ? selWindow.value : "early";
       boxes.forEach(function (cb) {
         if (cb.checked) {
           var pts = Number(cb.getAttribute("data-tc-pts") || 0);
+          var scope = cb.getAttribute("data-tc-scope") || "never";
           selected.push(cb.getAttribute("data-tc-id"));
           base += pts;
-          if (cb.getAttribute("data-tc-super") === "1") {
+          if (scope === "always") {
             eligibleBase += pts;
+          } else if (scope === "flex") {
+            flexSelected.push(cb.getAttribute("data-tc-id"));
+            if (winMode === "early") eligibleBase += pts;
+            else phase56Base += pts;
           } else {
             phase56Base += pts;
           }
@@ -891,16 +903,21 @@
       outTotal.textContent = fmtInt(total) + " Multi-Phase TC Points";
 
       if (outAdvice) {
+        var flexNote = flexSelected.length
+          ? (winMode === "early"
+            ? " Multi-phase tasks (Speed Boost / Greatest Hunter / Cleanup) are assumed completed during Phase I or IV Superstar windows."
+            : " Multi-phase tasks are set to Phase V/VI completion (1x base, no Superstar).")
+          : "";
         if (selected.length === 0) {
           outAdvice.textContent = "Select at least one Top Commander timed challenge above to calculate your multi-phase hoard score.";
         } else if (supOn && eligibleBase === 0) {
-          outAdvice.textContent = "Phase V/VI tasks only (" + fmtInt(phase56Base) + " pts): Superstar runs strictly during Phases I-IV, so Phase V/VI Armament tasks receive 0 Superstar bonus.";
+          outAdvice.textContent = "Phase V/VI completion only (" + fmtInt(phase56Base) + " pts): Superstar runs strictly during Phases I-IV, so selected tasks earn 1x base (0 bonus)." + flexNote;
         } else if (supOn && phase56Base > 0) {
-          outAdvice.textContent = "Multi-phase hoard sum: Superstar +100% applies only to Phase I-IV eligible tasks (" + fmtInt(eligibleBase) + " pts -> +" + fmtInt(bonus) + " bonus); Phase V/VI Armament tasks (" + fmtInt(phase56Base) + " pts) are added at 1x base.";
+          outAdvice.textContent = "Multi-phase hoard sum: Superstar +100% applies only to Phase I-IV eligible tasks (" + fmtInt(eligibleBase) + " pts -> +" + fmtInt(bonus) + " bonus); Phase V/VI tasks (" + fmtInt(phase56Base) + " pts) are added at 1x base." + flexNote;
         } else if (supOn) {
-          outAdvice.textContent = "Phase I-IV Superstar window active: +" + fmtInt(bonus) + " bonus (" + fmtInt(Math.max(0, SUPERSTAR_CAP - eligibleBase)) + " eligible headroom left under the 3,000,000 cap).";
+          outAdvice.textContent = "Phase I-IV Superstar window active: +" + fmtInt(bonus) + " bonus (" + fmtInt(Math.max(0, SUPERSTAR_CAP - eligibleBase)) + " eligible headroom left under the 3,000,000 cap)." + flexNote;
         } else {
-          outAdvice.textContent = "Tip: activating Superstar +100% during Phases I-IV on your eligible tasks (" + fmtInt(eligibleBase) + " pts) would add +" + fmtInt(Math.min(eligibleBase, SUPERSTAR_CAP)) + " bonus points.";
+          outAdvice.textContent = "Tip: activating Superstar +100% during Phases I-IV on eligible tasks (" + fmtInt(eligibleBase) + " pts) would add +" + fmtInt(Math.min(eligibleBase, SUPERSTAR_CAP)) + " bonus points." + flexNote;
         }
       }
 
@@ -909,7 +926,7 @@
       presetBtns.forEach(function (btn) {
         var k = btn.getAttribute("data-tc-preset") || "";
         var cfg = TC_PRESETS[k];
-        var hit = Boolean(cfg && cfg.checks.slice().sort().join(",") === selKey && Boolean(cfg.superstar) === supOn);
+        var hit = Boolean(cfg && cfg.checks.slice().sort().join(",") === selKey && Boolean(cfg.superstar) === supOn && cfg.tcwindow === winMode);
         if (hit) matched = k;
         btn.classList.toggle("is-active", hit);
         btn.setAttribute("aria-pressed", hit ? "true" : "false");
@@ -921,6 +938,7 @@
       } else {
         sp.set("tasks", selected.join(","));
         sp.set("superstar", supOn ? "1" : "0");
+        sp.set("tcwindow", winMode);
       }
       var qs = sp.toString();
       var fullShare = window.location.origin + window.location.pathname + "?" + qs + "#tc-calculator";
@@ -932,13 +950,14 @@
       btn.addEventListener("click", function () {
         var cfg = TC_PRESETS[btn.getAttribute("data-tc-preset") || ""];
         if (!cfg) return;
-        applyChecks(cfg.checks, cfg.superstar);
+        applyChecks(cfg.checks, cfg.superstar, cfg.tcwindow);
         update(true);
       });
     });
 
     boxes.forEach(function (cb) { cb.addEventListener("change", function () { update(true); }); });
     if (chkSuper) chkSuper.addEventListener("change", function () { update(true); });
+    if (selWindow) selWindow.addEventListener("change", function () { update(true); });
     if (shareBtn) {
       shareBtn.addEventListener("click", function () {
         copyTextSafely(shareInput ? shareInput.value : window.location.href, shareBtn, shareInput);

@@ -1305,14 +1305,14 @@ def build_events(data):
     ]
 
     tc_id_map = {
-        "Speed Boost": ("speed-boost", True),
-        "Greatest Hunter": ("greatest-hunter", True),
-        "Armament Pro (Honing)": ("armament-pro-2", False),
-        "Armament Pro (Trackers)": ("armament-pro", False),
-        "Troop Training": ("troop-training", True),
-        "Hero Enhancement": ("hero-enhancement", True),
-        "Workshop Specialist": ("workshop-specialist", True),
-        "Effective Cleanup": ("effective-cleanup", True),
+        "Speed Boost": ("speed-boost", "flex", "Phase I Superstar or Phase VI 1x"),
+        "Greatest Hunter": ("greatest-hunter", "flex", "Phase IV Superstar or Phase V/VI 1x"),
+        "Armament Pro (Honing)": ("armament-pro-2", "never", "Phase V/VI — 1x base only"),
+        "Armament Pro (Trackers)": ("armament-pro", "never", "Phase V — 1x base only"),
+        "Troop Training": ("troop-training", "always", "Phase III Superstar eligible"),
+        "Hero Enhancement": ("hero-enhancement", "always", "Phase II Superstar eligible"),
+        "Workshop Specialist": ("workshop-specialist", "always", "Phase IV Superstar eligible"),
+        "Effective Cleanup": ("effective-cleanup", "flex", "Phase IV Superstar or Phase V/VI 1x"),
     }
     tc_checks = []
     default_checked = {"speed-boost", "armament-pro", "armament-pro-2"}
@@ -1320,11 +1320,10 @@ def build_events(data):
         meta = tc_id_map.get(ch["name"])
         if not meta:
             continue
-        cid, super_ok = meta
+        cid, scope, sup_tag = meta
         chk_attr = " checked" if cid in default_checked else ""
-        sup_tag = "Phase I-IV Superstar eligible" if super_ok else "Phase V/VI — 1x base only"
         tc_checks.append(
-            f'<label class="tc-check-item"><input type="checkbox" data-tc-id="{cid}" data-tc-pts="{ch["points"]}" data-tc-super="{"1" if super_ok else "0"}"{chk_attr}>'
+            f'<label class="tc-check-item"><input type="checkbox" data-tc-id="{cid}" data-tc-pts="{ch["points"]}" data-tc-scope="{scope}"{chk_attr}>'
             f'<span><strong>{escape(ch["name"])}</strong> (Phase {escape(ch["phases"])}) — {ch["points"]:,} pts · <small>{sup_tag}</small></span></label>'
         )
 
@@ -1347,6 +1346,9 @@ def build_events(data):
         f'<button type="button" class="preset-btn" data-tc-preset="full-hoard" aria-pressed="false">All 8 Challenges (Multi-Phase Sum)</button>'
         f'</div>'
         f'<div class="tc-check-grid">{"".join(tc_checks)}</div>'
+        f'<div class="calc-grid">'
+        f'<div class="calc-field"><label for="tc-window">Multi-Phase Tasks Completion Window (Speed Boost / Greatest Hunter / Cleanup)</label><select id="tc-window"><option value="early" selected>Phase I or IV Window (Superstar +100% eligible)</option><option value="late">Phase V or VI Window (1x base, no Superstar)</option></select></div>'
+        f'</div>'
         f'<label class="tc-super-row"><input id="tc-superstar" type="checkbox" checked> Apply Superstar +100% Bonus Window (Phases I-IV only, capped at +3,000,000 pts)</label>'
         f'<div class="calc-out-grid" aria-live="polite">'
         f'<div><span>Base Timed Challenge Points</span><strong id="tc-out-base">1,970,000 pts (900,000 Phase I-IV eligible)</strong></div>'
