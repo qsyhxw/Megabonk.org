@@ -334,7 +334,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         strip_title = (
             f'Verification due ({m["active_codes_count"]} listed codes · last checked {esc(m["codes_updated_en"])})'
             if m["codes_stale"]
-            else f'{m["active_codes_count"]} Listed Codes ({m["active_gems_total"]} Gems total · {esc(m["codes_updated_en"])})'
+            else f'{m["active_codes_count"]} Listed Codes (2 checked, 3 community · up to {m["active_gems_total"]} Gems · {esc(m["codes_updated_en"])})'
         )
         codes_strip = (
             '<div class="sfa-hero-codes" data-hub-entries>'
@@ -465,9 +465,9 @@ def render_hub(data: dict, m: dict) -> tuple:
     badges_preview = (
         '<section id="badges-preview" class="sfa-section">'
         f'<h2>Live Official Badge Progress ({m["badges_count"]} Badges)</h2>'
-        '<p class="prose-block">Official Roblox badge unlock data sampled December 30, 2026 shows over '
-        f'<strong>{m["rookie_24h"]:,}</strong> new players landing their first capture in 24 hours, while only '
-        f'<strong>{data["badges"][4]["win_rate_pct"]:.1f}%</strong> complete the entire Character Index. <a href="{BASE}classes-and-pvp/#badges">See full unlock strategies →</a></p>'
+        '<p class="prose-block">Official Roblox Badges API data sampled December 30, 2026 records '
+        f'<strong>{m["rookie_24h"]:,}</strong> Rookie Sniper badge awards in 24 hours, while Completionist carries a '
+        f'<strong>{data["badges"][4]["win_rate_pct"]:.1f}%</strong> Roblox badge rarity (winRatePercentage). <a href="{BASE}classes-and-pvp/#badges">See full unlock strategies →</a></p>'
         f'<div class="sfa-badge-grid">{"".join(badge_cards)}</div>'
         "</section>"
     )
@@ -508,7 +508,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         ),
         (
             "Does Snipe for Anime have working codes right now?",
-            f"Yes. As of {m['codes_updated_en']}, {m['active_codes_count']} codes are listed active (1MILVISITS, 10KLIKES, 100KFAVS, 5KLIKES, and 2KCCU—totaling {m['active_gems_total']} Gems and {m['active_lucky_snipes_total']} Lucky Snipes), while RELEASE has expired. Open the blue Shop button on the left and scroll to the bottom Codes box to redeem.",
+            f"Yes. As of {m['codes_updated_en']}, {m['active_codes_count']} codes are listed active (1MILVISITS and 10KLIKES gameplay-checked Dec 28, plus community-listed 100KFAVS, 5KLIKES, and 2KCCU—up to {m['active_gems_total']} Gems and {m['active_lucky_snipes_total']} Lucky Snipes if all remain redeemable), while RELEASE has expired. Open the blue Shop button on the left and scroll to the bottom Codes box to redeem.",
         ),
         (
             "What is the best class in Snipe for Anime?",
@@ -516,7 +516,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         ),
         (
             "How does the 150-roll Class pity work in Snipe for Anime?",
-            f"Each Class roll at the main plaza merchant costs 1 Gem. If you do not naturally roll a Legendary, Mythic, or Secret class within 149 spins, roll 150 guarantees one of Nine Tails (1.85%), Six Eyes (0.1%), or Shadow Monarch (0.05%). All {m['active_codes_count']} listed codes total {m['active_gems_total']} Gems if still active—enough to fund a full 150-roll pity cycle.",
+            f"Each Class roll at the main plaza merchant costs 1 Gem. If 149 consecutive spins pass without a Legendary, Mythic, or Secret class, roll 150 guarantees a Legendary+ pull (Nine Tails, Six Eyes, or Shadow Monarch; base pool rates are 1.85% / 0.1% / 0.05%). All {m['active_codes_count']} listed codes total up to {m['active_gems_total']} Gems if still redeemable—enough to reach one 150-roll cap.",
         ),
         (
             "How much Range do you need for Devil City and what dummy is fastest?",
@@ -777,7 +777,7 @@ def render_beginner(data: dict, m: dict) -> tuple:
         "<li><strong>Land your first capture inside the red MAX RANGE box</strong> to unlock the <em>Rookie Sniper</em> badge and start passive base income.</li>"
         "<li><strong>Fill every display slot before chasing rares</strong>—buy the cheap Slot 6 → 7 pad ($150) and click <strong>Equip Best</strong> inside the right-side <strong>Anime</strong> menu after every catch.</li>"
         "<li><strong>Upgrade your Dummy Stand early</strong> (Straw → Timber $250 → Jade Bamboo $2.5K → Desert Stone $20K) and grab Ronin Revolver ($3K) to blast past Shibuya (500), Marineford (15K), and Hidden Leaf (96K).</li>"
-        f'<li><strong>Redeem active codes</strong> (<a href="{BASE}codes/">190 free Gems total</a>) after reaching Jade Bamboo or Stone Dummy, then spin at the plaza Classes stand (1 Gem/roll, 150-roll Legendary+ pity) until you land <a href="{BASE}classes/nine-tails/">Nine Tails</a> or rarer.</li>'
+        f'<li><strong>Redeem listed codes</strong> (<a href="{BASE}codes/">up to {m["active_gems_total"]} Gems if all 5 remain active</a>) after reaching Jade Bamboo or Stone Dummy, then spin at the plaza Classes stand (1 Gem/roll, 150-roll Legendary+ cap) until you land <a href="{BASE}classes/nine-tails/">Nine Tails</a> or rarer.</li>'
         "<li><strong>Claim the timed free Santa Egg, Bounty Hunter Daily Quests, and Free Spin wheel</strong>—Free Spin payouts scale off your current cash/sec, so always press Equip Best before spinning.</li>"
         f'<li><strong>Pause normal farming for Goblin Rush, Blood Moon (3x Ruby), and 5-second Unknown Spawn alerts</strong>—check <a href="{BASE}mutations-and-luck/">Mutations &amp; Luck</a> to maximize multipliers.</li>'
         "</ol>"
@@ -965,7 +965,7 @@ def render_classes_pvp(data: dict, m: dict) -> tuple:
     faqs = [
         (
             "How do you roll Classes and how does 150-roll pity work in Snipe for Anime?",
-            "Walk to the Classes merchant in the main plaza and stand inside the white dotted circle. Each spin costs 1 Gem (Cash and the Lucky Wheel do not spin Classes). If you do not naturally hit Legendary+ within 149 rolls, roll 150 guarantees Nine Tails (1.85%), Six Eyes (0.1%), or Shadow Monarch (0.05%).",
+            "Walk to the Classes merchant in the main plaza and stand inside the white dotted circle. Each spin costs 1 Gem (Cash and the Lucky Wheel do not spin Classes). If 149 spins pass without a Legendary+ pull, roll 150 guarantees a Legendary+ class (Nine Tails, Six Eyes, or Shadow Monarch; normal pool rates are 1.85%, 0.1%, and 0.05%).",
         ),
         (
             "Which Class is better: Shadow Monarch, Six Eyes, or Nine Tails?",
@@ -1032,7 +1032,7 @@ def render_classes_pvp(data: dict, m: dict) -> tuple:
         "</div>"
         '<div class="calc-summary">'
         '<div class="calc-stat"><div class="calc-stat-label">Estimated Pull Chance</div><div class="calc-stat-val" id="pity-out-chance">97.2%</div></div>'
-        '<div class="calc-stat"><div class="calc-stat-label">150-Roll Pity Status</div><div class="calc-stat-val" id="pity-out-pity">1x Legendary+ Pity</div></div>'
+        '<div class="calc-stat"><div class="calc-stat-label">150-Roll Cap Status</div><div class="calc-stat-val" id="pity-out-pity">Guaranteed ≥1 Legendary+ (1 cap)</div></div>'
         '<div class="calc-stat"><div class="calc-stat-label">Average Raw Cost</div><div class="calc-stat-val" id="pity-out-avg">~54 Gems</div></div>'
         "</div>"
         '<p class="filter-status" aria-live="polite" id="pity-out-note">Nine Tails (Legendary) is 1.85% per 1-Gem spin (conditional 150-roll replacement model; estimated 92.5% proportional Legendary+ pity share, assuming reset on any Legendary+ pull).</p>'
@@ -1124,7 +1124,8 @@ def render_guns_and_zones(data: dict, m: dict) -> tuple:
             "stage": w["stage"],
             "tier": w["tier"],
             "cost_or_gate": w["price"],
-            "price_sort": w["price_sort"],
+            "price_sort": 439 if w["rarity"] == "Limited" else w["price_sort"],
+            "price_group": 1 if w["rarity"] == "Limited" else 0,
             "dice": w["dice"],
             "metric": f'{w["dice"]} Dice',
             "order": order,
@@ -1142,6 +1143,7 @@ def render_guns_and_zones(data: dict, m: dict) -> tuple:
             "tier": d["tier"],
             "cost_or_gate": d["price"],
             "price_sort": d["price_sort"],
+            "price_group": 0,
             "dice": 0,
             "metric": d["range_label"],
             "order": order,
@@ -1159,6 +1161,7 @@ def render_guns_and_zones(data: dict, m: dict) -> tuple:
             "tier": z["tier"],
             "cost_or_gate": z["range_label"],
             "price_sort": z["range_req"],
+            "price_group": 2,
             "dice": 0,
             "metric": z["range_label"],
             "order": order,
@@ -1172,7 +1175,7 @@ def render_guns_and_zones(data: dict, m: dict) -> tuple:
         rows.append(
             f'<tr id="gz-{esc(item["slug"])}" data-slug="{esc(item["slug"])}" data-cat="{esc(item["cat"])}" '
             f'data-stage="{esc(item["stage"])}" data-tier="{esc(item["tier"])}" data-price="{item["price_sort"]}" '
-            f'data-dice="{item["dice"]}" data-order="{item["order"]}" data-name="{esc(item["name"])}">'
+            f'data-price-group="{item["price_group"]}" data-dice="{item["dice"]}" data-order="{item["order"]}" data-name="{esc(item["name"])}">'
             f'<td><div class="entity-cell">{icon_slot(item["icon"])}<strong>{esc(item["name"])}</strong></div></td>'
             f'<td>{esc(item["cat_label"])}</td>'
             f'<td><span class="pill {tier_cls}">{esc(item["tier"])}-Tier</span></td>'
@@ -1664,7 +1667,7 @@ def render_gamepasses(data: dict, m: dict) -> tuple:
         ),
         (
             "Can you play Snipe for Anime fully free-to-play?",
-            f"Yes. Combine free 2x Range boosts and {m['active_gems_total']} Gems from the {m['active_codes_count']} active codes (guaranteeing 150-roll Class pity), Goblin Rush coins, the free Santa Egg, and cash rifles up to Hushwind ($750Qi).",
+            f"Yes. Combine free 2x Range boosts and up to {m['active_gems_total']} Gems from the {m['active_codes_count']} listed codes (2 gameplay-checked, 3 community-listed), Goblin Rush coins at the Goblin Shop, the free Santa Egg, and cash rifles up to Hushwind ($750Qi).",
         ),
     ]
 
@@ -2115,8 +2118,8 @@ def build_privacy_block(m: dict) -> str:
     return (
         f'<h2 id="{GAME}">Snipe for Anime guides and local tools</h2>'
         f'<p>Updated {esc(m["updated_en"])}. The Snipe for Anime code copy helpers, Classes/Guns/Mutations filter tables, 150-roll Class pity calculator, Range training planner, Dice Luck planner, and {m["gamepasses_count"]}-pass Robux budget calculator run entirely in browser memory with zero network calls and zero browser storage writes. '
-        "Optional URL parameters such as ?cat=, ?tier=, ?stage=, ?sort=, ?q=, ?item=, ?target=, ?gems=, ?pity=, ?zone=, ?dummy=, ?class=, ?boost=, ?dice=, ?event=, ?budget=, ?preset=, or ?picks= pre-select local views or shareable configurations without storing personal data or connecting to Roblox accounts. "
-        "Ordinary Snipe for Anime guide pages inherit Megabonk.org's site-wide NitroPay advertising (Site 2373) and site-wide Umami and Google Analytics (GA4) described above; section About, Contact, and 404 pages carry no advertising. "
+        "Optional URL parameters such as ?cat=, ?tier=, ?stage=, ?sort=, ?q=, ?item=, ?target=, ?gems=, ?pity=, ?zone=, ?dummy=, ?class=, ?boost=, ?dice=, ?event=, ?budget=, ?preset=, or ?picks= pre-select local views or shareable configurations in browser memory without storing local cookies or connecting to Roblox accounts (standard page-view analytics may record the visited page URL including query parameters per site-wide policy). "
+        "All Snipe for Anime pages (including About, Contact, and 404) load Megabonk.org's site-wide Umami and Google Analytics (GA4) described above; ordinary content pages inherit site-wide NitroPay advertising (Site 2373), while section About, Contact, and 404 pages carry zero advertising. "
         "External links to roblox.com open Roblox under its own terms and privacy policy.</p>"
     )
 

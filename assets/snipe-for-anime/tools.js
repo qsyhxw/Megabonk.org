@@ -189,6 +189,9 @@
           var mode = sortSelect.value || "default";
           rows.sort(function (a, b) {
             if (mode === "price-asc" || mode === "price-desc") {
+              var ga = parseInt(a.getAttribute("data-price-group") || "0", 10);
+              var gb = parseInt(b.getAttribute("data-price-group") || "0", 10);
+              if (ga !== gb) return ga - gb;
               var pa = parseFloat(a.getAttribute("data-price") || "0");
               var pb = parseFloat(b.getAttribute("data-price") || "0");
               return mode === "price-asc" ? pa - pb : pb - pa;
@@ -569,9 +572,9 @@
       if (outChance) outChance.textContent = (effProb * 100).toFixed(effProb > 0 && effProb < 0.1 ? 2 : 1) + "%";
       if (outPity) {
         if (rolls >= neededForPity) {
-          outPity.textContent = maxGuaranteedCycles + "x Legendary+ Pity";
+          outPity.textContent = "Guaranteed ≥1 Legendary+ (" + maxGuaranteedCycles + " cap" + (maxGuaranteedCycles > 1 ? "s" : "") + ")";
         } else {
-          outPity.textContent = (neededForPity - rolls) + " Gems to Pity";
+          outPity.textContent = (neededForPity - rolls) + " Gems to 150-Cap";
         }
       }
       if (outAvg) outAvg.textContent = "~" + Math.round(100 / cfg.pct).toLocaleString("en-US") + " Gems";
