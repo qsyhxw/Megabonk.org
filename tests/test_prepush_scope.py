@@ -1560,5 +1560,59 @@ class GamesIndexGroupsAndHtmlScopedTests(unittest.TestCase):
         self.assertIn('nova-quest', note)
 
 
+class RootHomeFooterScopeTests(unittest.TestCase):
+    """根 index.html 仅合法调整页脚 <div class="related-sites">（≤3 条 https 外链）时走 root-home 快通路。"""
+
+    def test_real_index_footer_swap_skips_unrelated_game_rebuilds(self):
+        import check_scope as C
+        import prepush_ci
+
+        cur_html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        old_line = '<div class="related-sites">Related Sites: <a href="https://heartopia.life/" target="_blank" rel="noopener">heartopia</a> · <a href="https://calamityroblox.org/" target="_blank" rel="noopener">CALAMITY Roblox Wiki</a></div>'
+        new_line = '<div class="related-sites">Related Sites: <a href="https://heartopia.life/" target="_blank" rel="noopener">heartopia</a> · <a href="https://example.org/" target="_blank" rel="noopener">Example Guide</a></div>'
+        self.assertIn(old_line, cur_html)
+        new_html = cur_html.replace(old_line, new_line, 1)
+
+        scoped = S.expand_registry(['index.html'], lambda p: cur_html, lambda p: new_html)
+        self.assertEqual(scoped, ['root-home/'])
+        self.assertEqual(S.touched_games(scoped), {'root-home'})
+        self.assertTrue(C.file_in_scope('index.html', {'root-home'}))
+        self.assertFalse(C.file_in_scope('pokebonk/index.html', {'root-home'}))
+
+        wf_text = (ROOT / '.github/workflows/validate-integrations.yml').read_text(encoding='utf-8')
+        _, real_steps = prepush_ci.parse_workflow_yaml_stdlib(wf_text)
+        kept, note = S.select_steps(scoped, real_steps)
+        # 跳过 50+ 个独立游戏专区 Rebuild，但保留全部全局共享校验步骤
+        self.assertLess(len(kept), 20)
+        self.assertIn('root-home', note)
+        kept_names = names(kept)
+        self.assertIn('Build and verify game-scoped discovery', kept_names)
+        self.assertIn('Verify clean URLs and matching sitemap and page inventories', kept_names)
+        self.assertIn('Compare integration expectations with previous Git revision', kept_names)
+        self.assertNotIn('Rebuild PokeBonk from versioned source', kept_names)
+        self.assertNotIn('Rebuild Baseball Duels guides', kept_names)
+
+    def test_unsafe_or_overlimit_footer_edits_force_full(self):
+        cur_html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        old_line = '<div class="related-sites">Related Sites: <a href="https://heartopia.life/" target="_blank" rel="noopener">heartopia</a> · <a href="https://calamityroblox.org/" target="_blank" rel="noopener">CALAMITY Roblox Wiki</a></div>'
+        bad_cases = [
+            # 超过 3 条白帽上限
+            '<div class="related-sites">Related Sites: <a href="https://a.com/" target="_blank" rel="noopener">A</a> · <a href="https://b.com/" target="_blank" rel="noopener">B</a> · <a href="https://c.com/" target="_blank" rel="noopener">C</a> · <a href="https://d.com/" target="_blank" rel="noopener">D</a></div>',
+            # 非 https 或危险协议
+            '<div class="related-sites">Related Sites: <a href="http://insecure.com/" target="_blank" rel="noopener">A</a></div>',
+            '<div class="related-sites">Related Sites: <a href="javascript:alert(1)" target="_blank" rel="noopener">A</a></div>',
+            # 注入脚本或事件处理器
+            '<div class="related-sites">Related Sites: <a href="https://a.com/" target="_blank" rel="noopener">A</a><script>alert(1)</script></div>',
+            # 重复域名
+            '<div class="related-sites">Related Sites: <a href="https://a.com/" target="_blank" rel="noopener">A1</a> · <a href="https://a.com/x" target="_blank" rel="noopener">A2</a></div>',
+        ]
+        for bad_line in bad_cases:
+            bad_html = cur_html.replace(old_line, bad_line, 1)
+            self.assertEqual(S.expand_registry(['index.html'], lambda p: cur_html, lambda p: bad_html), ['index.html'])
+        # 改动页脚以外任意字符也必须回退全量
+        body_changed = cur_html.replace('Unofficial fan site for Megabonk.', 'Unofficial fan site for Megabonk!', 1)
+        self.assertEqual(S.expand_registry(['index.html'], lambda p: cur_html, lambda p: body_changed), ['index.html'])
+
+
 if __name__ == '__main__':
     unittest.main()

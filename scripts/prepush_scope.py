@@ -105,7 +105,7 @@ _SCRIPT_NAME_RE = re.compile(r'^[A-Za-z0-9_]+\.py$')
 _FORBIDDEN_DIRS = frozenset({
     '', '/', 'assets/', 'data/', 'scripts/', 'tests/', 'config/', '.github/', '.githooks/',
     'guides/', 'functions/', 'about/', 'contact/', 'games/', 'play/',
-    'faq/', 'database/', 'download/', 'tier-lists/', 'watch-config/',
+    'faq/', 'database/', 'download/', 'tier-lists/', 'watch-config/', 'root-home/',
 })
 # 主站纯静态内容目录（无任何第三方游戏专区生成器写入；guides/ 与 mods/ 含 build_longtail_main 产物不在此列）。
 # 仅改动这些目录下的静态页面（.html/.htm 或登记文件展开的 clean URL 路径）时，可安全跳过无关第三方游戏专区的 Rebuild，
@@ -114,6 +114,10 @@ MAIN_STATIC_DIRS = frozenset({'faq/', 'database/', 'download/', 'tier-lists/'})
 # 纯通知型版本哨兵/同行监控配置文件（永不生成公开 HTML，经严格 JSON 结构校验后走 watch-config 快通路，跳过无关专区 Rebuild，保留全站校验与 test_site_watch）。
 WATCH_CONFIG_FILES = frozenset({'config/sentinel.json', 'config/competitor-watch.json'})
 WATCH_CONFIG_TOKEN = 'watch-config'
+# 首页受控页脚区（<div class="related-sites">，严格白帽上限 ≤3 条纯 https 外链，经逐字节骨架校验后走 root-home 快通路，
+# 跳过无关游戏专区 Rebuild，仍保留全部全局校验与主站长尾/发现页检查）。
+ROOT_HOME_TOKEN = 'root-home'
+MAX_RELATED_SITE_LINKS = 3
 _FORBIDDEN_FILE_PREFIXES = frozenset({
     '', '/', 'assets/', 'data/', 'scripts/', 'tests/', 'config/', '.github/', '.githooks/',
     'data/content-dates', 'data/game-seo', 'data/game-sections', 'data/games-index-groups',
@@ -154,9 +158,11 @@ def owner_of(path, games=None):
         # 本专区自己的生成脚本只产出本专区页面（写根目录共享文件的部分由保留的重建步骤和发现页覆盖）
         if path.startswith('scripts/') and path[len('scripts/'):] in spec['scripts']:
             return game
-    # 经 expand_registry() 结构校验通过的纯通知型监控配置虚拟标记
+    # 经 expand_registry() 结构校验通过的纯通知型监控配置或首页受控页脚虚拟标记
     if path == f'{WATCH_CONFIG_TOKEN}/':
         return WATCH_CONFIG_TOKEN
+    if path == f'{ROOT_HOME_TOKEN}/':
+        return ROOT_HOME_TOKEN
     # 主站纯静态页面目录：仅放行 HTML 文件或登记文件展开的 clean URL 路径（无非 HTML 扩展名、无路径穿越）
     if '..' not in path:
         for d in MAIN_STATIC_DIRS:
@@ -270,6 +276,10 @@ _GAME_CARD_RE = re.compile(
     re.S,
 )
 _PRIVACY_LINE_RE = re.compile(r'^<h2\s+id="([a-z0-9-]+)">[^<]+</h2><p>.*?</p>$')
+_RELATED_SITES_DIV_RE = re.compile(r'(<div\s+class="related-sites">)(.*?)(</div>)', re.S)
+_RELATED_SITE_LINK_RE = re.compile(
+    r'^<a\s+href="(https://[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(?:/[^"\s<>]*)?)"\s+target="_blank"\s+rel="(noopener(?:\s+noreferrer)?|noopener\s+nofollow|nofollow\s+noopener)">([^<>]{1,80})</a>$'
+)
 _WORKFLOW_STEP_SPLIT_RE = re.compile(r'(?m)^(?=      - name: )')
 
 
@@ -732,8 +742,36 @@ def _parse_card_grid(grid_html):
     return items
 
 
+def _validate_related_sites_inner(inner_html):
+    """严格校验首页页脚 <div class="related-sites"> 内容：仅允许 Related Sites: + 1~3 条纯 https 外链，禁脚本/事件/超额堆链。"""
+    if not isinstance(inner_html, str) or _UNSAFE_HTML_RE.search(inner_html):
+        return False
+    s = inner_html.strip()
+    if not s.startswith('Related Sites:'):
+        return False
+    body = s[len('Related Sites:'):].strip()
+    if not body:
+        return False
+    parts = [p.strip() for p in body.split('·')]
+    if not parts or len(parts) > MAX_RELATED_SITE_LINKS:
+        return False
+    seen_hosts = set()
+    for part in parts:
+        m = _RELATED_SITE_LINK_RE.match(part)
+        if not m:
+            return False
+        url, label = m.group(1), m.group(2).strip()
+        if not label or '..' in url:
+            return False
+        host = _HOST_RE.match(url).group(0).lower() if _HOST_RE.match(url) else ''
+        if not host or host in seen_hosts:
+            return False
+        seen_hosts.add(host)
+    return True
+
+
 def _index_discovery_entries(old, new, gmap):
-    """校验 index.html 仅改动 #more-games .game-discovery-grid 内的单专区卡片（及同步总计数字），页面其余字节 100% 不变。"""
+    """校验 index.html 仅改动 #more-games 单专区卡片（及同步总计数字）和/或页脚 <div class="related-sites">（≤3 条白帽 https 外链），页面其余字节 100% 不变。"""
     o_norm = old.replace('\r\n', '\n')
     n_norm = new.replace('\r\n', '\n')
     mo = list(_DISCOVERY_SECTION_RE.finditer(o_norm))
@@ -764,8 +802,20 @@ def _index_discovery_entries(old, new, gmap):
 
     o_skel = o_norm[:mo[0].start()] + o_prefix_norm + '__DISCOVERY_GRID_PLACEHOLDER__' + mo[0].group(3) + o_norm[mo[0].end():]
     n_skel = n_norm[:mn[0].start()] + n_prefix_norm + '__DISCOVERY_GRID_PLACEHOLDER__' + mn[0].group(3) + n_norm[mn[0].end():]
+
+    related_changed = False
     if o_skel != n_skel:
-        return None
+        ro = list(_RELATED_SITES_DIV_RE.finditer(o_skel))
+        rn = list(_RELATED_SITES_DIV_RE.finditer(n_skel))
+        if len(ro) != 1 or len(rn) != 1:
+            return None
+        if not (_validate_related_sites_inner(ro[0].group(2)) and _validate_related_sites_inner(rn[0].group(2))):
+            return None
+        o_skel2 = o_skel[:ro[0].start()] + ro[0].group(1) + '__RELATED_SITES_PLACEHOLDER__' + ro[0].group(3) + o_skel[ro[0].end():]
+        n_skel2 = n_skel[:rn[0].start()] + rn[0].group(1) + '__RELATED_SITES_PLACEHOLDER__' + rn[0].group(3) + n_skel[rn[0].end():]
+        if o_skel2 != n_skel2:
+            return None
+        related_changed = (ro[0].group(2) != rn[0].group(2))
 
     def parse_cards(grid_html):
         items = _parse_card_grid(grid_html)
@@ -793,6 +843,8 @@ def _index_discovery_entries(old, new, gmap):
     # 若仅改动总计数而未改动任何卡片，回退全量
     if not entries and o_count != n_count:
         return None
+    if related_changed:
+        entries.add(f'{ROOT_HOME_TOKEN}/')
     return entries
 
 
