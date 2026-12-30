@@ -33,7 +33,7 @@ GAME_URL = 'https://pokedive.com/en/'
 WIKI_URL = 'https://pokedive.com/en/wiki/'
 WIKI_MOVES_URL = 'https://pokedive.com/en/wiki/moves/'
 DISCORD_URL = 'https://pokedive.com/discord'
-UPDATED = '30 December 2026'
+UPDATED = '31 December 2026'
 BYLINE = f'By Megabonk.org · Updated {UPDATED} · Unofficial fan-game guide. Pokémon artwork and names belong to their respective owners.'
 
 APEX_DATA = json.loads((ROOT / 'data' / 'pokedive-apex.json').read_text(encoding='utf-8'))
@@ -320,7 +320,8 @@ def build_hub():
     )
 
     updates_data = [
-        ('2026-12-30', '30 Dec 2026', f'Mega Evolutions ({len(MEGA_ROSTER)} Megas), {len(LEGENDARY_FORMS)} Legendary Form Changes, 3D Beta & Staircase Hordes synced', f'Added all {len(MEGA_ROSTER)} Mega Evolutions (Bond {MEGA_RULES["bond_level"]} / {MEGA_RULES["bond_floors"]} floors + Guardian clear, {MEGA_RULES["duration_sec"]}s, +{MEGA_RULES["damage_bonus_pct"]}% dmg, −{MEGA_RULES["damage_reduction_pct"]}% dmg taken), {len(LEGENDARY_FORMS)} Legendary Form Changes, {TOTAL_WIKI_MOVES} Wiki moves (+99 Mega/form variants), 3-wave Staircase Hordes and the Try 3D (beta) graphics toggle.', '/pokedive/raids-multiplayer/#mega-forms'),
+        ('2026-12-31', '31 Dec 2026', f'8 Legendary & Mythical Mega Evolutions added ({len(MEGA_ROSTER)} Megas total, {TOTAL_WIKI_MOVES} Wiki moves)', f'Expanded Mega Evolutions from 26 to {len(MEGA_ROSTER)} with 8 Legendary/Mythical Megas (Mega Mewtwo Y, Mega Latias, Mega Latios, Mega Rayquaza, Mega Darkrai, Mega Zygarde, Mega Diancie and Mega Zeraora), bringing Mega + Legendary Form kits to {len(MEGA_ROSTER) + len(LEGENDARY_FORMS)} total and official Wiki moves to {TOTAL_WIKI_MOVES} entries (+24).', '/pokedive/moves/#mega-moves'),
+        ('2026-12-30', '30 Dec 2026', 'Mega Evolutions launch, 7 Legendary Form Changes, 3D Beta & Staircase Hordes synced', f'Added Mega Evolutions (Bond {MEGA_RULES["bond_level"]} / {MEGA_RULES["bond_floors"]} floors + Guardian clear, {MEGA_RULES["duration_sec"]}s, +{MEGA_RULES["damage_bonus_pct"]}% dmg, −{MEGA_RULES["damage_reduction_pct"]}% dmg taken), {len(LEGENDARY_FORMS)} Legendary Form Changes, 3-wave Staircase Hordes and the Try 3D (beta) graphics toggle.', '/pokedive/raids-multiplayer/#mega-forms'),
         ('2026-12-30', '30 Dec 2026', 'Arceus, Garchomp & Deoxys deep guides + interactive 65/35 Build Calculator', 'Published dedicated single-entity guides for Arceus (9 Plates/Azure Flute), Garchomp (Gible F9→Garchomp F94+) and Deoxys (4 Formes), plus a URL-shareable 65/35 Build Calculator and 63 Apex route filter.', '/pokedive/best-pokemon/#calculator'),
         ('2026-12-25', '25 Dec 2026', 'Moves database, 4 ten-player raids, Coliseum & Mailbox codes synced', f'Added the filterable {len(MASTERY_CHAINS)}-chain Moves & Ultimates database, the {len(RAIDS)}-raid & Coliseum co-op guide, Premier Ball ×2 shiny rules, IV Forge floors and PWA save-transfer codes.', '/pokedive/raids-multiplayer/'),
         ('2026-12-23', '23 Dec 2026', 'Everstone, 22 client languages, HUD toggles & Apex guide added', f'Added Everstone and all {len(HELD_ITEMS)} Held Items to Haven, synced 22 client languages and mobile HUD hide toggles, and published the {len(APEX_LIST)}-Pokémon Apex & no-immunity type guide.', '/pokedive/best-pokemon/'),
@@ -333,7 +334,7 @@ def build_hub():
     updates = f'<section class="pd-section" id="updates"><div class="wrap"><h2>Latest updates</h2><ul class="pd-updates">{ups}</ul></div></section>'
 
     codes_table = table(
-        ['Code type in PokéDive', 'Where to enter it', 'Current status (30 Dec 2026)'],
+        ['Code type in PokéDive', 'Where to enter it', 'Current status (31 Dec 2026)'],
         [
             ['<strong>Gift code</strong> (official drops)', 'Town → <strong>Mailbox</strong> → <em>Got a code? Type it here</em> → <strong>Redeem</strong>', 'Redemption box is live (4–24 chars; rewards arrive in Mailbox), but <strong>no permanent public promo code</strong> is currently active.'],
             ['<strong>Retired Beta code</strong> (<code>REDDIT</code>)', 'Old closed-Beta sign-up gate', '<strong>Obsolete</strong> since 28 Oct 2026 — guest and account play are open to everyone.'],
@@ -1103,8 +1104,8 @@ def build_moves():
         ('mega-moves', f'All {len(MEGA_ROSTER) + len(LEGENDARY_FORMS)} Mega & Legendary Form exclusive moves',
          f'<p><strong>Activating a Mega Evolution ({len(MEGA_ROSTER)} Megas) or Legendary Form Change ({len(LEGENDARY_FORMS)} Legendaries) on a route immediately fills your ultimate gauge and swaps in a dedicated signature special and form ultimate for {MEGA_RULES["duration_sec"]} seconds</strong> (once per floor; ends if fainted). '
          f'Six forms also gain a new type combination while transformed: <strong>{escape(", ".join(type_changers))}</strong>. Check <a href="/pokedive/raids-multiplayer/#mega-forms">Bond {MEGA_RULES["bond_level"]} ({MEGA_RULES["bond_floors"]} floors) unlock rules and damage modifiers →</a></p>'
-         + table(['Transformed form', 'Unlock item', 'Type (change in bold)', 'Exclusive special', 'Form ultimate'], mega_move_rows, 'All 33 Mega Evolution and Legendary Form exclusive moves and ultimates in PokéDive')
-         + f'<p class="notice"><strong>30 Dec 2026 balance note:</strong> In the same client and Wiki update that added these {len(MEGA_ROSTER) + len(LEGENDARY_FORMS)} form kits (+99 3-tier Wiki move entries), {len(SIG_DOWNGRADES)} existing signature moves stepped down from <em>Very high</em> to <em>High</em> damage on the official Wiki: {escape(", ".join(SIG_DOWNGRADES))}.</p>'),
+         + table(['Transformed form', 'Unlock item', 'Type (change in bold)', 'Exclusive special', 'Form ultimate'], mega_move_rows, f'All {len(MEGA_ROSTER) + len(LEGENDARY_FORMS)} Mega Evolution and Legendary Form exclusive moves and ultimates in PokéDive')
+         + f'<p class="notice"><strong>30–31 Dec 2026 expansion &amp; balance note:</strong> These {len(MEGA_ROSTER) + len(LEGENDARY_FORMS)} Mega and Legendary Form kits add {3 * (len(MEGA_ROSTER) + len(LEGENDARY_FORMS))} 3-tier move entries to the official Wiki (26 Megas + 7 Legendary Form Changes on 30 Dec, followed by 8 Legendary/Mythical Megas on 31 Dec). In the 30 Dec balance pass, {len(SIG_DOWNGRADES)} existing signature moves stepped down from <em>Very high</em> to <em>High</em> damage: {escape(", ".join(SIG_DOWNGRADES))}.</p>'),
 
         ('status-combos', f'Primer & Finisher status combos + {len(MOVE_SHAPES)} shapes',
          '<p>PokéDive rewards pairing a <strong>Primer move</strong> (marked with a solid dot in-game) that inflicts a status with a <strong>Finisher move</strong> (marked with a diamond) that consumes that status for heavy bonus damage (displayed as <em>Finisher!</em>). If a Finisher hits an enemy without its required status, it deals normal damage only:</p>'
@@ -1291,7 +1292,7 @@ def build_raids_multiplayer():
          'Check any Pokémon’s <strong>History</strong> tab in your haven to track remaining floors (Spinda’s Café <em>Bond Feast</em> doubles Bond progress per run):</p>'
          + mega_compare_table
          + f'<p><strong>All {len(MEGA_ROSTER)} eligible Mega lines:</strong> {escape(mega_names_list)} (pre-evolutions count toward Bond and stone unlocks; Charizard X shifts to Fire/Dragon, Altaria to Dragon/Fairy, and Lopunny to Normal/Fighting). '
-         'See <a href="/pokedive/moves/#mega-moves">all 33 exclusive Mega and Legendary Form moves &amp; ultimates →</a></p>'
+         f'See <a href="/pokedive/moves/#mega-moves">all {len(MEGA_ROSTER) + len(LEGENDARY_FORMS)} exclusive Mega and Legendary Form moves &amp; ultimates →</a></p>'
          + leg_form_table
          + '<p class="notice"><strong>Raid &amp; Coliseum boundary:</strong> Mega buttons and Legendary form buttons only appear on standard route expeditions — plan 10-player Raid and Coliseum squads around base types, held items, Dojo training and <a href="/pokedive/moves/">72 standard mastery chains</a>.</p>'),
 
@@ -1311,7 +1312,7 @@ def build_raids_multiplayer():
          '<details><summary>How many players can play PokéDive together?</summary><p>Standard route expeditions support 1 to 5 players via friend invites or 6-character party codes, and endgame raids (Arceus, Deoxys, Articuno and Three Regis) support 1 to 10 players at fixed Lv 50.</p></details>'
          '<details><summary>How do you get Bottle Caps in PokéDive?</summary><p>Earn Bottle Caps by defeating the Champion in Gold League (1 Cap) or Master League (2 Caps, plus 1 Cap per Endless act) inside The Coliseum, or through Raid rewards. Each Bottle Cap raises one chosen IV of your Arceus straight to 31.</p></details>'
          '<details><summary>Can you use an Escape Rope inside raids or the Haunted Mansion?</summary><p>No. All four 10-player raids disallow bag items and Escape Ropes, and the Haunted Mansion event also disables shops, camps and Escape Ropes until Spiritomb falls.</p></details>'
-         '<details><summary>Can you use Mega Evolution inside PokéDive raids or The Coliseum?</summary><p>No. Both Mega Evolutions (26 Pokémon) and Legendary Form Changes (7 Legendaries) work on standard routes only — once per floor for 35 seconds after unlocking that individual Pokémon’s Mega Stone or form item at Bond 5 (100 floors) plus a floor 25/50/75+ guardian clear.</p></details>'),
+         f'<details><summary>Can you use Mega Evolution inside PokéDive raids or The Coliseum?</summary><p>No. Both Mega Evolutions ({len(MEGA_ROSTER)} Pokémon) and Legendary Form Changes ({len(LEGENDARY_FORMS)} Legendaries) work on standard routes only — once per floor for {MEGA_RULES["duration_sec"]} seconds after unlocking that individual Pokémon’s Mega Stone or form item at Bond {MEGA_RULES["bond_level"]} ({MEGA_RULES["bond_floors"]} floors) plus a floor 25/50/75+ guardian clear.</p></details>'),
     ]
 
     toc = '<nav class="toc" aria-label="On this page"><strong>On this page</strong>' + ''.join(

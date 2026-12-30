@@ -394,7 +394,7 @@ PAGES['mobile/'] = dict(
 # ---------------------------------------------------------------- save and sync (08 F6)
 PAGES['save-and-sync/'] = dict(
     format='fix', h1='PokéSurvivor save and sync: keep your progress',
-    updated_iso='2026-12-26',
+    updated_iso='2026-12-31',
     desc='Fix missing PokéSurvivor progress: why guest progress is lost, how account saves and runs sync between devices, and what to do when coins, tickets or eggs seem missing.',
     answer='Progress is only kept with an account. If the menu says “Guest mode: not saved”, sign up before you close the game; then log in with the same account on any other device.',
     lead=ol([
@@ -416,10 +416,11 @@ PAGES['save-and-sync/'] = dict(
              ['Play-page progress not on pokesurvivor.com', 'Our ' + a('play/', 'Play page') + ' loads a third-party edition (pokesurvivor.pro)', 'Use one site for your main progress'],
              ['Cannot open Advent calendar or redeem a gift code', 'Playing as guest, missed that day’s date, or code already used', 'Log in to an online account first; open the Advent calendar from the gift icon in the top bar next to What’s new (boxes 1–24 Dec open on their own date except 1–2 Dec), redeem public codes in Settings → Codes (once per account), or claim weekly and extra creator codes in Communities'],
              ['Active run ended when a Creator tournament started or was cancelled', '18 December 2026 Creator tournament handoff', 'When a Creator tournament starts, any run you were already playing ends and is saved automatically; if a creator cancels a tournament even after it starts, your tournament run ends, is saved and pays out as usual'],
+             ['Forgot account password or need to change it', 'Name-and-password account without Gmail recovery, or outdated password (updated 30 December 2026)', 'Open Settings › Account to change your password; if you do not know the current password, confirm with your linked Gmail to set a new one (if no Gmail was linked beforehand, there is no other recovery path)'],
          ]) + fig('account')),
         ('account', 'Protect your account',
-         ul(['Link a Gmail account when the game asks “Afraid of losing your account?”, so you can log in with Google if you forget your password.',
-             'The login panel has a “Forgot your password?” link.',
+         ul(['<strong>Password changes &amp; Gmail recovery (updated 30 December 2026):</strong> open <strong>Settings › Account</strong> to change your password. If you do not know your current password, confirm with your linked Gmail and set a new one. If you play with a name and password, link your Gmail in <strong>Settings › Account</strong> or from the <strong>mailbox</strong>—it is the only way to recover your account if you forget your password.',
+             'The login panel also has a “Forgot your password?” link for accounts with Gmail recovery linked.',
              'Do not play the same account in two tabs while buying; the 14 November update fixed items lost that way.',
              'An online account is also required to claim Advent calendar daily gifts (from the top-bar gift icon next to What’s new, 1–24 Dec), redeem ' + a('codes/', 'gift codes in Settings → Codes or Communities') + ', join Creator communities (up to 3; Monday Mailbox rewards) and enter ' + a('events/#december-update', 'Creator tournaments') + '. Creators can tap <strong>“Go to your creator page”</strong> inside Communities to open their dashboard at pokesurvivor.com/creators with the same account.',
              '<strong>Nickname changes (added 4 December 2026):</strong> you can rename your account in Settings → Account — the first change is free, the second costs 1,000,000 PokéCoins, the third 5,000,000, and 10,000,000 each time after that. Since 16 December, if a rename cannot be completed, “Couldn’t change the nickname” also shows the specific reason.',
@@ -473,7 +474,7 @@ PAGES['multiplayer/'] = dict(
 # ---------------------------------------------------------------- troubleshooting (08 F6)
 PAGES['troubleshooting/'] = dict(
     format='fix', h1='PokéSurvivor not working: freezes, lag and loading',
-    updated_iso='2026-12-28',
+    updated_iso='2026-12-31',
     desc='Fix PokéSurvivor not loading, freezing or lagging: graphics settings that cut stutter, phone orientation, co-op ping, and what to try when a run or room gets stuck.',
     answer='Most stutter and freezes go away with lower graphics settings. Reload pokesurvivor.com in its own tab, then set Quality to Low and Pokémon effects to “Only my partner”.',
     lead=ol([
@@ -504,6 +505,7 @@ PAGES['troubleshooting/'] = dict(
              ['Run ended, choice skipped or picked itself, pause resumed or join asked for a code in a Creator tournament', '18–25 December 2026 Creator tournament rules', 'Tier 3 tournaments can require a stream join code; starting a tournament ends and saves any other active run; level-up cards and items pick one at random after 5 s; since 25 December, fusions, powers, evolutions, forms and the Move Deleter also get 5 s (down from 10) and give nothing if you do not choose (fusion and power are lost, evolution and form stay as they are, Move Deleter changes nothing), and pausing ends after 30 s; falling switches to spectating survivors (◀ ▶ or list, summary anytime); last survivor wins automatically, and creator-cancelled runs still save and pay out'],
              ['Creator’s extra code missing in the Communities window', 'Communities display bug (fixed 28 December 2026)', 'Reload pokesurvivor.com: a creator’s extra code now appears inside the game’s Communities window next to the weekly Code of the week'],
              ['Golden Mastery aura hides a Pokémon’s Prestige colours', 'Default combined aura display (selector added 28 December 2026)', 'Open the Wardrobe to choose which aura each Pokémon shows—default, prestige only or mastery only; your co-op group sees your choice too'],
+             ['Forgot password or want to change an account password', 'Password &amp; Gmail recovery flow (added 30 December 2026)', 'Open Settings › Account to change your password, or confirm with your linked Gmail to set a new one; link Gmail in Settings › Account or from the mailbox if you use a name and password, as it is the only way to recover a forgotten password'],
              ['Enemies freeze at the screen edge', 'Very unusual window shape', 'Return the window to a normal size'],
          ]) + fig('graphics')),
         ('stuck', 'Stuck runs and rooms',
