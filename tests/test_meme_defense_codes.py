@@ -1,4 +1,4 @@
-"""Unit tests for Meme Defense dual-clock code filtering & data integrity (stdlib only)."""
+"""Unit tests for Meme Defense dual-clock code filtering, single-entity builds & data integrity (stdlib only)."""
 import sys
 import unittest
 from pathlib import Path
@@ -59,6 +59,26 @@ class TestMemeDefenseCodes(unittest.TestCase):
         for u in self.data["units"]:
             p = ROOT / u["icon"].lstrip("/")
             self.assertTrue(p.is_file(), f"Missing unit icon: {u['icon']}")
+
+    def test_unit_builds_and_endgame_modes_integrity(self):
+        builds = self.data.get("unit_builds", [])
+        self.assertGreaterEqual(len(builds), 3)
+        slugs = [b["slug"] for b in builds]
+        self.assertEqual(len(slugs), len(set(slugs)))
+        unit_slugs = {u["slug"] for u in self.data["units"]}
+        for b in builds:
+            self.assertIn(b["unit_slug"], unit_slugs)
+            self.assertEqual(len(b["slots"]), 4)
+            self.assertGreaterEqual(len(b["core_cards"]), 4)
+            self.assertTrue(any("?preset=" in a["href"] or "?unit=" in a["href"] for a in b["actions"]))
+            for s in b["slots"]:
+                self.assertTrue((ROOT / s["icon"].lstrip("/")).is_file())
+            for mc in b["core_cards"]:
+                self.assertTrue((ROOT / mc["img"].lstrip("/")).is_file())
+        modes = self.data.get("endgame_modes", [])
+        self.assertGreaterEqual(len(modes), 6)
+        for m in modes:
+            self.assertTrue((ROOT / m["icon"].lstrip("/")).is_file())
 
 
 if __name__ == "__main__":

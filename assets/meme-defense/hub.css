@@ -337,6 +337,87 @@ body.meme-defense-hub main.md-hub-main {
   font-size: 0.86rem;
 }
 
+.meta-unit-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.builds-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 28px;
+}
+
+.build-spot-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: linear-gradient(155deg, #241642 0%, #150d26 100%);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  color: var(--ink);
+  text-decoration: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.build-spot-card:hover,
+.build-spot-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--magenta);
+}
+
+.build-spot-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.build-spot-head img {
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  border: 2px solid var(--accent);
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+}
+
+.build-spot-card h3 {
+  margin: 0;
+  font-size: 1.24rem;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.build-spot-meta {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+
+.build-spot-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.build-spot-cta {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
 /* Updates Strip */
 .updates-list {
   display: grid;
@@ -381,7 +462,8 @@ body.meme-defense-hub main.md-hub-main {
     grid-template-columns: 1fr;
     gap: 18px;
   }
-  .meta-preview-grid {
+  .meta-preview-grid,
+  .builds-showcase-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .updates-list {
@@ -410,7 +492,8 @@ body.meme-defense-hub main.md-hub-main {
     width: 44px;
     height: 44px;
   }
-  .meta-preview-grid {
+  .meta-preview-grid,
+  .builds-showcase-grid {
     grid-template-columns: 1fr;
   }
 }
