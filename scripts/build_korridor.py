@@ -361,7 +361,7 @@ def build_home(data, items_data, ach_data, page_dates):
         </a>
         <div class="entity-card-body">
           <h3><a href="/korridor/echo-focus-build/">Echo + Focus + Scar Boss Build</a></h3>
-          <p>Sorbonne altar unlock order, Echo delay halving (0.875s → 0.21875s), Scar 5× proc engine, 4-cannon spread cap, and Silver Bullet rapid variant.</p>
+          <p>Sorbonne altar unlock order, Echo delay (0.875s → 0.4375s boss → 0.21875s Gem), Scar 5× proc engine, 4-pair spread sweet spot, and Silver Bullet variant.</p>
           <div class="entity-card-links">
             <a href="/korridor/echo-focus-build/">Full guide →</a>
             <a href="/korridor/builds/?preset=focus-echo-boss#weight-calc-sec">Load calculator preset</a>
@@ -1872,7 +1872,7 @@ def build_echo_focus_page(data, items_data, ach_data, page_dates):
         <li><strong>Countering Bullet Noise:</strong> Taking <strong>Noise</strong> (+80% fire rate, +2 bullet noise) works well for wave clearing only if you offset its deviation with <strong>Focus</strong> (-1 noise, -10% spread) and/or <strong>Radius Gem</strong> (-1 noise in <a href="/korridor/runes-tier-list/?gshop=Constantinople#unique-gems">Constantinople</a>).</li>
         <li><strong>24 Dec Negative-Weight Rework:</strong> Negative weight from <strong>Glass Nail</strong> (-50) and <strong>Von abegescheidenheit</strong> (-20) now stacks <em>additively</em> with Haste/Radius instead of multiplying fire rate. Use negative weight to zero out Spread/Silver Bullet drag rather than chasing extreme negative totals, and lean on multiplicative scalers (Echo, Portals, Hystery, Passion, Genoan Scales).</li>
         <li><strong>Avoid the 1–2 Stack Holy Laser Trap:</strong> During Holy Fervor, 1 stack of Holy Laser slows reload 3× and 2 stacks slows reload 1.5×. Never pick a lone Holy Laser copy on a Scar/Echo rapid-hit run.</li>
-        <li><strong>Endless Fire-Rate &amp; Size Caps:</strong> Fire rate hard-caps at <strong>10,000 bullets/sec</strong> (packing shots above 400/s into higher-damage rounds), and the 24 Dec patch capped bullet size smaller so late Endless corridors stay readable.</li>
+        <li><strong>Endless Fire-Rate &amp; Size Caps:</strong> Fire rate hard-caps at <strong>10,000 bullets/sec</strong> with automatic bullet packing at extreme fire rates, and the 24 Dec patch capped bullet size smaller so late Endless corridors stay readable.</li>
       </ul>
     </section>
 
@@ -1907,7 +1907,7 @@ def build_echo_focus_page(data, items_data, ach_data, page_dates):
     html = shell(
         BASE + "echo-focus-build/",
         "KORRIDOR Echo & Focus Build: Scar Boss Shredder & Endless",
-        "KORRIDOR Echo, Focus, and Scar build for the 24 Dec Winter Patch: Sorbonne altar unlock order, Echo Gem math, 4-cannon spread cap, and Endless DPS.",
+        "KORRIDOR Echo, Focus, and Scar build for the 24 Dec Winter Patch: Sorbonne altar unlock order, Echo Gem math, 4-pair spread sweet spot, and Endless DPS.",
         main,
         "/assets/korridor/frames/sorbonne-fire-burst.webp",
         fmt="build",
@@ -2040,7 +2040,7 @@ def build_sloth_boss_page(data, items_data, ach_data, page_dates):
       <ul>
         <li><strong>Sloth Endless HP Nerfed (24 Dec):</strong> Because negative weight switched from multiplicative to additive fire-rate scaling in the Winter Patch, TinyToad nerfed Sloth's HP in Endless Mode to keep deep loops fair.</li>
         <li><strong>Reworked Anti-Sloth Busts (24 Dec):</strong> <strong>Bust of Saint Francis</strong> now protects only against Boss Strikes, Arrows, and Lances; <strong>Bust of Saint Elizabeth</strong> now protects against Magic, Fire, and Plague plus passive regen.</li>
-        <li><strong>Smaller Bullet-Size Cap &amp; 10,000/s Cap:</strong> Fire rate remains hard-capped at <strong>10,000 bullets/sec</strong> (shots above 400/s pack into consolidated higher-damage rounds), boss loots cap at 20/sec, and 24 Dec capped bullet size smaller so Sloth's pendulum stays readable in Endless+2.</li>
+        <li><strong>Smaller Bullet-Size Cap &amp; 10,000/s Cap:</strong> Fire rate remains hard-capped at <strong>10,000 bullets/sec</strong> with automatic bullet packing at extreme fire rates, boss loots cap at 20/sec, and 24 Dec capped bullet size smaller so Sloth's pendulum stays readable in Endless+2.</li>
         <li><strong>Remastered Endless OST &amp; 25 Dec Hotfix:</strong> The Winter Patch added a new Endless+1 track and faster Endless+2+ Sorbonne track, and the 25 Dec Hotfix resolved Endless music timing breaking past Level 8.</li>
       </ul>
     </section>

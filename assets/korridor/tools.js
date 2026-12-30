@@ -130,14 +130,19 @@
 
     var activePresetId = "";
 
+    function getPreset(pid) {
+      return pid && Object.prototype.hasOwnProperty.call(PRESETS, pid) ? PRESETS[pid] : null;
+    }
+
     function setActivePresetUI(pid) {
-      activePresetId = pid || "";
+      var pr = getPreset(pid);
+      activePresetId = pr ? pid : "";
       presetBtns.forEach(function (b) {
         b.setAttribute("aria-pressed", b.getAttribute("data-preset") === activePresetId ? "true" : "false");
       });
       if (outPresetNote) {
-        if (activePresetId && PRESETS[activePresetId]) {
-          outPresetNote.textContent = "Preset loaded: " + PRESETS[activePresetId].label + " — " + PRESETS[activePresetId].note;
+        if (pr) {
+          outPresetNote.textContent = "Preset loaded: " + pr.label + " — " + pr.note;
           outPresetNote.hidden = false;
         } else {
           outPresetNote.textContent = "";
@@ -148,7 +153,7 @@
 
     function buildCalcParams() {
       var p = new URLSearchParams();
-      if (activePresetId && PRESETS[activePresetId]) {
+      if (getPreset(activePresetId)) {
         p.set("preset", activePresetId);
         return p;
       }
@@ -208,7 +213,7 @@
     }
 
     function applyPreset(pid, shouldSyncUrl) {
-      var pr = PRESETS[pid];
+      var pr = getPreset(pid);
       if (!pr) return false;
       allBoxes.forEach(function (cb) { cb.checked = false; });
       runeBoxes.forEach(function (cb) {
@@ -238,7 +243,7 @@
     cardPresetLinks.forEach(function (a) {
       a.addEventListener("click", function (ev) {
         var pid = a.getAttribute("data-load-preset");
-        if (pid && PRESETS[pid]) {
+        if (getPreset(pid)) {
           ev.preventDefault();
           applyPreset(pid, true);
           var sec = document.getElementById("weight-calc-sec");
@@ -270,7 +275,7 @@
     // Hydrate from URL query params (?preset=... or ?runes=...&offset=...)
     var cParams = new URLSearchParams(window.location.search);
     var pPreset = (cParams.get("preset") || "").trim().toLowerCase();
-    if (pPreset && PRESETS[pPreset]) {
+    if (getPreset(pPreset)) {
       applyPreset(pPreset, false);
     } else {
       var rParam = (cParams.get("runes") || "").trim().toLowerCase();
@@ -312,13 +317,13 @@
     var gShare = document.getElementById("gem-share");
     var gShareStatus = document.getElementById("gem-share-status");
 
-    function buildRuneGemParams() {
+    function buildRuneGemParams(includeFreeText) {
       var p = new URLSearchParams();
-      if (rSearch && rSearch.value.trim()) p.set("q", rSearch.value.trim());
+      if (includeFreeText && rSearch && rSearch.value.trim()) p.set("q", rSearch.value.trim());
       if (rArea && rArea.value !== "all") p.set("area", rArea.value);
       if (rTier && rTier.value !== "all") p.set("tier", rTier.value);
       if (rSort && rSort.value !== "tier") p.set("sort", rSort.value);
-      if (gSearch && gSearch.value.trim()) p.set("gq", gSearch.value.trim());
+      if (includeFreeText && gSearch && gSearch.value.trim()) p.set("gq", gSearch.value.trim());
       if (gShop && gShop.value !== "all") p.set("gshop", gShop.value);
       return p;
     }
@@ -353,8 +358,8 @@
           if (sortBy === "weight") {
             return Number(b.getAttribute("data-weight") || -1) - Number(a.getAttribute("data-weight") || -1);
           }
-          var ta = tierRank[a.getAttribute("data-tier")] || 9;
-          var tb = tierRank[b.getAttribute("data-tier")] || 9;
+          var ta = Object.prototype.hasOwnProperty.call(tierRank, a.getAttribute("data-tier")) ? tierRank[a.getAttribute("data-tier")] : 9;
+          var tb = Object.prototype.hasOwnProperty.call(tierRank, b.getAttribute("data-tier")) ? tierRank[b.getAttribute("data-tier")] : 9;
           if (ta !== tb) return ta - tb;
           return (a.getAttribute("data-name") || "").localeCompare(b.getAttribute("data-name") || "");
         });
@@ -372,12 +377,14 @@
         tbody.appendChild(rEmpty);
         rEmpty.hidden = shown > 0;
         if (rCount) rCount.textContent = "Showing " + shown + " of " + rows.length + " runes";
-        if (shouldSync) replaceUrlParams(buildRuneGemParams(), "#all-runes");
+        if (shouldSync) replaceUrlParams(buildRuneGemParams(false), "#all-runes");
       };
 
-      [rSearch, rArea, rTier, rSort].forEach(function (el) {
+      if (rSearch) {
+        rSearch.addEventListener("input", function () { applyRunes(false); });
+      }
+      [rArea, rTier, rSort].forEach(function (el) {
         if (!el) return;
-        el.addEventListener("input", function () { applyRunes(true); });
         el.addEventListener("change", function () { applyRunes(true); });
       });
       if (rReset) {
@@ -392,7 +399,7 @@
       }
       if (rShare) {
         rShare.addEventListener("click", function () {
-          var p = buildRuneGemParams();
+          var p = buildRuneGemParams(true);
           replaceUrlParams(p, "#all-runes");
           var qs = p.toString();
           var fullUrl = window.location.origin + window.location.pathname + (qs ? "?" + qs : "") + "#all-runes";
@@ -446,14 +453,15 @@
         gTbody.appendChild(gEmpty);
         gEmpty.hidden = shown > 0;
         if (gCount) gCount.textContent = "Showing " + shown + " of " + gRows.length + " unique gems";
-        if (shouldSync) replaceUrlParams(buildRuneGemParams(), "#unique-gems");
+        if (shouldSync) replaceUrlParams(buildRuneGemParams(false), "#unique-gems");
       };
 
-      [gSearch, gShop].forEach(function (el) {
-        if (!el) return;
-        el.addEventListener("input", function () { applyGems(true); });
-        el.addEventListener("change", function () { applyGems(true); });
-      });
+      if (gSearch) {
+        gSearch.addEventListener("input", function () { applyGems(false); });
+      }
+      if (gShop) {
+        gShop.addEventListener("change", function () { applyGems(true); });
+      }
       if (gReset) {
         gReset.addEventListener("click", function () {
           if (gSearch) gSearch.value = "";
@@ -464,7 +472,7 @@
       }
       if (gShare) {
         gShare.addEventListener("click", function () {
-          var p = buildRuneGemParams();
+          var p = buildRuneGemParams(true);
           replaceUrlParams(p, "#unique-gems");
           var qs = p.toString();
           var fullUrl = window.location.origin + window.location.pathname + (qs ? "?" + qs : "") + "#unique-gems";
@@ -498,9 +506,9 @@
 
     var currencyRank = { Gold: 1, Seals: 2, Unsellable: 3 };
 
-    function buildItemParams() {
+    function buildItemParams(includeFreeText) {
       var p = new URLSearchParams();
-      if (iSearch && iSearch.value.trim()) p.set("q", iSearch.value.trim());
+      if (includeFreeText && iSearch && iSearch.value.trim()) p.set("q", iSearch.value.trim());
       if (iShop && iShop.value !== "all") p.set("shop", iShop.value);
       if (iCat && iCat.value !== "all") p.set("cat", iCat.value);
       if (iSort && iSort.value !== "shop") p.set("sort", iSort.value);
@@ -518,8 +526,8 @@
           return (a.getAttribute("data-name") || "").localeCompare(b.getAttribute("data-name") || "");
         }
         if (sortBy === "price-asc" || sortBy === "price-desc") {
-          var ca = currencyRank[a.getAttribute("data-currency")] || 9;
-          var cb = currencyRank[b.getAttribute("data-currency")] || 9;
+          var ca = Object.prototype.hasOwnProperty.call(currencyRank, a.getAttribute("data-currency")) ? currencyRank[a.getAttribute("data-currency")] : 9;
+          var cb = Object.prototype.hasOwnProperty.call(currencyRank, b.getAttribute("data-currency")) ? currencyRank[b.getAttribute("data-currency")] : 9;
           if (ca !== cb) return ca - cb;
           var pa = Number(a.getAttribute("data-price") || 0);
           var pb = Number(b.getAttribute("data-price") || 0);
@@ -545,12 +553,14 @@
       iTbody.appendChild(iEmpty);
       iEmpty.hidden = shown > 0;
       if (iCount) iCount.textContent = "Showing " + shown + " of " + iRows.length + " shop items";
-      if (shouldSync) replaceUrlParams(buildItemParams(), "");
+      if (shouldSync) replaceUrlParams(buildItemParams(false), "");
     }
 
-    [iSearch, iShop, iCat, iSort].forEach(function (el) {
+    if (iSearch) {
+      iSearch.addEventListener("input", function () { applyItems(false); });
+    }
+    [iShop, iCat, iSort].forEach(function (el) {
       if (!el) return;
-      el.addEventListener("input", function () { applyItems(true); });
       el.addEventListener("change", function () { applyItems(true); });
     });
     if (iReset) {
@@ -565,7 +575,7 @@
     }
     if (iShare) {
       iShare.addEventListener("click", function () {
-        var p = buildItemParams();
+        var p = buildItemParams(true);
         replaceUrlParams(p, "#items-filter-box");
         var qs = p.toString();
         var fullUrl = window.location.origin + window.location.pathname + (qs ? "?" + qs : "") + "#items-filter-box";
@@ -596,9 +606,9 @@
     selectOptionCI(aVis, aParams.get("vis"));
     selectOptionCI(aSort, aParams.get("sort"));
 
-    function buildAchParams() {
+    function buildAchParams(includeFreeText) {
       var p = new URLSearchParams();
-      if (aSearch && aSearch.value.trim()) p.set("q", aSearch.value.trim());
+      if (includeFreeText && aSearch && aSearch.value.trim()) p.set("q", aSearch.value.trim());
       if (aCat && aCat.value !== "all") p.set("cat", aCat.value);
       if (aVis && aVis.value !== "all") p.set("vis", aVis.value);
       if (aSort && aSort.value !== "pct-desc") p.set("sort", aSort.value);
@@ -640,12 +650,14 @@
       aTbody.appendChild(aEmpty);
       aEmpty.hidden = shown > 0;
       if (aCount) aCount.textContent = "Showing " + shown + " of " + aRows.length + " achievements";
-      if (shouldSync) replaceUrlParams(buildAchParams(), "");
+      if (shouldSync) replaceUrlParams(buildAchParams(false), "");
     }
 
-    [aSearch, aCat, aVis, aSort].forEach(function (el) {
+    if (aSearch) {
+      aSearch.addEventListener("input", function () { applyAchs(false); });
+    }
+    [aCat, aVis, aSort].forEach(function (el) {
       if (!el) return;
-      el.addEventListener("input", function () { applyAchs(true); });
       el.addEventListener("change", function () { applyAchs(true); });
     });
     if (aReset) {
@@ -660,7 +672,7 @@
     }
     if (aShare) {
       aShare.addEventListener("click", function () {
-        var p = buildAchParams();
+        var p = buildAchParams(true);
         replaceUrlParams(p, "#ach-filter-box");
         var qs = p.toString();
         var fullUrl = window.location.origin + window.location.pathname + (qs ? "?" + qs : "") + "#ach-filter-box";
