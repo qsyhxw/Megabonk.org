@@ -72,28 +72,57 @@ def hero():
 
 
 def meta_preview():
-    """F9 首页真实数据预览块：动态读取 data/pokemon-battlegrounds-tier-data.json 前 5 名 Master Ball+ 3v3 热门角色。"""
+    """F9 首页真实数据预览块 + 3 个高频单实体深度 Build 专页与 ?param= 快捷直达条。"""
     td = tier_data()
     m3 = td['modes']['master_3v3']
+    m6_by = {r['key']: r for r in td['modes']['master_6v6']['list']}
+    m3_by = {r['key']: r for r in m3['list']}
     top5 = m3['list'][:5]
     items = []
+    build_routes = {
+        'armarouge': '/pokemon-battlegrounds/builds/armarouge/',
+        'magearna': '/pokemon-battlegrounds/builds/magearna/',
+        'zapdosRG': '/pokemon-battlegrounds/builds/zapdos/',
+    }
     for r in top5:
         wr = f"{r['win_rate']:.1f}% WR" if r['win_rate'] is not None else '—'
+        href = build_routes.get(r['key'], f'/pokemon-battlegrounds/tier-list/#fighter-{escape(r["key"], quote=True)}')
         items.append(
-            f'<li><a href="/pokemon-battlegrounds/tier-list/#fighter-{escape(r["key"], quote=True)}">'
+            f'<li><a href="{href}">'
             f'<img class="pbg-icon" src="{escape(r["icon"], quote=True)}" width="30" height="30" alt="" loading="lazy">'
             f'<div><strong>#{r["rank"]} {escape(r["name"])}</strong><span>{r["usage"]:.1f}% · {wr}</span></div></a></li>'
         )
+    arm, mag, zap = m3_by['armarouge'], m3_by['magearna'], m3_by['zapdosRG']
+    zap6 = m6_by['zapdosRG']
+    featured_builds = (
+        f'<div class="pbg-builds-strip" aria-label="Featured fighter build guides">'
+        f'<a class="pbg-build-mini" href="/pokemon-battlegrounds/builds/armarouge/">'
+        f'<div class="pbg-build-mini-top"><img class="pbg-icon" src="{escape(arm["icon"], quote=True)}" width="30" height="30" alt="" loading="lazy"><strong>Armarouge Build</strong></div>'
+        f'<span>#1 Master 3v3 usage ({arm["usage"]:.1f}%) · Meteor Beam + Armor Cannon · gimmick-free ranged core.</span>'
+        f'<em>Open Armarouge Build →</em></a>'
+        f'<a class="pbg-build-mini" href="/pokemon-battlegrounds/builds/magearna/">'
+        f'<div class="pbg-build-mini-top"><img class="pbg-icon" src="{escape(mag["icon"], quote=True)}" width="30" height="30" alt="" loading="lazy"><strong>Mega Magearna Build</strong></div>'
+        f'<span>Solo S-tier ({mag["win_rate"]:.1f}% WR, 99.1% Mega) · Calm Mind + Flash Cannon + gimmick-free partners.</span>'
+        f'<em>Open Magearna Build →</em></a>'
+        f'<a class="pbg-build-mini" href="/pokemon-battlegrounds/builds/zapdos/">'
+        f'<div class="pbg-build-mini-top"><img class="pbg-icon" src="{escape(zap["icon"], quote=True)}" width="30" height="30" alt="" loading="lazy"><strong>Zapdos 580-BST Build</strong></div>'
+        f'<span>#1 Master 6v6 ({zap6["usage"]:.1f}%) &amp; #2 3v3 ({zap["usage"]:.1f}%) · leaves your Mega slot open.</span>'
+        f'<em>Open Zapdos Build →</em></a>'
+        f'</div>'
+    )
     total = td['roster_total']
     return (
         f'<section class="pbg-meta-preview" id="meta-snapshot" data-play-background>'
-        f'<div class="pbg-meta-head"><h2>Current 3v3 Master Ball+ Meta</h2>'
+        f'<div class="pbg-meta-head"><h2>Current 3v3 Master Ball+ Meta &amp; Top Builds</h2>'
         f'<p>14-day ladder snapshot ({m3["teams"]:,} teams · {total} fighters tracked)</p></div>'
         f'<ul class="pbg-meta-strip">{"".join(items)}</ul>'
+        f'{featured_builds}'
         f'<div class="pbg-meta-foot">'
-        f'<a class="button secondary" href="/pokemon-battlegrounds/tier-list/">Full Tier List &amp; {total} Fighters →</a>'
-        f'<a href="/pokemon-battlegrounds/tier-list/?mode=all_3v3#all-fighters">View All-Player 3v3 stats</a>'
-        f'<a href="/pokemon-battlegrounds/ranks/">Check Beginner–Champion rank points</a>'
+        f'<a class="button secondary" href="/pokemon-battlegrounds/team-builder/?preset=armarouge-zapdos-magearna">Open 3v3 Team Builder →</a>'
+        f'<a href="/pokemon-battlegrounds/tier-list/?mode=master_3v3&amp;sort=winrate#all-fighters">Sort {total} fighters by Win Rate</a>'
+        f'<a href="/pokemon-battlegrounds/tier-list/?filter=free-legend&amp;sort=usage#all-fighters">Gimmick-free legends</a>'
+        f'<a href="/pokemon-battlegrounds/tier-list/?mode=master_6v6#all-fighters">6v6 Master Meta</a>'
+        f'<a href="/pokemon-battlegrounds/ranks/">Ranks &amp; Elo rules</a>'
         f'</div></section>'
     )
 
@@ -200,34 +229,49 @@ def sync_sitemap_dates(m):
                 f.write(text)
 
 
-def sync_integrations_tools(tool_hash):
-    """确保 config/integrations.json 中 pbg-tier-tools 的哈希与当前 assets/pokemon-battlegrounds/tier-list.js 保持同步。"""
+def sync_integrations_tools(tool_hash, tb_hash):
+    """确保 config/integrations.json 中 pbg-tier-tools 与 pbg-team-builder 的哈希与当前本地脚本保持同步。"""
     ip = ROOT / 'config/integrations.json'
     raw = open(ip, encoding='utf-8', newline='').read()
     eol = '\r\n' if '\r\n' in raw else '\n'
     d = json.loads(raw)
-    want_src = f'/assets/pokemon-battlegrounds/tier-list.js?v={tool_hash}'
-    entry = next((it for it in d['integrations'] if it['id'] == 'pbg-tier-tools'), None)
-    if entry is None:
-        entry = {
-            'id': 'pbg-tier-tools',
-            'kind': 'functional',
-            'enabled': True,
-            'authorization': '2026-12-21 PB Ranked /buquan local 4-mode tier list filter, sort and anchor unlock script; no network or storage.',
-            'include': ['pokemon-battlegrounds/tier-list/index.html'],
-            'exclude': [],
-            'checks': [{
-                'tag': 'script',
-                'attrs': {'src': want_src},
-                'boolean_attrs': ['defer'],
-                'location': 'head',
-                'count': 1,
-            }],
-        }
-        d['integrations'].append(entry)
-    else:
-        entry['include'] = ['pokemon-battlegrounds/tier-list/index.html']
-        entry['checks'][0]['attrs']['src'] = want_src
+
+    specs = [
+        (
+            'pbg-tier-tools',
+            '2026-12-21 PB Ranked /buquan local 4-mode tier list filter, sort, URL sync and anchor unlock script; no network or storage.',
+            'pokemon-battlegrounds/tier-list/index.html',
+            f'/assets/pokemon-battlegrounds/tier-list.js?v={tool_hash}',
+        ),
+        (
+            'pbg-team-builder',
+            '2026-12-30 PB Ranked /buquan local 3v3/6v6 Team Builder, 600-BST gimmick/item validator and URL share script; zero storage or network.',
+            'pokemon-battlegrounds/team-builder/index.html',
+            f'/assets/pokemon-battlegrounds/team-builder.js?v={tb_hash}',
+        ),
+    ]
+    for entry_id, auth, inc, want_src in specs:
+        entry = next((it for it in d['integrations'] if it['id'] == entry_id), None)
+        if entry is None:
+            entry = {
+                'id': entry_id,
+                'kind': 'functional',
+                'enabled': True,
+                'authorization': auth,
+                'include': [inc],
+                'exclude': [],
+                'checks': [{
+                    'tag': 'script',
+                    'attrs': {'src': want_src},
+                    'boolean_attrs': ['defer'],
+                    'location': 'head',
+                    'count': 1,
+                }],
+            }
+            d['integrations'].append(entry)
+        else:
+            entry['include'] = [inc]
+            entry['checks'][0]['attrs']['src'] = want_src
     text = (json.dumps(d, ensure_ascii=False, indent=2) + '\n').replace('\n', eol)
     if text != raw:
         with open(ip, 'w', encoding='utf-8', newline='') as f:
@@ -237,14 +281,18 @@ def sync_integrations_tools(tool_hash):
 def build():
     m = manifest()
     from pbg_pages import build_all as build_inner, INNER_FAQS
+    from pbg_builds import build_all as build_extra, BUILDS_FAQS
     import game_seo
+
+    all_faqs = dict(INNER_FAQS)
+    all_faqs.update(BUILDS_FAQS)
 
     # Keep protected homepage TDK/H1/canonical untouched (00 §5A)
     page = {'title': 'Pokémon Battlegrounds: Original Game & Start Guide', 'description': 'Find PB Ranked, the Pokémon Battlegrounds browser game, at its new address. Check its sign-in requirement, Auto and Manual controls, and the correct original-game link.'}
     main, questions = homepage(m)
 
     # Sync data/game-seo.json & pages_list.txt BEFORE write_html so game_seo.edit uses up-to-date FAQ questions
-    register_seo(questions, [{'rel': k, 'questions': v} for k, v in INNER_FAQS.items()], m)
+    register_seo(questions, [{'rel': k, 'questions': v} for k, v in all_faqs.items()], m)
     game_seo.settings.cache_clear()
 
     html = shell(ROUTE, page, 'pbg-hub', '<link rel="stylesheet" href="/assets/pokemon-battlegrounds/hub.css">', main, 'website', fmt='hub')
@@ -260,8 +308,8 @@ def build():
     target.parent.mkdir(exist_ok=True)
     write_html(target, html, encoding='utf-8')
 
-    # Build 3 inner guides (tier-list, mobile, ranks)
-    inner_meta = build_inner()
+    # Build 3 core guides (tier-list, mobile, ranks) + Team Builder & 3 single-entity builds
+    inner_meta = build_inner() + build_extra()
 
     # Build trust pages (about, contact)
     from pbg_trust import build as build_trust
@@ -277,7 +325,8 @@ def build():
     subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'register_page.py'), str(ROOT), 'pokemon-battlegrounds'], check=True, stdout=subprocess.DEVNULL)
     sync_sitemap_dates(m)
     tool_hash = next(x['tool_hash'] for x in inner_meta if 'tool_hash' in x)
-    sync_integrations_tools(tool_hash)
+    tb_hash = next(x['tb_hash'] for x in inner_meta if 'tb_hash' in x)
+    sync_integrations_tools(tool_hash, tb_hash)
     register_seo(questions, inner_meta, m)
     game_seo.settings.cache_clear()
 
@@ -286,15 +335,16 @@ def build():
         n0 = game_seo.edit(fp, t0)
         if n0 != t0:
             fp.write_text(n0, encoding='utf-8', newline='\n')
-    print('Built PB Ranked home, 3 inner guides (tier-list, mobile, ranks) and About/Contact; registries synced.')
+    print('Built PB Ranked home, 7 inner guides (tier-list, team-builder, 3 fighter builds, mobile, ranks) and About/Contact; registries synced.')
 
 
 def root_entry():
     target = ROOT / 'index.html'
     html = target.read_text(encoding='utf-8')
-    if 'id="pokemon-battlegrounds-game-entry"' not in html:
-        html = html.replace('<div class="route-grid">', '<div class="route-grid"><a class="route-card" id="pokemon-battlegrounds-game-entry" href="/pokemon-battlegrounds/"><h3>Pokémon Battlegrounds</h3><p>Find PB Ranked at its new address. Check the sign-in requirement, Auto/Manual choices and separate fan-game identities.</p><span class="route-link">Original game &amp; start guide →</span></a>', 1)
-        write_html(target, html, encoding='utf-8')
+    if 'id="pokemon-battlegrounds-game-entry"' not in html and '<div class="route-grid">' in html:
+        new = html.replace('<div class="route-grid">', '<div class="route-grid"><a class="route-card" id="pokemon-battlegrounds-game-entry" href="/pokemon-battlegrounds/"><h3>Pokémon Battlegrounds</h3><p>Find PB Ranked at its new address. Check the sign-in requirement, Auto/Manual choices and separate fan-game identities.</p><span class="route-link">Original game &amp; start guide →</span></a>', 1)
+        if new != html:
+            write_html(target, new, encoding='utf-8')
 
 
 def register_seo(questions, inner_meta, m):

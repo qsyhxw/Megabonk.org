@@ -18,10 +18,16 @@ BASE = "/pokemon-battlegrounds/"
 GAME = "https://pbranked.com/"
 USAGE_URL = "https://pbranked.com/usage"
 ADS = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
-UPDATED = "2026-12-21"
-UPDATED_LABEL = "21 December 2026"
-MOBILE_UPDATED_LABEL = "23 December 2026"
+UPDATED = "2026-12-30"
+UPDATED_LABEL = "30 December 2026"
+MOBILE_UPDATED_LABEL = "30 December 2026"
 TIER_UPDATED_LABEL = "30 December 2026"
+
+BUILD_GUIDES = {
+    "armarouge": ("/pokemon-battlegrounds/builds/armarouge/", "armarouge-zapdos-magearna"),
+    "magearna": ("/pokemon-battlegrounds/builds/magearna/", "armarouge-zapdos-magearna"),
+    "zapdosRG": ("/pokemon-battlegrounds/builds/zapdos/", "zapdos-garchomp-golisopod"),
+}
 
 ALL_TYPES = [
     "Normal", "Fire", "Water", "Grass", "Electric", "Ice", "Fighting", "Poison", "Ground",
@@ -283,6 +289,13 @@ def build_tier_list():
             badge_str = " · ".join(flags) if flags else f"BST {r['bst']}"
             all_wr = f"{a_r['win_rate']:.1f}%" if (a_r and a_r["win_rate"] is not None) else "—"
             m6_wr = f"{m6_r['win_rate']:.1f}%" if (m6_r and m6_r["win_rate"] is not None) else "—"
+            build_ctas = []
+            if k in BUILD_GUIDES:
+                b_href, b_preset = BUILD_GUIDES[k]
+                build_ctas.append(f'<a class="pbg-inline-cta" href="{b_href}">Full {escape(r["name"])} Build →</a>')
+                build_ctas.append(f'<a href="/pokemon-battlegrounds/team-builder/?preset={b_preset}">Load in Team Builder →</a>')
+            else:
+                build_ctas.append(f'<a href="/pokemon-battlegrounds/team-builder/?team={escape(k, quote=True)},armarouge,zapdosRG">Test in Team Builder →</a>')
             cards.append(
                 f'<div class="pbg-detail-card">'
                 f'<div class="pbg-detail-head">'
@@ -292,6 +305,7 @@ def build_tier_list():
                 f'<p><strong>Top moves:</strong> {moves_txt}</p>'
                 f'<p><strong>Best teammates:</strong> {mates_txt} · <strong>Items:</strong> {items_txt}</p>'
                 f'<p><strong>Cross-ladder:</strong> All-Player 3v3 WR {all_wr} · Master Ball+ 6v6 WR {m6_wr} · Lead rate {r["lead"]:.0f}%</p>'
+                f'<p>{" · ".join(build_ctas)}</p>'
                 f'</div>'
             )
         return f'<div class="pbg-detail-grid">{"".join(cards)}</div>'
@@ -392,12 +406,21 @@ def build_tier_list():
 <section class="pbg-tier-hero" id="tier-grid" aria-label="3v3 Master Ball+ Tier List">
 <div class="tier-grid">{"".join(tier_rows_html)}</div>
 <p class="byline">Tier rules (Master Ball+ 3v3): <strong>S</strong> = OU (≥4.5% usage) + ≥60.0% WR · <strong>A</strong> = remaining OU or UU with ≥61.5% WR · <strong>B</strong> = UU with 54.0%–61.4% WR · <strong>C</strong> = lower-WR UU &amp; high-WR RU specialists. Live stats source: {ext(USAGE_URL, "pbranked.com/usage")}.</p>
+<nav class="pbg-action-bar" aria-label="Quick filters and team tools">
+  <a href="/pokemon-battlegrounds/team-builder/?preset=armarouge-zapdos-magearna">Build Best 3v3 Team →</a>
+  <a href="/pokemon-battlegrounds/tier-list/?mode=master_3v3&amp;sort=winrate#all-fighters">Sort 3v3 by Win Rate</a>
+  <a href="/pokemon-battlegrounds/tier-list/?mode=master_6v6#all-fighters">Master Ball+ 6v6 Meta</a>
+  <a href="/pokemon-battlegrounds/tier-list/?filter=free-legend&amp;sort=usage#all-fighters">Gimmick-Free Legends</a>
+  <a href="/pokemon-battlegrounds/tier-list/?filter=mega&amp;sort=winrate#all-fighters">All Mega Fighters</a>
+  <a href="/pokemon-battlegrounds/builds/magearna/">Solo S-Tier Magearna Build</a>
+</nav>
 </section>
 
 <section class="pbg-section" id="by-goal">
 <h2>Best Picks by Goal</h2>
-<p class="pbg-prose">Usage alone can mislead new trainers: popular starters like Charizard (15.3% All-Player usage) and Greninja (9.1%) dip below 55% win rate in Master Ball+ (with Greninja at 43.2%), while balanced real-time bruisers and ranged pressure picks climb past 60%. Pick your core based on your ladder goal:</p>
+<p class="pbg-prose">Usage alone can mislead new trainers: popular starters like Charizard (15.3% All-Player usage) and Greninja (9.1%) dip below 55% win rate in Master Ball+ (with Greninja at 43.2%), while balanced real-time bruisers and ranged pressure picks climb past 60%. Pick your core based on your ladder goal, or test combinations live in the <a href="/pokemon-battlegrounds/team-builder/">3v3 &amp; 6v6 Team Builder</a>:</p>
 {table("PB Ranked best picks by goal", ["Goal", "Best Picks", "Why They Win", "Trade-Off"], goal_rows)}
+{shot("/assets/pokemon-battlegrounds/images/battle-hud-800.webp", "PB Ranked real-time 3v3 battle HUD showing active moves 1 to 4, Z/X/C bench slots, Mega Evolve toggle and 4-minute match timer", "/assets/pokemon-battlegrounds/images/battle-hud-960.webp")}
 </section>
 
 <section class="pbg-section" id="s-tier">
@@ -448,9 +471,11 @@ def build_tier_list():
     <option value="name">Sort: Name (A–Z)</option>
   </select>
   <button type="button" data-pbg-reset>Reset</button>
+  <button type="button" data-pbg-copy-url>Copy Filter Link</button>
 </div>
 <div class="pbg-status-bar">
   <span data-pbg-status aria-live="polite">Showing {len(all_keys)} of {len(all_keys)} fighters in 3v3 · Master Ball+.</span>
+  <span class="pbg-copy-msg" data-pbg-copy-feedback aria-live="polite"></span>
   <span data-pbg-sample>3v3 · Master Ball+: {m3["players"]:,} players, {m3["teams"]:,} teams (last 14 days)</span>
 </div>
 <div class="table-wrap" tabindex="0" role="region" aria-label="All PB Ranked fighters usage and win rates">
@@ -466,7 +491,8 @@ def build_tier_list():
 <h2>Held Items Tier &amp; Usage (All 15 Items)</h2>
 <p class="pbg-prose">Standard 3v3 teams allow <strong>1 held item</strong>; 6v6 teams allow <strong>2 held items</strong>. Each item can appear only once per team, and a Pokémon using Mega Evolution cannot hold an item. Eviolite works only on unevolved Pokémon, and Booster Energy works only on Paradox fighters with Protosynthesis or Quark Drive.</p>
 {table("PB Ranked held items usage and effects", ["Item", "Master 3v3 Usage", "Master 3v3 WR", "All 3v3 Usage", "Top Holders (Master 3v3)", "Exact Effect"], item_rows)}
-<p class="pbg-prose">Ready to build and climb? Check the exact <a href="/pokemon-battlegrounds/ranks/">Beginner-to-Champion rank points &amp; Elo thresholds</a>, or set up full-screen controls with our <a href="/pokemon-battlegrounds/mobile/">PB Ranked Mobile &amp; Download Guide</a>.</p>
+{shot("/assets/pokemon-battlegrounds/images/usage-held-items-800.webp", "PB Ranked official Master Ball+ Held Items usage ranking showing Sitrus Berry, Expert Belt, Assault Vest and all 15 competitive held items", "/assets/pokemon-battlegrounds/images/usage-held-items-1020.webp")}
+<p class="pbg-prose">Ready to build and climb? Test item and gimmick caps live in our <a href="/pokemon-battlegrounds/team-builder/?preset=armarouge-zapdos-magearna">3v3 &amp; 6v6 Team Builder</a>, read dedicated builds for <a href="/pokemon-battlegrounds/builds/armarouge/">Armarouge</a>, <a href="/pokemon-battlegrounds/builds/magearna/">Magearna</a> and <a href="/pokemon-battlegrounds/builds/zapdos/">Zapdos</a>, or check the exact <a href="/pokemon-battlegrounds/ranks/">Beginner-to-Champion rank points &amp; Elo thresholds</a>.</p>
 </section>
 
 {faq_html}
@@ -521,6 +547,13 @@ def build_mobile():
 
 <div class="pbg-callout warn"><strong>No official APK or store app listed:</strong> PB Ranked’s official channels link only to the browser client at {ext(GAME, "pbranked.com")}—not Google Play, the Apple App Store, Steam, Roblox or itch.io. Avoid third-party APK files claiming to be PB Ranked.</div>
 
+<nav class="pbg-action-bar" aria-label="Mobile quick actions">
+  <a href="/pokemon-battlegrounds/team-builder/?preset=beginner-auto-3v3">Load Mobile Auto-Friendly 3v3 Team →</a>
+  <a href="/pokemon-battlegrounds/tier-list/?mode=all_3v3&amp;sort=winrate#all-fighters">All-Player 3v3 Top Win Rates</a>
+  <a href="/pokemon-battlegrounds/ranks/#controls-table">Touch &amp; Controller Keybinds</a>
+  <a href="/pokemon-battlegrounds/builds/zapdos/">Best Mobile Pivot: Zapdos Build</a>
+</nav>
+
 <nav class="pbg-toc" aria-label="On this page"><a href="#iphone">iPhone &amp; iPad Full Screen</a><a href="#android">Android Setup</a><a href="#settings">Best Mobile Settings</a><a href="#controls">Touch &amp; Controller Controls</a><a href="#faq">FAQ</a></nav>
 
 <section class="pbg-section" id="iphone">
@@ -560,8 +593,9 @@ def build_mobile():
   <li><strong>Landscape fixed stick (Manual):</strong> When you rotate your phone sideways and switch to Manual, PB Ranked displays a fixed movement stick in the space to the left of the arena so your thumb does not block your Pokémon.</li>
   <li><strong>Arena drag (Manual):</strong> You can also steer by dragging directly on the battle arena and tapping the <strong>Dodge</strong> (1.5 s cooldown) and <strong>Guard</strong> (0.5 s brace, 65% damage cut) buttons.</li>
   <li><strong>Hybrid touch mode (recommended for phones):</strong> Leave Auto on, then open Trainer Settings and uncheck <strong>Auto attacks for me</strong>. Your fighter automatically dodges and repositions while you focus on calling moves 1–4, bench switches and Mega Evolution.</li>
-  <li><strong>Bluetooth controllers:</strong> Pair an Xbox, PlayStation or Switch Pro controller to your phone or PC and press any button in-game to switch prompts automatically. See every default button in our <a href="/pokemon-battlegrounds/ranks/#controls-table">Full Controls &amp; Rules Guide</a>, and build a winning 3v3 squad with the <a href="/pokemon-battlegrounds/tier-list/">Pokémon Battlegrounds Tier List</a>.</li>
+  <li><strong>Bluetooth controllers:</strong> Pair an Xbox, PlayStation or Switch Pro controller to your phone or PC and press any button in-game to switch prompts automatically. See every default button in our <a href="/pokemon-battlegrounds/ranks/#controls-table">Full Controls &amp; Rules Guide</a>, load a phone-friendly squad in our <a href="/pokemon-battlegrounds/team-builder/?preset=beginner-auto-3v3">3v3 Team Builder</a>, and check live win rates on the <a href="/pokemon-battlegrounds/tier-list/?mode=all_3v3#all-fighters">Pokémon Battlegrounds Tier List</a>.</li>
 </ul>
+{shot("/assets/pokemon-battlegrounds/images/battle-hud-800.webp", "PB Ranked real-time battle HUD illustrating move buttons 1 to 4, bench switching slots, Mega Evolve trigger and Auto/Manual toggle", "/assets/pokemon-battlegrounds/images/battle-hud-960.webp")}
 </section>
 
 {faq_html}
@@ -650,6 +684,14 @@ def build_ranks():
 
 {table("PB Ranked rank tiers and point thresholds", ["Tier", "Starts At", "Division Thresholds", "Loss Penalty"], rank_rows)}
 
+<nav class="pbg-action-bar" aria-label="PB Ranked quick tools">
+  <a href="/pokemon-battlegrounds/team-builder/?preset=armarouge-zapdos-magearna">Validate 3v3 / 6v6 Team →</a>
+  <a href="/pokemon-battlegrounds/tier-list/?mode=master_3v3&amp;sort=winrate#all-fighters">Master Ball+ Tier List (319 Fighters)</a>
+  <a href="/pokemon-battlegrounds/tier-list/?filter=free-legend&amp;sort=usage#all-fighters">Filter Gimmick-Free Legends</a>
+  <a href="/pokemon-battlegrounds/tier-list/?filter=mega&amp;sort=winrate#all-fighters">Filter All Mega Fighters</a>
+  <a href="/pokemon-battlegrounds/tier-list/?filter=gmax#all-fighters">Filter All G-Max Fighters</a>
+</nav>
+
 <nav class="pbg-toc" aria-label="On this page"><a href="#elo">Points, Streaks &amp; Elo Decay</a><a href="#stars-mastery">Mastery &amp; Stars</a><a href="#gimmicks">Mega, G-Max &amp; Gimmick Rules</a><a href="#combat-status">Combat Math &amp; Status</a><a href="#controls-table">Full Keybinds &amp; Controller</a><a href="#faq">FAQ</a></nav>
 
 <section class="pbg-section" id="elo">
@@ -674,7 +716,8 @@ def build_ranks():
 <section class="pbg-section" id="gimmicks">
 <h2>Mega Evolution, Gigantamax &amp; 600-BST Gimmick Rules</h2>
 <div class="pbg-callout"><strong>One Gimmick per team:</strong> Pick your Mega Evolution, Gigantamax or Greninja Battle Bond in the team builder (activate once per battle with <kbd>M</kbd> while that fighter is active). Any legendary or mythical Pokémon with <strong>600+ BST</strong> automatically occupies your team's gimmick slot—meaning you cannot bring two 600+ BST legendaries or pair one with a Mega. <strong>Regigigas</strong> is the sole 600+ BST legendary exempt from the gimmick slot, while sub-600 legendaries like <strong>Zapdos (580 BST)</strong> also leave the Mega slot free.</div>
-<p class="pbg-prose"><strong>{len(data["gmax_fighters"])} playable fighters</strong> currently have <strong>Gigantamax</strong> forms in the active roster (3 G-Max attacks per trigger; a tenth, Centiskorch with G-Max Centiferno, is defined in client files but not yet in the active roster). A Pokémon set to Mega Evolve cannot hold an item, and you can share or copy builds across formats using the <strong>Team code</strong> copy/paste tools directly under Your team.</p>
+<p class="pbg-prose"><strong>{len(data["gmax_fighters"])} playable fighters</strong> currently have <strong>Gigantamax</strong> forms in the active roster (3 G-Max attacks per trigger; a tenth, Centiskorch with G-Max Centiferno, is defined in client files but not yet in the active roster). A Pokémon set to Mega Evolve cannot hold an item, and you can share or copy builds across formats using the <strong>Team code</strong> copy/paste tools directly under Your team. Test gimmick conflicts live in the <a href="/pokemon-battlegrounds/team-builder/?preset=armarouge-zapdos-magearna">3v3 &amp; 6v6 Team Builder</a>, browse <a href="/pokemon-battlegrounds/tier-list/?filter=free-legend#all-fighters">all gimmick-free legendaries</a> or <a href="/pokemon-battlegrounds/tier-list/?filter=gmax#all-fighters">all Gigantamax fighters</a>, and read our <a href="/pokemon-battlegrounds/builds/magearna/">Mega Magearna</a> and <a href="/pokemon-battlegrounds/builds/zapdos/">Zapdos 580-BST</a> build guides.</p>
+{shot("/assets/pokemon-battlegrounds/images/mega-evolve-800.webp", "PB Ranked real-time Mega Evolution activation aura showing the MEGA EVOLVED status indicator and bench slots during a 3v3 match", "/assets/pokemon-battlegrounds/images/mega-evolve-960.webp")}
 {table("PB Ranked Gigantamax fighters and signature moves", ["Fighter", "G-Max Move"], gmax_rows)}
 </section>
 
@@ -688,6 +731,7 @@ def build_ranks():
   <li><strong>Limited moves:</strong> Healing moves restore <strong>30% max HP</strong> (max 2 uses per fighter per match); stat boosts (+1 = 1.5×, +2 = 2×) work twice per switch-in; Protect starts at 7 s and adds +3 s per consecutive use until switching out.</li>
 </ul>
 {table("PB Ranked status effects and exact durations", ["Status / Stun", "Battle Effect", "Duration / Cap"], status_rows)}
+{shot("/assets/pokemon-battlegrounds/images/battle-hud-800.webp", "PB Ranked 3v3 real-time combat HUD showing the 4-minute match timer, move cooldown buttons 1 to 4, Z/X/C bench switching and WASD manual movement", "/assets/pokemon-battlegrounds/images/battle-hud-960.webp")}
 {shot("/assets/pokemon-battlegrounds/images/help-modal-800.webp", "PB Ranked in-game How battles work modal detailing real-time move calling, bench switching, Manual controls, limited moves, Guard 65% damage reduction, Mega Evolve and 4-minute/7-minute time limits", "/assets/pokemon-battlegrounds/images/help-modal-1280.webp")}
 </section>
 

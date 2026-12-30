@@ -29,6 +29,8 @@
     var tagSelect = panel.querySelector("[data-pbg-tag]");
     var sortSelect = panel.querySelector("[data-pbg-sort]");
     var resetBtn = panel.querySelector("[data-pbg-reset]");
+    var copyBtn = panel.querySelector("[data-pbg-copy-url]");
+    var copyFeedback = panel.querySelector("[data-pbg-copy-feedback]");
     var statusEl = panel.querySelector("[data-pbg-status]");
     var sampleEl = panel.querySelector("[data-pbg-sample]");
     var tbody = panel.querySelector("tbody[data-pbg-body]");
@@ -37,6 +39,7 @@
     var allRows = Array.from(tbody.querySelectorAll("tr[data-fighter]"));
     var emptyRow = tbody.querySelector("tr.empty-row");
     var activeMode = "master_3v3";
+    var hasUserInteracted = false;
 
     var samples = {};
     tabs.forEach(function (t) {
@@ -97,6 +100,30 @@
       if (wrCell) wrCell.textContent = m.winRate === null ? "—" : m.winRate.toFixed(1) + "%";
       if (usesCell) usesCell.textContent = m.uses.toLocaleString("en-US");
       if (movesCell) movesCell.textContent = moves || "—";
+    }
+
+    function buildQueryString() {
+      var params = new URLSearchParams();
+      if (activeMode && activeMode !== "master_3v3") params.set("mode", activeMode);
+      if (tierSelect && tierSelect.value) params.set("tier", tierSelect.value);
+      if (typeSelect && typeSelect.value) params.set("type", typeSelect.value);
+      if (tagSelect && tagSelect.value) params.set("filter", tagSelect.value);
+      if (sortSelect && sortSelect.value && sortSelect.value !== "usage") params.set("sort", sortSelect.value);
+      if (searchInput && searchInput.value.trim()) params.set("q", searchInput.value.trim());
+      return params.toString();
+    }
+
+    function syncUrl() {
+      if (!hasUserInteracted) return;
+      var qs = buildQueryString();
+      var base = window.location.pathname;
+      var hash = window.location.hash || (qs ? "#all-fighters" : "");
+      var nextUrl = qs ? base + "?" + qs + hash : base + (window.location.hash || "");
+      try {
+        history.replaceState(null, "", nextUrl);
+      } catch (e) {
+        /* ignore restricted history contexts */
+      }
     }
 
     function applyParams() {
@@ -208,6 +235,7 @@
       if (statusEl) {
         statusEl.textContent = "Showing " + shown + " of " + allRows.length + " fighters in " + meta.label + ".";
       }
+      syncUrl();
     }
 
     function unlockAnchor(hashId) {
@@ -226,25 +254,53 @@
       highlightAndScroll(target, tbody);
     }
 
+    function triggerRender() {
+      hasUserInteracted = true;
+      render();
+    }
+
     tabs.forEach(function (t) {
       t.addEventListener("click", function () {
         activeMode = t.getAttribute("data-mode");
-        render();
+        triggerRender();
       });
     });
-    if (searchInput) searchInput.addEventListener("input", render);
-    if (tierSelect) tierSelect.addEventListener("change", render);
-    if (typeSelect) typeSelect.addEventListener("change", render);
-    if (tagSelect) tagSelect.addEventListener("change", render);
-    if (sortSelect) sortSelect.addEventListener("change", render);
+    if (searchInput) searchInput.addEventListener("input", triggerRender);
+    if (tierSelect) tierSelect.addEventListener("change", triggerRender);
+    if (typeSelect) typeSelect.addEventListener("change", triggerRender);
+    if (tagSelect) tagSelect.addEventListener("change", triggerRender);
+    if (sortSelect) sortSelect.addEventListener("change", triggerRender);
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
+        activeMode = "master_3v3";
         if (searchInput) searchInput.value = "";
         if (tierSelect) tierSelect.value = "";
         if (typeSelect) typeSelect.value = "";
         if (tagSelect) tagSelect.value = "";
         if (sortSelect) sortSelect.value = "usage";
+        hasUserInteracted = true;
         render();
+      });
+    }
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var qs = buildQueryString();
+        var shareUrl = window.location.origin + window.location.pathname + (qs ? "?" + qs : "") + "#all-fighters";
+        var showMsg = function (msg) {
+          if (copyFeedback) {
+            copyFeedback.textContent = msg;
+            setTimeout(function () { copyFeedback.textContent = ""; }, 2600);
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(function () {
+            showMsg("Filter URL copied!");
+          }, function () {
+            window.prompt("Copy this filter URL:", shareUrl);
+          });
+        } else {
+          window.prompt("Copy this filter URL:", shareUrl);
+        }
       });
     }
 
