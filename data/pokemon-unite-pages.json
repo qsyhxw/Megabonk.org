@@ -1,5 +1,5 @@
 {
-  "_note": "Pokémon UNITE game-section page manifest (SOP v3.24-v3.53). Nav, breadcrumbs, related guides, footer, and registries are synced by scripts/register_page.py.",
+  "_note": "Pokémon UNITE game-section page manifest (SOP v3.24-v3.144). Nav, breadcrumbs, related guides, footer, and registries are synced by scripts/register_page.py.",
   "game": "pokemon-unite",
   "name": "Pokémon UNITE",
   "base": "/pokemon-unite/",
@@ -8,13 +8,16 @@
     {"id": "home", "label": "Overview"},
     {"id": "tier-list", "label": "Tier List"},
     {"id": "builds", "label": "Builds"},
+    {"id": "build-planner", "label": "Build Planner"},
     {"id": "held-items", "label": "Held Items"},
     {"id": "emblems", "label": "Emblems"},
+    {"id": "map", "label": "Map & Bosses"},
     {"id": "about", "label": "About"}
   ],
   "nav": [
     "tier-list",
     "builds",
+    "build-planner",
     "held-items-tier-list",
     "emblems"
   ],
@@ -22,28 +25,30 @@
     "all": ["nitropay-stub", "nitropay-loader", "nitropay-units"]
   },
   "footer": {
-    "tagline": "Patch 1.25.1.2 (Echoes of Aeos) tier lists, full 103-Pokémon builds, Level 40 held item rankings, and boost emblem loadouts for Pokémon UNITE.",
+    "tagline": "Patch 1.25.1.2 (Echoes of Aeos) tier lists, all 103 Pokémon builds, interactive Lv.40 build planner, map boss timers, and boost emblem loadouts for Pokémon UNITE.",
     "disclaimer": "Unofficial fan guide by Megabonk.org. Not affiliated with TiMi Studio Group, The Pokémon Company, Nintendo, Creatures, or GAME FREAK.",
-    "version": "Updated 22 Dec 2026 · Patch 1.25.1.2 (Echoes of Aeos)",
+    "version": "Updated 31 Dec 2026 · Patch 1.25.1.2 (Echoes of Aeos)",
     "columns": [
       {
-        "label": "Meta & Loadouts",
+        "label": "Meta & Tools",
         "sections": [],
         "links": [
           {"label": "Pokémon UNITE Tier List (SoloQ & 5-Stack)", "href": "/pokemon-unite/tier-list/"},
           {"label": "All 103 Pokémon Builds & Movesets", "href": "/pokemon-unite/builds/"},
+          {"label": "Interactive Build Planner (Lv.40 & Stats)", "href": "/pokemon-unite/build-planner/"},
           {"label": "Held Items & Battle Items Tier List (Lv.40)", "href": "/pokemon-unite/held-items-tier-list/"},
           {"label": "Best Boost Emblem Sets & Matcher", "href": "/pokemon-unite/emblems/"}
         ]
       },
       {
-        "label": "Final Patch & Hub",
+        "label": "Deep Guides & Map",
         "sections": [],
         "links": [
-          {"label": "Echoes of Aeos 1.25.1.2 Balance Changes", "href": "/pokemon-unite/#echoes-patch"},
-          {"label": "March 2027 End of Service & Library Checklist", "href": "/pokemon-unite/#eos-checklist"},
-          {"label": "Level 30 to 40 Item Upgrade Priority", "href": "/pokemon-unite/held-items-tier-list/#lv40-priority"},
-          {"label": "10 New & Unranked Roster Builds", "href": "/pokemon-unite/tier-list/#new-releases"}
+          {"label": "Blastoise Best Build & Combos", "href": "/pokemon-unite/builds/blastoise/"},
+          {"label": "Umbreon Best Build (Foul Play vs Mean Look)", "href": "/pokemon-unite/builds/umbreon/"},
+          {"label": "Decidueye Best Build (Shackle vs Razor Leaf)", "href": "/pokemon-unite/builds/decidueye/"},
+          {"label": "Theia Sky Ruins Map, Jungle & Bosses", "href": "/pokemon-unite/map-and-objectives/"},
+          {"label": "Echoes 1.25.1.2 & March 2027 EOS Checklist", "href": "/pokemon-unite/#eos-checklist"}
         ]
       }
     ],
@@ -63,39 +68,79 @@
       "slug": "",
       "title": "Pokémon UNITE Guide & Wiki: Tier List, Builds & Final Meta",
       "section": "home",
-      "updated": "2026-12-22"
+      "updated": "2026-12-31"
     },
     {
       "slug": "tier-list",
       "title": "Pokémon UNITE Tier List (Patch 1.25.1.2 SoloQ & Competitive)",
       "section": "tier-list",
       "footer": true,
-      "updated": "2026-12-22",
-      "related": ["builds", "held-items-tier-list", "emblems"]
+      "updated": "2026-12-31",
+      "related": ["builds", "build-planner", "held-items-tier-list", "map-and-objectives"]
     },
     {
       "slug": "builds",
       "title": "Pokémon UNITE Builds: Best Movesets & Items for All 103 Pokémon",
       "section": "builds",
       "footer": true,
-      "updated": "2026-12-22",
-      "related": ["tier-list", "held-items-tier-list", "emblems"]
+      "updated": "2026-12-31",
+      "related": ["build-planner", "builds/blastoise", "builds/umbreon", "builds/decidueye"]
+    },
+    {
+      "slug": "builds/blastoise",
+      "title": "Pokémon UNITE Blastoise Build: Movesets, Held Items & Emblems",
+      "section": "builds",
+      "footer": false,
+      "updated": "2026-12-31",
+      "related": ["build-planner", "builds/umbreon", "builds/decidueye", "map-and-objectives"]
+    },
+    {
+      "slug": "builds/umbreon",
+      "title": "Pokémon UNITE Umbreon Build: Foul Play vs Mean Look & Wish",
+      "section": "builds",
+      "footer": false,
+      "updated": "2026-12-31",
+      "related": ["build-planner", "builds/blastoise", "builds/decidueye", "emblems"]
+    },
+    {
+      "slug": "builds/decidueye",
+      "title": "Pokémon UNITE Decidueye Build: Spirit Shackle vs Razor Leaf",
+      "section": "builds",
+      "footer": false,
+      "updated": "2026-12-31",
+      "related": ["build-planner", "builds/blastoise", "builds/umbreon", "map-and-objectives"]
+    },
+    {
+      "slug": "build-planner",
+      "title": "Pokémon UNITE Build Planner & Lv.40 Stat Calculator",
+      "section": "build-planner",
+      "footer": true,
+      "updated": "2026-12-31",
+      "related": ["builds", "held-items-tier-list", "emblems", "tier-list"]
     },
     {
       "slug": "held-items-tier-list",
       "title": "Pokémon UNITE Held Items & Battle Items Tier List (Level 40)",
       "section": "held-items",
       "footer": true,
-      "updated": "2026-12-22",
-      "related": ["builds", "tier-list", "emblems"]
+      "updated": "2026-12-31",
+      "related": ["build-planner", "builds", "tier-list", "emblems"]
     },
     {
       "slug": "emblems",
       "title": "Pokémon UNITE Best Boost Emblems: 6 Core Pages & 103-Roster Matcher",
       "section": "emblems",
       "footer": true,
-      "updated": "2026-12-22",
-      "related": ["builds", "held-items-tier-list", "tier-list"]
+      "updated": "2026-12-31",
+      "related": ["build-planner", "builds", "held-items-tier-list", "tier-list"]
+    },
+    {
+      "slug": "map-and-objectives",
+      "title": "Pokémon UNITE Map Guide: Theia Sky Ruins, Jungle & Boss Timers",
+      "section": "map",
+      "footer": true,
+      "updated": "2026-12-31",
+      "related": ["tier-list", "builds", "build-planner", "builds/blastoise"]
     },
     {
       "slug": "about",
