@@ -886,6 +886,325 @@ body.doomsday-last-survivors-theme {
   }
 }
 
+/* First-screen Next-Steps Action Bar (4-6 tiles, calamityroblox.org benchmark) */
+.doomsday-last-survivors-theme .next-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 10px;
+  margin: 0 0 22px;
+}
+.doomsday-last-survivors-theme .next-steps a {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 13px;
+  background: var(--surface);
+  border: 1.5px solid #9aa8b3;
+  border-left: 4px solid var(--dls-amber-deep);
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  min-width: 0;
+  transition: border-color 0.15s, background 0.15s;
+}
+.doomsday-last-survivors-theme .next-steps a:hover {
+  background: var(--dls-dark);
+  border-color: var(--dls-amber);
+  color: #ffffff;
+}
+.doomsday-last-survivors-theme .next-steps a strong {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  line-height: 1.25;
+  color: var(--dls-dark);
+}
+.doomsday-last-survivors-theme .next-steps a:hover strong {
+  color: var(--dls-amber);
+}
+.doomsday-last-survivors-theme .next-steps a span {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.doomsday-last-survivors-theme .next-steps a:hover span {
+  color: #d6e0e8;
+}
+
+/* Shareable Interactive Calculator & Planner Panels */
+.doomsday-last-survivors-theme .calc-panel {
+  background: var(--surface);
+  border: 2px solid var(--dls-dark);
+  border-top: 4px solid var(--dls-bio);
+  border-radius: 6px;
+  padding: 18px 20px;
+  margin: 14px 0 24px;
+  box-shadow: 0 4px 14px rgba(17, 22, 26, 0.06);
+}
+.doomsday-last-survivors-theme .calc-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.doomsday-last-survivors-theme .preset-btn {
+  background: #edf2f5;
+  color: var(--dls-dark);
+  border: 1.5px solid #8a9ba8;
+  border-radius: 5px;
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 38px;
+}
+.doomsday-last-survivors-theme .preset-btn:hover {
+  border-color: var(--dls-dark);
+  background: #dfe7ec;
+}
+.doomsday-last-survivors-theme .preset-btn.is-active {
+  background: var(--dls-dark);
+  border-color: var(--dls-amber);
+  color: var(--dls-amber);
+}
+.doomsday-last-survivors-theme .calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.doomsday-last-survivors-theme .calc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.doomsday-last-survivors-theme .calc-field label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--dls-dark);
+}
+.doomsday-last-survivors-theme .calc-field input,
+.doomsday-last-survivors-theme .calc-field select {
+  width: 100%;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1.5px solid #7d8f9d;
+  border-radius: 5px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 0.92rem;
+  box-sizing: border-box;
+}
+.doomsday-last-survivors-theme .calc-out-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.doomsday-last-survivors-theme .calc-out-grid > div {
+  background: #f4f7f9;
+  border: 1px solid #c3cfd8;
+  border-left: 3px solid var(--dls-dark);
+  border-radius: 5px;
+  padding: 10px 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.doomsday-last-survivors-theme .calc-out-grid span {
+  display: block;
+  font-size: 0.77rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.doomsday-last-survivors-theme .calc-out-grid strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--dls-dark);
+}
+.doomsday-last-survivors-theme .calc-alerts {
+  list-style: none;
+  margin: 10px 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.doomsday-last-survivors-theme .calc-alerts li {
+  padding: 9px 12px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.doomsday-last-survivors-theme .calc-alert-ok {
+  background: #e7f6ee;
+  border: 1px solid #2fa860;
+  color: #0e4a2b;
+}
+.doomsday-last-survivors-theme .calc-alert-warn {
+  background: #fef4df;
+  border: 1px solid #c98600;
+  color: #6b4100;
+}
+.doomsday-last-survivors-theme .calc-alert-err {
+  background: #fdeceb;
+  border: 1px solid #c4362c;
+  color: #7e1912;
+}
+.doomsday-last-survivors-theme .calc-note {
+  margin: 8px 0 12px;
+  font-size: 0.92rem;
+  color: #24313b;
+}
+.doomsday-last-survivors-theme .calc-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid #d2dbe1;
+}
+.doomsday-last-survivors-theme a.tag-chip,
+.doomsday-last-survivors-theme a.entity-cell {
+  text-decoration: none;
+}
+.doomsday-last-survivors-theme a.tag-chip:hover,
+.doomsday-last-survivors-theme a.entity-cell:hover {
+  text-decoration: underline;
+}
+.doomsday-last-survivors-theme .calc-share-row input[type="text"] {
+  flex: 1 1 260px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1.5px solid #4d5f6e;
+  border-radius: 5px;
+  background: #f8fafb;
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.84rem;
+  box-sizing: border-box;
+}
+.doomsday-last-survivors-theme .btn-share {
+  background: var(--dls-dark);
+  color: var(--dls-amber);
+  border: 1.5px solid var(--dls-dark);
+  border-radius: 5px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  min-height: 40px;
+  white-space: nowrap;
+}
+.doomsday-last-survivors-theme .btn-share:hover {
+  background: #232c34;
+}
+.doomsday-last-survivors-theme .btn-share[data-state="copied"] {
+  background: var(--dls-bio-dark);
+  border-color: var(--dls-bio-dark);
+  color: #ffffff;
+}
+.doomsday-last-survivors-theme .btn-share[data-state="manual"] {
+  background: var(--dls-crimson);
+  border-color: var(--dls-crimson);
+  color: #ffffff;
+}
+.doomsday-last-survivors-theme .tc-check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.doomsday-last-survivors-theme .tc-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 10px;
+  background: #f6f9fa;
+  border: 1px solid #c3cfd8;
+  border-radius: 5px;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.doomsday-last-survivors-theme .tc-check-item input {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+.doomsday-last-survivors-theme .tc-super-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #fef4df;
+  border: 1.5px solid #c98600;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #5e3900;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+/* Single-Entity Build Hero Banner & Action CTA */
+.doomsday-last-survivors-theme .build-spec-card {
+  background: var(--surface);
+  border: 2px solid var(--dls-dark);
+  border-top: 4px solid var(--dls-amber);
+  border-radius: 6px;
+  padding: 18px 20px;
+  margin: 0 0 20px;
+}
+.doomsday-last-survivors-theme .build-spec-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.doomsday-last-survivors-theme .build-spec-id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.doomsday-last-survivors-theme .build-spec-id img {
+  width: 68px;
+  height: 68px;
+  border-radius: 8px;
+  border: 2.5px solid var(--dls-amber-deep);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.doomsday-last-survivors-theme .build-spec-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  background: var(--dls-dark);
+  color: var(--dls-amber);
+  border: 2px solid var(--dls-dark);
+  border-radius: 5px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.doomsday-last-survivors-theme .build-spec-cta:hover {
+  background: #232c34;
+  color: #ffd063;
+}
+.doomsday-last-survivors-theme .filter-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
 @media (max-width: 900px) {
   .doomsday-last-survivors-theme .desktop-nav { display: none; }
   .doomsday-last-survivors-theme .mobile-nav { display: block; }
@@ -943,5 +1262,27 @@ body.doomsday-last-survivors-theme {
     padding: 12px 14px;
     margin-bottom: 12px;
     font-size: 0.92rem;
+  }
+  .doomsday-last-survivors-theme .next-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin: 0 0 12px;
+  }
+  .doomsday-last-survivors-theme .next-steps a {
+    padding: 7px 9px;
+  }
+  .doomsday-last-survivors-theme .next-steps a strong {
+    font-size: 0.8rem;
+  }
+  .doomsday-last-survivors-theme .next-steps a span {
+    display: none;
+  }
+  .doomsday-last-survivors-theme .calc-panel {
+    padding: 12px 14px;
+    margin: 10px 0 16px;
+  }
+  .doomsday-last-survivors-theme .build-spec-card {
+    padding: 12px 14px;
+    margin-bottom: 12px;
   }
 }

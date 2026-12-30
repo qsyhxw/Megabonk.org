@@ -29,26 +29,32 @@ class TestDoomsdayCodesDualClock(unittest.TestCase):
         self.assertIn("2026THANKSGIVING", active_codes)
 
     def test_review_by_exact_day_and_next_day_boundary(self):
-        # Earliest active review_by is 2026-12-28 (THX2ALL2026WCS, DLSFAIRYTAIL)
-        on_day = datetime.datetime(2026, 12, 28, 12, 0, tzinfo=datetime.timezone.utc)
+        # Earliest active review_by is 2027-01-05 (DLSWORLDRECORD, THX2ALL2026WCS, FIELDOFPASSION, DLSFAIRYTAIL)
+        on_day = datetime.datetime(2027, 1, 5, 12, 0, tzinfo=datetime.timezone.utc)
         st_on = dls.filter_codes(self.payload, on_day)
         self.assertFalse(st_on["needs_review"])
-        self.assertEqual(st_on["disputed_count"], 1)
+        self.assertEqual(st_on["disputed_count"], 3)
+        self.assertIn("DLSXMAS2026", {c["code"] for c in st_on["active"]})
 
-        next_day = datetime.datetime(2026, 12, 29, 12, 0, tzinfo=datetime.timezone.utc)
+        next_day = datetime.datetime(2027, 1, 6, 12, 0, tzinfo=datetime.timezone.utc)
         st_next = dls.filter_codes(self.payload, next_day)
         self.assertTrue(st_next["needs_review"])
         overdue_codes = {c["code"] for c in st_next["active"] if c["overdue_review"]}
-        self.assertEqual(overdue_codes, {"THX2ALL2026WCS", "DLSFAIRYTAIL"})
+        self.assertEqual(overdue_codes, {"DLSWORLDRECORD", "THX2ALL2026WCS", "FIELDOFPASSION", "DLSFAIRYTAIL"})
 
-    def test_overdue_review_by_flags_without_expiring(self):
-        # On 2027-01-05, codes with review_by 2026-12-31 remain active (no official expires_at) but set needs_review=True
-        dt = datetime.datetime(2027, 1, 5, 12, 0, tzinfo=datetime.timezone.utc)
+    def test_overdue_review_by_flags_without_expiring_and_xmas_expires_after_jan31(self):
+        # On 2027-01-10, codes with review_by 2027-01-05 remain active (no official expires_at) but set needs_review=True
+        dt = datetime.datetime(2027, 1, 10, 12, 0, tzinfo=datetime.timezone.utc)
         st = dls.filter_codes(self.payload, dt)
         self.assertTrue(st["needs_review"])
         self.assertGreater(len(st["active"]), 0)
         html, faqs = dls.build_codes(self.data, st)
         self.assertIn("manual verification due", html)
+        # After 2027-01-31T23:59:59Z, DLSXMAS2026 automatically moves to expired
+        after_xmas = datetime.datetime(2027, 2, 1, 0, 5, tzinfo=datetime.timezone.utc)
+        st_after = dls.filter_codes(self.payload, after_xmas)
+        self.assertNotIn("DLSXMAS2026", {c["code"] for c in st_after["active"]})
+        self.assertIn("DLSXMAS2026", {c["code"] for c in st_after["expired"]})
 
     def test_zero_active_codes_renders_cleanly_across_hub_codes_and_discovery(self):
         empty_payload = {
@@ -126,7 +132,7 @@ class TestDoomsdayCodesDualClock(unittest.TestCase):
     def test_buquan_new_pages_and_single_source_math(self):
         dt = dls.parse_as_of(self.payload["updated"], self.payload["updated"])
         outputs, faqs, _ = dls.render_all(dt)
-        self.assertEqual(len(outputs), 14)
+        self.assertEqual(len(outputs), 17)
         self.assertEqual(len(self.data["heroes"]), 60)
         self.assertEqual(len(self.data["combinations"]), 12)
         self.assertEqual(len(self.data["commander_equipment"]), 18)
@@ -135,25 +141,49 @@ class TestDoomsdayCodesDualClock(unittest.TestCase):
         self.assertEqual(self.data["equipment_alloy_costs"][-1]["total_alloy"], 27850)
         self.assertEqual(len(self.data["events"]), 12)
         self.assertEqual(len(self.data["top_commander_challenges"]), 9)
+        self.assertEqual(len(self.data["planner_presets"]), 6)
+        self.assertEqual(len(self.data["boss_guides"]["hivemind_points"]), 7)
+        self.assertEqual(len(self.data["boss_guides"]["titan_counters"]), 4)
+
+        felix_entry = next(h for h in self.data["heroes"] if h["slug"] == "felix")
+        self.assertEqual(felix_entry["talents"], ["Rider Squad", "General", "Skills"])
 
         equip_html = outputs["doomsday-last-survivors/equipment-and-armaments/index.html"]
         events_html = outputs["doomsday-last-survivors/events/index.html"]
         beg_html = outputs["doomsday-last-survivors/beginners-guide/index.html"]
         mig_html = outputs["doomsday-last-survivors/migration/index.html"]
         combos_html = outputs["doomsday-last-survivors/hero-combinations/index.html"]
+        beasts_html = outputs["doomsday-last-survivors/beasts/index.html"]
         dl_html = outputs["doomsday-last-survivors/download-and-mods/index.html"]
+        felix_html = outputs["doomsday-last-survivors/felix-build/index.html"]
+        sophie_html = outputs["doomsday-last-survivors/sophie-build/index.html"]
+        boss_html = outputs["doomsday-last-survivors/antpede-and-bosses/index.html"]
 
         self.assertIn("27,850", equip_html)
+        self.assertIn("alloy-calc-app", equip_html)
         self.assertIn("Vanguard Helmet", equip_html)
         self.assertIn("3,000,000", events_html)
+        self.assertIn("tc-calc-app", events_html)
         self.assertIn("630,000", events_html)
         self.assertIn("VIP 13", beg_html)
         self.assertIn("3 Legendary Fragments / day", beg_html)
         self.assertIn("Federation History &gt; 150 days", mig_html)
         self.assertIn("30-day immigration cooldown", mig_html)
         self.assertIn("Chasey", combos_html)
+        self.assertIn("squad-planner-app", combos_html)
+        self.assertIn("beast-calc-app", beasts_html)
         self.assertIn("Troop Type x Biochemical Beast Element", combos_html)
         self.assertIn("How to Fix Crashing on iPad, Android &amp; Windows PC", dl_html)
+        self.assertIn("Accelerate and Overtake", felix_html)
+        self.assertIn("Rapid Duel", felix_html)
+        self.assertIn("?preset=felix-chasey#squad-planner", felix_html)
+        self.assertIn("Giant&#x27;s Wrath", sophie_html)
+        self.assertIn("900 Rage", sophie_html)
+        self.assertIn("?preset=sophie-charon#squad-planner", sophie_html)
+        self.assertIn("Seismic Wave Trap", boss_html)
+        self.assertIn("13,440", boss_html)
+        self.assertIn("Blood Spider", boss_html)
+        self.assertIn("?preset=antpede-dps#squad-planner", boss_html)
 
     def test_latest_code_selects_newest_added_date_regardless_of_order(self):
         unsorted_payload = {

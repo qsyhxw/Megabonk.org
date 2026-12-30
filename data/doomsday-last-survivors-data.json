@@ -1,7 +1,7 @@
 {
   "game": "Doomsday: Last Survivors",
   "patch": "1.64.0",
-  "updated": "2026-12-25",
+  "updated": "2026-12-30",
   "collab": "Dune: Part 3",
   "official_links": {
     "site": "https://dls.igg.com/",
@@ -27,7 +27,7 @@
       ],
       "f2p": false,
       "icon": "/assets/doomsday-last-survivors/icons/heroes/sophie.webp",
-      "best_partner": "Julia or Bard",
+      "best_partner": "Charon, Julia, or Nova",
       "summary": "Top-bracket Ranged carry combining sustained skill pressure with strong backline survivability in open-field and rally marches."
     },
     {
@@ -59,12 +59,12 @@
       "talents": [
         "Rider Squad",
         "General",
-        "Field Battle"
+        "Skills"
       ],
       "f2p": false,
       "icon": "/assets/doomsday-last-survivors/icons/heroes/felix.webp",
-      "best_partner": "Daryl or Rubina",
-      "summary": "Premier sustained-fight Rider lead whose stacking damage ramp punishes prolonged field and rally engagements."
+      "best_partner": "Chasey, Daryl, or Elena",
+      "summary": "Premier sustained-fight Rider lead (Black Hurricane) whose stacking damage ramp and Rapid Duel awakening dominate open-field and rally engagements."
     },
     {
       "rank": 4,
@@ -1157,7 +1157,7 @@
       "assistant": "Daryl",
       "assistant_slug": "daryl",
       "assistant_icon": "/assets/doomsday-last-survivors/icons/heroes/daryl.webp",
-      "talent_path": "Red: Rider Squad (ATK & Speed) -> Blue: Field Battle",
+      "talent_path": "Red: Rider Squad (33 pts) -> Blue: Skills (41 pts)",
       "synergy": "Felix's escalating long-fight damage stacks cleanly with Daryl's aggressive pressure to delete exposed Ranged marches.",
       "alt_assistant": "Rubina or Elena (or Eren Yeager for burst)",
       "beast_pair": "Pluto Jellyfish (Leader) + Blaze Sabretooth (Support)"
@@ -1276,7 +1276,7 @@
       "assistant": "Chasey",
       "assistant_slug": "chasey",
       "assistant_icon": "/assets/doomsday-last-survivors/icons/heroes/chasey.webp",
-      "talent_path": "Red: Rider Squad (ATK & March Speed) -> Blue: Field Battle",
+      "talent_path": "Red: Rider Squad (33 pts) -> Blue: Skills (41 pts)",
       "synergy": "Community-favored Rider alternative to Felix + Daryl that trades slightly more speed and skill tempo to punish isolated Ranged marches.",
       "alt_assistant": "Daryl, Elena, or Mai Shiranui",
       "beast_pair": "Pluto Jellyfish (Leader) + Blaze Sabretooth (Support)"
@@ -2711,5 +2711,445 @@
       "daily_gold_frags": "3 Legendary Fragments / day",
       "priority": "Heavy-spender endgame combat stats and elite VIP store perks."
     }
-  ]
+  ],
+  "planner_presets": [
+    {
+      "id": "felix-chasey",
+      "label": "Felix + Chasey (Rider Field)",
+      "primary": "felix",
+      "assistant": "chasey",
+      "lbeast": "pluto-jellyfish",
+      "sbeast": "blaze-sabretooth",
+      "cs": 5,
+      "mode": "Field",
+      "note": "Highest-tempo Rider open-field duo combining Felix's 33/41 Rider-Skills ramp with Chasey's burst and Pluto Jellyfish Combo procs."
+    },
+    {
+      "id": "sophie-charon",
+      "label": "Sophie + Charon (Ranged Carry)",
+      "primary": "sophie",
+      "assistant": "charon",
+      "lbeast": "blaze-sabretooth",
+      "sbeast": "kirin",
+      "cs": 5,
+      "mode": "Field",
+      "note": "Maximum Ranged open-field DPS ceiling powered by Sophie's 900-Rage Giant's Wrath Charge cycle and pure Fire CRIT beasts."
+    },
+    {
+      "id": "cassius-stella",
+      "label": "Cassius + Stella (Infantry Wall)",
+      "primary": "cassius",
+      "assistant": "stella",
+      "lbeast": "gaia-deer",
+      "sbeast": "hammer-pangolin",
+      "cs": 5,
+      "mode": "Garrison",
+      "note": "Anti-Rider Garrison wall core pairing Cassius's garrison HP/mitigation with Grass Counter shielding and Physical support."
+    },
+    {
+      "id": "julia-bard",
+      "label": "Julia + Bard (Ranged Rally)",
+      "primary": "julia",
+      "assistant": "bard",
+      "lbeast": "blaze-sabretooth",
+      "sbeast": "volcano-rhino",
+      "cs": 5,
+      "mode": "Rally",
+      "note": "Premier Ranged rally pair that punishes Infantry walls with Julia's awakened Silence and pure Fire CRIT array chips."
+    },
+    {
+      "id": "antpede-dps",
+      "label": "Sophie + Julia (Antpede Boss DPS)",
+      "primary": "sophie",
+      "assistant": "julia",
+      "lbeast": "blaze-sabretooth",
+      "sbeast": "volcano-rhino",
+      "cs": 5,
+      "mode": "Boss",
+      "note": "Pure sustained skill-damage boss march for Antpede Hunt; bypasses Antpede's Silence/Rage-reduction immunity by stacking raw skill multipliers and +20% Skill DMG amp."
+    },
+    {
+      "id": "f2p-rider",
+      "label": "Catherine + Park (F2P Hivemind)",
+      "primary": "catherine-calamity",
+      "assistant": "park-dong-wook",
+      "lbeast": "ash-sabretooth",
+      "sbeast": "blaze-sabretooth",
+      "cs": 3,
+      "mode": "PvE",
+      "note": "Zero-universal-Gold-shard Rider duo using Zombie Hunter stamina reduction for daily Hivemind rallies and fast commander EXP."
+    }
+  ],
+  "hero_guides": {
+    "felix": {
+      "slug": "felix",
+      "route": "/doomsday-last-survivors/felix-build/",
+      "name": "Felix",
+      "epithet": "Black Hurricane",
+      "tier": "S",
+      "troop": "Rider",
+      "rarity": "Legendary",
+      "roles": "Open-Field PvP & Rider Rally",
+      "preset_id": "felix-chasey",
+      "icon": "/assets/doomsday-last-survivors/icons/heroes/felix.webp",
+      "talent_split": [
+        {
+          "tree": "Rider Squad (Red)",
+          "points": "33 / 74",
+          "icon": "/assets/doomsday-last-survivors/icons/ui/rider-squad-talents.webp",
+          "focus": "Rider ATK, DEF, HP, and march speed nodes to win flanks and sustain long field trades."
+        },
+        {
+          "tree": "Skills (Blue)",
+          "points": "41 / 74",
+          "icon": "/assets/doomsday-last-survivors/icons/ui/skills-talents.webp",
+          "focus": "Rage restoration and skill-damage amplification so Accelerate and Overtake stays cycling nonstop."
+        },
+        {
+          "tree": "General (Yellow)",
+          "points": "0 / 74",
+          "icon": "/assets/doomsday-last-survivors/icons/ui/leader-talents.webp",
+          "focus": "Skip General in pure Rider builds — splitting points dilutes both Rider base stats and Rage cycle speed."
+        }
+      ],
+      "skills": [
+        {
+          "slot": "Skill 1 (Rage · 1,000)",
+          "name": "Accelerate and Overtake",
+          "unlock": "Base (1-Star)",
+          "max_effect": "For 5s, basic attacks deal bonus DMG (Max Damage Factor: 3,100) and each basic attack lowers the target's Skill DMG by 10% for 2s.",
+          "priority": "Max First (5/1/1/1)"
+        },
+        {
+          "slot": "Skill 2 (Passive)",
+          "name": "Steady Airflow",
+          "unlock": "2-Star",
+          "max_effect": "Increases Rider Squad Travel Speed by 18% and reduces Counterattack DMG taken by 44%.",
+          "priority": "Max Second (5/5/1/1)"
+        },
+        {
+          "slot": "Skill 3 (Passive)",
+          "name": "Champion Declaration",
+          "unlock": "3-Star",
+          "max_effect": "Basic attacks have a 20% chance to boost all DMG dealt by Felix by 1.8%, stacking up to 18% in extended fights.",
+          "priority": "Max Third (5/5/5/1)"
+        },
+        {
+          "slot": "Skill 4 (Passive)",
+          "name": "Pit Stop",
+          "unlock": "4-Star",
+          "max_effect": "Boosts Rider Squad ATK by 32%; when hit by Skill DMG, increases his own Squad's ATK by another 16% for 3s.",
+          "priority": "Max Fourth (5/5/5/5)"
+        },
+        {
+          "slot": "Awakened Skill",
+          "name": "Rapid Duel",
+          "unlock": "All 4 Skills Maxed",
+          "max_effect": "Performs an extra basic attack every 10s that restores 70 Rage and does not trigger enemy counterattacks.",
+          "priority": "Major Endgame Power Spike"
+        }
+      ],
+      "pairs": [
+        {
+          "partner": "Chasey",
+          "slug": "chasey",
+          "icon": "/assets/doomsday-last-survivors/icons/heroes/chasey.webp",
+          "role": "Primary Felix + Assistant Chasey (Open-Field Meta)",
+          "preset": "felix-chasey",
+          "why": "Released alongside Felix; blends Chasey's high-tempo burst with Felix's 44% counter-damage mitigation and stacking ATK."
+        },
+        {
+          "partner": "Daryl",
+          "slug": "daryl",
+          "icon": "/assets/doomsday-last-survivors/icons/heroes/daryl.webp",
+          "role": "Primary Felix + Assistant Daryl (Field & Rally)",
+          "preset": "felix-chasey",
+          "why": "Relentless sustained pressure in long alliance skirmishes where Champion Declaration reaches full 18% stacks."
+        },
+        {
+          "partner": "Elena",
+          "slug": "elena",
+          "icon": "/assets/doomsday-last-survivors/icons/heroes/elena.webp",
+          "role": "Primary Felix + Assistant Elena (Fast Flanking)",
+          "preset": "felix-chasey",
+          "why": "Stacks extra Rider mobility and rapid attack triggers that mesh naturally with Felix's Rapid Duel extra basic attacks."
+        },
+        {
+          "partner": "Eren Yeager",
+          "slug": "eren-yeager",
+          "icon": "/assets/doomsday-last-survivors/icons/heroes/eren-yeager.webp",
+          "role": "Primary Eren or Felix (High-Burst Skirmish)",
+          "preset": "felix-chasey",
+          "why": "Combines crossover burst windows with Felix's anti-skill-damage debuff against Ranged carries."
+        }
+      ],
+      "beasts": [
+        {
+          "combo": "Pluto Jellyfish (Leader) + Blaze Sabretooth (Support)",
+          "element": "Water",
+          "why": "Water Combo triggers feed directly into Felix's basic-attack cadence while Blaze Sabretooth passes CRIT stats through Combat Support V (70%)."
+        },
+        {
+          "combo": "Pluto Jellyfish (Leader) + General Crab (Support)",
+          "element": "Water",
+          "why": "Pure Water Chip Array for players who want maximum Combo uptime and simplified single-element chip farming."
+        },
+        {
+          "combo": "Ash Sabretooth (Leader) + Mimic Jellyfish (Support)",
+          "element": "Fire",
+          "why": "Budget Epic fallback until Legendary Pluto Jellyfish reaches high Tier levels."
+        }
+      ],
+      "stages": [
+        {
+          "stage": "Early Investment (5/1/1/1)",
+          "target": "Max Accelerate and Overtake first",
+          "note": "Lock Skill 1 before starring Felix past 1-Star; his basic-attack bonus DMG and -10% enemy Skill DMG debuff define his entire kit."
+        },
+        {
+          "stage": "Mid Field Viability (5/5/1/1)",
+          "target": "Max Steady Airflow for -44% Counter DMG",
+          "note": "Crucial milestone before taking Felix into crowded Infantry/Garrison brawls where counterattack losses spike."
+        },
+        {
+          "stage": "Awakened Endgame (5/5/5/5)",
+          "target": "Unlock Rapid Duel + Rider Armaments",
+          "note": "Extra counter-free attack + 70 Rage every 10s accelerates skill cycles; pair with +15/+20 Rider Squad Equipment."
+        }
+      ],
+      "mistakes": [
+        "Running Felix as an Assistant on a non-Rider Primary: you lose his 33/41 Rider-Skills tree and dilute 100% Rider troop passives.",
+        "Putting points into the General (Yellow) tree: the game's verified recommended split uses 33 Rider + 41 Skills (0 General) for maximum Rage uptime.",
+        "Sending mixed Infantry/Ranged troops into Felix's march: Pit Stop (+32% Rider ATK) and Steady Airflow (+18% Travel Speed) only benefit Rider troops.",
+        "Under-leveling Support Beast research: push Combat Support V in the Beast Development Center so Pluto Jellyfish inherits up to 70% of Support Chip stats."
+      ]
+    },
+    "sophie": {
+      "slug": "sophie",
+      "route": "/doomsday-last-survivors/sophie-build/",
+      "name": "Sophie",
+      "epithet": "Dreamscape Giant",
+      "tier": "S",
+      "troop": "Ranged",
+      "rarity": "Legendary",
+      "roles": "Open-Field Ranged Carry & Skill-Spam DPS",
+      "preset_id": "sophie-charon",
+      "icon": "/assets/doomsday-last-survivors/icons/heroes/sophie.webp",
+      "talent_split": [
+        {
+          "tree": "Ranged Squad (Red)",
+          "points": "33 / 74",
+          "icon": "/assets/doomsday-last-survivors/icons/ui/ranged-squad-talents.webp",
+          "focus": "Ranged ATK, HP, and Lethality nodes to amplify both direct Giant's Wrath hits and Charge AoE bursts."
+        },
+        {
+          "tree": "Skills (Blue)",
+          "points": "41 / 74",
+          "icon": "/assets/doomsday-last-survivors/icons/ui/skills-talents.webp",
+          "focus": "Core engine for Sophie's 900-Rage active skill: faster Rage gain directly doubles Charge generation and consumption."
+        },
+        {
+          "tree": "General (Yellow)",
+          "points": "0 / 74",
+          "icon": "/assets/doomsday-last-survivors/icons/ui/leader-talents.webp",
+          "focus": "Leave at 0 points — Sophie's value comes from backline Ranged skill cycling rather than mixed-troop utility."
+        }
+      ],
+      "skills": [
+        {
+          "slot": "Skill 1 (Rage · 900)",
+          "name": "Giant's Wrath",
+          "unlock": "Base (1-Star)",
+          "max_effect": "Costs only 900 Rage (faster than standard 1,000-Rage heroes). Deals heavy target DMG (Max Damage Factor: 13,500) and increases Skill DMG received by up to 3 nearby enemies by 20% for 3s.",
+          "priority": "Max First (5/1/1/1)"
+        },
+        {
+          "slot": "Skill 2 (Passive)",
+          "name": "Shoulder Ride",
+          "unlock": "2-Star",
+          "max_effect": "When not rallying, boosts Ranged Squad Travel Speed by 20% and Ranged ATK by 32%.",
+          "priority": "Max Second (5/5/1/1)"
+        },
+        {
+          "slot": "Skill 3 (Passive)",
+          "name": "Giant's Counterattack",
+          "unlock": "3-Star",
+          "max_effect": "Casting a Rage Skill without Charge grants Charge (+10% Ranged Squad DMG); casting with Charge consumes it to hit up to 3 Squads in a circular area (Max Damage Factor: 7,850).",
+          "priority": "Max Third (5/5/5/1)"
+        },
+        {
+          "slot": "Skill 4 (Passive)",
+          "name": "Bottled Dream",
+          "unlock": "4-Star",
+          "max_effect": "Increases Ranged Squad HP by 32% and grants 5.5% Ranged Squad DMG Reduction.",
+          "priority": "Max Fourth (5/5/5/5)"
+        },
+        {
+          "slot": "Awakened Skill",
+          "name": "Giant's Authority",
+          "unlock": "All 4 Skills Maxed",
+          "max_effect": "Immediately gains Charge for 15s upon entering battle, and every Charge consumption has a 30% chance to trigger the AoE DMG a second time.",
+          "priority": "Huge AoE DPS Multiplier"
+        }
+      ],
+      "pairs": [
+        {
+          "partner": "Charon",
+          "slug": "charon",
+          "icon": "/assets/doomsday-last-survivors/icons/heroes/charon.webp",
+          "role": "Primary Sophie + Assistant Charon (Max Ranged DPS)",
+          "preset": "sophie-charon",
+          "why": "Highest open-field Ranged damage ceiling; Charon's skill bursts cash in immediately on Sophie's +20% enemy Skill DMG debuff."
+        },
+        {
+          "partner": "Julia",
+          "slug": "julia",
+          "icon": "/assets/doomsday-last-survivors/icons/heroes/julia.webp",
+          "role": "Primary Sophie + Assistant Julia (Field & Antpede Boss)",
+          "preset": "antpede-dps",
+          "why": "Combines two top skill-damage multipliers and works cleanly in Antpede Hunt without relying on wall or Garrison talents."
+        },
+        {
+          "partner": "Nova",
+          "slug": "nova",
+          "icon": "/assets/doomsday-last-survivors/icons/heroes/nova.webp",
+          "role": "Primary Sophie + Assistant Nova (Safer Backline)",
+          "preset": "sophie-charon",
+          "why": "Adds defensive stability when enemy Rider flankers (Felix/Eren) focus-fire your Ranged march in crowded alliance wars."
+        },
+        {
+          "partner": "Valeria Moretti",
+          "slug": "valeria-moretti",
+          "icon": "/assets/doomsday-last-survivors/icons/heroes/valeria-moretti.webp",
+          "role": "Primary Sophie + Assistant Valeria (Sustained Field)",
+          "preset": "sophie-charon",
+          "why": "Boosts extended multi-march uptime and consistent Ranged damage output across long territory fights."
+        }
+      ],
+      "beasts": [
+        {
+          "combo": "Blaze Sabretooth (Leader) + Kirin (Support)",
+          "element": "Fire",
+          "why": "Pure Fire CRIT and CRIT DMG array maximizes Giant's Wrath (13,500 DF) and Giant's Counterattack AoE spikes."
+        },
+        {
+          "combo": "Blaze Sabretooth (Leader) + Volcano Rhino (Support)",
+          "element": "Fire",
+          "why": "Alternative pure Fire CRIT setup with strong frontline beast HP for prolonged rallies and boss runs."
+        },
+        {
+          "combo": "Ash Sabretooth (Leader) + Blaze Sabretooth (Support)",
+          "element": "Fire",
+          "why": "Early F2P Fire progression while collecting the 1,200 fragments needed to push Blaze Sabretooth to Tier 13."
+        }
+      ],
+      "stages": [
+        {
+          "stage": "Early Investment (5/1/1/1)",
+          "target": "Lock Giant's Wrath (900 Rage) first",
+          "note": "The 900-Rage cycle + 20% Skill DMG amplification makes Sophie impactful even before full awakening."
+        },
+        {
+          "stage": "Field Mobility & Charge (5/5/5/1)",
+          "target": "Unlock Shoulder Ride & Giant's Counterattack",
+          "note": "+20% Ranged Travel Speed helps kite Infantry marches while Charge adds circular 3-squad AoE pressure."
+        },
+        {
+          "stage": "Awakened Carry (5/5/5/5)",
+          "target": "Giant's Authority + Fire CRIT Chips",
+          "note": "Opening battle with 15s Charge plus a 30% double-proc chance transforms Sophie into v1.64.0's #1 Ranged open-field carry."
+        }
+      ],
+      "mistakes": [
+        "Using Sophie to lead Alliance Rallies without checking Skill 2: Shoulder Ride (+20% Speed, +32% Ranged ATK) explicitly states 'when not rallying' — Sophie shines brightest in Open-Field and Boss DPS, while Julia + Bard handle pure Rallies.",
+        "Frontlining Sophie ahead of allied Infantry: even with Bottled Dream (+32% HP), Rider squads like Felix + Chasey will melt an unscreened Ranged march.",
+        "Ignoring the Skills (41/74) talent branch: Sophie's 900-Rage cost scales disproportionately well with Rage restoration talents.",
+        "Mixing Grass or Water chips on a Fire Leader Beast: Fire Beasts only accept Fire-element Chips in matching body-part slots."
+      ]
+    }
+  },
+  "boss_guides": {
+    "antpede": {
+      "name": "Antpede Hunt (Alliance Centipede)",
+      "cadence": "Weekly (7-day Seismic Wave Trap cooldown)",
+      "duration": "30-minute active hunt window",
+      "key_reward": "Carbon Steel (essential for Commander Equipment) + Individual Damage & Alliance Kill rewards",
+      "immunities": "Immune to Silence and Rage Reduction — never waste slots on pure control or Garrison wall kits.",
+      "caves": "Hidden Caves spawn around the Seismic Wave Trap during the hunt; zoom out and send Scouts to claim bonus rewards."
+    },
+    "hivemind_points": [
+      {
+        "level": 1,
+        "tc_phase6_pts": 2880,
+        "recommended": "Early Shelter / T2-T3 Rallies",
+        "reward_focus": "Victory Badges (Battle Center), Alliance Gifts & daily stamina spend"
+      },
+      {
+        "level": 2,
+        "tc_phase6_pts": 3840,
+        "recommended": "Early-Mid Shelter / T3 Rallies",
+        "reward_focus": "Victory Badges, Battle Manuals & Beast Stims"
+      },
+      {
+        "level": 3,
+        "tc_phase6_pts": 6240,
+        "recommended": "Mid Shelter / T3-T4 Rallies",
+        "reward_focus": "Higher Victory Badge drops & Top Commander Phase VI points"
+      },
+      {
+        "level": 4,
+        "tc_phase6_pts": 7680,
+        "recommended": "Mid-Late / T4 Rallies",
+        "reward_focus": "Efficient stamina-to-point ratio for active alliances"
+      },
+      {
+        "level": 5,
+        "tc_phase6_pts": 9600,
+        "recommended": "Strong T4 / Early T5 Rallies",
+        "reward_focus": "Fast Battle Center 25 grind & Glorious Revival scoring"
+      },
+      {
+        "level": 6,
+        "tc_phase6_pts": 11520,
+        "recommended": "T5 Core Rallies",
+        "reward_focus": "High Phase VI points per stamina with Zombie Hunter lead"
+      },
+      {
+        "level": 7,
+        "tc_phase6_pts": 13440,
+        "recommended": "Maxed T5 / T6 Rallies",
+        "reward_focus": "Maximum community-reported Phase VI Hivemind points per rally"
+      }
+    ],
+    "titan_counters": [
+      {
+        "titan": "Blood Spider",
+        "weak_to": "Infantry",
+        "troop_param": "Infantry",
+        "recommended_pair": "Marco & Eri + Miyamoto Doichi (or Sakura + Eddie)",
+        "beast": "Gaia Deer + Hurricane Draco"
+      },
+      {
+        "titan": "Magic Eye",
+        "weak_to": "Rider",
+        "troop_param": "Rider",
+        "recommended_pair": "Felix + Chasey (or Felix + Daryl)",
+        "beast": "Pluto Jellyfish + Blaze Sabretooth"
+      },
+      {
+        "titan": "Rock Titan",
+        "weak_to": "Ranged",
+        "troop_param": "Ranged",
+        "recommended_pair": "Sophie + Charon (or Julia + Bard)",
+        "beast": "Blaze Sabretooth + Volcano Rhino"
+      },
+      {
+        "titan": "Tyrant",
+        "weak_to": "Leader / Highest-Tier Pure DPS",
+        "troop_param": "Ranged",
+        "recommended_pair": "Your highest-invested pure T5/T6 offensive duo",
+        "beast": "Match your primary DPS element (Fire / Water)"
+      }
+    ]
+  }
 }

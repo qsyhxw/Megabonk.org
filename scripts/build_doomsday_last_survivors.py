@@ -160,6 +160,19 @@ def toc_bar(links):
     return f'<nav class="toc-bar" aria-label="On this page">{items}</nav>'
 
 
+def next_steps_bar(tiles, label="Next tactical steps"):
+    items = "".join(
+        f'<a href="{escape(href, quote=True)}"><strong>{escape(title)}</strong><span>{escape(sub)}</span></a>'
+        for href, title, sub in tiles
+    )
+    return f'<nav class="next-steps" aria-label="{escape(label, quote=True)}">{items}</nav>'
+
+
+def json_script(el_id, obj):
+    raw = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/json" id="{escape(el_id, quote=True)}">{raw}</script>'
+
+
 def shell(route, title, desc, main_html, og_image, fmt="other", home=False, trust=False, error=False, tools=False):
     theme_v = asset_hash("assets/doomsday-last-survivors/theme.css")
     hub_v = asset_hash("assets/doomsday-last-survivors/hub.css") if home else ""
@@ -299,7 +312,30 @@ def build_home(data, codes_state):
             f'and IGG web Exchange Center steps.'
         )
 
-    # Featured 2 + Tactical 8 symmetric 4x2 command deck
+    # Featured 2 + Tactical 8 symmetric 4x2 command deck + 3 Single-Entity Deep Guides showcase
+    deep_cards = [
+        (
+            f"{BASE}felix-build/",
+            "/assets/doomsday-last-survivors/icons/heroes/felix.webp",
+            "Felix Build (S-Tier Rider)",
+            "All 5 skills (3,100 DF + Rapid Duel), verified 33/41 Rider-Skills tree, Chasey/Daryl pairs & ?preset= link.",
+            "Open Felix build ->",
+        ),
+        (
+            f"{BASE}sophie-build/",
+            "/assets/doomsday-last-survivors/icons/heroes/sophie.webp",
+            "Sophie Build (S-Tier Ranged)",
+            "900-Rage Giant's Wrath (13,500 DF), Charge AoE loop, 33/41 Ranged-Skills tree & Charon/Julia pairs.",
+            "Open Sophie build ->",
+        ),
+        (
+            f"{BASE}antpede-and-bosses/",
+            "/assets/doomsday-last-survivors/icons/events/top-commander.webp",
+            "Antpede & Alliance Bosses",
+            "30-min Seismic Wave Trap cycle, Carbon Steel drops, Hidden Caves, Hivemind Lv 1-7 pts & Titan counters.",
+            "Open boss guide ->",
+        ),
+    ]
     featured_cards = [
         (
             f"{BASE}codes/",
@@ -312,38 +348,38 @@ def build_home(data, codes_state):
             f"{BASE}tier-list/",
             "/assets/doomsday-last-survivors/icons/heroes/sophie.webp",
             f"Hero Tier List ({n_heroes} Heroes)",
-            f"Version {patch} {tier_labels} rankings with cross-checked troop classes (Infantry, Rider, Ranged, Leader, Overall) and F2P filters.",
+            f"Version {patch} {tier_labels} rankings with cross-checked troop classes (Infantry, Rider, Ranged, Leader, Overall) and shareable filters.",
             "Filter hero roster ->",
         ),
     ]
     tactical_cards = [
         (
-            f"{BASE}hero-combinations/",
+            f"{BASE}hero-combinations/#squad-planner",
             "/assets/doomsday-last-survivors/icons/heroes/felix.webp",
             f"Best Hero Pairs ({n_pairs} Duos)",
-            f"{n_pairs} Primary + Assistant marches with Red/Yellow/Blue talent routes and Troop x Beast element matching.",
-            "View pairings ->",
+            f"Interactive ?preset= Squad & Beast Planner plus {n_pairs} Primary + Assistant marches and Troop x Beast matching.",
+            "Launch squad planner ->",
         ),
         (
-            f"{BASE}beasts/",
+            f"{BASE}beasts/#beast-calculator",
             "/assets/doomsday-last-survivors/icons/beasts/biochemical-beasts-blaze-sabretooth.webp",
             f"Beasts & Chips ({n_beasts} Beasts)",
-            f"Fire/Water/Grass/Physical rankings across {n_beasts} beasts, 70% Support inheritance, and {n_chips}-row Rank 0-5 Chips stats.",
-            "Open beast DB ->",
+            f"Interactive CRIT/Combo Trigger & Tier 0-13 Fragment Calculator, {n_beasts} beasts, and {n_chips}-row Chips DB.",
+            "Open beast calc ->",
         ),
         (
-            f"{BASE}equipment-and-armaments/",
+            f"{BASE}equipment-and-armaments/#alloy-calculator",
             "/assets/doomsday-last-survivors/icons/equipment/vanguard-helmet.webp",
             f"Equipment & Armaments ({n_equip})",
-            "Commander Helmet 18-grade stats, Squad Equipment Enhanced Alloy Lv 1-20 costs (27,850 total), Secret Armory & Honing.",
-            "Check gear costs ->",
+            "Interactive Enhanced Alloy +1 to +20 Calculator (27,850/piece), 18 Helmet grades, Secret Armory & Honing.",
+            "Calculate alloy cost ->",
         ),
         (
-            f"{BASE}events/",
+            f"{BASE}events/#tc-calculator",
             "/assets/doomsday-last-survivors/icons/events/top-commander.webp",
             f"Events & Top Commander ({n_events})",
-            "All 9 Top Commander timed challenge point totals plus Archipelago Raid, Pompeii, Water War, and Antpede strategies.",
-            "Plan event points ->",
+            "Interactive Top Commander Points Calculator (3M Superstar cap) plus 9 timed challenges & war modes.",
+            "Calculate TC points ->",
         ),
         (
             f"{BASE}hq-upgrade-requirements/",
@@ -387,16 +423,34 @@ def build_home(data, codes_state):
             f'<span class="dls-entry-cta">{escape(cta)}</span></a>'
         )
 
+    deep_html = "".join(render_card(c, featured=True) for c in deep_cards)
     featured_html = "".join(render_card(c, featured=True) for c in featured_cards)
     tactical_html = "".join(render_card(c, featured=False) for c in tactical_cards)
 
+    hub_quick_tools = next_steps_bar(
+        [
+            (f"{BASE}hero-combinations/?preset=felix-chasey#squad-planner", "Squad Planner: Felix + Chasey", "Preload top Rider duo + Water/Fire beasts"),
+            (f"{BASE}hero-combinations/?preset=sophie-charon#squad-planner", "Squad Planner: Sophie + Charon", "Preload #1 Ranged carry + Fire CRIT beasts"),
+            (f"{BASE}beasts/?bpreset=leg-r5#beast-calculator", "Beast Trigger & T13 Calc", "Att/(Att+600) odds & 1,200 fragment tracker"),
+            (f"{BASE}equipment-and-armaments/?apreset=max-20#alloy-calculator", "Alloy +1 to +20 Calc", "Single & 6-piece 27,850 Alloy planner"),
+            (f"{BASE}events/?tcpreset=armament-dump#tc-calculator", "Top Commander Calc", "9 timed challenges + 3M Superstar cap"),
+        ],
+        label="Interactive calculators and preset shortcuts",
+    )
+
     def top_list(troop):
         picks = [h for h in data["heroes"] if h["troop"] == troop][:4]
-        return "".join(
-            f'<li><a href="{BASE}tier-list/#row-{escape(h["slug"])}">{icon_img(h["icon"])}<span>{escape(h["name"])}</span></a>'
-            f'<span class="tier-pill tier-{h["tier"].lower()}">{escape(h["tier"])}</span></li>'
-            for h in picks
-        )
+        deep_slugs = {"felix": f"{BASE}felix-build/", "sophie": f"{BASE}sophie-build/"}
+        out = []
+        for h in picks:
+            slug_esc = escape(h["slug"])
+            href = deep_slugs.get(h["slug"], f"{BASE}tier-list/#row-{slug_esc}")
+            suffix = " (Build)" if h["slug"] in deep_slugs else ""
+            out.append(
+                f'<li><a href="{href}">{icon_img(h["icon"])}<span>{escape(h["name"])}{suffix}</span></a>'
+                f'<span class="tier-pill tier-{h["tier"].lower()}">{escape(h["tier"])}</span></li>'
+            )
+        return "".join(out)
 
     faq_items = [
         (
@@ -451,7 +505,12 @@ def build_home(data, codes_state):
         f'</aside>'
         f'</div></section>'
         f'<div class="dls-hub-wrap">'
-        f'<section id="guides" class="section-block" data-hub-entries>'
+        f'<section id="deep-builds" class="section-block" data-hub-entries>'
+        f'<h2>Featured Hero Builds, Bosses &amp; Shareable Calculators</h2>'
+        f'<div class="dls-meta-band">{deep_html}</div>'
+        f'{hub_quick_tools}'
+        f'</section>'
+        f'<section id="guides" class="section-block">'
         f'<h2>Command Modules &amp; Core Guides</h2>'
         f'<div class="dls-deck-featured">{featured_html}</div>'
         f'<div class="dls-deck-grid">{tactical_html}</div>'
@@ -467,10 +526,10 @@ def build_home(data, codes_state):
         f'<section id="updates" class="section-block">'
         f'<h2>Latest Guide Updates</h2>'
         f'<ul class="dls-updates-list">'
-        f'<li><span class="u-date">{escape(guide_updated)}</span><a href="{BASE}equipment-and-armaments/">Equipment &amp; Armaments</a> — Added 18-grade Commander Helmet table, Enhanced Alloy Lv 1-20 costs (27,850 total), and Honing strategy.</li>'
-        f'<li><span class="u-date">{escape(guide_updated)}</span><a href="{BASE}events/">Events &amp; Top Commander</a> — Added {n_events} core war/growth modes and all 9 timed Top Commander challenge point thresholds.</li>'
-        f'<li><span class="u-date">{escape(guide_updated)}</span><a href="{BASE}beginners-guide/">Beginners &amp; VIP 13</a> + <a href="{BASE}migration/">Migration</a> — Added first-week F2P roadmap, VIP 10-15 daily shards, Farm Accounts, and 9-rule Immigration checklist.</li>'
-        f'<li><span class="u-date">{escape(guide_updated)}</span><a href="{BASE}tier-list/">Hero Roster ({n_heroes})</a> &amp; <a href="{BASE}codes/">Gift Codes</a> — Expanded to {n_heroes} heroes and {n_pairs} pairs; {codes_update_text}</li>'
+        f'<li><span class="u-date">{escape(guide_updated)}</span><a href="{BASE}felix-build/">Felix Build</a> &amp; <a href="{BASE}sophie-build/">Sophie Build</a> — Added dedicated 5-skill, 74-point talent (33/41) &amp; beast deep guides with one-click Squad Planner presets.</li>'
+        f'<li><span class="u-date">{escape(guide_updated)}</span><a href="{BASE}antpede-and-bosses/">Antpede &amp; Alliance Bosses</a> — Added 30-min Seismic Wave Trap rules, Hidden Caves, Hivemind Lv 1-7 Top Commander points &amp; Titan counters.</li>'
+        f'<li><span class="u-date">{escape(guide_updated)}</span><a href="{BASE}hero-combinations/#squad-planner">4 Shareable Calculators</a> — Launched zero-storage URL-shareable Squad Planner, Beast Trigger/T13 Calc, Alloy +1..+20 Calc &amp; Top Commander Calc.</li>'
+        f'<li><span class="u-date">{escape(guide_updated)}</span><a href="{BASE}codes/">Gift Codes</a> &amp; <a href="{BASE}tier-list/">Hero Roster ({n_heroes})</a> — {codes_update_text} Corrected Felix\'s verified 3rd talent tree to Skills.</li>'
         f'</ul>'
         f'</section>'
         f'<section id="overview" class="section-block prose-narrow">'
@@ -508,7 +567,7 @@ def build_codes(data, codes_state):
         answer_html = (
             f'<p><strong>{n_active} community-tracked gift codes</strong> are listed as of {escape(as_of)} for Version {escape(patch)}'
             + (
-                f' (including <strong>{n_disputed} disputed code</strong> flagged "may have expired" by a tracker — verify in-game)'
+                f' (including <strong>{n_disputed} disputed {"code" if n_disputed == 1 else "codes"}</strong> flagged with conflicting tracker status — verify in-game)'
                 if n_disputed else ""
             )
             + f'. Use the Copy button below and redeem inside the game or through the {ext(data["official_links"]["exchange"], "official IGG Exchange Center")} with your numeric IGG ID.</p>'
@@ -517,7 +576,7 @@ def build_codes(data, codes_state):
         faq_active_answer = (
             f"There are currently {n_active} community-tracked gift codes listed for Version {patch} as of {as_of}"
             + (
-                f" ({n_disputed} flagged 'may have expired' on Doomsday.quest while listed active on Pocket Gamer — verify in-game)"
+                f" ({n_disputed} flagged with conflicting status across trackers — verify in-game)"
                 if n_disputed else ""
             )
             + ". Redeem limited-time event codes promptly because IGG closes redemption caps without fixed UTC countdowns."
@@ -569,6 +628,7 @@ def build_codes(data, codes_state):
         f'<p class="lead-kicker">Community-Tracked Codes Summary</p>'
         f'{answer_html}'
         f'</div>'
+        f'{next_steps_bar([(f"{BASE}events/?tcpreset=f2p-hoard#tc-calculator", "Top Commander Calc", "Save free speedups for Phase I-VI"), (f"{BASE}tier-list/?f2p=yes#roster-table", "F2P Hero Tier List", "Best zero-spend heroes to level first"), (f"{BASE}hero-combinations/?preset=felix-chasey#squad-planner", "Squad & Beast Planner", "Plan your main troop march"), (f"{BASE}beginners-guide/", "VIP 13 & Beginners Roadmap", "Where to invest free code gems")], label="Spend your code rewards wisely")}'
         f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Code</th><th>Reward Bundle</th><th>Listed</th><th>Status Note</th><th>Action</th></tr></thead>'
         f'<tbody>{active_rows}</tbody></table></div>'
         f'{toc_bar([("how-to-redeem", "How to Redeem"), ("web-exchange", "Web Exchange Center"), ("expired-codes", "Expired Codes"), ("new-codes", "Where New Codes Post"), ("faq", "FAQ")])}'
@@ -632,6 +692,10 @@ def build_tier_list(data):
         )
     tier_grid_html = f'<div class="tier-grid">{"".join(grid_rows)}</div>'
 
+    deep_hero_routes = {
+        "felix": f"{BASE}felix-build/",
+        "sophie": f"{BASE}sophie-build/",
+    }
     table_rows = []
     for h in heroes:
         roles_list = h["role"].split("|")
@@ -639,11 +703,15 @@ def build_tier_list(data):
         rar_cls = "tag-leg" if h["rarity"] == "Legendary" else "tag-elite"
         f2p_tag = ' <span class="tag-chip tag-f2p">F2P</span>' if h["f2p"] else ""
         talents_str = " / ".join(h["talents"])
+        build_link = (
+            f' <a class="tag-chip tag-leg" href="{deep_hero_routes[h["slug"]]}">Build Guide</a>'
+            if h["slug"] in deep_hero_routes else ""
+        )
         table_rows.append(
             f'<tr id="row-{escape(h["slug"])}" data-row data-rank="{h["rank"]}" data-name="{escape(h["name"].lower())}" '
             f'data-tier="{escape(h["tier"])}" data-troop="{escape(h["troop"])}" data-rarity="{escape(h["rarity"])}" '
             f'data-role="{escape(h["role"])}" data-f2p="{"yes" if h["f2p"] else "no"}">'
-            f'<td><span class="entity-cell">{icon_img(h["icon"])}<span>{escape(h["name"])}</span></span></td>'
+            f'<td><span class="entity-cell">{icon_img(h["icon"])}<span>{escape(h["name"])}{build_link}</span></span></td>'
             f'<td><span class="tier-pill tier-{h["tier"].lower()}">{escape(h["tier"])}</span></td>'
             f'<td><strong>{escape(h["troop"])}</strong></td>'
             f'<td><span class="tag-chip {rar_cls}">{escape(h["rarity"])}</span>{f2p_tag}</td>'
@@ -679,8 +747,9 @@ def build_tier_list(data):
         f'<div class="page-head"><h1>Doomsday: Last Survivors Hero Tier List (v{escape(patch)})</h1>'
         f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · Community-Reported Rankings</span><span>Ranked for Open-Field PvP, Rallies &amp; Garrison</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
         f'<div class="answer-box">'
-        f'<p><strong>v{escape(patch)} Meta Snapshot ({n_heroes} heroes):</strong> Focus universal Legendary fragments on <strong>one troop class</strong> first (Infantry, Rider, or Ranged). Tap any portrait below or filter the full {n_heroes}-hero table directly.</p>'
+        f'<p><strong>v{escape(patch)} Meta Snapshot ({n_heroes} heroes):</strong> Focus universal Legendary fragments on <strong>one troop class</strong> first (Infantry, Rider, or Ranged). Tap any portrait below, jump into our dedicated <a href="{BASE}felix-build/">Felix Build</a> or <a href="{BASE}sophie-build/">Sophie Build</a>, or filter the full {n_heroes}-hero table directly.</p>'
         f'</div>'
+        f'{next_steps_bar([(f"{BASE}felix-build/", "Felix Build (Rider #1)", "5 skills, 33/41 talents & Chasey pairs"), (f"{BASE}sophie-build/", "Sophie Build (Ranged #1)", "900-Rage Charge loop & Charon pairs"), (f"{BASE}hero-combinations/?preset=felix-chasey#squad-planner", "Launch Squad Planner", "Test any Primary + Assistant + Beast duo"), (f"{BASE}beasts/?bpreset=leg-r5#beast-calculator", "Beast Trigger & T13 Calc", "CRIT/Combo odds & fragment tracker"), (f"{BASE}antpede-and-bosses/", "Antpede & Boss Lineups", "Avoid immunity traps & counter Titans")], label="Hero tier next actions")}'
         f'{tier_grid_html}'
         f'<section id="roster-table" class="section-block" data-filter-root="hero-table">'
         f'<h2>Searchable Hero Tier Database ({n_heroes} Heroes)</h2>'
@@ -692,7 +761,7 @@ def build_tier_list(data):
         f'<div class="filter-field"><label for="hero-f2p">F2P Friendly</label><select id="hero-f2p" data-filter-key="f2p"><option value="all">All Budgets</option><option value="yes">F2P Accessible Only</option></select></div>'
         f'<div class="filter-field"><label for="hero-sort">Sort By</label><select id="hero-sort" data-sort-select><option value="rank">Meta Rank (Default)</option><option value="name">Name (A-Z)</option></select></div>'
         f'</div>'
-        f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {n_heroes} of {n_heroes} entries</span><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div>'
+        f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {n_heroes} of {n_heroes} entries</span><div class="filter-actions"><button type="button" class="btn-share" data-filter-share>Copy Filter Link</button><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div></div>'
         f'<div class="table-wrap"><table id="hero-table" class="data-table"><thead><tr><th>Hero</th><th>Tier</th><th>Troop</th><th>Rarity</th><th>Roles</th><th>Talent Trees</th><th>Best Partner</th><th>Meta Notes</th></tr></thead>'
         f'<tbody>{"".join(table_rows)}</tbody></table></div>'
         f'</section>'
@@ -722,13 +791,52 @@ def build_combinations(data):
     n_combos = len(combos)
     patch = data["patch"]
     updated = data["updated"]
+    presets = data["planner_presets"]
 
+    def hero_opts_for(default_slug):
+        return "".join(
+            f'<option value="{escape(h["slug"], quote=True)}"{" selected" if h["slug"] == default_slug else ""}>{escape(h["name"])} ({escape(h["tier"])} · {escape(h["troop"])})</option>'
+            for h in data["heroes"]
+        )
+
+    def beast_opts_for(default_slug):
+        return "".join(
+            f'<option value="{escape(b["slug"], quote=True)}"{" selected" if b["slug"] == default_slug else ""}>{escape(b["name"])} ({escape(b["element"])} · {escape(b["rarity"])})</option>'
+            for b in data["beasts"]
+        )
+
+    primary_opts = hero_opts_for("felix")
+    assistant_opts = hero_opts_for("chasey")
+    lbeast_opts = beast_opts_for("pluto-jellyfish")
+    sbeast_opts = beast_opts_for("blaze-sabretooth")
+    preset_btns = "".join(
+        f'<button type="button" class="preset-btn" data-sp-preset="{escape(p["id"], quote=True)}" aria-pressed="false">{escape(p["label"])}</button>'
+        for p in presets
+    )
+    planner_payload = {
+        "heroes": [
+            {"slug": h["slug"], "name": h["name"], "tier": h["tier"], "troop": h["troop"], "talents": h["talents"]}
+            for h in data["heroes"]
+        ],
+        "beasts": [
+            {"slug": b["slug"], "name": b["name"], "element": b["element"], "best_troop": b["best_troop"]}
+            for b in data["beasts"]
+        ],
+        "presets": presets,
+    }
+
+    deep_links = {"felix": f"{BASE}felix-build/", "sophie": f"{BASE}sophie-build/"}
     cards = []
     for c in combos:
         pw, ph = image_dims(c["primary_icon"])
         aw, ah = image_dims(c["assistant_icon"])
         b_tag = '<span class="tag-chip tag-f2p">F2P</span>' if c["budget"] == "F2P" else '<span class="tag-chip tag-leg">Meta</span>'
         troop_comp = "Mixed / PvE Adventure Squad" if c["troop"] == "Leader" else f'100% {c["troop"]} Troops'
+        deep_cta = (
+            f' <a href="{deep_links[c["primary_slug"]]}">Full {escape(c["primary"])} Build -&gt;</a>'
+            if c["primary_slug"] in deep_links else ""
+        )
+        planner_href = f'{BASE}hero-combinations/?primary={escape(c["primary_slug"], quote=True)}&amp;assistant={escape(c["assistant_slug"], quote=True)}#squad-planner'
         cards.append(
             f'<article class="loadout" id="pair-{escape(c["id"])}" data-troop="{escape(c["troop"])}" data-mode="{escape(c["mode"])}" data-budget="{escape(c["budget"])}">'
             f'<div class="loadout-head"><h3>{escape(c["title"])}</h3><div><span class="tag-chip">{escape(c["troop"])}</span> <span class="tag-chip">{escape(c["mode"])}</span> {b_tag}</div></div>'
@@ -743,7 +851,9 @@ def build_combinations(data):
             f'<div><strong>Alternative Assistant</strong>{escape(c["alt_assistant"])}</div>'
             f'<div><strong>Recommended Beasts</strong>{escape(c["beast_pair"])}</div>'
             f'<div><strong>Troop Composition</strong>{escape(troop_comp)}</div>'
-            f'</div></article>'
+            f'</div>'
+            f'<p style="margin:0;font-size:0.86rem"><a href="{planner_href}">Load this duo in Squad Planner -&gt;</a>{deep_cta}</p>'
+            f'</article>'
         )
 
     faq_items = [
@@ -753,7 +863,7 @@ def build_combinations(data):
         ),
         (
             "What is the best Rider pair in Doomsday: Last Survivors right now?",
-            "Felix (Primary) + Daryl or Chasey (Assistant) dominates open-field Rider skirmishes, while Eren Yeager + Rubina excels in high-burst rallies and quick strikes.",
+            "Felix (Primary) + Chasey or Daryl (Assistant) dominates open-field Rider skirmishes, while Eren Yeager + Rubina excels in high-burst rallies and quick strikes.",
         ),
         (
             "Which Biochemical Beast element matches Infantry, Rider, and Ranged squads?",
@@ -769,21 +879,43 @@ def build_combinations(data):
         f'<main id="main" class="guide-main">'
         f'<div class="breadcrumbs"><a href="{BASE}">Doomsday: Last Survivors</a> › <span>Hero Combinations</span></div>'
         f'<div class="page-head"><h1>Best Hero Combinations in Doomsday: Last Survivors</h1>'
-        f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · Community-Reported</span><span>{n_combos} Primary + Assistant Duos</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
+        f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · Community-Reported</span><span>Interactive Squad Planner + {n_combos} Primary/Assistant Duos</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
         f'<div class="answer-box">'
         f'<p class="lead-kicker">Core Pairing Rule</p>'
-        f'<p>Always place your <strong>highest-level hero with the right Red/Yellow/Blue talent tree in the Primary slot</strong> — the Assistant contributes skills only, not talents or Armaments. Filter all <strong>{n_combos} meta and F2P pairings</strong> below by troop type, combat mode, or budget.</p>'
+        f'<p>Always place your <strong>highest-level hero with the right Red/Yellow/Blue talent tree in the Primary slot</strong> — the Assistant contributes skills only, not talents or Armaments. Test any custom Primary + Assistant + Beast duo in the shareable planner below, or filter all <strong>{n_combos} meta and F2P pairings</strong>.</p>'
         f'</div>'
+        f'{next_steps_bar([(f"{BASE}felix-build/", "Felix Build (Rider)", "33/41 talents & Chasey/Daryl pairs"), (f"{BASE}sophie-build/", "Sophie Build (Ranged)", "900-Rage Charge & Charon/Julia pairs"), (f"{BASE}antpede-and-bosses/", "Antpede & Boss Lineups", "Pure DPS squads & Titan counters"), (f"{BASE}beasts/?bpreset=leg-r5#beast-calculator", "Beast Trigger & T13 Calc", "Check Att/(Att+600) & 1,200 shards"), (f"{BASE}equipment-and-armaments/?apreset=max-20#alloy-calculator", "Alloy +1 to +20 Calc", "Plan gear for your Primary hero")], label="Squad building next actions")}'
+        f'<section id="squad-planner" class="section-block">'
+        f'<div id="squad-planner-app" class="calc-panel loadout">'
+        f'<p class="lead-kicker" style="margin:0 0 8px">Interactive Squad &amp; Beast Planner (Zero-Storage Shareable URL)</p>'
+        f'<div class="calc-presets" role="group" aria-label="Squad presets">{preset_btns}</div>'
+        f'<div class="calc-grid">'
+        f'<div class="calc-field"><label for="sp-primary">Primary Hero (Talents &amp; Armaments Active)</label><select id="sp-primary">{primary_opts}</select></div>'
+        f'<div class="calc-field"><label for="sp-assistant">Assistant Hero (Skills Only)</label><select id="sp-assistant">{assistant_opts}</select></div>'
+        f'<div class="calc-field"><label for="sp-lbeast">Leader Beast (Element Active)</label><select id="sp-lbeast">{lbeast_opts}</select></div>'
+        f'<div class="calc-field"><label for="sp-sbeast">Support Beast (Stats &amp; Chips Transfer)</label><select id="sp-sbeast">{sbeast_opts}</select></div>'
+        f'<div class="calc-field"><label for="sp-cs">Combat Support Research</label><select id="sp-cs"><option value="1">Combat Support I (30%)</option><option value="2">Combat Support II (40%)</option><option value="3">Combat Support III (50%)</option><option value="4">Combat Support IV (60%)</option><option value="5" selected>Combat Support V (70% Max)</option></select></div>'
+        f'</div>'
+        f'<div id="sp-summary" class="calc-out-grid" aria-live="polite"></div>'
+        f'<ul id="sp-alerts" class="calc-alerts" aria-live="polite"></ul>'
+        f'<p id="sp-note" class="calc-note"></p>'
+        f'<div class="calc-share-row"><label for="sp-share-url" class="skip">Shareable squad URL</label><input id="sp-share-url" type="text" readonly value="{SITE}{BASE}hero-combinations/?preset=felix-chasey#squad-planner"><button type="button" id="sp-copy-link" class="btn-share">Copy Share Link</button></div>'
+        f'</div>'
+        f'{json_script("dls-planner-data", planner_payload)}'
+        f'</section>'
+        f'<section id="pair-directory" class="section-block">'
+        f'<h2>All {n_combos} Meta &amp; F2P Hero Pairings</h2>'
         f'<div class="filter-bar" data-loadout-root>'
         f'<div class="filter-field"><label for="pair-troop">Troop Type</label><select id="pair-troop" data-loadout-key="troop"><option value="all">All Troops ({n_combos})</option><option value="Infantry">Infantry</option><option value="Rider">Rider</option><option value="Ranged">Ranged</option><option value="Leader">Leader / PvE</option></select></div>'
         f'<div class="filter-field"><label for="pair-mode">Combat Mode</label><select id="pair-mode" data-loadout-key="mode"><option value="all">All Modes</option><option value="Field">Open-Field</option><option value="Rally">Rally</option><option value="Garrison">Garrison</option></select></div>'
         f'<div class="filter-field"><label for="pair-budget">Budget</label><select id="pair-budget" data-loadout-key="budget"><option value="all">Meta + F2P</option><option value="Meta">Meta Endgame</option><option value="F2P">F2P Starter</option></select></div>'
-        f'<div class="filter-field"><label>Controls</label><button type="button" class="btn-reset" data-loadout-reset>Reset Filters</button></div>'
+        f'<div class="filter-field"><label>Controls</label><div class="filter-actions"><button type="button" class="btn-share" data-loadout-share>Copy Filter Link</button><button type="button" class="btn-reset" data-loadout-reset>Reset Filters</button></div></div>'
         f'<div class="filter-meta" style="grid-column:1/-1;margin:0"><span data-loadout-count aria-live="polite">Showing {n_combos} of {n_combos} squad pairings</span></div>'
         f'</div>'
         f'<div class="loadout-grid">{"".join(cards)}</div>'
         f'<p id="loadout-empty" hidden>No pairings match that filter combination. Click Reset Filters to view all {n_combos} duos.</p>'
-        f'{toc_bar([("beast-matrix", "Troop x Beast Element Matrix"), ("talent-order", "Talent Tree Rules"), ("stage-plan", "Early to Late Progression"), ("mistakes", "Common Pairing Mistakes"), ("faq", "FAQ")])}'
+        f'</section>'
+        f'{toc_bar([("squad-planner", "Squad Planner"), ("pair-directory", "All 12 Duos"), ("beast-matrix", "Troop x Beast Matrix"), ("talent-order", "Talent Tree Rules"), ("stage-plan", "Early to Late Plan"), ("mistakes", "Common Mistakes"), ("faq", "FAQ")])}'
         f'<section id="beast-matrix" class="section-block">'
         f'<h2>Troop Type x Biochemical Beast Element Quick Match</h2>'
         f'<p class="prose-narrow">Matching your commander duo with the right <a href="{BASE}beasts/">Biochemical Beast element</a> (Fire, Water, Grass, or Physical) and <a href="{BASE}equipment-and-armaments/">troop-specific Armaments</a> multiplies field and rally trade efficiency:</p>'
@@ -833,7 +965,11 @@ def build_beasts(data):
     chips = data["beast_chips"]
     n_beasts = len(beasts)
     patch = data["patch"]
-    updated = "2026-12-21"
+    updated = data["updated"]
+    tier_opts = "".join(f'<option value="{i}">Tier {i}</option>' for i in range(14))
+    tier_opts_13 = "".join(
+        f'<option value="{i}"{" selected" if i == 13 else ""}>Tier {i}</option>' for i in range(14)
+    )
 
     rows = []
     for b in beasts:
@@ -889,8 +1025,33 @@ def build_beasts(data):
         f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · Community-Reported Data</span><span>{n_beasts} Legendary &amp; Epic Beasts</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
         f'<div class="answer-box">'
         f'<p class="lead-kicker">Best Biochemical Beasts &amp; Pairing Rule</p>'
-        f'<p><strong>Blaze Sabretooth</strong> (Fire CRIT), <strong>Pluto Jellyfish</strong> (Water Combo), and <strong>Gaia Deer</strong> (Grass Counter/Shield) lead the v{escape(patch)} meta, while <strong>Undead Bull</strong> and <strong>Hammer Pangolin</strong> anchor neutral Physical rallies and garrisons. Deploy 1 Leader + 1 Support Beast (up to <strong>70% stat &amp; Chip inheritance</strong> via Beast Development Center research) and concentrate upgrades on 2-3 core beasts.</p>'
+        f'<p><strong>Blaze Sabretooth</strong> (Fire CRIT), <strong>Pluto Jellyfish</strong> (Water Combo), and <strong>Gaia Deer</strong> (Grass Counter/Shield) lead the v{escape(patch)} meta, while <strong>Undead Bull</strong> and <strong>Hammer Pangolin</strong> anchor neutral Physical rallies and garrisons. Deploy 1 Leader + 1 Support Beast (up to <strong>70% stat &amp; Chip inheritance</strong> via Beast Development Center research) and use the calculator below to plan Tier 13 fragments and CRIT/Combo trigger odds.</p>'
         f'</div>'
+        f'{next_steps_bar([(f"{BASE}hero-combinations/?preset=felix-chasey#squad-planner", "Rider Water/Fire Planner", "Felix + Pluto Jellyfish / Blaze"), (f"{BASE}hero-combinations/?preset=sophie-charon#squad-planner", "Ranged Fire CRIT Planner", "Sophie + Blaze Sabretooth / Kirin"), (f"{BASE}felix-build/", "Felix Build & Beasts", "Best Water Combo setup for Riders"), (f"{BASE}sophie-build/", "Sophie Build & Beasts", "Best Fire CRIT setup for Ranged"), (f"{BASE}hq-upgrade-requirements/#row-hq-12", "Unlock at HQ 12", "Beast Development Center requirements")], label="Beast build next actions")}'
+        f'<section id="beast-calculator" class="section-block">'
+        f'<h2>Biochemical Beast Trigger Chance &amp; Tier 0-13 Fragment Calculator</h2>'
+        f'<div id="beast-calc-app" class="calc-panel">'
+        f'<div class="calc-presets" role="group" aria-label="Beast calculator presets">'
+        f'<button type="button" class="preset-btn" data-bc-preset="early-chip" aria-pressed="false">Early Leg (160 Att · T0-&gt;T7)</button>'
+        f'<button type="button" class="preset-btn" data-bc-preset="leg-r3" aria-pressed="false">Mid Leg R3 (360 Att · T4-&gt;T10)</button>'
+        f'<button type="button" class="preset-btn" data-bc-preset="leg-r5" aria-pressed="false">Endgame R5 (500 Att · T7-&gt;T13)</button>'
+        f'<button type="button" class="preset-btn" data-bc-preset="oc-max" aria-pressed="false">Full OC Push (620 Att · T0-&gt;T13)</button>'
+        f'</div>'
+        f'<div class="calc-grid">'
+        f'<div class="calc-field"><label for="bc-att">Special Attribute (Left Arm Att.)</label><input id="bc-att" type="number" min="0" max="5000" value="360"></div>'
+        f'<div class="calc-field"><label for="bc-curtier">Current Beast Tier</label><select id="bc-curtier">{tier_opts}</select></div>'
+        f'<div class="calc-field"><label for="bc-tgttier">Target Beast Tier</label><select id="bc-tgttier">{tier_opts_13}</select></div>'
+        f'<div class="calc-field"><label for="bc-owned">Owned Beast Fragments</label><input id="bc-owned" type="number" min="0" max="5000" value="0"></div>'
+        f'</div>'
+        f'<div class="calc-out-grid" aria-live="polite">'
+        f'<div><span>Trigger Chance (Att / (Att + 600))</span><strong id="bc-out-chance">37.5%</strong></div>'
+        f'<div><span>Marginal Gain (+100 Att)</span><strong id="bc-out-marginal">+5.9% (next +100 Att)</strong></div>'
+        f'<div><span>Total Fragments Required</span><strong id="bc-out-gross">1,200 Fragments (T0 -&gt; T13)</strong></div>'
+        f'<div><span>Remaining Shortage</span><strong id="bc-out-need">1,200 Fragments short</strong></div>'
+        f'</div>'
+        f'<div class="calc-share-row"><label for="bc-share-url" class="skip">Shareable beast calculator URL</label><input id="bc-share-url" type="text" readonly value="{SITE}{BASE}beasts/?bpreset=leg-r5#beast-calculator"><button type="button" id="bc-copy-link" class="btn-share">Copy Share Link</button></div>'
+        f'</div>'
+        f'</section>'
         f'<section id="beast-database" class="section-block" data-filter-root="beast-table">'
         f'<div class="filter-bar">'
         f'<div class="filter-field"><label for="beast-q">Search Beast or Stat</label><input id="beast-q" type="search" placeholder="e.g. Blaze, CRIT, Combo, Infantry..." data-filter-search></div>'
@@ -899,7 +1060,7 @@ def build_beasts(data):
         f'<div class="filter-field"><label for="beast-tier">Tier</label><select id="beast-tier" data-filter-key="tier"><option value="all">All Tiers</option><option value="S">S Tier</option><option value="A">A Tier</option><option value="B">B Tier</option></select></div>'
         f'<div class="filter-field"><label for="beast-sort">Sort By</label><select id="beast-sort" data-sort-select><option value="rank">Meta Rank (Default)</option><option value="name">Name (A-Z)</option></select></div>'
         f'</div>'
-        f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {n_beasts} of {n_beasts} entries</span><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div>'
+        f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {n_beasts} of {n_beasts} entries</span><div class="filter-actions"><button type="button" class="btn-share" data-filter-share>Copy Filter Link</button><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div></div>'
         f'<div class="table-wrap"><table id="beast-table" class="data-table"><thead><tr><th>Biochemical Beast</th><th>Tier</th><th>Element</th><th>Rarity</th><th>Core Scaling</th><th>Best Slot</th><th>Best Squad</th><th>Combat Notes</th></tr></thead>'
         f'<tbody>{"".join(rows)}</tbody></table></div>'
         f'</section>'
@@ -931,7 +1092,7 @@ def build_beasts(data):
         f'<div class="filter-field"><label for="chip-tier">Chip Quality</label><select id="chip-tier" data-filter-key="chiptier"><option value="all">All Qualities ({n_chips})</option><option value="Uncommon">Uncommon (Rank 0-3)</option><option value="Elite">Elite (Rank 0-3)</option><option value="Legendary">Legendary (Rank 0-5)</option><option value="OC">OC (Rank 0-5)</option></select></div>'
         f'<div class="filter-field"><label for="chip-q">Search Rank or Stat</label><input id="chip-q" type="search" placeholder="e.g. Rank 5, 503,000, 45.0%..." data-filter-search></div>'
         f'</div>'
-        f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {n_chips} of {n_chips} entries</span><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div>'
+        f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {n_chips} of {n_chips} entries</span><div class="filter-actions"><button type="button" class="btn-share" data-filter-share>Copy Filter Link</button><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div></div>'
         f'<div class="table-wrap"><table id="chips-table" class="data-table"><thead><tr><th>Chip Tier</th><th>Rank</th><th>Brain</th><th>Spine</th><th>L. Arm</th><th>R. Arm</th><th>L. Leg</th><th>R. Leg</th><th>Might</th></tr></thead>'
         f'<tbody>{chip_rows}</tbody></table></div>'
         f'</section>'
@@ -1007,6 +1168,9 @@ def build_equipment_armaments(data):
         ),
     ]
 
+    from_opts = "".join(f'<option value="{i}">+{i}</option>' for i in range(20))
+    to_opts = "".join(f'<option value="{i}"{" selected" if i == 20 else ""}>+{i}</option>' for i in range(1, 21))
+    piece_opts = "".join(f'<option value="{i}">{i} {"Piece" if i == 1 else "Pieces"}</option>' for i in range(1, 7))
     main_html = (
         f'<main id="main" class="guide-main">'
         f'<div class="breadcrumbs"><a href="{BASE}">Doomsday: Last Survivors</a> › <span>Equipment &amp; Armaments</span></div>'
@@ -1014,27 +1178,52 @@ def build_equipment_armaments(data):
         f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · Community-Reported Data</span><span>{n_equip} Helmet Grades · {n_alloy} Alloy Levels ({total_alloy:,} Total)</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
         f'<div class="answer-box">'
         f'<p class="lead-kicker">Core Gear &amp; Armament Priority</p>'
-        f'<p>Focus all <strong>Carbon Steel</strong>, <strong>Enhanced Alloy</strong> ({total_alloy:,} total for +1 to +20 per piece), and <strong>Honing Chips</strong> on <strong>one main troop class</strong> first. Armaments unlock in late shelter progression (around HQ 24), require 30 fragments per crafted piece, and apply strictly to your <strong>Primary (Leader) hero</strong>.</p>'
+        f'<p>Focus all <strong>Carbon Steel</strong> (farmed weekly from <a href="{BASE}antpede-and-bosses/">Antpede Hunt</a>), <strong>Enhanced Alloy</strong> ({total_alloy:,} total for +1 to +20 per piece), and <strong>Honing Chips</strong> on <strong>one main troop class</strong> first. Armaments unlock in late shelter progression (around HQ 24), require 30 fragments per crafted piece, and apply strictly to your <strong>Primary (Leader) hero</strong>.</p>'
         f'</div>'
+        f'{next_steps_bar([(f"{BASE}antpede-and-bosses/", "Farm Carbon Steel (Antpede)", "Weekly 30-min boss drops & Hidden Caves"), (f"{BASE}events/?tcpreset=armament-dump#tc-calculator", "Top Commander Honing Calc", "440k Trackers + 630k Honing bonus"), (f"{BASE}felix-build/", "Felix Rider Gear Focus", "Best Primary hero for Rider sets"), (f"{BASE}sophie-build/", "Sophie Ranged Gear Focus", "Best Primary hero for Ranged sets")], label="Equipment and Armaments next actions")}'
+        f'<section id="alloy-calculator" class="section-block">'
+        f'<h2>Enhanced Alloy +1 to +20 Budget Calculator (Shareable URL)</h2>'
+        f'<div id="alloy-calc-app" class="calc-panel">'
+        f'<div class="calc-presets" role="group" aria-label="Alloy presets">'
+        f'<button type="button" class="preset-btn" data-ac-preset="early-10" aria-pressed="false">Early +1 to +10 (6,850)</button>'
+        f'<button type="button" class="preset-btn" data-ac-preset="push-10-20" aria-pressed="false">Late +10 to +20 (21,000)</button>'
+        f'<button type="button" class="preset-btn" data-ac-preset="max-20" aria-pressed="false">1 Piece +1 to +20 (27,850)</button>'
+        f'<button type="button" class="preset-btn" data-ac-preset="full-set-20" aria-pressed="false">Full 6-Piece Set +20 (167,100)</button>'
+        f'</div>'
+        f'<div class="calc-grid">'
+        f'<div class="calc-field"><label for="ac-from">Current Level</label><select id="ac-from">{from_opts}</select></div>'
+        f'<div class="calc-field"><label for="ac-to">Target Level</label><select id="ac-to">{to_opts}</select></div>'
+        f'<div class="calc-field"><label for="ac-pieces">Equipment Pieces</label><select id="ac-pieces">{piece_opts}</select></div>'
+        f'<div class="calc-field"><label for="ac-owned">Owned Enhanced Alloy</label><input id="ac-owned" type="number" min="0" max="500000" value="0"></div>'
+        f'</div>'
+        f'<div class="calc-out-grid" aria-live="polite">'
+        f'<div><span>Single-Piece Cost</span><strong id="ac-out-single">27,850 Alloy (+0 -&gt; +20)</strong></div>'
+        f'<div><span>Total Selected Pieces</span><strong id="ac-out-total">27,850 Alloy (1 piece)</strong></div>'
+        f'<div><span>Net Alloy Shortage</span><strong id="ac-out-need">27,850 Enhanced Alloy short</strong></div>'
+        f'</div>'
+        f'<div class="calc-share-row"><label for="ac-share-url" class="skip">Shareable alloy calculator URL</label><input id="ac-share-url" type="text" readonly value="{SITE}{BASE}equipment-and-armaments/?apreset=max-20#alloy-calculator"><button type="button" id="ac-copy-link" class="btn-share">Copy Share Link</button></div>'
+        f'</div>'
+        f'{json_script("dls-alloy-data", alloy)}'
+        f'</section>'
         f'<section id="commander-equipment" class="section-block" data-filter-root="equip-table">'
         f'<h2>Commander Equipment Helmet Progression ({n_equip} Grades: Basic to Supreme)</h2>'
         f'<div class="filter-bar">'
         f'<div class="filter-field"><label for="eq-q">Search Helmet or Stat</label><input id="eq-q" type="search" placeholder="e.g. Vanguard, 24.0%, Carbon Steel..." data-filter-search></div>'
         f'<div class="filter-field"><label for="eq-tier">Quality Tier</label><select id="eq-tier" data-filter-key="tier"><option value="all">All {n_equip} Grades</option><option value="Basic">Basic (Survivor)</option><option value="Common">Common (Survivor)</option><option value="Premium">Premium (Fighter)</option><option value="Elite">Elite (Mercenary)</option><option value="Legendary">Legendary (Commando)</option><option value="Supreme">Supreme (Vanguard)</option></select></div>'
-        f'<div class="filter-field"><label>Controls</label><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div>'
+        f'<div class="filter-field"><label>Controls</label><div class="filter-actions"><button type="button" class="btn-share" data-filter-share>Copy Filter Link</button><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div></div>'
         f'</div>'
         f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {n_equip} of {n_equip} entries</span></div>'
         f'<div class="table-wrap"><table id="equip-table" class="data-table"><thead><tr><th>Helmet Piece</th><th>Grade</th><th>Hospital Cap</th><th>Ranged Squad DEF</th><th>Adventure DEF</th><th>Upgrade Materials</th></tr></thead>'
         f'<tbody>{"".join(equip_rows)}</tbody></table></div>'
         f'</section>'
-        f'{toc_bar([("alloy-costs", "Enhanced Alloy +1 to +20"), ("armaments", "Armaments & Secret Armory"), ("honing", "Honing & Event Timing"), ("faq", "FAQ")])}'
+        f'{toc_bar([("alloy-calculator", "Alloy Calculator"), ("commander-equipment", "Helmet Grades"), ("alloy-costs", "Alloy Table (+1 to +20)"), ("armaments", "Armaments & Secret Armory"), ("honing", "Honing & Event Timing"), ("faq", "FAQ")])}'
         f'<section id="alloy-costs" class="section-block" data-filter-root="alloy-table">'
         f'<h2>Squad Equipment Enhanced Alloy Upgrade Cost (+1 to +{n_alloy})</h2>'
         f'<p class="prose-narrow">Community-tracked Enhanced Alloy costs scale smoothly from 150 at +1 to 2,800 at +20, totaling <strong>{total_alloy:,} Enhanced Alloy</strong> per piece. Never sink Alloy into placeholder gear with mismatched troop affixes — smelt wrong-class pieces first.</p>'
         f'<div class="filter-bar">'
         f'<div class="filter-field"><label for="al-phase">Upgrade Stage</label><select id="al-phase" data-filter-key="phase"><option value="all">All Levels (+1 to +{n_alloy})</option><option value="Early">Early (+1 to +7)</option><option value="Mid">Mid (+8 to +14)</option><option value="Late">Late (+15 to +20)</option></select></div>'
         f'<div class="filter-field"><label for="al-sort">Sort Order</label><select id="al-sort" data-sort-select><option value="level-asc">Level +1 -> +20</option><option value="level-desc">Level +20 -> +1</option></select></div>'
-        f'<div class="filter-field"><label>Controls</label><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div>'
+        f'<div class="filter-field"><label>Controls</label><div class="filter-actions"><button type="button" class="btn-share" data-filter-share>Copy Filter Link</button><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div></div>'
         f'</div>'
         f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {n_alloy} of {n_alloy} entries</span></div>'
         f'<div class="table-wrap"><table id="alloy-table" class="data-table"><thead><tr><th>Enhancement Level</th><th>Stage</th><th>Cost for Next Level</th><th>Cumulative Total Alloy</th></tr></thead>'
@@ -1115,28 +1304,70 @@ def build_events(data):
         ),
     ]
 
+    tc_id_map = {
+        "Speed Boost": "speed-boost",
+        "Greatest Hunter": "greatest-hunter",
+        "Armament Pro (Honing)": "armament-pro-2",
+        "Armament Pro (Trackers)": "armament-pro",
+        "Troop Training": "troop-training",
+        "Hero Enhancement": "hero-enhancement",
+        "Workshop Specialist": "workshop-specialist",
+        "Effective Cleanup": "effective-cleanup",
+    }
+    tc_checks = []
+    default_checked = {"speed-boost", "armament-pro", "armament-pro-2"}
+    for ch in tc:
+        cid = tc_id_map.get(ch["name"])
+        if not cid:
+            continue
+        chk_attr = " checked" if cid in default_checked else ""
+        tc_checks.append(
+            f'<label class="tc-check-item"><input type="checkbox" data-tc-id="{cid}" data-tc-pts="{ch["points"]}"{chk_attr}>'
+            f'<span><strong>{escape(ch["name"])}</strong> (Phase {escape(ch["phases"])}) — {ch["points"]:,} pts</span></label>'
+        )
+
     main_html = (
         f'<main id="main" class="guide-main">'
         f'<div class="breadcrumbs"><a href="{BASE}">Doomsday: Last Survivors</a> › <span>Events &amp; Top Commander</span></div>'
         f'<div class="page-head"><h1>Doomsday: Last Survivors Events &amp; Top Commander Guide</h1>'
-        f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · Community-Reported Data</span><span>{n_events} Core Modes · {n_tc} Timed Top Commander Challenges</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
+        f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · Community-Reported Data</span><span>{n_events} Core Modes · Interactive Top Commander Calculator</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
         f'<div class="answer-box">'
         f'<p class="lead-kicker">Event Hoarding &amp; War Strategy</p>'
-        f'<p>Never burn speedups, Search Maps, or Honing Chips outside matching event days. Stack your bi-weekly resources for <strong>Top Commander</strong> (paired with <strong>Superstar +100%</strong> windows up to 3,000,000 bonus points) and stock heal speedups for <strong>Archipelago Raid</strong>, <strong>Recovery of Pompeii</strong>, <strong>Water War</strong>, and <strong>Genesis War</strong>.</p>'
+        f'<p>Never burn speedups, Search Maps, or Honing Chips outside matching event days. Stack your bi-weekly resources for <strong>Top Commander</strong> (paired with <strong>Superstar +100%</strong> windows up to 3,000,000 bonus points), farm weekly Carbon Steel via <a href="{BASE}antpede-and-bosses/">Antpede Hunt &amp; Hiveminds</a>, and stock heal speedups for <strong>Archipelago Raid</strong>, <strong>Recovery of Pompeii</strong>, <strong>Water War</strong>, and <strong>Genesis War</strong>.</p>'
         f'</div>'
+        f'{next_steps_bar([(f"{BASE}antpede-and-bosses/", "Antpede & Boss Guide", "30-min trap, Hidden Caves & Hivemind pts"), (f"{BASE}equipment-and-armaments/?apreset=max-20#alloy-calculator", "Alloy +1 to +20 Calc", "Spend Carbon Steel & Honing Chips smartly"), (f"{BASE}hero-combinations/?preset=antpede-dps#squad-planner", "Antpede DPS Planner", "Preload pure skill-damage boss squad"), (f"{BASE}codes/", "Active Gift Codes", "Claim free speedups before Phase I/VI"), (f"{BASE}hq-upgrade-requirements/#hq-table-sec", "HQ 1-25 Timers", "Time major HQ builds on Phase I/VI")], label="Events and Top Commander next actions")}'
+        f'<section id="tc-calculator" class="section-block">'
+        f'<h2>Top Commander Points &amp; Superstar Cap Calculator (Shareable URL)</h2>'
+        f'<div id="tc-calc-app" class="calc-panel">'
+        f'<div class="calc-presets" role="group" aria-label="Top Commander hoard presets">'
+        f'<button type="button" class="preset-btn" data-tc-preset="armament-dump" aria-pressed="false">Phase V/VI Armament + Speed Dump</button>'
+        f'<button type="button" class="preset-btn" data-tc-preset="f2p-hoard" aria-pressed="false">F2P 4-Task Hoard</button>'
+        f'<button type="button" class="preset-btn" data-tc-preset="full-hoard" aria-pressed="false">Full 8-Task Dump (Tests 3M Cap)</button>'
+        f'</div>'
+        f'<div class="tc-check-grid">{"".join(tc_checks)}</div>'
+        f'<label class="tc-super-row"><input id="tc-superstar" type="checkbox" checked> Apply Superstar +100% Bonus Window (capped at +3,000,000 pts)</label>'
+        f'<div class="calc-out-grid" aria-live="polite">'
+        f'<div><span>Base Timed Challenge Points</span><strong id="tc-out-base">1,970,000 pts</strong></div>'
+        f'<div><span>Superstar +100% Bonus</span><strong id="tc-out-bonus">+1,970,000 pts (3,000,000 cap)</strong></div>'
+        f'<div><span>Projected Total Score</span><strong id="tc-out-total">3,940,000 Total TC Points</strong></div>'
+        f'</div>'
+        f'<p id="tc-out-advice" class="calc-note"></p>'
+        f'<div class="calc-share-row"><label for="tc-share-url" class="skip">Shareable Top Commander calculator URL</label><input id="tc-share-url" type="text" readonly value="{SITE}{BASE}events/?tcpreset=armament-dump#tc-calculator"><button type="button" id="tc-copy-link" class="btn-share">Copy Share Link</button></div>'
+        f'</div>'
+        f'</section>'
         f'<section id="events-database" class="section-block" data-filter-root="events-table">'
         f'<h2>Core Events &amp; War Modes Directory ({n_events} Modes)</h2>'
         f'<div class="filter-bar">'
         f'<div class="filter-field"><label for="ev-q">Search Event or Mechanic</label><input id="ev-q" type="search" placeholder="e.g. Pompeii, Antpede, Cement, Roulette..." data-filter-search></div>'
         f'<div class="filter-field"><label for="ev-cat">Event Category</label><select id="ev-cat" data-filter-key="category"><option value="all">All {n_events} Modes</option><option value="Growth">Growth &amp; Hoarding</option><option value="Alliance War">Alliance War</option><option value="PvP Skirmish">PvP Skirmish</option><option value="PvE Boss">PvE Boss</option><option value="Alliance">Alliance Mission</option></select></div>'
         f'<div class="filter-field"><label for="ev-sort">Sort By</label><select id="ev-sort" data-sort-select><option value="rank">Priority Order</option><option value="name">Name (A-Z)</option></select></div>'
-        f'<div class="filter-field"><label>Controls</label><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div>'
+        f'<div class="filter-field"><label>Controls</label><div class="filter-actions"><button type="button" class="btn-share" data-filter-share>Copy Filter Link</button><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div></div>'
         f'</div>'
         f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {n_events} of {n_events} entries</span></div>'
         f'<div class="table-wrap"><table id="events-table" class="data-table"><thead><tr><th>Event / Mode</th><th>Type</th><th>Schedule</th><th>Troop Loss Rule</th><th>Primary Rewards</th><th>Winning Strategy</th></tr></thead>'
         f'<tbody>{"".join(ev_rows)}</tbody></table></div>'
         f'</section>'
-        f'{toc_bar([("top-commander-challenges", "Top Commander 9 Challenges"), ("war-modes", "Archipelago, Pompeii & Water War"), ("pve-modes", "Antpede & Alliance League"), ("faq", "FAQ")])}'
+        f'{toc_bar([("tc-calculator", "TC Points Calculator"), ("events-database", "All 12 Modes"), ("top-commander-challenges", "Top Commander 9 Challenges"), ("war-modes", "Archipelago, Pompeii & Water War"), ("pve-modes", "Antpede & Alliance League"), ("faq", "FAQ")])}'
         f'<section id="top-commander-challenges" class="section-block" data-filter-root="tc-table">'
         f'<h2>Top Commander Time-Limited Challenges ({n_tc} Point Thresholds)</h2>'
         f'<p class="prose-narrow">Top Commander runs on a bi-weekly multi-phase cycle. Save your <a href="{BASE}equipment-and-armaments/#honing">Armament Trackers &amp; Honing Chips</a>, speedups, and hero upgrades until the matching Time-Limited Challenge activates so you double-dip on bonus points:</p>'
@@ -1159,7 +1390,7 @@ def build_events(data):
         f'<section id="pve-modes" class="section-block prose-narrow">'
         f'<h2>Antpede Hunt, All-Star Night &amp; Alliance League Rules</h2>'
         f'<ul>'
-        f'<li><strong>Antpede Hunt:</strong> Pure PvE single-target DPS race. Replace Garrison or shield commanders with high skill-damage duos from our <a href="{BASE}hero-combinations/">Hero Combinations guide</a> and attack during alliance buff windows.</li>'
+        f'<li><strong>Antpede Hunt:</strong> Pure PvE single-target DPS race (immune to Silence and Rage Reduction). See our full <a href="{BASE}antpede-and-bosses/">Antpede Hunt, Hivemind &amp; Alliance Bosses guide</a> for Hidden Caves, Carbon Steel farming, and pure DPS rallies.</li>'
         f'<li><strong>All-Star Night &amp; Great Hunter:</strong> Combine Great Hunter Arrow spending (100 Arrows = 750,000 bonus points in Phases IV-VI) and Splendid Stele milestones with Top Commander days so every gem counts twice.</li>'
         f'<li><strong>Alliance League:</strong> Open to alliances with 10+ active members at HQ Lv 8+ (excluding 7-day offline players). Abandoned quests are not refunded; R4/R5 officers should purge low-score quests every 10 minutes.</li>'
         f'</ul>'
@@ -1231,6 +1462,7 @@ def build_beginners_guide(data):
         f'<li><strong>Keep resource packs inside your bag:</strong> Only unpack Food, Wood, Steel, and Oil right before starting a build so raiders cannot loot resources above your Warehouse cap.</li>'
         f'</ol>'
         f'</div>'
+        f'{next_steps_bar([(f"{BASE}tier-list/?f2p=yes#roster-table", "F2P Hero Tier Filter", "Zero-spend heroes to awaken first"), (f"{BASE}hero-combinations/?preset=f2p-rider#squad-planner", "F2P Hivemind Planner", "Catherine + Park stamina-saving duo"), (f"{BASE}antpede-and-bosses/#hivemind", "Hivemind & Antpede Bosses", "Earn Victory Badges & Carbon Steel"), (f"{BASE}hq-upgrade-requirements/?phase=Early#hq-table-sec", "HQ 1-10 Fast Track", "Unlock 3 queues & HQ 12 Beasts")], label="Beginner next steps")}'
         f'{toc_bar([("vip-table", "VIP 10-15 Daily Shards"), ("early-heroes", "Early Heroes to Build vs Skip"), ("alliance-farm", "Alliance Rules & Farm Accounts"), ("pve-modes", "Z-Virus, Memory Trip & Save Norah"), ("faq", "FAQ")])}'
         f'{fig("/assets/doomsday-last-survivors/promo/screen-2.webp", "Doomsday: Last Survivors squad combat battle scene showing survivor heroes fighting zombie waves")}'
         f'<section id="vip-table" class="section-block">'
@@ -1301,6 +1533,7 @@ def build_migration(data):
         f'<p class="lead-kicker">Direct Answer: Change Region vs Start Fresh</p>'
         f'<p>Move an <strong>existing shelter</strong> via World Globe -&gt; target Federation using <strong>Immigration Orders</strong> (meet all 9 rules below). To start on a <strong>brand-new server</strong> free, use <strong>Settings -&gt; Character Management</strong>.</p>'
         f'</div>'
+        f'{next_steps_bar([(f"{BASE}hq-upgrade-requirements/?phase=Late#hq-table-sec", "Check HQ 18-25 Costs", "Spend loose resources before migrating"), (f"{BASE}events/?tcpreset=f2p-hoard#tc-calculator", "Finish Top Commander First", "Avoid losing active event points"), (f"{BASE}beginners-guide/#alliance-farm", "Farm Accounts & Alliances", "Personal Alliance Points stay safe"), (f"{BASE}download-and-mods/#pc-install", "Bind Account Before Moving", "Sync IGG/Google/Apple safely")], label="Migration preparation shortcuts")}'
         f'<section id="checklist" class="section-block">'
         f'<h2>All 9 In-Game Immigration Requirements (Verified Checklist)</h2>'
         f'<p class="prose-narrow">Every condition listed in the in-game <strong>Migrate -&gt; Info</strong> panel must show green before the <strong>MIGRATE</strong> button unlocks:</p>'
@@ -1360,7 +1593,7 @@ def build_hq(data):
     levels = data["hq_levels"]
     n_lvl = len(levels)
     patch = data["patch"]
-    updated = "2026-12-21"
+    updated = data["updated"]
 
     rows = []
     for lv in levels:
@@ -1408,6 +1641,7 @@ def build_hq(data):
         f'<p class="lead-kicker">Key Shelter Milestones</p>'
         f'<p>Rush <strong>HQ 12</strong> (Beast Development Center), <strong>HQ 15</strong> (4th march queue), <strong>HQ 20</strong> (5th march queue, 90,000 cap), and <strong>HQ 25</strong> (150,000 unit capacity, unlocks Research Lab 25 for T6 troops). Both <strong>HQ 4 and HQ 5</strong> require <strong>Barricade Lv 3</strong> (HQ 5 adds Barracks Lv 1); from <strong>HQ 6 onward</strong>, every level requires <strong>Barricade at HQ-1</strong> alongside rotating secondary buildings (Intel Post at HQ 6, Hospital at HQ 11, Warehouse at HQ 12, plus Barracks, Range, Garage, and Research Lab).</p>'
         f'</div>'
+        f'{next_steps_bar([(f"{BASE}beasts/?bpreset=early-chip#beast-calculator", "HQ 12 Beast Calculator", "Plan Beast Chips & Tier 13 shards"), (f"{BASE}equipment-and-armaments/?apreset=early-10#alloy-calculator", "HQ 24 Armaments & Alloy", "Budget +1 to +20 Enhanced Alloy"), (f"{BASE}events/?tcpreset=f2p-hoard#tc-calculator", "Time HQ on Top Commander", "Double-dip speedups in Phase I & VI"), (f"{BASE}migration/", "Migrate Before HQ 20+", "Keep Might low for 1-Order moves")], label="HQ progression next steps")}'
         f'<section id="hq-table-sec" class="section-block" data-filter-root="hq-table">'
         f'<div class="filter-bar">'
         f'<div class="filter-field"><label for="hq-q">Search Building or Resource</label><input id="hq-q" type="search" placeholder="e.g. Research Lab, Garage, Oil..." data-filter-search></div>'
@@ -1415,7 +1649,7 @@ def build_hq(data):
         f'<div class="filter-field"><label for="hq-qcnt">Deployment Queues</label><select id="hq-qcnt" data-filter-key="queues"><option value="all">Any Queue Count</option><option value="2">2 Queues (HQ 5-9)</option><option value="3">3 Queues (HQ 10-14)</option><option value="4">4 Queues (HQ 15-19)</option><option value="5">5 Queues (HQ 20-25)</option></select></div>'
         f'<div class="filter-field"><label for="hq-sort">Sort Order</label><select id="hq-sort" data-sort-select><option value="level-asc">Level 1 -> 25 (Default)</option><option value="level-desc">Level 25 -> 1</option><option value="cap-desc">Highest Unit Capacity</option></select></div>'
         f'</div>'
-        f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {n_lvl} of {n_lvl} entries</span><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div>'
+        f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {n_lvl} of {n_lvl} entries</span><div class="filter-actions"><button type="button" class="btn-share" data-filter-share>Copy Filter Link</button><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div></div>'
         f'<div class="table-wrap"><table id="hq-table" class="data-table"><thead><tr><th>Level</th><th>Phase</th><th>Building Prerequisites</th><th>Prosperity</th><th>Unit Capacity</th><th>Queues</th><th>Resource Cost</th><th>Base Time</th></tr></thead>'
         f'<tbody>{"".join(rows)}</tbody></table></div>'
         f'</section>'
@@ -1484,6 +1718,7 @@ def build_download_mods(data):
         f'<p class="lead-kicker">Direct Answer: Platforms &amp; Mod APKs</p>'
         f'<p><strong>Play free on Windows PC</strong> via {ext(data["official_links"]["steam"], "Steam")} (tagged Cross-Platform Multiplayer) or the {ext(data["official_links"]["site"], "official IGG PC portal")}, or on Android and iOS (community-reported account sync via Settings -&gt; Account). <strong>Do not install third-party "Mod APKs"</strong> — because all currency, heroes, and armaments are verified server-side, modded APK files cannot grant unlimited gems and lead to malware risks or permanent account bans.</p>'
         f'</div>'
+        f'{next_steps_bar([(f"{BASE}codes/", "Legal Free Gift Codes", "Claim gems & speedups safely"), (f"{BASE}beginners-guide/", "F2P VIP 13 Roadmap", "3 Gold shards/day without mods"), (f"{BASE}tier-list/?f2p=yes#roster-table", "Best F2P Heroes", "Filter accessible commanders"), (f"{BASE}hero-combinations/?preset=f2p-rider#squad-planner", "F2P Squad Planner", "Build a zero-spend march")], label="Official download next steps")}'
         f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Platform</th><th>Availability</th><th>Price</th><th>Online Requirement</th><th>Crossplay Status</th><th>Details</th></tr></thead>'
         f'<tbody>{plat_rows}</tbody></table></div>'
         f'{toc_bar([("pc-install", "Official PC Install"), ("mod-risks", "Why Mod APKs Fail"), ("troubleshooting", "iPad, Mobile & PC Crash Fixes"), ("legit-free", "Legal Free Gems & Armaments"), ("faq", "FAQ")])}'
@@ -1530,6 +1765,274 @@ def build_download_mods(data):
     return shell(f"{BASE}download-and-mods/", "Doomsday: Last Survivors PC Download & Mod APK Safety", desc, main_html, "/assets/doomsday-last-survivors/store-ui/steam-store-pc.webp", fmt="platform", tools=False), faq_items
 
 
+def build_hero_guide(data, slug):
+    hg = data["hero_guides"][slug]
+    patch = data["patch"]
+    updated = data["updated"]
+    troop = hg["troop"]
+    preset_id = hg["preset_id"]
+
+    if slug == "felix":
+        hero_shot = (
+            "/assets/doomsday-last-survivors/frames/felix-portrait.webp",
+            "Felix Black Hurricane official hero artwork with his racing helmet and armored vehicle in Doomsday: Last Survivors",
+        )
+        secondary_shot = (
+            "/assets/doomsday-last-survivors/icons/beasts/biochemical-beast-type-advantage.webp",
+            "Biochemical Beast elemental advantage chart highlighting Water beating Fire and Fire beating Grass for Rider marches",
+        )
+        next_tiles = [
+            (f"{BASE}hero-combinations/?preset=felix-chasey#squad-planner", "Load Felix + Chasey Planner", "Customize Assistant, Beasts & CS V"),
+            (f"{BASE}tier-list/?troop=Rider#roster-table", "All Rider Heroes Tier List", "Compare Chasey, Daryl, Elena & Eren"),
+            (f"{BASE}beasts/?element=Water#beast-database", "Water & Fire Beast Calc", "Pluto Jellyfish Combo & T13 shards"),
+            (f"{BASE}equipment-and-armaments/?apreset=max-20#alloy-calculator", "Rider Gear Alloy Calc", "Plan +1 to +20 Enhanced Alloy budget"),
+            (f"{BASE}sophie-build/", "Sophie Build (Ranged #1)", "Compare top backline Ranged carry"),
+        ]
+        faq_items = [
+            (
+                "What is the best talent tree build for Felix in Doomsday: Last Survivors?",
+                "Allocate 33 points into the Rider Squad (Red) tree and 41 points into the Skills (Blue) tree, leaving General (Yellow) at 0. That verified 33/41 split maximizes Rider ATK/Speed while keeping Accelerate and Overtake cycling nonstop.",
+            ),
+            (
+                "Who is the best Assistant hero to pair with Felix?",
+                "Chasey is Felix's premier open-field Rider partner, while Daryl excels in prolonged brawls and Elena boosts flanking speed. Always keep Felix in the Primary slot so his 33/41 Rider-Skills tree and Rider Armaments apply.",
+            ),
+            (
+                "Which Biochemical Beasts work best with Felix?",
+                "Pair Pluto Jellyfish (Leader, Water Combo) with Blaze Sabretooth or General Crab (Support) once Combat Support V reaches 70% inheritance. Budget accounts can run Ash Sabretooth + Mimic Jellyfish while collecting Legendary fragments.",
+            ),
+            (
+                "What skill upgrade order should I use for Felix?",
+                "Lock Skill 1 (Accelerate and Overtake) to level 5 first (5/1/1/1), then max Skill 2 (Steady Airflow for -44% Counter DMG taken) before finishing Champion Declaration, Pit Stop, and his Rapid Duel awakening.",
+            ),
+        ]
+        page_title = "Felix Build Guide: Skills, Talents & Pairs (DLS v1.64)"
+        page_desc = f"Doomsday: Last Survivors Felix build (v{patch}): 5 max skill stats, 33/41 Rider-Skills talent split, Chasey/Daryl pairs, beasts & Squad Planner preset."
+        og_img = "/assets/doomsday-last-survivors/frames/felix-portrait.webp"
+        beast_elem_param = "Water"
+    else:
+        hero_shot = (
+            "/assets/doomsday-last-survivors/promo/screen-3.webp",
+            "Doomsday: Last Survivors ranged squad defense combat showing heavy backline firepower targeting an advancing boss",
+        )
+        secondary_shot = (
+            "/assets/doomsday-last-survivors/icons/beasts/biochemical-beasts-blaze-sabretooth.webp",
+            "Blaze Sabretooth Fire Legendary Biochemical Beast paired with Sophie for maximum CRIT and CRIT DMG scaling",
+        )
+        next_tiles = [
+            (f"{BASE}hero-combinations/?preset=sophie-charon#squad-planner", "Load Sophie + Charon Planner", "Customize Assistant, Fire Beasts & CS V"),
+            (f"{BASE}tier-list/?troop=Ranged#roster-table", "All Ranged Heroes Tier List", "Compare Charon, Julia, Ethan & Nova"),
+            (f"{BASE}beasts/?element=Fire#beast-database", "Fire Beast & CRIT Calc", "Blaze Sabretooth odds & 1,200 shards"),
+            (f"{BASE}antpede-and-bosses/", "Antpede Boss DPS Lineup", "Run Sophie + Julia for weekly Carbon Steel"),
+            (f"{BASE}felix-build/", "Felix Build (Rider #1)", "Compare top open-field Rider carry"),
+        ]
+        faq_items = [
+            (
+                "Why does Sophie cycle skills faster than most Ranged heroes?",
+                "Sophie's active Rage skill Giant's Wrath costs only 900 Rage instead of the standard 1,000, allowing a 41-point Skills talent tree to generate and consume Charge stacks far faster in open-field fights.",
+            ),
+            (
+                "Should Sophie lead Alliance Rallies or stay in Open-Field?",
+                "Sophie performs strongest in Open-Field skirmishes and boss DPS (like Antpede Hunt) because Skill 2 (Shoulder Ride: +20% Speed, +32% Ranged ATK) specifically applies when not rallying. Use Julia + Bard for pure Ranged rallies.",
+            ),
+            (
+                "Who is the best partner for Sophie in v1.64.0?",
+                "Charon delivers the highest open-field Ranged damage ceiling alongside Sophie's +20% enemy Skill DMG debuff, while Julia dominates Antpede boss DPS and Nova adds survivability against enemy Rider flankers.",
+            ),
+            (
+                "What is the best Biochemical Beast pair for Sophie?",
+                "Run Blaze Sabretooth (Leader) with Kirin or Volcano Rhino (Support) using pure Fire CRIT and CRIT DMG Chips, backed by Combat Support V (70% Support stat inheritance).",
+            ),
+        ]
+        page_title = "Sophie Build Guide: Skills, Talents & Pairs (DLS v1.64)"
+        page_desc = f"Doomsday: Last Survivors Sophie build (v{patch}): 900-Rage Giant's Wrath & Charge loop, 33/41 Ranged-Skills talents, Charon/Julia pairs & Fire beasts."
+        og_img = "/assets/doomsday-last-survivors/promo/screen-3.webp"
+        beast_elem_param = "Fire"
+
+    hw, hh = image_dims(hg["icon"])
+    talent_cards = "".join(
+        f'<div class="info-card"><div class="dls-entry-top">{icon_img(t["icon"], "elem-icon")}<div><strong>{escape(t["tree"])}</strong><br><span class="tag-chip tag-leg">{escape(t["points"])} pts</span></div></div><p style="margin-top:8px">{escape(t["focus"])}</p></div>'
+        for t in hg["talent_split"]
+    )
+    skill_rows = "".join(
+        f'<tr><td><strong>{escape(s["slot"])}</strong></td><td><strong>{escape(s["name"])}</strong></td><td>{escape(s["unlock"])}</td><td>{escape(s["max_effect"])}</td><td><span class="tag-chip tag-f2p">{escape(s["priority"])}</span></td></tr>'
+        for s in hg["skills"]
+    )
+    pair_cards = []
+    for pr in hg["pairs"]:
+        pw, ph = image_dims(pr["icon"])
+        planner_url = f'{BASE}hero-combinations/?primary={escape(slug, quote=True)}&amp;assistant={escape(pr["slug"], quote=True)}#squad-planner'
+        pair_cards.append(
+            f'<article class="loadout">'
+            f'<div class="loadout-head"><h3>{escape(hg["name"])} + {escape(pr["partner"])}</h3><span class="tag-chip">{escape(troop)}</span></div>'
+            f'<div class="pair-avatars">'
+            f'<div class="pair-unit"><img src="{escape(hg["icon"], quote=True)}" width="{hw}" height="{hh}" alt="" loading="lazy"><div><small>Primary (33/41 Talents)</small><strong>{escape(hg["name"])}</strong></div></div>'
+            f'<span class="pair-plus" aria-hidden="true">+</span>'
+            f'<div class="pair-unit"><img src="{escape(pr["icon"], quote=True)}" width="{pw}" height="{ph}" alt="" loading="lazy"><div><small>Assistant (Skills Only)</small><strong>{escape(pr["partner"])}</strong></div></div>'
+            f'</div>'
+            f'<p><strong>{escape(pr["role"])}:</strong> {escape(pr["why"])}</p>'
+            f'<p style="margin:0;font-size:0.88rem"><a href="{planner_url}">Test {escape(hg["name"])} + {escape(pr["partner"])} in Squad Planner -&gt;</a></p>'
+            f'</article>'
+        )
+    beast_rows = "".join(
+        f'<tr><td><strong>{escape(b["combo"])}</strong></td><td><a href="{BASE}beasts/?element={escape(b["element"], quote=True)}#beast-database">{escape(b["element"])}</a></td><td>{escape(b["why"])}</td></tr>'
+        for b in hg["beasts"]
+    )
+    stage_cards = "".join(
+        f'<div class="info-card"><h3>{escape(st["stage"])}</h3><p><strong>{escape(st["target"])}:</strong> {escape(st["note"])}</p></div>'
+        for st in hg["stages"]
+    )
+    mistake_items = "".join(f'<li>{escape(m)}</li>' for m in hg["mistakes"])
+
+    main_html = (
+        f'<main id="main" class="guide-main">'
+        f'<div class="breadcrumbs"><a href="{BASE}">Doomsday: Last Survivors</a> › <a href="{BASE}tier-list/">Hero Tier List</a> › <span>{escape(hg["name"])} Build</span></div>'
+        f'<div class="page-head"><h1>{escape(hg["name"])} Build Guide: Skills, Talents &amp; Best Pairs (v{escape(patch)})</h1>'
+        f'<p class="meta-line"><span class="meta-badge">{escape(hg["tier"])}-Tier {escape(troop)} · {escape(hg["epithet"])}</span><span>74-Pt Talent Route (33/41)</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
+        f'<div class="build-spec-card">'
+        f'<div class="build-spec-top">'
+        f'<div class="build-spec-id"><img src="{escape(hg["icon"], quote=True)}" width="{hw}" height="{hh}" alt="" loading="eager"><div><p class="lead-kicker" style="margin:0 0 3px">Optimal v{escape(patch)} Loadout Snapshot</p><strong style="font-size:1.08rem">{escape(hg["name"])} ({escape(hg["epithet"])}) — {escape(hg["roles"])}</strong></div></div>'
+        f'<a class="build-spec-cta" href="{BASE}hero-combinations/?preset={escape(preset_id, quote=True)}#squad-planner">Edit in Squad Planner -&gt;</a>'
+        f'</div>'
+        f'<div class="loadout-meta">'
+        f'<div><strong>Recommended 74-Pt Talents</strong>33 {escape(troop)} Squad (Red) + 41 Skills (Blue) + 0 General</div>'
+        f'<div><strong>Top Meta Partner</strong>{escape(hg["pairs"][0]["partner"])} (Alt: {escape(hg["pairs"][1]["partner"])}, {escape(hg["pairs"][2]["partner"])})</div>'
+        f'<div><strong>Best Beast Pair</strong>{escape(hg["beasts"][0]["combo"])}</div>'
+        f'<div><strong>Skill Upgrade Order</strong>5/1/1/1 -&gt; 5/5/1/1 -&gt; 5/5/5/5 Awakening</div>'
+        f'</div>'
+        f'</div>'
+        f'{next_steps_bar(next_tiles, label=hg["name"] + " build calculators and filters")}'
+        f'{fig(hero_shot[0], hero_shot[1], eager=True)}'
+        f'{toc_bar([("skills", "All 5 Max Skills"), ("talents", "74-Pt Talent Split"), ("pairings", "Best Hero Pairs"), ("beasts", "Beasts & Chips"), ("progression", "Skill & Gear Order"), ("mistakes", "Common Mistakes"), ("faq", "FAQ")])}'
+        f'<section id="skills" class="section-block">'
+        f'<h2>{escape(hg["name"])} Skills &amp; Upgrade Priority (Max Level Stats)</h2>'
+        f'<p class="prose-narrow">Community-verified maximum-level values for all four core skills plus {escape(hg["name"])}\'s Awakened skill. Never star up past 1-Star until Skill 1 reaches level 5:</p>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Slot</th><th>Skill Name</th><th>Unlock</th><th>Max-Level Effect</th><th>Priority</th></tr></thead>'
+        f'<tbody>{skill_rows}</tbody></table></div>'
+        f'</section>'
+        f'<section id="talents" class="section-block">'
+        f'<h2>Recommended 74-Point Talent Tree Route (33 / 41 / 0)</h2>'
+        f'<p class="prose-narrow">Remember that only your <strong>Primary hero\'s</strong> talent tree and Armaments apply to the march. Follow the verified 74-point split below when leading with {escape(hg["name"])}:</p>'
+        f'<div class="info-grid">{talent_cards}</div>'
+        f'</section>'
+        f'<section id="pairings" class="section-block">'
+        f'<h2>Best {escape(hg["name"])} Hero Combinations (Primary + Assistant)</h2>'
+        f'<p class="prose-narrow">Run 100% pure <strong>{escape(troop)} troops</strong> with every pairing below so class passives and <a href="{BASE}equipment-and-armaments/">Armament sets</a> apply at full strength:</p>'
+        f'<div class="loadout-grid">{"".join(pair_cards)}</div>'
+        f'</section>'
+        f'<section id="beasts" class="section-block">'
+        f'<h2>Best Biochemical Beasts &amp; Chips for {escape(hg["name"])}</h2>'
+        f'<p class="prose-narrow">Check exact CRIT/Combo proc odds and your Tier 0-13 fragment shortage in our <a href="{BASE}beasts/?element={beast_elem_param}#beast-calculator">Biochemical Beast Calculator</a>:</p>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Leader + Support Beast</th><th>Leader Element</th><th>Synergy Notes</th></tr></thead><tbody>{beast_rows}</tbody></table></div>'
+        f'{fig(secondary_shot[0], secondary_shot[1])}'
+        f'</section>'
+        f'<section id="progression" class="section-block">'
+        f'<h2>Investment Milestones &amp; Gear Priority</h2>'
+        f'<div class="info-grid">{stage_cards}</div>'
+        f'</section>'
+        f'<section id="mistakes" class="section-block prose-narrow">'
+        f'<h2>4 Common {escape(hg["name"])} Build Mistakes to Avoid</h2>'
+        f'<ul>{mistake_items}</ul>'
+        f'</section>'
+        f'{faq_section(faq_items)}'
+        f'<section class="related-guides"></section>'
+        f'</main>'
+    )
+    return shell(hg["route"], page_title, page_desc, main_html, og_img, fmt="build", tools=False), faq_items
+
+
+def build_antpede_bosses(data):
+    bg = data["boss_guides"]
+    ant = bg["antpede"]
+    patch = data["patch"]
+    updated = data["updated"]
+
+    hivemind_rows = "".join(
+        f'<tr><td><strong>Hivemind Lv {r["level"]}</strong></td><td><strong>{r["tc_phase6_pts"]:,} pts</strong></td><td>{escape(r["recommended"])}</td><td>{escape(r["reward_focus"])}</td></tr>'
+        for r in bg["hivemind_points"]
+    )
+    titan_icons = {
+        "Infantry": "/assets/doomsday-last-survivors/icons/ui/infantry-squad-talents.webp",
+        "Rider": "/assets/doomsday-last-survivors/icons/ui/rider-squad-talents.webp",
+        "Ranged": "/assets/doomsday-last-survivors/icons/ui/ranged-squad-talents.webp",
+    }
+    titan_rows = "".join(
+        f'<tr><td><strong>{escape(t["titan"])}</strong></td><td><a class="entity-cell" href="{BASE}tier-list/?troop={escape(t["troop_param"], quote=True)}#roster-table">{icon_img(titan_icons.get(t["troop_param"], "/assets/doomsday-last-survivors/icons/ui/leader-talents.webp"), "elem-icon")}<strong>{escape(t["weak_to"])}</strong></a></td><td>{escape(t["recommended_pair"])}</td><td>{escape(t["beast"])}</td></tr>'
+        for t in bg["titan_counters"]
+    )
+
+    faq_items = [
+        (
+            "Why do Silence and Rage Reduction skills fail on the Antpede?",
+            "IGG made the Antpede immune to negative control effects such as Silence and Rage Reduction. Instead of defensive or control heroes, lead and join rallies with pure sustained skill-damage duos like Sophie + Julia or Felix + Chasey.",
+        ),
+        (
+            "How often can an alliance run Antpede Hunt and where are Hidden Caves?",
+            "Antpede Hunt runs weekly: once an R5 Leader or R4 Officer activates or schedules the Seismic Wave Trap, the hunt lasts 30 minutes and then enters a 7-day cooldown. Zoom out slightly around the trap during the hunt to spot Hidden Caves and dispatch Scouts for extra rewards.",
+        ),
+        (
+            "What do Hivemind rallies drop and how many Top Commander points do they give?",
+            "Hivemind rallies drop Alliance Gifts for every member and Victory Badges needed to upgrade your Battle Center. Community Top Commander Phase VI point references scale from 2,880 pts at Level 1 up to 13,440 pts at Level 7 (verify live values on your active event tab).",
+        ),
+        (
+            "Which troop types counter the Titan Approaches bosses?",
+            "Match each Titan's weakness: bring Infantry against Blood Spider, Riders against Magic Eye, and Ranged squads against the Rock Titan, using your highest-tier pure offensive duo against the Tyrant.",
+        ),
+    ]
+
+    main_html = (
+        f'<main id="main" class="guide-main">'
+        f'<div class="breadcrumbs"><a href="{BASE}">Doomsday: Last Survivors</a> › <a href="{BASE}events/">Events</a> › <span>Antpede &amp; Alliance Bosses</span></div>'
+        f'<div class="page-head"><h1>Antpede Hunt, Hivemind &amp; Alliance Bosses Guide (v{escape(patch)})</h1>'
+        f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · PvE Boss Playbook</span><span>Antpede · Hivemind Lv 1-7 · Titan Counters · Horde Defense</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
+        f'<div class="answer-box">'
+        f'<p class="lead-kicker">Weekly Boss Summary</p>'
+        f'<p><strong>Antpede Hunt</strong> is a weekly <strong>30-minute alliance boss</strong> (7-day Seismic Wave Trap cooldown) that drops critical <strong>Carbon Steel</strong> for <a href="{BASE}equipment-and-armaments/">Commander Equipment</a>. Because the Antpede is <strong>immune to Silence and Rage Reduction</strong>, swap out Garrison/wall commanders for pure offensive DPS marches, activate Attack &amp; Squad Capacity buffs, and send Scouts to nearby <strong>Hidden Caves</strong>.</p>'
+        f'</div>'
+        f'{next_steps_bar([(f"{BASE}hero-combinations/?preset=antpede-dps#squad-planner", "Antpede DPS Planner", "Sophie + Julia + Fire CRIT"), (f"{BASE}hero-combinations/?preset=f2p-rider#squad-planner", "F2P Hivemind Planner", "Catherine + Park stamina-saver"), (f"{BASE}tier-list/?role=Zombie%20Hunter#roster-table", "Zombie Hunter Heroes", "Best PvE stamina & DMG picks"), (f"{BASE}equipment-and-armaments/?apreset=max-20#alloy-calculator", "Carbon Steel & Alloy Calc", "Helmet & +1 to +20 budget")], label="Boss prep tools and filters")}'
+        f'<section id="antpede-rallies" class="section-block">'
+        f'<h2>Antpede Damage Checklist: Rally Leader vs. Joiner</h2>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Role</th><th>Pre-Fight Buffs</th><th>Hero &amp; Troop Setup</th><th>Execution Rule</th></tr></thead><tbody>'
+        f'<tr><td><strong>Rally Leader (Strongest Tech)</strong></td><td>Attack DMG Buff + Squad Capacity Buff (skip Defense buffs)</td><td>Pure offensive DPS Primary + Assistant (e.g., <a href="{BASE}sophie-build/">Sophie</a> + Julia or <a href="{BASE}felix-build/">Felix</a> + Chasey); lock Battle Center troop type if high level.</td><td>Launch continuous 5-minute rallies immediately after the prior march returns; never lead with Garrison or Gathering heroes.</td></tr>'
+        f'<tr><td><strong>Rally Joiner (All Members)</strong></td><td>Attack Buff + Capacity Expansion</td><td>Match 100% of the rally leader\'s requested troop type with your highest-tier offensive units — the leader\'s tech and stats carry your damage.</td><td>Prioritize joining top-tech alliance leads and keep every deployment queue cycling nonstop until the 30-minute timer ends.</td></tr>'
+        f'</tbody></table></div>'
+        f'{fig("/assets/doomsday-last-survivors/frames/antpede-hunt-map.webp", "In-game Doomsday: Last Survivors Level 10 Antpede Hunt showing alliance shelters surrounding the boss, 1.7 billion HP bar, and Cave appearing countdown timer", eager=True)}'
+        f'</section>'
+        f'{toc_bar([("antpede-rallies", "Rally Checklist"), ("antpede-rules", "Antpede 30-Min Rules"), ("hivemind", "Hivemind Lv 1-7 Points"), ("titans", "Titan Approaches Counters"), ("horde-defense", "Horde Defense Tips"), ("faq", "FAQ")])}'
+        f'<section id="antpede-rules" class="section-block">'
+        f'<h2>Antpede Hunt: Seismic Wave Trap, Hidden Caves &amp; Immunities</h2>'
+        f'<div class="info-grid">'
+        f'<div class="info-card"><h3>{icon_img("/assets/doomsday-last-survivors/icons/events/top-commander.webp", "elem-icon")} 30-Minute Window &amp; 7-Day Cooldown</h3><p>R5 Leaders and R4 Officers can trigger or schedule the Seismic Wave Trap once every 7 days. Coordinate a fixed weekly alliance slot so members online can stack back-to-back rallies for the full 30 minutes.</p></div>'
+        f'<div class="info-card warn-card"><h3>{icon_img("/assets/doomsday-last-survivors/icons/heroes/sophie.webp", "elem-icon")} Silence &amp; Rage Immunity</h3><p>{escape(ant["immunities"])} Focus on raw skill-damage multipliers (<a href="{BASE}sophie-build/">Sophie</a>, <a href="{BASE}felix-build/">Felix</a>, Julia, Charon) and steady DPS rather than control effects.</p></div>'
+        f'<div class="info-card"><h3>{icon_img("/assets/doomsday-last-survivors/icons/ui/rss-steel.webp", "elem-icon")} Hidden Caves &amp; Carbon Steel</h3><p>Watch the top HUD timer for <strong>Hidden Caves</strong> spawning around the trap. Zoom out slightly and send Scouts to investigate caves while your marches cycle rallies for extra rewards alongside Carbon Steel.</p></div>'
+        f'</div>'
+        f'</section>'
+        f'<section id="hivemind" class="section-block">'
+        f'<h2>Hivemind Rallies: Victory Badges &amp; Top Commander Phase VI Points</h2>'
+        f'<p class="prose-narrow">Hiveminds are permanent world-map rally bosses that reward every online and offline alliance member with Alliance Gifts, drop <strong>Victory Badges</strong> required for Battle Center upgrades, and contribute steady points during <a href="{BASE}events/#tc-calculator">Top Commander Phase VI</a> and Glorious Revival. Lead with a <strong>Zombie Hunter</strong> hero (such as Catherine Calamity + Park Dong-wook or Jaden + Peggy) to cut stamina cost per rally:</p>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Hivemind Level</th><th>Community Phase VI TC Points</th><th>Recommended Rally Tier</th><th>Primary Farm Value</th></tr></thead>'
+        f'<tbody>{hivemind_rows}</tbody></table></div>'
+        f'{fig("/assets/doomsday-last-survivors/promo/boss-leader-approaching.webp", "Doomsday: Last Survivors giant mutant boss attacking shelter defenses with an X10 health bar and defensive turrets")}'
+        f'</section>'
+        f'<section id="titans" class="section-block">'
+        f'<h2>Titan Approaches: Troop-Type Weakness Matrix</h2>'
+        f'<p class="prose-narrow">When Titan Approaches opens in your region, check which Titan is active and click the matching troop filter below to assemble a pure counter squad:</p>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Titan Boss</th><th>Weak To (Click to Filter)</th><th>Recommended Hero Pair</th><th>Recommended Beast Pair</th></tr></thead>'
+        f'<tbody>{titan_rows}</tbody></table></div>'
+        f'</section>'
+        f'<section id="horde-defense" class="section-block">'
+        f'<h2>Horde Defense: Garrison Reinforcements &amp; Double Scoring</h2>'
+        f'<p class="prose-narrow">Unlike Antpede Hunt (which favors pure offensive marches), <strong>Horde Defense</strong> sends escalating zombie waves directly at member shelters. Switch your wall captain to a dedicated <a href="{BASE}tier-list/?role=Garrison#roster-table">Garrison specialist</a> (such as Cassius + Stella or Ethan + Nova), and reinforce weaker nearby alliance shelters with extra marches so you earn defense points from both your own wall and allied shelters simultaneously.</p>'
+        f'{fig("/assets/doomsday-last-survivors/promo/boss-horde-defense.webp", "Doomsday: Last Survivors shelter barricade defense and turret repairs against invading zombie waves")}'
+        f'</section>'
+        f'{faq_section(faq_items)}'
+        f'<section class="related-guides"></section>'
+        f'</main>'
+    )
+    desc = f"Doomsday: Last Survivors boss guide (v{patch}): Antpede 30-min Seismic Wave Trap, Carbon Steel & Hidden Caves, Hivemind Lv 1-7 points & Titan counters."
+    return shell(f"{BASE}antpede-and-bosses/", "Antpede Hunt, Hivemind & Bosses Guide (DLS v1.64.0)", desc, main_html, "/assets/doomsday-last-survivors/frames/antpede-hunt-map.webp", fmt="location", tools=False), faq_items
+
+
 def build_about(data):
     patch = data["patch"]
     updated = data["updated"]
@@ -1554,7 +2057,7 @@ def build_about(data):
         f'</section>'
         f'<section class="section-block">'
         f'<h2>Covered Guide Modules</h2>'
-        f'<p>This hub covers <a href="{BASE}codes/">community-tracked gift codes</a>, a <a href="{BASE}tier-list/">{n_heroes}-hero Tier List</a>, <a href="{BASE}hero-combinations/">{n_pairs} Primary + Assistant squad combinations</a>, <a href="{BASE}beasts/">Biochemical Beasts &amp; Rank 0-5 Chips</a>, <a href="{BASE}equipment-and-armaments/">Commander Equipment &amp; Armaments costs</a>, <a href="{BASE}events/">Events &amp; Top Commander schedules</a>, <a href="{BASE}hq-upgrade-requirements/">HQ 1-25 &amp; T6 requirements</a>, <a href="{BASE}beginners-guide/">Beginners &amp; VIP 13 progression</a>, <a href="{BASE}migration/">Server Migration &amp; Immigration Orders</a>, and <a href="{BASE}download-and-mods/">official PC download, crash fixes &amp; Mod APK safety</a>. To report an expired code or patch change, visit our <a href="{BASE}contact/">Contact page</a>.</p>'
+        f'<p>This hub covers <a href="{BASE}codes/">community-tracked gift codes</a>, a <a href="{BASE}tier-list/">{n_heroes}-hero Tier List</a>, <a href="{BASE}hero-combinations/">{n_pairs} squad combinations &amp; interactive Squad Planner</a>, dedicated <a href="{BASE}felix-build/">Felix</a> and <a href="{BASE}sophie-build/">Sophie</a> build guides, <a href="{BASE}antpede-and-bosses/">Antpede &amp; Alliance Bosses</a>, <a href="{BASE}beasts/">Biochemical Beasts &amp; Chips Calculator</a>, <a href="{BASE}equipment-and-armaments/">Commander Equipment &amp; Alloy Calculator</a>, <a href="{BASE}events/">Events &amp; Top Commander Calculator</a>, <a href="{BASE}hq-upgrade-requirements/">HQ 1-25 &amp; T6 requirements</a>, <a href="{BASE}beginners-guide/">Beginners &amp; VIP 13 progression</a>, <a href="{BASE}migration/">Server Migration &amp; Immigration Orders</a>, and <a href="{BASE}download-and-mods/">official PC download, crash fixes &amp; Mod APK safety</a>. To report an expired code or patch change, visit our <a href="{BASE}contact/">Contact page</a>.</p>'
         f'</section>'
         f'</main>'
     )
@@ -1619,8 +2122,8 @@ def sync_privacy_policy():
     anchor = '<h2 id="doomsday-last-survivors">'
     block = (
         '<h2 id="doomsday-last-survivors">Doomsday: Last Survivors guides and local tools</h2>'
-        '<p>Updated 25 Dec 2026. The Doomsday: Last Survivors hero tier filter, squad pairing filter, Biochemical Beasts, Equipment/Armaments, Events, and HQ tables, and gift code copy buttons run locally in your browser in memory only. '
-        'They do not store personal data, write browser storage, transmit form input, or connect to IGG, Steam, Google Play, or Apple accounts. '
+        '<p>Updated 30 Dec 2026. The Doomsday: Last Survivors Squad &amp; Beast Planner, Beast Trigger/Fragment Calculator, Enhanced Alloy Calculator, Top Commander Calculator, filterable tables, shareable URL query links, and gift code copy buttons run locally in your browser in memory only. '
+        'They do not store personal data, write browser storage or cookies, transmit form input, or connect to IGG, Steam, Google Play, or Apple accounts. '
         'Ordinary Doomsday: Last Survivors guide pages inherit Megabonk.org\'s existing advertising and site-wide analytics services described above; section About, Contact, and 404 pages carry no advertising. '
         'External links to dls.igg.com and Steam open third-party sites governed by their own policies.</p>'
     )
@@ -1644,6 +2147,9 @@ def sync_game_seo(faqs_by_rel, html_by_rel=None, apply_edit=True):
             "doomsday-last-survivors/codes/index.html",
             "doomsday-last-survivors/tier-list/index.html",
             "doomsday-last-survivors/hero-combinations/index.html",
+            "doomsday-last-survivors/felix-build/index.html",
+            "doomsday-last-survivors/sophie-build/index.html",
+            "doomsday-last-survivors/antpede-and-bosses/index.html",
             "doomsday-last-survivors/beasts/index.html",
             "doomsday-last-survivors/equipment-and-armaments/index.html",
             "doomsday-last-survivors/events/index.html",
@@ -1663,7 +2169,7 @@ def sync_game_seo(faqs_by_rel, html_by_rel=None, apply_edit=True):
                 "questions": qs,
                 "reviewed_candidates": cands,
                 "faq_review": (
-                    "Visible FAQ and FAQPage JSON-LD share one source in build_doomsday_last_survivors.py (2026-12-25)."
+                    "Visible FAQ and FAQPage JSON-LD share one source in build_doomsday_last_survivors.py (2026-12-30)."
                     if qs else "No FAQ block on trust or 404 page."
                 ),
                 "language_review": "No equivalent translated page.",
@@ -1705,6 +2211,9 @@ def sync_integrations():
         "doomsday-last-survivors/codes/index.html",
         "doomsday-last-survivors/tier-list/index.html",
         "doomsday-last-survivors/hero-combinations/index.html",
+        "doomsday-last-survivors/felix-build/index.html",
+        "doomsday-last-survivors/sophie-build/index.html",
+        "doomsday-last-survivors/antpede-and-bosses/index.html",
         "doomsday-last-survivors/beasts/index.html",
         "doomsday-last-survivors/equipment-and-armaments/index.html",
         "doomsday-last-survivors/events/index.html",
@@ -1738,7 +2247,7 @@ def sync_integrations():
         "id": tool_id,
         "kind": "local-script",
         "enabled": True,
-        "authorization": "2026-12-25 DLS-BUQUAN user-authorized local in-memory filter and safe copy script for Doomsday: Last Survivors guide pages; zero network or storage.",
+        "authorization": "2026-12-30 DLS-BUQUAN user-authorized local in-memory calculators, URL-synced filters, and safe copy script for Doomsday: Last Survivors guide pages; zero network or storage.",
         "include": tool_pages,
         "exclude": [],
         "checks": [
@@ -1761,8 +2270,8 @@ def sync_integrations():
     if not replaced:
         ints.append(tool_entry)
     cur_rev = str(obj.get("review_date", ""))
-    if not cur_rev or cur_rev < "2026-12-25":
-        obj["review_date"] = "2026-12-25"
+    if not cur_rev or cur_rev < "2026-12-30":
+        obj["review_date"] = "2026-12-30"
     write_preserving_eol(p, json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
@@ -1776,6 +2285,9 @@ def sync_pages_list():
         "https://megabonk.org/doomsday-last-survivors/codes/",
         "https://megabonk.org/doomsday-last-survivors/tier-list/",
         "https://megabonk.org/doomsday-last-survivors/hero-combinations/",
+        "https://megabonk.org/doomsday-last-survivors/felix-build/",
+        "https://megabonk.org/doomsday-last-survivors/sophie-build/",
+        "https://megabonk.org/doomsday-last-survivors/antpede-and-bosses/",
         "https://megabonk.org/doomsday-last-survivors/beasts/",
         "https://megabonk.org/doomsday-last-survivors/equipment-and-armaments/",
         "https://megabonk.org/doomsday-last-survivors/events/",
@@ -1830,6 +2342,9 @@ def render_all(as_of_dt):
     codes_html, codes_faq = build_codes(data, codes_state)
     tier_html, tier_faq = build_tier_list(data)
     combos_html, combos_faq = build_combinations(data)
+    felix_html, felix_faq = build_hero_guide(data, "felix")
+    sophie_html, sophie_faq = build_hero_guide(data, "sophie")
+    bosses_html, bosses_faq = build_antpede_bosses(data)
     beasts_html, beasts_faq = build_beasts(data)
     equip_html, equip_faq = build_equipment_armaments(data)
     events_html, events_faq = build_events(data)
@@ -1846,6 +2361,9 @@ def render_all(as_of_dt):
         "doomsday-last-survivors/codes/index.html": codes_html,
         "doomsday-last-survivors/tier-list/index.html": tier_html,
         "doomsday-last-survivors/hero-combinations/index.html": combos_html,
+        "doomsday-last-survivors/felix-build/index.html": felix_html,
+        "doomsday-last-survivors/sophie-build/index.html": sophie_html,
+        "doomsday-last-survivors/antpede-and-bosses/index.html": bosses_html,
         "doomsday-last-survivors/beasts/index.html": beasts_html,
         "doomsday-last-survivors/equipment-and-armaments/index.html": equip_html,
         "doomsday-last-survivors/events/index.html": events_html,
@@ -1862,6 +2380,9 @@ def render_all(as_of_dt):
         "doomsday-last-survivors/codes/index.html": codes_faq,
         "doomsday-last-survivors/tier-list/index.html": tier_faq,
         "doomsday-last-survivors/hero-combinations/index.html": combos_faq,
+        "doomsday-last-survivors/felix-build/index.html": felix_faq,
+        "doomsday-last-survivors/sophie-build/index.html": sophie_faq,
+        "doomsday-last-survivors/antpede-and-bosses/index.html": bosses_faq,
         "doomsday-last-survivors/beasts/index.html": beasts_faq,
         "doomsday-last-survivors/equipment-and-armaments/index.html": equip_faq,
         "doomsday-last-survivors/events/index.html": events_faq,
