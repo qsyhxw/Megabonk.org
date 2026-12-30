@@ -518,12 +518,21 @@ body.match-shot-chimera-hub .msc-wrap > section {
     padding: 2px 6px;
   }
   .msc-hero-lead {
-    font-size: 0.88rem;
-    line-height: 1.38;
+    font-size: 0.84rem;
+    line-height: 1.32;
     margin-bottom: 8px;
   }
+  .msc-hero-cta {
+    gap: 6px;
+  }
+  .msc-hero-cta .btn-primary,
+  .msc-hero-cta .btn-secondary {
+    min-height: 40px;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+  }
   .msc-hero-frame img {
-    max-height: 118px;
+    max-height: 92px;
   }
   .msc-roster-band {
     margin-top: -16px;
@@ -578,5 +587,66 @@ body.match-shot-chimera-hub .msc-wrap > section {
   }
   .msc-quick-jumps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Deep-Dive Single-Entity Patch 1.0 Spotlight Band */
+.msc-deep-band {
+  margin: 0 0 34px;
+}
+.msc-deep-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.msc-deep-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #fffdf8;
+  border: 3px solid #191526;
+  border-left: 7px solid #2350cf;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 4px 4px 0 #191526;
+  text-decoration: none;
+  color: #191526;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.msc-deep-card:nth-child(1) {
+  border-left-color: #d92d3a;
+}
+.msc-deep-card:nth-child(2) {
+  border-left-color: #c9470e;
+}
+.msc-deep-card:nth-child(3) {
+  border-left-color: #2350cf;
+}
+.msc-deep-card:nth-child(4) {
+  border-left-color: #167a4e;
+}
+.msc-deep-card:hover {
+  background: #fff6d1;
+  color: #191526;
+}
+.msc-deep-card .msc-task-top img {
+  width: 42px;
+  height: 42px;
+  max-width: 42px;
+}
+.msc-deep-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #3d3552;
+}
+@media (max-width: 1020px) {
+  .msc-deep-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .msc-deep-grid {
+    grid-template-columns: 1fr;
   }
 }

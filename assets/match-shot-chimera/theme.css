@@ -680,6 +680,12 @@ body.match-shot-chimera-theme .faq-link-row {
   font-size: 0.88rem;
   font-weight: 700;
 }
+body.match-shot-chimera-theme .faq-link-row a {
+  text-decoration: none;
+}
+body.match-shot-chimera-theme .faq-link-row a:hover {
+  text-decoration: underline;
+}
 
 /* Related tasks section (injected by register_page.py) */
 body.match-shot-chimera-theme .related-tasks {
@@ -936,5 +942,191 @@ body.match-shot-chimera-theme .loadout-item span {
   }
   body.match-shot-chimera-theme .brand-title {
     font-size: 1.32rem;
+  }
+}
+
+/* 4-card anti-bounce Next Action Strip (desktop 4 cols, tablet/phone 2x2) */
+body.match-shot-chimera-theme .next-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 20px;
+}
+body.match-shot-chimera-theme .next-action-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-height: 54px;
+  padding: 10px 12px;
+  background: var(--msc-card);
+  border: 2px solid var(--msc-ink);
+  border-top: 4px solid var(--msc-blue);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--msc-ink);
+  box-shadow: 3px 3px 0 var(--msc-ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.match-shot-chimera-theme .next-action-card:hover {
+  background: #fff6d1;
+  color: var(--msc-ink);
+}
+body.match-shot-chimera-theme .next-action-card strong {
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  color: var(--msc-ink);
+}
+body.match-shot-chimera-theme .next-action-card span {
+  font-size: 0.78rem;
+  line-height: 1.25;
+  color: var(--msc-muted);
+}
+
+/* Presets, Share Bar & Planner Deep Links */
+body.match-shot-chimera-theme .preset-row,
+body.match-shot-chimera-theme .share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+body.match-shot-chimera-theme .share-bar {
+  margin: 12px 0 0;
+}
+body.match-shot-chimera-theme .share-note {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--msc-muted);
+}
+body.match-shot-chimera-theme .planner-result .planner-deep-links {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid #4c3d6e;
+  font-weight: 800;
+}
+body.match-shot-chimera-theme .planner-result .planner-deep-links a {
+  color: #f6d870;
+  text-decoration: underline;
+}
+body.match-shot-chimera-theme .planner-result .planner-deep-links a:hover {
+  color: #ffffff;
+}
+
+/* Ichor Spend & Big Gains Checklist Grid */
+body.match-shot-chimera-theme .ichor-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin: 12px 0 14px;
+}
+body.match-shot-chimera-theme .ichor-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 11px;
+  background: var(--msc-paper);
+  border: 2px solid var(--msc-ink);
+  border-radius: 8px;
+  cursor: pointer;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.match-shot-chimera-theme .ichor-opt input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--msc-blue);
+  flex-shrink: 0;
+}
+body.match-shot-chimera-theme .ichor-opt-meta strong {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  color: var(--msc-ink);
+}
+body.match-shot-chimera-theme .ichor-opt-meta span {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--msc-muted);
+}
+
+/* 29-Achievement Progress Tracker */
+body.match-shot-chimera-theme .ach-progress-track {
+  width: 100%;
+  height: 16px;
+  background: var(--msc-pale);
+  border: 2px solid var(--msc-ink);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 8px 0 10px;
+}
+body.match-shot-chimera-theme .ach-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--msc-blue), var(--msc-green));
+  transition: width 0.2s ease;
+}
+body.match-shot-chimera-theme .ach-next-line {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  background: var(--msc-paper);
+  border: 2px solid var(--msc-ink);
+  border-left: 6px solid var(--msc-green);
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+body.match-shot-chimera-theme .ach-check-cell {
+  width: 44px;
+  text-align: center;
+}
+body.match-shot-chimera-theme .ach-check-cell input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--msc-green);
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  body.match-shot-chimera-theme .next-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+@media (max-width: 600px) {
+  body.match-shot-chimera-theme .answer-box {
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    font-size: 0.92rem;
+    line-height: 1.48;
+  }
+  body.match-shot-chimera-theme figure.game-shot.is-lead-shot {
+    margin: 10px 0 12px;
+  }
+  body.match-shot-chimera-theme figure.game-shot.is-lead-shot img {
+    max-height: 138px;
+  }
+  body.match-shot-chimera-theme .next-actions {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  body.match-shot-chimera-theme .next-action-card {
+    padding: 7px 9px;
+    min-height: 46px;
+  }
+  body.match-shot-chimera-theme .next-action-card strong {
+    font-size: 0.82rem;
+  }
+  body.match-shot-chimera-theme .next-action-card span {
+    font-size: 0.72rem;
+  }
+  body.match-shot-chimera-theme .ichor-checklist {
+    grid-template-columns: 1fr;
   }
 }
