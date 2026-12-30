@@ -288,7 +288,19 @@ body.snipe-for-anime-theme .crumbs a:hover {
 }
 
 /* Page header band on guides */
+body.snipe-for-anime-theme .article-head {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
 body.snipe-for-anime-theme .page-head {
+  width: 100%;
+  max-width: 100%;
   background: var(--surface);
   border: 2px solid var(--line);
   border-left: 8px solid var(--crimson);
@@ -755,6 +767,170 @@ body.snipe-for-anime-theme .calc-stat-val {
   font-size: 1.35rem;
   font-weight: 900;
   color: var(--ink);
+}
+
+/* Preset buttons & Parameterized Tool Deep-Link Strip */
+body.snipe-for-anime-theme .preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+body.snipe-for-anime-theme .preset-btn {
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 13px;
+  min-height: 44px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+body.snipe-for-anime-theme .preset-btn:hover {
+  background: var(--gold-bg);
+}
+
+body.snipe-for-anime-theme .preset-btn.is-active {
+  background: var(--night);
+  color: var(--gold);
+  border-color: var(--line);
+}
+
+body.snipe-for-anime-theme .sfa-param-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 4px;
+}
+
+body.snipe-for-anime-theme .sfa-param-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--pale);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 13px;
+  min-height: 44px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+}
+
+body.snipe-for-anime-theme .sfa-param-link:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* F2 Single-Entity Loadout Card (Benchmark Alignment) */
+body.snipe-for-anime-theme .loadout {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-top: 6px solid var(--crimson);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-hard);
+  margin: 0 0 22px;
+}
+
+body.snipe-for-anime-theme .loadout-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+body.snipe-for-anime-theme .loadout-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+body.snipe-for-anime-theme .loadout-statline {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+body.snipe-for-anime-theme .loadout-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+body.snipe-for-anime-theme .loadout-slot {
+  background: var(--pale);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+body.snipe-for-anime-theme .loadout-slot-k {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+body.snipe-for-anime-theme .loadout-slot-v {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: var(--ink);
+  margin: 2px 0 4px;
+}
+
+body.snipe-for-anime-theme .loadout-slot-n {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+body.snipe-for-anime-theme .sfa-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+
+body.snipe-for-anime-theme .sfa-media-grid .sfa-figure {
+  margin: 0;
+}
+
+body.snipe-for-anime-theme .entity-link {
+  font-weight: 800;
+  text-decoration: underline;
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  body.snipe-for-anime-theme .loadout-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  body.snipe-for-anime-theme .loadout-grid,
+  body.snipe-for-anime-theme .sfa-media-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* FAQ list */

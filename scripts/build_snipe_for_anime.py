@@ -7,7 +7,6 @@ import html as H
 import json
 from pathlib import Path
 import re
-import shutil
 import struct
 import subprocess
 import sys
@@ -22,7 +21,7 @@ from site_analytics import write_html
 GAME = "snipe-for-anime"
 BASE = "/snipe-for-anime/"
 SITE = "https://megabonk.org"
-BUILD_DATE = "2026-12-29"
+BUILD_DATE = "2026-12-30"
 
 NITRO_ADS = (
     '<script data-cfasync="false">window.nitroAds=window.nitroAds||'
@@ -35,6 +34,34 @@ NITRO_ADS = (
 MONTHS_EN = [
     "", "January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December",
+]
+
+ORDINARY_PAGES = [
+    f"{GAME}/index.html",
+    f"{GAME}/codes/index.html",
+    f"{GAME}/beginner-guide/index.html",
+    f"{GAME}/classes-and-pvp/index.html",
+    f"{GAME}/guns-and-zones/index.html",
+    f"{GAME}/mutations-and-luck/index.html",
+    f"{GAME}/gamepasses-and-upgrades/index.html",
+    f"{GAME}/classes/shadow-monarch/index.html",
+    f"{GAME}/classes/six-eyes/index.html",
+    f"{GAME}/classes/nine-tails/index.html",
+]
+
+TOOLS_PAGES = [
+    f"{GAME}/index.html",
+    f"{GAME}/codes/index.html",
+    f"{GAME}/classes-and-pvp/index.html",
+    f"{GAME}/guns-and-zones/index.html",
+    f"{GAME}/mutations-and-luck/index.html",
+    f"{GAME}/gamepasses-and-upgrades/index.html",
+]
+
+TRUST_AND_404_PAGES = [
+    f"{GAME}/about/index.html",
+    f"{GAME}/contact/index.html",
+    f"{GAME}/404.html",
 ]
 
 
@@ -134,11 +161,32 @@ def partition_codes(codes_data: dict, as_of: dt.date) -> tuple:
     return active, expired, is_stale
 
 
+def sum_active_gems(active_codes: list) -> int:
+    total = 0
+    for c in active_codes:
+        m = re.search(r"(\d+)\s+Gems", c.get("reward", ""), re.I)
+        if m:
+            total += int(m.group(1))
+    return total
+
+
+def sum_active_lucky_snipes(active_codes: list) -> int:
+    total = 0
+    for c in active_codes:
+        m = re.search(r"(\d+)\s+Lucky Snipe", c.get("reward", ""), re.I)
+        if m:
+            total += int(m.group(1))
+    return total
+
+
 def compute_metrics(data: dict, codes_data: dict, as_of: dt.date) -> dict:
     active, expired, is_stale = partition_codes(codes_data, as_of)
     gps = data["gamepasses"]
     badges = data["badges"]
     classes = data["classes_observed"]
+    weapons = data["weapons"]
+    dummies = data["dummies"]
+    zones = data["zones"]
     checked_date = data["meta"].get("checked_date", BUILD_DATE)
     codes_updated = codes_data.get("updated", checked_date)
     return {
@@ -152,11 +200,16 @@ def compute_metrics(data: dict, codes_data: dict, as_of: dt.date) -> dict:
         "expired_codes": expired,
         "active_codes_count": len(active),
         "expired_codes_count": len(expired),
+        "active_gems_total": sum_active_gems(active),
+        "active_lucky_snipes_total": sum_active_lucky_snipes(active),
         "codes_stale": is_stale,
         "badges_count": len(badges),
         "gamepasses_count": len(gps),
         "gamepasses_total_robux": sum(int(g["price"]) for g in gps),
         "classes_count": len(classes),
+        "weapons_count": len(weapons),
+        "dummies_count": len(dummies),
+        "zones_count": len(zones),
         "update_label": data["meta"]["update_label"],
         "playing": int(data["meta"]["snapshot"]["playing"]),
         "visits": int(data["meta"]["snapshot"]["visits"]),
@@ -184,6 +237,11 @@ def render_faq_section(faq_pairs: list, heading: str = "Frequently Asked Questio
     for q, a in faq_pairs:
         cards.append(f'<div class="faq-item"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>')
     return f'<section id="faq" class="sfa-section"><h2>{esc(heading)}</h2><div class="faq-list">{"".join(cards)}</div></section>'
+
+
+def render_param_strip(links: list) -> str:
+    items = "".join(f'<a class="sfa-param-link" href="{esc(it["href"])}">{esc(it["label"])}</a>' for it in links)
+    return f'<div class="sfa-param-strip">{items}</div>'
 
 
 def page_shell(
@@ -276,7 +334,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         strip_title = (
             f'Verification due ({m["active_codes_count"]} listed codes · last checked {esc(m["codes_updated_en"])})'
             if m["codes_stale"]
-            else f'{m["active_codes_count"]} Listed Codes (2 gameplay-checked, 3 community-listed · {esc(m["codes_updated_en"])})'
+            else f'{m["active_codes_count"]} Listed Codes ({m["active_gems_total"]} Gems total · {esc(m["codes_updated_en"])})'
         )
         codes_strip = (
             '<div class="sfa-hero-codes" data-hub-entries>'
@@ -304,11 +362,11 @@ def render_hub(data: dict, m: dict) -> tuple:
         f'<span>Roblox · Free</span><span>{esc(m["update_label"])}</span>'
         f'<span>Updated {esc(m["updated_en"])}</span></p>'
         '<p class="sfa-hero-lead">Complete guide to YWD Games\' <strong>[PVP] Snipe For Anime</strong>: '
-        f'{m["active_codes_count"]} listed codes (2 gameplay-checked, 3 community-listed), beginner Range and dummy progression, Classes and PVP Battle (20 fights shown on unlock), '
-        f'all {m["badges_count"]} official badges, and the {m["gamepasses_count"]}-pass Robux value calculator.</p>'
+        f'{m["active_codes_count"]} active codes ({m["active_gems_total"]} free Gems for 150-roll Class pity), all {m["classes_count"]} Classes with dedicated S-Tier build guides, '
+        f'{m["weapons_count"]} guns &amp; {m["dummies_count"]} dummy tiers to Devil City (25.2B Range), Blood Moon mutations, and the {m["gamepasses_count"]}-pass Robux calculator.</p>'
         '<div class="sfa-hero-actions">'
         f'<a class="btn btn-hero-red" href="{BASE}codes/">Get Active Codes</a>'
-        f'<a class="btn btn-hero-light" href="{BASE}beginner-guide/">Start Beginner Guide</a>'
+        f'<a class="btn btn-hero-light" href="{BASE}guns-and-zones/">Guns &amp; Zones DB</a>'
         f'<a class="btn btn-secondary" href="{esc(m["official_url"])}" target="_blank" rel="noopener noreferrer">Play on Roblox</a>'
         "</div>"
         f"{codes_strip}"
@@ -329,41 +387,67 @@ def render_hub(data: dict, m: dict) -> tuple:
 
     entries_html = (
         '<section id="guides" class="sfa-section" data-hub-entries>'
-        "<h2>Core Snipe for Anime Guides</h2>"
+        "<h2>Core Snipe for Anime Guides &amp; Databases</h2>"
         '<div class="sfa-hub-entries-top">'
         f'<a class="sfa-entry-card sfa-entry-card--feature" href="{BASE}codes/">'
         f'<div class="sfa-entry-head">{icon_slot(f"/assets/{GAME}/icons/badge-lucky-shot.webp", large=True)}'
-        f'<span class="sfa-entry-title">Codes ({m["active_codes_count"]} Listed)</span></div>'
-        '<p class="sfa-entry-desc">Copy 2 gameplay-checked and 3 community-listed codes for free Gems, Lucky Snipes, and 2x Range Training boosts, see where the Codes bar hides inside the Shop menu, and avoid expired codes like RELEASE.</p>'
+        f'<span class="sfa-entry-title">Codes ({m["active_codes_count"]} Active · {m["active_gems_total"]} Gems)</span></div>'
+        '<p class="sfa-entry-desc">Copy 5 milestone codes for 190 free Gems (enough for a guaranteed 150-roll Legendary+ class), 12 Lucky Snipes, and 2x Range boosts, plus exact Shop-bottom redeem steps.</p>'
         '<span class="sfa-entry-cta">Open Codes &amp; Redeem Steps →</span></a>'
-        f'<a class="sfa-entry-card sfa-entry-card--feature" href="{BASE}beginner-guide/">'
-        f'<div class="sfa-entry-head">{icon_slot(f"/assets/{GAME}/icons/badge-rookie-sniper.webp", large=True)}'
-        '<span class="sfa-entry-title">Beginner Guide: Range, Guns &amp; Cash</span></div>'
-        '<p class="sfa-entry-desc">First 30-minute route: dummy upgrade prices ($2.5K to $100K), base slot scaling, free Santa Egg 70% income copy, ~30-minute AFK diminishing returns, and official game disambiguation.</p>'
-        '<span class="sfa-entry-cta">Read Beginner Walkthrough →</span></a>'
+        f'<a class="sfa-entry-card sfa-entry-card--feature" href="{BASE}guns-and-zones/">'
+        f'<div class="sfa-entry-head">{icon_slot(f"/assets/{GAME}/icons/gp-x3-range.webp", large=True)}'
+        f'<span class="sfa-entry-title">Guns ({m["weapons_count"]}), Dummies ({m["dummies_count"]}) &amp; Zones</span></div>'
+        '<p class="sfa-entry-desc">Full Gun Shop price &amp; dice table (Ronin Revolver $3K to Hushwind $750Qi), Mecha (+220K/hit) vs Magma (+800K/hit) dummies, zone gates to Devil City (25.2B), and Range Planner.</p>'
+        '<span class="sfa-entry-cta">Filter Guns &amp; Plan Range →</span></a>'
         "</div>"
         '<div class="sfa-hub-entries-sub">'
         f'<a class="sfa-entry-card" href="{BASE}classes-and-pvp/">'
         f'<div class="sfa-entry-head">{icon_slot(f"/assets/{GAME}/icons/gp-class-auto-roll.webp")}'
-        '<span class="sfa-entry-title">Classes &amp; PVP Battle</span></div>'
-        '<p class="sfa-entry-desc">Observed class drop rates (Nine Tails 1.85%, Demon Mark 8%), PVP manual sniper assist (20 fights left on unlock), and Goblin Rush rewards.</p>'
-        '<span class="sfa-entry-cta">Explore Classes &amp; PVP →</span></a>'
+        f'<span class="sfa-entry-title">All {m["classes_count"]} Classes &amp; PVP</span></div>'
+        '<p class="sfa-entry-desc">Complete 100% class roll pool (Shadow Monarch 0.05% to Hawk Eye 40%), 150-roll Pity Calculator, 20-fight PVP Battle, and Goblin Rush.</p>'
+        '<span class="sfa-entry-cta">Open Classes &amp; Pity Calc →</span></a>'
+        f'<a class="sfa-entry-card" href="{BASE}mutations-and-luck/">'
+        f'<div class="sfa-entry-head">{icon_slot(f"/assets/{GAME}/icons/badge-colossal-sniper.webp")}'
+        '<span class="sfa-entry-title">Mutations, Sizes &amp; Dice</span></div>'
+        '<p class="sfa-entry-desc">Blood Moon (3x Ruby), Unknown Spawn (Kira 1/100,000), 4-die luck up to 9,216x, and Colossal Sniper / Lucky Shot routes.</p>'
+        '<span class="sfa-entry-cta">Explore Luck &amp; Mutations →</span></a>'
+        f'<a class="sfa-entry-card" href="{BASE}beginner-guide/">'
+        f'<div class="sfa-entry-head">{icon_slot(f"/assets/{GAME}/icons/badge-rookie-sniper.webp")}'
+        '<span class="sfa-entry-title">Beginner Guide (30 Min)</span></div>'
+        '<p class="sfa-entry-desc">First 30-minute checklist, Santa Egg 55%–70% income copy, 30-minute AFK rule, Bounty Hunter quests, and clone check.</p>'
+        '<span class="sfa-entry-cta">Read Beginner Route →</span></a>'
         f'<a class="sfa-entry-card" href="{BASE}gamepasses-and-upgrades/">'
         f'<div class="sfa-entry-head">{icon_slot(f"/assets/{GAME}/icons/gp-x2-range.webp")}'
         f'<span class="sfa-entry-title">Gamepasses ({m["gamepasses_total_robux"]} R$)</span></div>'
-        f'<p class="sfa-entry-desc">All {m["gamepasses_count"]} official Roblox GamePasses ranked with a Robux budget picker and zero-Robux F2P alternatives.</p>'
+        f'<p class="sfa-entry-desc">All {m["gamepasses_count"]} official Roblox GamePasses ranked with preset Robux combos, shareable URLs, and Astra Seraph (439 R$) verdict.</p>'
         '<span class="sfa-entry-cta">Open Robux Calculator →</span></a>'
-        f'<a class="sfa-entry-card" href="{BASE}classes-and-pvp/#badges">'
-        f'<div class="sfa-entry-head">{icon_slot(f"/assets/{GAME}/icons/badge-completionist.webp")}'
-        f'<span class="sfa-entry-title">All {m["badges_count"]} Badges &amp; Index</span></div>'
-        f'<p class="sfa-entry-desc">Live 24-hour unlock rates from Rookie Sniper ({m["rookie_24h"]:,}/day) to Completionist (0.4%).</p>'
-        '<span class="sfa-entry-cta">Check Badge Routes →</span></a>'
-        f'<a class="sfa-entry-card" href="{BASE}classes-and-pvp/#events">'
-        f'<div class="sfa-entry-head">{icon_slot(f"/assets/{GAME}/icons/gp-premium-pass.webp")}'
-        '<span class="sfa-entry-title">Goblin Rush &amp; Events</span></div>'
-        '<p class="sfa-entry-desc">How to farm Goblin Coins for free Gems, claim the free Santa Egg, and prepare for Saturday Admin Abuse.</p>'
-        '<span class="sfa-entry-cta">See Event Rewards →</span></a>'
-        "</div></section>"
+        "</div>"
+        '<div class="sfa-quick-params" aria-label="Direct interactive tool shortcuts">'
+        f'<a href="{BASE}classes-and-pvp/?target=nine-tails&amp;gems=190#pity-calc">Simulate 190 Free Code Gems (150-Pity) →</a>'
+        f'<a href="{BASE}guns-and-zones/?zone=devil-city&amp;dummy=magma&amp;class=nine-tails&amp;boost=2#range-planner">Devil City 25.2B Range Calc →</a>'
+        f'<a href="{BASE}mutations-and-luck/?dice=6&amp;class=shadow-monarch&amp;event=blood-moon#luck-calc">Blood Moon 3x Ruby Planner →</a>'
+        f'<a href="{BASE}gamepasses-and-upgrades/?preset=starter#robux-budget-planner">Best 48 R$ Starter Pass Combo →</a>'
+        "</div>"
+        "</section>"
+    )
+
+    class_cards = []
+    for cb in data["class_builds"]:
+        rar_cls = "secret" if cb["rarity"] == "Secret" else ("mythic" if cb["rarity"] == "Mythic" else "legendary")
+        class_cards.append(
+            f'<a class="sfa-class-card sfa-class-card--{rar_cls}" href="{BASE}{esc(cb["slug"])}/">'
+            f'<div class="sfa-entry-head">{icon_slot(cb["hero_icon"], large=True)}'
+            f'<div><span class="sfa-entry-title">{esc(cb["class_name"])} Build</span>'
+            f'<div class="sfa-class-meta">{esc(cb["rarity"])} · {cb["chance_pct"]:g}% ({esc(cb["odds_label"])})</div></div></div>'
+            f'<p class="sfa-entry-desc"><strong>{esc(cb["headline_stat"])}</strong> — {esc(cb["summary"])}</p>'
+            f'<span class="sfa-entry-cta">Open {esc(cb["class_name"])} Loadout &amp; Route →</span></a>'
+        )
+    builds_showcase = (
+        '<section id="class-builds" class="sfa-section">'
+        "<h2>Top S-Tier Class Builds (Dedicated Loadout Guides)</h2>"
+        '<p class="prose-block">All three Legendary+ classes sit inside the 2.0% 150-roll pity pool. Open a dedicated class guide for exact Slot 2 pairings, dummy-vs-gun priorities, and pre-filled calculator presets.</p>'
+        f'<div class="sfa-class-showcase">{"".join(class_cards)}</div>'
+        "</section>"
     )
 
     badge_cards = []
@@ -381,9 +465,9 @@ def render_hub(data: dict, m: dict) -> tuple:
     badges_preview = (
         '<section id="badges-preview" class="sfa-section">'
         f'<h2>Live Official Badge Progress ({m["badges_count"]} Badges)</h2>'
-        '<p class="prose-block">Official Roblox badge unlock data sampled December 28, 2026 shows over '
+        '<p class="prose-block">Official Roblox badge unlock data sampled December 30, 2026 shows over '
         f'<strong>{m["rookie_24h"]:,}</strong> new players landing their first capture in 24 hours, while only '
-        '<strong>0.4%</strong> finish the full Character Index. <a href="/snipe-for-anime/classes-and-pvp/#badges">See full unlock strategies →</a></p>'
+        f'<strong>0.4%</strong> complete the entire Character Index. <a href="{BASE}classes-and-pvp/#badges">See full unlock strategies →</a></p>'
         f'<div class="sfa-badge-grid">{"".join(badge_cards)}</div>'
         "</section>"
     )
@@ -401,7 +485,7 @@ def render_hub(data: dict, m: dict) -> tuple:
     timeline_html = (
         '<section id="updates" class="sfa-section">'
         "<h2>Update Schedule &amp; Saturday Admin Abuse</h2>"
-        '<p class="prose-block">YWD Games ships weekly Saturday drops paired with live Admin Abuse events. Check back after each update for fresh milestone codes and zone changes.</p>'
+        '<p class="prose-block">YWD Games ships weekly Saturday updates paired with live Admin Abuse events. Check back after each drop for fresh milestone codes, class changes, and outer zones.</p>'
         f'<div class="sfa-timeline">{"".join(ev_cards)}</div>'
         "</section>"
     )
@@ -410,37 +494,37 @@ def render_hub(data: dict, m: dict) -> tuple:
         '<section id="directory" class="sfa-section">'
         "<h2>Browse Guides by Topic</h2>"
         '<div class="sfa-grid-2">'
-        '<div class="sfa-mini-card"><h3>Codes &amp; Starting Fast</h3>'
-        f'<p>Start with <a href="{BASE}codes/">Snipe for Anime Codes</a> for free Gems, Lucky Snipes, and 2x Training timers, then follow the <a href="{BASE}beginner-guide/">Beginner Guide</a> to balance dummy upgrades, base slots, and gun purchases without stalling.</p></div>'
-        '<div class="sfa-mini-card"><h3>Classes, PVP &amp; Robux Value</h3>'
-        f'<p>Compare Gem-rolled classes and 20-fight arena tactics in <a href="{BASE}classes-and-pvp/">Classes, PVP &amp; Events</a>, and run the <a href="{BASE}gamepasses-and-upgrades/">Gamepasses &amp; Upgrades Calculator</a> before spending Robux.</p></div>'
+        '<div class="sfa-mini-card"><h3>Progression, Codes &amp; Economy</h3>'
+        f'<p>Start with <a href="{BASE}codes/">Snipe for Anime Codes</a> ({m["active_gems_total"]} free Gems), follow the <a href="{BASE}beginner-guide/">Beginner Guide</a>, compare all {m["weapons_count"]} weapons and {m["dummies_count"]} dummy tiers in <a href="{BASE}guns-and-zones/">Guns, Dummies &amp; Zones</a>, and evaluate Robux bundles in the <a href="{BASE}gamepasses-and-upgrades/">Gamepasses Calculator</a>.</p></div>'
+        '<div class="sfa-mini-card"><h3>Classes, Mutations &amp; PVP Meta</h3>'
+        f'<p>Explore all 7 classes and the 150-roll pity calculator in <a href="{BASE}classes-and-pvp/">Classes &amp; PVP</a>, master Blood Moon and Dice Luck in <a href="{BASE}mutations-and-luck/">Mutations &amp; Luck</a>, or jump straight into <a href="{BASE}classes/shadow-monarch/">Shadow Monarch</a>, <a href="{BASE}classes/six-eyes/">Six Eyes</a>, and <a href="{BASE}classes/nine-tails/">Nine Tails</a> builds.</p></div>'
         "</div></section>"
     )
 
     faqs = [
         (
             "What is the official Snipe for Anime game on Roblox?",
-            "The official experience is [PVP] Snipe For Anime by YWD Games (Place ID 119411665146303, Universe ID 10780419410). Avoid copycat listings like Scope for Anime! (108022672764813) or Snipe for Animes (128843239058453), which use different systems and do not share codes.",
+            "The official experience is [PVP] Snipe For Anime by YWD Games (Place ID 119411665146303, Universe ID 10780419410). Avoid copycat listings like Scope for Anime! (108022672764813) or sister titles like Snipe For Animals (134649509355224), which do not share codes or progress.",
         ),
         (
             "Does Snipe for Anime have working codes right now?",
-            f"Yes. As of {m['codes_updated_en']}, {m['active_codes_count']} codes are listed active (including 1MILVISITS and 10KLIKES observed working in Dec 28 gameplay, plus 100KFAVS, 5KLIKES, and 2KCCU), while RELEASE has expired. Open the blue Shop button on the left and scroll to the bottom Codes box to redeem.",
-        ),
-        (
-            "How do you get more Range quickly in Snipe for Anime?",
-            "Upgrade your base dummy pad before grinding (Timber to Jade Bamboo costs $2.5K, Bamboo to Stone costs $20K, and the next tier is $100K), stack free 2x Range Training boosts from codes or the Goblin Shop, and pick up the 9 R$ x2 Range GamePass if you spend Robux.",
+            f"Yes. As of {m['codes_updated_en']}, {m['active_codes_count']} codes are listed active (1MILVISITS, 10KLIKES, 100KFAVS, 5KLIKES, and 2KCCU—totaling {m['active_gems_total']} Gems and {m['active_lucky_snipes_total']} Lucky Snipes), while RELEASE has expired. Open the blue Shop button on the left and scroll to the bottom Codes box to redeem.",
         ),
         (
             "What is the best class in Snipe for Anime?",
-            "Among observed classes, Nine Tails (Legendary, 1.85% roll chance) offers the strongest all-around endgame boost with +10% Range and +15% Size Luck, while Demon Mark (Epic, 8%, +10% Mutation Luck) is the top mid-game pick for Golden, Rainbow, and Ruby multipliers.",
+            "Shadow Monarch (Secret, 0.05% roll chance) is the best overall class because it buffs all five stats at once (+25% Cash, +15% Range, +25% Bonus Gem, +20% Mutation Luck, +20% Size Luck). Six Eyes (Mythic, 0.1%) is #2 for four-stat Cash/Mutation scaling, and Nine Tails (Legendary, 1.85%) is the most reachable S-Tier via the 150-roll pity.",
         ),
         (
-            "How does PVP Battle work in Snipe for Anime?",
-            "Added in the December 26 update, PVP Battle unlocks on the left HUD showing 20 fights left in gameplay. Your strongest base lineup battles a matched rival automatically, and you can fire your sniper rifle during the match to focus down the opponent's highest-HP unit.",
+            "How does the 150-roll Class pity work in Snipe for Anime?",
+            "Each Class roll at the main plaza merchant costs 1 Gem. If you do not naturally roll a Legendary, Mythic, or Secret class within 149 spins, roll 150 guarantees one of Nine Tails (1.85%), Six Eyes (0.1%), or Shadow Monarch (0.05%). Redeeming all 5 active codes gives 190 Gems—enough to trigger pity for free.",
+        ),
+        (
+            "How much Range do you need for Devil City and what dummy is fastest?",
+            "Devil City requires roughly 25.2B Range (following Shibuya 500, Marineford 15K, Hidden Leaf 96K, Infinity Castle 384K, and Greed Island 98.3M). Upgrading from Mecha Robot Dummy ($3.1B, +220K/hit) to Magma Dummy ($43B, +800K/hit) gives a 3.6x Range speed jump before Storm ($650B) and Celestial ($177T).",
         ),
         (
             "Which Snipe for Anime GamePass gives the best Robux value?",
-            f"Out of all {m['gamepasses_count']} official GamePasses totaling {m['gamepasses_total_robux']} R$, x2 Range (9 R$) is the clear #1 value because Range gates every deeper zone. Class Auto Roll (39 R$) and x3 Range (59 R$) are the best low-budget follow-ups.",
+            f"Out of all {m['gamepasses_count']} official GamePasses totaling {m['gamepasses_total_robux']} R$, x2 Range (9 R$) is #1, followed by Class Auto Roll (39 R$) and x3 Range (59 R$). Five permanent S/A-tier passes cost 405 R$ combined—beating the 439 R$ Astra Seraph limited weapon in long-term progression ROI.",
         ),
     ]
 
@@ -448,6 +532,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         hero_html
         + '<div class="sfa-hub-shell">'
         + entries_html
+        + builds_showcase
         + badges_preview
         + timeline_html
         + groups_html
@@ -526,6 +611,10 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
             "There is no separate Codes icon on the main HUD. Click the blue Shop button on the left side of the screen, scroll all the way down past the GamePasses, and enter your code in the bottom Codes text box before clicking REDEEM.",
         ),
         (
+            "Are the free code Gems enough to guarantee a Legendary Class?",
+            f"Yes. All {m['active_codes_count']} listed active codes award {m['active_gems_total']} Gems combined. Because Class spins cost 1 Gem each and Legendary+ pity triggers at 150 rolls, redeeming every active code guarantees at least Nine Tails (or rarer) for free.",
+        ),
+        (
             "Why does the RELEASE code not work anymore?",
             "RELEASE was verified expired in December 28 gameplay and now returns an expired error message. Use 1MILVISITS and 10KLIKES first for active Gems, Lucky Snipes, and 2x Range Training boosts.",
         ),
@@ -535,20 +624,29 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         ),
     ]
 
+    param_links = [
+        {"label": f"Simulate {m['active_gems_total']} Code Gems in 150-Pity Calc →", "href": f"{BASE}classes-and-pvp/?target=nine-tails&gems={m['active_gems_total']}#pity-calc"},
+        {"label": "See Best Nine Tails Pity Loadout →", "href": f"{BASE}classes/nine-tails/"},
+        {"label": "Check 48 R$ Starter Pass Combo →", "href": f"{BASE}gamepasses-and-upgrades/?preset=starter#robux-budget-planner"},
+    ]
+
     main_html = (
-        '<div class="page-head">'
+        "<article>"
+        '<header class="article-head"><div class="page-head">'
         "<h1>Snipe for Anime Codes (December 2026)</h1>"
         f'<p class="page-meta"><span>Megabonk.org</span><span>Updated {esc(m["codes_updated_en"])}</span><span>{esc(m["update_label"])}</span></p>'
-        f'<p class="page-lead"><strong>{m["active_codes_count"]} active codes · updated {esc(m["codes_updated_en"])}</strong>. '
-        "Redeem them inside the bottom of the Shop menu for free Gems, Lucky Snipes, and 2x Range or Cash boosts. Codes are case-sensitive and checked against gameplay and community listings.</p>"
-        "</div>"
+        f'<p class="page-lead"><strong>{m["active_codes_count"]} active codes · {m["active_gems_total"]} Gems &amp; {m["active_lucky_snipes_total"]} Lucky Snipes total · updated {esc(m["codes_updated_en"])}</strong>. '
+        "Redeem them inside the bottom of the Shop menu for free Gems, Lucky Snipes, and 2x Range or Cash boosts.</p>"
+        "</div></header>"
         f"{stale_banner}"
         '<div class="sfa-answer-box">'
         f"{active_table}"
-        '<p class="filter-status">Tip: Save your free Lucky Snipes for outer zones instead of spending them on Common or Uncommon targets in the starter field.</p>'
+        f'<p class="filter-status">Total free pool from listed active codes: <strong>{m["active_gems_total"]} Gems</strong> (clears the 150-roll Class pity cap) + <strong>{m["active_lucky_snipes_total"]} Lucky Snipes</strong>.</p>'
+        f"{render_param_strip(param_links)}"
         "</div>"
         '<nav class="toc-bar" aria-label="On this page">'
         '<a href="#how-to-redeem">How to Redeem</a>'
+        '<a href="#gem-pity-plan">How to Spend 190 Gems</a>'
         '<a href="#boost-timing">Best Boost Timing</a>'
         '<a href="#expired-codes">Expired Codes</a>'
         '<a href="#where-codes-drop">Where New Codes Drop</a>'
@@ -568,14 +666,20 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
             eager=True,
         )
         + "</section>"
+        '<section id="gem-pity-plan" class="sfa-section">'
+        f'<h2>How to Spend Your {m["active_gems_total"]} Free Code Gems on Class Pity</h2>'
+        '<p class="prose-block">Walk to the <strong>Classes</strong> merchant in the main plaza where every roll costs <strong>1 Gem</strong> and a Legendary-or-higher class is guaranteed at <strong>150 rolls</strong>. '
+        f'Because all {m["active_codes_count"]} active codes supply <strong>{m["active_gems_total"]} Gems</strong>, stop spinning the instant you land <a href="{BASE}classes/nine-tails/">Nine Tails</a> (1.85%), <a href="{BASE}classes/six-eyes/">Six Eyes</a> (0.1%), or <a href="{BASE}classes/shadow-monarch/">Shadow Monarch</a> (0.05%)—never overwrite a rare Slot 1 pull unless you own <a href="{BASE}gamepasses-and-upgrades/?item=extra-class-slot#robux-budget-planner">Extra Class Slot (99 R$)</a>.</p>'
+        "</section>"
         '<section id="boost-timing" class="sfa-section">'
         "<h2>When to Redeem Training &amp; Lucky Snipe Rewards</h2>"
         '<div class="sfa-grid-2">'
-        '<div class="sfa-mini-card"><h3>Do Not Burn 2x Range on the Starter Dummy</h3>'
+        '<div class="sfa-mini-card"><h3>Do Not Burn 2x Range on the Straw Dummy</h3>'
         "<p>Code boosts like <code>1MILVISITS</code> and <code>10KLIKES</code> start their 10-minute 2x Range Training timer the instant you redeem them. "
-        "Catch a few quick units, upgrade your dummy pad from Timber to Jade Bamboo ($2.5K) or Stone ($20K) first, and then redeem so every boosted tick scales much faster.</p></div>"
-        '<div class="sfa-mini-card"><h3>Hold Lucky Snipes for Legendary, Mythic &amp; Secret Targets</h3>'
-        "<p>Free Lucky Snipes stack in the top-right <strong>LUCKY SNIPE</strong> toggle button. Leave it off while clearing early zones, then toggle it on only when you spot a high-rarity spawn at the edge of your Range to chase Huge, Gigantic, or Colossal catches.</p></div>"
+        f'Upgrade your dummy pad from Straw to Timber ($250) and Jade Bamboo ($2.5K) or Stone ($20K) first—see the full <a href="{BASE}guns-and-zones/?cat=dummy#gz-table">12-Dummy Upgrade Table</a>—then redeem so every boosted tick scales faster.</p></div>'
+        '<div class="sfa-mini-card"><h3>Hold Lucky Snipes for Blood Moon &amp; Outer Zones</h3>'
+        "<p>Free Lucky Snipes stack in the top-right <strong>LUCKY SNIPE</strong> toggle button. Leave it off in early lanes, then toggle it on during "
+        f'<a href="{BASE}mutations-and-luck/?item=blood-moon#ml-table">Blood Moon (3x Ruby)</a> or an Unknown Spawn to chase Colossal Sniper and Lucky Shot (1 in 50,000).</p></div>'
         "</div>"
         + img_figure(
             f"/assets/{GAME}/frames/hud-aim-start.webp",
@@ -584,14 +688,14 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         + "</section>"
         '<section id="expired-codes" class="sfa-section">'
         f'<h2>Expired Snipe for Anime Codes ({m["expired_codes_count"]})</h2>'
-        "<p class=\"prose-block\">Many December videos still list <code>RELEASE</code> as active, but December 28 gameplay confirms it now triggers an expired prompt.</p>"
+        '<p class="prose-block">Many December videos still list <code>RELEASE</code> as active, but December 28 gameplay confirms it now triggers an expired prompt.</p>'
         f"{expired_table}"
         "</section>"
         '<section id="where-codes-drop" class="sfa-section">'
         "<h2>Where New Codes Are Posted</h2>"
         '<p class="prose-block">YWD Games releases milestone codes around Likes, Visits, Favorites, CCU records, and Saturday <strong>Admin Abuse</strong> updates. '
-        f'Check the <a href="{esc(m["official_url"])}" target="_blank" rel="noopener noreferrer">official Roblox experience page</a> and the in-game <strong>JOIN US</strong> group button inside the Shop menu on Saturdays (past Virtual Events began at 23:00, 21:00, and 19:00 UTC; the next event is scheduled for January 2, 2027 at 19:00 UTC). '
-        f'Need more free boosts between code drops? Farm <a href="{BASE}classes-and-pvp/#events">Goblin Rush</a> for Goblin Coins or follow our <a href="{BASE}beginner-guide/">Beginner Guide</a>.</p>'
+        f'Check the <a href="{esc(m["official_url"])}" target="_blank" rel="noopener noreferrer">official Roblox experience page</a> and the in-game <strong>JOIN US</strong> group button inside the Shop menu on Saturdays (next scheduled Virtual Event: January 2, 2027 at 19:00 UTC). '
+        f'Need more free Gems between code drops? Farm <a href="{BASE}classes-and-pvp/#events">Goblin Rush</a> for Goblin Coins or follow our <a href="{BASE}beginner-guide/">Beginner Guide</a>.</p>'
         + img_figure(
             f"/assets/{GAME}/frames/goblin-rush-upgrades.webp",
             "Active Goblin Rush event banner in Snipe for Anime alongside base dummy and slot upgrade pads",
@@ -599,6 +703,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         + "</section>"
         + render_faq_section(faqs)
         + '<p class="back-top"><a href="#main-content">Back to top ↑</a></p>'
+        + "</article>"
     )
 
     html_out = page_shell(
@@ -624,6 +729,10 @@ def render_beginner(data: dict, m: dict) -> tuple:
         f'<tr><td><span class="pill pill-blue">{esc(g["stage"])}</span></td><td><strong>{esc(g["name"])}</strong></td><td>{esc(g["role"])}</td></tr>'
         for g in data["observed_guns"]
     )
+    zone_rows = "".join(
+        f'<tr><td><strong>{esc(z["name"])}</strong></td><td><strong>{esc(z["range_label"])}</strong></td><td><span class="pill pill-blue">{esc(z["stage"])}</span></td><td>{esc(z["note"])}</td></tr>'
+        for z in data["zones"]
+    )
     dis_rows = "".join(
         f'<tr><td><strong>{esc(d["name"])}</strong></td><td><code>{esc(d["place_id"])}</code></td><td>{esc(d["status"])}</td><td>{esc(d["diff"])}</td></tr>'
         for d in data["disambiguation"]
@@ -632,47 +741,61 @@ def render_beginner(data: dict, m: dict) -> tuple:
     faqs = [
         (
             "Should I upgrade my Dummy Stand or buy a new gun first?",
-            "Upgrade your Dummy Stand first whenever the next pad is affordable (such as Timber to Jade Bamboo at $2.5K or Bamboo to Stone at $20K). Faster Range gain unlocks deeper zones quickly, and a stronger gun only pays off when your Range reaches higher-rarity spawn strips.",
+            "Upgrade your Dummy Stand first whenever the next gate is close—especially Timber ($250), Jade Bamboo ($2.5K), Stone ($20K), Mecha ($3.1B before $4.5B Yoka's Longshot), and Magma ($43B before $200B/$240B guns). Faster Range unlocks deeper zones whose Uncommon drops out-earn earlier Rares.",
         ),
         (
             "What does the free Santa Egg do in Snipe for Anime?",
-            "The free Santa Egg hatches an exclusive event unit whose passive income automatically stays equal to 70% of your single strongest character's cash per second. Every time you catch a stronger Mythic or Secret unit, your Santa Egg unit scales up automatically.",
+            "The free timed Santa Egg hatches an exclusive event unit (such as Epic Ace Santa) whose passive income dynamically copies 55% to 70% of your single strongest character's cash per second. Every time you equip a better unit, your Santa Egg unit scales automatically.",
         ),
         (
             "Is overnight 8-hour AFK farming worth it in Snipe for Anime?",
             "No. Dummy training hits sharp diminishing returns after roughly 20–30 minutes without buying the next dummy tier. Short 20–30 minute sessions followed by dummy, base slot, and rifle upgrades progress far faster than long un-upgraded AFK runs.",
         ),
+        (
+            "What are the Range requirements for Shibuya, Marineford, and Devil City?",
+            "Observed milestone Range gates start at Shibuya (500), Marineford (15K), Hidden Leaf Village (96K), Infinity Castle (384K), Greed Island (~98.3M), and climb to Devil City (~25.2B Range).",
+        ),
+    ]
+
+    param_links = [
+        {"label": "Filter All 12 Dummies & 19 Guns →", "href": f"{BASE}guns-and-zones/?cat=dummy#gz-table"},
+        {"label": "Simulate 190 Free Code Gems (Pity) →", "href": f"{BASE}classes-and-pvp/?target=nine-tails&gems=190#pity-calc"},
+        {"label": "Best 68 R$ Range Rush Pass Combo →", "href": f"{BASE}gamepasses-and-upgrades/?preset=range-rush#robux-budget-planner"},
+        {"label": "Nine Tails F2P Colossal Build →", "href": f"{BASE}classes/nine-tails/"},
     ]
 
     main_html = (
-        '<div class="page-head">'
+        "<article>"
+        '<header class="article-head"><div class="page-head">'
         "<h1>Snipe for Anime Beginner Guide: Range, Guns &amp; Cash</h1>"
         f'<p class="page-meta"><span>Megabonk.org</span><span>Updated {esc(m["updated_en"])}</span><span>{esc(m["update_label"])}</span></p>'
-        '<p class="page-lead">Master the first 30 minutes of YWD Games\' <strong>Snipe for Anime</strong>: exact early dummy and base slot upgrade priorities, why the free Santa Egg carries mid-game cash, how rarity and size scaling work, and how to avoid clone games.</p>'
-        "</div>"
+        '<p class="page-lead">Master the first 30 minutes of YWD Games\' <strong>Snipe for Anime</strong>: dummy and base slot priorities from $250 to $177T, zone Range gates up to Devil City (25.2B), free Santa Egg scaling, Bounty Hunter quests, and clone checks.</p>'
+        "</div></header>"
         '<div class="sfa-answer-box">'
         '<p class="answer-kicker"><strong>First 30 Minutes Action Checklist</strong></p>'
         "<ol>"
-        "<li><strong>Land your first capture immediately</strong> to unlock the <em>Rookie Sniper</em> badge and start passive base income.</li>"
-        "<li><strong>Fill every base slot before hunting rares</strong>—buy the cheap Slot 6 → 7 pad ($150) and click <strong>Equip Best</strong> inside the right-side <strong>Anime</strong> menu.</li>"
-        "<li><strong>Upgrade your Dummy Stand early</strong> (Timber → Jade Bamboo for $2.5K, then Bamboo → Stone for $20K) so Range climbs fast enough to reach the next zone strip.</li>"
-        f'<li><strong>Redeem active codes</strong> (<a href="{BASE}codes/">1MILVISITS and 10KLIKES</a>) only after upgrading your starter dummy, and save free Lucky Snipes for deep-zone Legendaries or Mythics.</li>'
-        "<li><strong>Claim the free Santa Egg and Free Spin wheel</strong> whenever available—Free Spin cash payouts scale dynamically with your current balance, and Santa Egg copies 70% of your strongest unit.</li>"
-        "<li><strong>Roll your first Class with Gems</strong> at the lobby stand (aim for Water Breathing, Demon Mark, or Nine Tails) and pause farming to snipe goblins whenever <strong>Goblin Rush</strong> starts.</li>"
+        "<li><strong>Land your first capture inside the red MAX RANGE box</strong> to unlock the <em>Rookie Sniper</em> badge and start passive base income.</li>"
+        "<li><strong>Fill every display slot before chasing rares</strong>—buy the cheap Slot 6 → 7 pad ($150) and click <strong>Equip Best</strong> inside the right-side <strong>Anime</strong> menu after every catch.</li>"
+        "<li><strong>Upgrade your Dummy Stand early</strong> (Straw → Timber $250 → Jade Bamboo $2.5K → Desert Stone $20K) and grab Ronin Revolver ($3K) to blast past Shibuya (500), Marineford (15K), and Hidden Leaf (96K).</li>"
+        f'<li><strong>Redeem active codes</strong> (<a href="{BASE}codes/">190 free Gems total</a>) after reaching Jade Bamboo or Stone Dummy, then spin at the plaza Classes stand (1 Gem/roll, 150-roll Legendary+ pity) until you land <a href="{BASE}classes/nine-tails/">Nine Tails</a> or rarer.</li>'
+        "<li><strong>Claim the timed free Santa Egg, Bounty Hunter Daily Quests, and Free Spin wheel</strong>—Free Spin payouts scale off your current cash/sec, so always press Equip Best before spinning.</li>"
+        f'<li><strong>Pause normal farming for Goblin Rush, Blood Moon (3x Ruby), and 5-second Unknown Spawn alerts</strong>—check <a href="{BASE}mutations-and-luck/">Mutations &amp; Luck</a> to maximize multipliers.</li>'
         "</ol>"
+        f"{render_param_strip(param_links)}"
         "</div>"
         '<nav class="toc-bar" aria-label="On this page">'
-        '<a href="#core-loop">Core Loop &amp; HUD</a>'
+        '<a href="#core-loop">Core Loop &amp; Controls</a>'
         '<a href="#range-and-base">Dummy &amp; Base Upgrades</a>'
-        '<a href="#guns-and-scaling">Guns, Rarities &amp; Sizes</a>'
-        '<a href="#santa-egg-afk">Santa Egg &amp; AFK Rule</a>'
+        '<a href="#zone-gates">Zone Range Gates</a>'
+        '<a href="#guns-and-scaling">Guns, Rarities &amp; Mutations</a>'
+        '<a href="#santa-egg-afk">Santa Egg, Bounties &amp; AFK</a>'
         '<a href="#clone-check">Official Game Check</a>'
         '<a href="#faq">FAQ</a>'
         "</nav>"
         '<section id="core-loop" class="sfa-section">'
         "<h2>Core Gameplay Loop &amp; Screen Controls</h2>"
-        '<p class="prose-block">Snipe for Anime runs on a tight four-step loop: <strong>train Range on your dummy stand → snipe the farthest anime unit you can reach → bank it in your base with Equip Best → reinvest cash into the next dummy pad, base slot, or rifle</strong>. '
-        "Use your mouse scroll wheel or zoom keys while aiming downrange to inspect distant spawns cleanly, and note that catching an already-owned common unit skips the long reveal animation while new rare or size-rolled catches play the full size ladder.</p>"
+        '<p class="prose-block">Snipe for Anime runs on a tight four-step loop: <strong>train Range on your dummy stand → snipe the farthest anime unit inside the red MAX RANGE box → equip it via Equip Best → reinvest cash into the next dummy pad, base slot, or higher-dice rifle</strong>. '
+        "Use <strong>W / S</strong> or your mouse scroll wheel while aiming downrange to zoom in and out cleanly, and click the screen to skip repeat capture animations when farming common units.</p>"
         + img_figure(
             f"/assets/{GAME}/frames/hud-aim-start.webp",
             "Snipe for Anime gameplay HUD showing SHOOT A CHARACTER prompt, left Shop and Index buttons, and right Lucky Snipe, Event, and Anime controls",
@@ -680,13 +803,13 @@ def render_beginner(data: dict, m: dict) -> tuple:
         )
         + img_figure(
             f"/assets/{GAME}/frames/dummy-range-training.webp",
-            "Player training Range on a base dummy stand with the top RANGE: 1.16B progress bar and red LEAVE button visible",
+            "Player training Range on a base dummy stand with the top RANGE progress bar and red LEAVE button visible",
         )
         + "</section>"
         '<section id="range-and-base" class="sfa-section">'
         "<h2>Dummy Stand &amp; Base Slot Upgrade Order</h2>"
-        '<p class="prose-block">Range quietly gates the entire game: an Uncommon unit in a deeper zone routinely out-earns a Rare unit from the previous strip. '
-        "Check the glowing ground pads around your plot between shots and prioritize dummy speed and cheap base slots before saving for expensive guns.</p>"
+        '<p class="prose-block">Range gates the entire economy: an Uncommon unit in a deeper zone routinely out-earns a Rare unit from the previous strip. '
+        f'Always unlock key dummy jumps—especially <strong>Mecha ($3.1B, +220K/hit)</strong> and <strong>Magma ($43B, +800K/hit)</strong>—before buying similarly priced guns. <a href="{BASE}guns-and-zones/">Open the full 12-dummy &amp; 19-gun database →</a></p>'
         '<div class="table-wrap"><table class="sfa-table">'
         "<thead><tr><th>Upgrade Type</th><th>Observed Tier Step</th><th>Observed Cost</th><th>Why It Matters</th></tr></thead>"
         f"<tbody>{upg_rows}</tbody></table></div>"
@@ -695,14 +818,21 @@ def render_beginner(data: dict, m: dict) -> tuple:
             "Populated Snipe for Anime base pen displaying captured anime characters earning passive cash next to the slot upgrade pad and bottom Gems/Range/Cash bar",
         )
         + "</section>"
+        '<section id="zone-gates" class="sfa-section">'
+        "<h2>Zone Range Gates (Shibuya to Devil City)</h2>"
+        f'<p class="prose-block">Each outer zone unlocks automatically once your trained Range crosses its threshold. Use the <a href="{BASE}guns-and-zones/?zone=devil-city&amp;dummy=magma&amp;class=nine-tails&amp;boost=2#range-planner">Range Training Planner</a> to estimate hits needed from your current dummy.</p>'
+        '<div class="table-wrap"><table class="sfa-table">'
+        "<thead><tr><th>Zone</th><th>Observed Range Gate</th><th>Stage</th><th>Progression Note</th></tr></thead>"
+        f"<tbody>{zone_rows}</tbody></table></div>"
+        "</section>"
         '<section id="guns-and-scaling" class="sfa-section">'
         "<h2>Weapons, Rarity Ladder, Size &amp; Mutations</h2>"
-        '<p class="prose-block">Upgrading rifles increases your catch luck multiplier so you roll higher rarities, larger sizes, and rare mutations. '
-        "Community-observed gameplay tracks nine rarity tiers, six size tiers, and three visual cash mutations:</p>"
+        '<p class="prose-block">Better rifles add extra Luck dice (from 2 dice on Ronin Revolver up to 8 dice on Hushwind and 9 dice on Limited Astra Seraph) whose rolls multiply together on every catch. '
+        f'See full dice math and Blood Moon mechanics in <a href="{BASE}mutations-and-luck/">Mutations, Sizes &amp; Dice Luck</a>.</p>'
         '<div class="sfa-grid-3">'
-        f'<div class="sfa-mini-card"><h3>9 Rarity Tiers</h3><p>{" → ".join(esc(x) for x in data["rarities"])}. Outer zones such as Devil City make Secret common and introduce Divine and Ancient targets.</p></div>'
-        f'<div class="sfa-mini-card"><h3>6 Size Tiers</h3><p>{" → ".join(esc(x) for x in data["sizes"])}. Hitting Colossal unlocks the official <em>Colossal Sniper</em> badge (26.3% rate).</p></div>'
-        f'<div class="sfa-mini-card"><h3>Observed Mutations</h3><p>{" · ".join(esc(x) for x in data["mutations"])}. Boost mutation odds with the <strong>Demon Mark</strong> class (+10% Mutation Luck).</p></div>'
+        f'<div class="sfa-mini-card"><h3>9 Rarity Tiers</h3><p>{" → ".join(esc(x) for x in data["rarities"])}. Outer zones like Devil City (25.2B) open Divine and Ancient spawns.</p></div>'
+        f'<div class="sfa-mini-card"><h3>6 Size Tiers</h3><p>{" → ".join(esc(x) for x in data["sizes"])}. Boost with <a href="{BASE}classes/nine-tails/">Nine Tails</a> (+15%) or <a href="{BASE}classes/shadow-monarch/">Shadow Monarch</a> (+20%).</p></div>'
+        f'<div class="sfa-mini-card"><h3>4 Mutations</h3><p>{" · ".join(esc(x) for x in data["mutations"])}. Stack <a href="{BASE}classes/six-eyes/">Six Eyes</a> or Demon Mark during Blood Moon (3x Ruby).</p></div>'
         "</div>"
         '<div class="table-wrap"><table class="sfa-table">'
         "<thead><tr><th>Stage</th><th>Observed Weapons</th><th>Progression Role</th></tr></thead>"
@@ -713,15 +843,15 @@ def render_beginner(data: dict, m: dict) -> tuple:
         )
         + "</section>"
         '<section id="santa-egg-afk" class="sfa-section">'
-        "<h2>Free Santa Egg, Free Spins &amp; the 30-Minute AFK Rule</h2>"
+        "<h2>Free Santa Egg, Bounty Hunter Quests &amp; the 30-Minute AFK Rule</h2>"
         '<div class="sfa-grid-2">'
-        '<div class="sfa-mini-card"><h3>Why Santa Egg Is Mandatory</h3>'
-        "<p>Claim the free Santa Egg as soon as the reward prompt appears and place it in your base. Its exclusive character always earns <strong>70% of your best unit's cash per second</strong>. "
-        "Whenever you catch a massive Mythic, Secret, or Divine unit, both that unit and your Santa Egg unit jump together.</p></div>"
+        '<div class="sfa-mini-card"><h3>Santa Egg &amp; Bounty Hunter Cash Bursts</h3>'
+        "<p>Claim the timed free Santa Egg from the hub pedestal and equip its hatched unit (scaling at <strong>55%–70% of your single strongest character's cash/sec</strong>). "
+        "Combine that with <strong>Bounty Hunter Daily Quests</strong> (such as catching 6 Gold+ units for $5.16B+ payouts) and scaling Free Spins after hitting <strong>Equip Best</strong>.</p></div>"
         '<div class="sfa-mini-card"><h3>Stop AFK Grinding After 20–30 Minutes</h3>'
-        "<p>Range requirements scale steeply between zones. Staying on one dummy tier for hours produces diminishing returns; return every 20–30 minutes to upgrade your dummy pad, claim scaling Free Spins, and swap in stronger units with <strong>Equip Best</strong>.</p></div>"
+        "<p>Range requirements scale steeply between zones. Staying on one dummy tier for hours produces diminishing returns; return every 20–30 minutes to buy the next dummy pad, watch for 5-second <strong>Unknown Spawn</strong> alerts, and refresh your lineup.</p></div>"
         "</div>"
-        f'<p class="prose-block">Ready to push deeper? Check <a href="{BASE}classes-and-pvp/">Classes, PVP Battle &amp; Goblin Rush</a> or evaluate permanent multipliers in the <a href="{BASE}gamepasses-and-upgrades/">Gamepasses &amp; Robux Value Guide</a>.</p>'
+        f'<p class="prose-block">Next step: compare all 7 classes in <a href="{BASE}classes-and-pvp/">Classes, PVP Battle &amp; Events</a> or plan Robux value in <a href="{BASE}gamepasses-and-upgrades/">Gamepasses &amp; Upgrades</a>.</p>'
         "</section>"
         '<section id="clone-check" class="sfa-section">'
         "<h2>How to Spot the Official YWD Games Version</h2>"
@@ -733,6 +863,7 @@ def render_beginner(data: dict, m: dict) -> tuple:
         "</section>"
         + render_faq_section(faqs)
         + '<p class="back-top"><a href="#main-content">Back to top ↑</a></p>'
+        + "</article>"
     )
 
     html_out = page_shell(
@@ -760,12 +891,13 @@ def render_classes_pvp(data: dict, m: dict) -> tuple:
             "cat": "class",
             "cat_label": "Class",
             "tier": c["tier"],
-            "rarity": f'{c["rarity"]} ({c["chance_pct"]:g}%)',
+            "rarity": f'{c["rarity"]} ({c["chance_pct"]:g}% · {c["odds_label"]})',
             "rate_sort": c["rate_sort"],
             "order": order,
             "icon": c["icon"],
             "buff": c["buff"],
             "best_for": c["best_for"],
+            "build_slug": c.get("build_slug"),
         })
     for s in data["systems_and_events"]:
         order += 1
@@ -781,6 +913,7 @@ def render_classes_pvp(data: dict, m: dict) -> tuple:
             "icon": s["icon"],
             "buff": s["buff"],
             "best_for": s["best_for"],
+            "build_slug": None,
         })
     for b in data["badges"]:
         order += 1
@@ -796,15 +929,20 @@ def render_classes_pvp(data: dict, m: dict) -> tuple:
             "icon": b["icon"],
             "buff": b["description"],
             "best_for": b["how_to_unlock"],
+            "build_slug": None,
         })
 
     rows = []
     for item in combined:
         tier_cls = "pill-gold" if item["tier"] == "S" else ("pill-blue" if item["tier"] == "A" else "pill-ok")
+        if item["build_slug"]:
+            name_cell = f'<div class="entity-cell">{icon_slot(item["icon"])}<a class="entity-link" href="{BASE}{esc(item["build_slug"])}/">{esc(item["name"])} (Build Guide)</a></div>'
+        else:
+            name_cell = f'<div class="entity-cell">{icon_slot(item["icon"])}<strong>{esc(item["name"])}</strong></div>'
         rows.append(
             f'<tr id="entry-{esc(item["slug"])}" data-slug="{esc(item["slug"])}" data-cat="{esc(item["cat"])}" '
             f'data-tier="{esc(item["tier"])}" data-rate="{item["rate_sort"]}" data-order="{item["order"]}" data-name="{esc(item["name"])}">'
-            f'<td><div class="entity-cell">{icon_slot(item["icon"])}<strong>{esc(item["name"])}</strong></div></td>'
+            f"<td>{name_cell}</td>"
             f'<td>{esc(item["cat_label"])}</td>'
             f'<td><span class="pill {tier_cls}">{esc(item["tier"])}-Tier</span></td>'
             f'<td>{esc(item["rarity"])}</td>'
@@ -826,36 +964,49 @@ def render_classes_pvp(data: dict, m: dict) -> tuple:
 
     faqs = [
         (
-            "How do you roll Classes in Snipe for Anime?",
-            "Walk to the Classes merchant in the main lobby and spend Gems earned from codes, Goblin Shop exchanges, or playtime rewards. Optional GamePasses add Class Auto Roll (39 R$) to stop at a chosen rarity and Extra Class Slot (99 R$) to store two classes.",
+            "How do you roll Classes and how does 150-roll pity work in Snipe for Anime?",
+            "Walk to the Classes merchant in the main plaza and stand inside the white dotted circle. Each spin costs 1 Gem (Cash and the Lucky Wheel do not spin Classes). If you do not naturally hit Legendary+ within 149 rolls, roll 150 guarantees Nine Tails (1.85%), Six Eyes (0.1%), or Shadow Monarch (0.05%).",
+        ),
+        (
+            "Which Class is better: Shadow Monarch, Six Eyes, or Nine Tails?",
+            "Shadow Monarch (Secret, 0.05%) is #1 overall because it buffs all five stats at once. Six Eyes (Mythic, 0.1%) is #2 for four-stat Cash, Range, Gem, and Blood Moon Mutation farming. Nine Tails (Legendary, 1.85%) is the most reachable S-Tier via 150-roll pity and is best for Colossal Size Luck (+15%).",
         ),
         (
             "Can you shoot during PVP Battle matches?",
-            "Yes. While your strongest base anime team battles your matched rival automatically inside the arena, you keep control of your sniper rifle and can manually shoot enemy units—focus high-HP targets to swing close fights.",
+            "Yes. While your strongest base anime team battles your matched rival automatically inside the arena (20 fights left counter), you keep control of your sniper rifle and can manually focus-fire the opponent's highest-HP unit.",
         ),
         (
             "What should I buy first in the Goblin Shop during Goblin Rush?",
-            "Prioritize 10 Gems (for Class rolls) and 2x Training Boosts (to push your next zone Range requirement faster). Only spend Goblin Coins on 2x Cash Boosts when you are right next to a major rifle or dummy price threshold.",
+            "Prioritize 10 Gems (to reach 150-roll Class pity faster) and 2x Training Boosts (to push Mecha/Magma dummy Range faster). Only buy 2x Cash Boosts when you are right next to a major dummy gate or rifle price threshold.",
         ),
     ]
 
+    build_links = [
+        {"label": "Shadow Monarch (0.05%) Build Guide →", "href": f"{BASE}classes/shadow-monarch/"},
+        {"label": "Six Eyes (0.1%) Build Guide →", "href": f"{BASE}classes/six-eyes/"},
+        {"label": "Nine Tails (1.85%) Build Guide →", "href": f"{BASE}classes/nine-tails/"},
+        {"label": "Extra Class Slot (99 R$) Budget Calc →", "href": f"{BASE}gamepasses-and-upgrades/?preset=class-roller#robux-budget-planner"},
+    ]
+
     main_html = (
-        '<div class="page-head">'
+        "<article>"
+        '<header class="article-head"><div class="page-head">'
         "<h1>Snipe for Anime Classes, PVP Battle &amp; Events Guide</h1>"
-        f'<p class="page-meta"><span>Megabonk.org</span><span>Updated {esc(m["updated_en"])}</span><span>Community-Reported Classes · Official Badges &amp; PVP</span></p>'
-        '<p class="page-lead">Filter observed Classes (Nine Tails, Demon Mark, Water Breathing, Three Swords), master the December 26 20-fight PVP Battle update, farm Goblin Rush &amp; Christmas Pass rewards, and track all five official badges.</p>'
-        "</div>"
+        f'<p class="page-meta"><span>Megabonk.org</span><span>Updated {esc(m["updated_en"])}</span><span>All {m["classes_count"]} Classes (100% Pool) · Official Badges &amp; PVP</span></p>'
+        '<p class="page-lead">Filter all 7 Classes (Shadow Monarch 0.05% to Hawk Eye 40%), calculate your 150-roll Legendary+ pity odds, master 20-fight PVP Battle, and plan Blood Moon, Goblin Rush, and all 5 official badges.</p>'
+        "</div></header>"
         '<div class="sfa-answer-box" data-sfa-filter-table>'
-        "<h2>Classes, Systems &amp; Badges Lookup</h2>"
-        '<p>Filter by category, priority tier, or keyword. Observed class drop rates and passives are community-reported from gameplay; official badge figures come directly from the Roblox Badges API (December 28, 2026).</p>'
+        f'<h2>All {m["classes_count"]} Classes, PVP Systems &amp; Badges Lookup</h2>'
+        '<p>Filter by category, tier, or keyword. S-Tier Classes link directly to dedicated loadout guides. Observed class probabilities sum to 100% (1 Gem/spin, 150-roll Legendary+ pity); badge stats come directly from the Roblox Badges API (December 30, 2026).</p>'
+        f"{render_param_strip(build_links)}"
         '<div class="filter-bar">'
-        '<div class="filter-field"><label for="cp-search">Search</label><input id="cp-search" type="search" placeholder="Nine Tails, PVP, Goblin, Colossal..." data-filter-search></div>'
+        '<div class="filter-field"><label for="cp-search">Search</label><input id="cp-search" type="search" placeholder="Shadow Monarch, Six Eyes, PVP, Goblin..." data-filter-search></div>'
         '<div class="filter-field"><label for="cp-cat">Category</label><select id="cp-cat" data-filter-cat>'
-        '<option value="all">All categories</option><option value="class">Classes</option><option value="pvp">PVP Battle</option><option value="event">Events</option><option value="badge">Official Badges</option></select></div>'
+        '<option value="all">All categories</option><option value="class">Classes (7)</option><option value="pvp">PVP Battle</option><option value="event">Events</option><option value="badge">Official Badges</option></select></div>'
         '<div class="filter-field"><label for="cp-tier">Priority Tier</label><select id="cp-tier" data-filter-tier>'
-        '<option value="all">All tiers</option><option value="S">S-Tier</option><option value="A">A-Tier</option><option value="B">B-Tier</option></select></div>'
+        '<option value="all">All tiers</option><option value="S">S-Tier</option><option value="A">A-Tier</option><option value="B">B-Tier</option><option value="C">C-Tier</option></select></div>'
         '<div class="filter-field"><label for="cp-sort">Sort by</label><select id="cp-sort" data-filter-sort>'
-        '<option value="default">Default order</option><option value="name-asc">Name (A–Z)</option><option value="rate-desc">Rate / Win % (High to Low)</option></select></div>'
+        '<option value="default">Default order</option><option value="name-asc">Name (A–Z)</option><option value="rate-desc">Rate / Win % (High to Low)</option><option value="rate-asc">Rarest First (Low to High)</option></select></div>'
         '<div class="filter-field"><label>&nbsp;</label><button type="button" class="btn btn-ghost" data-filter-reset>Reset Filters</button></div>'
         "</div>"
         f'<p class="filter-status" aria-live="polite" data-filter-status>Showing {len(combined)} of {len(combined)} entries</p>'
@@ -864,17 +1015,39 @@ def render_classes_pvp(data: dict, m: dict) -> tuple:
         f'<tbody>{"".join(rows)}<tr data-empty-row hidden><td colspan="6">No matching entries. Click Reset Filters to view all rows.</td></tr></tbody>'
         "</table></div>"
         "</div>"
+        '<div id="pity-calc" class="calc-box">'
+        "<h2>Class Roll &amp; 150-Pity Gem Calculator</h2>"
+        "<p>Every spin costs <strong>1 Gem</strong> at the plaza Classes stand, and roll 150 guarantees a Legendary+ pull (Nine Tails 92.5% share, Six Eyes 5.0%, Shadow Monarch 2.5%). Enter your Gems (default 190 = all 5 free active codes) to calculate your real odds.</p>"
+        '<div class="calc-controls">'
+        '<div class="filter-field"><label for="pity-target">Target Class</label><select id="pity-target">'
+        '<option value="nine-tails">Nine Tails (Legendary · 1.85%)</option>'
+        '<option value="six-eyes">Six Eyes (Mythic · 0.1%)</option>'
+        '<option value="shadow-monarch">Shadow Monarch (Secret · 0.05%)</option>'
+        '<option value="demon-mark">Demon Mark (Epic · 8.0%)</option>'
+        '<option value="water-breathing">Water Breathing (Rare · 20.0%)</option>'
+        "</select></div>"
+        '<div class="filter-field"><label for="pity-gems">Gems to Spend (1 Gem/roll)</label><input id="pity-gems" type="number" min="0" max="50000" step="1" value="190"></div>'
+        '<div class="filter-field"><label for="pity-used">Current Pity Count (0–149)</label><input id="pity-used" type="number" min="0" max="149" step="1" value="0"></div>'
+        '<button type="button" id="pity-share-btn" class="btn btn-secondary">Copy Share URL</button>'
+        "</div>"
+        '<div class="calc-summary">'
+        '<div class="calc-stat"><div class="calc-stat-label">Chance to Pull Target</div><div class="calc-stat-val" id="pity-out-chance">99.8%</div></div>'
+        '<div class="calc-stat"><div class="calc-stat-label">150-Roll Pity Status</div><div class="calc-stat-val" id="pity-out-pity">1x Legendary+ Pity</div></div>'
+        '<div class="calc-stat"><div class="calc-stat-label">Average Raw Cost</div><div class="calc-stat-val" id="pity-out-avg">~54 Gems</div></div>'
+        "</div>"
+        '<p class="filter-status" aria-live="polite" id="pity-out-note">Nine Tails (Legendary) is 1.85% per 1-Gem spin (92.5% share of each 150-roll Legendary+ pity).</p>'
+        "</div>"
         '<nav class="toc-bar" aria-label="On this page">'
+        '<a href="#pity-calc">150-Pity Calculator</a>'
         '<a href="#pvp-battle">PVP Battle Mode</a>'
-        '<a href="#events">Goblin Rush &amp; Christmas</a>'
+        '<a href="#events">Blood Moon, Goblin Rush &amp; Christmas</a>'
         '<a href="#badges">All 5 Official Badges</a>'
         '<a href="#faq">FAQ</a>'
         "</nav>"
         '<section id="pvp-battle" class="sfa-section">'
         "<h2>How the [PVP] Battle Mode Works (Dec 26 Update)</h2>"
-        '<p class="prose-block">Once you advance past early progression, a green <strong>BATTLE UNLOCKED!</strong> notification opens the left-side <strong>Battle</strong> menu. '
-        "Observed gameplay shows <strong>20 fights left</strong> on the battle counter against matched rivals. Your strongest equipped base lineup enters the arena automatically—so always press <strong>Equip Best</strong> before queuing—and you can actively snipe rival units during the brawl. "
-        "Focus-firing the opponent's tankiest Divine or Secret unit while your own top-rarity fighters soak damage turns close matchups into consistent wins.</p>"
+        '<p class="prose-block">Once you advance past early progression, a green <strong>BATTLE UNLOCKED!</strong> notification opens the left-side <strong>Battle</strong> menu showing <strong>20 fights left</strong> against matched rivals. '
+        "Your strongest equipped base lineup enters the arena automatically—always press <strong>Equip Best</strong> before queuing—and you can actively snipe rival units during the match to focus down the opponent's tankiest Divine or Secret fighter.</p>"
         + img_figure(
             f"/assets/{GAME}/frames/pvp-battle-unlocked.webp",
             "Snipe for Anime screen displaying BATTLE UNLOCKED on the left HUD above a base filled with high-tier anime characters",
@@ -882,14 +1055,17 @@ def render_classes_pvp(data: dict, m: dict) -> tuple:
         )
         + "</section>"
         '<section id="events" class="sfa-section">'
-        "<h2>Goblin Rush, Goblin Shop &amp; Christmas Event</h2>"
+        "<h2>Blood Moon, Goblin Rush, Bounty Hunter &amp; Christmas Event</h2>"
         '<div class="sfa-grid-2">'
         '<div class="sfa-mini-card"><h3>Goblin Rush &amp; Goblin Shop</h3>'
-        "<p>When the green <strong>GOBLIN RUSH! They're in EVERY zone! Snipe them for Goblin Coins!</strong> banner appears, pause normal farming and snipe every goblin in sight. "
-        "Bring your Goblin Coins to the blue <strong>GOBLIN SHOP</strong> stand next to the red <strong>SELL</strong> booth in the lobby to trade for <strong>10 Gems</strong>, <strong>2x Training Boosts</strong>, and <strong>2x Cash Boosts</strong>.</p></div>"
-        '<div class="sfa-mini-card"><h3>Christmas Pass, Snowflakes &amp; Presents</h3>'
-        "<p>Earn Snowflakes from playtime and tasks to open Christmas Presents for cash spikes and free <strong>Lucky Snipes</strong>, and never skip the free <strong>Santa Egg</strong> (70% of your best unit's income). "
-        f'Thinking about the 99 R$ Christmas Premium Pass? Compare it against permanent Range passes in our <a href="{BASE}gamepasses-and-upgrades/">Gamepasses Calculator</a>.</p></div>'
+        "<p>When the green <strong>GOBLIN RUSH! They're in EVERY zone! Snipe them for Goblin Coins!</strong> banner appears, snipe every goblin and trade Goblin Coins at the blue <strong>GOBLIN SHOP</strong> booth for <strong>10 Gems</strong> (fueling 150-roll pity) and <strong>2x Training Boosts</strong>.</p></div>"
+        '<div class="sfa-mini-card"><h3>Blood Moon (3x Ruby) &amp; Unknown Spawns</h3>'
+        f'<p>During <strong>Blood Moon</strong>, villains walk the lane and Ruby mutations receive a <strong>3x boost</strong>—pair it with <a href="{BASE}classes/shadow-monarch/">Shadow Monarch</a>, <a href="{BASE}classes/six-eyes/">Six Eyes</a>, or Demon Mark. Also watch for 5-second <strong>Unknown Spawn</strong> alerts (<a href="{BASE}mutations-and-luck/">see Mutation &amp; Luck Guide</a>).</p></div>'
+        '<div class="sfa-mini-card"><h3>Christmas Pass &amp; Free Santa Egg</h3>'
+        "<p>Earn Snowflakes from playtime and tasks for Presents and Lucky Snipes, and always claim the timed free <strong>Santa Egg</strong> (55%–70% of your best unit's cash/sec). "
+        f'Compare the 99 R$ Christmas Premium Pass against permanent passes in our <a href="{BASE}gamepasses-and-upgrades/?cat=event#robux-budget-planner">Gamepasses Calculator</a>.</p></div>'
+        '<div class="sfa-mini-card"><h3>Bounty Hunter Daily Quests</h3>'
+        "<p>Check Bounty Hunter tasks each session (such as capturing 6 Gold+ units for $5.16B+ cash or clearing Marineford targets) to skip slow mid-game dummy walls without spending Robux.</p></div>"
         "</div>"
         + img_figure(
             f"/assets/{GAME}/frames/lobby-sell-goblin-shop.webp",
@@ -902,13 +1078,14 @@ def render_classes_pvp(data: dict, m: dict) -> tuple:
         + "</section>"
         '<section id="badges" class="sfa-section">'
         f'<h2>All {m["badges_count"]} Official Roblox Badges (Live Unlock Data)</h2>'
-        '<p class="prose-block">Official unlock statistics sampled from the Roblox Badges API on December 28, 2026 show how quickly players progress from their first shot to full Index completion.</p>'
+        '<p class="prose-block">Official unlock statistics sampled from the Roblox Badges API on December 30, 2026 show player progression from first shot to full Index completion.</p>'
         '<div class="table-wrap"><table class="sfa-table">'
         "<thead><tr><th>Badge</th><th>Official Goal</th><th>24h Awarded</th><th>Total (Win Rate)</th><th>Recommended Route</th></tr></thead>"
         f"<tbody>{badge_rows}</tbody></table></div>"
         "</section>"
         + render_faq_section(faqs)
         + '<p class="back-top"><a href="#main-content">Back to top ↑</a></p>'
+        + "</article>"
     )
 
     html_out = page_shell(
@@ -925,6 +1102,528 @@ def render_classes_pvp(data: dict, m: dict) -> tuple:
     return html_out, faqs
 
 
+def render_guns_and_zones(data: dict, m: dict) -> tuple:
+    combined = []
+    order = 0
+    gun_icons = {
+        "Common": f"/assets/{GAME}/icons/badge-rookie-sniper.webp",
+        "Uncommon": f"/assets/{GAME}/icons/badge-collector.webp",
+        "Rare": f"/assets/{GAME}/icons/gp-x2-range.webp",
+        "Epic": f"/assets/{GAME}/icons/gp-x3-range.webp",
+        "Legendary": f"/assets/{GAME}/icons/badge-colossal-sniper.webp",
+        "Mythic": f"/assets/{GAME}/icons/badge-lucky-shot.webp",
+        "Limited": f"/assets/{GAME}/icons/gp-premium-pass.webp",
+    }
+    for w in data["weapons"]:
+        order += 1
+        combined.append({
+            "slug": w["id"],
+            "name": w["name"],
+            "cat": "gun",
+            "cat_label": f'Gun ({w["rarity"]})',
+            "stage": w["stage"],
+            "tier": w["tier"],
+            "cost_or_gate": w["price"],
+            "price_sort": w["price_sort"],
+            "dice": w["dice"],
+            "metric": f'{w["dice"]} Dice',
+            "order": order,
+            "icon": gun_icons.get(w["rarity"], f"/assets/{GAME}/icons/badge-rookie-sniper.webp"),
+            "note": w["role"],
+        })
+    for d in data["dummies"]:
+        order += 1
+        combined.append({
+            "slug": d["id"],
+            "name": d["name"],
+            "cat": "dummy",
+            "cat_label": "Training Dummy",
+            "stage": d["stage"],
+            "tier": d["tier"],
+            "cost_or_gate": d["price"],
+            "price_sort": d["price_sort"],
+            "dice": 0,
+            "metric": d["range_label"],
+            "order": order,
+            "icon": f"/assets/{GAME}/icons/gp-x2-range.webp" if d["tier"] == "S" else f"/assets/{GAME}/icons/gp-x4-range.webp",
+            "note": d["note"],
+        })
+    for z in data["zones"]:
+        order += 1
+        combined.append({
+            "slug": "zone-" + z["id"],
+            "name": z["name"] + " (Zone)",
+            "cat": "zone",
+            "cat_label": "Zone Gate",
+            "stage": z["stage"],
+            "tier": z["tier"],
+            "cost_or_gate": z["range_label"],
+            "price_sort": z["range_req"],
+            "dice": 0,
+            "metric": z["range_label"],
+            "order": order,
+            "icon": f"/assets/{GAME}/icons/badge-completionist.webp" if z["id"] == "devil-city" else f"/assets/{GAME}/icons/badge-collector.webp",
+            "note": z["note"],
+        })
+
+    rows = []
+    for item in combined:
+        tier_cls = "pill-gold" if item["tier"] == "S" else ("pill-blue" if item["tier"] == "A" else "pill-ok")
+        rows.append(
+            f'<tr id="gz-{esc(item["slug"])}" data-slug="{esc(item["slug"])}" data-cat="{esc(item["cat"])}" '
+            f'data-stage="{esc(item["stage"])}" data-tier="{esc(item["tier"])}" data-price="{item["price_sort"]}" '
+            f'data-dice="{item["dice"]}" data-order="{item["order"]}" data-name="{esc(item["name"])}">'
+            f'<td><div class="entity-cell">{icon_slot(item["icon"])}<strong>{esc(item["name"])}</strong></div></td>'
+            f'<td>{esc(item["cat_label"])}</td>'
+            f'<td><span class="pill {tier_cls}">{esc(item["tier"])}-Tier</span></td>'
+            f'<td><strong>{esc(item["cost_or_gate"])}</strong></td>'
+            f'<td>{esc(item["metric"])}</td>'
+            f'<td>{esc(item["note"])}</td>'
+            "</tr>"
+        )
+
+    faqs = [
+        (
+            "What is the best F2P gun in Snipe for Anime?",
+            "Hushwind ($750Qi, Mythic, 8 dice) is the strongest cash-purchased weapon in the Gun Shop. Along the way, the highest-value milestones are Ronin Revolver ($3K), Mame's Musket ($15M), Hiraishun Kunai ($680M), Dominion ($240B), Bakugu's Grenadier ($1.7T, 6 dice), and Frierin's Staff ($71T).",
+        ),
+        (
+            "Should I buy Mecha and Magma Dummies before late-game guns?",
+            "Yes. Mecha Robot Dummy ($3.1B, +220K Range/hit + extra display stand) is cheaper and higher priority than Yoka's Longshot ($4.5B), and Magma Dummy ($43B, +800K/hit, 3.6x faster than Mecha) beats buying Jakkal 13mm ($200B) or Dominion ($240B) first.",
+        ),
+        (
+            "Is the 439 Robux Astra Seraph weapon worth buying?",
+            "Usually no for mid-budget players. Although Astra Seraph rolls 9 dice (one more than Hushwind), spending 405 R$ on five permanent GamePasses (x2 Range, Class Auto Roll, x3 Range, Extra Class Slot, and x2 Cash) accelerates your entire account far more.",
+        ),
+        (
+            "How much does Base Slot 11 and Slot 12 cost?",
+            "Upgrading from 10 to 11 base display slots costs $10B (strong buy around Mecha/Magma), while Slot 11 to 12 jumps to $1.5T—wait until after unlocking Storm Dummy ($650B).",
+        ),
+    ]
+
+    param_links = [
+        {"label": "Filter Guns Only (20 Weapons) →", "href": f"{BASE}guns-and-zones/?cat=gun#gz-table"},
+        {"label": "Filter Dummies Only (12 Tiers) →", "href": f"{BASE}guns-and-zones/?cat=dummy#gz-table"},
+        {"label": "Filter Zone Range Gates (6 Zones) →", "href": f"{BASE}guns-and-zones/?cat=zone#gz-table"},
+        {"label": "Compare Astra Seraph vs GamePasses →", "href": f"{BASE}gamepasses-and-upgrades/?preset=endgame#robux-budget-planner"},
+    ]
+
+    main_html = (
+        "<article>"
+        '<header class="article-head"><div class="page-head">'
+        "<h1>Snipe for Anime Guns, Dummies &amp; Zones Guide</h1>"
+        f'<p class="page-meta"><span>Megabonk.org</span><span>Updated {esc(m["updated_en"])}</span><span>{m["weapons_count"]} Weapons · {m["dummies_count"]} Dummies · {m["zones_count"]} Zone Gates</span></p>'
+        '<p class="page-lead">Search every Gun Shop weapon (Ronin Revolver $3K to Hushwind $750Qi &amp; 439 R$ Astra Seraph), all 12 training dummy tiers (Straw to Celestial $177T), and exact Range gates to Devil City (25.2B).</p>'
+        "</div></header>"
+        '<div id="gz-table" class="sfa-answer-box" data-sfa-filter-table>'
+        "<h2>Complete Guns, Dummies &amp; Zones Database</h2>"
+        "<p>Community-reported weapon prices, dice counts, dummy Range ticks, and zone milestones. Use the filters or sort by Price / Dice Count to plan your next purchase without stalling on zone gates.</p>"
+        f"{render_param_strip(param_links)}"
+        '<div class="filter-bar">'
+        '<div class="filter-field"><label for="gz-search">Search</label><input id="gz-search" type="search" placeholder="Magma, Devil City, Bakugu, Hushwind..." data-filter-search></div>'
+        '<div class="filter-field"><label for="gz-cat">Category</label><select id="gz-cat" data-filter-cat>'
+        f'<option value="all">All ({len(combined)})</option><option value="gun">Guns ({m["weapons_count"]})</option><option value="dummy">Training Dummies ({m["dummies_count"]})</option><option value="zone">Zone Gates ({m["zones_count"]})</option></select></div>'
+        '<div class="filter-field"><label for="gz-stage">Stage</label><select id="gz-stage" data-filter-stage>'
+        '<option value="all">All stages</option><option value="Early">Early</option><option value="Early-Mid">Early-Mid</option><option value="Mid">Mid</option><option value="Mid-Late">Mid-Late</option><option value="Late">Late</option><option value="Endgame">Endgame</option></select></div>'
+        '<div class="filter-field"><label for="gz-sort">Sort by</label><select id="gz-sort" data-filter-sort>'
+        '<option value="default">Default order</option><option value="price-asc">Price / Range (Low to High)</option><option value="price-desc">Price / Range (High to Low)</option><option value="dice-desc">Dice Count (High to Low)</option><option value="name-asc">Name (A–Z)</option></select></div>'
+        '<div class="filter-field"><label>&nbsp;</label><button type="button" class="btn btn-ghost" data-filter-reset>Reset Filters</button></div>'
+        "</div>"
+        f'<p class="filter-status" aria-live="polite" data-filter-status>Showing {len(combined)} of {len(combined)} entries</p>'
+        '<div class="table-wrap"><table class="sfa-table">'
+        "<thead><tr><th>Entry</th><th>Type</th><th>Priority</th><th>Cost / Gate</th><th>Dice / Range Tick</th><th>Upgrade Strategy</th></tr></thead>"
+        f'<tbody>{"".join(rows)}<tr data-empty-row hidden><td colspan="6">No matching entries. Click Reset Filters to view all rows.</td></tr></tbody>'
+        "</table></div>"
+        "</div>"
+        '<div id="range-planner" class="calc-box">'
+        "<h2>Interactive Range &amp; Dummy Training Planner</h2>"
+        "<p>Estimate your effective Range per hit and total dummy hits to unlock Greed Island (98.3M) or Devil City (25.2B). Observed ticks: Mecha (+220K/hit) and Magma (+800K/hit, 3.6x faster).</p>"
+        '<div class="calc-controls">'
+        '<div class="filter-field"><label for="rp-zone">Target Zone</label><select id="rp-zone">'
+        '<option value="shibuya">Shibuya (500 Range)</option>'
+        '<option value="marineford">Marineford (15K Range)</option>'
+        '<option value="hidden-leaf">Hidden Leaf (96K Range)</option>'
+        '<option value="infinity-castle">Infinity Castle (384K Range)</option>'
+        '<option value="greed-island">Greed Island (98.3M Range)</option>'
+        '<option value="devil-city" selected>Devil City (25.2B Range)</option>'
+        "</select></div>"
+        '<div class="filter-field"><label for="rp-dummy">Training Dummy</label><select id="rp-dummy">'
+        '<option value="stone">Stone Dummy ($20K · ~600/hit est.)</option>'
+        '<option value="mecha">Mecha Robot Dummy ($3.1B · +220K/hit)</option>'
+        '<option value="magma" selected>Magma Dummy ($43B · +800K/hit)</option>'
+        "</select></div>"
+        '<div class="filter-field"><label for="rp-class">Equipped Class Buff</label><select id="rp-class">'
+        '<option value="none">No Range Class (0%)</option>'
+        '<option value="hawk-eye">Hawk Eye (+5% Range)</option>'
+        '<option value="nine-tails" selected>Nine Tails (+10% Range)</option>'
+        '<option value="six-eyes">Six Eyes (+10% Range)</option>'
+        '<option value="shadow-monarch">Shadow Monarch (+15% Range)</option>'
+        "</select></div>"
+        '<div class="filter-field"><label for="rp-boost">Training Multiplier</label><select id="rp-boost">'
+        '<option value="1">1x (No Boost)</option>'
+        '<option value="2" selected>2x (Code / Goblin / x2 Pass)</option>'
+        '<option value="3">3x (x3 Range Pass)</option>'
+        '<option value="4">4x (x4 Range Pass)</option>'
+        '<option value="6">6x (x3 Pass + 2x Code Boost)</option>'
+        "</select></div>"
+        '<button type="button" id="rp-share-btn" class="btn btn-secondary">Copy Share URL</button>'
+        "</div>"
+        '<div class="calc-summary">'
+        '<div class="calc-stat"><div class="calc-stat-label">Effective Range / Hit</div><div class="calc-stat-val" id="rp-out-tick">+1.76M / hit</div></div>'
+        '<div class="calc-stat"><div class="calc-stat-label">Estimated Hits to Gate</div><div class="calc-stat-val" id="rp-out-hits">14,319 hits</div></div>'
+        '<div class="calc-stat"><div class="calc-stat-label">Next Upgrade Verdict</div><div class="calc-stat-val" id="rp-out-advice">Reachable in active 20–30 min bursts</div></div>'
+        "</div>"
+        '<p class="filter-status" aria-live="polite" id="rp-out-note">Uses observed Magma Dummy ($43B) base (+800K/hit) x 2x boost x Nine Tails (+10% Range) toward Devil City (25.2B Range).</p>'
+        "</div>"
+        '<nav class="toc-bar" aria-label="On this page">'
+        '<a href="#range-planner">Range Planner</a>'
+        '<a href="#buy-order">Dummy Gates vs. Guns Order</a>'
+        '<a href="#slot-prices">Base Slot Traps ($10B vs $1.5T)</a>'
+        '<a href="#faq">FAQ</a>'
+        "</nav>"
+        '<section id="buy-order" class="sfa-section">'
+        "<h2>Dummy Gates vs. Gun Shop Buy Order</h2>"
+        '<div class="sfa-grid-2">'
+        '<div class="sfa-mini-card"><h3>3 Guns You Should Delay</h3>'
+        "<p>Do not buy <strong>Yoka's Longshot ($4.5B)</strong> before unlocking the <strong>$3.1B Mecha Gate</strong> (+220K/hit and a bonus Mycelium Display Stand). "
+        "Likewise, skip <strong>Sazuke's Windmill ($30B)</strong> and <strong>Jakkal 13mm ($200B)</strong> until you own the <strong>$43B Magma Dummy</strong> (+800K/hit)—then leapfrog straight to <strong>Dominion ($240B)</strong> or <strong>Bakugu's Grenadier ($1.7T, 6 dice)</strong>.</p></div>"
+        '<div class="sfa-mini-card"><h3>Why Magma Dummy Is the Biggest Mid-Late Spike</h3>'
+        "<p>Magma Dummy jumps from +220K to <strong>+800K Range per hit</strong> (+1.6M with a free 2x Training Boost)—a <strong>3.6x jump</strong> in training speed, and occasional in-game sales drop its price from $43B to ~$35.7B. "
+        f'Combine it with <a href="{BASE}classes/nine-tails/">Nine Tails (+10%)</a> or <a href="{BASE}classes/shadow-monarch/">Shadow Monarch (+15%)</a> to sprint toward Devil City (25.2B).</p></div>'
+        "</div>"
+        '<div class="sfa-media-grid">'
+        + img_figure(
+            f"/assets/{GAME}/frames/stone-dummy-upgrade.webp",
+            "Training dummy upgrade pad ($100K) and active Range gauge inside a Snipe for Anime base",
+            eager=True,
+        )
+        + img_figure(
+            f"/assets/{GAME}/frames/far-zone-sniping.webp",
+            "Player aiming an upgraded late-game rifle downrange toward outer zones in Snipe for Anime",
+        )
+        + "</div>"
+        "</section>"
+        '<section id="slot-prices" class="sfa-section">'
+        "<h2>Base Slot Upgrade Thresholds ($150 to $1.5T)</h2>"
+        '<p class="prose-block">Base capacity expands on the same plot pads as your zone gates. Early slots (<strong>6 → 7 at $150</strong>, <strong>8 → 9 at $600K</strong>, and <strong>10 → 11 at $10B</strong>) pay back rapidly when filled with Equip Best. '
+        "However, <strong>Slot 11 → 12 jumps to $1.5T</strong>—more than double the cost of the <strong>$650B Storm Dummy</strong>. Always unlock Storm first, then buy Slot 12 once your late-game catches earn hundreds of millions per second.</p>"
+        "</section>"
+        + render_faq_section(faqs)
+        + '<p class="back-top"><a href="#main-content">Back to top ↑</a></p>'
+        + "</article>"
+    )
+
+    html_out = page_shell(
+        title="Snipe for Anime Guns, Dummies & Zones: Prices & Range",
+        desc=f"Complete Snipe for Anime weapon & zone database: all {m['weapons_count']} Gun Shop rifles with prices and dice, {m['dummies_count']} dummy tiers to $177T, Devil City 25.2B Range planner.",
+        canonical=f"{SITE}{BASE}guns-and-zones/",
+        body_classes=f"{GAME}-guide",
+        data_format="database",
+        main_html=main_html,
+        og_image=f"/assets/{GAME}/frames/stone-dummy-upgrade.webp",
+        include_ads=True,
+        include_tools=True,
+    )
+    return html_out, faqs
+
+
+def render_mutations_and_luck(data: dict, m: dict) -> tuple:
+    entries = data["mutation_entries"]
+    rows = []
+    for idx, it in enumerate(entries, start=1):
+        tier_cls = "pill-gold" if it["tier"] == "S" else ("pill-blue" if it["tier"] == "A" else "pill-ok")
+        cat_label = {
+            "event": "Live / Weather Event",
+            "mutation": "Mutation",
+            "size": "Size Tier",
+            "rarity": "Rarity / Dice",
+        }.get(it["cat"], it["cat"].title())
+        rows.append(
+            f'<tr id="ml-{esc(it["id"])}" data-slug="{esc(it["id"])}" data-cat="{esc(it["cat"])}" '
+            f'data-tier="{esc(it["tier"])}" data-order="{idx}" data-name="{esc(it["name"])}">'
+            f'<td><div class="entity-cell">{icon_slot(it["icon"])}<strong>{esc(it["name"])}</strong></div></td>'
+            f'<td>{esc(cat_label)}</td>'
+            f'<td><span class="pill {tier_cls}">{esc(it["tier"])}-Tier</span></td>'
+            f'<td><strong>{esc(it["odds_or_mult"])}</strong></td>'
+            f'<td>{esc(it["effect"])}</td>'
+            f'<td>{esc(it["best_for"])}</td>'
+            "</tr>"
+        )
+
+    faqs = [
+        (
+            "How does Dice Luck work when catching anime characters?",
+            "Every time you shoot a character inside your MAX RANGE box, your equipped rifle rolls 2 to 9 dice whose values multiply together (for example, 10 x 8 x 8 x 8 = 5,120x, with observed peaks reaching 9,216x). Higher multipliers lift your odds of landing Rare/Mythic/Divine tiers, Colossal sizes, and Rainbow or Ruby mutations.",
+        ),
+        (
+            "What happens during the Blood Moon event in Snipe for Anime?",
+            "Blood Moon spawns villain characters down the sniping lane and boosts Ruby mutation odds by 3x. Stacking Demon Mark (+10% Mutation Luck), Six Eyes (+10%), or Shadow Monarch (+20%) with Lucky Snipe during Blood Moon creates the highest cash/sec spikes in the game.",
+        ),
+        (
+            "How do you unlock the Lucky Shot (1 in 50,000) and Colossal Sniper badges?",
+            "For Colossal Sniper (26.3% win rate), pair Nine Tails (+15% Size Luck) or Shadow Monarch (+20%) with a 6+ dice rifle and Lucky Snipe. For Lucky Shot (9.0% win rate), chase Unknown Spawns (1 in 100,000 base rarity after a 5-second warning) or stack Blood Moon 3x Ruby with high-tier size rolls.",
+        ),
+    ]
+
+    param_links = [
+        {"label": "Nine Tails (+15% Size) Build →", "href": f"{BASE}classes/nine-tails/"},
+        {"label": "Shadow Monarch (+20% Both) Build →", "href": f"{BASE}classes/shadow-monarch/"},
+        {"label": "Filter High-Dice Rifles (6–9 Dice) →", "href": f"{BASE}guns-and-zones/?cat=gun&sort=dice-desc#gz-table"},
+        {"label": "Calculate Class Pity Odds →", "href": f"{BASE}classes-and-pvp/?target=shadow-monarch&gems=190#pity-calc"},
+    ]
+
+    main_html = (
+        "<article>"
+        '<header class="article-head"><div class="page-head">'
+        "<h1>Snipe for Anime Mutations, Sizes &amp; Dice Luck Guide</h1>"
+        f'<p class="page-meta"><span>Megabonk.org</span><span>Updated {esc(m["updated_en"])}</span><span>9 Rarities · 6 Sizes · 4 Mutations · Blood Moon 3x Ruby</span></p>'
+        '<p class="page-lead">How Dice Luck (up to 9,216x), Blood Moon (3x Ruby), Unknown Spawns (Kira 1 in 100,000), and Class passives combine to turn $82/s catches into $192M/s base anchors—and unlock Colossal Sniper &amp; Lucky Shot.</p>'
+        "</div></header>"
+        '<div id="ml-table" class="sfa-answer-box" data-sfa-filter-table>'
+        "<h2>Rarities, Sizes, Mutations &amp; Special Events Lookup</h2>"
+        "<p>Filter by mechanic type or priority tier to plan your next badge hunt or cash spike.</p>"
+        f"{render_param_strip(param_links)}"
+        '<div class="filter-bar">'
+        '<div class="filter-field"><label for="ml-search">Search</label><input id="ml-search" type="search" placeholder="Blood Moon, Ruby, Colossal, Kira, Dice..." data-filter-search></div>'
+        '<div class="filter-field"><label for="ml-cat">Category</label><select id="ml-cat" data-filter-cat>'
+        '<option value="all">All categories</option><option value="event">Events (Blood Moon / Unknown)</option><option value="mutation">Mutations (Silver–Ruby)</option><option value="size">Size Tiers</option><option value="rarity">Rarities &amp; Dice</option></select></div>'
+        '<div class="filter-field"><label for="ml-tier">Impact Tier</label><select id="ml-tier" data-filter-tier>'
+        '<option value="all">All tiers</option><option value="S">S-Tier</option><option value="A">A-Tier</option><option value="B">B-Tier</option></select></div>'
+        '<div class="filter-field"><label for="ml-sort">Sort by</label><select id="ml-sort" data-filter-sort>'
+        '<option value="default">Default priority</option><option value="name-asc">Name (A–Z)</option></select></div>'
+        '<div class="filter-field"><label>&nbsp;</label><button type="button" class="btn btn-ghost" data-filter-reset>Reset Filters</button></div>'
+        "</div>"
+        f'<p class="filter-status" aria-live="polite" data-filter-status>Showing {len(entries)} of {len(entries)} entries</p>'
+        '<div class="table-wrap"><table class="sfa-table">'
+        "<thead><tr><th>Mechanic / Tier</th><th>Category</th><th>Impact</th><th>Multiplier / Odds</th><th>Observed Effect</th><th>Best Setup</th></tr></thead>"
+        f'<tbody>{"".join(rows)}<tr data-empty-row hidden><td colspan="6">No matching entries. Click Reset Filters to view all rows.</td></tr></tbody>'
+        "</table></div>"
+        "</div>"
+        '<div id="luck-calc" class="calc-box">'
+        "<h2>Dice Luck &amp; Mutation Synergy Planner</h2>"
+        "<p>Pick your rifle dice tier, Class luck passive, and active event window to see your stacked bonuses and recommended badge target.</p>"
+        '<div class="calc-controls">'
+        '<div class="filter-field"><label for="lc-dice">Weapon Dice Tier</label><select id="lc-dice">'
+        '<option value="2">2 Dice (Ronin Revolver)</option>'
+        '<option value="3">3 Dice (Mame\'s Musket)</option>'
+        '<option value="6" selected>6 Dice (Bakugu\'s Grenadier / Gundum)</option>'
+        '<option value="7">7 Dice (Frierin\'s Staff / Harkonnan)</option>'
+        '<option value="8">8 Dice (Penance Cross / Hushwind)</option>'
+        '<option value="9">9 Dice (Astra Seraph · 439 R$)</option>'
+        "</select></div>"
+        '<div class="filter-field"><label for="lc-class">Class Luck Passive</label><select id="lc-class">'
+        '<option value="none">No Luck Class (0%)</option>'
+        '<option value="demon-mark">Demon Mark (+10% Mutation)</option>'
+        '<option value="nine-tails">Nine Tails (+15% Size)</option>'
+        '<option value="six-eyes">Six Eyes (+10% Mutation)</option>'
+        '<option value="shadow-monarch" selected>Shadow Monarch (+20% Mutation &amp; +20% Size)</option>'
+        "</select></div>"
+        '<div class="filter-field"><label for="lc-event">Event / Toggle Window</label><select id="lc-event">'
+        '<option value="normal">Standard Lane Farming</option>'
+        '<option value="blood-moon" selected>Blood Moon (3x Ruby)</option>'
+        '<option value="lucky-snipe">Lucky Snipe Toggle ON</option>'
+        '<option value="unknown-spawn">Unknown Spawn (5s Alert)</option>'
+        "</select></div>"
+        '<button type="button" id="lc-share-btn" class="btn btn-secondary">Copy Share URL</button>'
+        "</div>"
+        '<div class="calc-summary">'
+        '<div class="calc-stat"><div class="calc-stat-label">Mutation Stack</div><div class="calc-stat-val" id="lc-out-mut">+20% (3x Ruby)</div></div>'
+        '<div class="calc-stat"><div class="calc-stat-label">Size Luck Stack</div><div class="calc-stat-val" id="lc-out-size">+20% Size</div></div>'
+        '<div class="calc-stat"><div class="calc-stat-label">Optimal Goal</div><div class="calc-stat-val" id="lc-out-target">Colossal Ruby / Completionist</div></div>'
+        "</div>"
+        '<p class="filter-status" aria-live="polite" id="lc-out-note">6-dice weapon + Shadow Monarch (Secret) during Blood Moon Event. Stack Mutation Luck + Lucky Snipe on villains and Secret/Divine lanes.</p>'
+        "</div>"
+        '<nav class="toc-bar" aria-label="On this page">'
+        '<a href="#luck-calc">Synergy Planner</a>'
+        '<a href="#income-jumps">Real Income Multiplier Examples</a>'
+        '<a href="#blood-moon-unknown">Blood Moon &amp; Unknown Spawns</a>'
+        '<a href="#faq">FAQ</a>'
+        "</nav>"
+        '<section id="income-jumps" class="sfa-section">'
+        "<h2>Why Size &amp; Mutations Dwarf Base Rarity (Observed Income Jumps)</h2>"
+        '<p class="prose-block">A mutated or oversized unit in your current zone frequently replaces an entire base of normal catches—and immediately scales your free Santa Egg (55%–70% of your single strongest unit):</p>'
+        '<div class="table-wrap"><table class="sfa-table">'
+        "<thead><tr><th>Observed Character Example</th><th>Size &amp; Mutation</th><th>Observed Cash/sec</th><th>Takeaway</th></tr></thead>"
+        "<tbody>"
+        "<tr><td><strong>Silver Friezo</strong></td><td>Normal · Silver</td><td>+$7.5/s</td><td>Opening lane mutation baseline.</td></tr>"
+        "<tr><td><strong>Normal Rare Mahorago</strong></td><td>Normal · None</td><td>+$82/s</td><td>Unmutated Rare income baseline.</td></tr>"
+        "<tr><td><strong>Huge Rainbow Mahorago</strong></td><td>Huge · Rainbow (~1 in 70,584)</td><td><strong>+$4.1K/s</strong></td><td>50x jump over the same base unit; triggers Lucky Shot (1 in 50,000).</td></tr>"
+        "<tr><td><strong>Normal Legendary Blast</strong></td><td>Normal · None</td><td>+$732K/s</td><td>Solid mid-game Legendary anchor.</td></tr>"
+        "<tr><td><strong>Large Ruby Kira</strong></td><td>Large · Ruby (~1 in 1,965,339)</td><td><strong>+$192M/s</strong></td><td>262x jump over a normal Legendary; transforms late-game cash speed.</td></tr>"
+        "</tbody></table></div>"
+        '<div class="sfa-media-grid">'
+        + img_figure(
+            f"/assets/{GAME}/frames/base-pen-itachi.webp",
+            "Snipe for Anime base pen filled with captured high-income characters generating passive cash per second",
+            eager=True,
+        )
+        + img_figure(
+            f"/assets/{GAME}/frames/hud-aim-start.webp",
+            "Snipe for Anime HUD showing the top-right LUCKY SNIPE toggle for boosting rare size and mutation catches",
+        )
+        + "</div>"
+        "</section>"
+        '<section id="blood-moon-unknown" class="sfa-section">'
+        "<h2>Blood Moon &amp; Unknown Spawn Farming Rules</h2>"
+        '<div class="sfa-grid-2">'
+        '<div class="sfa-mini-card"><h3>Blood Moon Routine</h3>'
+        f'<p>Whenever Blood Moon activates, villains appear in the lane and <strong>Ruby mutations get a 3x multiplier</strong>. Swap to <a href="{BASE}classes/shadow-monarch/">Shadow Monarch</a> (+20% Mutation), <a href="{BASE}classes/six-eyes/">Six Eyes</a> (+10%), or Demon Mark (+10%) and toggle <strong>Lucky Snipe ON</strong> for outer-zone spawns.</p></div>'
+        '<div class="sfa-mini-card"><h3>5-Second Unknown Spawn Alerts</h3>'
+        "<p>Ultra-rare characters such as <strong>Kira</strong> (1 in 100,000 base chance) can spawn in any zone after a ~5-second warning banner. Drop dummy training immediately and run to the shooting alley so you do not miss a single shot.</p></div>"
+        "</div>"
+        "</section>"
+        + render_faq_section(faqs)
+        + '<p class="back-top"><a href="#main-content">Back to top ↑</a></p>'
+        + "</article>"
+    )
+
+    html_out = page_shell(
+        title="Snipe for Anime Mutations, Sizes & Dice Luck Guide",
+        desc="Master Snipe for Anime mutations (Silver, Gold, Rainbow, Ruby), 6 size tiers to Colossal, Dice Luck up to 9,216x, Blood Moon 3x Ruby, and Unknown Spawn alerts.",
+        canonical=f"{SITE}{BASE}mutations-and-luck/",
+        body_classes=f"{GAME}-guide",
+        data_format="database",
+        main_html=main_html,
+        og_image=f"/assets/{GAME}/frames/base-pen-itachi.webp",
+        include_ads=True,
+        include_tools=True,
+    )
+    return html_out, faqs
+
+
+def render_class_build(cb: dict, data: dict, m: dict) -> tuple:
+    loadout_cards = []
+    for slot in cb["loadout"]:
+        loadout_cards.append(
+            '<div class="loadout-slot">'
+            f'{icon_slot(slot["icon"])}'
+            '<div>'
+            f'<span class="loadout-slot-k">{esc(slot["slot"])}</span>'
+            f'<span class="loadout-slot-v">{esc(slot["name"])}</span>'
+            f'<span class="loadout-slot-n">{esc(slot["note"])}</span>'
+            "</div></div>"
+        )
+
+    core_cards = []
+    for item in cb["core_components"]:
+        core_cards.append(
+            '<div class="sfa-mini-card">'
+            f'<div class="sfa-entry-head">{icon_slot(item["icon"])}<h3>{esc(item["name"])}</h3></div>'
+            f'<p>{esc(item["text"])}</p>'
+            "</div>"
+        )
+
+    upg_rows = "".join(
+        f'<tr><td><strong>{esc(u["step"])}</strong></td><td><strong>{esc(u["target"])}</strong></td><td>{esc(u["detail"])}</td></tr>'
+        for u in cb["upgrade_order"]
+    )
+
+    stage_cards = []
+    for st in cb["stages"]:
+        lis = "".join(f"<li>{esc(a)}</li>" for a in st["actions"])
+        stage_cards.append(f'<div class="sfa-mini-card"><h3>{esc(st["stage"])}</h3><ul>{lis}</ul></div>')
+
+    alt_rows = "".join(
+        f'<tr><td><strong>{esc(a["missing"])}</strong></td><td><strong>{esc(a["swap"])}</strong></td><td>{esc(a["tradeoff"])}</td></tr>'
+        for a in cb["alternatives"]
+    )
+
+    mistake_lis = "".join(f"<li>{esc(x)}</li>" for x in cb["mistakes"])
+
+    other_builds = []
+    for ob in data["class_builds"]:
+        if ob["id"] != cb["id"]:
+            other_builds.append(
+                f'<div class="sfa-mini-card"><h3><a href="{BASE}{esc(ob["slug"])}/">{esc(ob["class_name"])} Build ({esc(ob["rarity"])} · {ob["chance_pct"]:g}%)</a></h3>'
+                f'<p>{esc(ob["headline_stat"])}</p></div>'
+            )
+
+    short_title = {
+        "shadow-monarch": "Shadow Monarch Build in Snipe for Anime: Best Setup",
+        "six-eyes": "Six Eyes Build in Snipe for Anime: Best Slot 2 Pair",
+        "nine-tails": "Nine Tails Build in Snipe for Anime: Colossal Route",
+    }[cb["id"]]
+    short_desc = {
+        "shadow-monarch": "Complete Shadow Monarch Secret class (0.05%) build in Snipe for Anime: all-5-stat loadout, 150-roll pity math, Blood Moon & Devil City setup, and alternatives.",
+        "six-eyes": "Complete Six Eyes Mythic class (0.1%) build in Snipe for Anime: +20% Cash & Blood Moon loadout, why Nine Tails Slot 2 covers Size Luck, and upgrade order.",
+        "nine-tails": "Complete Nine Tails Legendary class (1.85%) build in Snipe for Anime: 150-roll free code pity route, Devil City 25.2B Range push, and Colossal Sniper setup.",
+    }[cb["id"]]
+
+    main_html = (
+        "<article>"
+        '<header class="article-head"><div class="page-head">'
+        f'<h1>{esc(cb["title"])}</h1>'
+        f'<p class="page-meta"><span>Megabonk.org</span><span>Updated {esc(m["updated_en"])}</span><span>{esc(cb["rarity"])} Class · {cb["chance_pct"]:g}% ({esc(cb["odds_label"])})</span></p>'
+        f'<p class="page-lead">{esc(cb["summary"])}</p>'
+        "</div></header>"
+        '<div class="loadout">'
+        '<div class="loadout-head">'
+        f'{icon_slot(cb["hero_icon"], large=True)}'
+        f'<div><div class="loadout-title">{esc(cb["class_name"])} Optimal Loadout</div>'
+        f'<p class="loadout-statline">{esc(cb["headline_stat"])}</p></div>'
+        "</div>"
+        f'<div class="loadout-grid">{"".join(loadout_cards)}</div>'
+        f'{render_param_strip(cb["tool_links"])}'
+        "</div>"
+        '<nav class="toc-bar" aria-label="On this page">'
+        '<a href="#core-setup">Core Setup</a>'
+        '<a href="#upgrade-order">Roll &amp; Upgrade Order</a>'
+        '<a href="#stage-gameplay">Stage Progression</a>'
+        '<a href="#alternatives">Alternatives</a>'
+        '<a href="#mistakes">Common Mistakes</a>'
+        '<a href="#faq">FAQ</a>'
+        "</nav>"
+        '<section id="core-setup" class="sfa-section">'
+        f'<h2>Core {esc(cb["class_name"])} Setup &amp; Synergies</h2>'
+        f'<div class="sfa-grid-2">{"".join(core_cards)}</div>'
+        '<div class="sfa-media-grid">'
+        + img_figure(cb["primary_frame"], cb["primary_frame_alt"], eager=True)
+        + img_figure(cb["secondary_frame"], cb["secondary_frame_alt"])
+        + "</div>"
+        "</section>"
+        '<section id="upgrade-order" class="sfa-section">'
+        "<h2>Roll, Dummy &amp; Weapon Priority Order</h2>"
+        '<div class="table-wrap"><table class="sfa-table">'
+        "<thead><tr><th>Priority Step</th><th>Target Milestone</th><th>Execution Detail</th></tr></thead>"
+        f"<tbody>{upg_rows}</tbody></table></div>"
+        "</section>"
+        '<section id="stage-gameplay" class="sfa-section">'
+        "<h2>Stage-by-Stage Progression Plan</h2>"
+        f'<div class="sfa-grid-3">{"".join(stage_cards)}</div>'
+        "</section>"
+        '<section id="alternatives" class="sfa-section">'
+        "<h2>Alternatives &amp; Swaps If You Are Missing Pieces</h2>"
+        '<div class="table-wrap"><table class="sfa-table">'
+        "<thead><tr><th>If You Lack</th><th>Use Instead</th><th>Trade-Off</th></tr></thead>"
+        f"<tbody>{alt_rows}</tbody></table></div>"
+        "</section>"
+        '<section id="mistakes" class="sfa-section">'
+        f'<h2>Common {esc(cb["class_name"])} Mistakes to Avoid</h2>'
+        f'<ul class="prose-block">{mistake_lis}</ul>'
+        "</section>"
+        '<section id="other-builds" class="sfa-section">'
+        "<h2>Compare Other S-Tier Class Builds</h2>"
+        f'<div class="sfa-grid-2">{"".join(other_builds)}</div>'
+        "</section>"
+        + render_faq_section(cb["faqs"])
+        + '<p class="back-top"><a href="#main-content">Back to top ↑</a></p>'
+        + "</article>"
+    )
+
+    html_out = page_shell(
+        title=short_title,
+        desc=short_desc,
+        canonical=f'{SITE}{BASE}{cb["slug"]}/',
+        body_classes=f"{GAME}-guide",
+        data_format="build",
+        main_html=main_html,
+        og_image=cb["primary_frame"],
+        include_ads=True,
+        include_tools=False,
+    )
+    return html_out, cb["faqs"]
+
+
 def render_gamepasses(data: dict, m: dict) -> tuple:
     gps = data["gamepasses"]
     rows = []
@@ -933,7 +1632,7 @@ def render_gamepasses(data: dict, m: dict) -> tuple:
         rows.append(
             f'<tr id="gp-{esc(g["id"])}" data-slug="{esc(g["id"])}" data-cat="{esc(g["category"])}" '
             f'data-tier="{esc(g["tier"])}" data-price="{int(g["price"])}" data-order="{idx}" data-name="{esc(g["name"])}">'
-            f'<td><label class="entity-cell"><input type="checkbox" data-gp-price="{int(g["price"])}" data-gp-name="{esc(g["name"])}" data-gp-rank="{int(g["roi_rank"])}">'
+            f'<td><label class="entity-cell"><input type="checkbox" data-gp-id="{esc(g["id"])}" data-gp-price="{int(g["price"])}" data-gp-name="{esc(g["name"])}" data-gp-rank="{int(g["roi_rank"])}">'
             f'{icon_slot(g["icon"])}<strong>{esc(g["name"])}</strong></label></td>'
             f'<td><strong>{int(g["price"])} R$</strong></td>'
             f'<td><span class="pill {tier_cls}">{esc(g["tier"])}-Tier</span></td>'
@@ -942,6 +1641,13 @@ def render_gamepasses(data: dict, m: dict) -> tuple:
             f'<td>{esc(g["f2p_alt"])}</td>'
             "</tr>"
         )
+
+    preset_btns = "".join(
+        f'<button type="button" class="preset-btn" data-gp-preset="{esc(pr["id"])}" '
+        f'data-gp-budget="{int(pr["budget"])}" data-gp-picks="{esc(",".join(pr["picks"]))}" '
+        f'data-gp-note="{esc(pr["note"])}">{esc(pr["label"])}</button>'
+        for pr in data["robux_presets"]
+    )
 
     faqs = [
         (
@@ -953,23 +1659,30 @@ def render_gamepasses(data: dict, m: dict) -> tuple:
             "Under 100 Robux, pick x2 Range (9 R$) + Class Auto Roll (39 R$) = 48 R$, or x2 Range (9 R$) + x3 Range (59 R$) = 68 R$ if you prefer pure dummy speed over class rolling. Both beat buying the seasonal 99 R$ Christmas Premium Pass first.",
         ),
         (
+            "Should I buy Astra Seraph (439 R$) or permanent GamePasses?",
+            "Buy permanent GamePasses first. All five permanent S/A-tier passes (x2 Range, Class Auto Roll, x3 Range, Extra Class Slot, and x2 Cash) total 405 R$—less than Astra Seraph's 439 R$ price while permanently accelerating Range, Class safety, and Cash.",
+        ),
+        (
             "Can you play Snipe for Anime fully free-to-play?",
-            f"Yes. Combine free 2x Range and Cash boosts from the {m['active_codes_count']} active codes, Goblin Rush coins at the Goblin Shop, the free Santa Egg (70% best-unit income copy), and short 20–30 minute dummy upgrade cycles to reach outer zones without spending Robux.",
+            f"Yes. Combine free 2x Range boosts and {m['active_gems_total']} Gems from the {m['active_codes_count']} active codes (guaranteeing 150-roll Class pity), Goblin Rush coins, the free Santa Egg, and cash rifles up to Hushwind ($750Qi).",
         ),
     ]
 
     main_html = (
-        '<div class="page-head">'
+        "<article>"
+        '<header class="article-head"><div class="page-head">'
         "<h1>Snipe for Anime Gamepasses &amp; Upgrades Guide</h1>"
         f'<p class="page-meta"><span>Megabonk.org</span><span>Updated {esc(m["updated_en"])}</span><span>All {m["gamepasses_count"]} Official Passes · {m["gamepasses_total_robux"]} R$ Total</span></p>'
-        '<p class="page-lead">Compare every official YWD Games GamePass by exact Roblox price, progression ROI, and free-to-play alternative—plus plan your exact Robux spend with the in-browser budget calculator.</p>'
-        "</div>"
+        '<p class="page-lead">Compare every official YWD Games GamePass by exact Roblox price, progression ROI, and free-to-play alternative—plus load one-click budget presets or share your custom Robux plan.</p>'
+        "</div></header>"
         '<div id="robux-budget-planner" class="calc-box" data-sfa-filter-table>'
         "<h2>Official GamePass Table &amp; Robux Budget Planner</h2>"
-        "<p>Tick passes directly in the table or enter a whole Robux budget and click <strong>Pick Best Combo</strong> to select the highest-ROI passes within your budget (permanent Range, Class, and Cash passes are prioritized first; the seasonal Christmas Premium Pass is only added last if budget remains).</p>"
+        "<p>Pick a preset bundle, tick passes directly, or enter a whole Robux budget and click <strong>Pick Best Combo</strong>. Shareable URLs preserve your exact budget and checkboxes in memory with zero tracking.</p>"
+        f'<div class="preset-bar" aria-label="Recommended Robux presets">{preset_btns}</div>'
         '<div class="calc-controls">'
         '<div class="filter-field"><label for="gp-budget-input">Your Robux Budget (R$)</label><input id="gp-budget-input" type="number" min="0" max="100000" step="1" value="100"></div>'
         '<button type="button" id="gp-recommend-btn" class="btn btn-primary">Pick Best Combo</button>'
+        '<button type="button" id="gp-share-btn" class="btn btn-secondary">Copy Share URL</button>'
         '<button type="button" id="gp-clear-btn" class="btn btn-ghost">Clear Selection</button>'
         "</div>"
         '<div class="calc-summary">'
@@ -996,22 +1709,32 @@ def render_gamepasses(data: dict, m: dict) -> tuple:
         "</div>"
         '<nav class="toc-bar" aria-label="On this page">'
         '<a href="#budget-tiers">Recommended Robux Bundles</a>'
+        '<a href="#astra-vs-passes">Astra Seraph (439 R$) vs. Passes</a>'
         '<a href="#dummy-vs-guns">Dummy Pads vs. Gun Upgrades</a>'
         '<a href="#faq">FAQ</a>'
         "</nav>"
         '<section id="budget-tiers" class="sfa-section">'
         "<h2>Best Robux Spending Tiers</h2>"
         '<div class="sfa-grid-3">'
-        '<div class="sfa-mini-card"><h3>Starter Budget (9–48 R$)</h3><p>Buy <strong>x2 Range (9 R$)</strong> first—no other pass comes close per Robux. Add <strong>Class Auto Roll (39 R$)</strong> once you hold 50+ Gems from codes and Goblin Shop.</p></div>'
-        '<div class="sfa-mini-card"><h3>Mid Budget (107–206 R$)</h3><p>Stack <strong>x2 Range (9 R$) + Class Auto Roll (39 R$) + x3 Range (59 R$)</strong> for 107 R$, then add <strong>Extra Class Slot (99 R$)</strong> once you pull Demon Mark or Nine Tails.</p></div>'
-        '<div class="sfa-mini-card"><h3>Endgame / Skip Seasonal</h3><p>Add <strong>x2 Cash (199 R$)</strong> when weapon costs pass billions. Only buy <strong>Premium Pass (99 R$)</strong> if you plan to finish the active Christmas weekly Presents challenge before the event ends.</p></div>'
+        '<div class="sfa-mini-card"><h3>Starter Budget (9–48 R$)</h3><p>Buy <strong>x2 Range (9 R$)</strong> first—no other pass comes close per Robux. Add <strong>Class Auto Roll (39 R$)</strong> once you hold 150+ Gems from codes and Goblin Shop.</p></div>'
+        '<div class="sfa-mini-card"><h3>Class Hunter (147 R$)</h3><p>Stack <strong>x2 Range (9 R$) + Class Auto Roll (39 R$) + Extra Class Slot (99 R$)</strong> so you can protect <a href="/snipe-for-anime/classes/nine-tails/">Nine Tails</a> or <a href="/snipe-for-anime/classes/six-eyes/">Six Eyes</a> in Slot 1 while rolling Slot 2.</p></div>'
+        '<div class="sfa-mini-card"><h3>Endgame Core (405 R$)</h3><p>Add <strong>x3 Range (59 R$)</strong> and <strong>x2 Cash (199 R$)</strong> when weapons jump into Quadrillions. Skip the seasonal <strong>Premium Pass (99 R$)</strong> unless finishing the weekly Christmas Presents row.</p></div>'
         "</div>"
         f'<p class="prose-block">Verify every GamePass directly on the <a href="{esc(m["official_url"])}" target="_blank" rel="noopener noreferrer">official YWD Games Roblox Store tab</a> before purchasing.</p>'
         "</section>"
+        '<section id="astra-vs-passes" class="sfa-section">'
+        "<h2>Astra Seraph (439 R$ Limited Gun) vs. Permanent GamePasses</h2>"
+        '<div class="table-wrap"><table class="sfa-table">'
+        "<thead><tr><th>Option</th><th>Robux Cost</th><th>Core Benefit</th><th>Verdict</th></tr></thead>"
+        "<tbody>"
+        "<tr><td><strong>Endgame Core 5-Pass Bundle</strong></td><td><strong>405 R$</strong></td><td>x2 &amp; x3 Range + Auto Roll + Extra Class Slot + x2 Cash</td><td><strong>Best ROI</strong> — permanently boosts Range, Class safety, and Cash across every future update.</td></tr>"
+        "<tr><td><strong>Astra Seraph (Limited Gun)</strong></td><td><strong>439 R$</strong></td><td>9 Luck Dice (vs 8 dice on F2P Hushwind $750Qi)</td><td>Luxury late-game pickup only after owning core permanent passes.</td></tr>"
+        "</tbody></table></div>"
+        "</section>"
         '<section id="dummy-vs-guns" class="sfa-section">'
         "<h2>In-Game Cash Priority: Dummy Pads vs. New Guns</h2>"
-        '<p class="prose-block">With or without GamePasses, your cash should alternate between <strong>Dummy Stands</strong> (which raise Range speed) and <strong>Rifles</strong> (which raise catch luck for Mythic, Secret, Divine, and Ancient targets). '
-        "Avoid hoarding cash for a multi-billion rifle while still training on a low-tier dummy pad: upgrading the dummy pad first cuts zone-unlock time dramatically.</p>"
+        '<p class="prose-block">With or without GamePasses, alternate between <strong>Dummy Stands</strong> and <strong>Rifles</strong>: unlock Mecha ($3.1B) before Yoka\'s Longshot ($4.5B), and unlock Magma ($43B, +800K/hit) before $200B+ weapons. '
+        f'<a href="{BASE}guns-and-zones/">Open the full 20-Gun &amp; 12-Dummy Database →</a></p>'
         + img_figure(
             f"/assets/{GAME}/frames/stone-dummy-upgrade.webp",
             "Stone dummy upgrade pad ($100K) next to an active Range training meter inside a Snipe for Anime base",
@@ -1024,6 +1747,7 @@ def render_gamepasses(data: dict, m: dict) -> tuple:
         + "</section>"
         + render_faq_section(faqs)
         + '<p class="back-top"><a href="#main-content">Back to top ↑</a></p>'
+        + "</article>"
     )
 
     html_out = page_shell(
@@ -1045,18 +1769,18 @@ def render_about(data: dict, m: dict, email: str) -> str:
         '<div class="page-head">'
         "<h1>About This Snipe for Anime Guide</h1>"
         f'<p class="page-meta"><span>Megabonk.org</span><span>Updated {esc(m["updated_en"])}</span></p>'
-        "<p class=\"page-lead\">Independent, unofficial player guide and reference hub for YWD Games' Roblox experience <strong>[PVP] Snipe For Anime</strong>.</p>"
+        '<p class="page-lead">Independent, unofficial player guide and reference hub for YWD Games\' Roblox experience <strong>[PVP] Snipe For Anime</strong>.</p>'
         "</div>"
         '<section class="sfa-card">'
         "<h2>Publisher Independence &amp; Affiliation</h2>"
         "<p>This guide section is published by <strong>Megabonk.org</strong>. We are not affiliated with, endorsed by, or sponsored by YWD Games, Roblox Corporation, or any anime license holder. Official icons, thumbnails, and gameplay captures are used strictly for identification and player reference.</p>"
         "<h2>How Data Is Verified</h2>"
         f'<p>Core experience details (Place ID <code>119411665146303</code>, Universe ID <code>10780419410</code>, live snapshot counts, all {m["badges_count"]} official badges, all {m["gamepasses_count"]} active GamePasses totaling {m["gamepasses_total_robux"]} R$, and Virtual Events schedule) are queried directly from public Roblox APIs. '
-        "In-game mechanics—including Shop-bottom code redemption, dummy pad costs, Santa Egg 70% income copying, Classes drop rates, Goblin Rush rewards, and PVP Battle (showing 20 fights left on unlock)—are cross-checked across multiple recent gameplay recordings and clearly separated from official API metrics.</p>"
+        f'In-game mechanics—including Shop-bottom code redemption, all {m["classes_count"]} Classes with 150-roll pity, {m["weapons_count"]} Gun Shop weapons, {m["dummies_count"]} training dummy tiers, zone Range gates up to Devil City (25.2B), Blood Moon (3x Ruby), Goblin Rush, Santa Egg, and PVP Battle—are cross-checked across gameplay recordings and independent guides and clearly separated from official API metrics.</p>'
         "<h2>Clone &amp; Sister Game Disambiguation</h2>"
-        "<p>This hub covers only YWD Games' <strong>[PVP] Snipe For Anime</strong> (Place <code>119411665146303</code>). We explicitly exclude clone listings such as <em>Scope for Anime!</em> (<code>108022672764813</code>) and separate titles like <em>Snipe For Animals</em> or <em>Snipe For Baddies</em> so codes and mechanics never mix.</p>"
+        "<p>This hub covers only YWD Games' <strong>[PVP] Snipe For Anime</strong> (Place <code>119411665146303</code>). We explicitly exclude clone listings such as <em>Scope for Anime!</em> (<code>108022672764813</code>) and separate titles like <em>Snipe For Animals</em> or <em>Snipe For Baddies</em> so codes, guns, and mechanics never mix.</p>"
         "<h2>Corrections &amp; Contact</h2>"
-        f'<p>Spotted an expired code, a Saturday Admin Abuse update change, or a new Class stat? Reach us on our <a href="{BASE}contact/">Contact page</a> or email <a href="mailto:{esc(email)}">{esc(email)}</a>.</p>'
+        f'<p>Spotted an expired code, a Saturday Admin Abuse update change, or a new Class or Gun price? Reach us on our <a href="{BASE}contact/">Contact page</a> or email <a href="mailto:{esc(email)}">{esc(email)}</a>.</p>'
         "</section>"
     )
     return page_shell(
@@ -1077,7 +1801,7 @@ def render_contact(m: dict, email: str) -> str:
         '<div class="page-head">'
         "<h1>Contact &amp; Corrections for Snipe for Anime Guides</h1>"
         f'<p class="page-meta"><span>Megabonk.org</span><span>Updated {esc(m["updated_en"])}</span></p>'
-        "<p class=\"page-lead\">Report expired codes, new Saturday update changes, Class drop-rate adjustments, or broken links in the Snipe for Anime section.</p>"
+        '<p class="page-lead">Report expired codes, new Saturday update changes, Class or Gun Shop price adjustments, or broken links in the Snipe for Anime section.</p>'
         "</div>"
         '<section class="sfa-card">'
         "<h2>Direct Editorial Email</h2>"
@@ -1085,8 +1809,8 @@ def render_contact(m: dict, email: str) -> str:
         "<h2>Helpful Details to Include</h2>"
         "<ul>"
         "<li><strong>Code reports:</strong> Exact code spelling, reward shown in-game, or whether the Shop menu returned an expired notice.</li>"
-        "<li><strong>Update &amp; PVP changes:</strong> Date of the Saturday update, new zone or Class names, and any changed GamePass prices.</li>"
-        "<li><strong>Page issues:</strong> The Megabonk.org URL where you noticed a typo, broken filter, or outdated number.</li>"
+        "<li><strong>Update &amp; balance changes:</strong> Date of the Saturday update, new zone Range gates, gun/dummy prices, or Class stat shifts.</li>"
+        "<li><strong>Page issues:</strong> The Megabonk.org URL where you noticed a typo, broken calculator preset, or outdated number.</li>"
         "</ul>"
         "<p>Please note that Megabonk.org cannot recover Roblox accounts, refund Robux, or restore in-game items; contact Roblox Support or YWD Games directly for account assistance.</p>"
         "</section>"
@@ -1108,15 +1832,17 @@ def render_404(m: dict) -> str:
     main_html = (
         '<div class="page-head">'
         "<h1>Page Not Found — Snipe for Anime Guide</h1>"
-        "<p class=\"page-lead\">That Snipe for Anime URL does not exist or has moved. Jump directly to one of our live guides below.</p>"
+        '<p class="page-lead">That Snipe for Anime URL does not exist or has moved. Jump directly to one of our live guides below.</p>'
         "</div>"
         '<div class="sfa-card">'
         "<h2>Popular Snipe for Anime Pages</h2>"
         "<ul>"
         f'<li><a href="{BASE}">Snipe for Anime Guide &amp; Wiki Home</a></li>'
-        f'<li><a href="{BASE}codes/">Listed Codes ({m["active_codes_count"]} Active) &amp; Shop Redeem Steps</a></li>'
-        f'<li><a href="{BASE}beginner-guide/">Beginner Guide: Range, Guns &amp; Santa Egg</a></li>'
-        f'<li><a href="{BASE}classes-and-pvp/">Classes, PVP Battle, Goblin Rush &amp; Badges</a></li>'
+        f'<li><a href="{BASE}codes/">Listed Codes ({m["active_codes_count"]} Active · {m["active_gems_total"]} Gems)</a></li>'
+        f'<li><a href="{BASE}guns-and-zones/">Guns ({m["weapons_count"]}), Dummies ({m["dummies_count"]}) &amp; Zones Database</a></li>'
+        f'<li><a href="{BASE}classes-and-pvp/">All {m["classes_count"]} Classes, 150-Pity Calculator &amp; PVP Battle</a></li>'
+        f'<li><a href="{BASE}mutations-and-luck/">Mutations, Sizes, Blood Moon &amp; Dice Luck Guide</a></li>'
+        f'<li><a href="{BASE}classes/shadow-monarch/">Shadow Monarch Build</a> · <a href="{BASE}classes/six-eyes/">Six Eyes Build</a> · <a href="{BASE}classes/nine-tails/">Nine Tails Build</a></li>'
         f'<li><a href="{BASE}gamepasses-and-upgrades/">Official GamePasses &amp; Robux Value Calculator</a></li>'
         "</ul>"
         "</div>"
@@ -1144,7 +1870,12 @@ def render_all(data: dict, codes_data: dict, email: str, as_of: dt.date) -> tupl
     outputs[f"{GAME}/codes/index.html"], faqs[f"{GAME}/codes/index.html"] = render_codes(data, codes_data, m)
     outputs[f"{GAME}/beginner-guide/index.html"], faqs[f"{GAME}/beginner-guide/index.html"] = render_beginner(data, m)
     outputs[f"{GAME}/classes-and-pvp/index.html"], faqs[f"{GAME}/classes-and-pvp/index.html"] = render_classes_pvp(data, m)
+    outputs[f"{GAME}/guns-and-zones/index.html"], faqs[f"{GAME}/guns-and-zones/index.html"] = render_guns_and_zones(data, m)
+    outputs[f"{GAME}/mutations-and-luck/index.html"], faqs[f"{GAME}/mutations-and-luck/index.html"] = render_mutations_and_luck(data, m)
     outputs[f"{GAME}/gamepasses-and-upgrades/index.html"], faqs[f"{GAME}/gamepasses-and-upgrades/index.html"] = render_gamepasses(data, m)
+    for cb in data["class_builds"]:
+        rel = f'{GAME}/{cb["slug"]}/index.html'
+        outputs[rel], faqs[rel] = render_class_build(cb, data, m)
     outputs[f"{GAME}/about/index.html"] = render_about(data, m, email)
     outputs[f"{GAME}/contact/index.html"] = render_contact(m, email)
     outputs[f"{GAME}/404.html"] = render_404(m)
@@ -1153,7 +1884,7 @@ def render_all(data: dict, codes_data: dict, email: str, as_of: dt.date) -> tupl
 
 def build_manifest_dict(data: dict, m: dict) -> dict:
     return {
-        "_note": "Snipe for Anime GAME_HUB manifest (SOP v3.24-v3.126). Nav, breadcrumbs, related guides, footer, and registries are synced by scripts/register_page.py.",
+        "_note": "Snipe for Anime GAME_HUB manifest (SOP v3.24-v3.141). Nav, breadcrumbs, related guides, footer, and registries are synced by scripts/register_page.py.",
         "game": GAME,
         "name": "Snipe for Anime",
         "base": BASE,
@@ -1163,15 +1894,16 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
             {"id": "codes", "label": "Codes"},
             {"id": "beginner", "label": "Beginner Guide"},
             {"id": "classes", "label": "Classes & PVP"},
+            {"id": "progression", "label": "Guns & Zones"},
             {"id": "gamepasses", "label": "Gamepasses"},
             {"id": "about", "label": "About"},
         ],
-        "nav": ["codes", "beginner-guide", "classes-and-pvp", "gamepasses-and-upgrades"],
+        "nav": ["codes", "beginner-guide", "classes-and-pvp", "guns-and-zones", "gamepasses-and-upgrades"],
         "integrations": {
             "all": ["nitropay-stub", "nitropay-loader", "nitropay-units"],
         },
         "footer": {
-            "tagline": f"Unofficial Roblox guide & wiki for [PVP] Snipe For Anime: {m['active_codes_count']} active codes, Range & gun progression, Classes, PVP Battle, {m['badges_count']} badges & {m['gamepasses_count']} GamePasses.",
+            "tagline": f"Unofficial Roblox guide & wiki for [PVP] Snipe For Anime: {m['active_codes_count']} active codes ({m['active_gems_total']} Gems), {m['classes_count']} Classes & builds, {m['weapons_count']} guns, {m['dummies_count']} dummies & {m['gamepasses_count']} GamePasses.",
             "disclaimer": "Unofficial fan guide by Megabonk.org. Not affiliated with YWD Games or Roblox; game icons and artwork belong to their owners.",
             "version": f"Updated {m['updated_en']} · {m['update_label']}",
             "columns": [
@@ -1181,18 +1913,19 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
                     "links": [
                         {"label": "Active Codes & Redeem Steps", "href": f"{BASE}codes/"},
                         {"label": "Beginner Guide (First 30 Mins)", "href": f"{BASE}beginner-guide/"},
-                        {"label": "Dummy & Base Slot Costs", "href": f"{BASE}beginner-guide/#range-and-base"},
-                        {"label": "Official Game vs. Clones", "href": f"{BASE}beginner-guide/#clone-check"},
+                        {"label": "Guns, Dummies & Zones DB", "href": f"{BASE}guns-and-zones/"},
+                        {"label": "Mutations, Sizes & Dice Luck", "href": f"{BASE}mutations-and-luck/"},
+                        {"label": "GamePasses & Robux Calculator", "href": f"{BASE}gamepasses-and-upgrades/"},
                     ],
                 },
                 {
-                    "label": "Systems & Value",
+                    "label": "Classes & Builds",
                     "sections": [],
                     "links": [
-                        {"label": "Classes & PVP Battle Guide", "href": f"{BASE}classes-and-pvp/"},
-                        {"label": "Goblin Rush & Christmas Event", "href": f"{BASE}classes-and-pvp/#events"},
-                        {"label": f"All {m['badges_count']} Official Badges", "href": f"{BASE}classes-and-pvp/#badges"},
-                        {"label": "GamePasses & Robux Calculator", "href": f"{BASE}gamepasses-and-upgrades/"},
+                        {"label": "All 7 Classes & 150-Pity Calc", "href": f"{BASE}classes-and-pvp/"},
+                        {"label": "Shadow Monarch Build (0.05%)", "href": f"{BASE}classes/shadow-monarch/"},
+                        {"label": "Six Eyes Build (0.1%)", "href": f"{BASE}classes/six-eyes/"},
+                        {"label": "Nine Tails Build (1.85%)", "href": f"{BASE}classes/nine-tails/"},
                     ],
                 },
             ],
@@ -1220,8 +1953,8 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
                 "short": "Codes",
                 "section": "codes",
                 "footer": True,
-                "updated": m["codes_updated"],
-                "related": ["beginner-guide", "classes-and-pvp", "gamepasses-and-upgrades"],
+                "updated": m["checked_date"],
+                "related": ["classes/nine-tails", "classes-and-pvp", "beginner-guide", "gamepasses-and-upgrades"],
             },
             {
                 "slug": "beginner-guide",
@@ -1230,7 +1963,7 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
                 "section": "beginner",
                 "footer": True,
                 "updated": m["checked_date"],
-                "related": ["codes", "classes-and-pvp", "gamepasses-and-upgrades"],
+                "related": ["guns-and-zones", "codes", "classes/nine-tails", "mutations-and-luck"],
             },
             {
                 "slug": "classes-and-pvp",
@@ -1239,7 +1972,25 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
                 "section": "classes",
                 "footer": True,
                 "updated": m["checked_date"],
-                "related": ["codes", "beginner-guide", "gamepasses-and-upgrades"],
+                "related": ["classes/shadow-monarch", "classes/six-eyes", "classes/nine-tails", "mutations-and-luck"],
+            },
+            {
+                "slug": "guns-and-zones",
+                "title": "Snipe for Anime Guns, Dummies & Zones: Prices & Range",
+                "short": "Guns & Zones",
+                "section": "progression",
+                "footer": True,
+                "updated": m["checked_date"],
+                "related": ["mutations-and-luck", "beginner-guide", "classes/nine-tails", "gamepasses-and-upgrades"],
+            },
+            {
+                "slug": "mutations-and-luck",
+                "title": "Snipe for Anime Mutations, Sizes & Dice Luck Guide",
+                "short": "Mutations & Luck",
+                "section": "progression",
+                "footer": True,
+                "updated": m["checked_date"],
+                "related": ["guns-and-zones", "classes/shadow-monarch", "classes/nine-tails", "classes-and-pvp"],
             },
             {
                 "slug": "gamepasses-and-upgrades",
@@ -1248,7 +1999,34 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
                 "section": "gamepasses",
                 "footer": True,
                 "updated": m["checked_date"],
-                "related": ["codes", "beginner-guide", "classes-and-pvp"],
+                "related": ["guns-and-zones", "classes-and-pvp", "classes/six-eyes", "codes"],
+            },
+            {
+                "slug": "classes/shadow-monarch",
+                "title": "Shadow Monarch Build in Snipe for Anime: Best Setup",
+                "short": "Shadow Monarch Build",
+                "section": "classes",
+                "footer": True,
+                "updated": m["checked_date"],
+                "related": ["classes/six-eyes", "classes/nine-tails", "classes-and-pvp", "mutations-and-luck"],
+            },
+            {
+                "slug": "classes/six-eyes",
+                "title": "Six Eyes Build in Snipe for Anime: Best Slot 2 Pair",
+                "short": "Six Eyes Build",
+                "section": "classes",
+                "footer": True,
+                "updated": m["checked_date"],
+                "related": ["classes/shadow-monarch", "classes/nine-tails", "classes-and-pvp", "gamepasses-and-upgrades"],
+            },
+            {
+                "slug": "classes/nine-tails",
+                "title": "Nine Tails Build in Snipe for Anime: Colossal Route",
+                "short": "Nine Tails Build",
+                "section": "classes",
+                "footer": True,
+                "updated": m["checked_date"],
+                "related": ["classes/shadow-monarch", "classes/six-eyes", "guns-and-zones", "mutations-and-luck"],
             },
             {
                 "slug": "about",
@@ -1286,28 +2064,15 @@ def sync_404_shell_html(hub_html: str, html_404: str) -> str:
 def sync_integrations() -> None:
     p = ROOT / "config/integrations.json"
     obj = json.loads(p.read_text(encoding="utf-8"))
-    ordinary_pages = [
-        f"{GAME}/index.html",
-        f"{GAME}/codes/index.html",
-        f"{GAME}/beginner-guide/index.html",
-        f"{GAME}/classes-and-pvp/index.html",
-        f"{GAME}/gamepasses-and-upgrades/index.html",
-    ]
-    tools_pages = [
-        f"{GAME}/index.html",
-        f"{GAME}/codes/index.html",
-        f"{GAME}/classes-and-pvp/index.html",
-        f"{GAME}/gamepasses-and-upgrades/index.html",
-    ]
     for item in obj.get("integrations", []):
         if item.get("id") in ("nitropay-stub", "nitropay-loader", "nitropay-units"):
             orig = item.get("include", [])
             first_idx = next((i for i, x in enumerate(orig) if x.startswith(f"{GAME}/")), None)
             inc = [x for x in orig if not x.startswith(f"{GAME}/")]
             if first_idx is None:
-                inc.extend(ordinary_pages)
+                inc.extend(ORDINARY_PAGES)
             else:
-                inc[first_idx:first_idx] = ordinary_pages
+                inc[first_idx:first_idx] = ORDINARY_PAGES
             item["include"] = inc
 
     tools_v = asset_hash(f"assets/{GAME}/tools.js")
@@ -1316,8 +2081,8 @@ def sync_integrations() -> None:
         "id": tool_id,
         "kind": "functional",
         "enabled": True,
-        "authorization": f"{BUILD_DATE} SFA-EXEC local read-only code copy buttons, Classes/PVP/Badges filter table, and GamePass Robux budget calculator; zero network or browser storage.",
-        "include": tools_pages,
+        "authorization": f"{BUILD_DATE} SFA-BUQUAN local read-only code copy buttons, Classes/PVP/Guns/Mutations filter tables, 150-Pity, Range, Luck, and Robux calculators with shareable URL parameters; zero network or browser storage.",
+        "include": TOOLS_PAGES,
         "exclude": [],
         "checks": [
             {
@@ -1342,15 +2107,15 @@ def sync_integrations() -> None:
     cur_ref = str(obj.get("change_reference", ""))
     cur_ref_date = cur_ref[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", cur_ref) else ""
     if not cur_ref_date or cur_ref_date < BUILD_DATE:
-        obj["change_reference"] = f"{BUILD_DATE} SFA-EXEC: add Snipe for Anime GAME_HUB (5 ordinary NitroPay Site 2373 + 4 local functional tools.js; About/Contact/404 0 ads)."
+        obj["change_reference"] = f"{BUILD_DATE} SFA-BUQUAN: expand Snipe for Anime GAME_HUB to 10 ordinary NitroPay Site 2373 pages + 6 local functional tools.js pages (About/Contact/404 0 ads)."
     write_preserving_eol(p, json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
 def build_privacy_block(m: dict) -> str:
     return (
         f'<h2 id="{GAME}">Snipe for Anime guides and local tools</h2>'
-        f'<p>Updated {esc(m["updated_en"])}. The Snipe for Anime code copy helpers, Classes and Badges filter table, and {m["gamepasses_count"]}-pass Robux budget calculator run entirely in browser memory with zero network calls and zero browser storage writes. '
-        "Optional URL parameters such as ?cat=, ?tier=, ?sort=, ?q=, or ?item= pre-select local table rows without storing personal data or connecting to Roblox accounts. "
+        f'<p>Updated {esc(m["updated_en"])}. The Snipe for Anime code copy helpers, Classes/Guns/Mutations filter tables, 150-roll Class pity calculator, Range training planner, Dice Luck planner, and {m["gamepasses_count"]}-pass Robux budget calculator run entirely in browser memory with zero network calls and zero browser storage writes. '
+        "Optional URL parameters such as ?cat=, ?tier=, ?stage=, ?sort=, ?q=, ?item=, ?target=, ?gems=, ?pity=, ?zone=, ?dummy=, ?class=, ?boost=, ?dice=, ?event=, ?budget=, ?preset=, or ?picks= pre-select local views or shareable configurations without storing personal data or connecting to Roblox accounts. "
         "Ordinary Snipe for Anime guide pages inherit Megabonk.org's site-wide NitroPay advertising (Site 2373) and Umami analytics described above; section About, Contact, and 404 pages carry no advertising. "
         "External links to roblox.com open Roblox under its own terms and privacy policy.</p>"
     )
@@ -1383,7 +2148,12 @@ def sync_pages_list() -> None:
         f"{SITE}{BASE}codes/",
         f"{SITE}{BASE}beginner-guide/",
         f"{SITE}{BASE}classes-and-pvp/",
+        f"{SITE}{BASE}guns-and-zones/",
+        f"{SITE}{BASE}mutations-and-luck/",
         f"{SITE}{BASE}gamepasses-and-upgrades/",
+        f"{SITE}{BASE}classes/shadow-monarch/",
+        f"{SITE}{BASE}classes/six-eyes/",
+        f"{SITE}{BASE}classes/nine-tails/",
         f"{SITE}{BASE}about/",
         f"{SITE}{BASE}contact/",
     ]
@@ -1402,7 +2172,7 @@ def build_discovery_entry(data: dict, m: dict) -> dict:
         "url": BASE,
         "image": f"/assets/game-discovery/{GAME}",
         "alt": "Official Snipe for Anime Roblox artwork showing an anime sniper aiming through a scope",
-        "summary": f"Roblox anime sniping guide ({m['update_label']}): {m['active_codes_count']} active codes, Range & dummy route, Classes, PVP Battle, {m['badges_count']} badges & {m['gamepasses_count']}-pass Robux calculator.",
+        "summary": f"Roblox anime sniping guide ({m['update_label']}): {m['active_codes_count']} active codes ({m['active_gems_total']} Gems), {m['classes_count']} Classes & S-Tier builds, {m['weapons_count']} guns, {m['dummies_count']} dummies to Devil City & Robux calculator.",
         "credit": "Official Roblox artwork © YWD Games.",
         "action": "Codes & Wiki",
         "sizes": [320, 480],
@@ -1444,16 +2214,7 @@ def sync_game_seo(faqs_by_rel: dict, html_by_rel=None, apply_edit: bool = True) 
     obj = json.loads(p.read_text(encoding="utf-8"))
     pages_map = obj.get("pages")
     if isinstance(pages_map, dict):
-        all_rel = [
-            f"{GAME}/index.html",
-            f"{GAME}/codes/index.html",
-            f"{GAME}/beginner-guide/index.html",
-            f"{GAME}/classes-and-pvp/index.html",
-            f"{GAME}/gamepasses-and-upgrades/index.html",
-            f"{GAME}/about/index.html",
-            f"{GAME}/contact/index.html",
-            f"{GAME}/404.html",
-        ]
+        all_rel = ORDINARY_PAGES + TRUST_AND_404_PAGES
         for rel in all_rel:
             html_s = html_by_rel[rel] if (html_by_rel and rel in html_by_rel) else (ROOT / rel).read_text(encoding="utf-8")
             qs = [q for q, _ in faqs_by_rel.get(rel, [])]
@@ -1473,6 +2234,8 @@ def sync_game_seo(faqs_by_rel: dict, html_by_rel=None, apply_edit: bool = True) 
     if apply_edit:
         for rel in [k for k in obj.get("pages", {}) if k.startswith(f"{GAME}/")]:
             fp = ROOT / rel
+            if not fp.exists():
+                continue
             raw = fp.read_text(encoding="utf-8")
             updated_html = game_seo.edit(fp, raw)
             if updated_html != raw:
@@ -1541,7 +2304,7 @@ def build(argv: list) -> None:
 
 
 def self_test() -> None:
-    """Explicit single-source, anchor, FAQ, tools.js and mutation assertions (00 §0.2)."""
+    """Explicit single-source, anchor, FAQ, tools.js, class-probability and mutation assertions (00 §0.2)."""
     data = load_data()
     codes_data = load_codes()
     email = load_contact_email()
@@ -1551,6 +2314,16 @@ def self_test() -> None:
     def must(cond, msg):
         if not cond:
             raise RuntimeError(f"SELF-TEST FAILED: {msg}")
+
+    # Class probability sum assertion (must equal 100.00%)
+    prob_sum = round(sum(float(c["chance_pct"]) for c in data["classes_observed"]), 4)
+    must(abs(prob_sum - 100.0) < 1e-6, f"classes chance_pct sum != 100 (got {prob_sum})")
+
+    # Preset price & ID integrity
+    gp_by_id = {g["id"]: g for g in data["gamepasses"]}
+    for pr in data["robux_presets"]:
+        calc_sum = sum(int(gp_by_id[pid]["price"]) for pid in pr["picks"])
+        must(calc_sum == int(pr["budget"]), f"preset {pr['id']} budget {pr['budget']} != sum {calc_sum}")
 
     ids_by_url = {}
     for rel, html_s in outputs.items():
@@ -1563,11 +2336,13 @@ def self_test() -> None:
         ids_by_url[url_key] = ids
         for frag in re.findall(r'href="#([^"]+)"', html_s):
             must(frag in ids, f"broken in-page anchor #{frag} in {rel}")
-        if rel in (f"{GAME}/about/index.html", f"{GAME}/contact/index.html", f"{GAME}/404.html"):
+        if rel in TRUST_AND_404_PAGES:
             must("nitropay.com" not in html_s, f"ad leak on {rel}")
             must("tools.js" not in html_s, f"tools.js leak on {rel}")
         else:
             must("ads-2373.js" in html_s, f"missing NitroPay loader on {rel}")
+        if rel in TOOLS_PAGES:
+            must("tools.js" in html_s, f"missing tools.js on {rel}")
 
         if faqs.get(rel):
             m_faq = re.search(r'<section id="faq"[^>]*>(.*?)</section>', html_s, re.S)
@@ -1598,14 +2373,28 @@ def self_test() -> None:
         "verification": "Community-listed",
         "expires_at": None,
     })
-    out_m, _f_m, mm = render_all(mut_d, mut_c, email, dt.date(2027, 1, 9))
-    must(mm["gamepasses_total_robux"] == m0["gamepasses_total_robux"] + 10, "gamepasses_total_robux mutation mismatch")
-    must(mm["active_codes_count"] == m0["active_codes_count"] + 1, "active_codes_count mutation mismatch")
-    must("TESTNEW" in out_m[f"{GAME}/codes/index.html"], "new code missing on codes page")
-    must("TESTNEW" in out_m[f"{GAME}/index.html"], "new code missing on hub hero strip")
-    must("643 R$" in out_m[f"{GAME}/gamepasses-and-upgrades/index.html"], "mutated Robux sum missing")
+    mut_out, _, mut_m = render_all(mut_d, mut_c, email, dt.date(2027, 1, 9))
+    must(mut_m["active_codes_count"] == m0["active_codes_count"] + 1, "active_codes_count failed to react to added code")
+    must(mut_m["active_gems_total"] == m0["active_gems_total"] + 99, "active_gems_total failed to react to added code")
+    must(mut_m["gamepasses_total_robux"] == m0["gamepasses_total_robux"] + 10, "gamepasses_total_robux failed to react to price change")
+    must(mut_m["codes_stale"] is True, "codes_stale failed to trigger past review_by")
+    must("TESTNEW" in mut_out[f"{GAME}/codes/index.html"], "new code missing on codes page")
+    must("TESTNEW" in mut_out[f"{GAME}/index.html"], "new code missing on hub page")
 
-    print(f"SELF-TEST PASS ({GAME}): {len(outputs)} pages + FAQ/anchor + dynamic mutation assertions OK.")
+    # Zero-active codes regression
+    zero_c = copy.deepcopy(codes_data)
+    for item in zero_c["codes"]:
+        item["expired_observed"] = "2026-12-28"
+    zero_out, _, zero_m = render_all(data, zero_c, email, as_of)
+    must(zero_m["active_codes_count"] == 0, "zero-active code test failed")
+    must("0 active codes are currently listed" in zero_out[f"{GAME}/codes/index.html"], "zero-active empty row missing")
+
+    # tools.js safety checks
+    tjs = (ROOT / f"assets/{GAME}/tools.js").read_text(encoding="utf-8")
+    must("localStorage" not in tjs and "sessionStorage" not in tjs and "fetch(" not in tjs, "tools.js violates zero-network/zero-storage rule")
+    must("setSelectSafe" in tjs, "tools.js missing safe select option validation")
+
+    print(f"SELF-TEST PASS: {len(outputs)} pages, prob_sum=100%, presets, anchors, FAQs, dynamic mutations, zero-active, and tools.js verified.")
 
 
 if __name__ == "__main__":

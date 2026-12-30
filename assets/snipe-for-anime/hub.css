@@ -325,6 +325,82 @@ body.snipe-for-anime-hub .sfa-hero .btn-hero-light:hover {
   color: #1d4ed8;
 }
 
+/* Single-entity featured class builds strip */
+.sfa-class-showcase {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.sfa-class-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #0f172a;
+  border-top: 6px solid #1d4ed8;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 4px 4px 0 #0f172a;
+  text-decoration: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: transform 0.1s ease, background 0.1s ease;
+}
+
+.sfa-class-card--secret {
+  border-top-color: #d91e36;
+}
+
+.sfa-class-card--mythic {
+  border-top-color: #1d4ed8;
+}
+
+.sfa-class-card--legendary {
+  border-top-color: #b45309;
+}
+
+.sfa-class-card:hover {
+  transform: translate(-2px, -2px);
+  background: #fefce8;
+  color: #0f172a;
+}
+
+.sfa-class-meta {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #1d4ed8;
+}
+
+.sfa-quick-params {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.sfa-quick-params a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 13px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #0f172a;
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 #0f172a;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.sfa-quick-params a:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
 /* Official Badge Progress Visualizer */
 .sfa-badge-grid {
   display: grid;
@@ -426,6 +502,9 @@ body.snipe-for-anime-hub .sfa-hero .btn-hero-light:hover {
   }
   .sfa-hub-entries-sub {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sfa-class-showcase {
+    grid-template-columns: 1fr;
   }
   .sfa-badge-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
