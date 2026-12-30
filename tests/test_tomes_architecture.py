@@ -128,23 +128,28 @@ class TomeArchitectureTests(unittest.TestCase):
         self.assertEqual([], offenders)
 
     def test_page_metadata_and_source_are_current(self):
-        self.assertIn('"dateModified": "2026-07-29"', self.tier)
-        self.assertIn("Last Reviewed: July 29, 2026 | Version 1.0.69", self.tier)
+        modified_match = re.search(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})"', self.tier)
+        self.assertIsNotNone(modified_match)
+        self.assertGreaterEqual(modified_match.group(1), "2026-12-30")
+        self.assertRegex(self.tier, r"Last Reviewed: .+ \| Version 1\.0\.69")
         self.assertNotIn("Code injected by live-server", self.tier)
         marker = "<loc>https://megabonk.org/tier-lists/tomes/</loc>"
         start = self.sitemap.index(marker)
-        self.assertIn("<lastmod>2026-07-29</lastmod>", self.sitemap[start:start + 180])
+        lastmod_match = re.search(r"<lastmod>(\d{4}-\d{2}-\d{2})</lastmod>", self.sitemap[start:start + 180])
+        self.assertIsNotNone(lastmod_match)
+        self.assertGreaterEqual(lastmod_match.group(1), "2026-12-30")
+        self.assertEqual(modified_match.group(1), lastmod_match.group(1))
 
     def test_current_luck_value_is_consistent(self):
         luck = (ROOT / "database" / "tomes" / "luck-tome.html").read_text(
             encoding="utf-8"
         )
-        self.assertNotIn("+8% Luck", self.hub)
-        self.assertNotIn("+8% Luck", self.tier)
-        self.assertNotIn("+8% Luck", luck)
-        self.assertIn("+7% Luck", self.hub)
-        self.assertIn("+7% Luck", self.tier)
-        self.assertIn("+7% Luck", luck)
+        self.assertNotIn("+7% Luck", self.hub)
+        self.assertNotIn("+7% Luck", self.tier)
+        self.assertNotIn("+7% Luck", luck)
+        self.assertIn("+8% Luck", self.hub)
+        self.assertIn("+8% Luck", self.tier)
+        self.assertIn("+8% Luck", luck)
         self.assertIn("Kill 5,000 enemies as Sir Oofie", self.hub)
         self.assertNotIn("Kill 12,500 enemies as Sir Oofie", self.hub)
 

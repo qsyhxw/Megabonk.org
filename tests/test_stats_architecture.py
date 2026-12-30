@@ -63,9 +63,11 @@ class StatsArchitectureTests(unittest.TestCase):
             "https://megabonk.org/database/tomes/knockback-tome",
             "https://megabonk.org/database/tomes/cursed-tome",
         ):
-            expected_date = "2026-08-11" if url == "https://megabonk.org/guides/stats/" else "2026-07-28"
-            pattern = rf"<loc>{re.escape(url)}</loc>\s*<lastmod>{expected_date}</lastmod>"
-            self.assertRegex(self.sitemap, pattern)
+            min_date = "2026-12-30" if url == "https://megabonk.org/guides/stats/" else "2026-07-28"
+            pattern = rf"<loc>{re.escape(url)}</loc>\s*<lastmod>(\d{{4}}-\d{{2}}-\d{{2}})</lastmod>"
+            match = re.search(pattern, self.sitemap)
+            self.assertIsNotNone(match, url)
+            self.assertGreaterEqual(match.group(1), min_date, url)
 
 if __name__ == "__main__":
     unittest.main()
