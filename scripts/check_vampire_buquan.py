@@ -1,6 +1,5 @@
-"""Zero-dependency validator for Vampire Survivors 2026-12-28 expansion (SOP v3.125)."""
+"""Zero-dependency validator for Vampire Survivors dynamic pages & single-entity guides (SOP v3.142)."""
 import copy
-import json
 import re
 import sys
 from pathlib import Path
@@ -10,6 +9,8 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 
 import vampire_buquan_20261228 as mod28
 import vampire_buquan_20261222 as mod22
+import vampire_progression as mod_prog
+import vampire_entities_20261230 as mod30
 
 
 def _table(head, rows):
@@ -107,14 +108,32 @@ def verify_rendered(data):
     if f'all {bd_ach} EXTRA achievements' not in ans_bd or f'adds {bd_zones} stage zones' not in ans_bd:
         raise RuntimeError('biggus answer dynamic count mismatch')
 
+    # 7. Evolutions page dynamic recipe count assertion (2026-12-30 upgrade)
+    prog_pages = dict(mod_prog.pages(None, _ext, _table))
+    ev_html = prog_pages['/vampire-survivors/evolutions/']
+    ev_total = len(data['base_evolutions'])
+    cnt_ev = _extract(ev_html, r'data-count[^>]*>(.*?)</p>', 'evolutions count')
+    if f'Showing {ev_total} of {ev_total} entries' not in cnt_ev:
+        raise RuntimeError(f'evolutions toolbar count mismatch: {cnt_ev}')
+
+    # 8. Single-entity guides (Sammy & Queen Sigma) smoke assertions
+    ent_pages = dict(mod30.pages(None, _ext, _table))
+    for route, marker in [
+        ('/vampire-survivors/sammy/', 'happybirthday'),
+        ('/vampire-survivors/queen-sigma/', 'Sole Solution'),
+    ]:
+        html = ent_pages[route]
+        if marker not in html or 'class="vs-quick-bar"' not in html:
+            raise RuntimeError(f'entity guide missing expected block: {route}')
+
 
 def self_test():
     orig_load_28 = mod28.load_data
     orig_load_22 = mod22.load_buquan_data
+    orig_load_prog = mod_prog.load_buquan_data
     try:
         base = orig_load_28()
         verify_rendered(base)
-        # Mutate in-memory by dropping 1 entry from each array and verifying dynamic derivation
         mutated = copy.deepcopy(base)
         mutated['spells'].pop()
         mutated['arcanas'].pop()
@@ -123,13 +142,16 @@ def self_test():
         mutated['stages'].pop()
         mutated['biggus_achievements'].pop()
         mutated['biggus_zones'].pop()
+        mutated['base_evolutions'].pop()
         mod28.load_data = lambda: mutated
         mod22.load_buquan_data = lambda: mutated
+        mod_prog.load_buquan_data = lambda: mutated
         verify_rendered(mutated)
     finally:
         mod28.load_data = orig_load_28
         mod22.load_buquan_data = orig_load_22
-    print('SELF_TEST_PASS: live + 1-item-removed mutation assertions verified across all 7 dynamic pages.')
+        mod_prog.load_buquan_data = orig_load_prog
+    print('SELF_TEST_PASS: live + 1-item-removed mutation assertions verified across all 8 dynamic pages + 2 entity guides.')
 
 
 def main():
@@ -137,7 +159,7 @@ def main():
         self_test()
     else:
         verify_rendered(mod28.load_data())
-        print('PASS: Vampire Survivors 2026-12-28 data & rendered counts consistent.')
+        print('PASS: Vampire Survivors data & rendered counts consistent.')
 
 
 if __name__ == '__main__':
