@@ -371,8 +371,8 @@ body.ios-games-like-pokemon-theme .filter-bar {
 }
 body.ios-games-like-pokemon-theme .filter-controls {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto auto;
+  gap: 10px;
   align-items: end;
 }
 body.ios-games-like-pokemon-theme .filter-field {
@@ -416,6 +416,24 @@ body.ios-games-like-pokemon-theme .filter-reset:hover {
   background: var(--igp-navy);
   color: #ffffff;
   border-color: var(--igp-navy);
+}
+body.ios-games-like-pokemon-theme .filter-share {
+  min-height: 44px;
+  padding: 9px 15px;
+  border-radius: var(--igp-radius-sm);
+  border: 1.5px solid var(--igp-mint);
+  background: var(--igp-mint-soft);
+  color: #08513f;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+body.ios-games-like-pokemon-theme .filter-share:hover,
+body.ios-games-like-pokemon-theme .filter-share.is-copied {
+  background: var(--igp-mint);
+  color: #ffffff;
+  border-color: var(--igp-mint);
 }
 body.ios-games-like-pokemon-theme .chip-row {
   display: flex;
@@ -834,8 +852,165 @@ body.ios-games-like-pokemon-theme footer.site-footer .footer-info a:hover {
   }
 }
 
+/* Next-action anti-bounce strip & benchmark F2 loadout card (calamityroblox.org alignment) */
+body.ios-games-like-pokemon-theme .action-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+body.ios-games-like-pokemon-theme .action-strip a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 7px 13px;
+  border-radius: 9px;
+  background: var(--igp-surface);
+  border: 1.5px solid var(--igp-line);
+  color: var(--igp-navy);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+body.ios-games-like-pokemon-theme .action-strip a:hover {
+  background: var(--igp-navy);
+  color: #ffffff;
+  border-color: var(--igp-navy);
+}
+body.ios-games-like-pokemon-theme .action-strip a.action-primary {
+  background: var(--igp-blue-soft);
+  border-color: #8bb4f8;
+  color: #0e3f91;
+}
+body.ios-games-like-pokemon-theme .action-strip a.action-primary:hover {
+  background: var(--igp-blue);
+  border-color: var(--igp-blue);
+  color: #ffffff;
+}
+body.ios-games-like-pokemon-theme .loadout {
+  background: var(--igp-surface);
+  border: 1.5px solid var(--igp-line);
+  border-left: 5px solid var(--igp-mint);
+  border-radius: var(--igp-radius);
+  padding: 18px 20px;
+  margin: 0 0 20px;
+  box-shadow: var(--igp-shadow);
+}
+body.ios-games-like-pokemon-theme .loadout-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+body.ios-games-like-pokemon-theme .loadout-title {
+  font-family: var(--igp-font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--igp-navy);
+}
+body.ios-games-like-pokemon-theme .loadout-pill {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--igp-mint-soft);
+  color: #08513f;
+  border: 1px solid #96d8c5;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+body.ios-games-like-pokemon-theme .loadout-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+body.ios-games-like-pokemon-theme .loadout-slot {
+  background: var(--igp-surface-alt);
+  border: 1px solid var(--igp-line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+body.ios-games-like-pokemon-theme .loadout-slot img {
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  object-fit: cover;
+  flex: 0 0 44px;
+  border: 1px solid var(--igp-line);
+  background: #0d2238;
+}
+body.ios-games-like-pokemon-theme .loadout-slot-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.ios-games-like-pokemon-theme .slot-k {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--igp-muted);
+}
+body.ios-games-like-pokemon-theme .slot-v {
+  font-family: var(--igp-font-display);
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: var(--igp-navy);
+  margin: 2px 0;
+}
+body.ios-games-like-pokemon-theme .slot-n {
+  font-size: 0.8rem;
+  color: var(--igp-muted);
+  line-height: 1.35;
+}
+body.ios-games-like-pokemon-theme .loadout-summary {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--igp-ink);
+  max-width: none;
+}
+body.ios-games-like-pokemon-theme .pick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+@media (max-width: 900px) {
+  body.ios-games-like-pokemon-theme .loadout-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Mobile 390px polish */
 @media (max-width: 600px) {
+  body.ios-games-like-pokemon-theme .action-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  body.ios-games-like-pokemon-theme .action-strip a {
+    justify-content: center;
+    text-align: center;
+    font-size: 0.8rem;
+    padding: 7px 8px;
+  }
+  body.ios-games-like-pokemon-theme .loadout {
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  body.ios-games-like-pokemon-theme .loadout-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
   body.ios-games-like-pokemon-theme header.top .wrap {
     padding: 8px 14px;
   }

@@ -1,7 +1,7 @@
-"""Build the iOS Games Like Pokémon GAME_HUB, 4 App Store databases, trust pages, and 404 on Megabonk.org.
+"""Build the iOS Games Like Pokémon GAME_HUB, 4 App Store databases, 3 flagship entity guides, trust pages, and 404 on Megabonk.org.
 
 Single source of truth:
-- Live US App Store catalog snapshot (23 Dec 2026): data/ios-games-like-pokemon-data.json
+- Live US App Store catalog snapshot (30 Dec 2026): data/ios-games-like-pokemon-data.json
 - Page manifest: data/ios-games-like-pokemon-pages.json (synced via scripts/register_page.py)
 - Public contact: config/site-contact.json
 Zero third-party dependencies (Python stdlib + local repo scripts only).
@@ -28,7 +28,25 @@ GAME = "ios-games-like-pokemon"
 BASE = f"/{GAME}/"
 SITE = "https://megabonk.org"
 AD = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
-CHANGE_DATE = "2026-12-23"
+CHANGE_DATE = "2026-12-30"
+SNAPSHOT_DATE_HUMAN = "30 Dec 2026"
+ENTITY_GUIDE_URLS = {
+    "coromon": f"{BASE}coromon-ios/",
+    "evocreo-2": f"{BASE}evocreo-2-ios/",
+    "cassette-beasts": f"{BASE}cassette-beasts-ios/",
+}
+
+
+def action_strip_html(links, aria_label="Next actions"):
+    items = []
+    for item in links:
+        if len(item) == 3:
+            href, label, primary = item
+        else:
+            href, label, primary = item[0], item[1], False
+        cls = ' class="action-primary"' if primary else ""
+        items.append(f'<a{cls} href="{escape(href, quote=True)}">{escape(label)}</a>')
+    return f'<nav class="action-strip" aria-label="{escape(aria_label, quote=True)}">' + "".join(items) + "</nav>"
 
 
 def read_with_eol(path: Path):
@@ -265,8 +283,9 @@ def build_hub(data, m):
         g = by_slug.get(s)
         if not g:
             continue
+        cart_href = ENTITY_GUIDE_URLS.get(s, f"{BASE}best-monster-tamers/?game={escape(g['slug'], quote=True)}#game-{escape(g['slug'], quote=True)}")
         carts.append(
-            f'<a class="igp-cart" href="{BASE}best-monster-tamers/?game={escape(g["slug"], quote=True)}#game-{escape(g["slug"], quote=True)}">'
+            f'<a class="igp-cart" href="{escape(cart_href, quote=True)}">'
             f'<div class="igp-cart-top">{icon_img(g["icon"], cls="game-icon", alt="")}'
             f'<div class="igp-cart-name"><strong>{escape(g["name"])}</strong><span>{g["rating"]:.2f} / 5 · {fmt_votes(g["rating_count"])} US ratings</span></div></div>'
             f'<div class="igp-cart-tags"><span class="badge badge-blue">{escape(g["full_cost_label"])}</span>{offline_badge(g["offline_mode"])}</div>'
@@ -276,16 +295,55 @@ def build_hub(data, m):
     # Top 6 preview table rows
     preview_rows = []
     for g in tamers[:6]:
+        row_href = ENTITY_GUIDE_URLS.get(g["slug"], f"{BASE}best-monster-tamers/?game={escape(g['slug'], quote=True)}#game-{escape(g['slug'], quote=True)}")
         preview_rows.append(
             f'<tr>'
             f'<td><div class="game-cell">{icon_img(g["icon"], alt="")}'
-            f'<div class="game-title-block"><strong><a href="{BASE}best-monster-tamers/?game={escape(g["slug"], quote=True)}#game-{escape(g["slug"], quote=True)}">{escape(g["name"])}</a></strong><span>{escape(g["subgenre"])}</span></div></div></td>'
+            f'<div class="game-title-block"><strong><a href="{escape(row_href, quote=True)}">{escape(g["name"])}</a></strong><span>{escape(g["subgenre"])}</span></div></div></td>'
             f'<td><strong>{escape(g["full_cost_label"])}</strong></td>'
             f'<td>{offline_badge(g["offline_mode"])}</td>'
             f'<td>{gacha_badge(g["gacha_level"])}</td>'
             f'<td>{g["rating"]:.2f} / 5 ({fmt_votes(g["rating_count"])})</td>'
             f'<td>{escape(g["best_for"])}</td>'
             f'</tr>'
+        )
+
+    deep_dive_specs = [
+        (
+            "coromon",
+            f"{BASE}coromon-ios/",
+            "Coromon iOS Guide: Starters, Traits & Voltgar",
+            "Compare Cubzero, Toruga, and Nibblegar, reroll Potent/Perfect (17–21) starters fast, counter Voltgar's Pure Essence phase, and audit the $4.99 unlock.",
+            "Read Coromon starter & boss guide →",
+        ),
+        (
+            "evocreo-2",
+            f"{BASE}evocreo-2-ios/",
+            "EvoCreo 2 iOS Guide: 4 Starters & $0.99 Audit",
+            "Pick among Jamra, Fylopin, Kalumunk, and Yeterra, manage cooldown energy and field skills, and compare its $0.99 zero-ad offline value against Coromon.",
+            "Read EvoCreo 2 starter & team guide →",
+        ),
+        (
+            "cassette-beasts",
+            f"{BASE}cassette-beasts-ios/",
+            "Cassette Beasts iOS: RAM Check, Starters & Builds",
+            "Check Apple's official low-RAM crash device list before paying $6.99, pick Candevil vs Bansheep remasters, and pair Custom Starter with Echolocation.",
+            "Read Cassette Beasts RAM & fusion guide →",
+        ),
+    ]
+    deep_cards = []
+    for slug, href, h3_lbl, summary_txt, cta_lbl in deep_dive_specs:
+        g = by_slug.get(slug)
+        if not g:
+            continue
+        deep_cards.append(
+            f'<a class="igp-deep-card" href="{escape(href, quote=True)}">'
+            f'<div class="igp-deep-head">{icon_img(g["icon"], alt="")}'
+            f'<div><h3>{escape(h3_lbl)}</h3><span>v{escape(g["version"])} · {g["rating"]:.2f} / 5 ({fmt_votes(g["rating_count"])})</span></div></div>'
+            f'<p>{escape(summary_txt)}</p>'
+            f'<div class="igp-deep-meta"><span class="badge badge-blue">{escape(g["full_cost_label"])}</span>{offline_badge(g["offline_mode"])}<span class="badge badge-slate">iOS {escape(g["min_ios"])}+</span></div>'
+            f'<span class="igp-deep-cta">{escape(cta_lbl)}</span>'
+            f'</a>'
         )
 
     alert_cards = []
@@ -355,18 +413,18 @@ def build_hub(data, m):
 <section class="igp-hero-band">
   <div class="igp-hero-inner">
     <div class="igp-hero-copy">
-      <p class="igp-hero-status"><span>Unofficial iOS Guide</span> · <span>US App Store API</span> · <span class="igp-date">Updated 23 Dec 2026</span></p>
+      <p class="igp-hero-status"><span>Unofficial iOS Guide</span> · <span>US App Store API</span> · <span class="igp-date">Updated {SNAPSHOT_DATE_HUMAN}</span></p>
       <h1>iOS Games Like Pokémon Guide &amp; App Store Database</h1>
       <p class="igp-hero-lead">Skip outdated cross-platform lists and gacha traps. Every price, unlock IAP, iOS requirement, and rating across {m['n_total_catalog']} main catalog entries (plus {m['n_official']} official Pokémon apps) is checked directly against Apple's US storefront.</p>
       <div class="igp-hero-ctas">
         <a class="igp-btn-primary" href="{BASE}best-monster-tamers/">Browse {m['n_tamers']} Monster Tamers</a>
-        <a class="igp-btn-secondary" href="{BASE}free-offline/?filter=offline-nogacha#catalog">Filter Offline &amp; No-Gacha</a>
+        <a class="igp-btn-secondary" href="{BASE}free-offline/?filter=offline-nogacha&amp;sort=cost-asc#catalog">Filter Offline &amp; No-Gacha</a>
       </div>
       <nav class="igp-quick-jump" aria-label="Quick routes">
         <a href="{BASE}best-monster-tamers/?filter=new-2526#catalog">2025–2026 New ({m['n_new_2526']})</a>
-        <a href="{BASE}free-offline/?filter=under-5#catalog">Under $5 ({m['n_under_5']})</a>
-        <a href="{BASE}games-like-pokemon-go/">Like Pokémon GO ({m['n_pogo']})</a>
-        <a href="{BASE}pokemon-emulators/">iOS Emulators ({m['n_emus']})</a>
+        <a href="{BASE}free-offline/?filter=under-5&amp;sort=cost-asc#catalog">Under $5 ({m['n_under_5']})</a>
+        <a href="{BASE}games-like-pokemon-go/?filter=indoor#catalog">Indoor Walkers</a>
+        <a href="{BASE}pokemon-emulators/?filter=supports-3ds#catalog">3DS Emulators ({m['n_emu_3ds']})</a>
       </nav>
     </div>
     <div class="igp-cart-deck" data-hub-entries aria-label="Flagship iOS monster tamers">{''.join(carts)}</div>
@@ -437,6 +495,14 @@ def build_hub(data, m):
     </div>
   </section>
 
+  <section class="igp-section" id="deep-dives" data-hub-entries>
+    <div class="igp-section-head">
+      <h2>Flagship iOS Game Deep Dives (Starters, Builds &amp; Device Audits)</h2>
+      <p>Dedicated starter comparisons, boss tactics, and iOS unlock checks for the top 3 offline RPGs.</p>
+    </div>
+    <div class="igp-deep-grid">{''.join(deep_cards)}</div>
+  </section>
+
   <section class="igp-section" id="quick-table">
     <div class="igp-section-head">
       <h2>Top 6 Classic iOS Monster Tamers at a Glance</h2>
@@ -455,7 +521,7 @@ def build_hub(data, m):
   <section class="igp-section" id="outdated-alerts">
     <div class="igp-section-head">
       <h2>2026 App Store Reality Check: {m['n_alerts']} Games Old Lists Still Get Wrong</h2>
-      <p>Verified against the US App Store and Capcom notices on 23 Dec 2026.</p>
+      <p>Verified against the US App Store and Capcom notices on {SNAPSHOT_DATE_HUMAN}.</p>
     </div>
     <div class="alert-grid">{''.join(alert_cards)}</div>
   </section>
@@ -523,6 +589,12 @@ def build_monster_tamers(data, m):
 
     profiles = []
     for g in tamers:
+        deep_url = ENTITY_GUIDE_URLS.get(g["slug"])
+        deep_link = (
+            f'<a href="{escape(deep_url, quote=True)}">Read full starter &amp; iOS guide →</a>'
+            if deep_url else ""
+        )
+        cost_link = f'<a href="{BASE}free-offline/?game={escape(g["slug"], quote=True)}#cost-{escape(g["slug"], quote=True)}">Audit unlock cost &amp; offline →</a>'
         profiles.append(
             f'<article class="pick-card" id="profile-{escape(g["slug"], quote=True)}">'
             f'<div class="pick-head">{icon_img(g["icon"], alt="")}'
@@ -530,6 +602,7 @@ def build_monster_tamers(data, m):
             f'<p>{escape(g["verdict"])}</p>'
             f'<div class="pick-meta"><span class="badge badge-blue">{escape(g["full_cost_label"])}</span>{offline_badge(g["offline_mode"])}{gacha_badge(g["gacha_level"])}'
             f'<span class="badge badge-slate">{g["rating"]:.2f} / 5 · iOS {escape(g["min_ios"])}+</span></div>'
+            f'<div class="pick-actions">{deep_link}{cost_link}</div>'
             f'</article>'
         )
 
@@ -563,13 +636,23 @@ def build_monster_tamers(data, m):
         + '</div>'
     )
 
+    tamer_actions = action_strip_html([
+        (f"{BASE}coromon-ios/", "Coromon Starter & Boss Guide", True),
+        (f"{BASE}evocreo-2-ios/", "EvoCreo 2 Starters ($0.99)", True),
+        (f"{BASE}cassette-beasts-ios/", "Cassette Beasts RAM & Builds", True),
+        (f"{BASE}free-offline/?filter=offline-nogacha&sort=cost-asc#catalog", f"Filter {m['n_offline_no_gacha']} Offline No-Gacha"),
+        (f"{BASE}games-like-pokemon-go/?filter=indoor#catalog", "Indoor Walking RPGs"),
+        (f"{BASE}pokemon-emulators/?filter=free#catalog", "Free iOS Emulators"),
+    ], aria_label="Next guide actions")
+
     main_html = f"""
 <header class="article-head" id="guide">
   <h1>{m['n_tamers']} Best iOS Monster-Taming Games Like Pokémon</h1>
-  <p class="byline">Megabonk.org · Updated 23 Dec 2026 · US App Store Live Data</p>
+  <p class="byline">Megabonk.org · Updated {SNAPSHOT_DATE_HUMAN} · US App Store Live Data</p>
   <div class="answer">
     <p><strong>Pick Coromon ($4.99 unlock) for the sharpest classic GBA Pokémon loop, EvoCreo 2 ($0.99 upfront) for the best value offline campaign, Cassette Beasts ($6.99 unlock) for open-world monster fusion, or Aniimo (free, online) for a 2026 3D open-world catch RPG.</strong> All {m['n_tamers']} entries below are verified native iOS App Store releases—{m['n_offline_full']} run fully offline and {m['n_no_gacha']} have zero gacha.</p>
   </div>
+  {tamer_actions}
 </header>
 
 <nav class="toc" aria-label="On this page">
@@ -600,6 +683,7 @@ def build_monster_tamers(data, m):
           </select>
         </div>
         <button type="button" class="filter-reset" data-role="reset">Reset</button>
+        <button type="button" class="filter-share" data-role="share">Copy Share Link</button>
       </div>
       <div class="chip-row" role="group" aria-label="Quick filters">
         <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All ({m['n_tamers']})</button>
@@ -671,13 +755,19 @@ def build_free_offline(data, m):
             "story_only": "Opening/story playable offline; live events & PvP need internet.",
             "online_only": "Continuous internet connection required.",
         }[g["offline_mode"]]
+        deep_url = ENTITY_GUIDE_URLS.get(g["slug"])
+        name_html = (
+            f'<a href="{escape(deep_url, quote=True)}">{escape(g["name"])}</a>'
+            if deep_url
+            else f'<a href="{BASE}best-monster-tamers/?game={escape(g["slug"], quote=True)}#game-{escape(g["slug"], quote=True)}">{escape(g["name"])}</a>'
+        )
         rows.append(
             f'<tr id="cost-{escape(g["slug"], quote=True)}" data-slug="{escape(g["slug"], quote=True)}" '
             f'data-name="{escape(g["name"], quote=True)}" data-rating="{g["rating"]:.2f}" '
             f'data-votes="{g["rating_count"]}" data-cost="{g["full_cost_usd"]:.2f}" '
             f'data-updated="{escape(g["updated_date"], quote=True)}" data-tags="{" ".join(tags)}">'
             f'<td><div class="game-cell">{icon_img(g["icon"], alt="")}'
-            f'<div class="game-title-block"><strong>{escape(g["name"])}</strong><span>{escape(g["subgenre"])}</span></div></div></td>'
+            f'<div class="game-title-block"><strong>{name_html}</strong><span>{escape(g["subgenre"])}</span></div></div></td>'
             f'<td>{escape(g["store_price_label"])}</td>'
             f'<td><strong>${g["full_cost_usd"]:.2f}</strong><br><span style="font-size:0.78rem;color:var(--igp-muted);">{escape(g["full_cost_label"])}</span></td>'
             f'<td>{offline_badge(g["offline_mode"])}</td>'
@@ -715,13 +805,23 @@ def build_free_offline(data, m):
         + '</div>'
     )
 
+    free_actions = action_strip_html([
+        (f"{BASE}evocreo-2-ios/", "EvoCreo 2 ($0.99 Guide)", True),
+        (f"{BASE}coromon-ios/", "Coromon ($4.99 Guide)", True),
+        (f"{BASE}cassette-beasts-ios/", "Cassette Beasts ($6.99 + RAM)", True),
+        (f"{BASE}best-monster-tamers/?filter=offline-nogacha&sort=rating-desc#catalog", "Compare Specs in Full DB"),
+        (f"{BASE}free-offline/?filter=under-5&sort=cost-asc#catalog", f"Total Cost ≤ $5 ({m['n_under_5']})"),
+        (f"{BASE}pokemon-emulators/?filter=free#catalog", "$0 Ad-Free Emulators"),
+    ], aria_label="Next budget actions")
+
     main_html = f"""
 <header class="article-head" id="guide">
   <h1>Free &amp; Offline iOS Games Like Pokémon (No-Gacha Cost Audit)</h1>
-  <p class="byline">Megabonk.org · Updated 23 Dec 2026 · US App Store Pricing &amp; IAP Check</p>
+  <p class="byline">Megabonk.org · Updated {SNAPSHOT_DATE_HUMAN} · US App Store Pricing &amp; IAP Check</p>
   <div class="answer">
     <p><strong>Most "Free" App Store monster games fall into two traps: free-to-try demos with a $2.99–$6.99 unlock, or online-only gacha battlers.</strong> Out of {m['n_tamers']} verified iOS titles, <strong>{m['n_offline_no_gacha']}</strong> deliver full offline campaigns with zero gacha—led by <strong>EvoCreo 2 ($0.99)</strong>, <strong>Nexomon ($0.99)</strong>, <strong>Nexomon: Extinction ($2.99 unlock)</strong>, and <strong>Coromon ($4.99 unlock)</strong>.</p>
   </div>
+  {free_actions}
 </header>
 
 <nav class="toc" aria-label="On this page">
@@ -751,6 +851,7 @@ def build_free_offline(data, m):
           </select>
         </div>
         <button type="button" class="filter-reset" data-role="reset">Reset</button>
+        <button type="button" class="filter-share" data-role="share">Copy Share Link</button>
       </div>
       <div class="chip-row" role="group" aria-label="Pricing and offline filters">
         <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All ({m['n_tamers']})</button>
@@ -891,13 +992,23 @@ def build_pokemon_go_likes(data, m):
         + '</div>'
     )
 
+    pogo_actions = action_strip_html([
+        (f"{BASE}games-like-pokemon-go/?filter=pedometer_step&sort=rating-desc#catalog", f"Pedometer Only ({m['n_pedometer']})", True),
+        (f"{BASE}games-like-pokemon-go/?filter=live_gps&sort=votes-desc#catalog", f"Live GPS Map ({m['n_gps_live']})", True),
+        (f"{BASE}games-like-pokemon-go/?filter=low-battery#catalog", "Low Battery Walkers"),
+        (f"{BASE}best-monster-tamers/?filter=offline-nogacha#catalog", "Couch Offline RPGs"),
+        (f"{BASE}coromon-ios/", "Coromon iOS Guide"),
+        (f"{BASE}pokemon-emulators/", "iOS Emulators"),
+    ], aria_label="Next walking guide actions")
+
     main_html = f"""
 <header class="article-head" id="guide">
   <h1>{m['n_pogo']} Best iOS Games Like Pokémon GO (GPS &amp; Walking RPGs)</h1>
-  <p class="byline">Megabonk.org · Updated 23 Dec 2026 · US App Store Live Data</p>
+  <p class="byline">Megabonk.org · Updated {SNAPSHOT_DATE_HUMAN} · US App Store Live Data</p>
   <div class="answer">
     <p><strong>Choose by how you walk:</strong> pick <strong>Monster Hunter Now</strong> (4.74 / 5) or <strong>Jurassic World Alive</strong> (4.50 / 5) for active outdoor GPS battles, <strong>Orna</strong> (4.74 / 5) for classic turn-based GPS RPG depth, <strong>Pikmin Bloom</strong> (4.81 / 5) for cozy step tracking, or <strong>MistyWay / Mettle</strong> for battery-friendly indoor Apple Health step quests. All {m['n_pogo']} apps are free to download on iPhone.</p>
   </div>
+  {pogo_actions}
 </header>
 
 <nav class="toc" aria-label="On this page">
@@ -927,6 +1038,7 @@ def build_pokemon_go_likes(data, m):
           </select>
         </div>
         <button type="button" class="filter-reset" data-role="reset">Reset</button>
+        <button type="button" class="filter-share" data-role="share">Copy Share Link</button>
       </div>
       <div class="chip-row" role="group" aria-label="Walking mode filters">
         <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All ({m['n_pogo']})</button>
@@ -1033,13 +1145,23 @@ def build_emulators(data, m):
         + '</div>'
     )
 
+    emu_actions = action_strip_html([
+        (f"{BASE}pokemon-emulators/?filter=supports-3ds#catalog", f"3DS-Capable Apps ({m['n_emu_3ds']})", True),
+        (f"{BASE}pokemon-emulators/?filter=gen-1-5#catalog", "Gen 1–5 (Delta)", True),
+        (f"{BASE}coromon-ios/", "Native GBA-Style: Coromon"),
+        (f"{BASE}evocreo-2-ios/", "Native $0.99: EvoCreo 2"),
+        (f"{BASE}cassette-beasts-ios/", "Native Fusion: Cassette Beasts"),
+        (f"{BASE}free-offline/?filter=offline-nogacha#catalog", "Offline Native Alternatives"),
+    ], aria_label="Next emulator actions")
+
     main_html = f"""
 <header class="article-head" id="guide">
   <h1>Best Pokémon Emulator for iOS (2026 App Store Comparison)</h1>
-  <p class="byline">Megabonk.org · Updated 23 Dec 2026 · US App Store Live Data</p>
+  <p class="byline">Megabonk.org · Updated {SNAPSHOT_DATE_HUMAN} · US App Store Live Data</p>
   <div class="answer">
-    <p><strong>Install Delta (free, 4.76 / 5) for Gen 1–5 Pokémon games (Red through Black 2), Manic EMU (free, 4.72 / 5) if you want 3DS cores in the same app, or RetroArch (free, iOS 12.0+) for complex ROM hacks and older iPhones.</strong> All {m['n_emus']} apps below are official Apple App Store downloads requiring zero jailbreak or sideloading—use them only with legally obtained personal backups permitted under applicable law.</p>
+    <p><strong>Install Delta (free, 4.76 / 5) for Gen 1–5 Pokémon games (Red through Black 2), Manic EMU (free, 4.71 / 5) if you want 3DS cores in the same app, or RetroArch (free, iOS 12.0+) for complex ROM hacks and older iPhones.</strong> All {m['n_emus']} apps below are official Apple App Store downloads requiring zero jailbreak or sideloading—use them only with legally obtained personal backups permitted under applicable law.</p>
   </div>
+  {emu_actions}
 </header>
 
 <nav class="toc" aria-label="On this page">
@@ -1070,6 +1192,7 @@ def build_emulators(data, m):
           </select>
         </div>
         <button type="button" class="filter-reset" data-role="reset">Reset</button>
+        <button type="button" class="filter-share" data-role="share">Copy Share Link</button>
       </div>
       <div class="chip-row" role="group" aria-label="Emulator filters">
         <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All ({m['n_emus']})</button>
@@ -1141,13 +1264,530 @@ def build_emulators(data, m):
     )
 
 
+def _lookup_tamer(data, slug):
+    for g in data["monster_tamers"]:
+        if g["slug"] == slug:
+            return g
+    return data["monster_tamers"][0]
+
+
+def build_coromon_ios(data, m):
+    g = _lookup_tamer(data, "coromon")
+    evo = _lookup_tamer(data, "evocreo-2")
+    cb = _lookup_tamer(data, "cassette-beasts")
+    actions = action_strip_html([
+        (f"{BASE}free-offline/?game=coromon#cost-coromon", "Audit Coromon $4.99 Unlock", True),
+        (f"{BASE}best-monster-tamers/?filter=offline-nogacha&sort=rating-desc#catalog", f"Compare All {m['n_offline_no_gacha']} Offline Picks", True),
+        (f"{BASE}best-monster-tamers/?filter=free-start&sort=rating-desc#catalog", "All Free-to-Try Demos"),
+        (f"{BASE}evocreo-2-ios/", "EvoCreo 2 ($0.99) Guide"),
+        (f"{BASE}cassette-beasts-ios/", "Cassette Beasts iOS Guide"),
+        (f"{BASE}pokemon-emulators/?filter=gen-1-5#catalog", "Delta Gen 1–5 Emulators"),
+    ], aria_label="Coromon next actions")
+
+    shots_html = (
+        '<div class="shot-grid">'
+        + shot_figure("/assets/ios-games-like-pokemon/screens/coromon-shot-1.webp", "Coromon four-panel iOS gameplay showing an icy trail, desert encounter, electric beam boss fight, and lava Titan chamber", eager=True)
+        + shot_figure("/assets/ios-games-like-pokemon/screens/coromon-shot-3.webp", "Coromon squad menu showing Sheartooth, Silquill, Lampyre, and Armado alongside Items, Milestones, Database, and Battle Online buttons")
+        + shot_figure("/assets/ios-games-like-pokemon/screens/coromon-shot-4.webp", "Coromon night courtyard exploration outside a timber manor with a small fiery companion following the trainer")
+        + shot_figure("/assets/ios-games-like-pokemon/screens/coromon-shot-5.webp", "Coromon frozen ice-cave sliding puzzle with on-screen touch action buttons and Checkpoint reached prompt")
+        + '</div>'
+    )
+
+    faqs = [
+        (
+            "Which Coromon starter is best for an iOS playthrough?",
+            "Cubzero (Ice) is the safest overall pick thanks to balanced stats and strong physical attack into Bearealis. Pick Toruga (Fire) if you want a fast special sweeper into Volcadon, or Nibblegar (Water) if you prefer a bulky defensive tank—just catch a Sand-type Moffel before the Electric first Titan Voltgar."
+        ),
+        (
+            "How much does the full version of Coromon cost on iOS?",
+            f"Coromon is free to download on the US App Store (v{g['version']}, {fmt_mb(g)}, iOS {g['min_ios']}+) so you can play the opening hours first. A single one-time $4.99 in-app purchase unlocks the complete offline campaign with zero forced ads or gacha banners."
+        ),
+        (
+            "How do you reroll a Potent or Perfect starter in Coromon quickly?",
+            "When you reach the Lux Solis Lab receptionist, choose the Less Extended Course to trim dialogue, then hard-save right before talking to Professor Nelson. Pick your starter and check its Potential summary: Potent starts at 17–20 (20 Potential shows 'To Next: 100 / 24') and Perfect is 21 with an alternate gold-tinted palette."
+        ),
+        (
+            "What beats Voltgar, the first Titan boss on Donar Island?",
+            "Level your main squad to 20–22, evolve a Thunderous Cave Moffel into Digmow at Lv.17 for 2x super-effective Sand moves like Boulder Barrage, and pair it with a Cut user like Armadil or a Burn setter like Embaval. Pack SP Cakes because Voltgar's 50% HP Pure Essence phase clears status effects and adds +2 SP cost to every move."
+        ),
+    ]
+
+    title = "Coromon iOS Guide: Best Starter, Traits, Voltgar & $4.99 Unlock"
+    desc = (
+        f"Coromon iOS guide (v{g['version']}, {g['rating']:.2f}/5): Cubzero vs Toruga vs Nibblegar starter picks, "
+        f"Potent/Perfect reroll steps, Voltgar boss counters, and $4.99 offline unlock audit."
+    )
+
+    main_html = f"""
+<header class="article-head" id="guide">
+  <h1>Coromon iOS Guide: Starters, Traits, Voltgar Boss &amp; $4.99 Unlock</h1>
+  <p class="byline">Megabonk.org · Updated {SNAPSHOT_DATE_HUMAN} · US App Store v{escape(g['version'])} ({g['rating']:.2f} / 5)</p>
+  <div class="answer">
+    <p><strong>Start with Cubzero (Ice) for the smoothest first run, save before Professor Nelson to roll a Potent (17–20) or Perfect (21) starter, and catch a Moffel in Thunderous Cave to evolve into Digmow (Lv.17) before challenging Voltgar.</strong> On iOS, Coromon lets you test the opening area for free before paying a one-time <strong>$4.99 full unlock</strong> for the entire 120+ creature offline campaign.</p>
+  </div>
+</header>
+
+<section class="loadout" aria-label="Recommended Coromon iOS starting setup">
+  <div class="loadout-head">
+    <span class="loadout-title">Recommended Coromon iOS Setup (Classic Offline Run)</span>
+    <span class="loadout-pill">{g['rating']:.2f} / 5 ({fmt_votes(g['rating_count'])} US) · Full Offline</span>
+  </div>
+  <div class="loadout-grid">
+    <div class="loadout-slot">{icon_img('/assets/ios-games-like-pokemon/icons/coromon.webp', cls='slot-thumb', alt='')}<div class="loadout-slot-body"><div class="slot-k">Best Starter</div><div class="slot-v">Cubzero (Ice)</div><div class="slot-n">Highest balanced stats; evolves into Bearealis</div></div></div>
+    <div class="loadout-slot">{icon_img('/assets/ios-games-like-pokemon/screens/coromon-shot-3.webp', cls='slot-thumb', alt='')}<div class="loadout-slot-body"><div class="slot-k">Reroll Target</div><div class="slot-v">Potent 17–20 / 21</div><div class="slot-n">Check 'To Next: 100 / 24' for 20 Potential</div></div></div>
+    <div class="loadout-slot">{icon_img('/assets/ios-games-like-pokemon/screens/coromon-shot-1.webp', cls='slot-thumb', alt='')}<div class="loadout-slot-body"><div class="slot-k">Titan #1 Counter</div><div class="slot-v">Digmow + Armadil</div><div class="slot-n">2x Sand &amp; Cut hits vs Lv.25 Voltgar</div></div></div>
+    <div class="loadout-slot">{icon_img('/assets/ios-games-like-pokemon/screens/coromon-shot-4.webp', cls='slot-thumb', alt='')}<div class="loadout-slot-body"><div class="slot-k">True iOS Cost</div><div class="slot-v">$4.99 One-Time</div><div class="slot-n">Free demo start · iOS {escape(g['min_ios'])}+ · {fmt_mb(g)}</div></div></div>
+  </div>
+  <p class="loadout-summary">Coromon swaps PP for Stamina Points (SP), adds built-in Nuzlocke/Randomizer toggles, and runs completely offline once unlocked (internet is only needed for online PvP or Steam cross-save). <a href="{BASE}best-monster-tamers/?game=coromon#game-coromon">Inspect Coromon in the {m['n_tamers']}-game iOS catalog →</a></p>
+  {actions}
+</section>
+
+<nav class="toc" aria-label="On this page">
+  <strong>On this page</strong>
+  <a href="#starters">Starter Comparison</a>
+  <a href="#potent-reroll">Potent &amp; Trait Reroll</a>
+  <a href="#voltgar-boss">Voltgar Titan #1</a>
+  <a href="#ios-specs">iOS Unlock &amp; Specs</a>
+  <a href="#screens">iOS Screenshots</a>
+  <a href="#mistakes">Common Mistakes</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<article class="prose">
+  <section id="starters">
+    <h2>Best Coromon Starter: Cubzero vs. Toruga vs. Nibblegar</h2>
+    <p>Coromon replaces the classic Grass starter with <strong>Ice</strong>, giving all three Lux Solis lab partners three evolutionary stages and clear squad roles. You can eventually catch the other starters in the wild, so pick for your early-game comfort on Donar Island.</p>
+    <div class="table-wrap" role="region" aria-label="Coromon starter comparison table" tabindex="0">
+      <table class="igp-table">
+        <thead>
+          <tr><th scope="col">Starter (Type)</th><th scope="col">Final Form</th><th scope="col">Combat Role</th><th scope="col">Early-Game Edge</th><th scope="col">Best For</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Cubzero (Ice)</strong></td><td>Bearealis</td><td>Balanced physical bruiser</td><td>Highest base stat total and reliable physical bulk across early routes</td><td>First playthrough &amp; Hard/Insane runs</td></tr>
+          <tr><td><strong>Toruga (Fire)</strong></td><td>Volcadon</td><td>Fast Special Attack sweeper</td><td>Outspeeds early wild encounters and threatens Electric/Ice routes safely</td><td>Fast offensive clearing &amp; speedrunners</td></tr>
+          <tr><td><strong>Nibblegar (Water)</strong></td><td>Megalobite</td><td>High-defense tank</td><td>Absorbs physical hits cleanly, though needs Sand backup for Electric Power Tower</td><td>Stall players &amp; Nuzlocke defensive anchors</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="potent-reroll">
+    <h2>Potent (17–20) &amp; Perfect (21) Starter Reroll and Traits</h2>
+    <p>Instead of binary shinies, every Coromon rolls a hidden <strong>Potential</strong> score from 1 to 21 that grants bonus stat points as it levels up: Standard (1–16, ~97%), <strong>Potent</strong> (17–20, ~2.88% with alternate colors), and <strong>Perfect</strong> (21, ~0.03% with top stat growth).</p>
+    <ol>
+      <li><strong>Select "Less Extended Course" at reception:</strong> Choosing the shorter campus briefing cuts repeat intro dialogue significantly if you plan to soft-reset.</li>
+      <li><strong>Hard-save directly before Professor Nelson:</strong> Stand in front of the starter selection trigger and save manually in the menu before speaking to Nelson.</li>
+      <li><strong>Check Potential in the summary screen:</strong> Look for the alternate color glow and Potential bar. A <strong>20 Potential</strong> starter reads <code>To Next: 100 / 24</code>, which can later be upgraded to 21 at the Potentiflator.</li>
+      <li><strong>Fix a weak Trait later on Donar Island:</strong> Every Coromon rolls a passive Trait at spawn. If you hit a Potent or Perfect starter with an awkward Trait, keep it—you can reroll its Trait later using the <strong>Traitformator</strong> on Donar Island.</li>
+    </ol>
+  </section>
+
+  <section id="voltgar-boss">
+    <h2>First Titan Boss Guide: How to Beat Voltgar (Donar Island)</h2>
+    <p><strong>Voltgar (The Bender of Storms)</strong> waits atop the Power Tower at Lv.25 (~413+ HP, Electric type) with five moves and a two-phase shift that punishes underleveled teams. Enter with your core squad at <strong>Lv.20–22+</strong> by clearing Power Tower trainers first.</p>
+    <div class="table-wrap" role="region" aria-label="Voltgar Titan boss counter squad table" tabindex="0">
+      <table class="igp-table">
+        <thead>
+          <tr><th scope="col">Squad Slot</th><th scope="col">Recommended Coromon</th><th scope="col">Where to Prep</th><th scope="col">Why It Counters Voltgar</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Primary Carry</strong></td><td><strong>Digmow</strong> (Sand)</td><td>Catch Moffel in Thunderous Cave; evolve at Lv.17</td><td>Resists Electric attacks and hits Voltgar for 2x damage with Boulder Barrage</td></tr>
+          <tr><td><strong>Secondary Breaker</strong></td><td><strong>Armadil</strong> (Cut/Tank)</td><td>Early Donar routes</td><td>Learns 2x super-effective Cut attacks like Double Slash while absorbing punches</td></tr>
+          <tr><td><strong>Status Chip</strong></td><td><strong>Embaval</strong> (Fire)</td><td>Early route / Fire slot</td><td>Applies Burn to steadily chip Voltgar's 413+ HP pool (reapply after Phase 2 cleanse)</td></tr>
+          <tr><td><strong>Consumables</strong></td><td>HP Cakes + SP Cakes + Ground Cakes</td><td>Power Tower / Town shops</td><td>Counters Shock status and Phase 2 stamina drain without losing turn tempo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Phase 2 Alert (50% HP — Pure Essence):</strong> At half health, Voltgar triggers <em>Pure Essence</em>, cleansing all active status conditions and adding <strong>+2 SP cost to every move your squad casts</strong>. Hold SP Cakes specifically for this second half instead of spamming max-cost skills during Phase 1.</p>
+  </section>
+
+  <section id="ios-specs">
+    <h2>Coromon iOS Unlock Price, Offline Scope &amp; Cross-Save Specs</h2>
+    <div class="table-wrap" role="region" aria-label="Coromon iOS technical specs comparison" tabindex="0">
+      <table class="igp-table">
+        <thead>
+          <tr><th scope="col">Spec / Question</th><th scope="col">Coromon (iOS)</th><th scope="col">How It Compares</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>App Store Model</strong></td><td>Free download + <strong>$4.99 one-time full unlock</strong></td><td>Costs more than <a href="{BASE}evocreo-2-ios/">EvoCreo 2 ($0.99)</a>, less than <a href="{BASE}cassette-beasts-ios/">Cassette Beasts ($6.99)</a></td></tr>
+          <tr><td><strong>Offline Play</strong></td><td><strong>Full campaign offline</strong> (airplane-mode safe)</td><td>Internet needed only for online PvP leaderboards or cross-platform cloud saves</td></tr>
+          <tr><td><strong>Current US Build</strong></td><td>v{escape(g['version'])} · {g['rating']:.2f} / 5 ({fmt_votes(g['rating_count'])} ratings)</td><td>Runs on older iPhones (iOS {escape(g['min_ios'])}+) at {fmt_mb(g)} reported size</td></tr>
+          <tr><td><strong>Monetization</strong></td><td><strong>Zero gacha, zero forced ads</strong></td><td>Optional cosmetics only; full 120+ roster earned in-game</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Download or inspect regional pricing directly on the {ext(g['store_url'], 'Coromon US App Store listing')}, or filter all {m['n_offline_no_gacha']} verified airplane-mode RPGs in our <a href="{BASE}free-offline/?filter=offline-nogacha&amp;sort=cost-asc#catalog">Free &amp; Offline No-Gacha Matrix</a>.</p>
+  </section>
+
+  <section id="screens">
+    <h2>Coromon iOS Gameplay Snapshots</h2>
+    {shots_html}
+  </section>
+
+  <section id="mistakes">
+    <h2>3 Common Early Mistakes on iOS</h2>
+    <ul>
+      <li><strong>Walking into Power Tower at Lv.16–18:</strong> Voltgar's Super Punch and Surge Punch one- or two-shot underleveled teams; grind tower trainers until your Sand/Cut leads pass Lv.20.</li>
+      <li><strong>Ignoring SP Cakes before Phase 2:</strong> Running out of Stamina forces wasted Rest turns once Pure Essence adds +2 SP to every attack.</li>
+      <li><strong>Throwing away a Potent/Perfect roll over a bad Trait:</strong> Potential is far rarer than Traits—keep the high-Potential starter and swap its Trait at Donar Island's Traitformator.</li>
+    </ul>
+  </section>
+
+  {faq_section(faqs)}
+</article>
+"""
+    return render_shell(
+        title=title,
+        description=desc,
+        canonical=f"{SITE}{BASE}coromon-ios/",
+        body_class=f"guide-layout {GAME}-theme {GAME}-guide",
+        data_format="build",
+        og_image="/assets/ios-games-like-pokemon/screens/coromon-shot-1.webp",
+        main_html=main_html,
+        include_ad=True,
+    )
+
+
+def build_evocreo2_ios(data, m):
+    g = _lookup_tamer(data, "evocreo-2")
+    coro = _lookup_tamer(data, "coromon")
+    nex = _lookup_tamer(data, "nexomon-1")
+    actions = action_strip_html([
+        (f"{BASE}free-offline/?game=evocreo-2#cost-evocreo-2", "Audit EvoCreo 2 $0.99 Cost", True),
+        (f"{BASE}best-monster-tamers/?filter=under-5&sort=rating-desc#catalog", f"All {m['n_under_5']} Games Under $5", True),
+        (f"{BASE}best-monster-tamers/?filter=new-2526&sort=rating-desc#catalog", f"2025–2026 New ({m['n_new_2526']})"),
+        (f"{BASE}coromon-ios/", "Compare vs Coromon ($4.99)"),
+        (f"{BASE}cassette-beasts-ios/", "Cassette Beasts iOS Guide"),
+        (f"{BASE}free-offline/?filter=offline-nogacha#catalog", f"{m['n_offline_no_gacha']} Offline No-Gacha"),
+    ], aria_label="EvoCreo 2 next actions")
+
+    shots_html = (
+        '<div class="shot-grid">'
+        + shot_figure("/assets/ios-games-like-pokemon/screens/evocreo-2.webp", "EvoCreo 2 iOS showcase displaying multiple colorful Creo creatures grouped across a grassy Shoru valley", eager=True)
+        + shot_figure("/assets/ios-games-like-pokemon/screens/evocreo-2-shot-1.webp", "EvoCreo 2 iOS monster battle screen showing two fiery Creo fighting in front of a desert volcano with trainer portraits and elemental gauges")
+        + shot_figure("/assets/ios-games-like-pokemon/screens/evocreo-2-shot-2.webp", "EvoCreo 2 three-stage fire creature evolution line showing progression from starter flame form to armored beast")
+        + shot_figure("/assets/ios-games-like-pokemon/screens/evocreo-2-shot-3.webp", "EvoCreo 2 three-panel open-world biome overview showing highland cliffs, Shoru town buildings, and coastal wooden docks")
+        + '</div>'
+    )
+
+    faqs = [
+        (
+            "Who are the 4 starter Creo in EvoCreo 2, and which one is best?",
+            "You pick from Jamra (Fire, offensive burst), Fylopin (Water/Nature, balanced dual-type coverage), Kalumunk (Air, speed and evasion), or Yeterra (Earth, physical tank). Fylopin is the easiest all-rounder for first runs, while Jamra clears early encounters fastest—and every starter can also be caught in the wild later."
+        ),
+        (
+            "Does EvoCreo 2 on iOS have ads, gacha, or required online checks?",
+            f"No. EvoCreo 2 (v{g['version']}, {g['rating']:.2f} / 5 across {fmt_votes(g['rating_count'])} US ratings) is a $0.99 upfront premium RPG with zero forced ads, zero gacha banners, and a full 30+ hour offline story campaign across Shoru."
+        ),
+        (
+            "Can you catch all four starters in EvoCreo 2 without trading?",
+            "Yes. All four Shoru Police Academy starters (Jamra, Fylopin, Kalumunk, and Yeterra) appear in wild habitats later in the campaign, so your initial pick never locks you out of completing the 300+ Creo roster."
+        ),
+        (
+            "Should I buy EvoCreo 2 ($0.99) or Coromon ($4.99) on iPhone?",
+            "Pick EvoCreo 2 if you want the lowest upfront price ($0.99), active Dec 2026 patches, and a sprawling 300+ creature collection loop with save-anywhere convenience. Pick Coromon ($4.99 unlock) if you prioritize tight GBA pixel presentation, Titan puzzle dungeons, and built-in Nuzlocke/Randomizer rules."
+        ),
+    ]
+
+    title = "EvoCreo 2 iOS Guide: 4 Starters, Team Tips & $0.99 Offline Audit"
+    desc = (
+        f"EvoCreo 2 iOS guide (v{g['version']}, {g['rating']:.2f}/5): Jamra, Fylopin, Kalumunk & Yeterra starter "
+        f"breakdown, energy cooldown tips, rarity tiers, and $0.99 offline audit."
+    )
+
+    main_html = f"""
+<header class="article-head" id="guide">
+  <h1>EvoCreo 2 iOS Guide: Best Starter, Team Tips &amp; $0.99 Audit</h1>
+  <p class="byline">Megabonk.org · Updated {SNAPSHOT_DATE_HUMAN} · US App Store v{escape(g['version'])} ({g['rating']:.2f} / 5)</p>
+  <div class="answer">
+    <p><strong>Pick Fylopin (Water/Nature) for the broadest early elemental coverage or Jamra (Fire) for raw burst damage—and don't stress over locking out the other three, because every starter can be caught in the wild later in Shoru.</strong> At <strong>$0.99 upfront</strong> with zero ads and full offline play, EvoCreo 2 is the highest-value native iOS monster RPG in our {m['n_tamers']}-game catalog.</p>
+  </div>
+</header>
+
+<section class="loadout" aria-label="Recommended EvoCreo 2 iOS starting setup">
+  <div class="loadout-head">
+    <span class="loadout-title">Recommended EvoCreo 2 iOS Start (Shoru Academy)</span>
+    <span class="loadout-pill">{g['rating']:.2f} / 5 ({fmt_votes(g['rating_count'])} US) · $0.99 Upfront</span>
+  </div>
+  <div class="loadout-grid">
+    <div class="loadout-slot">{icon_img('/assets/ios-games-like-pokemon/icons/evocreo-2.webp', cls='slot-thumb', alt='')}<div class="loadout-slot-body"><div class="slot-k">Best All-Rounder</div><div class="slot-v">Fylopin</div><div class="slot-n">Water / Nature dual-type coverage &amp; utility</div></div></div>
+    <div class="loadout-slot">{icon_img('/assets/ios-games-like-pokemon/screens/evocreo-2-shot-2.webp', cls='slot-thumb', alt='')}<div class="loadout-slot-body"><div class="slot-k">Fastest Sweeper</div><div class="slot-v">Jamra (Fire)</div><div class="slot-n">Heavy offensive output for early academy trials</div></div></div>
+    <div class="loadout-slot">{icon_img('/assets/ios-games-like-pokemon/screens/evocreo-2-shot-3.webp', cls='slot-thumb', alt='')}<div class="loadout-slot-body"><div class="slot-k">Must-Have Utility</div><div class="slot-v">Field-Skill Creo</div><div class="slot-n">Grab Hop &amp; traversal skills early to skip backtracking</div></div></div>
+    <div class="loadout-slot">{icon_img('/assets/ios-games-like-pokemon/screens/evocreo-2-shot-1.webp', cls='slot-thumb', alt='')}<div class="loadout-slot-body"><div class="slot-k">True iOS Cost</div><div class="slot-v">$0.99 · No Ads</div><div class="slot-n">300+ Creo · iOS {escape(g['min_ios'])}+ · {fmt_mb(g)}</div></div></div>
+  </div>
+  <p class="loadout-summary">Unlike classic PP-only RPGs, EvoCreo 2 revolves around move cooldowns, energy bars, passive traits, and over 200 swappable skills across a 30+ hour offline story with 50+ side missions. <a href="{BASE}best-monster-tamers/?game=evocreo-2#game-evocreo-2">Inspect EvoCreo 2 in the {m['n_tamers']}-game iOS catalog →</a></p>
+  {actions}
+</section>
+
+<nav class="toc" aria-label="On this page">
+  <strong>On this page</strong>
+  <a href="#starters">4 Starter Creo Compared</a>
+  <a href="#team-mechanics">Energy, Skills &amp; Squad Loop</a>
+  <a href="#rarities">Color Variants &amp; Saving</a>
+  <a href="#ios-value">$0.99 vs Coromon &amp; Nexomon</a>
+  <a href="#screens">iOS Screenshots</a>
+  <a href="#mistakes">Common Mistakes</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<article class="prose">
+  <section id="starters">
+    <h2>EvoCreo 2 Starter Guide: Jamra vs. Fylopin vs. Kalumunk vs. Yeterra</h2>
+    <p>As a new Shoru Police Academy cadet, you choose from four starter Creo. Because wild habitats later let you capture the three starters you skipped, choose based on the combat tempo you want during your first 10 hours.</p>
+    <div class="table-wrap" role="region" aria-label="EvoCreo 2 four starters comparison" tabindex="0">
+      <table class="igp-table">
+        <thead>
+          <tr><th scope="col">Starter Creo</th><th scope="col">Element</th><th scope="col">Role &amp; Feel</th><th scope="col">Why Pick It</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Fylopin</strong></td><td>Water / Nature</td><td>Balanced dual-type utility</td><td>Dual affinity covers early elemental gaps while offering strong defensive flexibility</td></tr>
+          <tr><td><strong>Jamra</strong></td><td>Fire</td><td>High-damage offensive attacker</td><td>Burns through early wild encounters and academy fights with heavy Fire moves</td></tr>
+          <tr><td><strong>Kalumunk</strong></td><td>Air</td><td>Fast speed &amp; evasion striker</td><td>Acts first reliably and pairs well with tempo/status setups</td></tr>
+          <tr><td><strong>Yeterra</strong></td><td>Earth</td><td>Sturdy physical tank</td><td>High physical resistance for grinding down tough boss encounters safely</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="team-mechanics">
+    <h2>Early Squad Strategy: Energy Cooldowns, Skills &amp; Field Traversal</h2>
+    <div class="table-wrap" role="region" aria-label="EvoCreo 2 core combat and exploration mechanics" tabindex="0">
+      <table class="igp-table">
+        <thead>
+          <tr><th scope="col">System</th><th scope="col">How It Works in EvoCreo 2</th><th scope="col">Actionable Early-Game Habit</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Energy &amp; Cooldowns</strong></td><td>Heavy moves draw energy and enter turn cooldowns instead of using fixed PP charges</td><td>Keep one low-cost basic move slotted alongside burst attacks so your lead never stalls out</td></tr>
+          <tr><td><strong>200+ Move Swaps &amp; Evolution</strong></td><td>Lower-stage Creo can retain key utility skills after evolving</td><td>Slot versatile attacks and utility abilities before triggering major evolutions</td></tr>
+          <tr><td><strong>Field Exploration Skills</strong></td><td>Shoru caves and ledges require field traits (such as Hop) to reach hidden chests</td><td>Keep at least one traversal-utility Creo in your active squad to avoid constant backtracking</td></tr>
+          <tr><td><strong>Active Roster EXP Sharing</strong></td><td>Swapping a Creo into battle—even briefly—earns experience points</td><td>Rotate your full party during academy missions so no single boss walls an underleveled team</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="rarities">
+    <h2>Creo Rarity Color Variants &amp; Save-Anywhere Habits</h2>
+    <p>Wild Creo spawn across four visual rarity tiers: <strong>Common</strong>, <strong>Rare</strong>, <strong>Crystal</strong>, and <strong>Elite</strong> color variants. Keep capture links stocked whenever you enter new grottos or tall grass so you never miss a Crystal or Elite encounter.</p>
+    <p>EvoCreo 2 supports <strong>saving anywhere</strong> directly from the menu. Make a quick manual save before stepping into unfamiliar caves, academy boss trials, or rare spawns—mobile multitasking can suspend apps in the background if you switch away mid-dungeon.</p>
+  </section>
+
+  <section id="ios-value">
+    <h2>iOS Value Audit: EvoCreo 2 ($0.99) vs. Coromon &amp; Nexomon</h2>
+    <div class="table-wrap" role="region" aria-label="Budget offline iOS monster RPG value comparison" tabindex="0">
+      <table class="igp-table">
+        <thead>
+          <tr><th scope="col">Game</th><th scope="col">True Full Cost</th><th scope="col">US Rating &amp; Version</th><th scope="col">Size / Min iOS</th><th scope="col">Standout Strength</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>EvoCreo 2</strong></td><td><strong>$0.99 upfront</strong></td><td>{g['rating']:.2f} / 5 ({fmt_votes(g['rating_count'])}) · v{escape(g['version'])}</td><td>{fmt_mb(g)} · iOS {escape(g['min_ios'])}+</td><td>300+ Creo, 30+ hr offline campaign, active Dec 2026 patches</td></tr>
+          <tr><td><a href="{BASE}coromon-ios/"><strong>Coromon</strong></a></td><td>$4.99 unlock</td><td>{coro['rating']:.2f} / 5 ({fmt_votes(coro['rating_count'])}) · v{escape(coro['version'])}</td><td>{fmt_mb(coro)} · iOS {escape(coro['min_ios'])}+</td><td>GBA pixel polish, Titan bosses, Potent/Perfect hunting &amp; Nuzlocke</td></tr>
+          <tr><td><a href="{BASE}best-monster-tamers/?game=nexomon-1#game-nexomon-1"><strong>Nexomon</strong></a></td><td>$0.99 upfront</td><td>{nex['rating']:.2f} / 5 ({fmt_votes(nex['rating_count'])}) · v{escape(nex['version'])}</td><td>{fmt_mb(nex)} · iOS {escape(nex['min_ios'])}+</td><td>Classic 2D story campaign with lower iOS 13.0 floor</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Inspect live regional pricing on the {ext(g['store_url'], 'EvoCreo 2 US App Store page')}, or compare all {m['n_under_5']} verified picks at $5 or less in our <a href="{BASE}free-offline/?filter=under-5&amp;sort=cost-asc#catalog">Under-$5 Offline Filter</a>.</p>
+  </section>
+
+  <section id="screens">
+    <h2>EvoCreo 2 iOS Gameplay &amp; Evolution Previews</h2>
+    {shots_html}
+  </section>
+
+  <section id="mistakes">
+    <h2>3 Early Mistakes to Avoid in Shoru</h2>
+    <ul>
+      <li><strong>Over-leveling only your starter:</strong> Cooldown windows punish solo carries; swap secondary Creo into fights early so your whole squad shares EXP.</li>
+      <li><strong>Loading four high-cooldown nukes on one Creo:</strong> Leaving no low-energy filler move creates dead turns during boss fights.</li>
+      <li><strong>Skipping manual saves before caves:</strong> Use the menu save-anywhere option right before tough trainers or new grottos so iOS background refreshes never cost progress.</li>
+    </ul>
+  </section>
+
+  {faq_section(faqs)}
+</article>
+"""
+    return render_shell(
+        title=title,
+        description=desc,
+        canonical=f"{SITE}{BASE}evocreo-2-ios/",
+        body_class=f"guide-layout {GAME}-theme {GAME}-guide",
+        data_format="build",
+        og_image="/assets/ios-games-like-pokemon/screens/evocreo-2-shot-2.webp",
+        main_html=main_html,
+        include_ad=True,
+    )
+
+
+def build_cassette_beasts_ios(data, m):
+    g = _lookup_tamer(data, "cassette-beasts")
+    actions = action_strip_html([
+        (f"{BASE}free-offline/?game=cassette-beasts#cost-cassette-beasts", "Audit $6.99 Unlock & Offline", True),
+        (f"{BASE}best-monster-tamers/?filter=new-2526&sort=rating-desc#catalog", f"All {m['n_new_2526']} New 2025–2026 RPGs", True),
+        (f"{BASE}best-monster-tamers/?filter=offline-nogacha&sort=rating-desc#catalog", f"{m['n_offline_no_gacha']} Offline No-Gacha"),
+        (f"{BASE}coromon-ios/", "Low-RAM Alternative: Coromon"),
+        (f"{BASE}evocreo-2-ios/", "Budget Alternative: EvoCreo 2"),
+        (f"{BASE}free-offline/?filter=free_to_try#catalog", "All Free-to-Try Demos"),
+    ], aria_label="Cassette Beasts next actions")
+
+    shots_html = (
+        '<div class="shot-grid">'
+        + shot_figure("/assets/ios-games-like-pokemon/screens/cassette-beasts-shot-3.webp", "Cassette Beasts Archangel boss battle against Lv.105 Morgante showing the cassette FIGHT, SWITCH, ITEM, FLEE, RECORD, and FUSE bar", eager=True)
+        + shot_figure("/assets/ios-games-like-pokemon/screens/cassette-beasts-shot-1.webp", "Cassette Beasts Harbourtown plaza exploration on iPadOS with top-left minimap and on-screen touch action buttons")
+        + shot_figure("/assets/ios-games-like-pokemon/screens/cassette-beasts-shot-2.webp", "Cassette Beasts New Wirral open-world traversal climbing vine cliffs with touch movement controls")
+        + shot_figure("/assets/ios-games-like-pokemon/screens/cassette-beasts-shot-4.webp", "Cassette Beasts nighttime campfire menu displaying Rest, Party, Tape Storage, Inventory, and resource count")
+        + '</div>'
+    )
+
+    faqs = [
+        (
+            "Which iPhones and iPads crash on Cassette Beasts iOS?",
+            "Raw Fury's official US App Store listing explicitly warns that RAM limits can cause crashes on standard iPhone 12, standard iPhone 13, iPhone XS, iPhone XR, iPhone SE (2nd gen), iPad 7th/8th/9th gen, and iPad mini 5th gen. All iPhone Pro and iPad Pro models are supported in full (iOS 17.0+ required)."
+        ),
+        (
+            "Does Cassette Beasts on iOS include multiplayer?",
+            "No. The iOS App Store edition covers the base single-player campaign (v1.5.16) without the PC/console multiplayer update. Test the free opening demo first before paying the $6.99 one-time full unlock."
+        ),
+        (
+            "Should you pick Candevil or Bansheep as your starter in Cassette Beasts?",
+            "Pick Candevil and remaster via Alchemy → Malchemy → Miasmodeus (Poison) for the strongest ranged caster, or pick Bansheep and remaster via Ascend to the Afterlife → Wooltergeist → Ramtasm (Astral) for a fast melee sweeper. Both starters can also be recorded later in New Wirral."
+        ),
+        (
+            "What are the best early sticker synergies in Cassette Beasts?",
+            "Check Wilma's sticker vending machine in Harbourtown Town Hall regularly. Pair Custom Starter (or Random Starter) with high-impact attacks like Headshot to trigger free 0-AP opening bursts, add Echolocation for multi-target/accuracy pressure, and peel useful passives off spare tapes."
+        ),
+    ]
+
+    title = "Cassette Beasts iOS Guide: RAM Check, Starters & Fusion Builds"
+    desc = (
+        f"Cassette Beasts iOS guide (v{g['version']}, {g['rating']:.2f}/5): official low-RAM crash device list, "
+        f"$6.99 unlock audit, Candevil & Bansheep remasters, and top sticker fusion builds."
+    )
+
+    main_html = f"""
+<header class="article-head" id="guide">
+  <h1>Cassette Beasts iOS Guide: Device RAM Check, Starters &amp; Builds</h1>
+  <p class="byline">Megabonk.org · Updated {SNAPSHOT_DATE_HUMAN} · US App Store v{escape(g['version'])} ({g['rating']:.2f} / 5)</p>
+  <div class="answer">
+    <p><strong>Test the free opening demo on your actual iPhone or iPad before buying the $6.99 full unlock: Raw Fury's official App Store notice flags low-RAM crashes on standard iPhone 12/13, XS/XR, SE 2, and base iPads (7th–9th gen), while all iPhone Pro and iPad Pro models are fully supported.</strong> For your first starter, pick <strong>Candevil → Miasmodeus</strong> (Poison ranged caster) or <strong>Bansheep → Ramtasm</strong> (Astral melee sweeper).</p>
+  </div>
+</header>
+
+<section class="loadout" aria-label="Recommended Cassette Beasts iOS setup">
+  <div class="loadout-head">
+    <span class="loadout-title">Recommended Cassette Beasts iOS Setup (Single-Player)</span>
+    <span class="loadout-pill">{g['rating']:.2f} / 5 ({fmt_votes(g['rating_count'])} US) · iOS {escape(g['min_ios'])}+</span>
+  </div>
+  <div class="loadout-grid">
+    <div class="loadout-slot">{icon_img('/assets/ios-games-like-pokemon/icons/cassette-beasts.webp', cls='slot-thumb', alt='')}<div class="loadout-slot-body"><div class="slot-k">Top Starter Path</div><div class="slot-v">Candevil → Miasmodeus</div><div class="slot-n">Alchemy branch (Poison ranged powerhouse)</div></div></div>
+    <div class="loadout-slot">{icon_img('/assets/ios-games-like-pokemon/screens/cassette-beasts-shot-1.webp', cls='slot-thumb', alt='')}<div class="loadout-slot-body"><div class="slot-k">Hardware Floor</div><div class="slot-v">iPhone Pro / iPad Pro</div><div class="slot-n">Avoid low-RAM crashes listed by Raw Fury</div></div></div>
+    <div class="loadout-slot">{icon_img('/assets/ios-games-like-pokemon/screens/cassette-beasts-shot-2.webp', cls='slot-thumb', alt='')}<div class="loadout-slot-body"><div class="slot-k">Core Sticker Combo</div><div class="slot-v">Custom Starter + Headshot</div><div class="slot-n">0-AP turn-zero burst + Echolocation utility</div></div></div>
+    <div class="loadout-slot">{icon_img('/assets/ios-games-like-pokemon/screens/cassette-beasts-shot-3.webp', cls='slot-thumb', alt='')}<div class="loadout-slot-body"><div class="slot-k">True iOS Cost</div><div class="slot-v">$6.99 One-Time</div><div class="slot-n">Free demo start · Offline · No multiplayer</div></div></div>
+  </div>
+  <p class="loadout-summary">Cassette Beasts trades catch balls for retro cassette tapes and lets you fuse any two active monster forms mid-battle. It runs completely offline with zero ads once unlocked, but omits the PC/console multiplayer mode on iOS. <a href="{BASE}best-monster-tamers/?game=cassette-beasts#game-cassette-beasts">Inspect Cassette Beasts in the {m['n_tamers']}-game iOS catalog →</a></p>
+  {actions}
+</section>
+
+<nav class="toc" aria-label="On this page">
+  <strong>On this page</strong>
+  <a href="#device-ram">Official RAM &amp; Device Check</a>
+  <a href="#starters">Candevil &amp; Bansheep Remasters</a>
+  <a href="#fusion-stickers">Fusion &amp; Sticker Builds</a>
+  <a href="#screens">iOS Screenshots</a>
+  <a href="#mistakes">Common Mistakes</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<article class="prose">
+  <section id="device-ram">
+    <h2>iOS Device Compatibility &amp; Official RAM Crash List</h2>
+    <p>Cassette Beasts holds a lower US App Store rating ({g['rating']:.2f} / 5) than <a href="{BASE}coromon-ios/">Coromon</a> primarily because its Godot open-world port demands generous device RAM and requires <strong>iOS {escape(g['min_ios'])}+</strong> ({fmt_mb(g)}). Check this official Raw Fury device split before paying $6.99:</p>
+    <div class="table-wrap" role="region" aria-label="Cassette Beasts iOS RAM compatibility matrix" tabindex="0">
+      <table class="igp-table">
+        <thead>
+          <tr><th scope="col">Hardware Tier</th><th scope="col">Specific Apple Models</th><th scope="col">Expected Experience &amp; Advice</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="badge badge-mint">Fully Supported</span></td><td><strong>All iPhone Pro models</strong> &amp; <strong>all iPad Pro models</strong> (plus newer high-RAM flagships)</td><td>Smooth open-world performance and stable Rogue Fusion battles; safe to buy the $6.99 full unlock after the demo</td></tr>
+          <tr><td><span class="badge badge-coral">Official RAM Crash Warning</span></td><td><strong>Standard iPhone 12 &amp; 13</strong>, iPhone XS, iPhone XR, iPhone SE (2nd gen), iPad 7th/8th/9th gen, iPad mini 5th gen</td><td>App Store listing warns of memory crashes—close background apps, test the free demo thoroughly, or pick <a href="{BASE}coromon-ios/">Coromon (iOS 13.0+)</a> instead</td></tr>
+          <tr><td><span class="badge badge-amber">Feature Boundary</span></td><td>All iOS &amp; iPadOS builds (v{escape(g['version'])})</td><td><strong>Single-player offline only</strong>; the multiplayer update is omitted from the iOS App Store edition</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Test the free trial directly via the {ext(g['store_url'], 'Cassette Beasts US App Store page')}, or compare lighter offline alternatives in our <a href="{BASE}free-offline/?filter=offline-nogacha&amp;sort=cost-asc#catalog">Offline No-Gacha Cost Audit</a>.</p>
+  </section>
+
+  <section id="starters">
+    <h2>Starter Choice &amp; 5-Star Remaster Branches (Candevil vs. Bansheep)</h2>
+    <p>Kayleigh offers two Beast-type starting tapes—<strong>Candevil</strong> and <strong>Bansheep</strong>—and both split into two distinct 5-star Remaster trees. Turn off auto-save briefly before confirming a Remaster if you want to preview the alternate branch on iOS.</p>
+    <div class="table-wrap" role="region" aria-label="Cassette Beasts starter remaster tree comparison" tabindex="0">
+      <table class="igp-table">
+        <thead>
+          <tr><th scope="col">Starter</th><th scope="col">Remaster Branch</th><th scope="col">Final Form &amp; Type</th><th scope="col">Stat Focus &amp; Verdict</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Candevil</strong></td><td><strong>Alchemy</strong> (Recommended)</td><td>Malchemy → <strong>Miasmodeus</strong> (Poison)</td><td>High Ranged Attack &amp; Speed; strongest all-around offensive starter tree for endgame</td></tr>
+          <tr><td><strong>Candevil</strong></td><td>Machinery</td><td>Vendemon → <strong>Gumbaal</strong> (Metal)</td><td>Higher Melee/Ranged Defense; slower tanky wall for attrition teams</td></tr>
+          <tr><td><strong>Bansheep</strong></td><td><strong>Ascend to the Afterlife</strong> (Recommended)</td><td>Wooltergeist → <strong>Ramtasm</strong> (Astral)</td><td>High Melee Attack &amp; Speed; strong fast physical sweeper with tricky Astral matchups</td></tr>
+          <tr><td><strong>Bansheep</strong></td><td>Return to the Earth</td><td>Zombleat → <strong>Capricorpse</strong> (Earth)</td><td>Slower physical bruiser built for raw bulk and survivability</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="fusion-stickers">
+    <h2>Fusion Chemistry &amp; Top Early Sticker Builds</h2>
+    <p>Moves in Cassette Beasts are modular <strong>Stickers</strong> you can peel off one tape and paste onto another. Record wild creatures even when you do not plan to keep them just to harvest rare passives, and inspect <strong>Wilma's sticker vending machine in Harbourtown Town Hall</strong> regularly.</p>
+    <div class="table-wrap" role="region" aria-label="Cassette Beasts high-impact sticker and fusion synergies" tabindex="0">
+      <table class="igp-table">
+        <thead>
+          <tr><th scope="col">Build / Synergy</th><th scope="col">Key Stickers / Mechanic</th><th scope="col">How It Wins Tough Fights</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Turn-Zero Opener</strong></td><td><strong>Custom Starter</strong> / <strong>Random Starter</strong> + <strong>Headshot</strong></td><td>Fires high-damage attacks automatically for 0 AP before enemies act, shredding wild fusions and Ranger fights</td></tr>
+          <tr><td><strong>Setup &amp; Pressure</strong></td><td><strong>Echolocation</strong> + Ranged/Melee Sweepers</td><td>Turns single-target hits into multi-target pressure while bypassing accuracy roadblocks</td></tr>
+          <tr><td><strong>Minimalist Passive</strong></td><td>Empty-Slot Passive Stickers</td><td>Grants scaling evasion, defense, or accuracy per empty sticker slot on streamlined boss tapes</td></tr>
+          <tr><td><strong>Partner Fusion Timing</strong></td><td>High Partner Hearts + Elemental Type Chemistry</td><td>Save Fusion Meter for Rogue Fusions and Archangels; combine paired elements (such as Fire/Water or Water/Lightning) to stack status buffs and shared HP</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="screens">
+    <h2>Cassette Beasts iOS &amp; iPadOS Gameplay Snapshots</h2>
+    {shots_html}
+  </section>
+
+  <section id="mistakes">
+    <h2>3 Common iOS Mistakes to Avoid</h2>
+    <ul>
+      <li><strong>Paying $6.99 without testing demo stability first:</strong> On lower-RAM iPhones/iPads, play through Harbourtown and several fights in the free demo to confirm your device handles open-world transitions cleanly.</li>
+      <li><strong>Ignoring Harbourtown Town Hall's vending machine:</strong> Wilma's randomized sticker packs frequently drop uncommon/rare move stickers that accelerate mid-game builds far faster than grinding levels.</li>
+      <li><strong>Skipping partner side quests:</strong> Raising relationship hearts with Kayleigh and later companions directly boosts Fusion power against Archangel bosses.</li>
+    </ul>
+  </section>
+
+  {faq_section(faqs)}
+</article>
+"""
+    return render_shell(
+        title=title,
+        description=desc,
+        canonical=f"{SITE}{BASE}cassette-beasts-ios/",
+        body_class=f"guide-layout {GAME}-theme {GAME}-guide",
+        data_format="build",
+        og_image="/assets/ios-games-like-pokemon/screens/cassette-beasts.webp",
+        main_html=main_html,
+        include_ad=True,
+    )
+
+
 def build_about(data, m, email):
     title = "About This iOS Games Like Pokémon Guide"
     desc = f"Editorial method, live US App Store verification across {m['n_total_catalog']} main catalog apps (plus {m['n_official']} official Pokémon apps), and independence notice for Megabonk.org."
     main_html = f"""
 <header class="article-head" id="guide">
   <h1>About This iOS Games Like Pokémon Guide</h1>
-  <p class="byline">Megabonk.org · Updated 23 Dec 2026</p>
+  <p class="byline">Megabonk.org · Updated {SNAPSHOT_DATE_HUMAN}</p>
 </header>
 <article class="prose">
   <section id="independence">
@@ -1156,7 +1796,7 @@ def build_about(data, m, email):
   </section>
   <section id="methodology">
     <h2>How App Store Listings Are Verified</h2>
-    <p>Every game and emulator across our {m['n_total_catalog']} main catalog entries ({m['n_tamers']} monster-taming RPGs, {m['n_pogo']} walking games, and {m['n_emus']} official emulators) plus {m['n_official']} official Pokémon apps is checked against Apple's US iTunes lookup data as of 23 December 2026 for live price, rating, rating volume, version number, last update date, minimum iOS version, and App Store reported size (decimal MB derived from Apple's <code>fileSizeBytes</code> metadata). One-time unlock IAP prices, offline boundaries, and discontinuation notices are cross-checked against publisher notices and US App Store lookups.</p>
+    <p>Every game and emulator across our {m['n_total_catalog']} main catalog entries ({m['n_tamers']} monster-taming RPGs, {m['n_pogo']} walking games, and {m['n_emus']} official emulators) plus {m['n_official']} official Pokémon apps is checked against Apple's US iTunes lookup data as of 30 December 2026 for live price, rating, rating volume, version number, last update date, minimum iOS version, and App Store reported size (decimal MB derived from Apple's <code>fileSizeBytes</code> metadata). One-time unlock IAP prices, offline boundaries, device RAM notices, and discontinuation notices are cross-checked against publisher notices and US App Store lookups.</p>
     <p>App Store prices, regional promotions, and compatibility can change at any time. Megabonk.org does not host, distribute, or link to copyrighted game ROMs or BIOS files.</p>
   </section>
   <section id="coverage">
@@ -1167,6 +1807,9 @@ def build_about(data, m, email):
       <li><a href="{BASE}free-offline/">Free, Offline &amp; Zero-Gacha Cost Audit</a></li>
       <li><a href="{BASE}games-like-pokemon-go/">iOS GPS &amp; Pedometer Games Like Pokémon GO ({m['n_pogo']} games)</a></li>
       <li><a href="{BASE}pokemon-emulators/">Official App Store Emulator Comparison ({m['n_emus']} apps)</a></li>
+      <li><a href="{BASE}coromon-ios/">Coromon iOS Starter, Trait &amp; Voltgar Boss Guide</a></li>
+      <li><a href="{BASE}evocreo-2-ios/">EvoCreo 2 iOS Starter, Squad &amp; $0.99 Audit Guide</a></li>
+      <li><a href="{BASE}cassette-beasts-ios/">Cassette Beasts iOS RAM Check, Starters &amp; Fusion Guide</a></li>
     </ul>
   </section>
   <section id="corrections">
@@ -1193,7 +1836,7 @@ def build_contact(m, email):
     main_html = f"""
 <header class="article-head" id="guide">
   <h1>Contact &amp; Corrections</h1>
-  <p class="byline">Megabonk.org · Updated 23 Dec 2026</p>
+  <p class="byline">Megabonk.org · Updated {SNAPSHOT_DATE_HUMAN}</p>
 </header>
 <article class="prose">
   <section id="email">
@@ -1243,6 +1886,9 @@ def build_404(m):
       <article class="pick-card"><h3><a href="{BASE}free-offline/">Free &amp; Offline Audit</a></h3><p>{m['n_offline_no_gacha']} full offline zero-gacha picks and true unlock costs.</p></article>
       <article class="pick-card"><h3><a href="{BASE}games-like-pokemon-go/">{m['n_pogo']} Games Like Pokémon GO</a></h3><p>Live GPS map games vs indoor Apple Health step RPGs.</p></article>
       <article class="pick-card"><h3><a href="{BASE}pokemon-emulators/">{m['n_emus']} Official iOS Emulators</a></h3><p>Delta vs Manic EMU vs RetroArch compatibility and setup.</p></article>
+      <article class="pick-card"><h3><a href="{BASE}coromon-ios/">Coromon iOS Guide</a></h3><p>Starters, Potent rerolls, Voltgar Titan boss &amp; $4.99 unlock.</p></article>
+      <article class="pick-card"><h3><a href="{BASE}evocreo-2-ios/">EvoCreo 2 iOS Guide</a></h3><p>4 starters, energy cooldown tactics &amp; $0.99 offline audit.</p></article>
+      <article class="pick-card"><h3><a href="{BASE}cassette-beasts-ios/">Cassette Beasts iOS Guide</a></h3><p>Official RAM crash list, starter remasters &amp; fusion builds.</p></article>
     </div>
   </section>
 </article>
@@ -1334,7 +1980,7 @@ def sync_shared_registries(rendered_pages, data):
     seo_cfg["pages"] = dict(new_items)
     write_with_eol(seo_path, json.dumps(seo_cfg, indent=2, ensure_ascii=False) + "\n", seo_eol)
 
-    # 2. pages_list.txt — 7 indexable URLs (exclude 404), in-place order
+    # 2. pages_list.txt — 10 indexable URLs (exclude 404), in-place order
     pl_path = ROOT / "pages_list.txt"
     pl_text, pl_eol = read_with_eol(pl_path)
     pl_lines = [ln for ln in pl_text.splitlines() if ln.strip()]
@@ -1344,6 +1990,9 @@ def sync_shared_registries(rendered_pages, data):
         f"{SITE}{BASE}free-offline/",
         f"{SITE}{BASE}games-like-pokemon-go/",
         f"{SITE}{BASE}pokemon-emulators/",
+        f"{SITE}{BASE}coromon-ios/",
+        f"{SITE}{BASE}evocreo-2-ios/",
+        f"{SITE}{BASE}cassette-beasts-ios/",
         f"{SITE}{BASE}about/",
         f"{SITE}{BASE}contact/",
     ]
@@ -1354,7 +2003,7 @@ def sync_shared_registries(rendered_pages, data):
     )
     write_with_eol(pl_path, "\n".join(pl_updated) + "\n", pl_eol)
 
-    # 3. config/integrations.json — exact AdSense on 5 ordinary pages + local catalog.js on 4 interactive pages
+    # 3. config/integrations.json — exact NitroPay on 8 ordinary pages + local catalog.js on 4 interactive pages
     integ_path = ROOT / "config/integrations.json"
     integ_text, integ_eol = read_with_eol(integ_path)
     integ = json.loads(integ_text)
@@ -1364,6 +2013,9 @@ def sync_shared_registries(rendered_pages, data):
         f"{GAME}/free-offline/index.html",
         f"{GAME}/games-like-pokemon-go/index.html",
         f"{GAME}/pokemon-emulators/index.html",
+        f"{GAME}/coromon-ios/index.html",
+        f"{GAME}/evocreo-2-ios/index.html",
+        f"{GAME}/cassette-beasts-ios/index.html",
     ]
     interactive_pages = [
         f"{GAME}/best-monster-tamers/index.html",
@@ -1384,7 +2036,7 @@ def sync_shared_registries(rendered_pages, data):
         "id": f"{GAME}-catalog",
         "kind": "functional",
         "enabled": True,
-        "authorization": "2026-12-23 iOS Games Like Pokémon /yanjiu local App Store catalog search, filter, and sort script; no network or storage.",
+        "authorization": "2026-12-30 iOS Games Like Pokémon /buquan local App Store catalog search, filter, sort, URL sync, and share-link script; zero network or browser storage.",
         "include": list(interactive_pages),
         "exclude": [],
         "checks": [
@@ -1405,7 +2057,7 @@ def sync_shared_registries(rendered_pages, data):
     # Date-prefix guard on change_reference (00 §0.2.9 / v3.76 strict '<' AST guard)
     old_ref = str(integ.get("change_reference") or "")
     if not old_ref or old_ref[:10] < CHANGE_DATE:
-        integ["change_reference"] = f"{CHANGE_DATE} iOS Games Like Pokémon GAME_HUB launch (5 ordinary AdSense + 4 local catalog.js)"
+        integ["change_reference"] = f"{CHANGE_DATE} iOS Games Like Pokémon /buquan (8 ordinary NitroPay + 4 local catalog.js with share-URL sync)"
     write_with_eol(integ_path, json.dumps(integ, indent=2, ensure_ascii=False) + "\n", integ_eol)
 
     # 4. privacy-policy.html — add/update section anchor without touching protected TDK/H1/canonical
@@ -1413,13 +2065,14 @@ def sync_shared_registries(rendered_pages, data):
     priv_text, priv_eol = read_with_eol(priv_path)
     notice = (
         f'<h2 id="{GAME}">iOS Games Like Pokémon catalogs and local filters</h2>'
-        f'<p>Updated 23 December 2026. The iOS Games Like Pokémon search boxes, offline and zero-gacha filters, '
-        f'walking-game comparisons, and emulator tables run locally in your browser in memory only. Optional URL '
-        f'parameters such as ?filter= or ?game= pre-select local table rows without storing personal data, writing '
-        f'browser storage, or connecting to Apple ID or game accounts. Ordinary iOS Games Like Pokémon guide pages '
-        f'inherit Megabonk.org\'s existing AdSense (<code>ca-pub-8830315294299920</code>) and site-wide Umami '
-        f'services described above; section About, Contact, and 404 pages carry no advertising. External links to '
-        f'apps.apple.com and pokemon.com open third-party sites governed by their own policies.</p>'
+        f'<p>Updated 30 December 2026. The iOS Games Like Pokémon search boxes, offline and zero-gacha filters, '
+        f'walking-game comparisons, emulator tables, and Copy Share Link controls run locally in your browser in '
+        f'memory only. Optional URL query parameters such as ?filter=, ?sort=, ?q=, or ?game= pre-select and '
+        f'reflect local table views in the address bar without storing personal data, writing cookies or '
+        f'localStorage, or connecting to Apple ID or game accounts. Ordinary iOS Games Like Pokémon guide pages '
+        f'inherit Megabonk.org\'s existing NitroPay (Site 2373), Google Analytics (G-V5X87M8JFL), and site-wide '
+        f'Umami services described above; section About, Contact, and 404 pages carry no advertising. External '
+        f'links to apps.apple.com and pokemon.com open third-party sites governed by their own policies.</p>'
     )
     pat = re.compile(rf'<h2 id="{re.escape(GAME)}">.*?</h2><p>.*?</p>', re.S)
     if pat.search(priv_text):
@@ -1448,6 +2101,9 @@ def render_all(data, email):
         (f"{GAME}/free-offline/index.html", build_free_offline(data, m)),
         (f"{GAME}/games-like-pokemon-go/index.html", build_pokemon_go_likes(data, m)),
         (f"{GAME}/pokemon-emulators/index.html", build_emulators(data, m)),
+        (f"{GAME}/coromon-ios/index.html", build_coromon_ios(data, m)),
+        (f"{GAME}/evocreo-2-ios/index.html", build_evocreo2_ios(data, m)),
+        (f"{GAME}/cassette-beasts-ios/index.html", build_cassette_beasts_ios(data, m)),
         (f"{GAME}/about/index.html", build_about(data, m, email)),
         (f"{GAME}/contact/index.html", build_contact(m, email)),
         (f"{GAME}/404.html", build_404(m)),
@@ -1458,7 +2114,7 @@ def build_manifest_dict(data, m):
     """Derive page manifest titles and footer labels dynamically from the single data source (B01)."""
     upd = data["updated"]
     return {
-        "_note": "iOS Games Like Pokémon game-section page manifest (SOP v3.24-v3.72). Generated from data/ios-games-like-pokemon-data.json and synced via scripts/register_page.py.",
+        "_note": "iOS Games Like Pokémon game-section page manifest (SOP v3.24-v3.142). Generated from data/ios-games-like-pokemon-data.json and synced via scripts/register_page.py.",
         "game": GAME,
         "name": "iOS Games Like Pokémon",
         "base": BASE,
@@ -1469,6 +2125,7 @@ def build_manifest_dict(data, m):
             {"id": "free-offline", "label": "Free & Offline"},
             {"id": "pokemon-go-likes", "label": "Like Pokémon GO"},
             {"id": "emulators", "label": "iOS Emulators"},
+            {"id": "entity-guides", "label": "Game Guides"},
             {"id": "about", "label": "About"},
         ],
         "nav": [
@@ -1479,7 +2136,7 @@ def build_manifest_dict(data, m):
         ],
         "integrations": {"all": ["nitropay-stub", "nitropay-loader", "nitropay-units"]},
         "footer": {
-            "tagline": "Live-verified US App Store catalogs of iOS monster-taming RPGs, free offline no-gacha picks, GPS walking games like Pokémon GO, and App Store emulators.",
+            "tagline": "Live-verified US App Store catalogs of iOS monster-taming RPGs, flagship starter & boss guides, free offline no-gacha picks, GPS walking games, and App Store emulators.",
             "disclaimer": "Unofficial buyer and player guide by Megabonk.org. Not affiliated with Nintendo, The Pokémon Company, Apple, or any listed game studio.",
             "version": f"Updated {data['snapshot_label']} Live Check",
             "columns": [
@@ -1494,13 +2151,14 @@ def build_manifest_dict(data, m):
                     ],
                 },
                 {
-                    "label": "Quick Checks & Alerts",
+                    "label": "Flagship Game Guides",
                     "sections": [],
                     "links": [
+                        {"label": "Coromon iOS: Starters, Traits & Voltgar", "href": f"{BASE}coromon-ios/"},
+                        {"label": "EvoCreo 2 iOS: 4 Starters & $0.99 Audit", "href": f"{BASE}evocreo-2-ios/"},
+                        {"label": "Cassette Beasts iOS: RAM & Fusion Builds", "href": f"{BASE}cassette-beasts-ios/"},
                         {"label": f"2026 Discontinued & Non-iOS Alerts ({m['n_alerts']})", "href": f"{BASE}#outdated-alerts"},
-                        {"label": f"Official Pokémon iOS Apps Compared ({m['n_official']})", "href": f"{BASE}#official-pokemon"},
-                        {"label": "Gen 1–7 & 3DS No-JIT Support Matrix", "href": f"{BASE}pokemon-emulators/#gen-matrix"},
-                        {"label": "True Unlock Cost vs Free-to-Try Breakdown", "href": f"{BASE}free-offline/#cost-tiers"},
+                        {"label": f"Official Pokémon iOS Apps ({m['n_official']})", "href": f"{BASE}#official-pokemon"},
                     ],
                 },
             ],
@@ -1517,10 +2175,13 @@ def build_manifest_dict(data, m):
         },
         "pages": [
             {"slug": "", "title": f"iOS Games Like Pokémon: {m['n_tamers']} RPGs, Offline & Emulators", "section": "home", "updated": upd},
-            {"slug": "best-monster-tamers", "title": f"{m['n_tamers']} Best iOS Monster-Taming Games Like Pokémon (2026 App Store)", "section": "monster-tamers", "footer": True, "updated": upd, "related": ["free-offline", "games-like-pokemon-go", "pokemon-emulators"]},
-            {"slug": "free-offline", "title": f"Free & Offline iOS Games Like Pokémon: {m['n_offline_no_gacha']} No-Gacha Picks", "section": "free-offline", "footer": True, "updated": upd, "related": ["best-monster-tamers", "pokemon-emulators", "games-like-pokemon-go"]},
-            {"slug": "games-like-pokemon-go", "title": f"{m['n_pogo']} Best iOS Games Like Pokémon GO: GPS, AR & Step RPGs", "section": "pokemon-go-likes", "footer": True, "updated": upd, "related": ["best-monster-tamers", "free-offline", "pokemon-emulators"]},
-            {"slug": "pokemon-emulators", "title": f"Best Pokémon Emulator for iOS (2026): {m['n_emus']} App Store Apps", "section": "emulators", "footer": True, "updated": upd, "related": ["best-monster-tamers", "free-offline", "games-like-pokemon-go"]},
+            {"slug": "best-monster-tamers", "title": f"{m['n_tamers']} Best iOS Monster-Taming Games Like Pokémon (2026 App Store)", "section": "monster-tamers", "footer": True, "updated": upd, "related": ["coromon-ios", "evocreo-2-ios", "cassette-beasts-ios", "free-offline"]},
+            {"slug": "free-offline", "title": f"Free & Offline iOS Games Like Pokémon: {m['n_offline_no_gacha']} No-Gacha Picks", "section": "free-offline", "footer": True, "updated": upd, "related": ["evocreo-2-ios", "coromon-ios", "cassette-beasts-ios", "best-monster-tamers"]},
+            {"slug": "games-like-pokemon-go", "title": f"{m['n_pogo']} Best iOS Games Like Pokémon GO: GPS, AR & Step RPGs", "section": "pokemon-go-likes", "footer": True, "updated": upd, "related": ["best-monster-tamers", "free-offline", "coromon-ios", "pokemon-emulators"]},
+            {"slug": "pokemon-emulators", "title": f"Best Pokémon Emulator for iOS (2026): {m['n_emus']} App Store Apps", "section": "emulators", "footer": True, "updated": upd, "related": ["coromon-ios", "evocreo-2-ios", "best-monster-tamers", "free-offline"]},
+            {"slug": "coromon-ios", "title": "Coromon iOS Guide: Best Starter, Traits, Voltgar & $4.99 Unlock", "section": "entity-guides", "footer": True, "updated": upd, "related": ["best-monster-tamers", "free-offline", "evocreo-2-ios", "cassette-beasts-ios"]},
+            {"slug": "evocreo-2-ios", "title": "EvoCreo 2 iOS Guide: 4 Starters, Team Tips & $0.99 Offline Audit", "section": "entity-guides", "footer": True, "updated": upd, "related": ["free-offline", "coromon-ios", "cassette-beasts-ios", "best-monster-tamers"]},
+            {"slug": "cassette-beasts-ios", "title": "Cassette Beasts iOS Guide: RAM Check, Starters & Fusion Builds", "section": "entity-guides", "footer": True, "updated": upd, "related": ["best-monster-tamers", "free-offline", "coromon-ios", "evocreo-2-ios"]},
             {"slug": "about", "title": "About This iOS Games Like Pokémon Guide", "section": "about", "plain": True, "updated": upd},
             {"slug": "contact", "title": "Contact & Corrections for iOS Games Like Pokémon", "section": "about", "plain": True, "updated": upd},
         ],

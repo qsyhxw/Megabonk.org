@@ -351,6 +351,74 @@ body.ios-games-like-pokemon-hub main.hub-main {
   gap: 12px;
 }
 
+/* Flagship Single-Entity Deep-Dive Strip */
+.igp-deep-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.igp-deep-card {
+  background: var(--igp-surface);
+  border: 1.5px solid var(--igp-line);
+  border-top: 4px solid var(--igp-mint);
+  border-radius: 14px;
+  padding: 16px;
+  text-decoration: none;
+  color: var(--igp-ink);
+  box-shadow: var(--igp-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+.igp-deep-card:hover {
+  border-color: var(--igp-navy);
+  color: var(--igp-ink);
+}
+.igp-deep-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.igp-deep-head img {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  flex: 0 0 48px;
+  border: 1px solid var(--igp-line);
+}
+.igp-deep-head h3 {
+  margin: 0;
+  font-family: var(--igp-font-display);
+  font-size: 1.04rem;
+  color: var(--igp-navy);
+  line-height: 1.25;
+}
+.igp-deep-head span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--igp-muted);
+  font-weight: 600;
+}
+.igp-deep-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--igp-muted);
+  line-height: 1.48;
+}
+.igp-deep-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.igp-deep-cta {
+  margin-top: auto;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--igp-blue);
+}
+
 /* Official Pokémon Strip */
 .igp-official-grid {
   display: grid;
@@ -391,7 +459,8 @@ body.ios-games-like-pokemon-hub main.hub-main {
 /* Responsive Breakpoints */
 @media (max-width: 960px) {
   .igp-hero-inner,
-  .igp-routes-layout {
+  .igp-routes-layout,
+  .igp-deep-grid {
     grid-template-columns: 1fr;
   }
   .igp-stat-strip {
