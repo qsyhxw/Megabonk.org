@@ -1,4 +1,6 @@
-/* Dead Island 2 local table filters, Slayer build switcher, and anchor auto-unlock. No network or storage. */
+/* Dead Island 2 local table filters, Slayer build planner, shareable URL checklists, and anchor auto-unlock.
+ * Zero network requests, zero cookies, zero localStorage (state syncs strictly via URL query params).
+ */
 (function () {
   "use strict";
 
@@ -16,6 +18,45 @@
     return norm(parts.join(" "));
   }
 
+  function updateQueryParams(updates) {
+    try {
+      var url = new URL(window.location.href);
+      Object.keys(updates).forEach(function (k) {
+        var v = updates[k];
+        if (v === null || v === undefined || v === "") {
+          url.searchParams.delete(k);
+        } else {
+          url.searchParams.set(k, v);
+        }
+      });
+      var qs = url.searchParams.toString();
+      var next = url.pathname + (qs ? "?" + qs : "") + url.hash;
+      if (next !== window.location.pathname + window.location.search + window.location.hash) {
+        window.history.replaceState(null, "", next);
+      }
+    } catch (_) {
+      /* ignore history errors in restricted environments */
+    }
+  }
+
+  function copyShareUrl(statusEl, hashOverride) {
+    var url = new URL(window.location.href);
+    if (hashOverride) url.hash = hashOverride;
+    var text = url.toString();
+    function show(msg) {
+      if (statusEl) statusEl.textContent = msg;
+    }
+    show("Share URL ready: " + url.pathname + url.search + url.hash);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () {
+          show("Share link copied: " + url.pathname + url.search + url.hash);
+        },
+        function () {}
+      );
+    }
+  }
+
   function initFilterTool(tool) {
     var tableId = tool.getAttribute("data-table");
     var table = document.getElementById(tableId);
@@ -27,10 +68,13 @@
     var selects = Array.prototype.slice.call(tool.querySelectorAll("select[data-filter]"));
     var sortSelect = tool.querySelector("select[data-sort]");
     var resetBtn = tool.querySelector("[data-reset]");
+    var shareBtn = tool.querySelector("[data-share-link]");
+    var statusEl = tool.querySelector("[data-share-status]");
     var countEl = tool.querySelector("[data-count]");
     var emptyRow = tbody.querySelector("tr.empty-row");
     var dataRows = Array.prototype.slice.call(tbody.querySelectorAll("tr[data-item]"));
     var total = dataRows.length;
+    var defaultSort = sortSelect ? sortSelect.getAttribute("data-default") || "rank" : "rank";
 
     dataRows.forEach(function (tr) {
       tr._searchCache = rowText(tr);
@@ -45,7 +89,14 @@
       if (mode === "name") {
         return (a.dataset.name || "").localeCompare(b.dataset.name || "");
       }
-      if (mode === "health" || mode === "toughness" || mode === "resilience" || mode === "agility" || mode === "stamina" || mode === "crit") {
+      if (
+        mode === "health" ||
+        mode === "toughness" ||
+        mode === "resilience" ||
+        mode === "agility" ||
+        mode === "stamina" ||
+        mode === "crit"
+      ) {
         var da = numAttr(a, mode);
         var db = numAttr(b, mode);
         if (db !== da) return db - da;
@@ -61,8 +112,21 @@
       return (a.dataset.name || "").localeCompare(b.dataset.name || "");
     }
 
-    function applySort() {
-      var mode = sortSelect ? sortSelect.value : "rank";
+    function syncUrl() {
+      var updates = {};
+      if (searchInput) updates.q = searchInput.value.trim();
+      selects.forEach(function (sel) {
+        var key = sel.getAttribute("data-filter");
+        if (key) updates[key] = sel.value;
+      });
+      if (sortSelect) {
+        updates.sort = sortSelect.value && sortSelect.value !== defaultSort ? sortSelect.value : "";
+      }
+      updateQueryParams(updates);
+    }
+
+    function applySort(shouldSync) {
+      var mode = sortSelect ? sortSelect.value : defaultSort;
       dataRows.sort(function (a, b) {
         return compareRows(a, b, mode);
       });
@@ -72,9 +136,10 @@
       });
       if (emptyRow) frag.appendChild(emptyRow);
       tbody.appendChild(frag);
+      if (shouldSync) syncUrl();
     }
 
-    function applyFilters() {
+    function applyFilters(shouldSync) {
       var q = searchInput ? norm(searchInput.value) : "";
       var activeFilters = selects
         .map(function (sel) {
@@ -112,6 +177,7 @@
         var noun = countEl.getAttribute("data-noun") || "entries";
         countEl.textContent = "Showing " + shown + " of " + total + " " + noun;
       }
+      if (shouldSync) syncUrl();
     }
 
     function resetAll() {
@@ -119,9 +185,10 @@
       selects.forEach(function (sel) {
         sel.value = "";
       });
-      if (sortSelect) sortSelect.value = sortSelect.getAttribute("data-default") || "rank";
-      applySort();
-      applyFilters();
+      if (sortSelect) sortSelect.value = defaultSort;
+      applySort(false);
+      applyFilters(true);
+      if (statusEl) statusEl.textContent = "";
     }
 
     function unlockTargetById(id) {
@@ -149,13 +216,38 @@
         }
       }
     });
+    if (sortSelect && params.get("sort")) {
+      var sv = norm(params.get("sort"));
+      for (var j = 0; j < sortSelect.options.length; j++) {
+        if (norm(sortSelect.options[j].value) === sv) {
+          sortSelect.value = sortSelect.options[j].value;
+          break;
+        }
+      }
+    }
 
-    if (searchInput) searchInput.addEventListener("input", applyFilters);
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        applyFilters(true);
+      });
+    }
     selects.forEach(function (sel) {
-      sel.addEventListener("change", applyFilters);
+      sel.addEventListener("change", function () {
+        applyFilters(true);
+      });
     });
-    if (sortSelect) sortSelect.addEventListener("change", applySort);
+    if (sortSelect) {
+      sortSelect.addEventListener("change", function () {
+        applySort(true);
+      });
+    }
     if (resetBtn) resetBtn.addEventListener("click", resetAll);
+    if (shareBtn) {
+      shareBtn.addEventListener("click", function () {
+        syncUrl();
+        copyShareUrl(statusEl, "#" + tableId);
+      });
+    }
 
     document.addEventListener("click", function (ev) {
       var a = ev.target && ev.target.closest ? ev.target.closest("a[href^='#']") : null;
@@ -171,8 +263,8 @@
       if (id) unlockTargetById(id);
     });
 
-    applySort();
-    applyFilters();
+    applySort(false);
+    applyFilters(false);
     if (window.location.hash) {
       unlockTargetById(window.location.hash.slice(1));
     }
@@ -183,32 +275,170 @@
     if (!switcher) return;
     var tabs = Array.prototype.slice.call(switcher.querySelectorAll("[data-slayer-tab]"));
     var panels = Array.prototype.slice.call(switcher.querySelectorAll("[data-slayer-panel]"));
+    var modeBtns = Array.prototype.slice.call(switcher.querySelectorAll("[data-build-mode]"));
+    var shareBtn = switcher.querySelector("[data-share-link]");
+    var statusEl = switcher.querySelector("[data-share-status]");
+    var slotMeter = switcher.querySelector("[data-slot-meter]");
 
-    function activate(id) {
+    var currentSlayer = tabs.length ? tabs[0].getAttribute("data-slayer-tab") : "";
+    var currentMode = "ngplus";
+
+    function applyState(shouldSync) {
       var matched = false;
       tabs.forEach(function (btn) {
-        var on = btn.getAttribute("data-slayer-tab") === id;
+        var on = btn.getAttribute("data-slayer-tab") === currentSlayer;
         btn.setAttribute("aria-pressed", on ? "true" : "false");
         if (on) matched = true;
       });
       if (!matched && tabs.length) {
-        id = tabs[0].getAttribute("data-slayer-tab");
+        currentSlayer = tabs[0].getAttribute("data-slayer-tab");
         tabs[0].setAttribute("aria-pressed", "true");
       }
       panels.forEach(function (panel) {
-        panel.hidden = panel.getAttribute("data-slayer-panel") !== id;
+        var isCurrent = panel.getAttribute("data-slayer-panel") === currentSlayer;
+        panel.hidden = !isCurrent;
+        panel.setAttribute("data-active-mode", currentMode);
+        var ngItems = panel.querySelectorAll("[data-ngplus-item]");
+        for (var i = 0; i < ngItems.length; i++) {
+          ngItems[i].hidden = currentMode === "base";
+        }
+        var baseNotes = panel.querySelectorAll("[data-base-note]");
+        for (var j = 0; j < baseNotes.length; j++) {
+          baseNotes[j].hidden = currentMode !== "base";
+        }
       });
+      modeBtns.forEach(function (btn) {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-build-mode") === currentMode ? "true" : "false");
+      });
+      if (slotMeter) {
+        slotMeter.textContent =
+          currentMode === "base"
+            ? "Base Campaign Deck: 15 Active Cards (5 Abilities · 4 Survivor · 4 Slayer · 2 Numen)"
+            : "Patch 6 NG+ Deck: 18 Active Cards (Base 15 + Lv31 Survivor · Lv33 Slayer · Lv35 Numen)";
+      }
+      if (shouldSync) {
+        updateQueryParams({
+          slayer: currentSlayer,
+          mode: currentMode === "base" ? "base" : "ngplus"
+        });
+      }
     }
 
     tabs.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        activate(btn.getAttribute("data-slayer-tab"));
+        currentSlayer = btn.getAttribute("data-slayer-tab");
+        applyState(true);
       });
     });
 
+    modeBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentMode = btn.getAttribute("data-build-mode") === "base" ? "base" : "ngplus";
+        applyState(true);
+      });
+    });
+
+    if (shareBtn) {
+      shareBtn.addEventListener("click", function () {
+        applyState(true);
+        copyShareUrl(statusEl, "#build-" + currentSlayer);
+      });
+    }
+
     var params = new URLSearchParams(window.location.search);
     var initId = norm(params.get("slayer")) || norm((window.location.hash || "").replace(/^#build-/, ""));
-    if (initId) activate(initId);
+    if (initId) currentSlayer = initId;
+    var initMode = norm(params.get("mode"));
+    if (initMode === "base" || initMode === "ngplus") currentMode = initMode;
+    applyState(false);
+  }
+
+  function initChecklistTracker(box) {
+    var paramName = box.getAttribute("data-param") || "done";
+    var noun = box.getAttribute("data-noun") || "Completed";
+    var milestoneLabel = box.getAttribute("data-milestone") || "All objectives complete";
+    var checks = Array.prototype.slice.call(box.querySelectorAll("input[type='checkbox'][data-check-id]"));
+    var meterEl = box.querySelector("[data-check-count]");
+    var barEl = box.querySelector("[data-check-bar]");
+    var statusEl = box.querySelector("[data-share-status]");
+    var shareBtn = box.querySelector("[data-share-link]");
+    var resetBtn = box.querySelector("[data-check-reset]");
+    var total = checks.length;
+    if (!total) return;
+
+    function selectedIds() {
+      return checks
+        .filter(function (cb) {
+          return cb.checked;
+        })
+        .map(function (cb) {
+          return cb.getAttribute("data-check-id");
+        });
+    }
+
+    function render(shouldSync) {
+      var ids = selectedIds();
+      var done = ids.length;
+      var pct = Math.round((done / total) * 100);
+      if (meterEl) {
+        meterEl.textContent =
+          done === total
+            ? done + " / " + total + " " + noun + " (100% — " + milestoneLabel + ")"
+            : done + " / " + total + " " + noun + " (" + (total - done) + " remaining)";
+      }
+      if (barEl) {
+        barEl.style.width = pct + "%";
+      }
+      checks.forEach(function (cb) {
+        var row = cb.closest(".check-pill");
+        if (row) row.classList.toggle("is-checked", cb.checked);
+      });
+      if (shouldSync) {
+        var updates = {};
+        updates[paramName] = ids.join(",");
+        updateQueryParams(updates);
+      }
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var raw = params.get(paramName) || "";
+    if (raw) {
+      var allowed = {};
+      raw.split(",").forEach(function (token) {
+        var clean = token.trim();
+        if (clean) allowed[clean] = true;
+      });
+      checks.forEach(function (cb) {
+        if (allowed[cb.getAttribute("data-check-id")]) {
+          cb.checked = true;
+        }
+      });
+    }
+
+    checks.forEach(function (cb) {
+      cb.addEventListener("change", function () {
+        render(true);
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        checks.forEach(function (cb) {
+          cb.checked = false;
+        });
+        render(true);
+        if (statusEl) statusEl.textContent = "";
+      });
+    }
+
+    if (shareBtn) {
+      shareBtn.addEventListener("click", function () {
+        render(true);
+        copyShareUrl(statusEl, box.id ? "#" + box.id : "");
+      });
+    }
+
+    render(false);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -217,5 +447,9 @@
       initFilterTool(tools[i]);
     }
     initBuildSwitcher();
+    var checklists = document.querySelectorAll("[data-checklist-tracker]");
+    for (var j = 0; j < checklists.length; j++) {
+      initChecklistTracker(checklists[j]);
+    }
   });
 })();

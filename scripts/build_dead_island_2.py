@@ -1,7 +1,7 @@
-"""Build the Dead Island 2 game hub, 5 data-driven guide pages, trust pages, and 404 on Megabonk.org.
+"""Build the Dead Island 2 game hub, 9 data-driven guide pages, trust pages, and 404 on Megabonk.org.
 
 Single source of truth (zero third-party dependencies, stdlib only):
-- Slayers, builds, weapons & Revenants: data/dead-island-2-data.json
+- Slayers, builds, weapons, Revenants, Lost & Found, DLC & deep guides: data/dead-island-2-data.json
 - Page manifest: data/dead-island-2-pages.json (synced dynamically from data + scripts/register_page.py)
 - Public contact: config/site-contact.json
 """
@@ -14,6 +14,7 @@ import subprocess
 import sys
 from html import escape
 from pathlib import Path
+from urllib.parse import quote_plus
 
 from site_analytics import write_html
 
@@ -89,6 +90,16 @@ def breadcrumb_ld(items):
     )
 
 
+def action_strip(label, items):
+    """Above-the-fold 4-6 pill next-action strip wired with ?param= deep links."""
+    links = "".join(f'<a href="{escape(href, quote=True)}">{escape(text)} &rarr;</a>' for text, href in items)
+    return (
+        f'<nav class="action-strip" aria-label="{escape(label, quote=True)}">'
+        f'<p class="action-strip-label">{escape(label)}</p>'
+        f"{links}</nav>"
+    )
+
+
 def faq_section(faqs):
     items_html = []
     for item in faqs:
@@ -96,9 +107,9 @@ def faq_section(faqs):
         a = item["a"]
         link_html = ""
         if item.get("link_href") and item.get("link_label"):
-            link_html = f'<div class="faq-link"><a href="{escape(item["link_href"])}">{escape(item["link_label"])} &rarr;</a></div>'
+            link_html = f' <a href="{escape(item["link_href"])}">{escape(item["link_label"])} &rarr;</a>'
         items_html.append(
-            f'<div class="faq-item"><h3>{escape(q)}</h3><p>{escape(a)}</p>{link_html}</div>'
+            f'<div class="faq-item"><h3>{escape(q)}</h3><p>{escape(a)}{link_html}</p></div>'
         )
     return (
         '<section id="faq" aria-labelledby="faq-heading">'
@@ -201,6 +212,7 @@ def sync_manifest_counts(data):
     slayers_n = len(data["slayers"])
     weapons_n = len(data["weapons"])
     rev_n = len(data["revenants"])
+    lf_n = len(data["lost_and_found"])
     manifest_fp = ROOT / "data/dead-island-2-pages.json"
     raw = manifest_fp.read_bytes()
     eol = "\r\n" if b"\r\n" in raw else "\n"
@@ -208,24 +220,29 @@ def sync_manifest_counts(data):
 
     m["footer"]["tagline"] = (
         f"Patch 6 NG+ & Patch 7 Slayer tier list with exact internal stats, all {slayers_n} skill-card builds, "
-        f"{weapons_n} Legendary & DLC weapons, prologue stuck fixes, and all {rev_n} NG+ Revenant locations for Dead Island 2."
+        f"Ryan & Jacob deep guides, {weapons_n} Legendary & DLC weapons, {lf_n} Lost & Found quests, "
+        f"Haus & SoLA order, and all {rev_n} NG+ Revenants for Dead Island 2."
     )
     m["footer"]["version"] = f"Updated {data['updated_display']} · {data['patch']}"
     m["footer"]["columns"][0]["links"][0]["label"] = f"Character Tier List & Exact Stats (All {slayers_n})"
     m["footer"]["columns"][0]["links"][1]["label"] = f"Best Builds for All {slayers_n} Slayers (Base + NG+)"
-    m["footer"]["columns"][0]["links"][2]["label"] = f"All {weapons_n} Legendary & DLC Weapons"
-    m["footer"]["columns"][0]["links"][2]["href"] = "/dead-island-2/legendary-weapons/#weapon-table"
-    m["footer"]["columns"][0]["links"][3]["label"] = "Crossplay, Co-op & Account Rewards"
-    m["footer"]["columns"][1]["links"][2]["label"] = f"NG+ & All {rev_n} Revenant Locations"
+    m["footer"]["columns"][1]["links"][0]["label"] = f"All {weapons_n} Legendary & DLC Weapons"
+    m["footer"]["columns"][1]["links"][1]["label"] = f"All {lf_n} Lost & Found Quests + Tracker"
+    m["footer"]["columns"][1]["links"][4]["label"] = f"NG+ & All {rev_n} Revenant Locations"
 
     title_map = {
         "best-builds": f"Dead Island 2 Best Builds for All {slayers_n} Slayers (Patch 6 NG+)",
         "legendary-weapons": f"Dead Island 2 Legendary Weapons: All {weapons_n} Base & DLC Locations",
         "new-game-plus-revenants": f"Dead Island 2 NG+ & All {rev_n} Revenant Locations (Patch 6 Guide)",
+        "ryan-build": "Dead Island 2 Ryan Build: Best Block-Counter Tank (NG+)",
+        "jacob-build": "Dead Island 2 Jacob Build: Best Feral Crit-Chain DPS (NG+)",
+        "lost-and-found-quests": f"Dead Island 2 Lost & Found Quests: All {lf_n} Locations Guide",
+        "dlc-order-haus-sola": "Dead Island 2 DLC Order: Start Haus, SoLA & Early Guns",
     }
     for p in m.get("pages", []):
         if p["slug"] in title_map:
             p["title"] = title_map[p["slug"]]
+        p["updated"] = data["updated"]
 
     new_bytes = (json.dumps(m, ensure_ascii=False, indent=2) + "\n").replace("\n", eol).encode("utf-8")
     if new_bytes != raw:
@@ -236,11 +253,13 @@ def build_home(data):
     slayers = data["slayers"]
     weapons = data["weapons"]
     revenants = data["revenants"]
+    lf_quests = data["lost_and_found"]
     base_legs = [w for w in weapons if w["source"] == "Base Game"]
     sola_legs = [w for w in weapons if w["source"] == "SoLA DLC"]
     haus_uniques = [w for w in weapons if w["source"] == "Haus DLC"]
     named_rev_drops = sum(1 for r in revenants if r["drop_type"] == "4-Perk Unique")
     s_slayers = [s for s in slayers if s["tier"] == "S"]
+    deep_ids = set(data["slayer_deep_guides"].keys())
 
     horizon_bg = img_tag(
         "/assets/dead-island-2/promo/steam-la-800.webp",
@@ -254,14 +273,22 @@ def build_home(data):
         eager=True,
     )
 
-    slayer_deck_html = "".join(
-        f'<a class="slayer-card" href="{BASE}best-builds/?slayer={s["id"]}#build-{s["id"]}">'
-        f'<span class="slayer-tier tier-{s["tier"].lower()}">{escape(s["tier"])}</span>'
-        f'{img_tag(s["icon"], alt="", eager=True)}'
-        f'<strong>{escape(s["name"])}</strong>'
-        f'<small>{escape(s["archetype"])}</small></a>'
-        for s in slayers
-    )
+    slayer_deck_items = []
+    for s in slayers:
+        if s["id"] in deep_ids:
+            href = f'{BASE}{data["slayer_deep_guides"][s["id"]]["slug"]}/'
+            sub = f'{s["archetype"]} · Deep Guide'
+        else:
+            href = f'{BASE}best-builds/?slayer={s["id"]}&mode=ngplus#build-{s["id"]}'
+            sub = s["archetype"]
+        slayer_deck_items.append(
+            f'<a class="slayer-card" href="{href}">'
+            f'<span class="slayer-tier tier-{s["tier"].lower()}">{escape(s["tier"])}</span>'
+            f'{img_tag(s["icon"], alt="", eager=True)}'
+            f'<strong>{escape(s["name"])}</strong>'
+            f'<small>{escape(sub)}</small></a>'
+        )
+    slayer_deck_html = "".join(slayer_deck_items)
 
     feature_card = (
         f'<a class="feature-story" href="{BASE}character-tier-list/">'
@@ -283,10 +310,10 @@ def build_home(data):
                 "Kick past the crashed plane trolley (F / R3 / RS) plus Bel-Air keys.",
             ),
             (
-                f"{BASE}best-builds/",
+                f"{BASE}best-builds/?mode=ngplus",
                 "/assets/dead-island-2/frames/bel-air-goat-pen-800.webp",
-                f"Best Builds for All {len(slayers)} Slayers",
-                "Legal Base campaign decks plus Patch 6 NG+ Lv31/33/35 bonus slots.",
+                f"Interactive Build Planner (All {len(slayers)} Slayers)",
+                "Toggle Base Lv30 (15 cards) vs Patch 6 NG+ (18 cards) with shareable URLs.",
             ),
         ]
     )
@@ -295,31 +322,65 @@ def build_home(data):
         f'<div><strong>{lbl}</strong><span>{sub}</span></div></a>'
         for href, icon, lbl, sub in [
             (
+                f"{BASE}ryan-build/",
+                slayers[1]["icon"],
+                "Ryan Build: Unkillable NG+ Tank",
+                "Block-counter + Seesaw knockdown loop, card unlock order & Emma's Wrath.",
+            ),
+            (
+                f"{BASE}jacob-build/",
+                slayers[2]["icon"],
+                "Jacob Build: Feral Crit-Chain DPS",
+                "3,600 Peak HP Frenzy build, Critical Gains loop & hazard-safe weapon wheel.",
+            ),
+            (
                 f"{BASE}legendary-weapons/#weapon-table",
                 weapons[0]["icon"],
                 f"All {len(weapons)} Legendary &amp; DLC Weapons",
-                f"{len(base_legs)} base, {len(sola_legs)} SoLA &amp; {len(haus_uniques)} Haus drops.",
+                f"{len(base_legs)} base, {len(sola_legs)} SoLA &amp; {len(haus_uniques)} Haus drops with live filters.",
+            ),
+            (
+                f"{BASE}lost-and-found-quests/",
+                weapons[3]["icon"],
+                f"All {len(lf_quests)} Lost &amp; Found Quests",
+                "6 Weapon hunts + 9 Missing Persons, Muscle Beach breaker & Nadia 4-digit code.",
+            ),
+            (
+                f"{BASE}dlc-order-haus-sola/",
+                weapons[8]["icon"],
+                "DLC Order: Haus, SoLA &amp; Early Guns",
+                "Exact unlock missions, Dirge boss mechanics, Fast Travel & Peggy rifle.",
             ),
             (
                 f"{BASE}new-game-plus-revenants/",
                 revenants[0]["icon"],
                 f"NG+ &amp; All {len(revenants)} Revenants",
-                f"All districts, {named_rev_drops} 4-perk drops &amp; Neighborhood Watch.",
-            ),
-            (
-                f"{BASE}legendary-weapons/?source=Base+Game#weapon-table",
-                weapons[5]["icon"],
-                f"Filter {len(base_legs)} Base Legendaries",
-                "Jump straight to base-campaign quests including Krakatoa.",
+                f"Shareable kill checklist, {named_rev_drops} 4-perk drops &amp; Neighborhood Watch.",
             ),
         ]
+    )
+
+    quick_filters = (
+        '<nav class="quick-filter-bar" aria-label="Direct interactive filter shortcuts">'
+        "<strong>Jump to Filtered Tools:</strong>"
+        f'<a href="{BASE}character-tier-list/?role=ngplus&amp;sort=toughness#slayer-stats-table">Top NG+ Toughness</a>'
+        f'<a href="{BASE}best-builds/?slayer=dani&amp;mode=ngplus#build-dani">Dani NG+ Deck</a>'
+        f'<a href="{BASE}legendary-weapons/?source=Base+Game#weapon-table">Base {len(base_legs)} Legendaries</a>'
+        f'<a href="{BASE}lost-and-found-quests/?type=Weapon+Quest#lf-table">6 Weapon Quests</a>'
+        f'<a href="{BASE}new-game-plus-revenants/?droptype=4-Perk+Unique#revenant-table">9 4-Perk Revenants</a>'
+        "</nav>"
     )
 
     s_preview = "".join(
         f'<div class="preview-row">{img_tag(s["icon"], alt="")}'
         f'<div><strong>{escape(s["name"])} &mdash; S-Tier ({escape(s["archetype"])})</strong>'
         f'<small>Lv30 Peak HP {s["stats"]["peak_health_lv30"]} &middot; Stamina {s["stats"]["stamina"]} &middot; Toughness {s["stats"]["toughness"]} &middot; '
-        f'<a href="{BASE}best-builds/?slayer={s["id"]}#build-{s["id"]}">Open {escape(s["name"])} Build &rarr;</a></small></div></div>'
+        + (
+            f'<a href="{BASE}{data["slayer_deep_guides"][s["id"]]["slug"]}/">Open {escape(s["name"])} Deep Guide &rarr;</a>'
+            if s["id"] in deep_ids
+            else f'<a href="{BASE}best-builds/?slayer={s["id"]}&amp;mode=ngplus#build-{s["id"]}">Open {escape(s["name"])} NG+ Deck &rarr;</a>'
+        )
+        + "</small></div></div>"
         for s in s_slayers
     )
 
@@ -327,7 +388,8 @@ def build_home(data):
     w_preview = "".join(
         f'<div class="preview-row">{img_tag(w["icon"], alt="")}'
         f'<div><strong>{escape(w["name"])} ({escape(w["source"])})</strong>'
-        f'<small>{escape(w["weapon_class"])} &middot; {escape(w["quest"])}</small></div></div>'
+        f'<small>{escape(w["weapon_class"])} &middot; {escape(w["quest"])} &middot; '
+        f'<a href="{BASE}legendary-weapons/?q={quote_plus(w["name"])}#weapon-{w["id"]}">Filter weapon &rarr;</a></small></div></div>'
         for w in top_weapons
     )
 
@@ -365,9 +427,9 @@ def build_home(data):
         },
         {
             "q": "What order should I play Dead Island 2 DLC and New Game Plus?",
-            "a": f"Play the base campaign first (Haus opens after The Chosen One, and SoLA opens upon reaching Beach Offensive via the Blue Crab fast-travel board), finish SoLA for The Ripper and Sawblade Launcher, move your best weapons out of the Storage Locker into your active inventory, and then start New Game Plus to hunt all {len(revenants)} Revenants.",
-            "link_href": f"{BASE}new-game-plus-revenants/",
-            "link_label": f"Read the NG+ & {len(revenants)} Revenants guide",
+            "a": f"Unlock guns during Justifiable Zombicide, play Haus (available behind Emma's Mansion after Room Service for Major Booker / The Chosen One), finish the base campaign and SoLA (via the Blue Crab board at Beach Offensive) for The Ripper and Sawblade Launcher, move your best weapons out of the Storage Locker into your backpack, and then start New Game Plus to hunt all {len(revenants)} Revenants.",
+            "link_href": f"{BASE}dlc-order-haus-sola/",
+            "link_label": "Read the full Haus, SoLA & Early Guns order guide",
         },
     ]
 
@@ -378,8 +440,8 @@ def build_home(data):
         '    <div class="la-horizon-copy">\n'
         f'      <p class="la-stamp-row"><span class="la-stamp">{escape(data["patch"])}</span><span class="la-stamp-meta">UNOFFICIAL FAN GUIDE &middot; UPDATED {data["updated_display"]}</span></p>\n'
         '      <h1>Dead Island 2 <span>Guide &amp; Wiki</span></h1>\n'
-        '      <p class="la-lead">Pick your Slayer before locking your save, kick past the prologue plane trolley block, build legal Patch 6 NG+ skill decks, and track every Legendary &amp; Revenant drop across HELL-A.</p>\n'
-        f'      <p class="la-platforms">{escape(data["platforms"])} &middot; {len(slayers)} Slayers &middot; {len(weapons)} Legendary/DLC Weapons &middot; {len(revenants)} NG+ Revenants</p>\n'
+        '      <p class="la-lead">Pick your Slayer before locking your save, kick past the prologue plane trolley block, build legal Patch 6 NG+ skill decks, and track every Legendary, Lost &amp; Found quest, and Revenant drop across HELL-A.</p>\n'
+        f'      <p class="la-platforms">{escape(data["platforms"])} &middot; {len(slayers)} Slayers &middot; {len(weapons)} Legendary/DLC Weapons &middot; {len(lf_quests)} Lost &amp; Found &middot; {len(revenants)} NG+ Revenants</p>\n'
         '      <div class="la-cta-row">\n'
         f'        <a class="btn-primary" href="{BASE}character-tier-list/">Best Slayer Tier List</a>\n'
         f'        <a class="btn-secondary" href="{BASE}push-on-to-the-other-survivors/">Prologue Stuck Fix</a>\n'
@@ -394,7 +456,7 @@ def build_home(data):
         '  <div class="la-horizon-stripe" aria-hidden="true"></div>\n'
         '</section>\n'
         '<section class="wrap slayer-deck-wrap" data-hub-entries aria-label="Pick your Slayer build">\n'
-        '  <p class="slayer-deck-label">Pick Your Slayer &rarr; Jump Straight to Legal NG+ Skill Deck</p>\n'
+        '  <p class="slayer-deck-label">Pick Your Slayer &rarr; Deep Guides (Ryan &amp; Jacob) or Instant NG+ Deck</p>\n'
         f'  <div class="slayer-deck">{slayer_deck_html}</div>\n'
         '</section>\n'
         '<div class="wrap">\n'
@@ -403,11 +465,12 @@ def build_home(data):
         f'  <div class="editorial-board">{feature_card}<div class="side-stack">{side_cards}</div></div>\n'
         f'  <div class="bottom-strip">{strip_cards}</div>\n'
         '</section>\n'
+        f"{quick_filters}\n"
         '<div class="preview-band">\n'
         '  <section class="preview-card">\n'
         "    <h2>Top S-Tier Slayers (Campaign &amp; NG+)</h2>\n"
         f'    <div class="preview-list">{s_preview}</div>\n'
-        f'    <p><a href="{BASE}character-tier-list/">Compare all {len(slayers)} Slayers by internal stats &rarr;</a></p>\n'
+        f'    <p><a href="{BASE}character-tier-list/?tier=S#slayer-stats-table">Filter S-Tier Slayers by internal stats &rarr;</a></p>\n'
         "  </section>\n"
         '  <section class="preview-card">\n'
         "    <h2>Priority Legendary Weapons</h2>\n"
@@ -419,7 +482,7 @@ def build_home(data):
         "  <h2>Current Game Status &amp; Patch 6 / Patch 7 Highlights</h2>\n"
         "  <ul>\n"
         f'    <li><strong>Patch 6 NG+ &amp; Patch 7 Stability:</strong> Patch 6 added <a href="{BASE}new-game-plus-revenants/">New Game Plus</a> with 3 extra skill slots (Lv31/33/35), a raised level cap, {len(revenants)} Revenant mini-bosses ({named_rev_drops} dropping named 4-perk Superior gear), and the 3-player Neighborhood Watch roguelike horde mode; Patch 7 (Dec 10, 2024) followed with crash, quest, and Neighborhood Watch fixes.</li>\n'
-        f'    <li><strong>New Player Entry Point:</strong> You cannot change your Slayer mid-save. Check our <a href="{BASE}character-tier-list/">Slayer Tier List</a> first, and if the plane crash aisle blocks you five minutes in, see the <a href="{BASE}push-on-to-the-other-survivors/">Push On to the Other Survivors fix</a>.</li>\n'
+        f'    <li><strong>Single-Entity Builds &amp; Quest Trackers:</strong> Jump straight into our deep <a href="{BASE}ryan-build/">Ryan NG+ Tank Build</a>, <a href="{BASE}jacob-build/">Jacob Feral Crit DPS Build</a>, <a href="{BASE}lost-and-found-quests/">all {len(lf_quests)} Lost &amp; Found Quests</a>, or <a href="{BASE}dlc-order-haus-sola/">Haus &amp; SoLA DLC order guide</a>.</li>\n'
         f'    <li><strong>Storefront &amp; Editions:</strong> Available on <a href="{data["steam_url"]}" target="_blank" rel="noopener noreferrer">Steam</a>, Epic Games Store, PlayStation, and Xbox Game Pass; Denuvo was removed on PC in October 2025.</li>\n'
         "  </ul>\n"
         "</section>\n"
@@ -441,6 +504,7 @@ def build_home(data):
 
 def build_tier_list(data):
     slayers = data["slayers"]
+    deep_ids = set(data["slayer_deep_guides"].keys())
     tiers = [("S", "tier-s"), ("A", "tier-a"), ("B", "tier-b")]
     grid_rows = []
     for t_key, t_cls in tiers:
@@ -486,6 +550,10 @@ def build_tier_list(data):
             f'<li><strong>{escape(sk["name"])}:</strong> {escape(sk["effect"])}</li>'
             for sk in s["innate_skills"]
         )
+        deep_link = ""
+        if s["id"] in deep_ids:
+            slug = data["slayer_deep_guides"][s["id"]]["slug"]
+            deep_link = f' &middot; <a href="{BASE}{slug}/">Read Full {escape(s["name"])} Deep Guide &rarr;</a>'
         profiles.append(
             f'<article class="info-card" id="profile-{s["id"]}">'
             f'<div class="info-card-head">{img_tag(s["icon"], alt="")}'
@@ -494,7 +562,7 @@ def build_tier_list(data):
             f'<p>{escape(s["verdict"])}</p>'
             f'<ul>{skills_li}</ul>'
             f'<p><strong>Main Trade-off:</strong> {escape(s["tradeoff"])}</p>'
-            f'<p><a href="{BASE}best-builds/?slayer={s["id"]}#build-{s["id"]}">Open {escape(s["name"])} Patch 6 NG+ Build &rarr;</a></p>'
+            f'<p><a href="{BASE}best-builds/?slayer={s["id"]}&amp;mode=ngplus#build-{s["id"]}">Open {escape(s["name"])} Patch 6 NG+ Deck &rarr;</a>{deep_link}</p>'
             "</article>"
         )
 
@@ -517,6 +585,17 @@ def build_tier_list(data):
         },
     ]
 
+    next_actions = action_strip(
+        "Next Steps After Picking Your Slayer",
+        [
+            ("Ryan Tank Deep Guide", f"{BASE}ryan-build/"),
+            ("Jacob DPS Deep Guide", f"{BASE}jacob-build/"),
+            ("Dani NG+ Deck", f"{BASE}best-builds/?slayer=dani&mode=ngplus#build-dani"),
+            ("Filter Base Legendaries", f"{BASE}legendary-weapons/?source=Base+Game#weapon-table"),
+            ("NG+ Revenant Tracker", f"{BASE}new-game-plus-revenants/#revenant-tracker"),
+        ],
+    )
+
     bc = breadcrumb_ld([("Dead Island 2", BASE), ("Character Tier List", f"{BASE}character-tier-list/")])
     main_html = (
         f'<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{BASE}">Dead Island 2</a> <span>&rsaquo;</span> <span>Character Tier List</span></nav>\n'
@@ -527,28 +606,31 @@ def build_tier_list(data):
         '<div class="answer-box">\n'
         "  <p><strong>Pick Dani</strong> for explosive crowd-clearing offense or <strong>Ryan</strong> for unkillable Block-counter survivability. Rankings below synthesize campaign and Patch 6 NG+ community picks into an editorial tier list—you cannot change Slayers mid-save, so picking an S-tier or A-tier fighter upfront pays off in endgame.</p>\n"
         "</div>\n"
+        f"{next_actions}\n"
         f'<div class="tier-grid" aria-label="Slayer Tier List">{"".join(grid_rows)}</div>\n'
         f'<nav class="toc-bar" aria-label="On this page"><a href="#goals">Best by Goal</a><a href="#stats-table">Internal Stats</a><a href="#slayer-profiles">All {len(slayers)} Breakdowns</a><a href="#faq">FAQ</a></nav>\n'
         '<section id="goals">\n'
         "  <h2>Best Slayer by Playstyle Goal</h2>\n"
         '  <div class="table-wrap"><table class="data-table"><thead><tr><th>Player Goal</th><th>Best Pick</th><th>Why It Wins</th><th>Main Trade-off</th></tr></thead><tbody>\n'
-        '    <tr><td data-label="Player Goal"><strong>Best Overall &amp; Fast Clear</strong></td><td data-label="Best Pick">Dani (S)</td><td data-label="Why It Wins">Max Stamina (120) + Thunderstruck heavy-attack explosions + Bloodlust kill healing.</td><td data-label="Main Trade-off">Lowest passive Health Recovery (80).</td></tr>\n'
-        '    <tr><td data-label="Player Goal"><strong>Safest Solo &amp; NG+ Tank</strong></td><td data-label="Best Pick">Ryan (S)</td><td data-label="Why It Wins">Max Toughness (120) + Retaliation/Seesaw infinite block-knockdown heal loop.</td><td data-label="Main Trade-off">Lowest Agility (80) reduces sprint kiting.</td></tr>\n'
-        '    <tr><td data-label="Player Goal"><strong>Highest HP &amp; Single-Target DPS</strong></td><td data-label="Best Pick">Jacob (A)</td><td data-label="Why It Wins">Highest Lv30 Peak Health (3,600) + stacking Feral damage on fast weapons.</td><td data-label="Main Trade-off">Lowest elemental Resilience (80).</td></tr>\n'
-        '    <tr><td data-label="Player Goal"><strong>Hazard &amp; Co-op Bruiser</strong></td><td data-label="Best Pick">Carla (A)</td><td data-label="Why It Wins">Max Resilience (120) + Mosh Pit bonus when surrounded by swarms.</td><td data-label="Main Trade-off">Lowest Critical Damage (80).</td></tr>\n'
-        '    <tr><td data-label="Player Goal"><strong>Co-op Crit Specialist</strong></td><td data-label="Best Pick">Bruno (B)</td><td data-label="Why It Wins">Highest Critical Damage (120) + Backstab burst when teammates hold aggro.</td><td data-label="Main Trade-off">Lowest Peak Health (2,400 at Lv30).</td></tr>\n'
+        f'    <tr><td data-label="Player Goal"><strong>Best Overall &amp; Fast Clear</strong></td><td data-label="Best Pick"><a href="{BASE}best-builds/?slayer=dani&amp;mode=ngplus#build-dani">Dani (S)</a></td><td data-label="Why It Wins">Max Stamina (120) + Thunderstruck heavy-attack explosions + Bloodlust kill healing.</td><td data-label="Main Trade-off">Lowest passive Health Recovery (80).</td></tr>\n'
+        f'    <tr><td data-label="Player Goal"><strong>Safest Solo &amp; NG+ Tank</strong></td><td data-label="Best Pick"><a href="{BASE}ryan-build/">Ryan (S)</a></td><td data-label="Why It Wins">Max Toughness (120) + Retaliation/Seesaw infinite block-knockdown heal loop.</td><td data-label="Main Trade-off">Lowest Agility (80) reduces sprint kiting.</td></tr>\n'
+        f'    <tr><td data-label="Player Goal"><strong>Highest HP &amp; Single-Target DPS</strong></td><td data-label="Best Pick"><a href="{BASE}jacob-build/">Jacob (A)</a></td><td data-label="Why It Wins">Highest Lv30 Peak Health (3,600) + stacking Feral damage on fast weapons.</td><td data-label="Main Trade-off">Lowest elemental Resilience (80).</td></tr>\n'
+        f'    <tr><td data-label="Player Goal"><strong>Hazard &amp; Co-op Bruiser</strong></td><td data-label="Best Pick"><a href="{BASE}best-builds/?slayer=carla&amp;mode=ngplus#build-carla">Carla (A)</a></td><td data-label="Why It Wins">Max Resilience (120) + Mosh Pit bonus when surrounded by swarms.</td><td data-label="Main Trade-off">Lowest Critical Damage (80).</td></tr>\n'
+        f'    <tr><td data-label="Player Goal"><strong>Co-op Crit Specialist</strong></td><td data-label="Best Pick"><a href="{BASE}best-builds/?slayer=bruno&amp;mode=ngplus#build-bruno">Bruno (B)</a></td><td data-label="Why It Wins">Highest Critical Damage (120) + Backstab burst when teammates hold aggro.</td><td data-label="Main Trade-off">Lowest Peak Health (2,400 at Lv30).</td></tr>\n'
         "  </tbody></table></div>\n"
         "</section>\n"
         '<section id="stats-table">\n'
         f"  <h2>All {len(slayers)} Slayers Internal Stats Comparison</h2>\n"
-        f'  <p class="prose">Dead Island 2\'s character select screen shows 1-to-5 bar ratings. The filterable table below lists the community-compiled internal stat values for all {len(slayers)} Slayers so you can sort exact health pools, stamina, toughness, resilience, and crit scaling.</p>\n'
+        f'  <p class="prose">Dead Island 2\'s character select screen shows 1-to-5 bar ratings. The filterable table below lists the community-compiled internal stat values for all {len(slayers)} Slayers so you can sort exact health pools, stamina, toughness, resilience, and crit scaling—and share any filtered view via URL.</p>\n'
         '  <div class="tool-bar filter-bar" data-filter-tool data-table="slayer-stats-table">\n'
         '    <div class="tool-field"><label for="slayer-q">Search Slayer or Skill</label><input id="slayer-q" type="search" data-filter="search" placeholder="e.g. Dani, Bloodlust, Tank..."></div>\n'
         '    <div class="tool-field"><label for="slayer-tier">Tier</label><select id="slayer-tier" data-filter="tier"><option value="">All Tiers</option><option value="S">S-Tier</option><option value="A">A-Tier</option><option value="B">B-Tier</option></select></div>\n'
         '    <div class="tool-field"><label for="slayer-role">Best Mode</label><select id="slayer-role" data-filter="role"><option value="">All Modes</option><option value="beginner">Beginner Friendly</option><option value="solo">Solo</option><option value="ngplus">NG+ Ready</option><option value="coop">Co-op</option></select></div>\n'
         '    <div class="tool-field"><label for="slayer-sort">Sort By</label><select id="slayer-sort" data-sort data-default="rank"><option value="rank">Tier Rank</option><option value="health">Peak Health (High to Low)</option><option value="toughness">Toughness (High to Low)</option><option value="resilience">Resilience (High to Low)</option><option value="stamina">Stamina (High to Low)</option><option value="agility">Agility (High to Low)</option><option value="crit">Critical Damage (High to Low)</option></select></div>\n'
+        '    <button type="button" class="tool-share" data-share-link>Copy Share Link</button>\n'
         '    <button type="button" class="tool-reset" data-reset>Reset</button>\n'
         f'    <p class="tool-count" data-count data-noun="Slayers" aria-live="polite" style="flex-basis:100%;">Showing {len(slayers)} of {len(slayers)} Slayers</p>\n'
+        '    <p class="share-status" data-share-status aria-live="polite"></p>\n'
         "  </div>\n"
         '  <div class="table-wrap"><table id="slayer-stats-table" class="data-table"><thead><tr><th>Slayer</th><th>Tier</th><th>Peak HP (Lv1 / Lv30)</th><th>HP Rec.</th><th>Toughness</th><th>Resilience</th><th>Agility</th><th>Stamina</th><th>Crit Dmg</th><th>Innate Skills</th></tr></thead><tbody>'
         + "".join(table_rows)
@@ -570,6 +652,7 @@ def build_tier_list(data):
 def build_best_builds(data):
     slayers = data["slayers"]
     weapons_by_id = {w["id"]: w for w in data["weapons"]}
+    deep_ids = set(data["slayer_deep_guides"].keys())
 
     tabs_html = "".join(
         f'<button type="button" class="slayer-tab" data-slayer-tab="{s["id"]}" aria-pressed="{"true" if idx == 0 else "false"}">'
@@ -581,18 +664,33 @@ def build_best_builds(data):
         b = s["build"]
         badge_cls = f"badge-{s['tier'].lower()}"
         w_chips = "".join(
-            f'<a class="weapon-chip" href="{BASE}legendary-weapons/#weapon-{wid}">'
+            f'<a class="weapon-chip" href="{BASE}legendary-weapons/?q={quote_plus(weapons_by_id[wid]["name"])}#weapon-{wid}">'
             f'{img_tag(weapons_by_id[wid]["icon"], alt="")}<span>{escape(weapons_by_id[wid]["name"])}</span></a>'
             for wid in b["recommended_weapons"]
             if wid in weapons_by_id
         )
         attr = f' data-slayer-panel="{s["id"]}"' if is_panel else f' id="build-{s["id"]}"'
         hid = " hidden" if hidden else ""
+        deep_cta = ""
+        if s["id"] in deep_ids:
+            slug = data["slayer_deep_guides"][s["id"]]["slug"]
+            deep_cta = (
+                f' &middot; <a href="{BASE}{slug}/"><strong>Open Dedicated {escape(s["name"])} Deep Guide &rarr;</strong></a>'
+            )
+        ng_list = "".join(
+            f'<li{" data-ngplus-item" if is_panel else ""}><strong>NG+:</strong> {escape(x)}</li>'
+            for x in b["ngplus_extra_slots"]
+        )
+        base_note = (
+            '<li data-base-note hidden><em>Base Campaign (Lv30): 3 extra NG+ slots unlock at Lv31, Lv33, and Lv35 in Patch 6 New Game Plus.</em></li>'
+            if is_panel
+            else ""
+        )
         return (
             f'<div class="loadout"{attr}{hid}>'
             f'<div class="loadout-head">{img_tag(s["icon"], alt="", eager=(is_panel and not hidden))}'
             f'<div><h3>{escape(s["name"])} &mdash; {escape(b["title"])} <span class="badge {badge_cls}">{s["tier"]}-Tier</span></h3>'
-            f'<p style="margin:4px 0 0;">{escape(b["summary"])}</p></div></div>'
+            f'<p style="margin:4px 0 0;">{escape(b["summary"])}{deep_cta}</p></div></div>'
             '<div class="loadout-grid">'
             f'<div class="card-box"><h4>Abilities (All 5 Sub-Slots &middot; {escape(b["defensive_style"])})</h4><ul>'
             + "".join(f"<li>{escape(x)}</li>" for x in b["abilities"])
@@ -605,7 +703,8 @@ def build_best_builds(data):
             + "</ul></div>"
             '<div class="card-box"><h4>Numen (Base 2) &amp; NG+ Extra 3 Slots</h4><ul>'
             + "".join(f"<li><strong>Numen:</strong> {escape(x)}</li>" for x in b["numen_cards"])
-            + "".join(f"<li><strong>NG+:</strong> {escape(x)}</li>" for x in b["ngplus_extra_slots"])
+            + ng_list
+            + base_note
             + "</ul></div>"
             "</div>"
             f'<p style="margin:12px 0 6px;"><strong>Recommended Weapon Mods:</strong> {escape(b["weapon_mods"])}</p>'
@@ -638,6 +737,17 @@ def build_best_builds(data):
         },
     ]
 
+    next_actions = action_strip(
+        "Build Deep Dives & Gear Filters",
+        [
+            ("Ryan Tank Deep Guide", f"{BASE}ryan-build/"),
+            ("Jacob DPS Deep Guide", f"{BASE}jacob-build/"),
+            ("Filter Melee Legendaries", f"{BASE}legendary-weapons/?category=Melee#weapon-table"),
+            ("Slayer Internal Stats", f"{BASE}character-tier-list/?role=ngplus&sort=health#slayer-stats-table"),
+            ("DLC Order Before NG+", f"{BASE}dlc-order-haus-sola/"),
+        ],
+    )
+
     bc = breadcrumb_ld([("Dead Island 2", BASE), ("Best Builds", f"{BASE}best-builds/")])
     main_html = (
         f'<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{BASE}">Dead Island 2</a> <span>&rsaquo;</span> <span>Best Builds</span></nav>\n'
@@ -647,8 +757,16 @@ def build_best_builds(data):
         "</div>\n"
         '<div data-build-switcher>\n'
         f'  <div class="slayer-tabs filter-bar" role="group" aria-label="Select Slayer build">{tabs_html}</div>\n'
+        '  <div class="mode-bar" role="group" aria-label="Campaign mode and share link">\n'
+        '    <button type="button" class="mode-btn" data-build-mode="ngplus" aria-pressed="true">Patch 6 NG+ (18 Cards)</button>\n'
+        '    <button type="button" class="mode-btn" data-build-mode="base" aria-pressed="false">Base Campaign (15 Cards)</button>\n'
+        '    <p class="slot-meter" data-slot-meter aria-live="polite">Patch 6 NG+ Deck: 18 Active Cards (Base 15 + Lv31 Survivor · Lv33 Slayer · Lv35 Numen)</p>\n'
+        '    <button type="button" class="tool-share" data-share-link>Copy Share Link</button>\n'
+        '    <p class="share-status" data-share-status aria-live="polite"></p>\n'
+        '  </div>\n'
         f"  {top_panels}\n"
         "</div>\n"
+        f"{next_actions}\n"
         f'<nav class="toc-bar" aria-label="On this page"><a href="#universal-cards">Universal NG+ Cards</a><a href="#all-slayer-decks">All {len(slayers)} Slayer Decks</a><a href="#mistakes">Common Mistakes</a><a href="#faq">FAQ</a></nav>\n'
         '<section id="universal-cards">\n'
         "  <h2>Universal Meta Skill Cards &amp; Weapon Pairings</h2>\n"
@@ -668,7 +786,7 @@ def build_best_builds(data):
         "  <h2>Common Dead Island 2 Build Mistakes</h2>\n"
         "  <ul>\n"
         "    <li><strong>Stacking only one element:</strong> Several Apex variants and NG+ Revenants (such as The Maw being bleed-immune and Firestorm Slobbers resisting fire) force you to carry at least two distinct damage mods across your weapon wheel.</li>\n"
-        "    <li><strong>Leaving Legendary weapons in your Storage Locker before NG+:</strong> Only weapons carried in your active inventory carry over into New Game Plus—withdraw your maxed <a href=\"/dead-island-2/legendary-weapons/\">Legendary weapons</a> into your backpack before starting NG+.</li>\n"
+        f'    <li><strong>Leaving Legendary weapons in your Storage Locker before NG+:</strong> Only weapons carried in your active inventory carry over into New Game Plus—withdraw your maxed <a href="{BASE}legendary-weapons/">Legendary weapons</a> into your backpack before starting NG+.</li>\n'
         "    <li><strong>Slotting ability-dependent passives without the matching Ability:</strong> Quake only triggers with Ground Pound equipped; if you swap to Dash Strike, replace Quake with Short Fuse or Ravenous.</li>\n"
         "  </ul>\n"
         "</section>\n"
@@ -681,82 +799,261 @@ def build_best_builds(data):
     return shell(f"{BASE}best-builds/", title, desc, main_html, "/assets/dead-island-2/promo/steam-combat-800.webp", fmt="build", tools=True, extra_ld=bc), [f["q"] for f in faqs]
 
 
+def build_slayer_deep_guide(data, slayer_id):
+    """Single-entity F2 Build deep guide (Calamity benchmark parity) for Ryan & Jacob."""
+    slayer = next(s for s in data["slayers"] if s["id"] == slayer_id)
+    guide = data["slayer_deep_guides"][slayer_id]
+    weapons_by_id = {w["id"]: w for w in data["weapons"]}
+    b = slayer["build"]
+    st = slayer["stats"]
+    badge_cls = f"badge-{slayer['tier'].lower()}"
+    route = f"{BASE}{guide['slug']}/"
+    other_id = "jacob" if slayer_id == "ryan" else "ryan"
+    other_name = "Jacob" if slayer_id == "ryan" else "Ryan"
+    other_slug = data["slayer_deep_guides"][other_id]["slug"]
+
+    weapon_chips = "".join(
+        f'<a class="weapon-chip" href="{BASE}legendary-weapons/?q={quote_plus(weapons_by_id[ww["weapon_id"]]["name"])}#weapon-{ww["weapon_id"]}">'
+        f'{img_tag(weapons_by_id[ww["weapon_id"]]["icon"], alt="")}<span>{escape(weapons_by_id[ww["weapon_id"]]["name"])}</span></a>'
+        for ww in guide["weapon_wheel"]
+        if ww["weapon_id"] in weapons_by_id
+    )
+
+    weapon_cards = "".join(
+        f'<article class="info-card">'
+        f'<div class="info-card-head">{img_tag(weapons_by_id[ww["weapon_id"]]["icon"], alt=weapons_by_id[ww["weapon_id"]]["name"] + " weapon icon in Dead Island 2")}'
+        f'<div><h3>{escape(weapons_by_id[ww["weapon_id"]]["name"])}</h3>'
+        f'<small>{escape(ww["role"])} &middot; {escape(weapons_by_id[ww["weapon_id"]]["source"])}</small></div></div>'
+        f'<p><strong>Mods &amp; Perks:</strong> {escape(ww["mods"])}</p>'
+        f'<p>{escape(ww["why"])}</p>'
+        f'<p><a href="{BASE}legendary-weapons/?q={quote_plus(weapons_by_id[ww["weapon_id"]]["name"])}#weapon-{ww["weapon_id"]}">View unlock quest in Legendary Database &rarr;</a></p>'
+        "</article>"
+        for ww in guide["weapon_wheel"]
+        if ww["weapon_id"] in weapons_by_id
+    )
+
+    milestone_rows = "".join(
+        f'<tr><td data-label="Milestone"><strong>{escape(m["stage"])}</strong></td>'
+        f'<td data-label="Priority Cards">{escape(m["cards"])}</td>'
+        f'<td data-label="Target Weapons">{escape(m["weapons"])}</td>'
+        f'<td data-label="Combat Goal">{escape(m["goal"])}</td></tr>'
+        for m in guide["progression_milestones"]
+    )
+
+    rotation_li = "".join(f"<li>{escape(step)}</li>" for step in guide["rotation"])
+
+    alt_rows = "".join(
+        f'<tr><td data-label="Situation"><strong>{escape(a["situation"])}</strong></td>'
+        f'<td data-label="Recommended Swap">{escape(a["swap"])}</td>'
+        f'<td data-label="Trade-off">{escape(a["tradeoff"])}</td></tr>'
+        for a in guide["alternatives"]
+    )
+
+    mistakes_li = "".join(f"<li>{escape(m)}</li>" for m in guide["mistakes"])
+
+    sort_stat = "toughness" if slayer_id == "ryan" else "health"
+    next_actions = action_strip(
+        f"{slayer['name']} Interactive Tools & Next Steps",
+        [
+            (f"Open {slayer['name']} in Build Planner", f"{BASE}best-builds/?slayer={slayer_id}&mode=ngplus#build-{slayer_id}"),
+            (f"Compare {slayer['name']} Base (15 Cards)", f"{BASE}best-builds/?slayer={slayer_id}&mode=base#build-{slayer_id}"),
+            (f"Sort Slayers by {sort_stat.title()}", f"{BASE}character-tier-list/?role=ngplus&sort={sort_stat}#slayer-stats-table"),
+            ("Filter Melee Legendaries", f"{BASE}legendary-weapons/?category=Melee#weapon-table"),
+            (f"Compare {other_name} Deep Guide", f"{BASE}{other_slug}/"),
+            ("NG+ Revenant Kill Tracker", f"{BASE}new-game-plus-revenants/#revenant-tracker"),
+        ],
+    )
+
+    bc = breadcrumb_ld(
+        [
+            ("Dead Island 2", BASE),
+            ("Best Builds", f"{BASE}best-builds/"),
+            (f"{slayer['name']} Build", route),
+        ]
+    )
+
+    main_html = (
+        f'<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{BASE}">Dead Island 2</a> <span>&rsaquo;</span> <a class="bc-mid" href="{BASE}best-builds/">Best Builds</a> <span class="bc-mid">&rsaquo;</span> <span>{escape(slayer["name"])} Build</span></nav>\n'
+        '<div class="page-head">\n'
+        f"  <h1>{escape(guide['h1'])}</h1>\n"
+        f'  <p class="byline">Megabonk.org &middot; Updated {data["updated_display"]} &middot; {escape(data["patch"])} &middot; {escape(guide["hero_pill"])}</p>\n'
+        "</div>\n"
+        '<div class="loadout" aria-label="Recommended Patch 6 NG+ Loadout">\n'
+        f'  <div class="loadout-head">{img_tag(slayer["icon"], alt=slayer["name"] + " Slayer portrait in Dead Island 2", eager=True)}\n'
+        f'    <div><h2>{escape(slayer["name"])} &mdash; {escape(b["title"])} <span class="badge {badge_cls}">{slayer["tier"]}-Tier</span></h2>\n'
+        f'    <p style="margin:4px 0 0;">{escape(guide["lead"])} <a href="{BASE}best-builds/?slayer={slayer_id}&amp;mode=ngplus#build-{slayer_id}"><strong>Open interactive Base/NG+ switcher &rarr;</strong></a></p></div>\n'
+        "  </div>\n"
+        '  <div class="loadout-grid">\n'
+        f'    <div class="card-box"><h3>Abilities (All 5 Sub-Slots &middot; {escape(b["defensive_style"])})</h3><ul>'
+        + "".join(f"<li>{escape(x)}</li>" for x in b["abilities"])
+        + "</ul></div>\n"
+        '    <div class="card-box"><h3>Survivor Cards (Base 4)</h3><ul>'
+        + "".join(f"<li>{escape(x)}</li>" for x in b["survivor_cards"])
+        + "</ul></div>\n"
+        '    <div class="card-box"><h3>Slayer Cards (Base 4)</h3><ul>'
+        + "".join(f"<li>{escape(x)}</li>" for x in b["slayer_cards"])
+        + "</ul></div>\n"
+        '    <div class="card-box"><h3>Numen (Base 2) &amp; NG+ Extra 3 Slots</h3><ul>'
+        + "".join(f"<li><strong>Numen:</strong> {escape(x)}</li>" for x in b["numen_cards"])
+        + "".join(f"<li><strong>NG+:</strong> {escape(x)}</li>" for x in b["ngplus_extra_slots"])
+        + "</ul></div>\n"
+        "  </div>\n"
+        f'  <p style="margin:12px 0 6px;"><strong>Internal Stats:</strong> Lv30 Peak HP {st["peak_health_lv30"]} &middot; Toughness {st["toughness"]} &middot; Resilience {st["resilience"]} &middot; Agility {st["agility"]} &middot; Stamina {st["stamina"]} &middot; Crit Damage {st["critical_damage"]} &middot; <strong>Innates:</strong> {escape(slayer["innate_skills"][0]["name"])} + {escape(slayer["innate_skills"][1]["name"])}</p>\n'
+        f'  <div class="weapon-strip">{weapon_chips}</div>\n'
+        "</div>\n"
+        f"{next_actions}\n"
+        '<nav class="toc-bar" aria-label="On this page"><a href="#weapon-wheel">Weapon Wheel</a><a href="#unlock-order">Leveling &amp; Card Order</a><a href="#combat-loop">Combat Rotation</a><a href="#alternatives">Alternatives</a><a href="#mistakes">Mistakes</a><a href="#faq">FAQ</a></nav>\n'
+        '<section id="weapon-wheel">\n'
+        f"  <h2>Best Weapon Wheel &amp; Mods for {escape(slayer['name'])}</h2>\n"
+        f'  <p class="prose">Carry at least two distinct elemental mods across your active backpack so elemental-immune Revenants and Apex zombies never stall your clear. Before starting Patch 6 NG+, withdraw every weapon below from your Storage Locker.</p>\n'
+        f'  <div class="card-grid">{weapon_cards}</div>\n'
+        f'  <figure class="shot">{img_tag(guide["hero_shot"], alt=guide["hero_shot_alt"])}</figure>\n'
+        "</section>\n"
+        '<section id="unlock-order">\n'
+        f"  <h2>{escape(slayer['name'])} Leveling &amp; Skill Card Unlock Order (Lv1 to NG+ Lv35)</h2>\n"
+        '  <div class="table-wrap"><table class="data-table"><thead><tr><th>Milestone</th><th>Priority Skill Cards</th><th>Target Weapons</th><th>Combat Goal</th></tr></thead><tbody>'
+        + milestone_rows
+        + "</tbody></table></div>\n"
+        "</section>\n"
+        '<section id="combat-loop">\n'
+        f"  <h2>Stage-by-Stage {escape(slayer['name'])} Combat Rotation</h2>\n"
+        f'  <ol class="step-list">{rotation_li}</ol>\n'
+        "</section>\n"
+        '<section id="alternatives">\n'
+        f"  <h2>{escape(slayer['name'])} Build Alternatives (No DLC &amp; Revenant Swaps)</h2>\n"
+        '  <div class="table-wrap"><table class="data-table"><thead><tr><th>Situation / Missing Piece</th><th>Recommended Swap</th><th>Trade-off</th></tr></thead><tbody>'
+        + alt_rows
+        + "</tbody></table></div>\n"
+        "</section>\n"
+        '<section id="mistakes">\n'
+        f"  <h2>Common {escape(slayer['name'])} Build Mistakes to Avoid</h2>\n"
+        f"  <ul>{mistakes_li}</ul>\n"
+        "</section>\n"
+        + faq_section(guide["faqs"])
+        + '<section class="related-wrap" aria-labelledby="rel-h"><h2 id="rel-h">Related Dead Island 2 Guides</h2><div class="related-grid"></div></section>'
+    )
+
+    short_title = (
+        "Dead Island 2 Ryan Build: Best Block-Counter Tank (NG+)"
+        if slayer_id == "ryan"
+        else "Dead Island 2 Jacob Build: Best Feral Crit-Chain DPS (NG+)"
+    )
+    return shell(route, short_title, guide["desc"], main_html, guide["hero_shot"], fmt="build", tools=False, extra_ld=bc), [f["q"] for f in guide["faqs"]]
+
+
 def build_legendary_weapons(data):
     weapons = data["weapons"]
     base_count = sum(1 for w in weapons if w["source"] == "Base Game")
     sola_count = sum(1 for w in weapons if w["source"] == "SoLA DLC")
     haus_count = sum(1 for w in weapons if w["source"] == "Haus DLC")
+    lf_by_leg = {q["legendary_id"]: q for q in data["lost_and_found"] if q.get("legendary_id")}
 
     rows = []
     for idx, w in enumerate(weapons, 1):
+        quest_extra = ""
+        if w["id"] in lf_by_leg:
+            quest_extra = f'<br><a href="{BASE}lost-and-found-quests/?q={quote_plus(lf_by_leg[w["id"]]["name"])}#lf-{lf_by_leg[w["id"]]["id"]}">Quest walkthrough &rarr;</a>'
         rows.append(
             f'<tr id="weapon-{w["id"]}" data-item="1" data-rank="{idx}" data-name="{escape(w["name"])}" '
             f'data-source="{escape(w["source"])}" data-category="{escape(w["category"])}" data-stage="{escape(w["unlock_stage"])}">'
             f'<td data-label="Weapon"><div class="entity-cell">{img_tag(w["icon"], alt="", eager=(idx <= 2))}<div><a href="#detail-{w["id"]}"><strong>{escape(w["name"])}</strong></a><br><small>{escape(w["weapon_class"])}</small></div></div></td>'
             f'<td data-label="Source"><strong>{escape(w["source"])}</strong><br><small>{escape(w["rarity"])}</small></td>'
             f'<td data-label="Type">{escape(w["category"])}</td>'
-            f'<td data-label="Quest &amp; Zone">{escape(w["quest"])}<br><small>{escape(w["zone"])}</small></td>'
+            f'<td data-label="Quest &amp; Zone">{escape(w["quest"])}<br><small>{escape(w["zone"])}</small>{quest_extra}</td>'
             f'<td data-label="Unlock Stage">{escape(w["unlock_stage"])}</td>'
             f'<td data-label="Fixed Mod &amp; Perks"><strong>{escape(w["fixed_mod"])}</strong><br><small>{escape(w["fixed_perks"])}</small></td>'
             f'<td data-label="Best Slayers">{escape(w["best_for"])}</td>'
             "</tr>"
         )
 
-    cards = "".join(
-        f'<article class="info-card" id="detail-{w["id"]}">'
-        f'<div class="info-card-head">{img_tag(w["icon"], alt="")}'
-        f'<div><h3>{escape(w["name"])}</h3><small>{escape(w["source"])} &middot; {escape(w["rarity"])} &middot; {escape(w["weapon_class"])} &middot; {escape(w["zone"])}</small></div></div>'
-        f'<p><strong>How to Unlock ({escape(w["quest"])}):</strong> {escape(w["how_to_get"])}</p>'
-        f'<p><strong>Fixed Mod &amp; Perks:</strong> {escape(w["fixed_mod"])} &mdash; {escape(w["fixed_perks"])}</p>'
-        "</article>"
-        for w in weapons
-    )
+    cards = []
+    for w in weapons:
+        extra_links = []
+        if w["id"] in lf_by_leg:
+            extra_links.append(
+                f'<a href="{BASE}lost-and-found-quests/?q={quote_plus(lf_by_leg[w["id"]]["name"])}#lf-{lf_by_leg[w["id"]]["id"]}">Track in Lost &amp; Found Guide &rarr;</a>'
+            )
+        if w["source"] in ("SoLA DLC", "Haus DLC"):
+            extra_links.append(f'<a href="{BASE}dlc-order-haus-sola/">DLC unlock order &rarr;</a>')
+        if "Ryan" in w["best_for"]:
+            extra_links.append(f'<a href="{BASE}ryan-build/">Ryan Build &rarr;</a>')
+        if "Jacob" in w["best_for"]:
+            extra_links.append(f'<a href="{BASE}jacob-build/">Jacob Build &rarr;</a>')
+        links_p = f'<p>{" &middot; ".join(extra_links)}</p>' if extra_links else ""
+        cards.append(
+            f'<article class="info-card" id="detail-{w["id"]}">'
+            f'<div class="info-card-head">{img_tag(w["icon"], alt="")}'
+            f'<div><h3>{escape(w["name"])}</h3><small>{escape(w["source"])} &middot; {escape(w["rarity"])} &middot; {escape(w["weapon_class"])} &middot; {escape(w["zone"])}</small></div></div>'
+            f'<p><strong>How to Unlock ({escape(w["quest"])}):</strong> {escape(w["how_to_get"])}</p>'
+            f'<p><strong>Fixed Mod &amp; Perks:</strong> {escape(w["fixed_mod"])} &mdash; {escape(w["fixed_perks"])}</p>'
+            f'<p><strong>Best Slayers:</strong> {escape(w["best_for"])}</p>'
+            f"{links_p}"
+            "</article>"
+        )
 
     faqs = [
         {
             "q": "How many Legendary weapons are in Dead Island 2?",
-            "a": f"Dead Island 2 has {base_count} base-game Legendary weapons plus {sola_count} SoLA DLC Legendary weapons (The Ripper and Sawblade Launcher), alongside {haus_count} named Haus DLC Unique (Superior-rarity) weapons ({len(weapons)} tracked here in total). Patch 6 NG+ also adds named 4-perk Superior weapons dropped by Revenants.",
+            "a": f"Dead Island 2 has {base_count} Legendary weapons in the base game plus {sola_count} Legendary weapons in the SoLA expansion ({base_count + sola_count} total Legendary-tier weapons), alongside {haus_count} named unique Superior weapons in the Haus expansion ({len(weapons)} tracked above).",
         },
         {
             "q": "Which quest gives Krakatoa in Dead Island 2?",
-            "a": "Krakatoa is rewarded by completing the post-game Missing Persons Lost & Found quest Missing: Steve, picked up from the Serling Hotel board on Ocean Avenue. The Clean and Snatch awards a different Superior Electrocutor sword, not Krakatoa.",
+            "a": "Krakatoa is unlocked by completing the post-game Missing Persons Lost & Found quest Missing: Steve from the Serling Hotel board on Ocean Avenue—not The Clean and the Snatch (which awards a Superior Electrocutor Officer's Sword instead).",
+            "link_href": f"{BASE}lost-and-found-quests/?q=Missing%3A+Steve#lf-missing-steve",
+            "link_label": "See Missing: Steve in Lost & Found Guide",
         },
         {
             "q": "Can you get Legendary weapons before finishing the main story?",
-            "a": "Most base-game Legendaries unlock only after completing Hollywood Ending. Exceptions available earlier include Bodycount ([REDACTED] at Venice Beach), Blood Rage (Fool's Gold on Santa Monica Pier after Boardwalking Dead), plus Haus (after The Chosen One) and SoLA (upon reaching Beach Offensive via the Blue Crab fast-travel board) expansion weapons.",
+            "a": "Yes. Blood Rage (Fool's Gold on The Pier) and Bodycount ([REDACTED] at Venice Beach) unlock during late campaign progression, and SoLA's The Ripper plus Haus's unique weapons can be unlocked before Hollywood Ending.",
+            "link_href": f"{BASE}dlc-order-haus-sola/",
+            "link_label": "See exact DLC & campaign unlock order",
         },
         {
             "q": "Do Legendary weapons carry over into Patch 6 New Game Plus?",
-            "a": "Only weapons in your Slayer's active inventory carry over into New Game Plus with their installed mods and perks. Per Deep Silver's Patch 6 FAQ, weapons left in the Storage Locker do not carry over—withdraw any Legendary weapons you want into your inventory before launching NG+.",
-            "link_href": f"{BASE}new-game-plus-revenants/",
-            "link_label": "See full NG+ carry-over rules and Revenant drops",
+            "a": "Yes, as long as they are in your Slayer's active backpack inventory. Weapons left inside the Storage Locker do not carry over into NG+—withdraw every Legendary and DLC weapon before exporting your Slayer.",
+            "link_href": f"{BASE}new-game-plus-revenants/#ngplus-rules",
+            "link_label": "Read full NG+ carry-over rules",
         },
     ]
+
+    next_actions = action_strip(
+        "Filter by Expansion & Related Trackers",
+        [
+            (f"Base {base_count} Legendaries", f"{BASE}legendary-weapons/?source=Base+Game#weapon-table"),
+            (f"SoLA DLC ({sola_count})", f"{BASE}legendary-weapons/?source=SoLA+DLC#weapon-table"),
+            (f"Haus DLC ({haus_count})", f"{BASE}legendary-weapons/?source=Haus+DLC#weapon-table"),
+            ("All 15 Lost & Found Quests", f"{BASE}lost-and-found-quests/"),
+            ("Haus & SoLA DLC Order", f"{BASE}dlc-order-haus-sola/"),
+        ],
+    )
 
     bc = breadcrumb_ld([("Dead Island 2", BASE), ("Legendary Weapons", f"{BASE}legendary-weapons/")])
     main_html = (
         f'<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{BASE}">Dead Island 2</a> <span>&rsaquo;</span> <span>Legendary Weapons</span></nav>\n'
         '<div class="page-head">\n'
         f"  <h1>Dead Island 2 Legendary Weapons: All {len(weapons)} Base &amp; DLC Locations</h1>\n"
-        f'  <p class="byline">Megabonk.org &middot; Updated {data["updated_display"]} &middot; {base_count} Base Legendaries + {sola_count} SoLA Legendaries + {haus_count} Haus Uniques</p>\n'
+        f'  <p class="byline">Megabonk.org &middot; Updated {data["updated_display"]} &middot; {base_count} Base Legendaries &middot; {sola_count} SoLA Legendaries &middot; {haus_count} Haus Uniques</p>\n'
         "</div>\n"
         '<div class="answer-box">\n'
-        f"  <p>Legendary and DLC unique weapons never drop as random loot; each one is tied to a specific finale, side quest, Lost &amp; Found trail, or DLC vendor. Filter all {len(weapons)} weapons ({base_count} base Legendaries, {sola_count} SoLA Legendaries, and {haus_count} Haus Superior uniques) below.</p>\n"
+        f"  <p>Dead Island 2 features <strong>{base_count} base-game Legendaries</strong>, <strong>{sola_count} SoLA DLC Legendaries</strong>, and <strong>{haus_count} Haus DLC named Superior weapons</strong> ({len(weapons)} total below). Use the filter bar to sort by expansion, weapon type, or unlock stage—and click <strong>Copy Share Link</strong> to bookmark any filtered view.</p>\n"
         "</div>\n"
+        f"{next_actions}\n"
         '<div class="tool-bar filter-bar" data-filter-tool data-table="weapon-table">\n'
-        '  <div class="tool-field"><label for="w-q">Search Weapon, Quest or Zone</label><input id="w-q" type="search" data-filter="search" placeholder="e.g. Krakatoa, Bodycount, Pier..."></div>\n'
-        '  <div class="tool-field"><label for="w-src">Source</label><select id="w-src" data-filter="source"><option value="">All Sources</option><option value="Base Game">Base Game</option><option value="SoLA DLC">SoLA DLC</option><option value="Haus DLC">Haus DLC</option></select></div>\n'
-        '  <div class="tool-field"><label for="w-cat">Category</label><select id="w-cat" data-filter="category"><option value="">Melee &amp; Ranged</option><option value="Melee">Melee</option><option value="Ranged">Ranged</option></select></div>\n'
-        '  <div class="tool-field"><label for="w-sort">Sort By</label><select id="w-sort" data-sort data-default="rank"><option value="rank">Default Order</option><option value="name">Name (A-Z)</option></select></div>\n'
+        '  <div class="tool-field"><label for="wp-q">Search Weapon, Quest or Zone</label><input id="wp-q" type="search" data-filter="search" placeholder="e.g. Krakatoa, Bodycount, Pier..."></div>\n'
+        '  <div class="tool-field"><label for="wp-source">Source</label><select id="wp-source" data-filter="source"><option value="">All Sources</option><option value="Base Game">Base Game</option><option value="SoLA DLC">SoLA DLC</option><option value="Haus DLC">Haus DLC</option></select></div>\n'
+        '  <div class="tool-field"><label for="wp-cat">Category</label><select id="wp-cat" data-filter="category"><option value="">All Types</option><option value="Melee">Melee</option><option value="Ranged">Ranged</option></select></div>\n'
+        '  <div class="tool-field"><label for="wp-sort">Sort By</label><select id="wp-sort" data-sort data-default="rank"><option value="rank">Default Order</option><option value="name">Name (A-Z)</option></select></div>\n'
+        '  <button type="button" class="tool-share" data-share-link>Copy Share Link</button>\n'
         '  <button type="button" class="tool-reset" data-reset>Reset</button>\n'
-        f'  <p class="tool-count" data-count data-noun="weapons" aria-live="polite" style="flex-basis:100%;">Showing {len(weapons)} of {len(weapons)} weapons</p>\n'
+        f'  <p class="tool-count" data-count data-noun="Weapons" aria-live="polite" style="flex-basis:100%;">Showing {len(weapons)} of {len(weapons)} Weapons</p>\n'
+        '  <p class="share-status" data-share-status aria-live="polite"></p>\n'
         "</div>\n"
-        '<div class="table-wrap"><table id="weapon-table" class="data-table"><thead><tr><th>Weapon</th><th>Source</th><th>Type</th><th>Quest &amp; Zone</th><th>Unlock Stage</th><th>Fixed Mod &amp; Perks</th><th>Best Slayers</th></tr></thead><tbody>'
+        '<div class="table-wrap"><table id="weapon-table" class="data-table"><thead><tr><th>Weapon</th><th>Source &amp; Tier</th><th>Type</th><th>Quest &amp; Zone</th><th>Unlock Stage</th><th>Fixed Mod &amp; Perks</th><th>Best Slayers</th></tr></thead><tbody>'
         + "".join(rows)
-        + '<tr class="empty-row" hidden><td colspan="7">No weapons match your filter. Click Reset to view all entries.</td></tr></tbody></table></div>\n'
+        + f'<tr class="empty-row" hidden><td colspan="7">No weapons match your filter. Click Reset to show all {len(weapons)} weapons.</td></tr></tbody></table></div>\n'
         '<section id="weapon-details">\n'
-        f"  <h2>Step-by-Step Unlock Locations (All {len(weapons)} Weapons)</h2>\n"
-        f'  <div class="card-grid">{cards}</div>\n'
+        f"  <h2>All {len(weapons)} Unlock Steps &amp; Slayer Pairings</h2>\n"
+        f'  <div class="card-grid">{"".join(cards)}</div>\n'
         "</section>\n"
         + faq_section(faqs)
         + '<section class="related-wrap" aria-labelledby="rel-h"><h2 id="rel-h">Related Dead Island 2 Guides</h2><div class="related-grid"></div></section>'
@@ -765,6 +1062,294 @@ def build_legendary_weapons(data):
     title = f"Dead Island 2 Legendary Weapons: All {len(weapons)} Base & DLC Locations"
     desc = f"Filterable database of all {base_count} base-game Legendaries, {sola_count} SoLA Legendaries, and {haus_count} Haus unique weapons in Dead Island 2 with exact quests and fixed perks."
     return shell(f"{BASE}legendary-weapons/", title, desc, main_html, "/assets/dead-island-2/promo/steam-la-800.webp", fmt="database", tools=True, extra_ld=bc), [f["q"] for f in faqs]
+
+
+def build_lost_and_found(data):
+    """Core F4 Database + zero-storage URL shareable checklist for all 15 Lost & Found quests."""
+    quests = data["lost_and_found"]
+    weapons_by_id = {w["id"]: w for w in data["weapons"]}
+    weapon_q_count = sum(1 for q in quests if q["quest_type"] == "Weapon Quest")
+    missing_q_count = sum(1 for q in quests if q["quest_type"] == "Missing Person")
+    zones = sorted({q["start_zone"] for q in quests})
+    zone_opts = "".join(f'<option value="{escape(z)}">{escape(z)}</option>' for z in zones)
+
+    check_pills = "".join(
+        f'<label class="check-pill">'
+        f'<input type="checkbox" data-check-id="{q["order"]}">'
+        f'<span><strong>#{q["order"]} {escape(q["name"])}</strong>'
+        f'<small>{escape(q["quest_type"])} &middot; {escape(q["start_zone"])}</small></span></label>'
+        for q in quests
+    )
+
+    rows = []
+    for q in quests:
+        leg_id = q.get("legendary_id")
+        if leg_id and leg_id in weapons_by_id:
+            w = weapons_by_id[leg_id]
+            name_cell = (
+                f'<div class="entity-cell">{img_tag(w["icon"], alt="", eager=(q["order"] <= 4))}'
+                f'<div><strong>#{q["order"]} {escape(q["name"])}</strong><br><small>Awards Legendary: '
+                f'<a href="{BASE}legendary-weapons/?q={quote_plus(w["name"])}#weapon-{leg_id}">{escape(w["name"])}</a></small></div></div>'
+            )
+        else:
+            name_cell = f'<strong>#{q["order"]} {escape(q["name"])}</strong>'
+        badge_cls = "badge-s" if q["quest_type"] == "Weapon Quest" else "badge-b"
+        rows.append(
+            f'<tr id="lf-{q["id"]}" data-item="1" data-order="{q["order"]}" data-rank="{q["order"]}" '
+            f'data-name="{escape(q["name"])}" data-type="{escape(q["quest_type"])}" data-zone="{escape(q["start_zone"])}">'
+            f'<td data-label="Quest">{name_cell}</td>'
+            f'<td data-label="Category"><span class="badge {badge_cls}">{escape(q["quest_type"])}</span></td>'
+            f'<td data-label="Start &amp; Target Zone"><strong>{escape(q["start_zone"])}</strong><br><small>&rarr; {escape(q["target_zone"])}</small></td>'
+            f'<td data-label="How to Start">{escape(q["start_trigger"])}</td>'
+            f'<td data-label="Reward"><strong>{escape(q["reward"])}</strong></td>'
+            f'<td data-label="Key Solution">{escape(q["key_tip"])}</td>'
+            "</tr>"
+        )
+
+    next_actions = action_strip(
+        "Filter Quests & Jump to Weapon Rewards",
+        [
+            ("Shareable 15-Quest Checklist", "#lf-tracker"),
+            (f"Only {weapon_q_count} Weapon Quests", f"{BASE}lost-and-found-quests/?type=Weapon+Quest#lf-table"),
+            (f"Only {missing_q_count} Missing Persons", f"{BASE}lost-and-found-quests/?type=Missing+Person#lf-table"),
+            ("Legendary Weapons Database", f"{BASE}legendary-weapons/?source=Base+Game#weapon-table"),
+            ("DLC Order & Early Guns", f"{BASE}dlc-order-haus-sola/"),
+        ],
+    )
+
+    faqs = [
+        {
+            "q": "Can any Lost & Found quests be missed in Dead Island 2?",
+            "a": f"No. All {len(quests)} base-game Lost & Found quests ({weapon_q_count} Weapon Quests and {missing_q_count} Missing Persons posters) remain available in free-roam after completing Hollywood Ending.",
+        },
+        {
+            "q": "How do you get inside Muscle Beach Nutrition for Missing: Pablo?",
+            "a": "Go behind Muscle Beach Nutrition to find the empty back-alley breaker box, then walk east to the Venice Autos garage office, grab the Circuit Breaker off the shelf, and plug it into the alley box to open the rear shutter.",
+        },
+        {
+            "q": "What is the code for Missing: Nadia in The Metro?",
+            "a": "You cannot type Nadia's keypad code manually ahead of time. Read Nadia's Map next to her locked Metro door and inspect all four spray-painted digits around the tunnels; your Slayer automatically compiles Nadia's Combination to open the door and Nadia's Thank You Safe.",
+        },
+        {
+            "q": "Which Lost & Found quests reward Legendary weapons?",
+            "a": "Four base-game Lost & Found quests award Legendaries: Fool's Gold (Blood Rage), [REDACTED] (Bodycount), Drunk and Disorderly (Party Starter), and Missing: Steve (Krakatoa). The Clean and the Snatch gives a Superior Electrocutor Officer's Sword instead.",
+            "link_href": f"{BASE}legendary-weapons/?source=Base+Game#weapon-table",
+            "link_label": "Compare all 8 base Legendary weapons",
+        },
+    ]
+
+    bc = breadcrumb_ld([("Dead Island 2", BASE), ("Lost & Found Quests", f"{BASE}lost-and-found-quests/")])
+    main_html = (
+        f'<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{BASE}">Dead Island 2</a> <span>&rsaquo;</span> <span>Lost &amp; Found Quests</span></nav>\n'
+        '<div class="page-head">\n'
+        f"  <h1>Dead Island 2 Lost &amp; Found Quests: All {len(quests)} Locations &amp; Rewards</h1>\n"
+        f'  <p class="byline">Megabonk.org &middot; Updated {data["updated_display"]} &middot; {weapon_q_count} Weapon Quests &middot; {missing_q_count} Missing Persons &middot; Zero Missables</p>\n'
+        "</div>\n"
+        '<div class="answer-box">\n'
+        f"  <p>Dead Island 2 includes <strong>{len(quests)} base-game Lost &amp; Found quests</strong>: <strong>{weapon_q_count} Weapon Scavenger Hunts</strong> (complete 5 for <em>Sharpest Tool in the Box</em>) and <strong>{missing_q_count} Missing Persons posters</strong> on the Serling Hotel board in Ocean Avenue (complete all {missing_q_count} for <em>Sole Survivor</em>). None are permanently missable, and four reward base Legendary weapons (Blood Rage, Bodycount, Party Starter, and Krakatoa).</p>\n"
+        "</div>\n"
+        f"{next_actions}\n"
+        '<section id="all-quests">\n'
+        f"  <h2>All {len(quests)} Lost &amp; Found Quests (Filterable Database)</h2>\n"
+        '<nav class="toc-bar" aria-label="On this page"><a href="#lf-table">All 15 Quests</a><a href="#lf-tracker">Shareable Checklist</a><a href="#stuck-puzzles">Muscle Beach &amp; Nadia Fixes</a><a href="#legendary-links">4 Legendary Rewards</a><a href="#faq">FAQ</a></nav>\n'
+        '<div class="tool-bar filter-bar" data-filter-tool data-table="lf-table">\n'
+        '  <div class="tool-field"><label for="lf-q">Search Quest, Reward or Zone</label><input id="lf-q" type="search" data-filter="search" placeholder="e.g. Nadia, Pablo, Bodycount, Steve..."></div>\n'
+        '  <div class="tool-field"><label for="lf-type">Category</label><select id="lf-type" data-filter="type"><option value="">All Categories</option><option value="Weapon Quest">Weapon Quest (6)</option><option value="Missing Person">Missing Person (9)</option></select></div>\n'
+        f'  <div class="tool-field"><label for="lf-zone">Start Zone</label><select id="lf-zone" data-filter="zone"><option value="">All Start Zones</option>{zone_opts}</select></div>\n'
+        '  <div class="tool-field"><label for="lf-sort">Sort By</label><select id="lf-sort" data-sort data-default="order"><option value="order">Recommended Order</option><option value="name">Name (A-Z)</option></select></div>\n'
+        '  <button type="button" class="tool-share" data-share-link>Copy Share Link</button>\n'
+        '  <button type="button" class="tool-reset" data-reset>Reset</button>\n'
+        f'  <p class="tool-count" data-count data-noun="Lost &amp; Found Quests" aria-live="polite" style="flex-basis:100%;">Showing {len(quests)} of {len(quests)} Lost &amp; Found Quests</p>\n'
+        '  <p class="share-status" data-share-status aria-live="polite"></p>\n'
+        "</div>\n"
+        '<div class="table-wrap"><table id="lf-table" class="data-table"><thead><tr><th>Quest</th><th>Category</th><th>Zone Route</th><th>Start Trigger</th><th>Reward</th><th>Key Solution</th></tr></thead><tbody>'
+        + "".join(rows)
+        + f'<tr class="empty-row" hidden><td colspan="6">No Lost &amp; Found quests match your filter. Click Reset to show all {len(quests)} quests.</td></tr></tbody></table></div>\n'
+        "</section>\n"
+        '<section id="lf-tracker" class="checklist-box" data-checklist-tracker data-param="done" data-noun="Lost &amp; Found Quests Cleared" data-milestone="Sharpest Tool + Sole Survivor Ready">\n'
+        "  <h2>Interactive Shareable 15-Quest Progress Checklist</h2>\n"
+        '  <div class="checklist-top">\n'
+        f'    <div class="checklist-meter" data-check-count>0 / {len(quests)} Lost &amp; Found Quests Cleared ({len(quests)} remaining)</div>\n'
+        '    <div class="checklist-actions">\n'
+        '      <button type="button" class="tool-share" data-share-link>Copy Share Link</button>\n'
+        '      <button type="button" class="tool-reset" data-check-reset>Reset Checklist</button>\n'
+        "    </div>\n"
+        "  </div>\n"
+        '  <div class="progress-track" aria-hidden="true"><div class="progress-fill" data-check-bar></div></div>\n'
+        f'  <div class="check-grid">{check_pills}</div>\n'
+        '  <p class="share-status" data-share-status aria-live="polite" style="margin-top:8px;"></p>\n'
+        "</section>\n"
+        '<section id="stuck-puzzles">\n'
+        "  <h2>Top 2 Stuck Puzzles: Muscle Beach Nutrition &amp; Nadia's Code</h2>\n"
+        '  <div class="card-grid">\n'
+        '    <article class="info-card">\n'
+        "      <h3>1. Missing: Pablo &mdash; Entering Muscle Beach Nutrition</h3>\n"
+        "      <ol>\n"
+        "        <li>Walk around to the fenced back alley behind Muscle Beach Nutrition in Venice Beach to spot the empty Circuit Breaker box.</li>\n"
+        "        <li>Head slightly east to the mechanics shop <strong>Venice Autos</strong> and enter its side office.</li>\n"
+        "        <li>Pick up the <strong>Circuit Breaker</strong> off the office shelves, carry it back to the alley, and plug it in to open the rear shutter doors.</li>\n"
+        "      </ol>\n"
+        "    </article>\n"
+        '    <article class="info-card">\n'
+        "      <h3>2. Missing: Nadia &mdash; 4-Digit Metro Keypad Code</h3>\n"
+        "      <ol>\n"
+        "        <li>Inspect the note beside Nadia's locked room in <strong>The Metro</strong> to pick up <strong>Nadia's Map</strong>.</li>\n"
+        "        <li>Visit all four marked spots in the tunnels and inspect the spray-painted digits (your Slayer logs <strong>Nadia's Combination</strong> automatically).</li>\n"
+        "        <li>Interact with the keypad to unlock the room, defeat the Screamer and Crusher inside, and loot <strong>Nadia's Thank You Safe</strong> for the Superior Ranged Impactor Mod blueprint.</li>\n"
+        "      </ol>\n"
+        "    </article>\n"
+        "  </div>\n"
+        f'  <figure class="shot">{img_tag("/assets/dead-island-2/frames/bel-air-goat-pen-800.webp", alt="Bel-Air residential mansion landmarks near early Dead Island 2 Lost and Found and safe key routes")}</figure>\n'
+        "</section>\n"
+        '<section id="legendary-links">\n'
+        "  <h2>Lost &amp; Found Quests That Drop Legendary Weapons</h2>\n"
+        '  <p class="prose">Four of the eight base-game Legendaries come directly from Lost &amp; Found quests. Click any weapon below to open its full perk breakdown and Slayer pairings in our filtered database:</p>\n'
+        '  <div class="weapon-strip">'
+        + "".join(
+            f'<a class="weapon-chip" href="{BASE}legendary-weapons/?q={quote_plus(weapons_by_id[lid]["name"])}#weapon-{lid}">'
+            f'{img_tag(weapons_by_id[lid]["icon"], alt="")}<span>{escape(weapons_by_id[lid]["name"])} ({escape(weapons_by_id[lid]["quest"])})</span></a>'
+            for lid in ("blood-rage", "bodycount", "party-starter", "krakatoa")
+        )
+        + "</div>\n"
+        "</section>\n"
+        + faq_section(faqs)
+        + '<section class="related-wrap" aria-labelledby="rel-h"><h2 id="rel-h">Related Dead Island 2 Guides</h2><div class="related-grid"></div></section>'
+    )
+
+    title = f"Dead Island 2 Lost & Found Quests: All {len(quests)} Locations Guide"
+    desc = f"Filterable checklist for all {len(quests)} Dead Island 2 Lost & Found quests ({weapon_q_count} Weapon Hunts + {missing_q_count} Missing Persons), Muscle Beach Nutrition breaker, and Nadia's code."
+    return shell(f"{BASE}lost-and-found-quests/", title, desc, main_html, "/assets/dead-island-2/frames/bel-air-goat-pen-800.webp", fmt="location", tools=True, extra_ld=bc), [f["q"] for f in faqs]
+
+
+def build_dlc_order(data):
+    """Core F8 progression guide covering Haus & SoLA DLC order, Early Guns, Peggy, Dirge boss & NG+ handoff."""
+    dlc = data["dlc_guide"]
+    weapons_by_id = {w["id"]: w for w in data["weapons"]}
+
+    order_rows = "".join(
+        f'<tr><td data-label="Step"><strong>Step {r["step"]}</strong></td>'
+        f'<td data-label="Phase"><strong>{escape(r["phase"])}</strong></td>'
+        f'<td data-label="Unlock &amp; Milestone">{escape(r["milestone"])}</td>'
+        f'<td data-label="Why This Order">{escape(r["why"])}</td></tr>'
+        for r in dlc["recommended_order"]
+    )
+
+    exp_cards = []
+    for ex in dlc["expansions"]:
+        chips = "".join(
+            f'<a class="weapon-chip" href="{BASE}legendary-weapons/?source={quote_plus(ex["weapons_filter"])}#weapon-{wid}">'
+            f'{img_tag(weapons_by_id[wid]["icon"], alt="")}<span>{escape(weapons_by_id[wid]["name"])}</span></a>'
+            for wid in ex["weapon_ids"]
+            if wid in weapons_by_id
+        )
+        exp_cards.append(
+            f'<article class="info-card">'
+            f'<h3>{escape(ex["name"])} <span class="badge badge-a">{escape(ex["release"])}</span></h3>'
+            f'<p><strong>Unlock Requirement:</strong> {escape(ex["unlock_quest"])}</p>'
+            f'<p><strong>Where to Start:</strong> {escape(ex["entry_point"])}</p>'
+            f'<p><strong>Key Additions:</strong> {escape(ex["highlight"])}</p>'
+            f'<div class="weapon-strip">{chips}</div>'
+            f'<p style="margin-top:10px;"><a href="{BASE}legendary-weapons/?source={quote_plus(ex["weapons_filter"])}#weapon-table">Filter all {escape(ex["name"])} weapons &rarr;</a></p>'
+            "</article>"
+        )
+
+    milestone_rows = "".join(
+        f'<tr><td data-label="Unlock"><strong>{escape(m["topic"])}</strong></td>'
+        f'<td data-label="Exact Mission">{escape(m["quest"])}</td>'
+        f'<td data-label="How It Works">{escape(m["detail"])}</td></tr>'
+        for m in dlc["milestones"]
+    )
+
+    next_actions = action_strip(
+        "Jump to DLC Weapons, Builds & NG+ Prep",
+        [
+            ("Filter Haus Weapons (3)", f"{BASE}legendary-weapons/?source=Haus+DLC#weapon-table"),
+            ("Filter SoLA Weapons (2)", f"{BASE}legendary-weapons/?source=SoLA+DLC#weapon-table"),
+            ("NG+ & 10 Revenants", f"{BASE}new-game-plus-revenants/"),
+            ("All 15 Lost & Found Quests", f"{BASE}lost-and-found-quests/"),
+            ("Ryan NG+ Tank Build", f"{BASE}ryan-build/"),
+            ("Jacob NG+ DPS Build", f"{BASE}jacob-build/"),
+        ],
+    )
+
+    faqs = [
+        {
+            "q": "When should you play Haus and SoLA DLC in Dead Island 2?",
+            "a": "Unlock firearms first during Justifiable Zombicide, then play Haus mid-campaign (or right after the story) for the K-rossbow and melee uniques. Save SoLA for post-game after Hollywood Ending because Whippers, Clotters, and The Dirge hit hard; buy The Ripper from Grace's vending machine during Bad Vibrations and claim Sawblade Launcher from Grace after The Sound of Violence before starting NG+.",
+        },
+        {
+            "q": "How do you start the Haus DLC in Dead Island 2?",
+            "a": "Complete Room Service for Major Booker and report back at Emma Jaunt's Mansion in Bel-Air (The Chosen One). An orange invitation icon appears near the backyard tennis court behind Emma's Mansion—interact with it to begin The Invitation.",
+        },
+        {
+            "q": "How do you start the SoLA DLC in Dead Island 2?",
+            "a": "Advance the main story to Beach Offensive in Venice Beach, then interact with any safehouse Fast Travel map board (such as the Blue Crab Grill) and travel to SoLA to launch Bad Vibrations.",
+        },
+        {
+            "q": "When do you get your first gun in Dead Island 2?",
+            "a": "Guns unlock during Main Quest #10, Justifiable Zombicide, right after rescuing Michael Anders at Monarch Studios. Meet Sam B in Beverly Hills to open his gun room and claim your first Sporting Rifle.",
+        },
+        {
+            "q": "How do you beat The Dirge final boss in SoLA?",
+            "a": "Overload the Mood Speakers around the arena by defeating zombies near them to generate an Orgone Ball. Watch for the red beam connecting the main speaker to The Dirge, throw the Orgone Ball at him during that cue to strip his immunity, and punish him with Cremator (fire) melee attacks rather than guns.",
+        },
+    ]
+
+    bc = breadcrumb_ld([("Dead Island 2", BASE), ("DLC Order: Haus & SoLA", f"{BASE}dlc-order-haus-sola/")])
+    main_html = (
+        f'<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{BASE}">Dead Island 2</a> <span>&rsaquo;</span> <span>DLC Order: Haus &amp; SoLA</span></nav>\n'
+        '<div class="page-head">\n'
+        "  <h1>Dead Island 2 DLC Order: How to Start Haus, SoLA &amp; Early Guns</h1>\n"
+        f'  <p class="byline">Megabonk.org &middot; Updated {data["updated_display"]} &middot; Base Campaign &rarr; Haus &rarr; SoLA &rarr; Patch 6 NG+</p>\n'
+        "</div>\n"
+        '<div class="answer-box">\n'
+        "  <p><strong>Best Play Order (Base &rarr; DLC &rarr; Patch 6 NG+):</strong></p>\n"
+        '  <ol class="step-list" style="margin-bottom:0;">\n'
+        "    <li><strong>Reach Justifiable Zombicide &amp; The Red Mist:</strong> Unlock firearms from Sam B and Fast Travel boards before starting expansions.</li>\n"
+        "    <li><strong>Clear Haus DLC:</strong> Inspect the orange invitation behind Emma Jaunt's Mansion after Room Service for Major Booker / The Chosen One.</li>\n"
+        "    <li><strong>Finish Hollywood Ending:</strong> Claim Emma's Wrath (and grab Peggy anytime after mid-campaign Fast Travel via Curtis's Creature Comforts side quest).</li>\n"
+        "    <li><strong>Clear SoLA DLC:</strong> Fast-travel via the Blue Crab board (unlocked at Beach Offensive), buy The Ripper from Grace's vending machine during Bad Vibrations, and claim Sawblade Launcher from Grace after The Sound of Violence.</li>\n"
+        "    <li><strong>Prep &amp; Launch Patch 6 NG+:</strong> Move best weapons out of your Storage Locker into your backpack before exporting your Slayer.</li>\n"
+        "  </ol>\n"
+        "</div>\n"
+        f"{next_actions}\n"
+        '<nav class="toc-bar" aria-label="On this page"><a href="#play-order">5-Step Order</a><a href="#unlock-table">Haus vs SoLA Starts</a><a href="#early-guns">Early Guns, Fast Travel &amp; Peggy</a><a href="#dirge-boss">The Dirge Boss Guide</a><a href="#faq">FAQ</a></nav>\n'
+        '<section id="play-order">\n'
+        "  <h2>Recommended Campaign, DLC &amp; NG+ Play Order</h2>\n"
+        '  <div class="table-wrap"><table class="data-table"><thead><tr><th>Step</th><th>Phase</th><th>Unlock &amp; Milestone</th><th>Why This Order Works</th></tr></thead><tbody>'
+        + order_rows
+        + "</tbody></table></div>\n"
+        "</section>\n"
+        '<section id="unlock-table">\n'
+        "  <h2>How to Start Haus &amp; SoLA (Exact Entry Points &amp; DLC Weapons)</h2>\n"
+        f'  <div class="card-grid">{"".join(exp_cards)}</div>\n'
+        f'  <figure class="shot">{img_tag("/assets/dead-island-2/promo/steam-la-800.webp", alt="Los Angeles coastal skyline in Dead Island 2 connecting Bel-Air, Venice Beach, Haus, and SoLA zones")}</figure>\n'
+        "</section>\n"
+        '<section id="early-guns">\n'
+        "  <h2>Early Guns, Fast Travel &amp; Peggy Rifle Unlock Milestones</h2>\n"
+        '  <p class="prose">Three major progression spikes catch returning and new players off guard. Use the exact mission milestones below instead of combing Bel-Air for guns that do not drop yet:</p>\n'
+        '  <div class="table-wrap"><table class="data-table"><thead><tr><th>Progression Milestone</th><th>Exact Mission</th><th>How to Unlock</th></tr></thead><tbody>'
+        + milestone_rows
+        + "</tbody></table></div>\n"
+        "</section>\n"
+        '<section id="dirge-boss">\n'
+        "  <h2>How to Beat The Dirge (SoLA Final Boss)</h2>\n"
+        '  <p class="prose">The Dirge stays immune to normal hits while shielded and takes reduced damage from firearms until you break his immunity with the arena\'s speaker cue:</p>\n'
+        '  <ol class="step-list">\n'
+        "    <li><strong>Overload the Mood Speakers:</strong> Bait regular infected near the glowing Mood Speakers around the festival grounds and defeat them to charge each speaker until it spawns an <strong>Orgone Ball</strong>.</li>\n"
+        "    <li><strong>Watch for the Main Speaker Red Beam &amp; Throw:</strong> Pick up the Orgone Ball and wait for the <strong>red beam</strong> linking the main speaker to The Dirge—hurl the Orgone Ball at him on that cue to strip his immunity.</li>\n"
+        "    <li><strong>Punish with Fire (Cremator) Melee:</strong> Switch to a Cremator weapon (such as Krakatoa, Party Starter, or a modded melee blade) during the vulnerable window—fire outpaces firearms here.</li>\n"
+        "    <li><strong>Keep Moving Against Adds:</strong> Whippers and Clotters spawn during later phases; keep Safety First, The Limb Reaper, and Born Survivor slotted so you never get trapped against stage walls.</li>\n"
+        "  </ol>\n"
+        f'  <figure class="shot">{img_tag("/assets/dead-island-2/icons/modes/neighborhood-watch.webp", alt="Dead Island 2 endgame action art leading into Patch 6 New Game Plus and Neighborhood Watch")}</figure>\n'
+        "</section>\n"
+        + faq_section(faqs)
+        + '<section class="related-wrap" aria-labelledby="rel-h"><h2 id="rel-h">Related Dead Island 2 Guides</h2><div class="related-grid"></div></section>'
+    )
+
+    title = "Dead Island 2 DLC Order: Start Haus, SoLA & Early Guns"
+    desc = "Exact Dead Island 2 DLC play order: how to start Haus and SoLA, unlock early guns and Fast Travel, earn Peggy, beat The Dirge, and prep gear for Patch 6 NG+."
+    return shell(f"{BASE}dlc-order-haus-sola/", title, desc, main_html, "/assets/dead-island-2/promo/steam-la-800.webp", fmt="beginner", tools=False, extra_ld=bc), [f["q"] for f in faqs]
 
 
 def build_prologue_fix(data):
@@ -786,6 +1371,17 @@ def build_prologue_fix(data):
             "a": "Climb onto the GOAT Pen roof terrace during the Creature Comforts side quest, go to the southeast corner of the roof, drop down onto the lower master bedroom balcony, smash the glass windows, and grab the keys beside the bed.",
         },
     ]
+
+    next_actions = action_strip(
+        "Next Early-Game Guides After Leaving the Plane",
+        [
+            ("Best Starter Slayers", f"{BASE}character-tier-list/?role=beginner#slayer-stats-table"),
+            ("Ryan Tank Build", f"{BASE}ryan-build/"),
+            ("Jacob DPS Build", f"{BASE}jacob-build/"),
+            ("When Early Guns Unlock", f"{BASE}dlc-order-haus-sola/#early-guns"),
+            ("All 15 Lost & Found Quests", f"{BASE}lost-and-found-quests/"),
+        ],
+    )
 
     bc = breadcrumb_ld([("Dead Island 2", BASE), ("Push On to the Other Survivors", f"{BASE}push-on-to-the-other-survivors/")])
     main_html = (
@@ -813,6 +1409,7 @@ def build_prologue_fix(data):
         '<nav class="toc-bar" aria-label="On this page"><a href="#trolley-steps">Plane Wreckage Steps</a><a href="#bel-air-keys">Bel-Air Keys &amp; Fuses</a><a href="#faq">FAQ</a></nav>\n'
         '<section id="trolley-steps">\n'
         "  <h2>Step-by-Step: Escaping the Plane in Flight of the Damned</h2>\n"
+        f"{next_actions}\n"
         "  <ol>\n"
         "    <li><strong>Heal and move forward down the cabin:</strong> After pulling the rebar out and waking up inside the crashed plane, turn on your flashlight if the corridor is too dark (<code>T</code> on PC, <code>Up</code> on D-Pad for consoles).</li>\n"
         "    <li><strong>Kick the cabin food trolley:</strong> Stand directly in front of the metal drinks/food cart wedged across the aisle and tap <strong>F (PC)</strong>, <strong>R3 (PS4/PS5)</strong>, or <strong>RS (Xbox)</strong>. One kick blasts the cart clear of the hallway.</li>\n"
@@ -834,7 +1431,7 @@ def build_prologue_fix(data):
         "</section>\n"
         '<section id="bel-air-keys">\n'
         "  <h2>Next 3 Early Bel-Air Stuck Points (Fuses, GOAT Pen Key &amp; Curtis Safe)</h2>\n"
-        '  <p class="prose">Right after leaving the plane crash and reaching Bel-Air, new players hit three frequent exploration roadblocks. Here are the exact solutions without wasted backtracking:</p>\n'
+        f'  <p class="prose">Right after leaving the plane crash and reaching Bel-Air, new players hit three frequent exploration roadblocks. Once you clear Bel-Air, see our <a href="{BASE}dlc-order-haus-sola/#early-guns">Early Guns &amp; DLC progression guide</a> and <a href="{BASE}lost-and-found-quests/">all 15 Lost &amp; Found quests</a>:</p>\n'
         "  <h3>1. Bel-Air Fuse Boxes (Emma's House &amp; Street Garages)</h3>\n"
         "  <ul>\n"
         "    <li><strong>Where to get Fuses:</strong> You cannot loot Fuses off the ground. Buy them for <strong>$1,500</strong> each from <strong>Carlos</strong> inside Emma Jaunt's Mansion (max 3 carried at once).</li>\n"
@@ -879,6 +1476,14 @@ def build_ngplus_revenants(data):
     districts = sorted({r["district"] for r in revenants})
     district_opts = "".join(f'<option value="{escape(d)}">{escape(d)}</option>' for d in districts)
 
+    check_pills = "".join(
+        f'<label class="check-pill">'
+        f'<input type="checkbox" data-check-id="{r["order"]}">'
+        f'<span><strong>#{r["order"]} {escape(r["name"])}</strong>'
+        f'<small>{escape(r["district"])} &middot; {escape(r["variant"])}</small></span></label>'
+        for r in revenants
+    )
+
     rev_rows = []
     for r in revenants:
         rev_rows.append(
@@ -895,6 +1500,17 @@ def build_ngplus_revenants(data):
     bob_rows = "".join(
         f'<tr><td data-label="Bobcat"><strong>{escape(b["name"])}</strong></td><td data-label="Class Role">{escape(b["role"])}</td><td data-label="Best Strength">{escape(b["specialty"])}</td></tr>'
         for b in bobcats
+    )
+
+    next_actions = action_strip(
+        "Patch 6 NG+ Prep & Filtered Boss Views",
+        [
+            ("10-Boss Kill Checklist", "#revenant-tracker"),
+            (f"Only {named_rev_drops} 4-Perk Drops", f"{BASE}new-game-plus-revenants/?droptype=4-Perk+Unique#revenant-table"),
+            ("Ryan NG+ Tank Build", f"{BASE}ryan-build/"),
+            ("Jacob NG+ DPS Build", f"{BASE}jacob-build/"),
+            ("DLC Order Before NG+", f"{BASE}dlc-order-haus-sola/"),
+        ],
     )
 
     faqs = [
@@ -926,20 +1542,39 @@ def build_ngplus_revenants(data):
         '<div class="answer-box">\n'
         f"  <p>Patch 6 New Game Plus raises the level cap, adds 3 extra Skill Card slots (Lv31/33/35), and spawns <strong>{len(revenants)} non-respawning Revenant Apex bosses</strong> across Los Angeles ({named_rev_drops} drop named 4-perk Superior weapons; The Hellfire drops standard loot; defeat all {len(revenants)} for <em>Shoulda Stayed Dead</em>). <strong>Important:</strong> move desired weapons out of your Storage Locker into your active inventory before starting NG+.</p>\n"
         "</div>\n"
+        f"{next_actions}\n"
+        '<section id="revenant-list">\n'
+        f"  <h2>All {len(revenants)} Revenant Locations &amp; 4-Perk Weapon Drops</h2>\n"
         '<div class="tool-bar filter-bar" data-filter-tool data-table="revenant-table">\n'
         '  <div class="tool-field"><label for="rev-q">Search Revenant, Drop or District</label><input id="rev-q" type="search" data-filter="search" placeholder="e.g. The Maw, Bloodletter, Pier..."></div>\n'
         f'  <div class="tool-field"><label for="rev-dist">District</label><select id="rev-dist" data-filter="district"><option value="">All Districts</option>{district_opts}</select></div>\n'
         '  <div class="tool-field"><label for="rev-drop">Drop Type</label><select id="rev-drop" data-filter="droptype"><option value="">All Drops</option><option value="4-Perk Unique">4-Perk Unique</option><option value="Standard">Standard</option></select></div>\n'
         '  <div class="tool-field"><label for="rev-sort">Sort By</label><select id="rev-sort" data-sort data-default="order"><option value="order">Campaign Route Order</option><option value="name">Name (A-Z)</option></select></div>\n'
+        '  <button type="button" class="tool-share" data-share-link>Copy Share Link</button>\n'
         '  <button type="button" class="tool-reset" data-reset>Reset</button>\n'
         f'  <p class="tool-count" data-count data-noun="Revenants" aria-live="polite" style="flex-basis:100%;">Showing {len(revenants)} of {len(revenants)} Revenants</p>\n'
+        '  <p class="share-status" data-share-status aria-live="polite"></p>\n'
         "</div>\n"
         '<div class="table-wrap"><table id="revenant-table" class="data-table"><thead><tr><th>Revenant &amp; Variant</th><th>District</th><th>Spawn Location</th><th>Weapon Drop</th><th>Combat Tip</th></tr></thead><tbody>'
         + "".join(rev_rows)
         + f'<tr class="empty-row" hidden><td colspan="5">No Revenants match your filter. Click Reset to show all {len(revenants)} bosses.</td></tr></tbody></table></div>\n'
+        "</section>\n"
+        f'<section id="revenant-tracker" class="checklist-box" data-checklist-tracker data-param="killed" data-noun="Revenants Slain" data-milestone="Shoulda Stayed Dead Unlocked">\n'
+        "  <h2>Interactive Shoulda Stayed Dead Kill Checklist</h2>\n"
+        '  <div class="checklist-top">\n'
+        f'    <div class="checklist-meter" data-check-count>0 / {len(revenants)} Revenants Slain ({len(revenants)} remaining)</div>\n'
+        '    <div class="checklist-actions">\n'
+        '      <button type="button" class="tool-share" data-share-link>Copy Share Link</button>\n'
+        '      <button type="button" class="tool-reset" data-check-reset>Reset Checklist</button>\n'
+        "    </div>\n"
+        "  </div>\n"
+        '  <div class="progress-track" aria-hidden="true"><div class="progress-fill" data-check-bar></div></div>\n'
+        f'  <div class="check-grid">{check_pills}</div>\n'
+        '  <p class="share-status" data-share-status aria-live="polite" style="margin-top:8px;"></p>\n'
+        "</section>\n"
         '<section id="ngplus-rules">\n'
         "  <h2>Patch 6 New Game Plus Carry-Over Rules (Storage Locker Warning)</h2>\n"
-        '  <p class="prose">Your original Standard save remains available after exporting a Slayer to NG+, but re-importing the same Slayer into NG+ again overwrites your previous NG+ run progress.</p>\n'
+        f'  <p class="prose">Your original Standard save remains available after exporting a Slayer to NG+, but re-importing the same Slayer into NG+ again overwrites your previous NG+ run progress. Finish <a href="{BASE}dlc-order-haus-sola/">Haus and SoLA DLC</a> first so you bring The Ripper and Sawblade Launcher in your backpack.</p>\n'
         '  <div class="table-wrap"><table class="data-table"><thead><tr><th>Carries Over into NG+</th><th>Does NOT Carry Over / Resets</th></tr></thead><tbody>\n'
         '    <tr><td data-label="Carries Over">Active inventory weapons (with installed mods &amp; perks)</td><td data-label="Does NOT Carry Over"><strong>Weapons left inside the Storage Locker</strong> (withdraw before starting NG+)</td></tr>\n'
         '    <tr><td data-label="Carries Over">All unlocked Skill Cards + 3 new NG+ slots (Lv31/33/35)</td><td data-label="Does NOT Carry Over">Story-progression keys, lockbox keys, and collected journals</td></tr>\n'
@@ -976,7 +1611,7 @@ def build_trust_and_404(data, email):
         '<div class="prose">\n'
         "  <p>This Dead Island 2 section is an unofficial fan-maintained reference published by Megabonk.org. It is not affiliated with, sponsored by, or endorsed by Deep Silver, Dambuster Studios, or PLAION.</p>\n"
         "  <h2>How We Compile &amp; Verify Data</h2>\n"
-        f"  <p>Patch 6 New Game Plus carry-over rules, Patch 7 release notes, and platform availability are checked against official Deep Silver / PLAION announcements and storefront documentation. Slayer internal stat tables, Legendary and DLC weapon unlock steps, and Revenant spawn details are cross-checked against multi-source community documentation as of {data['updated_display']}. Slayer tier placements reflect editorial synthesis of published community guides and tier discussions.</p>\n"
+        f"  <p>Patch 6 New Game Plus carry-over rules, Patch 7 release notes, and platform availability are checked against official Deep Silver / PLAION announcements and storefront documentation. Slayer internal stat tables, Legendary and DLC weapon unlock steps, Lost &amp; Found quest solutions, and Revenant spawn details are cross-checked against multi-source community documentation as of {data['updated_display']}. Slayer tier placements reflect editorial synthesis of published community guides and tier discussions.</p>\n"
         "  <h2>Corrections &amp; Updates</h2>\n"
         f'  <p>If a future patch adjusts weapon perks, skill slots, or storefront availability, email <a href="mailto:{escape(email)}">{escape(email)}</a> or visit our <a href="{BASE}contact/">Contact page</a>.</p>\n'
         "</div>\n"
@@ -1000,7 +1635,7 @@ def build_trust_and_404(data, email):
     e404_html = (
         "<h1>Page Not Found &mdash; Dead Island 2 Guide</h1>\n"
         '<div class="answer-box">\n'
-        f'  <p>The Dead Island 2 guide page you requested does not exist. Start from the <a href="{BASE}">Dead Island 2 Guide Hub</a> or jump directly to the <a href="{BASE}character-tier-list/">Character Tier List</a>, <a href="{BASE}best-builds/">Best Builds</a>, or <a href="{BASE}legendary-weapons/">Legendary Weapons database</a>.</p>\n'
+        f'  <p>The Dead Island 2 guide page you requested does not exist. Start from the <a href="{BASE}">Dead Island 2 Guide Hub</a> or jump directly to the <a href="{BASE}character-tier-list/">Character Tier List</a>, <a href="{BASE}best-builds/">Best Builds</a>, <a href="{BASE}ryan-build/">Ryan Build</a>, <a href="{BASE}jacob-build/">Jacob Build</a>, or <a href="{BASE}legendary-weapons/">Legendary Weapons database</a>.</p>\n'
         "</div>\n"
     )
 
@@ -1011,18 +1646,20 @@ def build_trust_and_404(data, email):
     )
 
 
-def patch_privacy():
+def patch_privacy(data):
     f = ROOT / "privacy-policy.html"
     raw = f.read_bytes()
     eol = "\r\n" if b"\r\n" in raw else "\n"
     s = raw.decode("utf-8")
     block = (
         '<h2 id="dead-island-2">Dead Island 2 guides and local tools</h2>'
-        '<p>Updated 21 Dec 2026. The Dead Island 2 Slayer stat comparison table, build switcher, Legendary weapons tracker, and NG+ Revenants filter run locally in your browser. They do not store personal data, transmit input, connect to Deep Silver, PROS, or Epic Online Services, or modify game saves. Ordinary Dead Island 2 guide pages inherit Megabonk.org\'s existing AdSense and site-wide Umami services described above; section About, Contact, and 404 pages carry no advertising. External links to deepsilver.com, deadisland.com, and Steam open third-party sites governed by their own policies.</p>'
+        f'<p>Updated {data["updated_display"]}. The Dead Island 2 Slayer stat comparison table, build switcher, Legendary weapons tracker, Lost &amp; Found quest checklist, and NG+ Revenants tracker run locally in your browser using URL query parameters and do not use cookies, localStorage, or custom API requests, and do not connect to Deep Silver, PROS, or Epic Online Services. Because Megabonk.org loads site-wide pageview analytics (GA4 and Umami) on guide pages, opening or updating URLs with query parameters (such as ?q=, ?slayer=, ?done=, or ?killed=) may include those non-personal query strings in standard pageview analytics. Ordinary Dead Island 2 guide pages inherit Megabonk.org\'s existing site advertising (NitroPay) and analytics services described above; section About, Contact, and 404 pages carry no advertising. External links to deepsilver.com, deadisland.com, and Steam open third-party sites governed by their own policies.</p>'
     )
     pat = re.compile(r'<h2 id="dead-island-2">.*?</h2>\s*<p>.*?</p>', re.S)
     if pat.search(s):
-        new_s = pat.sub(block, s, count=1)
+        new_s, n = pat.subn(block, s, count=1)
+        if n < 1:
+            raise RuntimeError("Failed to patch #dead-island-2 section in privacy-policy.html")
     else:
         marker = "</body>"
         if marker not in s:
@@ -1043,13 +1680,14 @@ def sync_integrations_tools_script():
         "dead-island-2/character-tier-list/index.html",
         "dead-island-2/best-builds/index.html",
         "dead-island-2/legendary-weapons/index.html",
+        "dead-island-2/lost-and-found-quests/index.html",
         "dead-island-2/new-game-plus-revenants/index.html",
     ]
     entry = {
         "id": "dead-island-2-tools",
         "kind": "functional",
         "enabled": True,
-        "authorization": "2026-12-21 Dead Island 2 /yanjiu local Slayer stat table, build switcher, Legendary weapon & NG+ Revenant filters; no network or storage.",
+        "authorization": "2026-12-30 Dead Island 2 /buquan local Slayer stat table, Base/NG+ build switcher, Legendary weapon filter, Lost & Found checklist & NG+ Revenant kill tracker; zero network or storage.",
         "include": tools_pages,
         "exclude": [],
         "checks": [
@@ -1076,7 +1714,7 @@ def sync_integrations_tools_script():
         cfg_path.write_bytes(new_bytes)
 
 
-def register_seo_and_pages_list(faq_map):
+def register_seo_and_pages_list(data, faq_map):
     from game_seo import candidates
 
     seo_file = ROOT / "data/game-seo.json"
@@ -1093,11 +1731,11 @@ def register_seo_and_pages_list(faq_map):
         seo["pages"][rel] = {
             "questions": qs,
             "faq_review": (
-                "Visible FAQ and FAQPage JSON-LD share one source in build_dead_island_2.py (2026-12-21)."
+                f"Visible FAQ and FAQPage JSON-LD share one source in build_dead_island_2.py ({data['updated']})."
                 if qs
-                else "No FAQPage schema applied on this page (2026-12-21)."
+                else f"No FAQPage schema applied on this page ({data['updated']})."
             ),
-            "language_review": "English-only initial launch; no localized sibling pages mapped yet.",
+            "language_review": "English-only section; no localized sibling pages mapped yet.",
             "reviewed_candidates": cands,
         }
     new_seo_bytes = (json.dumps(seo, ensure_ascii=False, indent=2) + "\n").replace("\n", eol).encode("utf-8")
@@ -1120,22 +1758,31 @@ def register_seo_and_pages_list(faq_map):
     pl = ROOT / "pages_list.txt"
     raw_pl = pl.read_bytes()
     pl_eol = b"\r\n" if b"\r\n" in raw_pl else b"\n"
-    pl_text = raw_pl.decode("utf-8")
+    lines = raw_pl.decode("utf-8").splitlines()
     want_urls = [
         f"{SITE}{BASE}",
         f"{SITE}{BASE}character-tier-list/",
         f"{SITE}{BASE}best-builds/",
+        f"{SITE}{BASE}ryan-build/",
+        f"{SITE}{BASE}jacob-build/",
         f"{SITE}{BASE}legendary-weapons/",
+        f"{SITE}{BASE}lost-and-found-quests/",
+        f"{SITE}{BASE}dlc-order-haus-sola/",
         f"{SITE}{BASE}push-on-to-the-other-survivors/",
         f"{SITE}{BASE}new-game-plus-revenants/",
         f"{SITE}{BASE}about/",
         f"{SITE}{BASE}contact/",
     ]
-    existing = {line.strip() for line in pl_text.splitlines() if line.strip()}
-    missing = [u for u in want_urls if u not in existing]
-    if missing:
-        prefix = b"" if raw_pl.endswith(pl_eol) else pl_eol
-        pl.write_bytes(raw_pl + prefix + pl_eol.join(u.encode("utf-8") for u in missing) + pl_eol)
+    prefix_url = f"{SITE}{BASE}"
+    first_idx = next((i for i, ln in enumerate(lines) if ln.strip().startswith(prefix_url)), None)
+    kept = [ln for ln in lines if not ln.strip().startswith(prefix_url)]
+    if first_idx is None:
+        new_lines = kept + want_urls
+    else:
+        new_lines = kept[:first_idx] + want_urls + kept[first_idx:]
+    new_pl_bytes = (pl_eol.decode("utf-8").join(new_lines) + pl_eol.decode("utf-8")).encode("utf-8")
+    if new_pl_bytes != raw_pl:
+        pl.write_bytes(new_pl_bytes)
 
 
 def build():
@@ -1147,7 +1794,11 @@ def build():
     home_html, home_qs = build_home(data)
     tier_html, tier_qs = build_tier_list(data)
     builds_html, builds_qs = build_best_builds(data)
+    ryan_html, ryan_qs = build_slayer_deep_guide(data, "ryan")
+    jacob_html, jacob_qs = build_slayer_deep_guide(data, "jacob")
     weapons_html, weapons_qs = build_legendary_weapons(data)
+    lf_html, lf_qs = build_lost_and_found(data)
+    dlc_html, dlc_qs = build_dlc_order(data)
     prologue_html, prologue_qs = build_prologue_fix(data)
     ngplus_html, ngplus_qs = build_ngplus_revenants(data)
     about_html, contact_html, e404_html = build_trust_and_404(data, email)
@@ -1156,7 +1807,11 @@ def build():
         ("dead-island-2/index.html", home_html, home_qs),
         ("dead-island-2/character-tier-list/index.html", tier_html, tier_qs),
         ("dead-island-2/best-builds/index.html", builds_html, builds_qs),
+        ("dead-island-2/ryan-build/index.html", ryan_html, ryan_qs),
+        ("dead-island-2/jacob-build/index.html", jacob_html, jacob_qs),
         ("dead-island-2/legendary-weapons/index.html", weapons_html, weapons_qs),
+        ("dead-island-2/lost-and-found-quests/index.html", lf_html, lf_qs),
+        ("dead-island-2/dlc-order-haus-sola/index.html", dlc_html, dlc_qs),
         ("dead-island-2/push-on-to-the-other-survivors/index.html", prologue_html, prologue_qs),
         ("dead-island-2/new-game-plus-revenants/index.html", ngplus_html, ngplus_qs),
         ("dead-island-2/about/index.html", about_html, []),
@@ -1169,11 +1824,17 @@ def build():
         write_html(fp, html, encoding="utf-8")
         faq_map[rel] = qs
 
-    patch_privacy()
+    patch_privacy(data)
     sync_integrations_tools_script()
 
     subprocess.run(
-        [sys.executable, str(Path(__file__).resolve().parent / "register_page.py"), str(ROOT), "dead-island-2"],
+        [
+            sys.executable,
+            str(Path(__file__).resolve().parent / "register_page.py"),
+            str(ROOT),
+            "dead-island-2",
+            "--sync-dates",
+        ],
         check=True,
     )
 
@@ -1191,10 +1852,11 @@ def build():
     t404 = rp.re.sub(r"<footer\b[^>]*>.*?</footer>", rp.footer_html(m), t404, flags=rp.re.S)
     f404.write_text(clean_html(t404), encoding="utf-8", newline="\n")
 
-    register_seo_and_pages_list(faq_map)
+    register_seo_and_pages_list(data, faq_map)
     print(
         f"Built {len(outputs)} Dead Island 2 pages "
-        f"(slayers={len(data['slayers'])}, weapons={len(data['weapons'])}, revenants={len(data['revenants'])})."
+        f"(slayers={len(data['slayers'])}, weapons={len(data['weapons'])}, "
+        f"lost_and_found={len(data['lost_and_found'])}, revenants={len(data['revenants'])})."
     )
 
 
