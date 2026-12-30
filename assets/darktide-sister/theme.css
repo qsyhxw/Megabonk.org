@@ -699,12 +699,14 @@ figure.game-frame figcaption {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+  align-items: start;
   margin: 14px 0 22px;
 }
 .ds-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+  align-items: start;
   margin: 14px 0 22px;
 }
 .ds-card {
@@ -758,6 +760,236 @@ ol.ds-steps li strong {
   background: #0d0909;
   border-left: 3px solid var(--ds-gold);
   font-size: 0.94rem;
+}
+.calc-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.preset-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 5px 12px;
+  background: var(--ds-surface-2);
+  border: 1px solid var(--ds-line-strong);
+  color: var(--ds-ink);
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.preset-pill:hover,
+.preset-pill[aria-pressed="true"] {
+  background: rgba(184, 50, 40, 0.3);
+  border-color: var(--ds-gold);
+  color: var(--ds-gold-bright);
+}
+.calc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* Above-the-fold Next Actions Strip (calamityroblox.org anti-bounce benchmark) */
+.next-actions-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ds-line);
+}
+.next-actions-strip a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 5px 11px;
+  background: var(--ds-surface-2);
+  border: 1px solid var(--ds-line-strong);
+  color: var(--ds-gold-bright);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.next-actions-strip a.primary-action {
+  background: linear-gradient(180deg, rgba(184, 50, 40, 0.42), rgba(134, 32, 25, 0.34));
+  border-color: var(--ds-gold);
+  color: #fff6e5;
+}
+.next-actions-strip a:hover {
+  border-color: var(--ds-gold-bright);
+  background: var(--ds-surface-3);
+  color: #fff8eb;
+}
+
+/* Build Card Action Row */
+.card-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Interactive Zero-Storage Leveling Checklist */
+.checklist-box {
+  background: linear-gradient(155deg, #1b1211 0%, #110c0c 100%);
+  border: 1px solid var(--ds-gold-dim);
+  padding: 16px 18px;
+  margin: 16px 0 24px;
+}
+.checklist-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.checklist-progress {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ds-gold-bright);
+  margin: 0;
+}
+.checklist-bar {
+  width: 100%;
+  height: 8px;
+  background: #0b0808;
+  border: 1px solid var(--ds-line-strong);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.checklist-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--ds-crimson-hi), var(--ds-gold));
+  transition: width 0.2s ease;
+}
+.checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(12, 9, 9, 0.78);
+  border: 1px solid var(--ds-line);
+  cursor: pointer;
+  min-height: 44px;
+}
+.check-row.is-done {
+  border-color: var(--ds-gold);
+  background: rgba(231, 186, 97, 0.08);
+}
+.check-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--ds-gold);
+  flex-shrink: 0;
+}
+.check-row strong {
+  color: var(--ds-gold-bright);
+  display: block;
+  font-size: 0.9rem;
+}
+.check-row span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ds-muted);
+  line-height: 1.35;
+}
+
+/* Single-Entity Deep Showcase Grid */
+.deep-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin: 14px 0 24px;
+}
+.deep-guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 15px;
+  background: linear-gradient(165deg, #1a1211 0%, #110c0c 100%);
+  border: 1px solid var(--ds-line-strong);
+  border-top: 2px solid var(--ds-crimson-hi);
+  text-decoration: none;
+  color: var(--ds-ink);
+  min-width: 0;
+}
+.deep-guide-card:hover {
+  border-color: var(--ds-gold-bright);
+  background: var(--ds-surface-2);
+}
+.deep-guide-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.deep-guide-top img {
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border: 1px solid var(--ds-gold-dim);
+  flex-shrink: 0;
+}
+.deep-guide-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ds-gold-bright);
+  margin: 0;
+  line-height: 1.25;
+}
+.deep-guide-sub {
+  font-size: 0.78rem;
+  color: var(--ds-muted);
+  display: block;
+}
+.deep-guide-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ds-ink);
+  line-height: 1.42;
+}
+.deep-guide-cta {
+  margin-top: auto;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ds-gold-bright);
+}
+
+/* Hub Altar Action Links */
+.altar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.altar-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 10px;
+  background: var(--ds-surface-2);
+  border: 1px solid var(--ds-line-strong);
+  color: var(--ds-gold-bright);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.altar-actions a:hover {
+  border-color: var(--ds-gold);
+  background: var(--ds-surface-3);
 }
 
 /* FAQ Block */
@@ -1062,9 +1294,23 @@ nav.footer-info a:hover {
   }
   .ds-grid-2,
   .ds-grid-3,
+  .checklist-grid,
   .faq-list,
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+  .next-actions-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .next-actions-strip a {
+    min-height: 36px;
+    padding: 5px 8px;
+    font-size: 0.77rem;
+    line-height: 1.25;
+    justify-content: center;
+    text-align: center;
   }
   .tier-row {
     grid-template-columns: 44px 1fr;

@@ -1,8 +1,9 @@
-"""Build the Darktide Sisters Novitiate GAME_HUB, 5 guide pages, trust pages, and 404 on Megabonk.org.
+"""Build the Darktide Sisters Novitiate GAME_HUB, core guides, 5 single-entity deep guides, trust pages, and 404 on Megabonk.org.
 
 Single source of truth (zero third-party dependencies, Python stdlib only):
 - Game data: data/darktide-sister-data.json
 - Page manifest: data/darktide-sister-pages.json (synced with scripts/register_page.py)
+- Single-entity page renderers: scripts/darktide_sister_entities.py
 - Public contact: config/site-contact.json
 """
 import argparse
@@ -15,6 +16,14 @@ import sys
 from html import escape
 from pathlib import Path
 
+from darktide_sister_entities import (
+    build_eviscerator_page,
+    build_mace_page,
+    build_meltagun_page,
+    build_shield_page,
+    build_stakethrower_page,
+    next_actions_strip,
+)
 from site_analytics import write_html
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -209,18 +218,22 @@ def build_home(data):
     editions = data["dlc_editions"]
     updates = data["latest_updates"]
     faqs = data["home_faqs"]
+    deep_guides = data["deep_guides"]
 
-    # Interactive 6-Act Faith Altar pills
     pills_html = []
     for idx, act in enumerate(acts):
         pressed = "true" if idx == 0 else "false"
         pills_html.append(
             f'<button type="button" class="faith-pill" aria-pressed="{pressed}" '
+            f'data-id="{escape(act["id"], quote=True)}" '
             f'data-name="{escape(act["name"], quote=True)}" '
             f'data-cost="{act["cost"]}" '
             f'data-role="{escape(act["role"], quote=True)}" '
             f'data-summary="{escape(act["summary"], quote=True)}" '
-            f'data-best="{escape(act["best_with"], quote=True)}">'
+            f'data-best="{escape(act["best_with"], quote=True)}" '
+            f'data-rec-secondary="{escape(act.get("rec_secondary", "sanctification-grenade"), quote=True)}" '
+            f'data-rec-build-href="{escape(act.get("rec_build_href", "/darktide-sister/best-builds/"), quote=True)}" '
+            f'data-rec-build-label="{escape(act.get("rec_build_label", "See matching build"), quote=True)}">'
             f'{img_tag(act["icon"], alt="", eager=True)}'
             f'<span class="faith-pill-meta">'
             f'<span class="faith-pill-name">{escape(act["name"])}</span>'
@@ -229,6 +242,10 @@ def build_home(data):
         )
 
     first_act = acts[0]
+    first_calc = (
+        f'/darktide-sister/acts-of-faith-talents/?primary={first_act["id"]}'
+        f'&secondary={first_act.get("rec_secondary", "sanctification-grenade")}&cut=1#faith-calculator'
+    )
     altar_html = (
         '<div class="faith-altar preview-altar" data-faith-altar>'
         '<div class="faith-altar-head">'
@@ -239,6 +256,10 @@ def build_home(data):
         '<div class="faith-altar-readout" data-altar-readout aria-live="polite">'
         f'<strong>{escape(first_act["name"])} ({first_act["cost"]} Faith · {escape(first_act["role"])}): </strong>'
         f'{escape(first_act["summary"])} Best with: {escape(first_act["best_with"])}.'
+        "</div>"
+        '<div class="altar-actions">'
+        f'<a data-altar-calc-link href="{escape(first_calc, quote=True)}">Test {escape(first_act["name"])} in Faith Calculator &rarr;</a>'
+        f'<a data-altar-build-link href="{escape(first_act.get("rec_build_href", "/darktide-sister/best-builds/"), quote=True)}">{escape(first_act.get("rec_build_label", "See matching build"))} &rarr;</a>'
         "</div></div>"
     )
 
@@ -258,12 +279,12 @@ def build_home(data):
         f'<span>Updated {escape(m["updated_display"])}</span>'
         "</p>"
         '<p class="hero-lead">'
-        f'Copy-ready Havoc 40 &amp; Auric builds, all {len(weapons)} core weapons with exact Blessings and dump stats, '
-        f'all {len(acts)} Acts of Faith costs, 1&ndash;30 leveling routes, and Hotfix 1.14.3 crash fixes.'
+        f'Copy-ready Havoc 40 &amp; Auric builds, dedicated Mace, Shield, Eviscerator, Meltagun &amp; Stakethrower dump-stat guides, '
+        f'a shareable {len(acts)}-Act Faith calculator, interactive 1&ndash;30 checklist, and Hotfix 1.14.3 crash fixes.'
         "</p>"
         '<div class="hero-cta-row">'
         '<a class="tool-btn" href="/darktide-sister/best-builds/">Top 4 Meta Builds</a>'
-        '<a class="tool-btn secondary" href="/darktide-sister/weapons-tier-list/">Weapons &amp; Blessings</a>'
+        '<a class="tool-btn secondary" href="/darktide-sister/acts-of-faith-talents/?preset=holy-knight#faith-calculator">Faith Calculator</a>'
         "</div>"
         "</div>"
         f"{altar_html}"
@@ -273,11 +294,11 @@ def build_home(data):
     quick_jump = (
         '<nav class="quick-jump" aria-label="Quick section jump">'
         '<a href="/darktide-sister/best-builds/">Best Builds</a>'
-        '<a href="/darktide-sister/weapons-tier-list/">Weapons Tier</a>'
-        '<a href="/darktide-sister/acts-of-faith-talents/">Acts &amp; Talents</a>'
-        '<a href="/darktide-sister/leveling-guide/">1&ndash;30 Leveling</a>'
-        '<a href="/darktide-sister/crash-fix/">Crash Fix</a>'
-        '<a href="#editions">DLC Pricing</a>'
+        '<a href="/darktide-sister/mace-of-the-righteous-build/">Mace Build</a>'
+        '<a href="/darktide-sister/blade-and-shield-build/">Shield Tank</a>'
+        '<a href="/darktide-sister/meltagun-guide/">Meltagun</a>'
+        '<a href="/darktide-sister/acts-of-faith-talents/#faith-calculator">Faith Calc</a>'
+        '<a href="/darktide-sister/leveling-guide/#leveling-tracker">1&ndash;30 Checklist</a>'
         "</nav>"
     )
 
@@ -293,7 +314,7 @@ def build_home(data):
         '<div class="feature-body">'
         '<span class="feature-eyebrow">4 Endgame Loadouts</span>'
         '<h3 class="feature-title">Best Sister Novitiate Builds</h3>'
-        '<p class="feature-desc">Shield Tank, Burning Mace, Eviscerator Auto-Chastise, and Relic Support with exact Blessings, Perks, and Curios.</p>'
+        '<p class="feature-desc">Shield Tank, Burning Mace, Eviscerator Auto-Chastise, and Relic Support with exact Blessings, Perks, Curios, and Faith presets.</p>'
         "</div></a>"
         '<a class="feature-card" href="/darktide-sister/weapons-tier-list/">'
         '<div class="feature-thumb">'
@@ -302,21 +323,21 @@ def build_home(data):
         '<div class="feature-body">'
         f'<span class="feature-eyebrow">{len(weapons)} Core Weapons · Hotfix 1.14.3</span>'
         '<h3 class="feature-title">Weapons Tier List &amp; Blessings</h3>'
-        '<p class="feature-desc">S/A/B rankings, 60% dump stats, official combos, and full Blessing tables for all 6 unique weapons + free Meltagun.</p>'
+        '<p class="feature-desc">S/A rankings, 60% dump stat matrix, official combos, and filterable Blessing tables for all 6 unique weapons + free Meltagun.</p>'
         "</div></a>"
         "</div>"
         '<div class="reliquary-ledger">'
         '<a class="ledger-row" href="/darktide-sister/acts-of-faith-talents/">'
         f'{img_tag("/assets/darktide-sister/icons/acts/icon-of-purity.webp", alt="")}'
         '<span class="ledger-text">'
-        '<span class="ledger-title">Acts of Faith, Doctrines &amp; Keystones</span>'
-        '<span class="ledger-desc">Dual-slot Faith cost calculator, all 6 Acts (20–100 Faith), 3 Doctrines, Sanctification math, and Zealot synergy.</span>'
+        '<span class="ledger-title">Acts of Faith, Doctrines &amp; Shareable Calculator</span>'
+        '<span class="ledger-desc">Dual-slot Faith + CAR Curio calculator with shareable URL presets, all 6 Acts, 3 Doctrines, and Zealot synergy.</span>'
         "</span></a>"
         '<a class="ledger-row" href="/darktide-sister/leveling-guide/">'
         f'{img_tag("/assets/darktide-sister/icons/keystones/stirring-rhetoric.webp", alt="")}'
         '<span class="ledger-text">'
-        '<span class="ledger-title">1&ndash;30 Leveling Guide &amp; Personalities</span>'
-        '<span class="ledger-desc">Battle for Tertium XP route, Curio unlock milestones (Lv 8/16/24), Meltagun Lv 18 unlock, and all 4 voice actors.</span>'
+        '<span class="ledger-title">1&ndash;30 Leveling Guide, Checklist &amp; Voices</span>'
+        '<span class="ledger-desc">Interactive 8-step leveling checklist, Battle for Tertium XP route, Curios (Lv 8/16/24), Meltagun Lv 18, and 4 voices.</span>'
         "</span></a>"
         '<a class="ledger-row" href="/darktide-sister/crash-fix/">'
         f'{img_tag("/assets/darktide-sister/icons/acts/shield-of-aversion.webp", alt="")}'
@@ -327,16 +348,35 @@ def build_home(data):
         '<a class="ledger-row" href="/darktide-sister/weapons-tier-list/?slot=Ranged#weapon-table">'
         f'{img_tag("/assets/darktide-sister/icons/weapons/meltagun.webp", alt="")}'
         '<span class="ledger-text">'
-        '<span class="ledger-title">Meltagun &amp; Ranged Arsenal Filter</span>'
-        '<span class="ledger-desc">Jump straight to filtered Ranged weapons: Meltagun, Banisher Mk VII Stakethrower, and Ministorum Hand Flamer.</span>'
+        '<span class="ledger-title">Ranged Arsenal Filter (Meltagun, Stakethrower, Flamer)</span>'
+        '<span class="ledger-desc">Jump straight to filtered Ranged weapons with dump stats, Blessings, and deep-guide links.</span>'
         "</span></a>"
         "</div></div></section>"
     )
 
-    # Top 3 Meta Builds Data Preview
+    deep_cards = []
+    for dg in deep_guides:
+        deep_cards.append(
+            f'<a class="deep-guide-card" href="/darktide-sister/{escape(dg["slug"])}/">'
+            '<div class="deep-guide-top">'
+            f'{img_tag(dg["icon"], alt="")}'
+            f'<div><span class="deep-guide-sub">{escape(dg["eyebrow"])}</span><h3 class="deep-guide-title">{escape(dg["title"])}</h3></div>'
+            "</div>"
+            f'<p class="deep-guide-desc">{escape(dg["desc"])}</p>'
+            '<span class="deep-guide-cta">Open deep guide &amp; dump stat &rarr;</span>'
+            "</a>"
+        )
+    deep_sec = (
+        '<section id="deep-guides" aria-labelledby="deep-guides-heading">'
+        '<h2 id="deep-guides-heading">Dedicated Build &amp; Weapon Deep Guides</h2>'
+        '<div class="deep-guides-grid">' + "".join(deep_cards) + "</div></section>"
+    )
+
     preview_cards = []
     for b in builds[:3]:
         acts_txt = " + ".join(f'{a["name"]} ({a["cost"]})' for a in b["acts"])
+        deep_href = b.get("deep_guide_href", f'/darktide-sister/best-builds/#{b["id"]}')
+        calc_q = b.get("calc_query", "preset=holy-knight")
         preview_cards.append(
             '<article class="meta-preview-card">'
             '<div class="meta-preview-top">'
@@ -345,7 +385,8 @@ def build_home(data):
             "</div>"
             f'<p class="meta-preview-kv"><strong>Weapons:</strong> {escape(b["melee"])} + {escape(b["ranged"])}</p>'
             f'<p class="meta-preview-kv"><strong>Keystone &amp; Acts:</strong> {escape(b["keystone"])} · {escape(acts_txt)}</p>'
-            f'<a class="meta-preview-link" href="/darktide-sister/best-builds/#{escape(b["id"])}">Copy full build &amp; Curios &rarr;</a>'
+            f'<a class="meta-preview-link" href="{escape(deep_href, quote=True)}">Open full build &amp; dump stat &rarr;</a>'
+            f'<a class="meta-preview-link" href="/darktide-sister/acts-of-faith-talents/?{escape(calc_q, quote=True)}#faith-calculator">Test Acts in Faith Calculator &rarr;</a>'
             "</article>"
         )
     meta_preview = (
@@ -354,7 +395,6 @@ def build_home(data):
         '<div class="meta-preview-grid">' + "".join(preview_cards) + "</div></section>"
     )
 
-    # Latest Updates
     upd_cards = []
     for u in updates:
         upd_cards.append(
@@ -370,7 +410,6 @@ def build_home(data):
         '<div class="updates-list">' + "".join(upd_cards) + "</div></section>"
     )
 
-    # DLC Editions & Price Table
     ed_rows = []
     for ed in editions:
         ed_rows.append(
@@ -386,7 +425,7 @@ def build_home(data):
         '<h2 id="editions-heading">Sisters Novitiate DLC Editions, Price &amp; Free Update</h2>'
         '<p>Launched December 7, 2026 on PC (Steam), PS5, and Xbox Series X|S as Darktide\'s 8th playable class. '
         'Only buy the <a href="https://store.steampowered.com/app/5026140/" target="_blank" rel="noopener noreferrer">Steam Standard Class DLC</a> ($11.99) if you just want gameplay; '
-        'the Meltagun arrived free in Patch 1.14.0.</p>'
+        'the <a href="/darktide-sister/meltagun-guide/">Meltagun</a> arrived free in Patch 1.14.0.</p>'
         '<div class="table-wrap"><table class="ds-table">'
         "<thead><tr><th>Edition / Update</th><th>US Steam Price</th><th>What Is Included</th><th>Recommendation</th></tr></thead>"
         "<tbody>" + "".join(ed_rows) + "</tbody></table></div>"
@@ -398,6 +437,7 @@ def build_home(data):
         + '<div class="hub-band">'
         + quick_jump
         + entries_html
+        + deep_sec
         + meta_preview
         + updates_html
         + editions_html
@@ -431,11 +471,14 @@ def build_best_builds(data):
         },
         {
             "q": "What Curios should I run on Sisters Novitiate?",
-            "a": "Frontline Mace and Shield builds perform best with 2x or 3x +20% Health (or 1x +3 Stamina on Shield), while DPS/Support builds favor 2x +17% Toughness + 1x +20% Health. Prioritize +4% Combat Ability Regeneration, +20% Gunner Damage Resistance, and +12% Revive Speed.",
+            "a": "Frontline Mace and Shield builds perform best with 2x or 3x +20% Health (or 1x +3 Stamina on Shield), while DPS/Support builds favor 2x +17% Toughness + 1x +20% Health. Prioritize +20% Gunner Damage Resistance, +12% Revive Speed, and either +4% Combat Ability Regeneration (for Relic Support) or Stamina Regeneration / Block Efficiency (for Beacon tanks).",
+        },
+        {
+            "q": "Is there a viable Sisters Novitiate Healer or Support build for Havoc?",
+            "a": "Yes. Iconic Relic Support pairs Icon of Purity (100 Faith, +100 Golden Toughness) with Sainted Reliquae and optional Chirurgeon's Tools (75 Faith instant revive + 100 temporary Gilded Health that never breaks Zealot Martyrdom thresholds).",
         },
     ]
 
-    # Top copy-ready loadout card ABOVE first H2 (08 F2 requirement)
     top_b = builds[0]
     top_loadout = (
         '<div class="loadout top-pick-loadout">'
@@ -451,8 +494,17 @@ def build_best_builds(data):
         f'<div class="slot-card">{img_tag(top_b["keystone_icon"], alt="", eager=True)}<div class="slot-info"><span class="slot-label">Keystone</span><span class="slot-val">{escape(top_b["keystone"])}</span><span class="slot-note">25 Radiance = +25% DR</span></div></div>'
         f'<div class="slot-card">{img_tag(top_b["acts"][0]["icon"], alt="", eager=True)}<div class="slot-info"><span class="slot-label">Acts</span><span class="slot-val">{escape(top_b["acts"][0]["name"])} + {escape(top_b["acts"][1]["name"])}</span><span class="slot-note">{top_b["acts"][0]["cost"]} / {top_b["acts"][1]["cost"]} Faith</span></div></div>'
         "</div>"
-        f'<p class="slot-note"><strong>Curios:</strong> {escape(top_b["curios"])}</p>'
-        "</div>"
+        f'<p class="slot-note"><strong>Curios:</strong> {escape(top_b["curios"])} '
+        '<a href="/darktide-sister/acts-of-faith-talents/?preset=holy-knight#faith-calculator"><strong>Test this preset in the Faith Calculator &rarr;</strong></a></p>'
+        + next_actions_strip([
+            ("/darktide-sister/acts-of-faith-talents/?preset=holy-knight#faith-calculator", "Open Faith Calculator Preset", True),
+            ("/darktide-sister/blade-and-shield-build/", "Blade & Shield Deep Guide", False),
+            ("/darktide-sister/mace-of-the-righteous-build/", "Mace of the Righteous Guide", False),
+            ("/darktide-sister/penitent-eviscerator-build/", "Penitent Eviscerator Guide", False),
+            ("/darktide-sister/meltagun-guide/", "Meltagun Blessings Guide", False),
+            ("/darktide-sister/weapons-tier-list/?tier=S#weapon-table", "Filter S-Tier Weapons", False),
+        ])
+        + "</div>"
     )
 
     toc = (
@@ -460,7 +512,7 @@ def build_best_builds(data):
         '<a href="#holy-knight-shield">1. Holy Knight Shield</a>'
         '<a href="#burning-mace-bruiser">2. Burning Mace</a>'
         '<a href="#eviscerator-auto-chastise">3. Eviscerator DPS</a>'
-        '<a href="#iconic-relic-support">4. Iconic Support</a>'
+        '<a href="#iconic-relic-support">4. Iconic Support / Healer</a>'
         '<a href="#curios-summary">Curios &amp; Perks</a>'
         '<a href="#faq">FAQ</a>'
         "</nav>"
@@ -483,6 +535,7 @@ def build_best_builds(data):
         '<option value="Auto-Chastise">Auto-Chastise</option>'
         '<option value="Sainted Reliquae">Sainted Reliquae</option>'
         "</select></div>"
+        '<button type="button" class="tool-btn secondary" data-build-share>Copy Filter Link</button>'
         '<button type="button" class="tool-btn secondary" data-build-reset>Reset Filters</button>'
         "</div>"
         f'<p class="tool-count" data-build-count aria-live="polite">Showing {len(builds)} of {len(builds)} verified builds</p>'
@@ -498,6 +551,23 @@ def build_best_builds(data):
             f'<tr><td>{escape(a["missing"])}</td><td><strong>{escape(a["swap"])}</strong></td><td>{escape(a["tradeoff"])}</td></tr>'
             for a in b["alternatives"]
         )
+        calc_href = f'/darktide-sister/acts-of-faith-talents/?{b.get("calc_query", "preset=holy-knight")}#faith-calculator'
+        weap_href = f'/darktide-sister/weapons-tier-list/?{b.get("weapon_query", "slot=Melee")}#weapon-table'
+        deep_href = b.get("deep_guide_href", "")
+        deep_btn = (
+            f'<a class="tool-btn" href="{escape(deep_href, quote=True)}">Open Dedicated Deep Guide &rarr;</a>'
+            if deep_href and not deep_href.startswith("/darktide-sister/acts-of-faith-talents/")
+            else ""
+        )
+        extra_support_note = ""
+        if b["id"] == "iconic-relic-support":
+            extra_support_note = (
+                '<div class="answer">'
+                "<p><strong>Healer / Medic Variant (Chirurgeon's Tools + Zealot Synergy):</strong> "
+                "Swap Neural Whip for <strong>Chirurgeon's Tools (75 Faith)</strong> to turn this build into an instant-revive combat medic. "
+                "Casting Chirurgeon's Tools on a downed ally revives them instantly with <strong>100 temporary Gilded Health</strong>, and Gilded Health never breaks an allied Zealot's Martyrdom low-HP breakpoints. "
+                'See <a href="/darktide-sister/acts-of-faith-talents/#zealot-synergy">full Zealot synergy rules</a>.</p></div>'
+            )
         sections.append(
             f'<section id="{escape(b["id"])}" class="build-card-item" data-role="{escape(b["role"], quote=True)}" data-keystone="{escape(b["keystone"], quote=True)}">'
             f'<h2>{idx}. {escape(b["name"])} ({escape(b["tier"])}-Tier)</h2>'
@@ -510,28 +580,35 @@ def build_best_builds(data):
             f'<div class="slot-card">{img_tag(b["keystone_icon"], alt="")}<div class="slot-info"><span class="slot-label">Keystone &amp; Aura</span><span class="slot-val">{escape(b["keystone"])}</span><span class="slot-note">Aura: Stirring Rhetoric (+1 Wound &amp; 20% HP regen)</span></div></div>'
             "</div>"
             f'<p class="slot-note"><strong>Curios:</strong> {escape(b["curios"])}</p>'
-            "</div>"
-            f'<figure class="game-frame">{img_tag(b["frame"], alt=b["frame_alt"])}</figure>'
-            '<div class="ds-grid-2">'
-            f'<div class="ds-card"><h3>Core Talent Nodes</h3><ul>{talents_li}</ul></div>'
-            f'<div class="ds-card"><h3>Combat Rotation</h3><ol class="ds-steps">{loop_li}</ol></div>'
-            "</div>"
-            "<h3>Substitutions &amp; Alternatives</h3>"
-            '<div class="table-wrap"><table class="ds-table"><thead><tr><th>If Missing</th><th>Swap To</th><th>Trade-Off</th></tr></thead>'
-            f"<tbody>{alt_rows}</tbody></table></div>"
-            f'<h3>Common Mistakes to Avoid</h3><ul>{mist_li}</ul>'
-            "</section>"
+            '<div class="card-cta-row">'
+            f"{deep_btn}"
+            f'<a class="tool-btn secondary" href="{escape(calc_href, quote=True)}">Test Exact Acts in Faith Calculator &rarr;</a>'
+            f'<a class="tool-btn secondary" href="{escape(weap_href, quote=True)}">Filter Weapon Blessings &rarr;</a>'
+            "</div></div>"
+            + extra_support_note
+            + f'<figure class="game-frame">{img_tag(b["frame"], alt=b["frame_alt"])}</figure>'
+            + '<div class="ds-grid-2">'
+            + f'<div class="ds-card"><h3>Core Talent Nodes</h3><ul>{talents_li}</ul></div>'
+            + f'<div class="ds-card"><h3>Combat Rotation</h3><ol class="ds-steps">{loop_li}</ol></div>'
+            + "</div>"
+            + "<h3>Substitutions &amp; Alternatives</h3>"
+            + '<div class="table-wrap"><table class="ds-table"><thead><tr><th>If Missing</th><th>Swap To</th><th>Trade-Off</th></tr></thead>'
+            + f"<tbody>{alt_rows}</tbody></table></div>"
+            + f'<h3>Common Mistakes to Avoid</h3><ul>{mist_li}</ul>'
+            + "</section>"
         )
 
     curios_sec = (
         '<section id="curios-summary">'
         "<h2>Best Curios &amp; Perks Across All Novitiate Builds</h2>"
-        "<p>Patch 1.14.0 updated the Combat Ability Regeneration curio perk to accelerate overall ability regeneration speed, making <strong>+4% Combat Ability Regeneration</strong> a universal pick on all three Curio slots alongside <strong>+20% Gunner Damage Resistance</strong> and <strong>+12% Ally Revive Speed</strong>.</p>"
+        "<p>Patch 1.14.0 changed <strong>Combat Ability Regeneration</strong> into an additive ability/resource speed boost that applies to Faith (+12% with 3x +4% Curios = 1.12 Faith/s base). "
+        "It shines most on <strong>Iconic Relic Support</strong> between waves; frontline Beacon tanks already gain +37.5% Faith regen in combat, so you can pair <strong>+20% Gunner Damage Resistance</strong> and <strong>+12% Ally Revive Speed</strong> with Stamina Regen or Block Efficiency when preferred. "
+        '<a href="/darktide-sister/acts-of-faith-talents/#faith-regen-car">See exact CAR-to-Faith refill math &rarr;</a></p>'
         f'<figure class="game-frame">{img_tag("/assets/darktide-sister/frames/curios-loadout-800.webp", alt="In-game Curio inspection showing Guardian of the Lost Casket at 400 Rating with +20% Maximum Health, +4% Combat Ability Regeneration, +12% Ally Revive Speed, and +20% Damage Resistance vs Gunners")}</figure>'
         '<div class="ds-grid-3">'
-        f'<div class="ds-card"><div class="ds-card-head">{img_tag("/assets/darktide-sister/icons/blessings/curio-casket.webp", alt="")}<h3>Health Bruiser</h3></div><p>3x +20% Health (400 Rating). Best with Burning Mace and Shield of Aversion Unshakable Faith so absorbing chip hits refunds Faith safely.</p></div>'
-        f'<div class="ds-card"><div class="ds-card-head">{img_tag("/assets/darktide-sister/icons/blessings/shield-warfare.webp", alt="")}<h3>Shield Tank</h3></div><p>1x +3 Stamina (420 Rating) + 2x +20% Health. Adds Stamina Regen on the first Curio to hold block through Crusher patrols.</p></div>'
-        f'<div class="ds-card"><div class="ds-card-head">{img_tag("/assets/darktide-sister/icons/blessings/execution.webp", alt="")}<h3>DPS &amp; Support</h3></div><p>2x +17% Toughness + 1x +20% Health. Maximizes Toughness cushions for Auto-Chastise and Icon of Purity Golden Toughness uptime.</p></div>'
+        f'<div class="ds-card"><div class="ds-card-head">{img_tag("/assets/darktide-sister/icons/blessings/curio-casket.webp", alt="")}<h3>Health Bruiser</h3></div><p>3x +20% Health (400 Rating). Best with <a href="/darktide-sister/mace-of-the-righteous-build/">Burning Mace</a> and Shield of Aversion Unshakable Faith so absorbing chip hits refunds Faith safely.</p></div>'
+        f'<div class="ds-card"><div class="ds-card-head">{img_tag("/assets/darktide-sister/icons/blessings/shield-warfare.webp", alt="")}<h3>Shield Tank</h3></div><p>1x +3 Stamina (420 Rating) + 2x +20% Health. Adds Stamina Regen on the first Curio for <a href="/darktide-sister/blade-and-shield-build/">Blade &amp; Shield</a> Crusher blocks.</p></div>'
+        f'<div class="ds-card"><div class="ds-card-head">{img_tag("/assets/darktide-sister/icons/blessings/execution.webp", alt="")}<h3>DPS &amp; Support</h3></div><p>2x +17% Toughness + 1x +20% Health. Maximizes Toughness cushions for <a href="/darktide-sister/penitent-eviscerator-build/">Auto-Chastise</a> and Icon of Purity Golden Toughness uptime.</p></div>'
         "</div></section>"
     )
 
@@ -572,11 +649,11 @@ def build_weapons(data):
         },
         {
             "q": "What are the best dump stats for Novitiate weapons?",
-            "a": "Dump Defences to 60% on Mace of the Righteous and Novitiate Blade and Shield, dump Mobility to 60% on Penitent Eviscerator and Banisher Mk VII Stakethrower, and dump Stability on the Meltagun while keeping Damage and Penetration/Reload at 80%.",
+            "a": "Dump Defences to 60% on Mace of the Righteous and Novitiate Blade and Shield, dump Mobility to 60% on Penitent Eviscerator, Hand Flamer, and Banisher Mk VII Stakethrower, and dump Collateral or Mobility on the Meltagun while keeping Damage at 80%.",
         },
         {
             "q": "Which Blessings are mandatory on the Meltagun?",
-            "a": "Run Overwhelming Fire (+4% Strength per 25 single-target beam ticks, maxing +20% almost instantly on bosses) paired with Quickflame (+30% Reload Speed when empty) to fix its slow reload.",
+            "a": "Run Overwhelming Fire (+4% Strength per 25 single-target beam ticks, reaching 5 stacks / +20% after 125 hits or ~3.1s sustained contact at 40 hits/s) paired with Quickflame (+30% Reload Speed when empty) or Stripped Down (sprint ranged immunity with its +4 bonus Stamina).",
         },
     ]
 
@@ -594,8 +671,18 @@ def build_weapons(data):
             a_chips.append(chip)
 
     tier_grid = (
-        '<p class="answer"><strong>Hotfix 1.14.3 · Community-Reported Rankings · Ranked for Auric Damnation &amp; Havoc 40.</strong> '
-        'Rankings combine high-difficulty endgame runs and official Patch 1.14.3 damage adjustments. Click any weapon chip to jump straight to its dump stat, combos, and full Blessing list.</p>'
+        '<div class="answer">'
+        '<p><strong>Hotfix 1.14.3 · Community-Reported Rankings · Ranked for Auric Damnation &amp; Havoc 40.</strong> '
+        'Click any weapon chip below to jump to its 60% dump stat, combos, and Blessing pool, or open dedicated deep guides for Mace, Shield, Eviscerator, Meltagun, and Stakethrower.</p>'
+        + next_actions_strip([
+            ("/darktide-sister/weapons-tier-list/?slot=Melee#weapon-table", "Filter Melee (4)", True),
+            ("/darktide-sister/weapons-tier-list/?slot=Ranged#weapon-table", "Filter Ranged (3)", False),
+            ("/darktide-sister/mace-of-the-righteous-build/", "Mace Dump Stat & Build", False),
+            ("/darktide-sister/meltagun-guide/", "Meltagun Blessings Guide", False),
+            ("/darktide-sister/stakethrower-guide/", "Stakethrower Dump Stat", False),
+            ("/darktide-sister/acts-of-faith-talents/#faith-calculator", "Faith Cost Calculator", False),
+        ])
+        + "</div>"
         '<div class="tier-grid">'
         '<div class="tier-row"><div class="tier-badge s">S</div><div class="tier-items">' + "".join(s_chips) + "</div></div>"
         '<div class="tier-row"><div class="tier-badge a">A</div><div class="tier-items">' + "".join(a_chips) + "</div></div>"
@@ -624,6 +711,7 @@ def build_weapons(data):
         '<option value="yes">Uses Faith</option>'
         '<option value="no">No Faith Cost</option>'
         "</select></div>"
+        '<button type="button" class="tool-btn secondary" data-filter-share>Copy Filter Link</button>'
         '<button type="button" class="tool-btn secondary" data-filter-reset>Reset</button>'
         "</div>"
         f'<p class="tool-count" data-weapon-count aria-live="polite">Showing {len(weapons)} of {len(weapons)} entries</p>'
@@ -631,14 +719,20 @@ def build_weapons(data):
 
     rows_html = []
     profiles_html = []
+    dump_rows = []
     for w in weapons:
         faith_str = "yes" if w["uses_faith"] else "no"
         faith_label = "Spends Faith" if w["uses_faith"] else "No Faith cost"
+        deep_link = (
+            f'<br><a href="{escape(w["deep_guide_href"], quote=True)}">Full Build &amp; Dump Guide &rarr;</a>'
+            if w.get("deep_guide_href")
+            else ""
+        )
         rows_html.append(
             f'<tr id="weapon-{escape(w["id"])}" class="weapon-row" '
             f'data-slot="{escape(w["slot"], quote=True)}" data-tier="{escape(w["tier"], quote=True)}" data-faith="{faith_str}">'
             f'<td><div class="entity-cell">{img_tag(w["icon"], alt="")}'
-            f'<div><a href="#profile-{escape(w["id"])}">{escape(w["name"])}</a><br><span class="slot-note">{escape(w["role"])}</span></div></div></td>'
+            f'<div><a href="#profile-{escape(w["id"])}">{escape(w["name"])}</a><br><span class="slot-note">{escape(w["role"])}</span>{deep_link}</div></div></td>'
             f'<td><span class="tag-badge tier-{w["tier"].lower()}">{escape(w["tier"])}</span></td>'
             f'<td>{escape(w["slot"])}<br><span class="slot-note">{faith_label}</span></td>'
             f'<td>{escape(w["dump_stat"])}</td>'
@@ -646,7 +740,24 @@ def build_weapons(data):
             f'<td>{escape(w["best_perks"])}</td>'
             "</tr>"
         )
+        if w.get("deep_guide_href"):
+            dump_link = f'<a href="{escape(w["deep_guide_href"], quote=True)}">Open full guide &rarr;</a>'
+        else:
+            dump_link = f'<a href="#profile-{escape(w["id"])}">See combos below</a>'
+        dump_rows.append(
+            "<tr>"
+            f'<td><strong>{escape(w["name"])}</strong></td>'
+            f'<td><strong>{escape(w["dump_stat"].split(" (")[0])}</strong></td>'
+            f'<td>{escape(w["best_perks"])}</td>'
+            f'<td>{dump_link}</td>'
+            "</tr>"
+        )
         all_b_li = "".join(f"<li>{escape(b)}</li>" for b in w["all_blessings"])
+        profile_cta = (
+            f'<p><a href="{escape(w["deep_guide_href"], quote=True)}"><strong>Read dedicated {escape(w["name"].split(" (")[0])} Build &amp; Dump Stat Guide &rarr;</strong></a></p>'
+            if w.get("deep_guide_href")
+            else ""
+        )
         profiles_html.append(
             f'<article id="profile-{escape(w["id"])}" class="ds-card">'
             f'<div class="ds-card-head">{img_tag(w["icon"], alt="")}'
@@ -655,6 +766,7 @@ def build_weapons(data):
             f'<p><strong>Horde Combo:</strong> {escape(w["horde_combo"])}</p>'
             f'<p><strong>Single-Target Combo:</strong> {escape(w["single_combo"])}</p>'
             f'<p><strong>Recommended Perks:</strong> {escape(w["best_perks"])}</p>'
+            f"{profile_cta}"
             f'<details><summary style="cursor:pointer;color:var(--ds-gold-bright);font-weight:700;">All {len(w["all_blessings"])} Official Blessings</summary><ul>{all_b_li}</ul></details>'
             "</article>"
         )
@@ -669,6 +781,15 @@ def build_weapons(data):
         + "".join(rows_html)
         + '<tr data-weapon-empty hidden><td colspan="6">No weapons match your current filter. Click Reset to view all 7 core weapons.</td></tr>'
         "</tbody></table></div></section>"
+    )
+
+    dump_summary = (
+        '<section id="dump-stat-summary">'
+        "<h2>60% Dump Stat Cheat Sheet (80/80/80/80/60 Rolls)</h2>"
+        "<p>At Power 500, every weapon caps four modifier bars at 80% and leaves one dump stat at 60%. Use this quick matrix before spending Plasteel at Hadron:</p>"
+        '<div class="table-wrap"><table class="ds-table">'
+        "<thead><tr><th>Weapon</th><th>60% Dump Stat</th><th>Endgame Perks</th><th>Deep Guide</th></tr></thead>"
+        f"<tbody>{''.join(dump_rows)}</tbody></table></div></section>"
     )
 
     frames_html = (
@@ -706,6 +827,7 @@ def build_weapons(data):
         f'<p class="byline">Megabonk.org · Updated {escape(m["updated_display"])} <span class="patch-pill">{escape(m["patch"])}</span></p>'
         + tier_grid
         + table_html
+        + dump_summary
         + frames_html
         + profiles_sec
         + shared_sec
@@ -732,7 +854,13 @@ def build_acts_and_talents(data):
     doctrines = data["doctrines"]
     keystones = data["keystones"]
     aura = data["aura"]
+    car_math = data["car_faith_math"]
+    zealot_rows = data["zealot_synergy"]
     a_faqs = [
+        {
+            "q": "Does Combat Ability Regeneration on Curios affect Faith regeneration?",
+            "a": "Yes. Patch 1.14.0 changed Combat Ability Regeneration into an additive ability/resource regeneration speed bonus that applies directly to Faith (3x +4% Curios raise base regen from 1.00 to 1.12 Faith/s). Because it stacks additively with large talent boosts like God Emperor's Beacon (+37.5%), it matters most on Relic Support between waves, while frontline Beacon tanks can optionally swap 1-2 slots for Block Efficiency or Stamina Regen.",
+        },
         {
             "q": "Can I change my Sisters Novitiate Doctrine after character creation?",
             "a": "Your Doctrine only sets which two Acts of Faith are pre-slotted at Level 1. You can freely unequip or swap to any of the six Acts of Faith in the talent tree immediately with zero penalty.",
@@ -747,12 +875,18 @@ def build_acts_and_talents(data):
         },
     ]
 
-    # F4 Database top: brief 2-sentence answer + filter bar + full 6 Acts table
     answer_box = (
         '<div class="answer">'
-        '<p>Sisters Novitiate replace Combat Abilities and Blitzes with a <strong>100-Faith pool</strong> (1 Faith/s base regen) and equip any <strong>0 to 2 of 6 Acts of Faith</strong>. '
+        '<p>Sisters Novitiate replace Combat Abilities and Blitzes with a <strong>100-Faith pool</strong> (1.00 Faith/s base regen; affected additively by Patch 1.14.0 Combat Ability Regen Curios) and equip any <strong>0 to 2 of 6 Acts of Faith</strong>. '
         'Pair <strong>Shield of Aversion (65) + Icon of Purity (100)</strong> for Havoc tanking, or <strong>Neural Whip (20) + Sanctification Grenade (35)</strong> for aggressive melee builds.</p>'
-        "</div>"
+        + next_actions_strip([
+            ("#faith-calculator", "Jump to Shareable Faith Calculator", True),
+            ("#faith-regen-car", "Does CAR Affect Faith?", False),
+            ("/darktide-sister/blade-and-shield-build/", "Blade & Shield Tank Build", False),
+            ("/darktide-sister/mace-of-the-righteous-build/", "Burning Mace Build", False),
+            ("/darktide-sister/penitent-eviscerator-build/", "Auto-Chastise Eviscerator", False),
+        ])
+        + "</div>"
     )
 
     filter_bar = (
@@ -772,6 +906,7 @@ def build_acts_and_talents(data):
         '<option value="cost-desc">Faith Cost: High to Low</option>'
         '<option value="name-asc">Name: A to Z</option>'
         "</select></div>"
+        '<button type="button" class="tool-btn secondary" data-filter-share>Copy Filter Link</button>'
         '<button type="button" class="tool-btn secondary" data-filter-reset>Reset</button>'
         "</div>"
         f'<p class="tool-count" data-act-count aria-live="polite">Showing {len(acts)} of {len(acts)} entries</p>'
@@ -810,16 +945,31 @@ def build_acts_and_talents(data):
     opts_secondary = none_opt + "".join(act_opts).replace('value="sanctification-grenade"', 'value="sanctification-grenade" selected')
     calc_html = (
         '<section id="faith-calculator">'
-        "<h2>Dual-Slot Faith Economy Calculator</h2>"
-        '<p>Pick 0, 1, or 2 distinct Acts of Faith below to check exact costs against your 100 or 150 Faith cap (all 6 Acts radiate around the stained-glass rose window shown below).</p>'
+        "<h2>Dual-Slot Faith Economy &amp; CAR Calculator (Shareable URL)</h2>"
+        '<p>Load a meta preset or customize 0–2 Acts of Faith, Reliquarius pool, Resilience discount, and Combat Ability Regen Curios. Every change updates the URL so you can share your exact setup with zero cookies or storage.</p>'
         '<div class="faith-calc" data-faith-calc>'
+        '<div class="calc-presets" aria-label="Meta build presets">'
+        '<button type="button" class="preset-pill" data-faith-preset="holy-knight" aria-pressed="false">Shield Tank (65+100)</button>'
+        '<button type="button" class="preset-pill" data-faith-preset="burning-mace" aria-pressed="false">Burning Mace (65+35)</button>'
+        '<button type="button" class="preset-pill" data-faith-preset="eviscerator-dps" aria-pressed="false">Eviscerator DPS (20+35)</button>'
+        '<button type="button" class="preset-pill" data-faith-preset="relic-support" aria-pressed="false">Relic Support (100+20)</button>'
+        '<button type="button" class="preset-pill" data-faith-preset="exactor-leveling" aria-pressed="false">Lv 1-15 Exactor</button>'
+        "</div>"
         '<div class="tool-bar" style="margin:0;border:none;padding:0;background:transparent;">'
         f'<div class="tool-field"><label for="faith-primary">Primary Act (Combat Ability Key)</label><select id="faith-primary">{opts_primary}</select></div>'
         f'<div class="tool-field"><label for="faith-secondary">Secondary Act (Blitz Key)</label><select id="faith-secondary">{opts_secondary}</select></div>'
+        '<div class="tool-field"><label for="faith-car">CAR Curios (Patch 1.14)</label>'
+        '<select id="faith-car">'
+        '<option value="0">0x CAR Curios (1.00/s)</option>'
+        '<option value="4">1x +4% CAR (1.04/s)</option>'
+        '<option value="8">2x +4% CAR (1.08/s)</option>'
+        '<option value="12" selected>3x +4% CAR (1.12/s)</option>'
+        "</select></div>"
         "</div>"
-        '<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;">'
+        '<div class="calc-actions">'
         '<label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="faith-pool-boost"> Path of the Reliquarius (+50 Max Faith &rarr; 150)</label>'
         '<label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="faith-cost-cut" checked> Miraculous Resilience (-15% Faith Cost)</label>'
+        '<button type="button" class="tool-btn secondary" data-faith-share>Copy Share Link</button>'
         "</div>"
         '<div class="faith-result" data-faith-output aria-live="polite">Loading Faith calculation...</div>'
         "</div>"
@@ -827,7 +977,27 @@ def build_acts_and_talents(data):
         "</section>"
     )
 
-    # Doctrines
+    car_rows = "".join(
+        "<tr>"
+        f'<td><strong>{escape(r["setup"])}</strong></td>'
+        f'<td>{escape(r["rate"])}</td>'
+        f'<td>{escape(r["shield_refill"])}</td>'
+        f'<td>{escape(r["beacon_25"])}</td>'
+        f'<td>{escape(r["verdict"])}</td>'
+        "</tr>"
+        for r in car_math
+    )
+    car_sec = (
+        '<section id="faith-regen-car">'
+        "<h2>Does Combat Ability Regeneration Affect Faith? (Patch 1.14.0 Math)</h2>"
+        "<p><strong>Yes — additively.</strong> Patch 1.14.0 rewrote the <strong>Combat Ability Regeneration (CAR)</strong> Curio perk from flat cooldown reduction into an <strong>additive regeneration speed percentage</strong> that applies directly to Sisters Novitiate Faith regeneration. "
+        "Running 3x +4% CAR Curios lifts out-of-combat passive regeneration from <strong>1.00 Faith/s to 1.12 Faith/s</strong> (saving 6 seconds on a Resilience-discounted Shield of Aversion). "
+        "However, because CAR stacks additively with large active boosts like <strong>God Emperor's Beacon (+37.5% at 25 stacks)</strong> and Concentration Stimms, Beacon melee tanks get smaller relative returns during brawls and can comfortably trade 1–2 CAR perk slots for Stamina Regen or Block Efficiency.</p>"
+        '<div class="table-wrap"><table class="ds-table">'
+        "<thead><tr><th>Curio Setup</th><th>Base Faith/s</th><th>Shield (55.25 Faith) Refill</th><th>At 25 Beacon Stacks</th><th>Build Verdict</th></tr></thead>"
+        f"<tbody>{car_rows}</tbody></table></div></section>"
+    )
+
     doc_cards = []
     for d in doctrines:
         doc_cards.append(
@@ -846,15 +1016,21 @@ def build_acts_and_talents(data):
         "</section>"
     )
 
-    # Keystones
     ks_cards = []
+    ks_links = {
+        "god-emperors-beacon": ('/darktide-sister/best-builds/?keystone=beacon', 'Filter Beacon Builds &rarr;'),
+        "auto-chastise": ('/darktide-sister/best-builds/?keystone=auto-chastise', 'Filter Auto-Chastise Builds &rarr;'),
+        "sainted-reliquae": ('/darktide-sister/best-builds/?keystone=reliquae', 'Filter Reliquae Builds &rarr;'),
+    }
     for k in keystones:
+        khref, klbl = ks_links.get(k["id"], ("/darktide-sister/best-builds/", "See builds &rarr;"))
         ks_cards.append(
             '<article class="ds-card">'
             f'<div class="ds-card-head">{img_tag(k["icon"], alt="")}<div><h3>{escape(k["name"])}</h3><span class="slot-note">{escape(k["branch"])}</span></div></div>'
             f'<p><strong>Trigger:</strong> {escape(k["trigger"])}</p>'
             f'<p>{escape(k["effect"])}</p>'
             f'<p><strong>Key Rule:</strong> {escape(k["tradeoff"])}</p>'
+            f'<p><a href="{escape(khref, quote=True)}"><strong>{klbl}</strong></a></p>'
             "</article>"
         )
     keystones_sec = (
@@ -868,7 +1044,6 @@ def build_acts_and_talents(data):
         "</div></section>"
     )
 
-    # Aura + Sanctification
     sanct_sec = (
         '<section id="sanctification">'
         "<h2>Stirring Rhetoric Aura &amp; Sanctification DoT Rules</h2>"
@@ -885,6 +1060,19 @@ def build_acts_and_talents(data):
         "</div></div></section>"
     )
 
+    z_rows = "".join(
+        f'<tr><td><strong>{escape(z["mechanic"])}</strong></td><td>{escape(z["interaction"])}</td><td>{escape(z["tactic"])}</td></tr>'
+        for z in zealot_rows
+    )
+    zealot_sec = (
+        '<section id="zealot-synergy">'
+        "<h2>Sisters Novitiate + Zealot Squad Synergy</h2>"
+        "<p>Fatshark built three direct cross-class synergies between the Sisters Novitiate and Zealot that make mixed Ecclesiarchy squads exceptionally durable in Havoc 40:</p>"
+        '<div class="table-wrap"><table class="ds-table">'
+        "<thead><tr><th>Novitiate Mechanic</th><th>Zealot Interaction</th><th>Havoc Squad Tactic</th></tr></thead>"
+        f"<tbody>{z_rows}</tbody></table></div></section>"
+    )
+
     main_html = (
         '<nav class="breadcrumbs" aria-label="Breadcrumb" data-reg></nav>'
         "<h1>Darktide Sister Acts of Faith, Doctrines &amp; Keystones</h1>"
@@ -893,9 +1081,11 @@ def build_acts_and_talents(data):
         + filter_bar
         + acts_table
         + calc_html
+        + car_sec
         + doctrines_sec
         + keystones_sec
         + sanct_sec
+        + zealot_sec
         + faq_section(a_faqs)
         + '<section class="related-guides" data-reg></section>'
     )
@@ -917,6 +1107,7 @@ def build_leveling(data):
     m = data["meta"]
     stages = data["leveling_stages"]
     pers = data["personalities"]
+    checklist = data["leveling_checklist"]
     l_faqs = [
         {
             "q": "What is the fastest way to level a Sister Novitiate to 30?",
@@ -930,6 +1121,10 @@ def build_leveling(data):
             "q": "Do Sisters Novitiate personalities affect gameplay or stats?",
             "a": "No. The Saint, The Soldier, The Martyr, and The Survivor only change your voice actress, combat callouts, and squad banter with other Darktide classes.",
         },
+        {
+            "q": "What is the fastest way to max Weapon Mastery at Level 30?",
+            "a": "Spend surplus Ordo Dockets at Brunt's Armoury buying cheap white bases of the same weapon family, consecrate them once to Green (Profane -> Redeemed) at Hadron, and immediately sacrifice them for Mastery XP.",
+        },
     ]
 
     first_30 = (
@@ -941,8 +1136,39 @@ def build_leveling(data):
         "<li><strong>Battle for Tertium XP:</strong> skip tutorial if prompted and run campaign-filter runs (community-reported ~75&ndash;80% bonus XP).</li>"
         "<li><strong>+10% XP Curios:</strong> slot at Trust Levels <strong>8, 16, and 24</strong>.</li>"
         "<li><strong>Early Keystone:</strong> rush <strong>God Emperor's Beacon</strong> + <strong>Hardened Warrior</strong>.</li>"
-        "<li><strong>Level 18 Meltagun:</strong> unlock Meltagun, then sacrifice green Brunt bases at Hadron for Mastery.</li>"
-        "</ol></div>"
+        '<li><strong>Level 18 Meltagun:</strong> unlock <a href="/darktide-sister/meltagun-guide/">Meltagun</a>, then sacrifice green Brunt bases at Hadron for Mastery.</li>'
+        "</ol>"
+        + next_actions_strip([
+            ("#leveling-tracker", "Open 1-30 Progress Checklist", True),
+            ("/darktide-sister/acts-of-faith-talents/?preset=exactor-leveling#faith-calculator", "Test Exactor Faith Economy", False),
+            ("/darktide-sister/meltagun-guide/", "Lv 18 Meltagun Guide", False),
+            ("/darktide-sister/mace-of-the-righteous-build/", "Lv 30 Mace Build", False),
+            ("/darktide-sister/blade-and-shield-build/", "Lv 30 Shield Tank", False),
+        ])
+        + "</div>"
+    )
+
+    check_items = "".join(
+        '<label class="check-row">'
+        f'<input type="checkbox" data-step-id="{escape(it["id"], quote=True)}">'
+        f'<div><strong>{escape(it["level"])}: {escape(it["title"])}</strong><span>{escape(it["note"])}</span></div>'
+        "</label>"
+        for it in checklist
+    )
+    tracker_sec = (
+        '<section id="leveling-tracker">'
+        "<h2>Interactive 1&ndash;30 Leveling &amp; Mastery Checklist</h2>"
+        "<p>Check off milestones as you climb to Trust Level 30. Progress encodes directly into the page URL so you can bookmark or share your checklist with zero cookies or browser storage.</p>"
+        '<div class="checklist-box" data-leveling-checklist>'
+        '<div class="checklist-head">'
+        f'<p class="checklist-progress" data-checklist-progress aria-live="polite">0 / {len(checklist)} milestones completed (0%)</p>'
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;">'
+        '<button type="button" class="tool-btn secondary" data-checklist-share>Copy Progress Link</button>'
+        '<button type="button" class="tool-btn secondary" data-checklist-reset>Reset</button>'
+        "</div></div>"
+        '<div class="checklist-bar"><div class="checklist-bar-fill" data-checklist-fill></div></div>'
+        f'<div class="checklist-grid">{check_items}</div>'
+        "</div></section>"
     )
 
     stage_rows = "".join(
@@ -970,6 +1196,7 @@ def build_leveling(data):
         "<h1>Darktide Sister Leveling Guide (1&ndash;30) &amp; Character Creation</h1>"
         f'<p class="byline">Megabonk.org · Updated {escape(m["updated_display"])} <span class="patch-pill">{escape(m["patch"])}</span></p>'
         + first_30
+        + tracker_sec
         + '<section id="stages">'
         "<h2>Level 1&ndash;30 Progression &amp; Weapon Milestones</h2>"
         '<div class="table-wrap"><table class="ds-table">'
@@ -996,6 +1223,14 @@ def build_leveling(data):
         "<li><strong>Running Auto-Chastise while gun-focusing:</strong> Faith generation stops while wielding a ranged weapon.</li>"
         "<li><strong>Ignoring Heavy attack chains:</strong> Most Novitiate melee weapons get their best cleave, stagger, and auto-block frames on Heavy swings.</li>"
         "</ul></div></div></section>"
+        '<section id="mastery-route">'
+        "<h2>Fastest Level 30 Weapon Mastery &amp; Dump-Stat Crafting</h2>"
+        '<ol class="ds-steps">'
+        '<li><strong>Pick your endgame weapon first:</strong> target <a href="/darktide-sister/mace-of-the-righteous-build/">Mace of the Righteous</a> (Defences 60%), <a href="/darktide-sister/blade-and-shield-build/">Blade &amp; Shield</a> (Defences 60%), or <a href="/darktide-sister/penitent-eviscerator-build/">Penitent Eviscerator</a> (Mobility 60%).</li>'
+        "<li><strong>Buy cheap Profane (white) bases at Brunt's Armoury:</strong> purchase 10–15 copies of the exact same weapon family using spare Ordo Dockets.</li>"
+        "<li><strong>Consecrate once to Redeemed (Green) at Hadron:</strong> green upgrades cost minimal Plasteel and multiply sacrifice Mastery XP compared to raw white gear.</li>"
+        "<li><strong>Sacrifice at Hadron for Mastery 20:</strong> once Tier IV Blessings unlock, empower your best 80/80/80/80/60 base to Power 500 and lock your two endgame Blessings and Perks.</li>"
+        "</ol></section>"
         '<section id="personalities">'
         "<h2>All 4 Sisters Novitiate Personalities &amp; Voice Actors</h2>"
         "<p>Character creation includes two female body frames (standard and a new muscular Sororitas build), unique faces, hairstyles, and tattoos, plus four selectable personalities (the prologue Sister Superior is voiced by Marta Svetek):</p>"
@@ -1015,7 +1250,7 @@ def build_leveling(data):
         main_html,
         "/assets/darktide-sister/frames/eviscerator-loadout-800.webp",
         fmt="beginner",
-        tools=False,
+        tools=True,
         extra_ld=ld,
     )
     return html, [f["q"] for f in l_faqs]
@@ -1047,7 +1282,14 @@ def build_crash_fix(data):
         "<li><strong>Disable Outdated Mods:</strong> run <code>toggle_darktide_mods.bat</code> and update <em>dmf</em> / Mod Loader for Patch 1.14.</li>"
         "<li><strong>Community RTX 50-Series Workaround:</strong> if DXGI shader crashes persist on an unpatched cache, enable <strong>Settings &rarr; Interface &rarr; Show Faith Bar at Crosshair</strong>.</li>"
         "<li><strong>AMD RX 7000 Timeout Workaround (affected users):</strong> roll back Adrenalin 26.10.1+ (latest 26.11.2 at 1.14.3 launch) to driver <strong>26.8.1</strong>.</li>"
-        "</ol></div>"
+        "</ol>"
+        + next_actions_strip([
+            ("/darktide-sister/best-builds/", "Back to Top 4 Sister Builds", True),
+            ("/darktide-sister/weapons-tier-list/", "Hotfix 1.14.3 Weapons Tier", False),
+            ("/darktide-sister/acts-of-faith-talents/#faith-calculator", "Faith Cost Calculator", False),
+            ("/darktide-sister/leveling-guide/#leveling-tracker", "1-30 Leveling Checklist", False),
+        ])
+        + "</div>"
     )
 
     sym_rows = "".join(
@@ -1075,7 +1317,7 @@ def build_crash_fix(data):
         "<h2>Hotfix 1.14.1&ndash;1.14.3 Sisters Novitiate Summary</h2>"
         '<div class="ds-grid-3">'
         '<div class="ds-card"><h3>Hotfix 1.14.3 (Dec 15)</h3><ul>'
-        "<li>Doubled Light Vanguard 1st-target Flak modifier (0.3 &rarr; 0.6) on Novitiate Blade &amp; Blade and Shield.</li>"
+        '<li>Doubled Light Vanguard 1st-target Flak modifier (0.3 &rarr; 0.6) on Novitiate Blade &amp; <a href="/darktide-sister/blade-and-shield-build/">Blade and Shield</a>.</li>'
         "<li>Fixed crash when throwing Sanctification Grenade.</li>"
         "<li>Fixed Blight Mark Life Steal crash and removed Aura of Rotflies from the Blight Mark pool.</li>"
         "</ul></div>"
@@ -1086,7 +1328,7 @@ def build_crash_fix(data):
         "</ul></div>"
         '<div class="ds-card"><h3>Hotfix 1.14.1 (Dec 8)</h3><ul>'
         "<li>Fixed Nvidia RTX 5000 shader crash on Sisters Novitiate.</li>"
-        "<li>Fixed Meltagun firing crash and Stakethrower zoom rapid-fire exploit.</li>"
+        '<li>Fixed <a href="/darktide-sister/meltagun-guide/">Meltagun</a> firing crash and <a href="/darktide-sister/stakethrower-guide/">Stakethrower</a> zoom rapid-fire exploit.</li>'
         "<li>Fixed Uncorruptable talent healing past the current wound.</li>"
         "</ul></div></div>"
         "<p>If an older talent preset still crashes after patching, reset your Sisters Novitiate tree on the Talents screen and re-pick your Acts cleanly, and test vanilla HUD with <code>dmf</code> disabled before re-enabling custom HUD overlays.</p>"
@@ -1123,12 +1365,12 @@ def build_trust_and_404(data, email):
         "<p><strong>Darktide Sister on Megabonk.org</strong> is an unofficial fan-made build, weapon, and mechanics reference for the <em>Sisters Novitiate</em> class DLC in <em>Warhammer 40,000: Darktide</em>. We are not affiliated with, endorsed by, or connected to Fatshark or Games Workshop.</p>"
         "</div>"
         "<h2>How Data Is Verified</h2>"
-        "<p>Official mechanics — Act of Faith costs, Keystone formulas, Stirring Rhetoric aura, weapon combos, Blessing ranges, and hotfix notes — are verified directly against Fatshark's Patch 1.14.0&ndash;1.14.3 Steam announcements and store listings; where an in-game Tier IV tooltip wording differs from the launch announcement (such as Rampage's Strength vs. Damage text), both wordings are documented on the Weapons page. Weapon tier rankings, Havoc 40 build setups, and XP speed-leveling tips are community-reported recommendations clearly separated from official mechanical numbers.</p>"
+        "<p>Official mechanics — Act of Faith costs, Patch 1.14.0 additive Combat Ability Regeneration rules, Keystone formulas, Stirring Rhetoric aura, weapon combos, Blessing ranges, and hotfix notes — are verified directly against Fatshark's Patch 1.14.0&ndash;1.14.3 Steam announcements and store listings; where an in-game Tier IV tooltip wording differs from the launch announcement (such as Rampage's Strength vs. Damage text), both wordings are documented on the Weapons page. Weapon tier rankings, Havoc 40 build setups, and XP speed-leveling tips are community-reported recommendations clearly separated from official mechanical numbers.</p>"
         "<h2>Coverage Scope</h2>"
         "<ul>"
-        "<li><strong>Builds:</strong> 4 complete endgame setups (Shield Tank, Burning Mace, Eviscerator Auto-Chastise, Iconic Relic Support).</li>"
-        "<li><strong>Weapons:</strong> All 6 Novitiate-exclusive weapons plus the free Patch 1.14.0 Meltagun, dump stats, and full Blessing tables.</li>"
-        "<li><strong>Faith &amp; Leveling:</strong> All 6 Acts of Faith, dual-slot Faith calculator, 3 Doctrines, 3 Keystones, 4 voice personalities, and 1&ndash;30 XP route.</li>"
+        "<li><strong>Builds &amp; Deep Guides:</strong> 4 complete endgame setups plus dedicated single-entity guides for Mace of the Righteous, Novitiate Blade &amp; Shield, Penitent Eviscerator, Meltagun, and Condemnor Stakethrower.</li>"
+        "<li><strong>Weapons:</strong> All 6 Novitiate-exclusive weapons plus the free Patch 1.14.0 Meltagun, 60% dump stat matrix, and full Blessing tables.</li>"
+        "<li><strong>Faith &amp; Leveling Tools:</strong> All 6 Acts of Faith, zero-storage shareable dual-slot Faith + CAR calculator, interactive 1&ndash;30 leveling checklist, 3 Doctrines, 3 Keystones, and 4 voice personalities.</li>"
         "<li><strong>Troubleshooting:</strong> Hotfix 1.14.1&ndash;1.14.3 crash fixes and active GPU driver workarounds.</li>"
         "</ul>"
         "<h2>Corrections &amp; Updates</h2>"
@@ -1176,8 +1418,10 @@ def build_trust_and_404(data, email):
         '<div class="ds-grid-2">'
         f'<a class="ds-card" style="text-decoration:none;" href="{BASE}"><h3>Darktide Sister Hub</h3><p>6-Act Faith Altar, DLC pricing, and patch summary.</p></a>'
         f'<a class="ds-card" style="text-decoration:none;" href="{BASE}best-builds/"><h3>Best Sister Builds</h3><p>4 Havoc 40 &amp; Auric setups with exact Blessings and Curios.</p></a>'
-        f'<a class="ds-card" style="text-decoration:none;" href="{BASE}weapons-tier-list/"><h3>Weapons Tier List</h3><p>All 6 exclusive weapons + free Meltagun dump stats and combos.</p></a>'
-        f'<a class="ds-card" style="text-decoration:none;" href="{BASE}acts-of-faith-talents/"><h3>Acts of Faith &amp; Talents</h3><p>Faith cost calculator, 3 Doctrines, and 3 Keystones.</p></a>'
+        f'<a class="ds-card" style="text-decoration:none;" href="{BASE}mace-of-the-righteous-build/"><h3>Mace of the Righteous Build</h3><p>60% Defences dump stat, Execution + Unstoppable Force, and Ardour smoke loop.</p></a>'
+        f'<a class="ds-card" style="text-decoration:none;" href="{BASE}blade-and-shield-build/"><h3>Blade &amp; Shield Tank Build</h3><p>Mk Ia vs Mk IIb Flak 0.6 buff, Blessed Shield, and Havoc 40 anchor setup.</p></a>'
+        f'<a class="ds-card" style="text-decoration:none;" href="{BASE}meltagun-guide/"><h3>Meltagun Blessings &amp; Builds</h3><p>Overwhelming Fire, Quickflame vs Stripped Down, and 2x boss weakspots.</p></a>'
+        f'<a class="ds-card" style="text-decoration:none;" href="{BASE}acts-of-faith-talents/#faith-calculator"><h3>Acts of Faith &amp; Calculator</h3><p>Shareable dual-slot Faith + CAR calculator, 3 Doctrines, and 3 Keystones.</p></a>'
         "</div>"
     )
     e404_html = shell(
@@ -1198,9 +1442,11 @@ def patch_privacy():
     s = raw.decode("utf-8")
     block = (
         '<h2 id="darktide-sister">Darktide Sister guides and local tools</h2>'
-        "<p>Updated 21 Dec 2026. The Darktide Sisters Novitiate 6-Act Faith Altar, build filter, weapons &amp; Blessings table, "
-        "and dual-slot Faith calculator run locally in your browser. They do not store personal data, transmit input, or connect to Fatshark services. "
-        "Ordinary Darktide Sister guide pages inherit Megabonk.org's existing AdSense (<code>ca-pub-8830315294299920</code>) and site-wide Umami services described above; "
+        "<p>Updated 30 Dec 2026. The Darktide Sisters Novitiate 6-Act Faith Altar, build filter, weapons &amp; Blessings table, "
+        "dual-slot Faith &amp; CAR calculator, and 1&ndash;30 leveling checklist run locally in your browser without setting cookies or writing to browser storage. "
+        "Selections are encoded in URL query parameters so you can bookmark or share presets; if you open a shared URL, standard site-wide pageview analytics "
+        "(Google Analytics 4 and Umami) may record the page URL and its query string, and no tool input is sent to Fatshark services. "
+        "Ordinary Darktide Sister guide pages inherit Megabonk.org's existing NitroPay (Site 2373), Google Analytics 4, and site-wide Umami services described above; "
         "section About, Contact, and 404 pages carry no advertising. External links to playdarktide.com and Steam open third-party sites governed by their own policies.</p>"
     )
     pat = re.compile(r'<h2 id="darktide-sister">.*?</h2><p>.*?</p>', re.S)
@@ -1227,12 +1473,13 @@ def sync_integrations_tools_script():
         "darktide-sister/best-builds/index.html",
         "darktide-sister/weapons-tier-list/index.html",
         "darktide-sister/acts-of-faith-talents/index.html",
+        "darktide-sister/leveling-guide/index.html",
     ]
     entry = {
         "id": "darktide-sister-tools",
         "kind": "functional",
         "enabled": True,
-        "authorization": "2026-12-21 Darktide Sister /yanjiu local Faith altar, build filter, weapon/Act filters, and dual-slot Faith calculator; no network or storage.",
+        "authorization": "2026-12-30 Darktide Sister /buquan local Faith altar, build/weapon/Act filters, shareable dual-slot Faith & CAR calculator, and 1-30 leveling checklist; zero network or storage.",
         "include": tools_pages,
         "exclude": [],
         "checks": [
@@ -1246,8 +1493,8 @@ def sync_integrations_tools_script():
         ],
     }
     cur_ref = str(cfg.get("change_reference", ""))
-    if not cur_ref or cur_ref[:10] < "2026-12-21":
-        cfg["change_reference"] = "2026-12-21 darktide-sister GAME_HUB (ROADMAP Darktide Sister)"
+    if not cur_ref or cur_ref[:10] < "2026-12-30":
+        cfg["change_reference"] = "2026-12-30 DS-BUQUAN: expand Darktide Sister GAME_HUB to 11 ordinary NitroPay Site 2373 pages + 5 local tools.js pages (About/Contact/404 0 ads)."
     svcs = cfg.get("integrations", [])
     replaced = False
     for i, sv in enumerate(svcs):
@@ -1279,11 +1526,11 @@ def register_seo_and_pages_list(faq_map):
         seo["pages"][rel] = {
             "questions": qs,
             "faq_review": (
-                "Visible FAQ and FAQPage JSON-LD share one source in build_darktide_sister.py (2026-12-21)."
+                "Visible FAQ and FAQPage JSON-LD share one source in build_darktide_sister.py (2026-12-30)."
                 if qs
-                else "No FAQPage schema applied on this page (2026-12-21)."
+                else "No FAQPage schema applied on this page (2026-12-30)."
             ),
-            "language_review": "English-only initial launch; no localized sibling pages mapped yet.",
+            "language_review": "English-only section; no localized sibling pages mapped yet.",
             "reviewed_candidates": cands,
         }
     new_seo_bytes = (json.dumps(seo, ensure_ascii=False, indent=2) + "\n").replace("\n", eol).encode("utf-8")
@@ -1310,7 +1557,12 @@ def register_seo_and_pages_list(faq_map):
     want_urls = [
         f"{SITE}{BASE}",
         f"{SITE}{BASE}best-builds/",
+        f"{SITE}{BASE}mace-of-the-righteous-build/",
+        f"{SITE}{BASE}blade-and-shield-build/",
+        f"{SITE}{BASE}penitent-eviscerator-build/",
         f"{SITE}{BASE}weapons-tier-list/",
+        f"{SITE}{BASE}meltagun-guide/",
+        f"{SITE}{BASE}stakethrower-guide/",
         f"{SITE}{BASE}acts-of-faith-talents/",
         f"{SITE}{BASE}leveling-guide/",
         f"{SITE}{BASE}crash-fix/",
@@ -1329,9 +1581,34 @@ def build():
     email = load_contact_email()
     faq_map = {}
 
+    meltagun_frames = [
+        (
+            "/assets/darktide-sister/frames/eviscerator-havoc40-800.webp",
+            "Havoc 40 gameplay frame showing Sisters Novitiate engaging a Blight-Marked Chaos Spawn where Meltagun weakspot bursts excel",
+        ),
+        (
+            "/assets/darktide-sister/frames/talents-autochastise-tree-800.webp",
+            "Sisters Novitiate Auto-Chastise right talent tree used with the Eviscerator and Meltagun boss-melting setup",
+        ),
+    ]
+
+    helpers = {
+        "img_tag": img_tag,
+        "faq_section": faq_section,
+        "breadcrumb_ld": breadcrumb_ld,
+        "shell": shell,
+        "BASE": BASE,
+        "meltagun_frames": meltagun_frames,
+    }
+
     home_html, home_qs = build_home(data)
     builds_html, builds_qs = build_best_builds(data)
+    mace_html, mace_qs = build_mace_page(data, helpers)
+    shield_html, shield_qs = build_shield_page(data, helpers)
+    evis_html, evis_qs = build_eviscerator_page(data, helpers)
     weapons_html, weapons_qs = build_weapons(data)
+    melta_html, melta_qs = build_meltagun_page(data, helpers)
+    stake_html, stake_qs = build_stakethrower_page(data, helpers)
     acts_html, acts_qs = build_acts_and_talents(data)
     leveling_html, leveling_qs = build_leveling(data)
     crash_html, crash_qs = build_crash_fix(data)
@@ -1340,7 +1617,12 @@ def build():
     outputs = [
         ("darktide-sister/index.html", home_html, home_qs),
         ("darktide-sister/best-builds/index.html", builds_html, builds_qs),
+        ("darktide-sister/mace-of-the-righteous-build/index.html", mace_html, mace_qs),
+        ("darktide-sister/blade-and-shield-build/index.html", shield_html, shield_qs),
+        ("darktide-sister/penitent-eviscerator-build/index.html", evis_html, evis_qs),
         ("darktide-sister/weapons-tier-list/index.html", weapons_html, weapons_qs),
+        ("darktide-sister/meltagun-guide/index.html", melta_html, melta_qs),
+        ("darktide-sister/stakethrower-guide/index.html", stake_html, stake_qs),
         ("darktide-sister/acts-of-faith-talents/index.html", acts_html, acts_qs),
         ("darktide-sister/leveling-guide/index.html", leveling_html, leveling_qs),
         ("darktide-sister/crash-fix/index.html", crash_html, crash_qs),
@@ -1379,7 +1661,7 @@ def build():
     register_seo_and_pages_list(faq_map)
     print(
         f"Built {len(outputs)} Darktide Sister pages "
-        f"(builds={len(data['builds'])}, weapons={len(data['weapons'])}, acts={len(data['acts_of_faith'])})."
+        f"(builds={len(data['builds'])}, deep_guides={len(data['deep_guides'])}, weapons={len(data['weapons'])}, acts={len(data['acts_of_faith'])})."
     )
 
 
