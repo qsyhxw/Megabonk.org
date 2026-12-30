@@ -1,83 +1,585 @@
-"""Reviewed November query tasks. Evidence and scope in the private task map."""
-W='https://vampire.survivors.wiki/w/'
-N='https://www.nintendolife.com/guides/vampire-survivors-ode-to-castlevania-'
+"""Vampire Survivors progression, DLC, Red Death, Secrets, and single-weapon guides (modernized with quick-action bars & multi-frame gameplay media)."""
+from vampire_entities_20261230 import entity_shell, quick_bar, fig
 
 
 def pages(shell, ext, table):
-    specs=[
-      ('sonic-whip','Vampire Survivors Sonic Whip: Unlock & Evolution','Unlock Sonia and Sonic Whip, evolve it with Skull O’Maniac, and check seals, banishes and the separate Nathan Graves requirement.','Sonic Whip unlock and evolution',
-       '<p><strong>Evolve Sonic Whip at level 8 with Skull O’Maniac at any level, then open an evolution-capable chest.</strong> Sonia starts with it. Survive 8 minutes as Sonia to add it to the normal weapon pool. This is an Ode to Castlevania weapon.</p>',[
-       ('unlock','Get Sonia, then unlock the weapon','<ol><li>Own and enable Ode to Castlevania in your full-game edition.</li><li>Defeat the Giant Bat inside the castle and collect the Stallion Gate relic.</li><li>Collect seven Heart Refresh pickups after opening that gate, then purchase Sonia in character selection.</li><li>Choose Sonia with her default starting weapon. Survive eight minutes to unlock Sonic Whip for other characters’ level-up choices.</li></ol><p>Unlocking a character, starting with her weapon and adding that weapon to the random pool are separate steps. The screenshot identifies Sonia and the blue whip icon, rather than documenting a fresh unlock.</p>'),
-       ('recipe','Prepare the evolution',table(['Component','Required state'],[('Sonic Whip','Level 8'),('Skull O’Maniac','Owned, any level'),('Chest','An evolution-capable reward after the components are ready')])+'<p>Do not apply a blanket “all DLC passives must be maxed” rule to this recipe. Chest eligibility depends on the stage and reward type. Waiting ten minutes alone cannot repair a sealed weapon or a missing passive.</p>'),
-       ('blocked','Match the symptom to the check',table(['What happens','Check next'],[('Whip never gains another level','Check Collection for a seal, and whether you banished it during this run. Unseal before a new run if necessary.'),('Whip is level 8 but stays unchanged','Confirm Skull O’Maniac is actually in your inventory, then seek a suitable evolution chest.'),('Crissaegrim Tip appears but Nathan stays locked','Nathan’s unlock belongs to the Black Disk phase. Obtain that relic and perform the required evolution in the eligible progression state.'),('A recipe worked before but now fails','Check seals and banishes before treating it as a patch bug.')]))],
-       [(N+'all-weapon-evolutions','Nintendo Life · weapon conditions','Sonic Whip levels, passive and pool unlock.'),(N+'how-to-unlock-all-characters','Nintendo Life · Sonia route','Stallion Gate and Heart Refresh requirements.'),(W+'Nathan_Graves','Wiki · Nathan Graves','Black Disk dependency. Indexed page text reviewed, direct fetch restricted.'),('https://www.reddit.com/r/VampireSurvivors/comments/1hqspnu/how_can_i_evolve_sonic_whip/','Player report · blocked whip','Original poster confirmed an accidental seal. One report supports this check, not a universal diagnosis.')]),
-      ('ode-to-castlevania','Vampire Survivors Castlevania: Progression & Gates','Start Ode to Castlevania, identify gate and Richter prerequisites, and separate the normal stage’s Black Disk route from Adventure objectives.','Ode to Castlevania progression checkpoints',
-       '<p><strong>Own the DLC and unlock Inlaid Library, then select Ode to Castlevania in Stage Selection.</strong> Progress has two connected tracks, castle gates and character requirements. Reaching the Throne Room as Richter advances the normal-stage showdown.</p>',[
-       ('start','If the stage is missing','<p>Reach level 20 in Mad Forest to unlock Inlaid Library and Stage Selection. Check that this edition owns and has installed the DLC, then look down the stage list. The old browser demo cannot host this expansion.</p>'),
-       ('gates','Open the castle in stages',table(['Checkpoint','Action','What changes'],[('Stallion Gate','Defeat Giant Bat and collect its relic','Further castle access, teleport and Heart Refresh pickups'),('Scorpion Gate','Defeat Puppet Master and collect its relic','Further access and Karma Coin pickups'),('Capra Gate','Defeat Paranoia and collect its relic','Further access and Mirrors of Truth'),('King’s Gate','Defeat Abaddon and collect its relic','Further access and Neutron Bomb pickups'),('Serpent Gate','Defeat Menace in the eastern Sewer (after Black Disk)','Opens Ice Cave, Catacombs and spawns the 4 Clockwork weapons in the Clock Tower'),('Beast Gate','Defeat Eligor in the Banquet Hall (after Serpent Gate)','Opens Beelzebub’s northwest chamber and activates the Catacombs warp')])+'<p>Fight the boss and pick up the relic it drops. A combat win with the relic still on the floor leaves a different state from having the gate unlocked. Use the unlocked warps on later runs while working on character conditions. For the Castlevania Map pickup, all 9 biomes, 11 relics and 4 coffins, use our <a href="/vampire-survivors/ode-to-castlevania-map/">Ode to Castlevania map and relic route</a>.</p>'),
-       ('richter','Work toward Richter','<p>Check the locked characters’ conditions between runs. The later chain includes Shanoa and Juste, completing a stage with each to unlock Maria, then evolving Maria’s Guardian’s Targe to unlock Richter. These are progression requirements, so buying the DLC does not make Richter immediately selectable.</p><p>The character guide below supplies the earlier branches. For Sonia’s independent weapon task use our <a href="/vampire-survivors/sonic-whip/">Sonic Whip route</a>.</p>'),
-       ('showdown','Normal-stage showdown and Black Disk','<p>With Richter selected, reach the Throne Room at the top of the eastern Clock Tower. Other characters reaching the room do not trigger the same confrontation. After the scripted loss of powers, prioritize avoiding projectiles and surviving the sequence. Its conclusion grants the Black Disk and opens further progression.</p><p>This is a checkpoint guide for the normal DLC stage. Adventure has separate objectives, and an instruction naming a particular weapon, time or Adventure stage must be followed in that mode. The 30-minute base-game Reaper is also a separate encounter. See <a href="/vampire-survivors/how-to-beat-death/">the Red Death build</a>.</p>'),
-       ('after','After the Black Disk','<p>Collecting the Black Disk reveals 20 hidden characters and opens the Sewers toward <strong>Serpent Gate</strong> (Menace) and <strong>Beast Gate</strong> (Eligor). With all six Gate Keys unlocked, defeat Beelzebub in the far northwest for <strong>Pile of Secrets</strong> (50 secret hints), defeat Legion in the far southeast for <strong>Ebony and Crimson Stones</strong> (four Megalo morphs), and defeat Treant southeast of the starting woods for <strong>Wood Carving Score</strong> (Master Librarian merchant in every stage). The free October 2025 Update 1.14 expansion also added 16 secret characters, Pocket Knife → Claimh Solais, and 15 catalogued Update 1.14 crossover weapon unions.</p><p>Continue with our dedicated Ode to Castlevania guides: <a href="/vampire-survivors/ode-to-castlevania-map/">full castle map, 11 relics &amp; 4 coffins</a> · <a href="/vampire-survivors/ode-to-castlevania-evolutions/">all 60 weapon evolutions &amp; 1.14 unions</a> · <a href="/vampire-survivors/ode-to-castlevania-codes/">all 96 characters &amp; 113 spell codes</a>.</p>')],
-       [('https://store.steampowered.com/app/3210350/','poncle · official DLC','Identity and full-game dependency.'),(N+'how-to-unlock-all-characters','Nintendo Life · character and showdown guide','Gate pickups, Richter chain and survival sequence.'),(W+'Achievements','Wiki · Unlocks','Gate and Black Disk conditions from indexed text; direct fetch restricted.'),('https://steamcommunity.com/app/1794680/discussions/0/4634861089657488833/','Steam discussion · accessing DLC','Stage-selection access question and level-20 answer.')]),
-      ('unlocks','Vampire Survivors Unlocks: Choose Your Next Run','Follow the early stage thresholds, separate Unlocks from Collection and Secrets, and choose a practical next run without mixing DLC progression.','Choose the next useful unlock',
-       '<p><strong>Read the unmet condition in Unlocks, choose one target for the next run, and check its result afterward.</strong> The early main-stage route is Mad Forest level 20, Library level 40, then Dairy Plant level 60. Later systems branch into relics, Secrets and DLC.</p>',[
-       ('stages','Early main-stage checkpoints',table(['Run in','Reach','Unlock'],[('Mad Forest','Level 20','Inlaid Library'),('Inlaid Library','Level 40','Dairy Plant'),('Dairy Plant','Level 60','Gallo Tower'),('Gallo Tower','Level 80','Cappella Magna')])+'<p>These are character levels during the named run. Reaching a level threshold and surviving a stage’s time limit are different conditions. Read the exact objective before selecting the stage.</p>'),
-       ('systems','Choose by what is currently missing',table(['Your goal','Next target'],[('Find stage items more easily','Collect the Milky Way Map in Dairy Plant.'),('Use Arcanas','Collect Randomazzo north of the Gallo Tower start.'),('Find the rings and Metaglios','Work toward Yellow Sign. Follow the prerequisites in our Infinite Corridor guide.'),('Open Secrets permanently','After Yellow Sign, defeat Sketamari in The Bone Zone and collect Forbidden Scrolls of Morbane.'),('Unlock Update 1.17 Biggus Discus','Collect 40 Gilded Clovers from light sources to open Biggus Discus, its 12 EXTRA achievements, 4 new characters, relics and 3 Darkanas.'),('Complete Collection 1.0','Use our missing-entry checklist. An unlocked item may still need to be acquired during a run.')])+'<p><a href="/vampire-survivors/beginners-guide/">Beginner’s Guide</a> · <a href="/vampire-survivors/relics/">All 52 Relics</a> · <a href="/vampire-survivors/stages/">All 35 Stages &amp; Modes</a> · <a href="/vampire-survivors/arcanas/">All 37 Arcanas &amp; Darkanas</a> · <a href="/vampire-survivors/powerups/">Best PowerUps</a> · <a href="/vampire-survivors/codes/">Spell Codes</a> · <a href="/vampire-survivors/biggus-discus/">Biggus Discus 1.17</a> · <a href="/vampire-survivors/baron-husker/">Baron Husker</a></p>'),
-       ('plan','A manageable run plan','<ol><li>Write down one unmet objective, its stage, character and any required item.</li><li>Check that its prerequisite character or weapon is selectable.</li><li>Use that run to satisfy the specific condition. Add a second objective only when it shares the same setup.</li><li>Return to the menu and distinguish the new unlock from purchases or in-run acquisitions still needed.</li></ol><p>For the character-specific level-80 task, follow the <a href="/vampire-survivors/cherry-bomb-evolution/">Cherry Bomb and Chaos Rosalia route</a>.</p><p>This is an editorial planning method. It is not a mandatory order for every achievement.</p>'),
-       ('dlc','Keep DLC progression separate','<p>When the list becomes crowded, pick one expansion’s objectives at a time. Our <a href="/vampire-survivors/dlc/">DLC comparison</a> identifies the packs, while <a href="/vampire-survivors/ode-to-castlevania/">Castlevania checkpoints</a> explain its gates. This roadmap covers the early main stages and key systems, not every unlock in every version.</p>')],
-       [('https://dotesports.com/general/news/all-maps-in-vampire-survivors-and-how-to-unlock-them','Dot Esports · stage requirements','Early thresholds.'),(W+'Relics','Wiki · relics','Map, Randomazzo, Yellow Sign and Scrolls. Indexed text reviewed, direct fetch restricted.'),('https://www.reddit.com/r/VampireSurvivors/comments/1odw3hx/how_do_you_progress_linearly_when_there_is_so/','Player discussion · too much content','Original question supports the need for a manageable progression plan.')]),
-      ('how-to-beat-death','Vampire Survivors: How to Beat Death at 30 Minutes','Prepare Infinite Corridor and Crimson Shroud before the timer ends, check exact component levels, and distinguish Red Death from the White Hand event.','How to beat the 30-minute Red Death',
-       '<p><strong>Prepare Infinite Corridor and Crimson Shroud before the Reaper arrives.</strong> This base-game route combines repeated health reduction with protection. It requires Yellow Sign progression. Other strategies exist, but this guide follows this specific two-evolution route.</p>',[
-       ('build','Prepare both evolutions',table(['Evolution','Weapon','Passives'],[('Infinite Corridor','Clock Lancet level 7','Silver Ring level 9 + Gold Ring level 9'),('Crimson Shroud','Laurel level 7','Metaglio Left level 9 + Metaglio Right level 9')])+'<p>After preparing each set, collect evolution-capable chest rewards. Have both finished before the normal stage timer expires. Start with <a href="/vampire-survivors/infinite-corridor/">Yellow Sign and ring prerequisites</a> if these map items are missing.</p>'),
-       ('run','Plan the run around the map items','<ol><li>Choose a normal non-Endless run with time to collect the four map items. Inlaid Library provides a straightforward horizontal route.</li><li>Take Clock Lancet and Laurel along with weapons that can keep you alive while gathering experience.</li><li>Collect both rings and both Metaglios. Their guardians and Curse effects add pressure, so plan movement and experience collection before committing.</li><li>Check the exact 7/9/9 levels for each recipe, then secure the two evolution rewards.</li><li>Stay close enough for Infinite Corridor’s effect to reach the Reaper while maintaining protection and avoiding unnecessary contact.</li></ol><p>Laurel and Clock Lancet both stop at level 7. Treating every weapon as an eight-level weapon makes the checklist misleading.</p>'),
-       ('result','Read the result correctly','<p>Infinite Corridor repeatedly reduces enemy health, while Crimson Shroud caps incoming damage and provides retaliation. Defeating the Reaper unlocks Mask of the Red Death for purchase. It does not require owning the Castlevania DLC.</p><p>When the White Hand sequence follows, the zoom and bells signal an ending event. It cannot be handled as another normal enemy to damage or outrun. Dying in that sequence does not undo the Reaper unlock.</p>'),
-       ('checks','If it fails',table(['Symptom','Check'],[('No rings or arrows','Yellow Sign and the selected stage’s item availability'),('Only one evolution','Check both passive pairs and the remaining eligible chest rewards'),('No Reaper at the expected timer','Endless and stage-specific time limits'),('You are fighting Death as Richter in the castle','Use the Castlevania showdown route, which has different mechanics')])+'<p><a href="/vampire-survivors/ode-to-castlevania/#showdown">Castlevania showdown</a>. This page is a source-checked build plan, not a measured guarantee of a kill time or a claim of a newly tested run.</p>')],
-       [(W+'Laurel','Wiki · Laurel','Weapon level 7 and evolution requirements, indexed text.'),(W+'Passive_item','Wiki · rings and Metaglios','Max levels and stage pickups, indexed text.'),(W+'White_Hand','Wiki · White Hand','Ending-event behavior, indexed text.'),('https://www.escapistmagazine.com/how-to-beat-death-vampire-survivors/','The Escapist · Red Death','Independent two-evolution route.'),('https://www.reddit.com/r/VampireSurvivors/comments/1sg6ly8/how_exactly_am_i_suppose_to_kill_death/','Player question · killing Death','Independent demand and discussion. Replies are not new gameplay tests.')]),
-      ('secret-characters','Vampire Survivors Secret Characters: Gameplay Routes','Open the Secrets menu and follow selected gameplay routes for Leda, Minnah, Peppino and Red Death, with prerequisites and completion checks.','Secret characters through gameplay',
-       '<p><strong>Use the Secrets hint to identify a character, then check that character’s prerequisites and gameplay action.</strong> This guide covers the base-game routes below, plus one Emerald Diorama DLC route, with hints separated from spoilers. It is a starting checklist, not an all-characters list.</p>',[
-       ('menu','Open the permanent Secrets menu','<p>Work toward Yellow Sign first. The Bone Zone opens after Hyper has been unlocked for three normal stages. Defeat Sketamari, the moving bone ball marked by a question mark south of the start, and collect the Forbidden Scrolls of Morbane it drops. That relic permanently opens Secrets.</p><p>Unlocking the menu and solving a character’s condition are separate tasks. The menu also accepts built-in spells, but the routes below focus on gameplay. Castlevania’s later secret hints have their own relic prerequisites.</p>'),
-       ('routes','Choose a route you can already start','<details><summary>Leda — explore below Gallo Tower</summary><p>Start Gallo Tower and travel south. The edges darken as you approach the hidden area. Look for Leda in the center of a room and defeat her. Do not race past her once she is visible. A fast character or Hyper can help cover the distance; Hurry shortens the available real-time exploration window. Return to character selection to purchase the unlocked character.</p></details><details><summary>Minnah — the Dairy Plant cheese</summary><p>After Yellow Sign, enter Dairy Plant and collect the special Cheese pickup. Its map marker uses a Floor Chicken icon. Mad Groove can bring it to you if that Arcana is available. Collecting it spawns seven large werewolves. Defeat all seven, then check character selection.</p></details><details><summary>Peppino — heal the plants in Il Molise</summary><p>Use Celestial Dusting on the plants in Il Molise. It heals them instead of damaging them. Restore a total of 100,000 health to unlock Peppino. O’Sole begins with Celestial Dusting, so that character provides a direct setup once unlocked. Killing plants with an unrelated weapon does not satisfy the healing task.</p></details><details><summary>Mask of the Red Death — defeat the Reaper</summary><p>Prepare the two evolution sets in our <a href="/vampire-survivors/how-to-beat-death/">Red Death guide</a>, defeat the Reaper, then purchase the character. The White Hand ending is separate from the unlock condition.</p></details><details><summary>Toastie — uppercut the clue</summary><p>The Secrets hint “2) Uppercut a non-red reaper” is a prompt, not a combat move, because Vampire Survivors has no manual attack input. First unlock Exdash Exiviiq by any method. Then kill The Stalker, The Drowner or The Trickster with a weapon or pickup that instantly kills enemies. While Toastie shows briefly in the bottom-right corner, press Down Arrow and Enter together; S does not count. On console, use D-Pad Down plus the confirm button. Once unlocked, Toastie costs 777 Gold Coins, scaled by characters bought.</p></details><details><summary>Torino — the 17th Colossus</summary><p>The Secrets hint reads “Witness the 17th Colossus wander to new horizons.” Start a run on Mazerella and take the maze path toward the room with the Colossus. It stays asleep until it is reduced to 90% health. Once awake, it walks down through the map, so stand in the path it has destroyed and let it leave the southern edge. Sources differ slightly on the exact trigger; if the in-game route fails, check the wiki entry before retrying. Once unlocked, Torino costs 5,000 Gold Coins.</p></details><details><summary>Smith IV — the “ask for help” clue</summary><p>The Secrets hint reads “3) Sometimes you just need to ask for help.” Guides list Exdash and Toastie as earlier steps, so unlock those first. Older guides solve this clue with a spell or typed input rather than a stage route. This page does not reproduce those methods; check the wiki’s Smith IV entry for the current version before using them.</p></details><details><summary>Gazebo — survive 20 minutes in The Coop (DLC)</summary><p>Gazebo comes from the Emerald Diorama expansion, which the wiki dates to patch 1.13 in April 2025. The wiki’s current requirement is surviving to 20:00 on The Coop. Older guides describe unlocking him by evolving Gaze of Gaea instead, so check the version note before following one. His passives include +50% Move Speed, and each overheal of 30 grants a random stat bonus. Confirm your edition owns the pack first; see our <a href="/vampire-survivors/dlc/">DLC comparison</a>.</p></details><details><summary>Baron Husker — feed corn to the crows (Update 1.17)</summary><p>The Update 1.17.127 Secrets hint reads “Feed corn to the crows.” Turn off your Magnet PowerUp, enter The Coop with Ebony Wings equipped (Exdash Exiviiq starts with it), walk straight west to the ring of six corn pickups, and let your crow eat all six without touching them yourself. Quit the run and buy Baron Husker for 500 Gold (or cast <code>lostinthemaize</code>). Follow our <a href="/vampire-survivors/baron-husker/">full Baron Husker step-by-step route</a>.</p></details><details><summary>Real Trio — beat the Biggus Discus games (Update 1.17)</summary><p>Unlock Biggus Discus with 40 Gilded Clovers, defeat Sir Tristevere in Battle Area, then beat Cicova the cat in the 45-second race beside Lucky Fountain (cutting across Danger Zone is a valid shortcut; spell <code>thortretteste</code>) to spawn their coffin. Owning both Real Trio and Green Eyes Vizard (60,000 Gold in The Lycaeum) spawns Bat Dragon for the Chaos Jet relic. See our <a href="/vampire-survivors/biggus-discus/#characters">Biggus Discus 1.17 unlocks guide</a>.</p></details>'),
-       ('missing','When the unlock does not appear','<p>Check the named stage, prerequisite relic, character or weapon, and final trigger. A hint being visible is not proof the condition was completed. An unlocked character can still require a purchase. Want to skip a secret with Cast Spell instead? Use our <a href="/vampire-survivors/codes/">all base, 1.17 &amp; DLC spell codes list</a>.</p><p><a href="/vampire-survivors/codes/">All Spell Codes</a> · <a href="/vampire-survivors/baron-husker/">Baron Husker (Feed corn to the crows)</a> · <a href="/vampire-survivors/biggus-discus/">Biggus Discus 1.17 unlocks</a> · <a href="/vampire-survivors/ode-to-castlevania-codes/">Ode to Castlevania 96 characters &amp; codes</a> · <a href="/vampire-survivors/relics/">All 52 Relics</a> · <a href="/vampire-survivors/unlocks/">General unlock planning</a></p>')],
-       [(W+'Forbidden_Scrolls_of_Morbane','Wiki · Scrolls','Menu prerequisite and Sketamari, indexed text.'),(W+'Leda','Wiki · Leda','Southward exploration and encounter, indexed text.'),(W+'Minnah_Mannarah','Wiki · Minnah','Cheese and seven werewolves, indexed text.'),(W+'Peppino','Wiki · Peppino','Plant healing condition, indexed text.'),(W+'Toastie','Wiki · Toastie','Hint text, Exdash prerequisite, qualifying kills and cost. Fetched 27 November 2026.'),(W+'Torino','Wiki · Torino','Mazerella route, Secrets hint and cost. Fetched 27 November 2026; sources differ slightly on the trigger.'),(W+'Gazebo','Wiki · Gazebo','Emerald Diorama date, current Coop requirement and passives. Fetched 27 November 2026; older guides describe a different unlock.'),('https://www.reddit.com/r/VampireSurvivors/comments/1v82dgn/need_help_with_secrets_without_using_codes/','Player question · gameplay secrets','Demand for gameplay methods instead of spell lists. Page-relative dates conflicted with search metadata, so no exact publication date is inferred.')])]
-    specs.append(('dlc','Vampire Survivors DLC: Packs & Where to Start','Compare the current Steam gameplay DLC by theme, identify the free packs, and check edition ownership before choosing your next Vampire Survivors expansion.','Vampire Survivors DLC by the run you want',
-      '<p><strong>Choose a pack by its setting and progression style, then check ownership in your game’s store.</strong> The Steam catalogue checked on 10 November 2026 lists six paid gameplay packs and two free packs. The soundtrack is a separate purchase.</p>',[
-      ('compare','Gameplay packs in the checked Steam catalogue',table(['Pack','Theme','Useful starting point'],[
-      ('Legacy of the Moonspell','Moonspell clan, oni and yokai','Choose this if the Japanese-folklore setting appeals to you.'),
-      ('Tides of the Foscari','Fantasy party exploring a forest','Choose this for a fantasy-themed expansion.'),
-      ('Emergency Meeting','Among Us crossover','Choose this for crewmates and themed weapons.'),
-      ('Operation Guns','Contra crossover','Choose this for firearms and Contra characters.'),
-      ('Ode to Castlevania','Belmonts, castle bosses and gates','Choose this if you want the castle exploration and character chain described in our route.'),
-      ('Legacy of the Bloodmoon','Bloodmoon cult and Red Moon Manor','Choose this for the darker original setting.'),
-      ('Emerald Diorama','SaGa crossover; free on checked Steam store','Inspect this pack if you want the Glimmer weapon system.'),
-      ('Ante Chamber','Balatro crossover; free on checked Steam store','Inspect this pack if Jokers and Survarot combinations appeal to you.'),
-      ('Final Update (Upcoming · Feb 2027)','Terraria collaboration; announced paid expansion','Announced on 15 December 2026 as part of the Final Roadmap (followed by Pyroclasm, poncle expansion no.4 and Final Flight).')])+'<p>This is a theme-based choice guide, not a tested power ranking. Free status is specific to the checked Steam listings. Prices, bundles and entitlements in other stores need their own checkout check.</p>'),
-      ('choose','Pick one branch before adding more','<ul><li><strong>Still learning the base game?</strong> Continue the <a href="/vampire-survivors/unlocks/">main-stage and relic roadmap</a> first if the expanded Unlocks list feels crowded. This is a pacing suggestion.</li><li><strong>Here specifically for Castlevania?</strong> Choose that DLC and use the <a href="/vampire-survivors/ode-to-castlevania/">entry and gate checkpoints</a>, <a href="/vampire-survivors/ode-to-castlevania-map/">full castle map</a>, <a href="/vampire-survivors/ode-to-castlevania-evolutions/">60 evolutions &amp; 1.14 unions</a>, and <a href="/vampire-survivors/ode-to-castlevania-codes/">all 96 character codes</a>.</li><li><strong>Already own several packs?</strong> Choose one pack’s unmet objectives for the next few runs. A purchase order and an in-game unlock order solve different problems.</li></ul>'),
-      ('ownership','Check the edition before paying','<ol><li>Open the store used by your installed full-game copy.</li><li>Check the DLC product name, base-game requirement and owned status.</li><li>Inspect bundle contents individually. A bundle containing the soundtrack does not turn it into gameplay content.</li><li>For online play, separately check both players’ <a href="/vampire-survivors/co-op/">device and storefront compatibility</a>.</li></ol><p>The official Steam pages list Vampire Survivors as the base-game requirement. That does not establish cross-store ownership, mobile subscription entitlements or every platform’s content parity. In the 15 December 2026 5th Anniversary announcement, poncle also launched <strong>Vampire Survivors: Netflix Edition</strong> (includes the base game plus poncle’s own expansions), confirmed PlayStation 4 and 5 are joining cross-save, and noted that <strong>Apple Arcade and Netflix remain isolated without cross-save</strong>. The historical roster image illustrates Castlevania, not a universal roster included with every pack.</p>')],
-      [('https://store.steampowered.com/dlc/1794680/?l=english','Steam · official DLC catalogue','Current catalogue and free listings checked 10 November 2026.'),('https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137133616','poncle · FINAL UPDATE & 5th Anniversary announcement (15 Dec 2026)','Final Update (Terraria collab, Feb 2027), Final Roadmap, Netflix Edition and PS4/PS5 cross-save notice.'),('https://store.steampowered.com/app/3210350/','poncle · Castlevania DLC','Base-game requirement and theme.'),('https://store.steampowered.com/app/4781330/','poncle · Bloodmoon DLC','Latest listed paid pack and setting.'),('https://www.reddit.com/r/VampireSurvivors/comments/1wa5qza/which_dlc_should_i_buy_first/','Player question · which pack first','Independent demand for choosing a first expansion. Opinions are not measured pack rankings.')]))
-    specs.append(('cherry-bomb-evolution','Vampire Survivors Cherry Bomb Evolution: Cavallo Route',
-      'Evolve Cherry Bomb into Yatta Daikarin with Chaos Rosalia and level 80 Yatta Cavallo. Check relic access, character choice and blocked transformations.',
-      'Cherry Bomb evolution and the Cavallo level-80 route',
-      '<p><strong>Obtain Chaos Rosalia, then reach character level 80 while playing as Yatta Cavallo.</strong> His transformation evolves Cherry Bomb into Yatta Daikarin automatically. The normal route uses the relic and Cavallo’s level, so opening more treasure chests will not replace those conditions.</p>',[
-      ('conditions','Check the three conditions',table(['Condition','Required state','Common mix-up'],[
-      ('Character','Yatta Cavallo selected for this run','Another character carrying Cherry Bomb does not trigger Cavallo’s normal morph.'),
-      ('Relic','Chaos Rosalia collected and its effect enabled','This is a permanent relic, not a passive selected during each run.'),
-      ('Level','Cavallo reaches level 80','The number is the character’s run level, not Cherry Bomb’s eight-level upgrade cap.')])+'<p>The official patch notes describe the transformation at character level 80. They do not specify a max-level Cherry Bomb plus passive-and-chest recipe. Our <a href="/vampire-survivors/evolutions/">common evolution chart</a> covers that other pattern.</p>'),
-      ('cavallo','Unlock and select Yatta Cavallo','<p>Defeat a cumulative total of 3,000 Lion Heads, then purchase Cavallo in character selection. Lion Heads appear in Inlaid Library. Cavallo begins with Cherry Bomb, which makes him the direct character choice for this route.</p><p>The historical gameplay image below identifies Cavallo’s small panda-like form. It shows the character before the large morph and does not document a level-80 trigger or a current-version completion test.</p>'),
-      ('rosalia','Find Chaos Rosalia in Astral Stair','<ol><li>Unlock Astral Stair by reaching level 80 in <strong>Inverse Inlaid Library</strong>. Normal Library and Inverse Library are different settings for this objective.</li><li>Enter Astral Stair and explore its connected rooms through the doors. Obtain the stage map if you need a clearer view of the room layout.</li><li>Locate the Chaos Rosalia relic using its map position and green directional arrow, then walk over the relic to collect it.</li><li>Return to character selection and start a Cavallo run with the relic effect enabled.</li></ol><p><strong>Old-layout reference.</strong> The June 2023 walkthrough describes the upper side-door route in the starting corridor, passing through successive rooms to the right. The very end door loops to the opposite end of the corridor. Source descriptions disagree about compass directions, so use the relic icon and arrow when your layout differs. This guide does not claim a freshly tested door-by-door route for every current edition.</p>'),
-      ('transform','Reach level 80 and identify the result','<p>Gain experience as Cavallo until his run level reaches 80. With Chaos Rosalia active, Cavallo morphs and Cherry Bomb becomes Yatta Daikarin. The evolved weapon continues throwing bombs and adds constellation-like explosions around the character.</p><p>Collecting the relic persists between runs. The character’s run levels and weapon upgrades belong to the current run, so the permanent relic unlock should not be read as a promise that every future character starts with the evolved weapon.</p>'),
-      ('blocked','If Cherry Bomb will not evolve',table(['Your current state','Next check'],[
-      ('Cherry Bomb is level 8 and chests keep giving upgrades','Check Cavallo, Chaos Rosalia and character level 80. The morph is automatic when its conditions are met.'),
-      ('Character level 80, but you are using someone else','Start the normal morph route as Yatta Cavallo.'),
-      ('Cavallo reached 80 but the relic is missing','Collect Chaos Rosalia. Owning the weapon or unlocking Astral Stair does not award the relic.'),
-      ('Relic owned but Cavallo stays unchanged','Inspect Collection for a seal on Chaos Rosalia. Unseal it before retrying the run.'),
-      ('You found Chaos Malachite instead','That relic belongs to Mortaccio’s morph. Cavallo needs Chaos Rosalia.')])+'<p>The player thread linked below records the same confusion about waiting for a chest. The official patch notes also describe random GoldFinger rewards that can include an anima weapon. Those rewards are separate from the repeatable Cavallo route explained here.</p>')],
-      [('https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/5129083846353810324','poncle · official Patch 1.5.0','Astral Stair unlock, Chaos Rosalia, level-80 Cavallo morph and evolved weapon. Original release notes checked 10 November 2026.'),
-      ('https://primagames.com/tips/how-to-unlock-trisection-and-chaos-rosalia-relics-and-the-map-of-astral-stair-in-vampire-survivors','Prima Games · June 2023 relic walkthrough','Historical door layout, map and morph route. Compass descriptions are not generalized to every edition.'),
-      ('https://vampire.survivors.wiki/w/Yatta_Cavallo','Wiki · Yatta Cavallo','Lion Head requirement and morph, indexed text reviewed. Direct Wiki fetch restricted.'),
-      ('https://vampire-survivors.fandom.com/wiki/Seal','Wiki mirror · Seal','Sealing Chaos Rosalia disables the corresponding level-80 morph.'),
-      ('https://www.reddit.com/r/VampireSurvivors/comments/15fwrwb/is_the_cherry_bomb_evolvable/','Player question · Cherry Bomb evolution','First-hand confusion about chests and the character-specific transformation. Individual report, not our gameplay test.')]))
-    result=[]
-    for slug,title,desc,h1,answer,parts,sources in specs:
-        route='/vampire-survivors/'+slug+'/'
-        result.append((route,shell(route,title,desc,h1,answer,parts,sources)))
+    result = []
+
+    # 1. /vampire-survivors/sonic-whip/
+    sonic_qbar = quick_bar(
+        'Direct tool jumps for Sonic Whip',
+        [
+            ('/vampire-survivors/ode-to-castlevania-evolutions/?q=Sonic+Whip#all-recipes', 'Filter Sonic Whip Recipe →', 'Pre-filtered Castlevania evolutions table'),
+            ('/vampire-survivors/ode-to-castlevania-codes/?q=Sonia#all-characters', 'Sonia Unlock & Code →', 'Pre-filtered Castlevania 96-character list'),
+            ('/vampire-survivors/ode-to-castlevania-map/?q=Stallion#gates-relics', 'Stallion Gate Location →', 'Filter Giant Bat & gate route'),
+            ('/vampire-survivors/evolutions/#chests', 'Chest Troubleshooting →', 'Fix blocked evolutions & seals'),
+        ],
+    )
+    sonic_parts = [
+        (
+            'unlock',
+            'Unlock Sonia first, then add Sonic Whip to the weapon pool',
+            '<ol>'
+            '<li><strong>Own and enable Ode to Castlevania</strong> in your commercial edition.</li>'
+            '<li><strong>Defeat the Giant Bat inside the castle</strong> and walk over the <strong>Stallion Gate</strong> relic it drops (<a href="/vampire-survivors/ode-to-castlevania-map/?q=Stallion#gates-relics">check Stallion Gate route</a>).</li>'
+            '<li><strong>Collect 7 Heart Refresh pickups</strong> after opening Stallion Gate, then buy Sonia in Character Selection.</li>'
+            '<li><strong>Survive 8 minutes playing as Sonia</strong> with her starting Sonic Whip to unlock it for every other character\'s level-up pool.</li>'
+            '</ol>'
+            + fig(
+                '/assets/vampire-survivors/castlevania-roster-1280.webp',
+                'Ode to Castlevania character showcase featuring Sonia Belmont and the blue Sonic Whip weapon',
+                eager=True,
+                width=1280,
+                height=720,
+            ),
+        ),
+        (
+            'recipe',
+            'Sonic Whip → Crissaegrim Tip evolution requirements',
+            table(
+                ['Component', 'Required state'],
+                [
+                    ('Sonic Whip', 'Level 8 (max)'),
+                    ('Skull O\'Maniac', 'Owned (any level — does not need max level)'),
+                    ('Treasure Chest', 'An evolution-capable chest reward after both pieces are ready'),
+                ],
+            )
+            + '<p>Do not assume every DLC passive must be maxed: Sonic Whip evolves as soon as it reaches Level 8 and Skull O\'Maniac is in your passive bar. Compare all 60 Castlevania weapons in our <a href="/vampire-survivors/ode-to-castlevania-evolutions/?q=Sonic+Whip#all-recipes">filterable Ode to Castlevania evolutions table</a>.</p>'
+            + fig(
+                '/assets/vampire-survivors/frames/otc-evolutions-combat.webp',
+                'Vampire Survivors Ode to Castlevania combat clearing waves to trigger an evolution chest',
+            ),
+        ),
+        (
+            'blocked',
+            'Troubleshoot a blocked Sonic Whip evolution',
+            table(
+                ['What happens', 'Check next'],
+                [
+                    ('Sonic Whip stops leveling before 8', 'Open Collection and verify neither Sonic Whip nor its evolution is sealed, and check whether you banished it mid-run.'),
+                    ('Sonic Whip is Level 8 but chests skip it', 'Confirm Skull O\'Maniac is in your passive inventory and open an evolution-eligible chest.'),
+                    ('Crissaegrim Tip evolved, but Nathan Graves stays locked', 'Nathan\'s unlock belongs to the post-Black Disk phase—collect Black Disk first, then evolve Sonic Whip in an eligible run.'),
+                ],
+            ),
+        ),
+    ]
+    sonic_faqs = [
+        ('Does Skull O\'Maniac need to be max level for Sonic Whip?', 'No. Owning Skull O\'Maniac at Level 1 alongside a Level 8 Sonic Whip is enough to evolve into Crissaegrim Tip from an eligible chest.'),
+        ('How do I unlock Sonic Whip for characters other than Sonia?', 'Unlock Sonia by collecting 7 Heart Refresh pickups after Stallion Gate, then survive 8 minutes in a run playing as Sonia.'),
+        ('Why did evolving Sonic Whip not unlock Nathan Graves?', 'Nathan Graves requires owning the Black Disk relic first (from the Richter Throne Room confrontation) before the evolution unlocks him.'),
+    ]
+    result.append((
+        '/vampire-survivors/sonic-whip/',
+        entity_shell(
+            route='/vampire-survivors/sonic-whip/',
+            fmt='location',
+            eyebrow='VAMPIRE SURVIVORS · ODE TO CASTLEVANIA WEAPON',
+            title='Vampire Survivors Sonic Whip: Unlock & Evolution',
+            desc='Unlock Sonia and Sonic Whip, evolve it with Skull O’Maniac, and check seals, banishes and the separate Nathan Graves requirement.',
+            h1='Sonic Whip unlock and evolution',
+            answer='<p><strong>Evolve Sonic Whip at level 8 with Skull O’Maniac at any level, then open an evolution-capable chest to get Crissaegrim Tip.</strong> Sonia starts with Sonic Whip; survive 8 minutes as Sonia to add it to the normal weapon pool. This is an Ode to Castlevania DLC weapon.</p>',
+            lead_block=sonic_qbar,
+            parts=sonic_parts,
+            faq_items=sonic_faqs,
+            og_img='/assets/vampire-survivors/castlevania-roster-1280.webp',
+        ),
+    ))
+
+    # 2. /vampire-survivors/ode-to-castlevania/
+    otc_qbar = quick_bar(
+        'Direct tool jumps for Ode to Castlevania',
+        [
+            ('/vampire-survivors/ode-to-castlevania-map/', 'Castle Map & 11 Relics →', 'Filter all 6 Gate Keys & 9 biomes'),
+            ('/vampire-survivors/ode-to-castlevania-evolutions/', 'All 60 OTC Evolutions →', 'Filter 40 evos, 18 unions & 2 Gifts'),
+            ('/vampire-survivors/ode-to-castlevania-codes/', '113 OTC Codes & 96 Chars →', 'Copy spells & filter 1.14 secrets'),
+            ('/vampire-survivors/ode-to-castlevania-map/?phase=Post-Black+Disk#gates-relics', 'Post-Black Disk Gates →', 'Filter Serpent & Beast Gate bosses'),
+            ('/vampire-survivors/sonic-whip/', 'Sonic Whip Route →', 'Sonia & Crissaegrim Tip guide'),
+        ],
+    )
+    otc_parts = [
+        (
+            'start',
+            'Unlock and open Dracula\'s Castle',
+            '<p>Reach <strong>Level 20 in Mad Forest</strong> to unlock Inlaid Library and Stage Selection, confirm Ode to Castlevania is installed on your storefront, then scroll to Ode to Castlevania in Stage Selection. Grab the base-game <strong>Milky Way Map</strong> in Dairy Plant first so the Castlevania Map displays on your pause screen.</p>'
+            + fig(
+                '/assets/vampire-survivors/castlevania-gate-1280.webp',
+                'Shanoa standing before a glowing teleport gate inside Ode to Castlevania Dracula\'s Castle',
+                eager=True,
+                width=1280,
+                height=720,
+            ),
+        ),
+        (
+            'gates',
+            'Open all 6 castle gates in progression order',
+            table(
+                ['Checkpoint', 'Boss & Action', 'What It Opens'],
+                [
+                    ('Stallion Gate', 'Defeat Giant Bat and collect its relic', 'Upper-west castle wings, warp gate, and Heart Refresh pickups'),
+                    ('Scorpion Gate', 'Defeat Puppet Master and collect its relic', 'Eastern wings and Karma Coin pickups'),
+                    ('Capra Gate', 'Defeat Paranoia and collect its relic', 'Upper castle chambers and Mirrors of Truth'),
+                    ('King\'s Gate', 'Defeat Abaddon and collect its relic', 'Clock Tower approach and Neutron Bomb pickups'),
+                    ('Serpent Gate', 'Defeat Menace in the eastern Sewer (after Black Disk)', 'Ice Cave, Catacombs, and the 4 Clockwork weapons in Clock Tower'),
+                    ('Beast Gate', 'Defeat Eligor in the Banquet Hall (after Serpent Gate)', 'Beelzebub\'s northwest chamber and Catacombs warp'),
+                ],
+            )
+            + '<p>Always walk directly over the glowing Gate Key relic after a boss falls. Filter every gate, relic, coffin, and biome on our <a href="/vampire-survivors/ode-to-castlevania-map/">Ode to Castlevania map &amp; 11 relics guide</a>.</p>',
+        ),
+        (
+            'richter',
+            'Unlock Richter Belmont for the Throne Room showdown',
+            '<p>Work down the main castle character chain: unlock Shanoa and Juste, clear a stage with each to unlock <strong>Maria Renard</strong>, then evolve Maria\'s <strong>Guardian\'s Targe</strong> to unlock <strong>Richter Belmont</strong>. Search every prerequisite or grab a spell shortcut in our <a href="/vampire-survivors/ode-to-castlevania-codes/?q=Richter#all-characters">Ode to Castlevania 96-character &amp; spell codes database</a>.</p>',
+        ),
+        (
+            'showdown',
+            'Normal-stage Throne Room showdown & Black Disk',
+            '<p>Select <strong>Richter</strong> and climb to the Throne Room at the top of the eastern Clock Tower (other characters will not trigger the scripted encounter). Survive the projectile sequence after your weapons temporarily vanish to defeat Death and collect the <strong>Black Disk</strong> relic.</p>'
+            + fig(
+                '/assets/vampire-survivors/frames/otc-map-pickup.webp',
+                'Navigating Dracula\'s Castle crossroads with directional HUD markers toward map relics and gates',
+            ),
+        ),
+        (
+            'after',
+            'Post-Black Disk & Update 1.14 expansion content',
+            '<p>Collecting Black Disk reveals 20 hidden characters and opens the Sewers for <strong>Serpent Gate</strong> and <strong>Beast Gate</strong>. With all six gates open, defeat Beelzebub (northwest) for <strong>Pile of Secrets</strong> (50 extra secret hints), Legion (southeast) for <strong>Ebony and Crimson Stones</strong> (four Megalo morphs), and Treant (southeast woods) for <strong>Wood Carving Score</strong> (Master Librarian merchant). Update 1.14 also added 16 secret characters and 15 crossover weapon unions—explore all of them in <a href="/vampire-survivors/ode-to-castlevania-evolutions/?group=Weapon+Union+(1.14)#all-recipes">Update 1.14 unions</a>.</p>',
+        ),
+    ]
+    otc_faqs = [
+        ('Why is Ode to Castlevania not showing in Stage Selection?', 'Reach Level 20 in Mad Forest first to unlock Inlaid Library and Stage Selection, and verify the DLC is installed on the same storefront as your base game.'),
+        ('Who has to enter the Throne Room to unlock the Black Disk?', 'You must reach the Throne Room playing specifically as Richter Belmont to trigger the scripted Death showdown and earn Black Disk.'),
+        ('Where can I find all Ode to Castlevania spell codes and evolutions?', 'Use our dedicated filterable Ode to Castlevania Codes (113 spells / 96 characters) and Ode to Castlevania Evolutions (60 recipes) databases linked in the action bar above.'),
+    ]
+    result.append((
+        '/vampire-survivors/ode-to-castlevania/',
+        entity_shell(
+            route='/vampire-survivors/ode-to-castlevania/',
+            fmt='location',
+            eyebrow='VAMPIRE SURVIVORS · ODE TO CASTLEVANIA DLC',
+            title='Vampire Survivors Castlevania: Progression & Gates',
+            desc='Start Ode to Castlevania, identify gate and Richter prerequisites, and separate the normal stage’s Black Disk route from Adventure objectives.',
+            h1='Ode to Castlevania progression checkpoints',
+            answer='<p><strong>Own the DLC and unlock Inlaid Library (Mad Forest Lv20), then select Ode to Castlevania in Stage Selection.</strong> Open the four early Gate Keys, unlock Richter via Maria\'s evolved Guardian\'s Targe, and reach the Throne Room as Richter to trigger the Black Disk showdown.</p>',
+            lead_block=otc_qbar,
+            parts=otc_parts,
+            faq_items=otc_faqs,
+            og_img='/assets/vampire-survivors/castlevania-gate-1280.webp',
+        ),
+    ))
+
+    # 3. /vampire-survivors/unlocks/
+    unlocks_qbar = quick_bar(
+        'Direct tool jumps for your next unlock run',
+        [
+            ('/vampire-survivors/stages/?type=Normal#all-stages', 'Filter 5 Normal Stages →', 'Lv20 -> 40 -> 60 -> 80 & Hyper rules'),
+            ('/vampire-survivors/relics/#top-10', 'Top 10 Must-Have Relics →', 'Grimoire, Map, Randomazzo & Yellow Sign'),
+            ('/vampire-survivors/biggus-discus/#checklist', '12 Biggus Discus Unlocks →', 'Filter Update 1.17 EXTRA checklist'),
+            ('/vampire-survivors/queen-sigma/', 'Queen Sigma Roadmap →', 'Collection 1.0 & Victory Sword 100k'),
+            ('/vampire-survivors/sammy/', 'Sammy Gold Farm →', 'Lake Foscari 6,000-kill unlock'),
+        ],
+    )
+    unlocks_parts = [
+        (
+            'stages',
+            'Early main-stage level checkpoints',
+            table(
+                ['Run in', 'Reach', 'Unlocks'],
+                [
+                    ('Mad Forest', 'Level 20', 'Inlaid Library'),
+                    ('Inlaid Library', 'Level 40', 'Dairy Plant'),
+                    ('Dairy Plant', 'Level 60', 'Gallo Tower'),
+                    ('Gallo Tower', 'Level 80', 'Cappella Magna'),
+                ],
+            )
+            + '<p>Check every Hyper Mode, Bonus, Challenge, and DLC unlock condition in our <a href="/vampire-survivors/stages/">searchable 35-stage database</a>.</p>'
+            + fig(
+                '/assets/vampire-survivors/stage-select-1280.webp',
+                'Vampire Survivors Stage Selection showing Mad Forest, Inlaid Library, Dairy Plant, and mode toggles',
+                eager=True,
+                width=1280,
+                height=800,
+            ),
+        ),
+        (
+            'systems',
+            'Unlock core game systems in priority order',
+            table(
+                ['System you want', 'Next run target', 'Direct database jump'],
+                [
+                    ('See evolution recipes in pause/level-up', 'Collect Grim Grimoire (west in Inlaid Library)', '<a href="/vampire-survivors/relics/?q=Grim+Grimoire#all-relics">Filter Relic →</a>'),
+                    ('See floor items & coffins on map', 'Collect Milky Way Map (south in Dairy Plant)', '<a href="/vampire-survivors/relics/?q=Milky+Way+Map#all-relics">Filter Relic →</a>'),
+                    ('Use Arcanas (22 cards)', 'Collect Randomazzo (north in Gallo Tower)', '<a href="/vampire-survivors/arcanas/?deck=Arcana#all-cards">All 22 Arcanas →</a>'),
+                    ('Use Darkanas (15 cards incl. 1.17)', 'Cast forbiddenbox → clear 1,665 foes in Room 1665', '<a href="/vampire-survivors/arcanas/?deck=Darkana#all-cards">All 15 Darkanas →</a>'),
+                    ('Reveal rings & Metaglios for Red Death', '4 Hyper stages → Moongolow 14:00 → Holy Forbidden', '<a href="/vampire-survivors/infinite-corridor/">Yellow Sign Route →</a>'),
+                    ('Open Secrets & Cast Spell permanently', 'Defeat Sketamari south in The Bone Zone', '<a href="/vampire-survivors/codes/">248 Spell Codes →</a>'),
+                    ('Unlock Update 1.17 Biggus Discus', 'Collect 40 lifetime Gilded Clovers from torches', '<a href="/vampire-survivors/biggus-discus/">12 EXTRA Unlocks →</a>'),
+                    ('Unlock Queen Sigma & Victory Sword', 'Complete Collection 1.0 → 100,000 kills in 1 run', '<a href="/vampire-survivors/queen-sigma/">Queen Sigma Guide →</a>'),
+                ],
+            )
+            + fig(
+                '/assets/vampire-survivors/frames/relics-grim-grimoire.webp',
+                'Grim Grimoire menu tracking discovered weapon evolutions and passives inside Vampire Survivors',
+            ),
+        ),
+        (
+            'plan',
+            'Stack 2 overlapping objectives per run',
+            '<ol>'
+            '<li><strong>Pick one primary Unlocks target</strong> (a stage relic, character survival timer, or weapon evolution).</li>'
+            '<li><strong>Pair a compatible secondary goal</strong> on the same stage (for example, leveling Runetracer to 7 for Spellbinder while unlocking Dairy Plant at Level 40 in Inlaid Library).</li>'
+            '<li><strong>Return to Character Selection or Collection afterward:</strong> unlocking a character or weapon makes it purchasable or rollable—you still need to buy characters and acquire items in-run to fill <a href="/vampire-survivors/collection-1-0/">Collection 1.0</a>.</li>'
+            '</ol>',
+        ),
+        (
+            'dlc',
+            'Keep DLC progression cleanly separated',
+            '<p>When your Unlocks menu grows past 200 rows, tackle one expansion at a time so weapon pools stay clean. Compare every pack in our <a href="/vampire-survivors/dlc/">DLC comparison</a>, hunt <a href="/vampire-survivors/sammy/">Sammy in Tides of the Foscari</a>, or follow <a href="/vampire-survivors/ode-to-castlevania/">Ode to Castlevania gates</a>.</p>',
+        ),
+    ]
+    unlocks_faqs = [
+        ('What is the best order to unlock stages and systems in Vampire Survivors?', 'Unlock Inlaid Library (Mad Forest Lv20) → Grim Grimoire → Dairy Plant (Library Lv40) → Milky Way Map → Gallo Tower (Lv60) → Randomazzo → 4 Hyper stages → Moongolow & Yellow Sign → The Bone Zone & Forbidden Scrolls of Morbane.'),
+        ('Why did an item unlock in Unlocks but not appear in Collection?', 'Unlocks only adds the item to the random pool or character shop. You must actually pick up or evolve the item during a run for it to register in Collection.'),
+        ('How do I unlock the December 2026 Update 1.17 Biggus Discus content?', 'Collect 40 cumulative Gilded Clovers from broken light sources to open Biggus Discus, then follow its 12 EXTRA achievements and 3 new Darkanas.'),
+    ]
+    result.append((
+        '/vampire-survivors/unlocks/',
+        entity_shell(
+            route='/vampire-survivors/unlocks/',
+            fmt='entry',
+            eyebrow='VAMPIRE SURVIVORS · PROGRESSION ROADMAP',
+            title='Vampire Survivors Unlocks: Choose Your Next Run',
+            desc='Follow the early stage thresholds, separate Unlocks from Collection and Secrets, and choose a practical next run without mixing DLC progression.',
+            h1='Choose the next useful unlock',
+            answer='<p><strong>Read one unmet goal in Unlocks, stack a compatible relic or evolution on the same stage, and verify Collection/Character Selection afterward.</strong> Follow Mad Forest Lv20 → Inlaid Library Lv40 → Dairy Plant Lv60 → Gallo Tower Lv80, then branch into Yellow Sign, Arcanas, Darkanas, and Update 1.17 Biggus Discus.</p>',
+            lead_block=unlocks_qbar,
+            parts=unlocks_parts,
+            faq_items=unlocks_faqs,
+            og_img='/assets/vampire-survivors/stage-select-1280.webp',
+        ),
+    ))
+
+    # 4. /vampire-survivors/how-to-beat-death/
+    death_qbar = quick_bar(
+        'Direct tool jumps for beating Red Death',
+        [
+            ('/vampire-survivors/infinite-corridor/', 'Infinite Corridor 7/9/9 →', 'Clock Lancet + Silver & Gold Ring'),
+            ('/vampire-survivors/evolutions/?type=Reaper+%2F+Max-Passive#chart', 'Filter Both Reaper Evos →', 'Infinite Corridor & Crimson Shroud'),
+            ('/vampire-survivors/arcanas/?q=Mad+Groove#all-cards', 'VIII — Mad Groove →', 'Pull all 4 stage items to spawn'),
+            ('/vampire-survivors/relics/?q=Yellow+Sign#all-relics', 'Yellow Sign Prerequisite →', 'Moongolow -> Holy Forbidden route'),
+            ('/vampire-survivors/powerups/?q=Revival#all-powerups', 'Revival & Armor PowerUps →', 'Check survival stats before 30:00'),
+        ],
+    )
+    death_parts = [
+        (
+            'build',
+            'Prepare both 7 / 9 / 9 Reaper evolutions',
+            table(
+                ['Evolution', 'Weapon (Max Lv)', 'Required Passives (Both Max Lv)', 'Role Against Red Death'],
+                [
+                    ('Infinite Corridor', 'Clock Lancet (Lv 7)', 'Silver Ring (Lv 9) + Gold Ring (Lv 9)', 'Halves Red Death\'s massive HP pool every screen pulse.'),
+                    ('Crimson Shroud', 'Laurel (Lv 7)', 'Metaglio Left (Lv 9) + Metaglio Right (Lv 9)', 'Caps every incoming hit at 10 damage and fires retaliatory blasts scaled by Armor & Curse.'),
+                ],
+            )
+            + '<p>Both Clock Lancet and Laurel stop at <strong>Level 7</strong> (not Level 8), while all four Yellow Sign passives must reach <strong>Level 9</strong> before an evolution chest will upgrade them. Start with our <a href="/vampire-survivors/infinite-corridor/">Infinite Corridor &amp; Yellow Sign guide</a> if the rings and Metaglios are not on your map yet.</p>'
+            + fig(
+                '/assets/vampire-survivors/frames/red-death-kill-corridor.webp',
+                'Inlaid Library run highlighting Laurel and Metaglio Left components needed to evolve Crimson Shroud for the 30-minute Reaper',
+                eager=True,
+            ),
+        ),
+        (
+            'run',
+            'Step-by-step Inlaid Library clear plan',
+            '<ol>'
+            '<li><strong>Pick Inlaid Library (Normal or Hyper, Endless OFF).</strong> Endless disables the 30:00 Reaper.</li>'
+            '<li><strong>Take Clock Lancet, Laurel, and 2–3 strong wave-clear weapons</strong> (such as Holy Wand, Unholy Vespers, or La Borra) to survive while leveling four Curse-boosting passives.</li>'
+            '<li><strong>Use VIII — Mad Groove (optional shortcut) or walk east/west for all four items.</strong> Fill your 6 normal passive slots first if you want extra passives, then pick up Silver Ring, Gold Ring, Metaglio Left, and Metaglio Right.</li>'
+            '<li><strong>Max both 7/9/9 sets and open two eligible chests before 30:00.</strong></li>'
+            '<li><strong>Stay near Red Death at 30:00 while Infinite Corridor halves its HP.</strong> Crimson Shroud keeps every hit capped at 10 damage and blasts back whenever your shield charges pop; Red Death usually falls within 30–60 seconds.</li>'
+            '</ol>'
+            + fig(
+                '/assets/vampire-survivors/frames/corridor-rings-evolution.webp',
+                'Pause map with red circles marking Silver Ring (north), Gold Ring (south), and Metaglio Left (west), alongside Metaglio Right to the east',
+            ),
+        ),
+        (
+            'result',
+            'Unlocking Mask of the Red Death & the White Hand ending',
+            '<p>Defeating Red Death drops <strong>5 Golden Eggs</strong> and permanently unlocks <strong>Mask of the Red Death</strong> in Character Selection. Immediately afterward, the <strong>White Hand</strong> descends with bells and a camera zoom to end the run. White Hand cannot be killed or outrun—dying to White Hand is scripted and does <em>not</em> cancel your Red Death unlock or Golden Eggs.</p>',
+        ),
+        (
+            'checks',
+            'If Red Death kills you or fails to spawn',
+            table(
+                ['Symptom', 'Likely Cause', 'Fix'],
+                [
+                    ('Rings and Metaglios missing from map', 'Yellow Sign not unlocked yet', 'Unlock Yellow Sign via <a href="/vampire-survivors/stages/?q=Moongolow#all-stages">Moongolow → Holy Forbidden</a>.'),
+                    ('Died in one hit at 30:00', 'Only evolved Infinite Corridor without Crimson Shroud', 'Max Laurel Lv7 + both Metaglios Lv9 before 30:00 to cap damage at 10.'),
+                    ('No Reaper arrived at 30:00', 'Endless Mode was turned on', 'Disable Endless Mode on Stage Selection before starting.'),
+                    ('Fighting Death as Richter in Dracula\'s Castle', 'Separate Ode to Castlevania scripted boss', 'Follow our <a href="/vampire-survivors/ode-to-castlevania/#showdown">Castlevania Throne Room showdown route</a>.'),
+                ],
+            ),
+        ),
+    ]
+    death_faqs = [
+        ('What weapons do I need to beat Red Death at 30 minutes?', 'Evolve Clock Lancet (Lv7) + Silver Ring (Lv9) + Gold Ring (Lv9) into Infinite Corridor, and Laurel (Lv7) + Metaglio Left (Lv9) + Metaglio Right (Lv9) into Crimson Shroud.'),
+        ('Can you beat the White Hand that appears after killing Red Death?', 'No. White Hand is a scripted run-ending sequence that triggers after killing Red Death with Infinite Corridor or Crimson Shroud. Your Mask of the Red Death unlock and 5 Golden Eggs are already saved.'),
+        ('Why did Red Death not spawn at 30:00?', 'Check whether Endless Mode is enabled—Endless Mode disables the 30-minute Reaper and loops waves instead.'),
+    ]
+    result.append((
+        '/vampire-survivors/how-to-beat-death/',
+        entity_shell(
+            route='/vampire-survivors/how-to-beat-death/',
+            fmt='location',
+            eyebrow='VAMPIRE SURVIVORS · 30-MINUTE REAPER GUIDE',
+            title='Vampire Survivors: How to Beat Death at 30 Minutes',
+            desc='Prepare Infinite Corridor and Crimson Shroud before the timer ends, check exact component levels, and distinguish Red Death from the White Hand event.',
+            h1='How to beat the 30-minute Red Death',
+            answer='<p><strong>Evolve both Infinite Corridor (Clock Lancet Lv7 + both Rings Lv9) and Crimson Shroud (Laurel Lv7 + both Metaglios Lv9) before 30:00, with Endless Mode OFF.</strong> Infinite Corridor repeatedly halves Red Death\'s HP while Crimson Shroud caps incoming hits at 10 damage, unlocking Mask of the Red Death and 5 Golden Eggs.</p>',
+            lead_block=death_qbar,
+            parts=death_parts,
+            faq_items=death_faqs,
+            og_img='/assets/vampire-survivors/frames/red-death-kill-corridor.webp',
+        ),
+    ))
+
+    # 5. /vampire-survivors/secret-characters/
+    secrets_qbar = quick_bar(
+        'Direct tool jumps for secret characters',
+        [
+            ('/vampire-survivors/codes/?category=Characters#all-spells', 'Filter Character Spell Codes →', 'Search character spells via Cast Spell'),
+            ('/vampire-survivors/baron-husker/', 'Baron Husker (1.17) →', 'Feed corn to the crows route'),
+            ('/vampire-survivors/biggus-discus/#characters', 'Real Trio & 1.17 Chars →', '45s race shortcut & Chaos Jet'),
+            ('/vampire-survivors/sammy/', 'Sammy (Foscari) →', 'Lake Foscari 6,000-kill room'),
+            ('/vampire-survivors/ode-to-castlevania-codes/', 'Castlevania 96 Chars →', 'All DLC secrets & 1.14 codes'),
+        ],
+    )
+    secrets_parts = [
+        (
+            'menu',
+            'Unlock the Secrets menu (permanent or 7-click shortcut)',
+            '<p>For permanent access, unlock The Bone Zone (3 Hyper normal stages), defeat the rolling bone ball <strong>Sketamari</strong> due south of spawn, and pick up the <strong>Forbidden Scrolls of Morbane</strong>. Want to open Secrets right now without beating Sketamari? Open Collection and click the 9th relic tile (pink Yellow Sign) <strong>seven times</strong>.</p>'
+            + fig(
+                '/assets/vampire-survivors/frames/baron-husker-secrets-hint.webp',
+                'Vampire Survivors Secrets screen listing gameplay unlock hints alongside Cast Spell entry',
+                eager=True,
+            ),
+        ),
+        (
+            'routes',
+            'Spoiler-grouped gameplay unlock routes',
+            '<details open><summary>Baron Husker — feed corn to the crows (Update 1.17)</summary><p>Turn off Magnet in PowerUps, enter The Coop with Ebony Wings (Exdash starts with it), walk straight west to the ring of six corn pickups, and let the crow eat all six without touching them yourself (500 Gold; spell <code>lostinthemaize</code>). Follow our <a href="/vampire-survivors/baron-husker/">full Baron Husker walkthrough</a>.</p></details>'
+            '<details><summary>Real Trio — beat the Biggus Discus games (Update 1.17)</summary><p>Unlock Biggus Discus with 40 Gilded Clovers, defeat Sir Tristevere in Battle Area, then beat Cicova in the 45-second race beside Lucky Fountain (cutting across Danger Zone is valid; spell <code>thortretteste</code>). See <a href="/vampire-survivors/biggus-discus/#characters">Biggus Discus 1.17 unlocks</a>.</p></details>'
+            '<details><summary>Leda — explore south below Gallo Tower</summary><p>Walk straight south in Gallo Tower until the screen darkens and the music slows, defeat Leda in the center of the dark zone, then buy her in Character Selection. Keep Hurry OFF so you have ample walking time.</p></details>'
+            '<details><summary>Minnah Mannarah — the Dairy Plant cheese</summary><p>After Yellow Sign, collect the special Cheese (Floor Chicken icon) in Dairy Plant (Mad Groove pulls it to you) and defeat all seven large werewolves that spawn.</p></details>'
+            '<details><summary>Peppino — heal plants in Il Molise</summary><p>Use Celestial Dusting (O\'Sole\'s starting weapon) to heal 100,000 cumulative HP on the plants in Il Molise without killing them with unrelated weapons.</p></details>'
+            '<details><summary>Mask of the Red Death — defeat the 30:00 Reaper</summary><p>Prepare Infinite Corridor + Crimson Shroud via our <a href="/vampire-survivors/how-to-beat-death/">Red Death guide</a> and defeat the Reaper at 30:00.</p></details>'
+            '<details><summary>Toastie &amp; Smith IV — keyboard prompt secrets</summary><p>Unlock Exdash first. For Toastie, defeat a non-red reaper (Stalker, Drowner, or Trickster) with an instant-kill weapon/pickup and press <strong>Down Arrow + Enter</strong> (or D-Pad Down + Confirm) while Toastie peeks in the bottom-right corner. On touch/controller platforms, use <a href="/vampire-survivors/codes/?q=Toastie#all-spells">the Cast Spell codes</a> (<code>tramezzini</code> / <code>maybeimastallion</code>).</p></details>'
+            '<details><summary>Torino — witness the 17th Colossus in Mazerella</summary><p>Enter Mazerella, damage the sleeping Colossus below 90% HP to wake it, stay in the path it carves southward, and let it walk off the bottom edge (5,000 Gold).</p></details>'
+            '<details><summary>Gazebo — survive 20 minutes in The Coop (Emerald Diorama)</summary><p>With the free Emerald Diorama DLC enabled, survive to 20:00 on The Coop (+50% Move Speed, +random stat per 30 overheal).</p></details>'
+            + fig(
+                '/assets/vampire-survivors/frames/biggus-discus-unlocks-menu.webp',
+                'Vampire Survivors Patch 1.17 Unlocks menu displaying recent EXTRA character and relic completion tracks',
+            ),
+        ),
+        (
+            'missing',
+            'When a secret character stays locked',
+            '<p>Confirm three things: you met the prerequisite relic (such as Yellow Sign or Forbidden Scrolls), you ended the run cleanly so the unlock registered, and you scrolled down in Character Selection to buy the character with Gold. Prefer typing a code instead? Filter all 248 codes in <a href="/vampire-survivors/codes/">Vampire Survivors Spell Codes</a>.</p>',
+        ),
+    ]
+    secrets_faqs = [
+        ('Do I need Forbidden Scrolls of Morbane to unlock secret characters via gameplay?', 'No—you can trigger most secret character conditions before owning the Scrolls, though Forbidden Scrolls of Morbane permanently reveals the Secrets hints and Cast Spell screen.'),
+        ('How do I unlock Baron Husker in Update 1.17?', 'Disable the Magnet PowerUp, enter The Coop with Ebony Wings equipped, walk straight west to the ring of 6 corn pickups, and let your crow eat all 6 without collecting them yourself (or cast lostinthemaize).'),
+        ('Can I unlock Toastie and Smith IV on console or mobile without a keyboard?', 'Yes. Cast tramezzini for Toastie and maybeimastallion for Smith IV inside the Secrets menu\'s on-screen Cast Spell keyboard.'),
+    ]
+    result.append((
+        '/vampire-survivors/secret-characters/',
+        entity_shell(
+            route='/vampire-survivors/secret-characters/',
+            fmt='location',
+            eyebrow='VAMPIRE SURVIVORS · SECRETS & CHARACTERS',
+            title='Vampire Survivors Secret Characters: Gameplay Routes',
+            desc='Open the Secrets menu and follow selected gameplay routes for Leda, Minnah, Peppino and Red Death, with prerequisites and completion checks.',
+            h1='Secret characters through gameplay',
+            answer='<p><strong>Match the Secrets hint to its exact stage, relic, and trigger—or jump straight to the filtered spell code when you want a shortcut.</strong> Below are clean spoiler-folded gameplay routes for Leda, Minnah, Peppino, Red Death, Toastie, Torino, Gazebo, and Update 1.17\'s Baron Husker and Real Trio.</p>',
+            lead_block=secrets_qbar,
+            parts=secrets_parts,
+            faq_items=secrets_faqs,
+            og_img='/assets/vampire-survivors/frames/baron-husker-secrets-hint.webp',
+        ),
+    ))
+
+    # 6. /vampire-survivors/dlc/
+    dlc_qbar = quick_bar(
+        'Direct tool jumps by DLC expansion',
+        [
+            ('/vampire-survivors/ode-to-castlevania/', 'Ode to Castlevania →', 'Biggest pack: 96 chars & 60 evos'),
+            ('/vampire-survivors/sammy/', 'Tides of the Foscari →', 'Unlock Sammy (#1 Gold farmer)'),
+            ('/vampire-survivors/stages/?scope=DLC#all-stages', 'Filter All 10 DLC Stages →', 'Compare stage modifiers & unlocks'),
+            ('/vampire-survivors/codes/#all-spells', 'Filter DLC Spell Codes →', 'Search by expansion pack'),
+            ('/vampire-survivors/co-op/?p1=steam&p2=steam#check', 'Check DLC Co-op Rules →', 'Everyone must own shared DLC'),
+        ],
+    )
+    dlc_parts = [
+        (
+            'compare',
+            'All gameplay DLC packs compared by run goal',
+            table(
+                ['Pack', 'Pricing / Status', 'Theme & Best Reason to Pick It'],
+                [
+                    ('Ode to Castlevania', 'Paid DLC', 'Largest expansion: Belmonts, Dracula\'s Castle 9 biomes, 6 Gate Keys, 96 characters, and 60 weapons/unions.'),
+                    ('Tides of the Foscari', 'Paid DLC', 'Fantasy forest & dungeon stages; home to <a href="/vampire-survivors/sammy/">Sammy</a>, the fastest Gold-farming character in the game.'),
+                    ('Legacy of the Moonspell', 'Paid DLC', 'Japanese-folklore mountain stage, oni/yokai weapons, and classic early DLC pacing.'),
+                    ('Emergency Meeting', 'Paid DLC', 'Among Us crossover with crewmate mini-passives and Polus Replica stage.'),
+                    ('Operation Guns', 'Paid DLC', 'Contra crossover with rapid-fire firearms and weapon power-up pickup upgrades.'),
+                    ('Legacy of the Bloodmoon', 'Paid DLC', 'Dark original Red Moon Manor setting and Bloodmoon cult roster.'),
+                    ('Emerald Diorama', 'Free DLC (Steam)', 'SaGa crossover introducing the Glimmer weapon tech system and Gazebo.'),
+                    ('Ante Chamber', 'Free DLC (Steam)', 'Balatro crossover adding Jokers and Survarot card mechanics.'),
+                    ('Final Update (Feb 2027)', 'Upcoming Paid DLC', 'Terraria collaboration announced in poncle\'s 15 Dec 2026 Final Roadmap.'),
+                ],
+            )
+            + fig(
+                '/assets/vampire-survivors/castlevania-roster-1280.webp',
+                'Ode to Castlevania expansion showcase featuring Castlevania characters and weapons inside Vampire Survivors',
+                eager=True,
+                width=1280,
+                height=720,
+            ),
+        ),
+        (
+            'choose',
+            'Which Vampire Survivors DLC should you buy first?',
+            '<ul>'
+            '<li><strong>Want the most total content per dollar?</strong> Pick <strong>Ode to Castlevania</strong> first and follow our <a href="/vampire-survivors/ode-to-castlevania/">progression checkpoints</a>, <a href="/vampire-survivors/ode-to-castlevania-map/">map</a>, and <a href="/vampire-survivors/ode-to-castlevania-evolutions/">60 evolutions</a>.</li>'
+            '<li><strong>Want infinite Gold &amp; Golden Egg farming?</strong> Pick <strong>Tides of the Foscari</strong> and follow our <a href="/vampire-survivors/sammy/">Sammy unlock &amp; Gold Farm build</a>.</li>'
+            '<li><strong>Want zero extra cost right now?</strong> Claim both free Steam expansions—<strong>Emerald Diorama</strong> and <strong>Ante Chamber</strong>—and play the free Update 1.17 <a href="/vampire-survivors/biggus-discus/">Biggus Discus</a> stage.</li>'
+            '</ul>'
+            + fig(
+                '/assets/vampire-survivors/frames/sammy-lake-foscari-room.webp',
+                'Tides of the Foscari DLC Lake Foscari gameplay inside the hidden Sammy clearing',
+            ),
+        ),
+        (
+            'ownership',
+            'Storefront ownership, Netflix Edition & online co-op rule',
+            '<ol>'
+            '<li><strong>Buy DLC on the same storefront as your base game.</strong> DLC purchases do not transfer across Steam, Xbox, PlayStation, Switch, and mobile stores.</li>'
+            '<li><strong>Online co-op requires every player to own the active DLC.</strong> Verify both players\' storefronts in our <a href="/vampire-survivors/co-op/?p1=ms&p2=xbox#check">Co-op Compatibility Checker</a> before starting a DLC lobby.</li>'
+            '<li><strong>Cross-save limits (15 Dec 2026 notice):</strong> PlayStation 4/5 are joining cross-save alongside PC/Xbox/Switch/mobile, while <strong>Apple Arcade and Netflix Edition</strong> (which bundles poncle\'s own expansions) remain isolated without cross-save.</li>'
+            '</ol>',
+        ),
+    ]
+    dlc_faqs = [
+        ('Which Vampire Survivors DLC has the most content?', 'Ode to Castlevania is the largest expansion by a wide margin, featuring Dracula\'s Castle (9 biomes, 6 Gate Keys), 96 characters, and 60 weapon evolutions and Update 1.14 unions.'),
+        ('Which Vampire Survivors DLCs are free?', 'Emerald Diorama (SaGa crossover) and Ante Chamber (Balatro crossover) are free expansions on Steam, alongside free base updates like Update 1.17 Biggus Discus.'),
+        ('Do all players need to own a DLC for online co-op?', 'Yes. Everyone in an online co-op room must own the expansion to play shared DLC stages or content.'),
+    ]
+    result.append((
+        '/vampire-survivors/dlc/',
+        entity_shell(
+            route='/vampire-survivors/dlc/',
+            fmt='entry',
+            eyebrow='VAMPIRE SURVIVORS · EXPANSIONS & DLC',
+            title='Vampire Survivors DLC: Packs & Where to Start',
+            desc='Compare the current Steam gameplay DLC by theme, identify the free packs, and check edition ownership before choosing your next Vampire Survivors expansion.',
+            h1='Vampire Survivors DLC by the run you want',
+            answer='<p><strong>Start with Ode to Castlevania for maximum content (96 characters / 60 weapons), Tides of the Foscari for Sammy Gold farming, or claim the two free expansions (Emerald Diorama and Ante Chamber) immediately.</strong> Always buy DLC on the exact storefront where you own the base game.</p>',
+            lead_block=dlc_qbar,
+            parts=dlc_parts,
+            faq_items=dlc_faqs,
+            og_img='/assets/vampire-survivors/castlevania-roster-1280.webp',
+        ),
+    ))
+
+    # 7. /vampire-survivors/cherry-bomb-evolution/
+    cherry_qbar = quick_bar(
+        'Direct tool jumps for Cherry Bomb & Cavallo',
+        [
+            ('/vampire-survivors/evolutions/?type=Gift+%2F+Morph#chart', 'Filter Morph Evolutions →', 'Cavallo, Real Trio & Queen Sigma'),
+            ('/vampire-survivors/relics/?q=Chaos+Rosalia#all-relics', 'Chaos Rosalia Relic →', 'Astral Stair location & spell'),
+            ('/vampire-survivors/stages/?q=Astral+Stair#all-stages', 'Unlock Astral Stair →', 'Inverse Inlaid Library Lv80 rule'),
+            ('/vampire-survivors/codes/?q=Chaos+Rosalia#all-spells', 'Chaos Rosalia Spell →', 'Copy code if skipping Astral Stair'),
+        ],
+    )
+    cherry_parts = [
+        (
+            'conditions',
+            'Three exact requirements (no treasure chest needed)',
+            table(
+                ['Condition', 'Required state', 'Common mix-up'],
+                [
+                    ('Character', 'Yatta Cavallo selected', 'Another character carrying Cherry Bomb cannot trigger Cavallo\'s morph.'),
+                    ('Permanent Relic', 'Chaos Rosalia collected and unsealed', 'It is a permanent relic from Astral Stair, not an in-run passive item.'),
+                    ('Character Level', 'Cavallo reaches Level 80', 'This checks Cavallo\'s character level, not Cherry Bomb\'s Lv8 weapon cap.'),
+                ],
+            )
+            + fig(
+                '/assets/vampire-survivors/cavallo-1200.webp',
+                'Yatta Cavallo throwing Cherry Bombs across an enemy wave prior to his Level 80 Chaos Rosalia morph',
+                eager=True,
+                width=1200,
+                height=675,
+            ),
+        ),
+        (
+            'cavallo',
+            'Unlock Yatta Cavallo',
+            '<p>Defeat <strong>3,000 cumulative Lion Heads</strong> (abundant in Inlaid Library), then purchase Yatta Cavallo in Character Selection. Cavallo starts directly with Cherry Bomb.</p>',
+        ),
+        (
+            'rosalia',
+            'Collect Chaos Rosalia in Astral Stair',
+            '<ol>'
+            '<li><strong>Unlock Astral Stair</strong> by reaching <strong>Level 80 in Inverse Inlaid Library</strong> (requires Gracia\'s Mirror from Eudaimonia Machine—see <a href="/vampire-survivors/stages/?q=Astral+Stair#all-stages">Astral Stair unlock details</a>).</li>'
+            '<li><strong>Enter Astral Stair and follow the green relic arrow</strong> through the connected room doors (grab the stage map pickup if needed) to collect <strong>Chaos Rosalia</strong>.</li>'
+            '<li><strong>Start a run as Yatta Cavallo</strong> with Chaos Rosalia unsealed and push to character Level 80.</li>'
+            '</ol>'
+            + fig(
+                '/assets/vampire-survivors/frames/arcanas-levelup-grimoire.webp',
+                'Vampire Survivors level-up panel tracking character levels and Grimoire unlocks during a morph run',
+            ),
+        ),
+        (
+            'transform',
+            'What changes at Level 80 (Yatta Daikarin)',
+            '<p>The moment Cavallo hits Level 80 with Chaos Rosalia active, he automatically morphs into his giant cosmic form and <strong>Cherry Bomb upgrades into Yatta Daikarin</strong>, adding massive constellation explosions around your character without needing a treasure chest.</p>',
+        ),
+        (
+            'blocked',
+            'Troubleshoot why Cherry Bomb will not evolve',
+            table(
+                ['Your current state', 'Next check'],
+                [
+                    ('Cherry Bomb is Lv8 and chests give coins/food', 'Chests never trigger this morph—play as Cavallo with Chaos Rosalia and reach Character Level 80.'),
+                    ('Reached Level 80 on another character', 'Restart as Yatta Cavallo.'),
+                    ('Own Chaos Rosalia, Cavallo hit 80, nothing happened', 'Open Collection and check whether Chaos Rosalia was accidentally sealed.'),
+                    ('Collected Chaos Malachite instead', 'Chaos Malachite morphs Mortaccio (Bone); Cavallo requires Chaos Rosalia from Astral Stair.'),
+                ],
+            )
+            + '<p>Check every other character morph (including Update 1.17 Real Trio\'s Chaos Jet) in our <a href="/vampire-survivors/evolutions/?type=Gift+%2F+Morph#chart">filterable Evolutions &amp; Morphs chart</a>.</p>',
+        ),
+    ]
+    cherry_faqs = [
+        ('Does Cherry Bomb evolve with a passive item and a treasure chest?', 'No. Cherry Bomb evolves automatically into Yatta Daikarin when playing as Yatta Cavallo at Character Level 80 while owning the permanent Chaos Rosalia relic.'),
+        ('Where do I find the Chaos Rosalia relic?', 'Unlock Astral Stair by reaching Level 80 in Inverse Inlaid Library, then follow the green relic arrow through Astral Stair\'s doors to pick up Chaos Rosalia.'),
+        ('Why did Cavallo not morph at Level 80?', 'Verify you own Chaos Rosalia (not Chaos Malachite) and check Collection to ensure Chaos Rosalia is not sealed.'),
+    ]
+    result.append((
+        '/vampire-survivors/cherry-bomb-evolution/',
+        entity_shell(
+            route='/vampire-survivors/cherry-bomb-evolution/',
+            fmt='location',
+            eyebrow='VAMPIRE SURVIVORS · CHARACTER MORPH EVOLUTION',
+            title='Vampire Survivors Cherry Bomb Evolution: Cavallo Route',
+            desc='Evolve Cherry Bomb into Yatta Daikarin with Chaos Rosalia and level 80 Yatta Cavallo. Check relic access, character choice and blocked transformations.',
+            h1='Cherry Bomb evolution and the Cavallo level-80 route',
+            answer='<p><strong>Collect the permanent Chaos Rosalia relic in Astral Stair, then reach Character Level 80 playing as Yatta Cavallo.</strong> His automatic morph upgrades Cherry Bomb into Yatta Daikarin without needing a passive item or treasure chest.</p>',
+            lead_block=cherry_qbar,
+            parts=cherry_parts,
+            faq_items=cherry_faqs,
+            og_img='/assets/vampire-survivors/cavallo-1200.webp',
+        ),
+    ))
+
     return result

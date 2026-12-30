@@ -3,6 +3,7 @@ from html import escape
 import json
 from pathlib import Path
 from game_sections import navigation
+from vampire_entities_20261230 import quick_bar
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / 'data' / 'vampire-survivors-buquan-data.json'
@@ -122,7 +123,17 @@ def codes_page(data, table):
         for code, reward, note in quick_codes
     )
     lead_codes = (
-        f'<p><strong>{unique_codes} unique spell codes ({total} reward rows · {base_cnt} Base Game rows incl. {u117_cnt} Update 1.17 Biggus Discus)</strong> · Patch 1.17.127 · Updated 28 December 2026</p>'
+        quick_bar(
+            'Jump to filtered spell categories & entity guides',
+            [
+                ('/vampire-survivors/codes/?pack=Base+Game#all-spells', 'Filter Base Game Codes →', 'Base characters, relics & Update 1.17'),
+                ('/vampire-survivors/codes/?pack=Tides+of+the+Foscari&q=Sammy#all-spells', 'Sammy Code (happybirthday) →', 'Plus Lake Foscari 6k unlock guide'),
+                ('/vampire-survivors/codes/?q=allatonce#all-spells', 'Queen Sigma (allatonce) →', 'Jump straight to Sigma build'),
+                ('/vampire-survivors/ode-to-castlevania-codes/', '113 Castlevania Codes →', 'Dedicated DLC 96-character list'),
+                ('/vampire-survivors/secret-characters/', 'Gameplay Routes Instead →', 'Unlock secrets without typing codes'),
+            ],
+        )
+        + f'<p><strong>{unique_codes} unique spell codes ({total} reward rows · {base_cnt} Base Game rows incl. {u117_cnt} Update 1.17 Biggus Discus)</strong> · Patch 1.17.127 · Updated 30 December 2026</p>'
         '<div class="table-wrap" role="region" aria-label="Most requested Vampire Survivors spell codes" tabindex="0">'
         '<table><thead><tr><th scope="col">Spell Code</th><th scope="col">Unlocks</th><th scope="col">Notes</th><th scope="col">Copy</th></tr></thead>'
         f'<tbody>{quick_rows}</tbody></table></div>'
@@ -280,7 +291,18 @@ def arcanas_page(data, table):
         'Once you own 23 or more combined cards (at least one Darkana), Arcana Chests expand from 4 to 6 choices and include one free Reroll per chest.</p>'
     )
 
-    lead_summary = table(
+    lead_summary = (
+        quick_bar(
+            'Jump to filtered Arcana decks & build guides',
+            [
+                ('/vampire-survivors/arcanas/?deck=Darkana#all-cards', 'Filter 15 Darkanas →', 'Room 1665 Darkasso & 1.17 cards'),
+                ('/vampire-survivors/arcanas/?patch=1.17#all-cards', 'Filter 3 Patch 1.17 Cards →', 'Colorful Wall, Jaws & Everything to Lose'),
+                ('/vampire-survivors/queen-sigma/#arcanas-build', 'Queen Sigma 5-Card Order →', 'Free picks at Lv 1, 2, 3, 77 & 108'),
+                ('/vampire-survivors/sammy/#gold-farm', 'Sammy Gold Farm Arcanas →', 'Disco of Gold + Wicked Season'),
+                ('/vampire-survivors/relics/?q=Randomazzo#all-relics', 'Randomazzo & Darkasso →', 'Check unlock relic locations'),
+            ],
+        )
+        + table(
         ['System Rule', 'How It Works in Patch 1.17.127'],
         [
             ('Unlock Arcanas (22 cards)', 'Collect the Randomazzo relic due north in Gallo Tower (or cast randomazzami). Grants VI — Sarabande of Healing first.'),
@@ -289,7 +311,7 @@ def arcanas_page(data, table):
             ('How to hold 4+ cards in one run', 'Play Queen Sigma (bonus drafts at Lv 1/2/3/77/108), buy extra cards from the Inverse Mode Merchant (20,000 Gold each, refreshed every cycle in Endless), or trigger Darkana VI — Moonlight Bolero boss chests.'),
             ('Update 1.17.127 additions', 'Three new Darkanas: VII — Colorful Wall (Cannone Ladonna), XIV — Jaws of a Golden Sky (Amberborne), and XV — Everything to Lose (Inverse Moongolow).'),
         ]
-    )
+    ))
 
     rows_html = []
     for c in cards:
@@ -445,7 +467,18 @@ def powerups_page(data, table):
         'Refund freely at any time or toggle individual maxed PowerUps off without resetting your whole grid.</p>'
     )
 
-    lead_priority = table(
+    lead_priority = (
+        quick_bar(
+            'Jump to filtered PowerUp tiers & farming guides',
+            [
+                ('/vampire-survivors/powerups/?tier=Early+Core#all-powerups', 'Filter Early Core →', 'First 5,000 Gold buy order'),
+                ('/vampire-survivors/powerups/?toggle=Yes#all-powerups', 'Toggleable Stats →', 'Turn off Magnet/Curse at max'),
+                ('/vampire-survivors/powerups/?q=Fever#all-powerups', 'Update 1.17 Fever →', '+25% Gold Fever via Antipyretic'),
+                ('/vampire-survivors/sammy/#gold-farm', 'Fastest Gold Farm →', 'Sammy Vicious Hunger build'),
+                ('/vampire-survivors/beginners-guide/', 'Beginner First 30 Mins →', 'Early character & stage roadmap'),
+            ],
+        )
+        + table(
         ['Stage of Progression', 'Buy First', 'Why'],
         [
             ('First 5,000 Gold (Early Core)', 'Might → Growth → Magnet → Move Speed → Recovery / Armor', 'Cheap ranks let you level faster, vacuum XP gems safely, and survive early Mad Forest & Inlaid Library waves.'),
@@ -454,7 +487,7 @@ def powerups_page(data, table):
             ('Endgame & Update 1.17 Gold', 'Fever (Antipyretic relic) → Seal I / II / III / All', 'Fever extends Gold Fever and Gold Finger duration up to +25%; Seals prune unwanted weapons from Collection before a run.'),
             ('Toggle Off When Needed', 'Curse, Charm, Magnet (for Baron Husker)', 'Maxed combat stats can be toggled off individually without clicking Refund PowerUps—essential for turning off Magnet in The Coop.'),
         ]
-    )
+    ))
 
     rows_html = []
     for p in pus:
@@ -599,7 +632,17 @@ def relics_page(data, table):
         f'<p><strong>Follow the green directional arrows in each stage to collect all {total} standard Vampire Survivors relics ({base_cnt} Base 1.0, {extra_cnt} EXTRA free updates including 4 in Update 1.17 Biggus Discus, and {dlc_cnt} DLC relics).</strong> '
         'Start with Grim Grimoire (Inlaid Library) and Milky Way Map (Dairy Plant) so every later relic appears clearly on your pause map.</p>'
     )
-    hero = fig(
+    hero = quick_bar(
+        'Jump to filtered relic groups & unlock routes',
+        [
+            ('/vampire-survivors/relics/?group=Base+Game+(1.0)#all-relics', 'Filter 13 Base 1.0 Relics →', 'Grimoire, Map, Randomazzo & Yellow Sign'),
+            ('/vampire-survivors/relics/?patch=1.17#all-relics', 'Filter 4 Patch 1.17 Relics →', 'Biggus Discus & Chaos Jet'),
+            ('/vampire-survivors/infinite-corridor/#yellow-sign', 'Yellow Sign Route →', 'Moongolow -> Holy Forbidden'),
+            ('/vampire-survivors/ode-to-castlevania-map/#gates-relics', '11 Castlevania Relics →', 'Dracula\'s Castle Gate Keys'),
+            ('/vampire-survivors/stages/', 'All 35 Stages →', 'Find where each relic spawns'),
+        ],
+    )
+    hero_img = fig(
         '/assets/vampire-survivors/frames/relics-grim-grimoire.webp',
         'Vampire Survivors Grim Grimoire pause menu displaying discovered weapon evolutions and unions',
         eager=True,
@@ -663,7 +706,7 @@ def relics_page(data, table):
         (
             'top-10',
             'Top 10 must-have relics in progression order',
-            '<p>Stages with an uncollected relic display an exclamation mark beside their thumbnail in Stage Selection. Grab these ten core relics first to unlock every major game system:</p>'
+            hero_img + '<p>Stages with an uncollected relic display an exclamation mark beside their thumbnail in Stage Selection. Grab these ten core relics first to unlock every major game system:</p>'
             '<ol>'
             '<li><strong>Grim Grimoire (Inlaid Library, west):</strong> Shows discovered weapon evolutions in the pause menu (and level-up screen in Patch 1.17).</li>'
             '<li><strong>Milky Way Map (Dairy Plant, south):</strong> Adds the pause-menu map with green arrows to every stage pickup, coffin, and relic.</li>'
@@ -751,7 +794,18 @@ def stages_page(data, table):
         'Progress through the five Normal stages first (Lv 20 → 40 → 60 → 80) to unlock Hyper Mode, which in turn opens Il Molise, Green Acres, The Bone Zone, Moongolow, and Boss Rash.</p>'
     )
 
-    lead_modes = table(
+    lead_modes = (
+        quick_bar(
+            'Jump to filtered stage categories & entity routes',
+            [
+                ('/vampire-survivors/stages/?type=Normal#all-stages', 'Filter 5 Normal Stages →', 'Lv20 -> 40 -> 60 -> 80 unlock chain'),
+                ('/vampire-survivors/stages/?type=Challenge#all-stages', 'Filter Challenge Stages →', 'Bone Zone, Boss Rash & Astral Stair'),
+                ('/vampire-survivors/stages/?scope=DLC#all-stages', 'Filter 10 DLC Stages →', 'Lake Foscari, Castlevania & Free DLC'),
+                ('/vampire-survivors/sammy/#location', 'Lake Foscari Sammy Room →', 'Exact northeast 6,000-kill pocket'),
+                ('/vampire-survivors/biggus-discus/#zones', 'Biggus Discus 10 Zones →', 'Patch 1.17 bonus stage map'),
+            ],
+        )
+        + table(
         ['Mode Modifier', 'Unlock Requirement', 'Gameplay Effect'],
         [
             ('Hyper Mode', 'Defeat the 25:00 boss on Normal stages and most DLC stages (Bonus/Challenge stages and Hectic Highway unlock Hyper automatically; Abyss Foscari requires defeating Je-Ne-Viv)', 'Raises Move Speed (+90–100%), Gold (+50–100%), and Luck (+10–20%) with faster enemy projectiles. Always worth enabling once unlocked.'),
@@ -759,7 +813,7 @@ def stages_page(data, table):
             ('Inverse Mode', 'Gracia\'s Mirror relic (Eudaimonia Machine)', 'Flips the stage vertically, boosts Enemy HP (+200% + scaling), adds +200% Gold & +20% Luck, lets the Merchant sell extra Arcanas for 20,000 Gold, and unlocks Bat Country/Astral Stair/Mazerella/Tiny Bridge.'),
             ('Endless Mode', 'Seventh Trumpet relic (Eudaimonia Machine)', 'Disables the end-of-stage Reaper and loops enemy waves indefinitely with scaling stats; refreshes the Inverse Merchant every cycle.'),
         ]
-    )
+    ))
 
     rows_html = []
     for s in stages:
@@ -904,7 +958,17 @@ def beginners_guide_page(data, table):
     )
 
     lead_steps = (
-        '<ol class="beginner-steps">'
+        quick_bar(
+            'Direct tool jumps for new players',
+            [
+                ('/vampire-survivors/evolutions/?type=Base+Evolution#chart', 'Filter 15 Base Evolutions →', 'Match starter weapons & passives'),
+                ('/vampire-survivors/powerups/?tier=Early+Core#all-powerups', 'Early Core PowerUps →', 'Best first 5,000 Gold upgrades'),
+                ('/vampire-survivors/stages/?type=Normal#all-stages', '5 Normal Stages Chain →', 'Mad Forest -> Inlaid Library -> Gallo'),
+                ('/vampire-survivors/relics/?group=Base+Game+(1.0)#all-relics', 'First Relics to Grab →', 'Grim Grimoire & Milky Way Map'),
+                ('/vampire-survivors/co-op/?p1=steam&p2=steam#check', 'Playing With Friends? →', 'Check crossplay & storefronts'),
+            ],
+        )
+        + '<ol class="beginner-steps">'
         '<li><strong>Start with Antonio or Imelda, then buy Gennaro ASAP.</strong> Gennaro\'s permanent +1 Projectile applies to every weapon in your loadout and makes early clears far easier.</li>'
         '<li><strong>Reach Level 20 in Mad Forest to unlock Inlaid Library.</strong> Inlaid Library is a flat horizontal corridor with far easier wave control—move there immediately to farm your first 30:00 clear.</li>'
         '<li><strong>Grab Grim Grimoire (west in Library) and Milky Way Map (south in Dairy Plant).</strong> Together they reveal every weapon evolution recipe and put stage items on your pause map.</li>'

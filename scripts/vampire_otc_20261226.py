@@ -3,6 +3,7 @@ from html import escape
 import json
 from pathlib import Path
 from game_sections import navigation
+from vampire_entities_20261230 import quick_bar
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / 'data' / 'vampire-survivors-otc-data.json'
@@ -98,7 +99,16 @@ def map_page(data, table):
         'You must already own the base-game <strong>Milky Way Map</strong> from Dairy Plant before the Castlevania Map displays on your pause screen. '
         'If you want to skip the walk, enter <code class="spell-code">entityofchaos</code> in the Secrets menu.</p>'
     )
-    hero = fig(
+    hero = quick_bar(
+        'Jump to filtered Ode to Castlevania guides',
+        [
+            ('/vampire-survivors/ode-to-castlevania-map/?phase=Post-Black+Disk#gates-relics', 'Filter Post-Black Disk →', 'Serpent Gate, Beast Gate & Beelzebub'),
+            ('/vampire-survivors/ode-to-castlevania-evolutions/', 'All 60 OTC Evolutions →', 'Filter 40 evos, 18 unions & 2 Gifts'),
+            ('/vampire-survivors/ode-to-castlevania-codes/#relic-weapon-spells', 'Map & Gate Spells (19) →', 'Jump to entityofchaos & Gate Key spells'),
+            ('/vampire-survivors/relics/?q=Milky+Way+Map#all-relics', 'Need Milky Way Map? →', 'Required base relic for map frame'),
+        ],
+    )
+    hero_img = fig(
         '/assets/vampire-survivors/frames/otc-map-pickup.webp',
         'Vampire Survivors Ode to Castlevania forest crossroads with a character, experience gems, and directional HUD arrows',
         eager=True,
@@ -160,7 +170,7 @@ def map_page(data, table):
         (
             'get-map',
             'How to unlock and read the Castlevania Map',
-            '<ol>'
+            hero_img + '<ol>'
             '<li><strong>Unlock Milky Way Map first.</strong> If your pause screen shows no map grid at all, collect the base-game Milky Way Map in Dairy Plant before hunting relics in Dracula\'s Castle.</li>'
             '<li><strong>Enter Ode to Castlevania and head southwest.</strong> From the starting forest path, move southwest past the outer trees until you are directly west of the Stone Rose pentagram trap.</li>'
             '<li><strong>Pick up the Castlevania Map relic.</strong> Once collected, pausing displays the full layout, floor pickups, coffins, and teleporter gates.</li>'
@@ -270,14 +280,24 @@ def evolutions_page(data, table):
         f'Unlike early base-game weapons, {max_pass_count} Castlevania evolutions require their matching passive at <strong>Max level</strong>—check the requirement column below before opening a chest.</p>'
     )
 
-    lead_summary = table(
+    lead_summary = (
+        quick_bar(
+            'Jump to filtered Castlevania recipe groups',
+            [
+                ('/vampire-survivors/ode-to-castlevania-evolutions/?release=Update+1.14#all-recipes', 'Filter Update 1.14 (16) →', 'Pocket Knife & 15 crossover unions'),
+                ('/vampire-survivors/ode-to-castlevania-evolutions/?maxreq=max#all-recipes', 'Filter Max-Passive Evos →', 'Spellbooks, Glyphs & Claimh Solais'),
+                ('/vampire-survivors/ode-to-castlevania-codes/', '113 OTC Codes & 96 Chars →', 'Copy spells & filter character unlocks'),
+                ('/vampire-survivors/evolutions/', 'Base Game 33 Evolutions →', 'Filter base-game union partners'),
+            ],
+        )
+        + table(
         ['Recipe Type', 'Count', 'Key Rule to Watch'],
         [
             ('Standard Evolutions', f'{counts["evolutions_standard"]} recipes', f'{any_pass_count} accept any passive level, {max_pass_count} require a Max-level passive, and {self_evo_count} self-evolve (Alucart Sworb, Confodere, Vol Confodere). Includes Update 1.14 Pocket Knife + Max Torrona\'s Box -> Claimh Solais.'),
             ('Weapon Unions', f'{counts["unions_total"]} recipes', '3 launch unions (Trinum Custodem, Power of Sire, Clock Tower) plus 15 catalogued Update 1.14 crossover unions pairing Castlevania weapons with evolved base-game weapons.'),
             ('Gifts', f'{counts["gifts_total"]} recipes', 'Alucard Shield requires Alucard Swords + 6 maxed passives + 6 evolutions + a chest; Universitas combines Vol Luminatio + Vol Umbra via chest.'),
         ],
-    )
+    ))
 
     groups = [
         'Whip', 'Coat of Arms', "Belnades' Spellbook", 'Arms & Shields',
@@ -467,7 +487,16 @@ def codes_page(data, table):
         for code, reward, note in quick_codes
     )
     lead_codes = (
-        f'<p><strong>{total_spells} verified Ode to Castlevania spells</strong> · Patch 1.17.127 · Updated 26 December 2026</p>'
+        quick_bar(
+            'Jump to filtered Castlevania character tiers',
+            [
+                ('/vampire-survivors/ode-to-castlevania-codes/?release=Update+1.14#all-characters', 'Filter 16 Patch 1.14 Secrets →', 'Includes spell-only Ruler Sword'),
+                ('/vampire-survivors/ode-to-castlevania-codes/?tier=Hidden+(20)#all-characters', 'Filter 20 Hidden Chars →', 'Unlocked after Black Disk'),
+                ('/vampire-survivors/ode-to-castlevania-map/', 'Castle Map & 6 Gates →', 'Relics, biomes & 4 coffins'),
+                ('/vampire-survivors/codes/', 'Base & 1.17 Spell Codes →', '248 non-Castlevania codes'),
+            ],
+        )
+        + f'<p><strong>{total_spells} verified Ode to Castlevania spells</strong> · Patch 1.17.127 · Updated 30 December 2026</p>'
         '<div class="table-wrap" role="region" aria-label="Most requested Ode to Castlevania spell codes" tabindex="0">'
         '<table><thead><tr><th scope="col">Spell Code</th><th scope="col">Unlocks</th><th scope="col">Notes</th><th scope="col">Copy</th></tr></thead>'
         f'<tbody>{quick_rows}</tbody></table></div>'

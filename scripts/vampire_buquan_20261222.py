@@ -3,6 +3,7 @@ from html import escape
 import json
 from pathlib import Path
 from game_sections import navigation
+from vampire_entities_20261230 import quick_bar
 
 ROOT = Path(__file__).resolve().parents[1]
 BUQUAN_DATA = ROOT / 'data' / 'vampire-survivors-buquan-data.json'
@@ -83,7 +84,16 @@ def location_shell(route, title, desc, h1, answer, hero_fig, parts, faq_items, o
 
 def baron_husker_page(table):
     route = '/vampire-survivors/baron-husker/'
-    hero = fig(
+    hero = quick_bar(
+        'Direct tool jumps for Baron Husker',
+        [
+            ('/vampire-survivors/codes/?q=lostinthemaize#all-spells', 'Copy lostinthemaize Spell →', 'Pre-filtered Baron Husker spell code'),
+            ('/vampire-survivors/powerups/?q=Magnet#all-powerups', 'Toggle Off Magnet →', 'Disable Magnet without full refund'),
+            ('/vampire-survivors/stages/?q=Coop#all-stages', 'Unlock The Coop →', '500 Floor Chickens stage rule'),
+            ('/vampire-survivors/biggus-discus/#checklist', 'All 12 Patch 1.17 Unlocks →', 'Biggus Discus achievements & Darkanas'),
+        ],
+    )
+    hero_img = fig(
         '/assets/vampire-survivors/frames/baron-husker-feed-corn.webp',
         'Exdash standing on the western grass of The Coop while Ebony Wings flies toward the circle of corn pickups',
         eager=True,
@@ -96,7 +106,7 @@ def baron_husker_page(table):
         (
             'prereqs',
             'Prerequisites and setup before starting',
-            '<p>Complete two unlocks and adjust your pickup range before entering the stage. A large Magnet radius pulls the corn directly into your character and blocks the secret. If your Magnet PowerUp is maxed, you can toggle it off individually on the <a href="/vampire-survivors/powerups/#toggle-tips">PowerUp Selection screen</a> without refunding your whole grid.</p>'
+            hero_img + '<p>Complete two unlocks and adjust your pickup range before entering the stage. A large Magnet radius pulls the corn directly into your character and blocks the secret. If your Magnet PowerUp is maxed, you can toggle it off individually on the <a href="/vampire-survivors/powerups/#toggle-tips">PowerUp Selection screen</a> without refunding your whole grid.</p>'
             + table(
                 ['Requirement', 'How to prepare', 'Why it matters'],
                 [
@@ -202,7 +212,17 @@ def biggus_discus_page(table, ext):
     zones = bdata['biggus_zones']
     ach_cats = sorted({a['category'] for a in achs})
 
-    hero = fig(
+    hero = quick_bar(
+        'Direct tool jumps for Update 1.17 Biggus Discus',
+        [
+            ('/vampire-survivors/codes/?pack=Base+Game&q=Biggus#all-spells', 'Copy 1.17 Spell Codes →', 'ihaveaverygreatfriend & all 9 spells'),
+            ('/vampire-survivors/arcanas/?patch=1.17#all-cards', 'Filter 3 New Darkanas →', 'VII, XIV & XV unlock routes'),
+            ('/vampire-survivors/relics/?patch=1.17#all-relics', 'Filter 4 New Relics →', 'Antipyretic, Chaos Jet & Green Eyes'),
+            ('/vampire-survivors/evolutions/?patch=1.17#chart', 'Filter 1.17 Evolutions →', 'Hammer-Dah & Carnagon Heart'),
+            ('/vampire-survivors/baron-husker/', 'Baron Husker Route →', 'Feed corn to the crows secret'),
+        ],
+    )
+    hero_img = fig(
         '/assets/vampire-survivors/frames/biggus-discus-unlocks-menu.webp',
         'Vampire Survivors Update 1.17.127 Unlocks EXTRA menu listing Biggus Discus objectives for Amberborne, Mart-Hello, Amimic, Antipyretic, MP Shout, Garneton, and Darkana XV',
         eager=True,
@@ -267,7 +287,7 @@ def biggus_discus_page(table, ext):
         (
             'checklist',
             f'All {len(achs)} Biggus Discus EXTRA achievements & spells',
-            f'<p>Update 1.17.127 (released 15 December 2026 as a free base-game patch) adds exactly {len(achs)} EXTRA achievements (60 Gamerscore on Xbox / trophies on PlayStation) plus three secret unlocks (Real Trio, Chaos Jet, and Baron Husker). Veterans who already collected 40+ lifetime Gilded Clovers can enter and quit any stage to pop the Biggus Discus stage unlock immediately.</p>'
+            hero_img + f'<p>Update 1.17.127 (released 15 December 2026 as a free base-game patch) adds exactly {len(achs)} EXTRA achievements (60 Gamerscore on Xbox / trophies on PlayStation) plus three secret unlocks (Real Trio, Chaos Jet, and Baron Husker). Veterans who already collected 40+ lifetime Gilded Clovers can enter and quit any stage to pop the Biggus Discus stage unlock immediately.</p>'
             + ach_toolbar
             + ach_table
         ),
