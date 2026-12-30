@@ -52,6 +52,7 @@ MOVE_SHAPES = MOVES_DATA['shapes']
 STATUS_COMBOS = MOVES_DATA['statuses']
 TOTAL_WIKI_MOVES = MOVES_DATA['total_wiki_entries']
 SIG_MOVE_VARIANTS = MOVES_DATA['signature_variants']
+SIG_DOWNGRADES = MOVES_DATA.get('signature_damage_downgrades_20261230', [])
 
 ENDGAME_DATA = json.loads((ROOT / 'data' / 'pokedive-endgame.json').read_text(encoding='utf-8'))
 RAIDS = ENDGAME_DATA['raids']
@@ -61,6 +62,10 @@ COLISEUM_LEAGUES = ENDGAME_DATA['coliseum_leagues']
 POKE_BALLS = ENDGAME_DATA['poke_balls']
 IV_FORGE = ENDGAME_DATA['iv_forge']
 PARTY_LIMITS = ENDGAME_DATA['party_limits']
+MEGA_DATA = ENDGAME_DATA['mega_evolutions']
+MEGA_RULES = MEGA_DATA['rules']
+MEGA_ROSTER = MEGA_DATA['megas']
+LEGENDARY_FORMS = MEGA_DATA['legendary_forms']
 PLATE_BY_ROUTE = {p['route']: p['plate'] for p in ARCEUS_PLATES}
 
 ICON = {
@@ -315,6 +320,7 @@ def build_hub():
     )
 
     updates_data = [
+        ('2026-12-30', '30 Dec 2026', f'Mega Evolutions ({len(MEGA_ROSTER)} Megas), {len(LEGENDARY_FORMS)} Legendary Form Changes, 3D Beta & Staircase Hordes synced', f'Added all {len(MEGA_ROSTER)} Mega Evolutions (Bond {MEGA_RULES["bond_level"]} / {MEGA_RULES["bond_floors"]} floors + Guardian clear, {MEGA_RULES["duration_sec"]}s, +{MEGA_RULES["damage_bonus_pct"]}% dmg, −{MEGA_RULES["damage_reduction_pct"]}% dmg taken), {len(LEGENDARY_FORMS)} Legendary Form Changes, {TOTAL_WIKI_MOVES} Wiki moves (+99 Mega/form variants), 3-wave Staircase Hordes and the Try 3D (beta) graphics toggle.', '/pokedive/raids-multiplayer/#mega-forms'),
         ('2026-12-30', '30 Dec 2026', 'Arceus, Garchomp & Deoxys deep guides + interactive 65/35 Build Calculator', 'Published dedicated single-entity guides for Arceus (9 Plates/Azure Flute), Garchomp (Gible F9→Garchomp F94+) and Deoxys (4 Formes), plus a URL-shareable 65/35 Build Calculator and 63 Apex route filter.', '/pokedive/best-pokemon/#calculator'),
         ('2026-12-25', '25 Dec 2026', 'Moves database, 4 ten-player raids, Coliseum & Mailbox codes synced', f'Added the filterable {len(MASTERY_CHAINS)}-chain Moves & Ultimates database, the {len(RAIDS)}-raid & Coliseum co-op guide, Premier Ball ×2 shiny rules, IV Forge floors and PWA save-transfer codes.', '/pokedive/raids-multiplayer/'),
         ('2026-12-23', '23 Dec 2026', 'Everstone, 22 client languages, HUD toggles & Apex guide added', f'Added Everstone and all {len(HELD_ITEMS)} Held Items to Haven, synced 22 client languages and mobile HUD hide toggles, and published the {len(APEX_LIST)}-Pokémon Apex & no-immunity type guide.', '/pokedive/best-pokemon/'),
@@ -327,7 +333,7 @@ def build_hub():
     updates = f'<section class="pd-section" id="updates"><div class="wrap"><h2>Latest updates</h2><ul class="pd-updates">{ups}</ul></div></section>'
 
     codes_table = table(
-        ['Code type in PokéDive', 'Where to enter it', 'Current status (25 Dec 2026)'],
+        ['Code type in PokéDive', 'Where to enter it', 'Current status (30 Dec 2026)'],
         [
             ['<strong>Gift code</strong> (official drops)', 'Town → <strong>Mailbox</strong> → <em>Got a code? Type it here</em> → <strong>Redeem</strong>', 'Redemption box is live (4–24 chars; rewards arrive in Mailbox), but <strong>no permanent public promo code</strong> is currently active.'],
             ['<strong>Retired Beta code</strong> (<code>REDDIT</code>)', 'Old closed-Beta sign-up gate', '<strong>Obsolete</strong> since 28 Oct 2026 — guest and account play are open to everyone.'],
@@ -365,7 +371,7 @@ def build_hub():
          + table(
              ['Name / query', 'What it actually is', 'Where to go'],
              [
-                 ['PokéDive · pokedive.com ("Poke Dive" / "Pokemon Dive game")', f'Real-time action dungeon crawler + haven builder (1–{PARTY_LIMITS["expedition_max"]}p co-op, {PARTY_LIMITS["raid_max"]}p raids)', 'Play directly at <code>pokedive.com/en/</code>; use these 8 guides for routes, moves, raids, haven, Apex roster and shinies.'],
+                 ['PokéDive · pokedive.com ("Poke Dive" / "Pokemon Dive game")', f'Real-time action dungeon crawler + haven builder (1–{PARTY_LIMITS["expedition_max"]}p co-op, {PARTY_LIMITS["raid_max"]}p raids)', 'Play directly at <code>pokedive.com/en/</code>; use these 11 guides for routes, moves, Mega Evolutions, raids, haven, Apex roster and shinies.'],
                  ['PokéDive Wiki · pokedive.com/en/wiki/', f'Official data-driven Pokédex ({POKEDEX_TOTAL} Pokémon), {TOTAL_WIKI_MOVES} move entries and no-immunity type chart', 'Use for exact per-species spawn floors; use our <a href="/pokedive/moves/">Moves filter</a> to compare all 72 mastery chains.'],
                  ['Main-series Pokémon Dive (HM08) / Dive Ball', 'Official Nintendo/Game Freak underwater field move (Gen 3+) and Poké Ball item', 'Separate from PokéDive — PokéDive has 4 haven HMs (Rock Smash, Flash, Defog, Surf) and no HM08 Dive.'],
                  ['<a href="/pokebonk/">PokeBonk</a>', '3D Pokémon horde-survival roguelike', 'Choose for 3D arena survival runs; separate accounts and progress.'],
@@ -379,6 +385,7 @@ def build_hub():
          '<ul>'
          '<li><strong>9 Routes, Plates &amp; Seals:</strong> Check <a href="/pokedive/routes/">all 9 biomes, guardians, Arceus Plates, Route Seals and Deep Items</a> before picking a route.</li>'
          f'<li><strong>Moves &amp; Ultimates:</strong> Filter all <a href="/pokedive/moves/">{len(MASTERY_CHAINS)} move mastery evolutions (+ and Mastered), {len(BASIC_MOVES)} basic attacks, 7 Primer/Finisher status combos and {len(ULTIMATES)} type ultimates</a>.</li>'
+         f'<li><strong>Mega Evolutions &amp; Legendary Form Changes:</strong> Reach <strong>Bond {MEGA_RULES["bond_level"]} ({MEGA_RULES["bond_floors"]} floors together)</strong> and beat any floor 25/50/75+ guardian to permanently unlock a species’ Mega Stone ({len(MEGA_ROSTER)} Megas: {MEGA_RULES["duration_sec"]}s, +{MEGA_RULES["damage_bonus_pct"]}% damage, −{MEGA_RULES["damage_reduction_pct"]}% damage taken, fills ultimate) or form item ({len(LEGENDARY_FORMS)} Legendaries). See <a href="/pokedive/raids-multiplayer/#mega-forms">full Mega &amp; Legendary form rules</a> and <a href="/pokedive/moves/#mega-moves">all {len(MEGA_ROSTER) + len(LEGENDARY_FORMS)} exclusive Mega/form moves</a>.</li>'
          f'<li><strong>Raids, Coliseum &amp; Co-op:</strong> Read <a href="/pokedive/raids-multiplayer/">Arceus, Deoxys, Articuno &amp; Three Regis 10-player raid guides, Coliseum 4 leagues and Haunted Mansion rules</a>.</li>'
          f'<li><strong>Haven, HMs &amp; Items:</strong> Check <a href="/pokedive/haven/">all 14 haven buildings Lv 1–4, 4 HMs, {len(HELD_ITEMS)} Held Items, Everstone, IV Forge and {len(POKE_BALLS)} Poké Balls</a>.</li>'
          f'<li><strong>Best Pokémon, Starters &amp; Types:</strong> Check <a href="/pokedive/best-pokemon/">all {len(APEX_LIST)} Apex Pokémon, {len(APEX_STARTERS)} Apex starter finals and the no-immunity type chart</a>.</li>'
@@ -426,6 +433,9 @@ def build_hub():
         ('How do you unlock the Arceus raid in PokéDive?',
          'Defeat the route guardians across all 9 biomes to collect all 9 Plates (Meadow through Zap Plate), craft the Azure Flute, and enter the Hall of Origin from your town Pillar with 1–10 players at fixed Lv 50.',
          '/pokedive/raids-multiplayer/#arceus', 'Arceus 9-Plate guide'),
+        ('How do Mega Evolutions and Legendary form changes work in PokéDive?',
+         f'Reach Bond {MEGA_RULES["bond_level"]} ({MEGA_RULES["bond_floors"]} floors together) with an eligible Pokémon or its pre-evolution and defeat a floor 25, 50 or 75+ route guardian with it to permanently unlock its Mega Stone ({len(MEGA_ROSTER)} Megas) or form item ({len(LEGENDARY_FORMS)} Legendaries). Once per route floor, triggering it lasts {MEGA_RULES["duration_sec"]} seconds, fills your ultimate and swaps in exclusive moves; Megas also gain +{MEGA_RULES["damage_bonus_pct"]}% damage and −{MEGA_RULES["damage_reduction_pct"]}% damage taken.',
+         '/pokedive/raids-multiplayer/#mega-forms', 'Mega & Legendary form guide'),
         ('How do moves evolve in PokéDive?',
          'Using an active special move repeatedly first upgrades it to a “+” version with an added effect, and mastering it transforms it into a stronger Mastered move (for example, Incinerate → Incinerate + → Fire Blast).',
          '/pokedive/moves/', 'All 72 mastery chains'),
@@ -506,6 +516,7 @@ def build_routes():
         ['Floor', 'What spawns', 'Practical rule'],
         [
             ['Every floor', 'Biome enemies, occasional lost Pokémon or Kecleon shop', 'Bring a type advantage against the route’s main types; routes never switch mid-run and PokéDive has no type immunities.'],
+            ['Staircase Horde', '3-wave ambush around the floor stairs', 'When a horde blocks the stairs, hold out through all 3 waves to unlock the exit and advance.'],
             ['Every 5 floors', 'Alpha mini-boss', 'Stairs stay locked until the alpha falls. Drops 1 Heart Scale (kept even if you faint later).'],
             ['Every 10 floors', 'Escape Rope after the alpha', 'Takes you back to town with all loot and rescued Pokémon. In co-op, using a rope extracts only you while teammates continue.'],
             ['Floor 25', 'Route Guardian (Legendary) + pre-room Escape Rope', 'Drops 3 Heart Scales, locks in rescued Pokémon, unlocks Floor 26 checkpoint, wakes that route’s Route Seal blessing and awards its Arceus Plate.'],
@@ -526,6 +537,8 @@ def build_routes():
          '<p>Legendaries are the route guardians. One of the Floor 25 pool guards that room; deeper milestones spawn the fixed Floor 50, 75 and 100 bosses. '
          'Your <strong>first victory over any guardian on a route awakens that route’s permanent Route Seal blessing</strong> — even if the legendary escapes without joining your haven.</p>'
          + table(['Route', 'Floor 25 (one of)', 'Floor 50', 'Floor 75', 'Floor 100'], guardian_rows, 'Legendary guardians by route')
+         + '<p class="notice"><strong>Mega Stones &amp; Legendary form items:</strong> Beating any floor 25, 50 or 75+ guardian with an eligible Pokémon at <strong>Bond '
+         + f'{MEGA_RULES["bond_level"]} ({MEGA_RULES["bond_floors"]} floors together)</strong> permanently awards its individual Mega Stone ({len(MEGA_ROSTER)} Megas) or form-change item ({len(LEGENDARY_FORMS)} Legendaries — Blue/Red Orb, Adamant Crystal, Lustrous Globe, Griseous Core, Rusted Sword/Shield). See <a href="/pokedive/raids-multiplayer/#mega-forms">all {len(MEGA_ROSTER) + len(LEGENDARY_FORMS)} forms and route rules</a>.</p>'
          + '<p class="notice"><strong>Recruiting legendaries &amp; special modes:</strong> Each escape raises your capture odds on the next clear; bring <strong>Razz Berry</strong> (+20% stay chance), <strong>Route Bait</strong> (pick Floor 25) or <strong>Abyss Bait</strong> (Floor 125+). '
          'Looking for the 10-floor <strong>Haunted Mansion</strong> (Spiritomb speedrun, no shop, no Escape Rope) or <strong>The Coliseum</strong>? See the <a href="/pokedive/raids-multiplayer/">Raids, Coliseum &amp; Haunted Mansion guide</a>.</p>'),
 
@@ -1057,6 +1070,27 @@ def build_moves():
         for s in MOVE_SHAPES
     ]
 
+    mega_move_rows = []
+    for e in MEGA_ROSTER:
+        t_txt = f'{"/".join(e["base_types"])} → <strong>{"/".join(e["form_types"])}</strong>' if e['type_changed'] else '/'.join(e['base_types'])
+        mega_move_rows.append([
+            f'<strong>{escape(e["form"])}</strong> (#{escape(e["dex"])})',
+            'Mega Stone',
+            t_txt,
+            f'<strong>{escape(e["sig_move"])}</strong>',
+            f'<strong>{escape(e["ult_move"])}</strong>',
+        ])
+    for e in LEGENDARY_FORMS:
+        t_txt = f'{"/".join(e["base_types"])} → <strong>{"/".join(e["form_types"])}</strong>' if e['type_changed'] else '/'.join(e['base_types'])
+        mega_move_rows.append([
+            f'<strong>{escape(e["form"])}</strong> (#{escape(e["dex"])})',
+            escape(e['item']),
+            t_txt,
+            f'<strong>{escape(e["sig_move"])}</strong>',
+            f'<strong>{escape(e["ult_move"])}</strong>',
+        ])
+    type_changers = [e['form'] for e in (MEGA_ROSTER + LEGENDARY_FORMS) if e['type_changed']]
+
     sections = [
         ('basic-attacks', f'All {len(BASIC_MOVES)} type basic attacks (auto-fire)',
          f'<p>Every Pokémon automatically fires its type’s basic attack at the nearest enemy with zero cooldown. Basic attacks do not upgrade with use, but many apply a free <strong>Primer status</strong> that powers up your special Finishers. Remember that all attacks use the <a href="/pokedive/haven/#stats">65%/35% Attack/Sp. Atk blend</a>:</p>'
@@ -1066,16 +1100,23 @@ def build_moves():
          f'<p>Your ultimate charges as you deal damage and clears enemies around you on cast. Across all {len(ULTIMATES)} types, <strong>{sum(1 for u in ULTIMATES if u["status"] != "None")} ultimates inflict a status effect</strong> while the remaining {sum(1 for u in ULTIMATES if u["status"] == "None")} deliver pure raw burst:</p>'
          + table(['Type', 'Ultimate name', 'Status inflicted'], ult_rows, 'All 18 type ultimates in PokéDive')),
 
+        ('mega-moves', f'All {len(MEGA_ROSTER) + len(LEGENDARY_FORMS)} Mega & Legendary Form exclusive moves',
+         f'<p><strong>Activating a Mega Evolution ({len(MEGA_ROSTER)} Megas) or Legendary Form Change ({len(LEGENDARY_FORMS)} Legendaries) on a route immediately fills your ultimate gauge and swaps in a dedicated signature special and form ultimate for {MEGA_RULES["duration_sec"]} seconds</strong> (once per floor; ends if fainted). '
+         f'Six forms also gain a new type combination while transformed: <strong>{escape(", ".join(type_changers))}</strong>. Check <a href="/pokedive/raids-multiplayer/#mega-forms">Bond {MEGA_RULES["bond_level"]} ({MEGA_RULES["bond_floors"]} floors) unlock rules and damage modifiers →</a></p>'
+         + table(['Transformed form', 'Unlock item', 'Type (change in bold)', 'Exclusive special', 'Form ultimate'], mega_move_rows, 'All 33 Mega Evolution and Legendary Form exclusive moves and ultimates in PokéDive')
+         + f'<p class="notice"><strong>30 Dec 2026 balance note:</strong> In the same client and Wiki update that added these {len(MEGA_ROSTER) + len(LEGENDARY_FORMS)} form kits (+99 3-tier Wiki move entries), {len(SIG_DOWNGRADES)} existing signature moves stepped down from <em>Very high</em> to <em>High</em> damage on the official Wiki: {escape(", ".join(SIG_DOWNGRADES))}.</p>'),
+
         ('status-combos', f'Primer & Finisher status combos + {len(MOVE_SHAPES)} shapes',
          '<p>PokéDive rewards pairing a <strong>Primer move</strong> (marked with a solid dot in-game) that inflicts a status with a <strong>Finisher move</strong> (marked with a diamond) that consumes that status for heavy bonus damage (displayed as <em>Finisher!</em>). If a Finisher hits an enemy without its required status, it deals normal damage only:</p>'
          + table(['Status effect (7 total)', 'How to trigger & capitalize on it'], status_rows, 'All 7 status effects and combo synergies')
-         + f'<p><strong>Official Wiki scale &amp; Exclusive moves:</strong> The full {ext(WIKI_MOVES_URL, "PokéDive Wiki Attacks index")} lists <strong>{TOTAL_WIKI_MOVES} entries</strong> — including <strong>{SIG_MOVE_VARIANTS} family-exclusive signature move variants</strong> that grant eligible Pokémon an extra dedicated button on their move bar. Across all entries, attacks fall into these shapes:</p>'
+         + f'<p><strong>Official Wiki scale &amp; Exclusive moves:</strong> The full {ext(WIKI_MOVES_URL, "PokéDive Wiki Attacks index")} lists <strong>{TOTAL_WIKI_MOVES} entries</strong> — including <strong>{SIG_MOVE_VARIANTS} family-exclusive and Mega/form signature move variants</strong> that grant eligible Pokémon an extra dedicated button on their move bar. Across all entries, attacks fall into these shapes:</p>'
          + table(['Attack shape', 'Wiki entries', 'Targeting behavior'], shape_rows, 'Attack shapes across PokéDive')),
 
         ('faq', 'Quick questions on moves & mastery',
          '<details><summary>How do moves evolve in PokéDive?</summary><p>Every expedition you cast your two special moves repeatedly to level them up: first they unlock a “+” upgrade (such as a second blast, double cast or landing shockwave), and once mastered they evolve into a stronger Mastered move (for example, Flamethrower → Flamethrower + → Blast Burn).</p></details>'
          '<details><summary>What do Primer and Finisher move roles mean?</summary><p>Primer moves (solid-dot icon in-game) apply a status effect (Burned, Soaked, Paralyzed, Poisoned, Frozen, Exposed or Confused), while Finisher moves (diamond icon) consume that status for bonus burst damage or healing. Apply the Primer first, then cast your Finisher.</p></details>'
-         '<details><summary>Do physical and special moves scale differently?</summary><p>No. PokéDive has no physical/special move split — every basic attack, special, exclusive move and ultimate scales off 65% of your Pokémon’s higher attack stat plus 35% of the lower one.</p></details>'),
+         '<details><summary>Do physical and special moves scale differently?</summary><p>No. PokéDive has no physical/special move split — every basic attack, special, exclusive move and ultimate scales off 65% of your Pokémon’s higher attack stat plus 35% of the lower one.</p></details>'
+         f'<details><summary>Do Mega Evolutions and Legendary form changes add new moves?</summary><p>Yes. All {len(MEGA_ROSTER)} Mega Evolutions and {len(LEGENDARY_FORMS)} Legendary Form Changes replace your active kit for {MEGA_RULES["duration_sec"]} seconds with a unique form special move and form ultimate — and pressing the transform button immediately fills your ultimate bar.</p></details>'),
     ]
 
     toc = '<nav class="toc" aria-label="On this page"><strong>On this page</strong>' + ''.join(
@@ -1083,6 +1124,7 @@ def build_moves():
             ('mastery-chains', f'All {len(MASTERY_CHAINS)} Mastery Chains'),
             ('basic-attacks', f'{len(BASIC_MOVES)} Basic Attacks'),
             ('ultimates', f'{len(ULTIMATES)} Type Ultimates'),
+            ('mega-moves', f'{len(MEGA_ROSTER) + len(LEGENDARY_FORMS)} Mega & Form Moves'),
             ('status-combos', '7 Status Combos & Shapes'),
             ('faq', 'Quick Questions'),
         ]
@@ -1185,6 +1227,34 @@ def build_raids_multiplayer():
         'The Coliseum 4 leagues scaling and rewards'
     )
 
+    mega_compare_table = table(
+        ['Feature', f'Mega Evolutions ({len(MEGA_ROSTER)} Pokémon)', f'Legendary Form Changes ({len(LEGENDARY_FORMS)} Legendaries)'],
+        [
+            ['<strong>Unlock requirement</strong>', f'Reach <strong>Bond {MEGA_RULES["bond_level"]} ({MEGA_RULES["bond_floors"]} floors together)</strong> with the Pokémon (or its pre-evolution) and defeat any floor 25, 50 or 75+ route guardian.', f'Same unlock rule: <strong>Bond {MEGA_RULES["bond_level"]} ({MEGA_RULES["bond_floors"]} floors together)</strong> + beat a floor 25, 50 or 75+ guardian to permanently earn its signature item.'],
+            ['<strong>Ownership</strong>', 'Permanent Mega Stone bound strictly to that individual Pokémon.', 'Permanent form item bound strictly to that individual Legendary.'],
+            ['<strong>Where usable</strong>', '<strong>Routes only</strong> (cannot be triggered in Raids or The Coliseum).', '<strong>Routes only</strong> (cannot be triggered in Raids or The Coliseum).'],
+            ['<strong>Duration &amp; cadence</strong>', f'<strong>{MEGA_RULES["duration_sec"]} seconds</strong> · once per floor (ends immediately if fainted).', f'<strong>{MEGA_RULES["duration_sec"]} seconds</strong> · once per floor (ends immediately if fainted).'],
+            ['<strong>Combat modifiers</strong>', f'<strong>+{MEGA_RULES["damage_bonus_pct"]}% damage</strong>, <strong>−{MEGA_RULES["damage_reduction_pct"]}% damage taken</strong>, fills ultimate gauge immediately, swaps in exclusive Mega moves.', '<strong>No extra damage or damage-reduction boost</strong>; fills ultimate gauge immediately, swaps in exclusive form moves and changes types on Groudon, Zacian and Zamazenta.'],
+        ],
+        'Mega Evolutions versus Legendary Form Changes rules in PokéDive'
+    )
+
+    leg_form_table = table(
+        [f'Legendary Form ({len(LEGENDARY_FORMS)} total)', 'Required item', 'Type change', 'Form special & ultimate'],
+        [
+            [
+                f'<strong>{escape(e["form"])}</strong>',
+                f'<strong>{escape(e["item"])}</strong>',
+                f'{"/".join(e["base_types"])} → <strong>{"/".join(e["form_types"])}</strong>' if e['type_changed'] else f'Stays {"/".join(e["base_types"])}',
+                f'{escape(e["sig_move"])} · {escape(e["ult_move"])}',
+            ]
+            for e in LEGENDARY_FORMS
+        ],
+        'All 7 Legendary Form Changes and items in PokéDive'
+    )
+
+    mega_names_list = ', '.join(e['form'].replace('Mega ', '') for e in MEGA_ROSTER)
+
     sections = [
         ('arceus', f'Arceus Raid: all {len(ARCEUS_PLATES)} Plates, Azure Flute & Bottle Caps',
          f'<p><strong>Arceus is a 1–{PARTY_LIMITS["raid_max"]} player Lv 50 raid in the Hall of Origin (10-minute timer, no bag items, no Escape Rope).</strong> '
@@ -1216,6 +1286,15 @@ def build_raids_multiplayer():
          + coliseum_table
          + '<p class="notice"><strong>Master League warning:</strong> Master League enforces <strong>One Life</strong> (fainted players cannot be revived mid-match, though you keep rewards from cleared acts) plus a <strong>Double Boss in Act III</strong>. It is also the fastest recurring source of <strong>Bottle Caps</strong> (2 per Champion win + 1 per Endless act).</p>'),
 
+        ('mega-forms', f'Mega Evolutions ({len(MEGA_ROSTER)}) & Legendary Form Changes ({len(LEGENDARY_FORMS)})',
+         f'<p><strong>Mega Evolutions and Legendary Form Changes are route-only power spikes unlocked per Pokémon once you hit Bond {MEGA_RULES["bond_level"]} ({MEGA_RULES["bond_floors"]} floors together) and clear any floor 25, 50 or 75+ guardian.</strong> '
+         'Check any Pokémon’s <strong>History</strong> tab in your haven to track remaining floors (Spinda’s Café <em>Bond Feast</em> doubles Bond progress per run):</p>'
+         + mega_compare_table
+         + f'<p><strong>All {len(MEGA_ROSTER)} eligible Mega lines:</strong> {escape(mega_names_list)} (pre-evolutions count toward Bond and stone unlocks; Charizard X shifts to Fire/Dragon, Altaria to Dragon/Fairy, and Lopunny to Normal/Fighting). '
+         'See <a href="/pokedive/moves/#mega-moves">all 33 exclusive Mega and Legendary Form moves &amp; ultimates →</a></p>'
+         + leg_form_table
+         + '<p class="notice"><strong>Raid &amp; Coliseum boundary:</strong> Mega buttons and Legendary form buttons only appear on standard route expeditions — plan 10-player Raid and Coliseum squads around base types, held items, Dojo training and <a href="/pokedive/moves/">72 standard mastery chains</a>.</p>'),
+
         ('coop', f'Co-op multiplayer (1–{PARTY_LIMITS["expedition_max"]} players), Weekly Challenge & Haunted Mansion',
          f'<p>Standard route expeditions now support <strong>1 to {PARTY_LIMITS["expedition_max"]} players</strong> (expanded from the original 4-player cap), while raids allow up to <strong>{PARTY_LIMITS["raid_max"]}</strong>:</p>'
          '<ul>'
@@ -1231,7 +1310,8 @@ def build_raids_multiplayer():
         ('faq', 'Quick questions on raids, Coliseum & co-op',
          '<details><summary>How many players can play PokéDive together?</summary><p>Standard route expeditions support 1 to 5 players via friend invites or 6-character party codes, and endgame raids (Arceus, Deoxys, Articuno and Three Regis) support 1 to 10 players at fixed Lv 50.</p></details>'
          '<details><summary>How do you get Bottle Caps in PokéDive?</summary><p>Earn Bottle Caps by defeating the Champion in Gold League (1 Cap) or Master League (2 Caps, plus 1 Cap per Endless act) inside The Coliseum, or through Raid rewards. Each Bottle Cap raises one chosen IV of your Arceus straight to 31.</p></details>'
-         '<details><summary>Can you use an Escape Rope inside raids or the Haunted Mansion?</summary><p>No. All four 10-player raids disallow bag items and Escape Ropes, and the Haunted Mansion event also disables shops, camps and Escape Ropes until Spiritomb falls.</p></details>'),
+         '<details><summary>Can you use an Escape Rope inside raids or the Haunted Mansion?</summary><p>No. All four 10-player raids disallow bag items and Escape Ropes, and the Haunted Mansion event also disables shops, camps and Escape Ropes until Spiritomb falls.</p></details>'
+         '<details><summary>Can you use Mega Evolution inside PokéDive raids or The Coliseum?</summary><p>No. Both Mega Evolutions (26 Pokémon) and Legendary Form Changes (7 Legendaries) work on standard routes only — once per floor for 35 seconds after unlocking that individual Pokémon’s Mega Stone or form item at Bond 5 (100 floors) plus a floor 25/50/75+ guardian clear.</p></details>'),
     ]
 
     toc = '<nav class="toc" aria-label="On this page"><strong>On this page</strong>' + ''.join(
@@ -1315,6 +1395,7 @@ def build_mobile():
          '<ul>'
          '<li><strong>Cramped phone screen:</strong> Open in-game HUD settings to adjust HUD size and toggle <strong>Hide minimap</strong> (floor objectives stay visible), <strong>Hide player card</strong> or <strong>Hide quick messages</strong> to free up dungeon space.</li>'
          '<li><strong>Phone overheating or fast battery drain:</strong> Cap frame rate to <strong>Up to 60 FPS</strong> in Graphics settings instead of uncapped screen refresh — it runs smoothly while keeping mobile devices cooler.</li>'
+         '<li><strong>3D (beta) mode toggle:</strong> Graphics settings include an optional <strong>Try 3D (beta)</strong> switch covering the title screen, haven town, routes, and Arceus, Articuno and Regi raids (other modes stay 2D, and unsupported mobile GPUs fall back to 2D automatically). Turn it off on older phones if frame pacing dips.</li>'
          '<li><strong>High ping or rubber-banding:</strong> Switch to the closest server region (NA, SA or Asia) in settings and stay on stable Wi-Fi or 5G.</li>'
          '<li><strong>Awkward town building placement:</strong> Rotate strictly to landscape and keep browser text scaling at 100% so touch targets align cleanly.</li>'
          f'<li><strong>Persistent crashes or login loops:</strong> Note your device model, browser version and timestamp, then report it on the {ext(DISCORD_URL, "official PokéDive Discord")} instead of clearing guest data.</li>'
