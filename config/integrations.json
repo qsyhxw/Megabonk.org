@@ -1739,7 +1739,14 @@
         "pokedive/garchomp/index.html",
         "pokedive/deoxys/index.html",
         "vampire-survivors/sammy/index.html",
-        "vampire-survivors/queen-sigma/index.html"
+        "vampire-survivors/queen-sigma/index.html",
+        "spires-of-azeroth/talent-calculator/index.html",
+        "spires-of-azeroth/races/index.html",
+        "spires-of-azeroth/bosses/ragnaros/index.html",
+        "spires-of-azeroth/bosses/nefarian/index.html",
+        "spires-of-azeroth/bosses/cthun/index.html",
+        "spires-of-azeroth/bosses/kelthuzad/index.html",
+        "spires-of-azeroth/updates/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -2723,7 +2730,14 @@
         "pokedive/garchomp/index.html",
         "pokedive/deoxys/index.html",
         "vampire-survivors/sammy/index.html",
-        "vampire-survivors/queen-sigma/index.html"
+        "vampire-survivors/queen-sigma/index.html",
+        "spires-of-azeroth/talent-calculator/index.html",
+        "spires-of-azeroth/races/index.html",
+        "spires-of-azeroth/bosses/ragnaros/index.html",
+        "spires-of-azeroth/bosses/nefarian/index.html",
+        "spires-of-azeroth/bosses/cthun/index.html",
+        "spires-of-azeroth/bosses/kelthuzad/index.html",
+        "spires-of-azeroth/updates/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -3709,7 +3723,14 @@
         "pokedive/garchomp/index.html",
         "pokedive/deoxys/index.html",
         "vampire-survivors/sammy/index.html",
-        "vampire-survivors/queen-sigma/index.html"
+        "vampire-survivors/queen-sigma/index.html",
+        "spires-of-azeroth/talent-calculator/index.html",
+        "spires-of-azeroth/races/index.html",
+        "spires-of-azeroth/bosses/ragnaros/index.html",
+        "spires-of-azeroth/bosses/nefarian/index.html",
+        "spires-of-azeroth/bosses/cthun/index.html",
+        "spires-of-azeroth/bosses/kelthuzad/index.html",
+        "spires-of-azeroth/updates/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -10816,7 +10837,7 @@
       "id": "spires-db",
       "kind": "local-script",
       "enabled": true,
-      "authorization": "2026-12-25 Spires of Azeroth /buquan: local zero-dependency filter, sort and anchor-unlock script for Spires database and tier pages.",
+      "authorization": "2026-12-25 Spires of Azeroth /buquan: local zero-dependency filter, sort, URL share and anchor-unlock script for Spires database and tier pages.",
       "include": [
         "spires-of-azeroth/bosses-zones/index.html",
         "spires-of-azeroth/cards/index.html",
@@ -10830,6 +10851,29 @@
           "tag": "script",
           "attrs": {
             "src": "/assets/spires-of-azeroth/db.js"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "location": "head",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "spires-planner",
+      "kind": "functional",
+      "enabled": true,
+      "authorization": "2026-12-30 Spires of Azeroth /buquan benchmark: zero-storage URL-shareable 51-point talent calculator and Hardened Foes planner.",
+      "include": [
+        "spires-of-azeroth/talent-calculator/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "tag": "script",
+          "attrs": {
+            "src": "/assets/spires-of-azeroth/planner.js"
           },
           "boolean_attrs": [
             "defer"

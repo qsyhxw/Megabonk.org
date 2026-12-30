@@ -8,13 +8,14 @@ import re
 from html import escape
 from pathlib import Path
 from live_versions import value as live_value, when as live_when
+from spires_expansion import BEST_RACE_BY_CLASS, RACE_CATALOG, expansion_pages, next_action_bar
 
 ROOT = Path(__file__).resolve().parents[1]
 P = '/spires-of-azeroth/'
 GAME = 'https://thewowdb.com/spiresofazeroth/'
 RELEASE = 'https://github.com/Chrisl252/spiresofazeroth/releases/latest'
 REPO = 'https://github.com/Chrisl252/spiresofazeroth'
-UPDATED = '25 December 2026'
+UPDATED = '30 December 2026'
 BUILD = '20261126a'
 
 
@@ -337,8 +338,9 @@ CLASS_BUILDS = {
 }
 
 
-def _page_head(tag, h1, answer_html, fmt_meta=None, extra_before_h2=''):
+def _page_head(tag, h1, answer_html, fmt_meta=None, extra_before_h2='', next_items=None):
     meta_line = fmt_meta or f'Megabonk.org · Updated {UPDATED} · Browser build {BUILD}'
+    bar = next_action_bar(next_items) if next_items else ''
     extra = f'<section class="saz-first-answer" aria-label="Quick answer">{extra_before_h2}</section>' if extra_before_h2 else ''
     return (
         f'<header class="article-head" id="guide">'
@@ -346,6 +348,7 @@ def _page_head(tag, h1, answer_html, fmt_meta=None, extra_before_h2=''):
         f'<h1>{escape(h1)}</h1>'
         f'<p class="meta">{escape(meta_line)}</p>'
         f'<div class="answer">{answer_html}</div>'
+        f'{bar}'
         f'</header>{extra}'
     )
 
@@ -378,8 +381,10 @@ def _filter_bar(search_id, selects, sort_opts=None, unit_label='entries'):
         f'<div class="saz-db-controls">{"".join(fields)}</div>'
         f'<div class="saz-db-bar">'
         f'<span data-filter-count aria-live="polite">Showing all {escape(unit_label)}</span>'
+        f'<div class="saz-db-bar-actions">'
+        f'<button type="button" class="saz-reset-btn" data-filter-share>Copy filter link</button>'
         f'<button type="button" class="saz-reset-btn" data-filter-reset>Reset filters</button>'
-        f'</div>'
+        f'</div></div>'
     )
 
 
@@ -418,6 +423,13 @@ def build_beginners_guide(data):
         'Spires of Azeroth Beginner’s Guide & How to Play',
         '<p>Start with <strong>Mage</strong> or <strong>Warrior</strong>, spend your full red Energy orb each turn while answering enemy intents, keep your deck focused on one spec by Act 2, and unlock Level 2–4 class cards as you climb all 6 acts.</p>',
         extra_before_h2=first_ol,
+        next_items=[
+            ('51-Pt Talent Calculator', f'{P}talent-calculator/'),
+            ('Best Races & Racials', f'{P}races/'),
+            ('Class Tier List', f'{P}tier-list/'),
+            ('All 9 Class Builds', f'{P}builds/'),
+            ('4 Raid Boss Guides', f'{P}bosses-zones/'),
+        ],
     )
     toc = _toc([
         ('first-run', 'Core Run Loop'),
@@ -500,6 +512,13 @@ def build_tier_list(data):
         'Spires of Azeroth Class Tier List (All 9 Classes Ranked)',
         '<p><strong>Mage</strong> and <strong>Warrior</strong> lead S-Tier in build 20261126a thanks to top base HP (82 / 80), generous Novice scaling and clean defensive tools into Act 6 Raid Bosses. Click any class chip below for its full breakdown and best build.</p>',
         extra_before_h2=tier_grid,
+        next_items=[
+            ('51-Pt Talent Calculator', f'{P}talent-calculator/'),
+            ('All 9 Class Builds', f'{P}builds/'),
+            ('10 Races Tier List', f'{P}races/'),
+            ('4 Raid Boss Guides', f'{P}bosses/ragnaros/'),
+            ('Beginner’s Guide', f'{P}beginners-guide/'),
+        ],
     )
 
     goal_table = '''<div class="table-wrap" tabindex="0" role="region" aria-label="Best class by player goal"><table><thead><tr><th>Your Goal</th><th>Best Picks</th><th>Why They Win</th><th>Trade-off</th></tr></thead><tbody>
@@ -570,7 +589,11 @@ def build_builds_hub(data):
         f'<div class="loadout-meta"><span class="loadout-pill">S-Tier</span><span class="loadout-pill">80 Base HP</span>'
         f'<span class="loadout-pill">Protection 31 / Arms 20</span><span class="loadout-pill">T1: Battlegear of Might</span></div></div></div>'
         f'<p class="loadout-why">{escape(w_cfg["summary"])}</p>'
-        f'<div class="loadout-cards">{"".join(feat_chips)}</div></div>'
+        f'<div class="loadout-cards">{"".join(feat_chips)}</div>'
+        f'<div class="loadout-cta-row">'
+        f'<a class="loadout-cta" href="{P}talent-calculator/?preset=warrior">Open 51-Pt Warrior Preset in Calculator →</a>'
+        f'<span class="loadout-cta-note">Switch between all 9 class 51/51 presets and copy shareable build URLs.</span>'
+        f'</div></div>'
     )
 
     head = _page_head(
@@ -578,6 +601,13 @@ def build_builds_hub(data):
         'Best Spires of Azeroth Builds for All 9 Classes',
         '<p>Pick your class below for a complete, ready-to-draft deck list, 51-point talent path, Tier 1 set priorities, act-by-act gameplan and replacement cards—all verified against browser build 20261126a.</p>',
         extra_before_h2=loadout_box,
+        next_items=[
+            ('51-Pt Talent Calculator', f'{P}talent-calculator/'),
+            ('Class Tier List', f'{P}tier-list/'),
+            ('Best Races per Class', f'{P}races/#best-by-class'),
+            ('429 Cards Database', f'{P}cards/'),
+            ('Act 6 Raid Bosses', f'{P}bosses/ragnaros/'),
+        ],
     )
 
     class_cards = []
@@ -666,6 +696,8 @@ def build_class_page(data, cid):
             f'<p>{escape(c["text"])}{upg_note}</p></div>'
         )
 
+    best_race_id, best_race_note = BEST_RACE_BY_CLASS[cid]
+    best_race_obj = next(r for r in RACE_CATALOG if r['race'] == best_race_id)
     loadout_box = (
         f'<div class="loadout">'
         f'<div class="loadout-head">{icon_img(cl["icon"], "saz-icon saz-icon--lg", 44, "")}'
@@ -674,17 +706,29 @@ def build_class_page(data, cid):
         f'<span class="loadout-pill">{cfg["tier"]}-Tier</span>'
         f'<span class="loadout-pill">{cl["startingHp"]} Base HP (+{nv.get("hp",0)} Novice)</span>'
         f'<span class="loadout-pill">{escape(cfg["primary_tree"])} / {escape(cfg["secondary_tree"])}</span>'
+        f'<span class="loadout-pill">Best Race: {escape(best_race_obj["raceName"])}</span>'
         f'<span class="loadout-pill">T1: {escape(t1.get("name",""))}</span>'
         f'</div></div></div>'
         f'<p class="loadout-why">{escape(cfg["summary"])}</p>'
-        f'<div class="loadout-cards">{"".join(loadout_chips)}</div></div>'
+        f'<div class="loadout-cards">{"".join(loadout_chips)}</div>'
+        f'<div class="loadout-cta-row">'
+        f'<a class="loadout-cta" href="{P}talent-calculator/?preset={cid}">Edit this 51-Pt {escape(cl["name"])} Build in Calculator →</a>'
+        f'<span class="loadout-cta-note">Pre-loaded 51/51 split + {escape(best_race_obj["raceName"])} racial · zero-storage shareable URL.</span>'
+        f'</div></div>'
     )
 
     head = _page_head(
         f'{cl["name"].upper()} BUILD · PATCH {BUILD}',
         f'Best {cl["name"]} Build in Spires of Azeroth',
-        f'<p>Play <strong>{escape(cfg["archetype_title"])}</strong> with <strong>{escape(cfg["primary_tree"])}</strong> primary and <strong>{escape(cfg["secondary_tree"])}</strong> secondary talents. Pair your core cards below with <strong>{escape(t1.get("name",""))}</strong> and <strong>{escape(wep.get("name",""))}</strong> for consistent Act 6 clears.</p>',
+        f'<p>Play <strong>{escape(cfg["archetype_title"])}</strong> with <strong>{escape(cfg["primary_tree"])}</strong> primary and <strong>{escape(cfg["secondary_tree"])}</strong> secondary talents. Pair your core cards below with <strong>{escape(best_race_obj["raceName"])}</strong>, <strong>{escape(t1.get("name",""))}</strong> and <strong>{escape(wep.get("name",""))}</strong> for consistent Act 6 clears.</p>',
         extra_before_h2=loadout_box,
+        next_items=[
+            (f'Customize 51-Pt {cl["name"]} Tree', f'{P}talent-calculator/?preset={cid}'),
+            (f'All {cl["cardCount"]} {cl["name"]} Cards', f'{P}cards/?class={cid}'),
+            (f'{cl["name"]} Talents & Unlocks', f'{P}talents-unlocks/?class={cid}'),
+            ('Best Race Pairings', f'{P}races/#best-by-class'),
+            ('Act 6 Raid Boss Counters', f'{P}bosses/ragnaros/'),
+        ],
     )
 
     # Starter deck counts
@@ -771,10 +815,11 @@ def build_class_page(data, cid):
 </section>
 
 <section id="stage-plan"><h2>Act-by-Act &amp; Raid Boss Gameplan</h2>
+<p><strong>Recommended Race ({escape(best_race_obj["raceName"])}):</strong> {escape(best_race_note)} See all 10 racial cards on our <a href="{P}races/">Races &amp; Racials Guide</a>.</p>
 <ol>
 <li><strong>Acts 1–2 (Early Climb):</strong> {escape(cfg["early_plan"])}</li>
 <li><strong>Acts 3–4 (Mid-Run Scaling):</strong> {escape(cfg["mid_plan"])}</li>
-<li><strong>Acts 5–6 &amp; Raid Bosses:</strong> {escape(cfg["late_plan"])}</li>
+<li><strong>Acts 5–6 &amp; Raid Bosses:</strong> {escape(cfg["late_plan"])} Study phase triggers and interrupts for <a href="{P}bosses/ragnaros/">Ragnaros</a>, <a href="{P}bosses/nefarian/">Nefarian</a>, <a href="{P}bosses/cthun/">C’Thun</a> and <a href="{P}bosses/kelthuzad/">Kel’Thuzad</a>.</li>
 </ol>
 {fig_img('/assets/spires-of-azeroth/game', 1280, 764, f'Spires of Azeroth combat interface showing hand cards, Energy orb and enemy intent during a {cl["name"]} run')}
 </section>
@@ -851,6 +896,13 @@ def build_cards_db(data):
         f'CARDS DATABASE · {len(cards)} CARDS',
         'Spires of Azeroth Cards & Keywords Database',
         f'<p>Search and filter all <strong>{len(cards)} cards</strong> (388 class cards, 27 neutral cards, 10 racial starter cards and 4 status cards) plus all <strong>{len(kws)} combat keywords</strong> extracted directly from browser build {BUILD}.</p>',
+        next_items=[
+            ('51-Pt Talent Calculator', f'{P}talent-calculator/'),
+            ('All 9 Class Builds', f'{P}builds/'),
+            ('10 Races & Racials', f'{P}races/'),
+            ('Relics, Gear & Potions', f'{P}relics-gear/'),
+            ('Talents & Unlocks', f'{P}talents-unlocks/'),
+        ],
     )
     body = f'''{head}<div class="saz-wide">
 <section id="cards-table" data-saz-filter data-entity-param="card" data-unit-label="cards">
@@ -923,6 +975,13 @@ def build_relics_gear_db(data):
         f'RELICS, GEAR & POTIONS · PATCH {BUILD}',
         'Spires of Azeroth Relics, Tier 1 Gear Sets & Potions',
         f'<p>Browse all <strong>{len(relics)} jewellery relics</strong>, all <strong>{len(classes)} class Tier 1 armor sets &amp; iconic weapons</strong>, and all <strong>{len(pots)} belt potions</strong> from build {BUILD}. Every victory drops your next Tier 1 piece in fixed order: weapon, chest, legs, head, shoulders, hands, feet, waist, wrists.</p>',
+        next_items=[
+            ('51-Pt Talent Calculator', f'{P}talent-calculator/'),
+            ('All 9 Class Builds', f'{P}builds/'),
+            ('429 Cards Database', f'{P}cards/'),
+            ('4 Raid Boss Counters', f'{P}bosses/ragnaros/'),
+            ('Jump to 43 Potions', '#potions'),
+        ],
     )
     body = f'''{head}<div class="saz-wide">
 <section id="relics" data-saz-filter data-entity-param="relic" data-unit-label="relics">
@@ -999,6 +1058,13 @@ def build_talents_unlocks(data):
         f'TALENTS & UNLOCKS · {total_tals} TALENTS',
         'Spires of Azeroth Talent Trees & Class Card Unlocks',
         f'<p>Every class has 3 Classic talent trees (36 nodes, <strong>51-point cap</strong>, 5 points per row). Earn <strong>1 point per 5 floors</strong>, +1 per act and +5 for a victory, plus <strong>{total_unlocks} unlockable class cards</strong> at Level 2 ({thresholds[0]} XP), Level 3 ({thresholds[1]} XP) and Level 4 ({thresholds[2]} XP).</p>',
+        next_items=[
+            ('Open Interactive 51-Pt Calculator →', f'{P}talent-calculator/'),
+            ('All 9 Class Builds', f'{P}builds/'),
+            ('10 Races & Racials', f'{P}races/'),
+            ('429 Cards Database', f'{P}cards/'),
+            ('Updates & Codes Status', f'{P}updates/'),
+        ],
     )
     body = f'''{head}<div class="saz-wide">
 <section id="talent-rules">
@@ -1052,12 +1118,14 @@ def build_bosses_zones(data):
                 f'<tr><td><strong>{escape(m["name"])}</strong></td><td>{escape(m.get("intent","").title())}</td>'
                 f'<td>{escape(flag + cd)}</td><td>{escape(format_effect_summary(m.get("effects")))}</td></tr>'
             )
+        phase_summary = ' · '.join(f'{ph["name"]} (≤{ph["hpBelowPct"]}%)' for ph in b.get('phases', []))
         boss_blocks.append(
             f'<div class="saz-info-card" id="boss-{b["id"]}" style="margin-bottom:18px">'
             f'<div class="saz-info-card-head">{icon_img(b["icon"], "saz-icon saz-icon--lg", 44, "")}'
-            f'<div><h3>{escape(b["name"])} (Level {b["level"][0]} Raid Boss)</h3>'
+            f'<div><h3><a href="{P}bosses/{b["id"]}/">{escape(b["name"])}</a> (Level {b["level"][0]} Raid Boss)</h3>'
             f'<span class="meta">HP: {b["hp"][0]}–{b["hp"][1]} · {escape(b["type"].title())} ({escape(b["family"].title())}) · Traits: {escape(", ".join(b["traits"]))}</span></div></div>'
-            f'<p><strong>How to beat {escape(b["name"])}:</strong> {escape(tips.get(b["id"], ""))}</p>'
+            f'<p><strong>Phases:</strong> {escape(phase_summary)}</p>'
+            f'<p><strong>How to beat {escape(b["name"])}:</strong> {escape(tips.get(b["id"], ""))} <a href="{P}bosses/{b["id"]}/"><strong>Open full {escape(b["name"])} phase, summon &amp; counter guide →</strong></a></p>'
             f'<div class="table-wrap" tabindex="0" role="region" aria-label="{escape(b["name"])} moves"><table><thead><tr><th>Move</th><th>Intent</th><th>Window</th><th>Effect</th></tr></thead><tbody>{"".join(move_rows)}</tbody></table></div></div>'
         )
 
@@ -1092,7 +1160,14 @@ def build_bosses_zones(data):
     head = _page_head(
         f'BOSSES & ZONES · {len(zones)} ZONES',
         'Spires of Azeroth Raid Bosses & All 40 Classic Zones',
-        f'<p>Filter all <strong>{len(zones)} Classic zones</strong> (22 Eastern Kingdoms, 18 Kalimdor) by Act and continent, then study all four Level-63 Raid Bosses below: <strong>Ragnaros</strong>, <strong>Nefarian</strong>, <strong>C’Thun</strong> and <strong>Kel’Thuzad</strong>.</p>',
+        f'<p>Filter all <strong>{len(zones)} Classic zones</strong> (22 Eastern Kingdoms, 18 Kalimdor) by Act and continent, then open the dedicated phase &amp; counter guides for all four Level-63 Raid Bosses: <strong>Ragnaros</strong>, <strong>Nefarian</strong>, <strong>C’Thun</strong> and <strong>Kel’Thuzad</strong>.</p>',
+        next_items=[
+            ('Ragnaros Guide', f'{P}bosses/ragnaros/'),
+            ('Nefarian Guide', f'{P}bosses/nefarian/'),
+            ('C’Thun Guide', f'{P}bosses/cthun/'),
+            ('Kel’Thuzad Guide', f'{P}bosses/kelthuzad/'),
+            ('51-Pt Talent Calculator', f'{P}talent-calculator/'),
+        ],
     )
     body = f'''{head}<div class="saz-wide">
 <section id="zones" data-saz-filter data-entity-param="zone" data-unit-label="zones">
@@ -1137,6 +1212,13 @@ def build_coop_guide(data):
         'Spires of Azeroth Co-op Guide: Codes, Rules & Resumes',
         '<p>Click <strong>Co-op</strong> on the title screen to play 2-player online runs via a <strong>6-letter room code</strong>. Both heroes run independent decks and loot while sharing tougher battles—and winning a fight automatically revives a downed partner.</p>',
         extra_before_h2=summary_table,
+        next_items=[
+            ('51-Pt Talent Calculator', f'{P}talent-calculator/'),
+            ('Best Class Builds', f'{P}builds/'),
+            ('Class Tier List', f'{P}tier-list/'),
+            ('4 Raid Boss Guides', f'{P}bosses/ragnaros/'),
+            ('Updates & Codes Status', f'{P}updates/'),
+        ],
     )
 
     duos = [
@@ -1216,6 +1298,13 @@ def build_troubleshooting():
         'Spires of Azeroth Fixes: Black Screen, Startup & Missing Models',
         '<p>Startup black screens were first addressed in v1.0.2 (latest package: v1.0.6), while missing 3D models usually stem from a blocked or offline first-launch asset fetch from thewowdb.com. Back up progress before reinstalling or clearing data.</p>',
         extra_before_h2=top_ol,
+        next_items=[
+            ('Download & Platforms', f'{P}download-platforms/'),
+            ('Patch Notes & v1.0.6', f'{P}updates/'),
+            ('Play Online Window', f'{P}#play'),
+            ('Co-op Room Fixes', f'{P}co-op/#coop-fixes'),
+            ('Beginner’s Guide', f'{P}beginners-guide/'),
+        ],
     )
     toc = _toc([
         ('symptoms', 'Symptom Matrix'),
@@ -1279,11 +1368,19 @@ def build_download_platforms():
 <tr><td>Self-Host (Local PC)</td><td><code>git clone</code> + <code>node tools/spires/dev-server.mjs 8766</code></td><td>Requires Node 18+; dev server proxies missing Blizzard icons/models/audio on first use</td></tr>
 </tbody></table></div>'''
 
+    dl_bar = next_action_bar([
+        ('Play in Browser Now', f'{P}#play'),
+        ('iPhone & iPad IPA Setup', '#ios'),
+        ('Android Black Screen Fix', f'{P}troubleshooting/'),
+        ('Patch Notes & Codes Status', f'{P}updates/'),
+        ('51-Pt Talent Calculator', f'{P}talent-calculator/'),
+    ])
     head = (
         f'<header class="article-head" id="guide"><span class="tag">DOWNLOAD &amp; SAVE CHOICES</span>'
         f'<h1>Spires of Azeroth download &amp; platform choices</h1>'
         f'<p class="meta">Megabonk.org · Updated {UPDATED} · Browser build {BUILD} · App v1.0.6</p>'
         f'<div class="answer"><p>Play instantly in any browser with zero installation, or grab the free Windows, macOS, Linux, Android (<code>.apk</code>) and unsigned iOS (<code>.ipa</code>) packages from GitHub releases. <strong>App saves and browser saves are separate</strong>, and every installed app needs an internet connection on first launch to cache art, 3D models and sound.</p></div>'
+        f'{dl_bar}'
         f'</header><section class="saz-first-answer" aria-label="Platform choices">{plat_table}</section>'
     )
     toc = _toc([
@@ -1341,20 +1438,21 @@ node tools/spires/dev-server.mjs 8766</code></pre>
 
 
 def all_inner_pages():
-    """Return list of (route, title, desc, body, fmt, use_db)."""
+    """Return list of (route, title, desc, body, fmt, use_db, use_planner)."""
     data = load_data()
-    pages = [
-        (P + 'download-platforms/', *build_download_platforms()),
-        (P + 'beginners-guide/', *build_beginners_guide(data)),
-        (P + 'tier-list/', *build_tier_list(data)),
-        (P + 'builds/', *build_builds_hub(data)),
-        (P + 'cards/', *build_cards_db(data)),
-        (P + 'relics-gear/', *build_relics_gear_db(data)),
-        (P + 'talents-unlocks/', *build_talents_unlocks(data)),
-        (P + 'bosses-zones/', *build_bosses_zones(data)),
-        (P + 'co-op/', *build_coop_guide(data)),
-        (P + 'troubleshooting/', *build_troubleshooting()),
+    core = [
+        (P + 'download-platforms/', *build_download_platforms(), False),
+        (P + 'beginners-guide/', *build_beginners_guide(data), False),
+        (P + 'tier-list/', *build_tier_list(data), False),
+        (P + 'builds/', *build_builds_hub(data), False),
+        (P + 'cards/', *build_cards_db(data), False),
+        (P + 'relics-gear/', *build_relics_gear_db(data), False),
+        (P + 'talents-unlocks/', *build_talents_unlocks(data), False),
+        (P + 'bosses-zones/', *build_bosses_zones(data), False),
+        (P + 'co-op/', *build_coop_guide(data), False),
+        (P + 'troubleshooting/', *build_troubleshooting(), False),
     ]
     for cl in data['classes']:
-        pages.append((f'{P}builds/{cl["id"]}/', *build_class_page(data, cl['id'])))
-    return pages
+        core.append((f'{P}builds/{cl["id"]}/', *build_class_page(data, cl['id']), False))
+    core.extend(expansion_pages(data))
+    return core

@@ -1,4 +1,4 @@
-/* Spires of Azeroth interactive database filter, sort, URL preselect and anchor unlock (SOP v3.106, zero deps). */
+/* Spires of Azeroth interactive database filter, sort, URL preselect, share-link copy and anchor unlock (zero-storage, zero deps). */
 (function () {
   "use strict";
 
@@ -38,6 +38,28 @@
     return false;
   }
 
+  function copyShareText(text, onDone) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(function () { onDone(true); }, function () { fallbackCopy(text, onDone); });
+    } else {
+      fallbackCopy(text, onDone);
+    }
+  }
+
+  function fallbackCopy(text, onDone) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (_e) { ok = false; }
+    document.body.removeChild(ta);
+    onDone(ok);
+  }
+
   var controllers = [];
 
   function initContainer(box) {
@@ -47,6 +69,7 @@
     var selects = Array.prototype.slice.call(box.querySelectorAll("select[data-filter-key]"));
     var sortSelect = box.querySelector("select[data-filter-sort]");
     var resetBtn = box.querySelector("[data-filter-reset]");
+    var shareBtn = box.querySelector("[data-filter-share]");
     var countEl = box.querySelector("[data-filter-count]");
     var emptyEl = box.querySelector("[data-filter-empty]");
     var tbody = box.querySelector("tbody[data-filter-list]") || box.querySelector("[data-filter-list]");
@@ -54,11 +77,30 @@
     var unitLabel = box.getAttribute("data-unit-label") || "entries";
     var exactSlug = "";
 
-    // Cache searchable text and original order
     items.forEach(function (el, idx) {
       el._sazSearch = rowSearchText(el);
       el._sazOrder = idx;
     });
+
+    function buildFilterUrl() {
+      var params = new URLSearchParams();
+      if (exactSlug) params.set(entityParam, exactSlug);
+      var qVal = searchInput ? searchInput.value.trim() : "";
+      if (qVal) params.set("q", qVal);
+      selects.forEach(function (sel) {
+        var v = sel.value;
+        if (v && v !== "all") {
+          var paramName = sel.getAttribute("data-url-param") || sel.getAttribute("data-filter-key");
+          params.set(paramName, v);
+        }
+      });
+      if (sortSelect && sortSelect.value && sortSelect.value !== "default") {
+        params.set("sort", sortSelect.value);
+      }
+      var qs = params.toString();
+      var hash = box.id ? "#" + box.id : "";
+      return window.location.origin + window.location.pathname + (qs ? "?" + qs : "") + hash;
+    }
 
     function sortItems() {
       if (!sortSelect || !tbody) return;
@@ -150,7 +192,6 @@
       apply();
     }
 
-    // Read URL query params safely without CSS attribute selector injection
     try {
       var params = new URLSearchParams(window.location.search);
       var ent = params.get(entityParam);
@@ -201,6 +242,22 @@
     }
     if (resetBtn) {
       resetBtn.addEventListener("click", resetAll);
+    }
+    if (shareBtn) {
+      shareBtn.addEventListener("click", function () {
+        var url = buildFilterUrl();
+        try {
+          if (window.history && typeof window.history.replaceState === "function") {
+            window.history.replaceState(null, "", url);
+          }
+        } catch (_e) {}
+        copyShareText(url, function (ok) {
+          var prev = shareBtn.dataset.origLabel || shareBtn.textContent;
+          shareBtn.dataset.origLabel = prev;
+          shareBtn.textContent = ok ? "Link copied!" : "URL updated";
+          setTimeout(function () { shareBtn.textContent = prev; }, 2200);
+        });
+      });
     }
     box.addEventListener("click", function (ev) {
       var btn = ev.target && ev.target.closest ? ev.target.closest("[data-filter-reset-inline]") : null;

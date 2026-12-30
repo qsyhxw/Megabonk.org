@@ -125,6 +125,73 @@ body.saz-theme {
 .saz-theme .loadout-chip { display: flex; align-items: center; gap: 10px; padding: 9px 11px; background: #1a110b; border: 1px solid var(--saz-gold-dim); }
 .saz-theme .loadout-chip strong { display: block; font-size: 13.5px; line-height: 1.25; color: var(--saz-gold-hi); }
 .saz-theme .loadout-chip span { display: block; font-size: 12px; line-height: 1.35; color: #d6c396; }
+.saz-theme .loadout-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #5a4630; }
+.saz-theme .loadout-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; background: linear-gradient(var(--saz-crimson-hi), var(--saz-crimson)); border: 2px solid var(--saz-gold-dim); color: var(--saz-gold-hi); font: 700 13.5px/1.3 var(--display); letter-spacing: .04em; text-decoration: none; border-radius: 3px; }
+.saz-theme .loadout-cta:hover { color: #fff3c4; filter: brightness(1.12); }
+.saz-theme .loadout-cta-note { font-size: 13px; color: #d6c396; }
+
+/* 首屏防跳出下一步行动条（对照 calamityroblox.org 标杆，4-6 格紧凑胶囊） */
+.saz-theme .saz-next-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; padding: 10px 12px; background: var(--saz-parch-lo); border: 2px solid var(--saz-edge); border-radius: 3px; align-items: center; }
+.saz-theme .saz-next-label { font: 700 11px/1.4 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--saz-soft); margin-right: 4px; }
+.saz-theme .saz-next-bar a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 12px; background: var(--saz-parch-hi); border: 1.5px solid var(--saz-wood-hi); color: var(--saz-wood); font: 700 13px/1.25 var(--body); text-decoration: none; border-radius: 3px; }
+.saz-theme .saz-next-bar a:hover { border-color: var(--saz-crimson); color: var(--saz-crimson); background: #fff9e8; }
+.saz-theme .saz-next-bar a.is-primary { background: var(--saz-wood); border-color: var(--saz-gold-dim); color: var(--saz-gold-hi); }
+.saz-theme .saz-next-bar a.is-primary:hover { background: var(--saz-crimson); color: #fff3c4; }
+
+/* 零存储 51 点天赋计算器与构筑分享器 */
+.saz-theme .saz-pl-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.saz-theme .saz-pl-tab { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 7px 12px; background: var(--saz-parch-hi); border: 2px solid var(--saz-edge); color: var(--saz-wood); font: 700 13.5px/1.2 var(--display); cursor: pointer; border-radius: 3px; }
+.saz-theme .saz-pl-tab:hover { border-color: var(--saz-crimson); color: var(--saz-crimson); }
+.saz-theme .saz-pl-tab.is-active { background: var(--saz-wood); border-color: var(--saz-gold-dim); color: var(--saz-gold-hi); box-shadow: inset 0 -3px 0 var(--saz-crimson-hi); }
+.saz-theme .saz-pl-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 14px 16px; margin: 0 0 14px; background: var(--saz-wood); color: var(--saz-parch); border: 2px solid var(--saz-gold-dim); }
+.saz-theme .saz-pl-stat-big { font: 700 1.4rem/1.2 var(--display); color: var(--saz-gold-hi); }
+.saz-theme .saz-pl-stat-sub { font-size: 13px; color: #d6c396; margin-top: 2px; }
+.saz-theme .saz-pl-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 12px; }
+.saz-theme .saz-pl-actions button { min-height: 44px; padding: 8px 14px; border: 2px solid var(--saz-wood-hi); background: var(--saz-parch-hi); color: var(--saz-wood); font: 700 13px/1.2 var(--body); cursor: pointer; border-radius: 3px; }
+.saz-theme .saz-pl-actions button.is-primary { background: linear-gradient(var(--saz-crimson-hi), var(--saz-crimson)); border-color: var(--saz-gold-dim); color: var(--saz-gold-hi); }
+.saz-theme .saz-pl-actions button:hover { filter: brightness(1.06); border-color: var(--saz-crimson); }
+.saz-theme .saz-pl-status { font-size: 13.5px; font-weight: 700; color: var(--saz-crimson); min-height: 1.4em; margin: 0 0 10px; }
+.saz-theme .saz-pl-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 0 0 16px; }
+.saz-theme .saz-pl-box { padding: 12px 14px; background: var(--saz-parch-hi); border: 2px solid var(--saz-edge); }
+.saz-theme .saz-pl-box label { display: block; font: 700 11.5px/1.4 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--saz-wood); margin-bottom: 6px; }
+.saz-theme .saz-pl-box select, .saz-theme .saz-pl-box input[type=range] { width: 100%; min-height: 44px; }
+.saz-theme .saz-pl-box select { padding: 8px 10px; border: 2px solid var(--saz-wood-hi); background: var(--saz-parch); color: var(--saz-ink); font: 600 13.5px/1.3 var(--body); }
+.saz-theme .saz-pl-race-preview { display: flex; align-items: flex-start; gap: 10px; margin-top: 8px; font-size: 13px; line-height: 1.45; }
+.saz-theme .saz-pl-race-preview strong { display: block; color: var(--saz-wood); }
+.saz-theme .saz-pl-trees { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0 22px; }
+.saz-theme .saz-pl-tree { background: var(--saz-parch-lo); border: 2px solid var(--saz-gold-dim); padding: 12px; min-width: 0; }
+.saz-theme .saz-pl-tree-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 2px solid var(--saz-edge); }
+.saz-theme .saz-pl-tree-head h3 { margin: 0; font-size: 1.05rem; color: var(--saz-wood); }
+.saz-theme .saz-pl-tree-pts { padding: 2px 9px; background: var(--saz-wood); color: var(--saz-gold-hi); font: 700 12px/1.5 var(--body); border-radius: 2px; }
+.saz-theme .saz-pl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.saz-theme .saz-pl-node { display: flex; flex-direction: column; gap: 6px; padding: 8px; background: var(--saz-parch-hi); border: 2px solid var(--saz-edge); min-width: 0; }
+.saz-theme .saz-pl-node.is-active { border-color: var(--saz-gold-dim); background: #fff9e6; }
+.saz-theme .saz-pl-node.is-max { border-color: var(--saz-crimson); background: #fdf3dc; box-shadow: inset 0 0 0 1px var(--saz-gold-dim); }
+.saz-theme .saz-pl-node.is-locked { opacity: .66; }
+.saz-theme .saz-pl-node-top { display: flex; align-items: flex-start; gap: 7px; }
+.saz-theme .saz-pl-node-meta { min-width: 0; }
+.saz-theme .saz-pl-node-meta strong { display: block; font-size: 12.5px; line-height: 1.25; color: var(--saz-wood); overflow-wrap: anywhere; }
+.saz-theme .saz-pl-node-meta span { display: block; font-size: 11px; font-weight: 700; color: var(--saz-soft); margin-top: 2px; }
+.saz-theme .saz-pl-node-desc { margin: 0; font-size: 11.5px; line-height: 1.4; color: var(--saz-ink); flex: 1; }
+.saz-theme .saz-pl-node-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: auto; }
+.saz-theme .saz-pl-step { min-height: 44px; border: 1.5px solid var(--saz-wood-hi); background: var(--saz-parch); color: var(--saz-wood); font: 700 16px/1 var(--body); cursor: pointer; border-radius: 3px; }
+.saz-theme .saz-pl-step:hover:not(:disabled) { background: var(--saz-crimson); border-color: var(--saz-crimson); color: var(--saz-gold-hi); }
+.saz-theme .saz-pl-step:disabled { opacity: .35; cursor: not-allowed; }
+.saz-theme .saz-pl-active-list { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; columns: 2; column-gap: 24px; }
+.saz-theme .saz-pl-active-list li { break-inside: avoid; margin-bottom: 6px; }
+.saz-theme .saz-db-bar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* 单实体 Raid Boss 阶段卡片 */
+.saz-theme .saz-phase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 22px; }
+.saz-theme .saz-phase-card { padding: 14px 15px; background: var(--saz-parch-hi); border: 2px solid var(--saz-edge); border-top: 4px solid var(--saz-crimson); }
+.saz-theme .saz-phase-card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--saz-wood); }
+.saz-theme .saz-phase-card p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.5; }
+
+@media (max-width: 1020px) {
+  .saz-theme .saz-pl-trees { grid-template-columns: 1fr; }
+  .saz-theme .saz-pl-active-list { columns: 1; }
+  .saz-theme .saz-phase-grid { grid-template-columns: 1fr; }
+}
 
 /* F2 核心部件卡片网格 & 9 职业总览网格 */
 .saz-theme .saz-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin: 16px 0 24px; }
@@ -250,5 +317,10 @@ body.saz-theme {
   .saz-theme.guide-layout .article-layout > .toc { flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 8px; }
   .saz-theme.guide-layout .toc strong { display: none; }
   .saz-theme.guide-layout .toc a { flex: 0 0 auto; white-space: nowrap; }
+  .saz-theme .saz-next-bar { flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 6px 8px; margin: 8px 0 10px; }
+  .saz-theme .saz-next-label { display: none; }
+  .saz-theme .saz-next-bar a { flex: 0 0 auto; white-space: nowrap; padding: 6px 10px; font-size: 12.5px; }
+  .saz-theme .saz-pl-tabs { flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: 8px 0 10px; padding-bottom: 2px; }
+  .saz-theme .saz-pl-tab { flex: 0 0 auto; white-space: nowrap; padding: 6px 10px; font-size: 12.5px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

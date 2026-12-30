@@ -1,5 +1,5 @@
 {
- "_note": "Spires of Azeroth 页面清单（SOP v3.24-3.106，02 §2.6、§5.1-5.2）。导航、面包屑、首页任务卡/更新/分组/FAQ、页脚、sitemap、SEO 与集成登记都从这里生成；scripts/build_spires_of_azeroth.py 最后运行 register_page.py。",
+ "_note": "Spires of Azeroth 页面清单（SOP v3.24-3.144，02 §2.6、§5.1-5.2）。导航、面包屑、首页任务卡/更新/分组/FAQ、页脚、sitemap、SEO 与集成登记都从这里生成；scripts/build_spires_of_azeroth.py 最后运行 register_page.py。",
  "game": "spires-of-azeroth",
  "name": "Spires of Azeroth",
  "base": "/spires-of-azeroth/",
@@ -8,6 +8,10 @@
   {
    "id": "play",
    "label": "Beginner"
+  },
+  {
+   "id": "planner",
+   "label": "Calculator"
   },
   {
    "id": "tier",
@@ -31,7 +35,7 @@
   }
  ],
  "nav": [
-  "beginners-guide",
+  "talent-calculator",
   "tier-list",
   "builds",
   "cards",
@@ -53,7 +57,7 @@
  },
  "footer": {
   "name": "Spires of Azeroth guide",
-  "tagline": "Play the Classic WoW roguelike deckbuilder, compare all 9 classes and builds, and look up every card, talent, relic and raid boss.",
+  "tagline": "Play the Classic WoW roguelike deckbuilder, plan 51-point talent builds, counter all 4 Act 6 Raid Bosses, and search every card, race and relic.",
   "disclaimer": "Unofficial fan guide. Not affiliated with Chrisl252 / TheWoWDB, the author, or Blizzard Entertainment.",
   "version_from": {
    "file": "data/live-versions.json",
@@ -65,11 +69,15 @@
   },
   "columns": [
    {
-    "label": "Guides & Builds",
+    "label": "Guides & Tools",
     "links": [
      {
       "label": "Play in a game window",
       "href": "/spires-of-azeroth/#play"
+     },
+     {
+      "label": "51-Pt Talent Calculator",
+      "href": "/spires-of-azeroth/talent-calculator/"
      },
      {
       "label": "Beginner's guide",
@@ -84,13 +92,17 @@
       "href": "/spires-of-azeroth/builds/"
      },
      {
+      "label": "10 races & racials",
+      "href": "/spires-of-azeroth/races/"
+     },
+     {
       "label": "Co-op multiplayer",
       "href": "/spires-of-azeroth/co-op/"
      }
     ]
    },
    {
-    "label": "Databases & Help",
+    "label": "Databases & Bosses",
     "links": [
      {
       "label": "Cards & keywords",
@@ -107,6 +119,10 @@
      {
       "label": "Bosses & 40 zones",
       "href": "/spires-of-azeroth/bosses-zones/"
+     },
+     {
+      "label": "Updates & codes status",
+      "href": "/spires-of-azeroth/updates/"
      },
      {
       "label": "Download & platforms",
@@ -156,10 +172,16 @@
    "blurb": "Load the original browser game in a window right here."
   },
   {
-   "label": "Beginner's guide",
-   "href": "beginners-guide/",
-   "thumb": "first-run",
-   "blurb": "First 30 minutes, 10 racial cards, combat loop and starter tips."
+   "label": "51-Pt Talent Calculator",
+   "href": "talent-calculator/",
+   "thumb": "saz-talents",
+   "blurb": "Plan all 9 classes, 324 icons, Hardened Foes math & shareable URLs."
+  },
+  {
+   "label": "Best builds",
+   "href": "builds/",
+   "thumb": "controls",
+   "blurb": "Complete decks, 51-pt presets, best races and T1 gear for all 9 classes."
   },
   {
    "label": "Class tier list",
@@ -168,16 +190,16 @@
    "blurb": "All 9 Classic classes ranked for first clear, burst and co-op."
   },
   {
-   "label": "Best builds",
-   "href": "builds/",
-   "thumb": "controls",
-   "blurb": "Complete decks, 51-point talent paths and T1 gear for all 9 classes."
-  },
-  {
    "label": "Cards database",
    "href": "cards/",
    "thumb": "saz-codex",
-   "blurb": "Filter all 429 class, neutral, racial and status cards plus 56 keywords."
+   "blurb": "Filter and share links for all 429 cards plus 56 combat keywords."
+  },
+  {
+   "label": "10 Races & racials",
+   "href": "races/",
+   "thumb": "first-run",
+   "blurb": "Alliance & Horde 0-cost racial cards, drawbacks and boss counters."
   },
   {
    "label": "Co-op guide",
@@ -186,45 +208,39 @@
    "blurb": "6-letter room codes, turn order, revive rules and shared-seed resumes."
   },
   {
-   "label": "Download & saves",
+   "label": "Download & updates",
    "href": "download-platforms/",
    "thumb": "download",
-   "blurb": "Windows, Mac, Linux, Android APK, iOS IPA sideloading and separate saves."
-  },
-  {
-   "label": "Fixes & black screen",
-   "href": "troubleshooting/",
-   "thumb": "help",
-   "blurb": "Fix Android black screen, missing 3D models, unsigned warnings and saves."
+   "blurb": "Windows, Mac, Linux, Android APK, iOS IPA, saves & v1.0.6 status."
   }
  ],
  "updates": [
   {
-   "slug": "",
-   "date": "2026-12-25",
-   "text": "Full BUILD 20261126a expansion: added Beginner's Guide, Class Tier List, all 9 class build pages, searchable Cards, Relics & Gear, Talents & Unlocks, 40 Zones & Raid Bosses, Co-op and Troubleshooting.",
-   "label": "Class tier list",
-   "href": "tier-list/"
+   "slug": "talent-calculator",
+   "date": "2026-12-30",
+   "text": "Launched interactive 51-Point Talent Calculator with all 324 real icons, 9 ?preset= class splits, Hardened Foes (+3.5%/pt) math and zero-storage shareable build URLs.",
+   "label": "51-Pt Talent Calculator",
+   "href": "talent-calculator/"
   },
   {
-   "slug": "download-platforms",
-   "date": "2026-12-25",
-   "text": "Updated for release v1.0.6: added iOS unsigned .ipa sideloading (AltStore, Sideloadly, TrollStore), macOS xattr fix and local Node dev-server setup.",
-   "label": "Download & platforms",
-   "href": "download-platforms/"
+   "slug": "bosses/ragnaros",
+   "date": "2026-12-30",
+   "text": "Added 4 dedicated Act 6 Raid Boss guides (Ragnaros, Nefarian, C'Thun, Kel'Thuzad) with exact HP phase triggers, 12 summoned adds, interrupts and class/race counters.",
+   "label": "Ragnaros & Raid Bosses",
+   "href": "bosses/ragnaros/"
   },
   {
-   "slug": "co-op",
-   "date": "2026-12-25",
-   "text": "Documented 2-player online Co-op rules, 6-letter lobby codes, downed revive mechanics and resuming a shared run with the same seed.",
-   "label": "Co-op guide",
-   "href": "co-op/"
+   "slug": "races",
+   "date": "2026-12-30",
+   "text": "Added 10 Races & Racials tier list (all Alliance & Horde 0-cost cards + class pairings) and Updates & Codes Status page verifying zero promo codes in build 20261126a / v1.0.6.",
+   "label": "10 Races & Racials",
+   "href": "races/"
   }
  ],
  "groups": [
   {
-   "label": "Start & Strategy",
-   "text": "Learn the combat loop, pick a strong starter class and set up 2-player runs.",
+   "label": "Start, Tools & Strategy",
+   "text": "Launch the game, plan 51-point talent trees, pick your race and set up 2-player runs.",
    "items": [
     [
      "#play",
@@ -232,14 +248,24 @@
      "Click to load the original"
     ],
     [
+     "talent-calculator/",
+     "51-Pt Talent Calculator",
+     "324 icons, presets & URL share"
+    ],
+    [
      "beginners-guide/",
      "Beginner's guide",
-     "First 30 min & 10 racial cards"
+     "First 30 min & starter loop"
     ],
     [
      "tier-list/",
      "Class tier list",
      "S/A/B rankings for 9 classes"
+    ],
+    [
+     "races/",
+     "10 Races & racials",
+     "0-cost cards & class pairings"
     ],
     [
      "co-op/",
@@ -250,7 +276,7 @@
   },
   {
    "label": "Class Builds",
-   "text": "Deck lists, talent priorities and Tier 1 gear for every Classic class.",
+   "text": "Deck lists, 51-point calculator presets and Tier 1 gear for every Classic class.",
    "items": [
     [
      "builds/",
@@ -305,9 +331,34 @@
    ]
   },
   {
-   "label": "Game Databases",
-   "text": "Searchable tables pulled directly from browser build 20261126a.",
+   "label": "Act 6 Raid Bosses & Databases",
+   "text": "Phase guides for all 4 Level-63 Raid Bosses plus searchable build 20261126a tables.",
    "items": [
+    [
+     "bosses/ragnaros/",
+     "Ragnaros boss guide",
+     "820–900 HP · 50% Sons · 25% Smash"
+    ],
+    [
+     "bosses/nefarian/",
+     "Nefarian boss guide",
+     "780–860 HP · Shadow Flame · Fear"
+    ],
+    [
+     "bosses/cthun/",
+     "C'Thun boss guide",
+     "850–900 HP · 5 Tentacles · Acid"
+    ],
+    [
+     "bosses/kelthuzad/",
+     "Kel'Thuzad boss guide",
+     "760–840 HP · Detonate Mana · Frost"
+    ],
+    [
+     "bosses-zones/",
+     "All 40 Classic zones",
+     "2 continents & Act index"
+    ],
     [
      "cards/",
      "Cards & keywords",
@@ -322,22 +373,22 @@
      "talents-unlocks/",
      "Talents & unlocks",
      "324 talents & 81 unlock cards"
-    ],
-    [
-     "bosses-zones/",
-     "Bosses & 40 zones",
-     "4 Raid Bosses & 2 continents"
     ]
    ]
   },
   {
-   "label": "Download & Fixes",
-   "text": "Install desktop or mobile apps, protect saves and resolve startup bugs.",
+   "label": "Download, Updates & Fixes",
+   "text": "Install desktop or mobile apps, track v1.0.6 / codes status and resolve startup bugs.",
    "items": [
     [
      "download-platforms/",
      "Download & platforms",
      "Windows, Mac, Linux, Android, iOS"
+    ],
+    [
+     "updates/",
+     "Updates & codes status",
+     "v1.0.6 timeline & 0 promo codes"
     ],
     [
      "download-platforms/#saves",
@@ -359,9 +410,9 @@
  ],
  "faq": [
   {
-   "q": "Is Spires of Azeroth free to play?",
-   "a": "Yes. Spires of Azeroth is a free, open-source browser game with free Windows, macOS, Linux, Android (.apk) and unsigned iOS (.ipa) builds on GitHub, with zero ads or logins required for solo play.",
-   "href": "#play"
+   "q": "Is Spires of Azeroth free to play, and are there promo codes?",
+   "a": "Yes, Spires of Azeroth is 100% free and open-source with zero ads, microtransactions or promo codes. All 81 unlockable cards, 51 talent points and 9 Tier 1 armor sets unlock purely through playing runs.",
+   "href": "updates/"
   },
   {
    "q": "What is the best class for beginners in Spires of Azeroth?",
@@ -369,24 +420,24 @@
    "href": "tier-list/"
   },
   {
+   "q": "How do you plan and share a 51-point talent build?",
+   "a": "Open our interactive 51-Point Talent Calculator to pick any of the 9 classes, load verified 31/20 presets, pair your 0-cost racial card, check Hardened Foes (+3.5%/pt) enemy HP scaling and click Copy Share Link.",
+   "href": "talent-calculator/"
+  },
+  {
    "q": "Does Spires of Azeroth have co-op multiplayer?",
    "a": "Yes. Two players connect online using a 6-letter room code from the Co-op menu. Each player keeps their own class, deck, gear and shop choices while sharing combat turns; dropping to 0 HP downs you until your partner wins the fight.",
    "href": "co-op/"
   },
   {
-   "q": "How do you unlock more cards and talent points?",
-   "a": "You earn 1 talent point per 5 floors cleared, +1 per act cleared and +5 for beating the final raid boss (capped at 51 points per class). Class XP unlocks three new cards at Level 2 (30 XP), Level 3 (80 XP) and Level 4 (160 XP).",
-   "href": "talents-unlocks/"
+   "q": "Does race matter in Spires of Azeroth?",
+   "a": "Yes. Each of the 10 Alliance and Horde races adds one unique 0-cost Exhaust racial card to your starter deck—Draenei (Gift of the Naaru), Undead (Will of the Forsaken) and Blood Elf (Arcane Torrent) lead S-Tier.",
+   "href": "races/"
   },
   {
    "q": "Can I play Spires of Azeroth on Android or iPhone?",
    "a": "Yes. Android users can install the official v1.0.6 APK from GitHub releases, while iPhone and iPad players can either add thewowdb.com to the Home Screen via Safari or sideload the official unsigned .ipa with AltStore, Sideloadly or TrollStore.",
    "href": "download-platforms/"
-  },
-  {
-   "q": "Will my saved run move between the browser and the desktop app?",
-   "a": "No. Desktop and mobile app saves are stored separately from browser storage, and an embedded frame can isolate storage from a direct tab. Keep using the same host and browser profile or back up before switching.",
-   "href": "download-platforms/#saves"
   },
   {
    "q": "Is Spires of Azeroth the same game as Azeroth Survivors?",
@@ -399,7 +450,20 @@
    "slug": "",
    "title": "Spires of Azeroth Guide & Wiki",
    "section": "",
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
+  },
+  {
+   "slug": "talent-calculator",
+   "title": "51-Pt Talent Calculator",
+   "section": "planner",
+   "blurb": "Interactive 51-point talent tree planner for all 9 classes with 324 real icons, Hardened Foes math and shareable build URLs.",
+   "related": [
+    "builds",
+    "talents-unlocks",
+    "races",
+    "tier-list"
+   ],
+   "updated": "2026-12-30"
   },
   {
    "slug": "beginners-guide",
@@ -408,11 +472,11 @@
    "blurb": "First 30 minutes, combat rules, 10 racial cards and starter mistakes.",
    "related": [
     "tier-list",
-    "builds",
-    "cards",
-    "talents-unlocks"
+    "races",
+    "talent-calculator",
+    "builds"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   },
   {
    "slug": "tier-list",
@@ -421,11 +485,24 @@
    "blurb": "All 9 Classic classes ranked for first clear, burst scaling and co-op.",
    "related": [
     "builds",
-    "beginners-guide",
-    "builds/mage",
-    "builds/warrior"
+    "talent-calculator",
+    "races",
+    "builds/mage"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
+  },
+  {
+   "slug": "races",
+   "title": "10 Races & Racials",
+   "section": "tier",
+   "blurb": "All 10 Alliance and Horde races ranked with exact 0-cost racial cards, drawbacks, class pairings and raid boss counters.",
+   "related": [
+    "talent-calculator",
+    "tier-list",
+    "builds",
+    "bosses/nefarian"
+   ],
+   "updated": "2026-12-30"
   },
   {
    "slug": "co-op",
@@ -436,74 +513,74 @@
     "tier-list",
     "builds",
     "bosses-zones",
-    "troubleshooting"
+    "updates"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   },
   {
    "slug": "builds",
    "title": "Best Builds",
    "section": "builds",
-   "blurb": "All 9 Classic class builds, core cards, 51-point talent paths and T1 sets.",
+   "blurb": "All 9 Classic class builds, core cards, 51-point talent presets and T1 sets.",
    "related": [
+    "talent-calculator",
     "tier-list",
-    "cards",
-    "talents-unlocks",
-    "relics-gear"
+    "races",
+    "cards"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   },
   {
    "slug": "builds/warrior",
    "title": "Warrior Build",
    "section": "builds",
-   "blurb": "Warrior best deck, Rage/Stance synergies, Arms & Fury talents and T1 Might gear.",
+   "blurb": "Warrior best deck, Rage/Stance synergies, 51-pt Arms & Protection preset and T1 Might gear.",
    "related": [
+    "talent-calculator",
     "builds",
-    "tier-list",
-    "cards",
-    "talents-unlocks"
+    "bosses/ragnaros",
+    "races"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   },
   {
    "slug": "builds/paladin",
    "title": "Paladin Build",
    "section": "builds",
-   "blurb": "Paladin best deck, Seal/Judgement combos, Protection & Retribution talents and Lawbringer gear.",
+   "blurb": "Paladin best deck, Seal/Judgement combos, 51-pt Protection/Retribution preset and Lawbringer gear.",
    "related": [
+    "talent-calculator",
     "builds",
-    "tier-list",
-    "cards",
-    "talents-unlocks"
+    "bosses/kelthuzad",
+    "races"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   },
   {
    "slug": "builds/hunter",
    "title": "Hunter Build",
    "section": "builds",
-   "blurb": "Hunter best deck, Guardian Pet tanking, Marksmanship talents and Giantstalker gear.",
+   "blurb": "Hunter best deck, Guardian Pet tanking, 51-pt Marksmanship preset and Giantstalker gear.",
    "related": [
+    "talent-calculator",
     "builds",
-    "tier-list",
-    "cards",
-    "talents-unlocks"
+    "bosses/cthun",
+    "races"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   },
   {
    "slug": "builds/rogue",
    "title": "Rogue Build",
    "section": "builds",
-   "blurb": "Rogue best deck, Stealth openers, Combo Points, Combat & Assassination talents and Nightslayer gear.",
+   "blurb": "Rogue best deck, Stealth openers, Combo Points, 51-pt Combat/Assassination preset and Nightslayer gear.",
    "related": [
+    "talent-calculator",
     "builds",
-    "tier-list",
-    "cards",
-    "talents-unlocks"
+    "bosses/nefarian",
+    "races"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   },
   {
    "slug": "builds/priest",
@@ -511,25 +588,25 @@
    "section": "builds",
    "blurb": "Priest best deck, Shadowform burst, Power Word: Shield scaling and Prophecy gear.",
    "related": [
+    "talent-calculator",
     "builds",
-    "tier-list",
-    "cards",
-    "talents-unlocks"
+    "bosses/nefarian",
+    "races"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   },
   {
    "slug": "builds/shaman",
    "title": "Shaman Build",
    "section": "builds",
-   "blurb": "Shaman best deck, Windfury/Mana Tide totems, Elemental talents and Earthfury gear.",
+   "blurb": "Shaman best deck, Windfury/Mana Tide totems, Elemental 30/21 preset and Earthfury gear.",
    "related": [
+    "talent-calculator",
     "builds",
-    "tier-list",
-    "cards",
-    "talents-unlocks"
+    "bosses/kelthuzad",
+    "races"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   },
   {
    "slug": "builds/mage",
@@ -537,25 +614,25 @@
    "section": "builds",
    "blurb": "Mage best deck, Frost Shatter crits, Fire Ignite burn and Arcanist Regalia gear.",
    "related": [
+    "talent-calculator",
     "builds",
-    "tier-list",
-    "cards",
-    "talents-unlocks"
+    "bosses/cthun",
+    "races"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   },
   {
    "slug": "builds/warlock",
    "title": "Warlock Build",
    "section": "builds",
-   "blurb": "Warlock best deck, Life Tap energy engine, Soul Shards, Affliction/Destruction talents and Felheart gear.",
+   "blurb": "Warlock best deck, Life Tap energy engine, Soul Shards, Affliction/Destruction preset and Felheart gear.",
    "related": [
+    "talent-calculator",
     "builds",
-    "tier-list",
-    "cards",
-    "talents-unlocks"
+    "bosses/cthun",
+    "races"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   },
   {
    "slug": "builds/druid",
@@ -563,25 +640,25 @@
    "section": "builds",
    "blurb": "Druid best deck, Bear/Cat Shapeshift combos, Balance spells and Cenarion Raiment gear.",
    "related": [
+    "talent-calculator",
     "builds",
-    "tier-list",
-    "cards",
-    "talents-unlocks"
+    "bosses/ragnaros",
+    "races"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   },
   {
    "slug": "cards",
    "title": "Cards & Keywords",
    "section": "database",
-   "blurb": "Search all 429 class, neutral, racial and status cards plus 56 combat keywords.",
+   "blurb": "Search and share filters for all 429 class, neutral, racial and status cards plus 56 combat keywords.",
    "related": [
+    "talent-calculator",
     "builds",
     "relics-gear",
-    "talents-unlocks",
-    "beginners-guide"
+    "talents-unlocks"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   },
   {
    "slug": "relics-gear",
@@ -592,9 +669,9 @@
     "cards",
     "builds",
     "bosses-zones",
-    "talents-unlocks"
+    "talent-calculator"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   },
   {
    "slug": "talents-unlocks",
@@ -602,12 +679,12 @@
    "section": "database",
    "blurb": "All 324 class talents across 27 Classic trees, mid-run Hardened Foes rules and 81 unlock cards.",
    "related": [
+    "talent-calculator",
     "builds",
     "cards",
-    "tier-list",
-    "beginners-guide"
+    "races"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   },
   {
    "slug": "bosses-zones",
@@ -615,12 +692,77 @@
    "section": "database",
    "blurb": "All 40 Classic zones by Act plus Ragnaros, Nefarian, C'Thun and Kel'Thuzad raid mechanics.",
    "related": [
-    "builds",
-    "relics-gear",
-    "co-op",
-    "tier-list"
+    "bosses/ragnaros",
+    "bosses/nefarian",
+    "bosses/cthun",
+    "bosses/kelthuzad"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
+  },
+  {
+   "slug": "bosses/ragnaros",
+   "title": "Ragnaros Boss Guide",
+   "section": "database",
+   "blurb": "Level-63 Ragnaros 820–900 HP phases, 50% Sons of Flame, 25% Sulfuras Smash and best counters.",
+   "related": [
+    "bosses-zones",
+    "bosses/nefarian",
+    "talent-calculator",
+    "builds/warrior"
+   ],
+   "updated": "2026-12-30"
+  },
+  {
+   "slug": "bosses/nefarian",
+   "title": "Nefarian Boss Guide",
+   "section": "database",
+   "blurb": "Level-63 Nefarian 780–860 HP phases, Shadow Flame interrupt, Fear cleanse and Class Call counters.",
+   "related": [
+    "bosses-zones",
+    "bosses/ragnaros",
+    "races",
+    "builds/priest"
+   ],
+   "updated": "2026-12-30"
+  },
+  {
+   "slug": "bosses/cthun",
+   "title": "C'Thun Boss Guide",
+   "section": "database",
+   "blurb": "Level-63 C'Thun 850–900 HP phases, all 5 tentacle summons, Digestive Acid Madness cleanse and AoE picks.",
+   "related": [
+    "bosses-zones",
+    "bosses/kelthuzad",
+    "races",
+    "builds/mage"
+   ],
+   "updated": "2026-12-30"
+  },
+  {
+   "slug": "bosses/kelthuzad",
+   "title": "Kel'Thuzad Boss Guide",
+   "section": "database",
+   "blurb": "Level-63 Kel'Thuzad 760–840 HP phases, Detonate Mana interrupt, Frost Blast Shard and 4 undead summons.",
+   "related": [
+    "bosses-zones",
+    "bosses/cthun",
+    "races",
+    "builds/rogue"
+   ],
+   "updated": "2026-12-30"
+  },
+  {
+   "slug": "updates",
+   "title": "Updates & Codes Status",
+   "section": "download",
+   "blurb": "Browser build 20261126a and GitHub v1.0.6 patch notes plus verified zero-code free unlock guide.",
+   "related": [
+    "download-platforms",
+    "talent-calculator",
+    "co-op",
+    "troubleshooting"
+   ],
+   "updated": "2026-12-30"
   },
   {
    "slug": "download-platforms",
@@ -628,11 +770,12 @@
    "section": "download",
    "blurb": "Choose browser, Windows, Mac, Linux, Android APK, iOS IPA or Safari route.",
    "related": [
+    "updates",
     "troubleshooting",
     "co-op",
     "beginners-guide"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   },
   {
    "slug": "troubleshooting",
@@ -641,22 +784,23 @@
    "blurb": "Fix Android black screen, missing 3D models, unsigned OS warnings and save problems.",
    "related": [
     "download-platforms",
+    "updates",
     "co-op",
     "beginners-guide"
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   },
   {
    "slug": "about",
    "title": "About this guide",
    "plain": true,
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   },
   {
    "slug": "contact",
    "title": "Contact",
    "plain": true,
-   "updated": "2026-12-25"
+   "updated": "2026-12-30"
   }
  ]
 }

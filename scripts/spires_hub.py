@@ -12,7 +12,7 @@ GAME = 'https://thewowdb.com/spiresofazeroth/'
 REPO = 'https://github.com/Chrisl252/spiresofazeroth'
 BUILD = '20261126a'
 DESKTOP_VER = 'v1.0.6'
-UPDATED = '25 December 2026'
+UPDATED = '30 December 2026'
 
 
 def manifest():
@@ -39,15 +39,15 @@ def hero(figure_ref=''):
         'Browser · Windows · Mac · Linux · Android · iOS',
         f'Browser build {d["build"]} · App {d["desktop_release"]}',
         f'Updated {UPDATED}',
-        f'{len(d["classes"])} classes · {len(d["cards"])} cards · {len(d["zones"])} zones',
+        f'{len(d["classes"])} classes · {len(d["cards"])} cards · {len(d["zones"])} zones · 4 Raid Bosses',
     ]
     return _hub({}).hero(
         kicker='A Classic WoW roguelike deckbuilder', title='Spires of Azeroth', sub='Guide &amp; Wiki',
         deck='Draft iconic Classic spells, read enemy intents and climb 40 Azeroth zones solo or in 2-player Co-op. '
-             f'Play the original in a window below or jump straight to builds and databases.{figure_ref}',
+             f'Play the original in a window below or jump straight to builds, the 51-pt talent calculator and boss counters.{figure_ref}',
         status=status, actions=[
             ('Play now ↓', '#play', False),
-            ('Class tier list →', f'{P}tier-list/', True),
+            ('51-Pt Talent Calculator →', f'{P}talent-calculator/', True),
             ('Best builds →', f'{P}builds/', True),
         ])
 
@@ -122,7 +122,7 @@ def about():
     return f'''<article class="legal" id="guide"><header class="article-head"><span class="tag">Spires of Azeroth · About</span><h1>About the Spires of Azeroth guide</h1>
 <p class="byline">Megabonk.org · Updated {UPDATED} · Browser build {d["build"]}</p></header>
 <section id="who"><h2>Who runs this section</h2><p>This is an unofficial fan guide published by the editors of Megabonk.org. We are not Chrisl252, who develops Spires of Azeroth, we do not operate TheWoWDB where the browser version is hosted, and we are not Blizzard Entertainment. Warcraft names, spell icons and artwork belong to their respective owners.</p><p>Spires of Azeroth is an open-source, turn-based roguelike deckbuilder inspired by Classic World of Warcraft. It is separate from Blizzard’s MMO and separate from the real-time survival game Azeroth Survivors.</p></section>
-<section id="covers"><h2>What this section covers</h2><p>The <a href="{P}">guide home</a> lets you launch the original browser game in a click-loaded window and jump to every major system: our <a href="{P}beginners-guide/">Beginner’s Guide</a>, <a href="{P}tier-list/">Class Tier List</a>, <a href="{P}builds/">9 class build pages</a>, searchable databases for all {len(d["cards"])} <a href="{P}cards/">cards</a>, {len(d["relics"])} <a href="{P}relics-gear/">relics &amp; Tier 1 sets</a>, {sum(len(t["talents"]) for c in d["classes"] for t in c["trees"])} <a href="{P}talents-unlocks/">talents</a>, {len(d["zones"])} <a href="{P}bosses-zones/">zones &amp; raid bosses</a>, plus <a href="{P}co-op/">2-player Co-op</a>, <a href="{P}download-platforms/">Download &amp; Platforms</a> and <a href="{P}troubleshooting/">Troubleshooting</a>.</p></section>
+<section id="covers"><h2>What this section covers</h2><p>The <a href="{P}">guide home</a> lets you launch the original browser game in a click-loaded window and jump to every major system: our interactive <a href="{P}talent-calculator/">51-Point Talent Calculator</a>, <a href="{P}beginners-guide/">Beginner’s Guide</a>, <a href="{P}tier-list/">Class Tier List</a>, <a href="{P}races/">10 Races &amp; Racials</a>, <a href="{P}builds/">9 class build pages</a>, dedicated Act 6 Raid Boss guides (<a href="{P}bosses/ragnaros/">Ragnaros</a>, <a href="{P}bosses/nefarian/">Nefarian</a>, <a href="{P}bosses/cthun/">C’Thun</a>, <a href="{P}bosses/kelthuzad/">Kel’Thuzad</a>), searchable databases for all {len(d["cards"])} <a href="{P}cards/">cards</a>, {len(d["relics"])} <a href="{P}relics-gear/">relics &amp; Tier 1 sets</a>, {sum(len(t["talents"]) for c in d["classes"] for t in c["trees"])} <a href="{P}talents-unlocks/">talents</a>, {len(d["zones"])} <a href="{P}bosses-zones/">zones</a>, plus <a href="{P}co-op/">2-player Co-op</a>, <a href="{P}updates/">Updates &amp; Codes Status</a>, <a href="{P}download-platforms/">Download &amp; Platforms</a> and <a href="{P}troubleshooting/">Troubleshooting</a>.</p></section>
 <section id="sources"><h2>Where the data comes from</h2><ul>
 <li><strong>Game data files (build {d["build"]}):</strong> class stats, card texts, upgrades, talent hook formulas, Tier 1 sets, jewellery relics, potions, unlock thresholds, 40 zones, 4 final raid bosses and co-op rules are extracted directly from the live browser build at {ext(GAME, 'thewowdb.com')}.</li>
 <li><strong>Author repository:</strong> desktop, Android and unsigned iOS release packages, local Node dev-server setup and issue fixes come from {ext(REPO, 'Chrisl252/spiresofazeroth')}.</li>
