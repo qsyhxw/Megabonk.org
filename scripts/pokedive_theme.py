@@ -26,13 +26,14 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from play_recommendations import recommendations, stylesheet
 from site_analytics import _version_css, inject as inject_umami
 from game_seo import edit as edit_seo
+from pokedive_entities_pages import action_strip, build_arceus, build_garchomp, build_deoxys
 
 AD = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
 GAME_URL = 'https://pokedive.com/en/'
 WIKI_URL = 'https://pokedive.com/en/wiki/'
 WIKI_MOVES_URL = 'https://pokedive.com/en/wiki/moves/'
 DISCORD_URL = 'https://pokedive.com/discord'
-UPDATED = '25 December 2026'
+UPDATED = '30 December 2026'
 BYLINE = f'By Megabonk.org · Updated {UPDATED} · Unofficial fan-game guide. Pokémon artwork and names belong to their respective owners.'
 
 APEX_DATA = json.loads((ROOT / 'data' / 'pokedive-apex.json').read_text(encoding='utf-8'))
@@ -228,13 +229,13 @@ def build_hub():
         f'<a class="pd-btn ghost" href="/pokedive/raids-multiplayer/">Raids &amp; Co-op</a>'
         f'</div>'
         f'<div class="pd-quick-links">'
+        f'<a href="/pokedive/best-pokemon/#calculator">65/35 Build Calc</a>'
+        f'<a href="/pokedive/arceus/">Arceus Raid</a>'
+        f'<a href="/pokedive/garchomp/">Garchomp Build</a>'
+        f'<a href="/pokedive/deoxys/">Deoxys 4 Formes</a>'
         f'<a href="/pokedive/routes/">9 Routes &amp; Plates</a>'
-        f'<a href="/pokedive/haven/">Haven &amp; Items</a>'
-        f'<a href="/pokedive/best-pokemon/">Best Pokémon</a>'
-        f'<a href="/pokedive/moves/">Moves &amp; Ultimates</a>'
+        f'<a href="/pokedive/moves/">72 Moves Filter</a>'
         f'<a href="#codes">Codes &amp; Mailbox</a>'
-        f'<a href="/pokedive/mobile/">Mobile &amp; PWA</a>'
-        f'<a href="/pokedive/shinies/">Shiny Odds</a>'
         f'</div>'
         f'<p class="byline">{BYLINE}</p></div>{hero_fig}</div></section>'
     )
@@ -244,7 +245,7 @@ def build_hub():
         f'<span><b>Co-op</b> · 1–{PARTY_LIMITS["expedition_max"]}p expeditions · {PARTY_LIMITS["raid_max"]}p raids</span>'
         f'<span><b>Moves</b> · {len(MASTERY_CHAINS)} mastery chains · {len(ULTIMATES)} ultimates</span>'
         f'<span><b>Roster</b> · {POKEDEX_TOTAL} Pokémon ({len(APEX_LIST)} Apex)</span>'
-        '<span><b>Guides</b> · 8 pages updated 25 Dec 2026</span>'
+        '<span><b>Guides</b> · 11 pages updated 30 Dec 2026</span>'
         '</div></div>'
     )
 
@@ -270,6 +271,32 @@ def build_hub():
         f'<ul class="pd-tasks" data-hub-entries>{cards}</ul></div></section>'
     )
 
+    spotlights = (
+        '<section class="pd-section" id="spotlights"><div class="wrap">'
+        '<h2>Featured builds &amp; raid boss guides</h2>'
+        '<p class="pd-lede">Deep single-entity loadouts linked directly to the 65/35 Build Calculator and 72-chain Moves filter.</p>'
+        '<ul class="pd-spotlight-grid">'
+        '<li class="pd-spotlight-card">'
+        '<div class="pd-spotlight-top"><img src="/assets/pokedive/pokemon/arceus-40.webp" width="40" height="40" loading="lazy" alt="Arceus sprite in PokéDive">'
+        '<div><strong>Arceus Raid &amp; Build (#493)</strong><span>Hall of Origin · 9 Plates · 120 All-Stats</span></div></div>'
+        '<p>Craft the Azure Flute from all 9 route Plates, counter 3 mid-fight Plate swaps, lock Judgment + Hyper Voice/Protect and farm Bottle Caps.</p>'
+        '<div class="pd-spotlight-actions"><a class="primary" href="/pokedive/arceus/">Arceus guide →</a><a class="secondary" href="/pokedive/best-pokemon/?preset=arceus#calculator">65/35 Calc</a></div>'
+        '</li>'
+        '<li class="pd-spotlight-card">'
+        '<div class="pd-spotlight-top"><img src="/assets/pokedive/pokemon/garchomp-40.webp" width="40" height="40" loading="lazy" alt="Garchomp sprite in PokéDive">'
+        '<div><strong>Garchomp Build &amp; Floors (#445)</strong><span>Apex Dragon/Ground · F9 Gible → F94+</span></div></div>'
+        '<p>Exact Gible (F9), Gabite (F26) and Garchomp (F94+) rescue routes, 112.5 65/35 attack blend, Dragon Pulse → Draco Meteor and Deep Layer items.</p>'
+        '<div class="pd-spotlight-actions"><a class="primary" href="/pokedive/garchomp/">Garchomp guide →</a><a class="secondary" href="/pokedive/best-pokemon/?preset=garchomp#calculator">65/35 Calc</a></div>'
+        '</li>'
+        '<li class="pd-spotlight-card">'
+        '<div class="pd-spotlight-top"><img src="/assets/pokedive/pokemon/deoxys-40.webp" width="40" height="40" loading="lazy" alt="Deoxys sprite in PokéDive">'
+        '<div><strong>Deoxys Raid &amp; 4 Formes (#386)</strong><span>Origin Island · Town Meteorite · 180 Atk/Spe</span></div></div>'
+        '<p>Beat all 4 Orbital Raid phases (Gravity, Zig-Zag, Triangle Shield, Psycho Boost) and pick Attack, Speed or Defense Forme for every mode.</p>'
+        '<div class="pd-spotlight-actions"><a class="primary" href="/pokedive/deoxys/">Deoxys guide →</a><a class="secondary" href="/pokedive/best-pokemon/?preset=deoxys-attack#calculator">65/35 Calc</a></div>'
+        '</li>'
+        '</ul></div></section>'
+    )
+
     preview = (
         '<section class="pd-section" id="preview"><div class="wrap"><h2>Quick facts</h2><div class="pd-preview">'
         f'<div class="pd-card"><h3>Endgame Raids &amp; Coliseum</h3><div class="pd-odds">'
@@ -288,10 +315,10 @@ def build_hub():
     )
 
     updates_data = [
+        ('2026-12-30', '30 Dec 2026', 'Arceus, Garchomp & Deoxys deep guides + interactive 65/35 Build Calculator', 'Published dedicated single-entity guides for Arceus (9 Plates/Azure Flute), Garchomp (Gible F9→Garchomp F94+) and Deoxys (4 Formes), plus a URL-shareable 65/35 Build Calculator and 63 Apex route filter.', '/pokedive/best-pokemon/#calculator'),
         ('2026-12-25', '25 Dec 2026', 'Moves database, 4 ten-player raids, Coliseum & Mailbox codes synced', f'Added the filterable {len(MASTERY_CHAINS)}-chain Moves & Ultimates database, the {len(RAIDS)}-raid & Coliseum co-op guide, Premier Ball ×2 shiny rules, IV Forge floors and PWA save-transfer codes.', '/pokedive/raids-multiplayer/'),
         ('2026-12-23', '23 Dec 2026', 'Everstone, 22 client languages, HUD toggles & Apex guide added', f'Added Everstone and all {len(HELD_ITEMS)} Held Items to Haven, synced 22 client languages and mobile HUD hide toggles, and published the {len(APEX_LIST)}-Pokémon Apex & no-immunity type guide.', '/pokedive/best-pokemon/'),
         ('2026-12-05', '5 Dec 2026', 'Official PokéDive Wiki & 9-Route Deep Layers synced', 'Added full 9-biome guardian tables, 14 haven buildings Lv 1–4, 4 HMs and 65/35 combat rules.', '/pokedive/routes/'),
-        ('2026-11-15', 'v0.6+', 'Global servers & shiny rate update', 'NA, SA and Asia servers, Kecleon Shop Lv 4 and 1/200 baseline shiny odds.', '/pokedive/shinies/'),
     ]
     ups = ''.join(
         f'<li><time datetime="{iso}">{lab}</time><div><a href="{u}">{escape(t)}</a><span>{escape(d)}</span></div></li>'
@@ -372,11 +399,14 @@ def build_hub():
 
         ('next', 'Next guides',
          '<ul>'
+         '<li><a href="/pokedive/arceus/">Arceus Raid, 9 Plates &amp; Build</a> — Azure Flute unlock, 3 Plate swaps, Judgment moves and Bottle Caps.</li>'
+         '<li><a href="/pokedive/garchomp/">Garchomp Build &amp; Spawn Floors</a> — Gible F9 to Garchomp F94+ routes, 112.5 65/35 blend and best moves.</li>'
+         '<li><a href="/pokedive/deoxys/">Deoxys Orbital Raid &amp; 4 Formes</a> — Origin Island phases, Town Meteorite swaps and Normal/Speed/Defense/Attack builds.</li>'
          '<li><a href="/pokedive/routes/">Routes, bosses &amp; legendaries</a> — all 9 biomes, guardians, Arceus Plates and Deep Items.</li>'
          f'<li><a href="/pokedive/moves/">Moves, evolutions &amp; ultimates</a> — searchable {len(MASTERY_CHAINS)} mastery chains, 7 status combos and {len(ULTIMATES)} type ultimates.</li>'
          f'<li><a href="/pokedive/raids-multiplayer/">Raids, Coliseum &amp; co-op</a> — Arceus, Deoxys, Articuno, Three Regis, 4 Coliseum leagues and Haunted Mansion.</li>'
          f'<li><a href="/pokedive/haven/">Haven buildings, HMs &amp; items</a> — Rock Smash, {len(HELD_ITEMS)} Held Items, Everstone, IV Forge and 65/35 stats.</li>'
-         f'<li><a href="/pokedive/best-pokemon/">Best Pokémon, starters &amp; types</a> — {len(APEX_LIST)} Apex Pokémon, {len(APEX_STARTERS)} Apex starters and no-immunity counters.</li>'
+         f'<li><a href="/pokedive/best-pokemon/">Best Pokémon, starters &amp; 65/35 Calculator</a> — {len(APEX_LIST)} filterable Apex Pokémon, {len(APEX_STARTERS)} Apex starters and no-immunity counters.</li>'
          '<li><a href="/pokedive/mobile/">Mobile, PWA &amp; save transfer codes</a> — landscape setup, 22 languages and HUD toggles.</li>'
          '<li><a href="/pokedive/shinies/">Shiny odds &amp; Day Care</a> — 1/200 odds, Premier Ball ×2, Gleam Incense and breeding rules.</li>'
          '<li><a href="/guides/pokemon-games-like-megabonk/">Compare PokeBonk and PokéSurvivor</a> if you want horde-survival runs instead.</li>'
@@ -419,7 +449,7 @@ def build_hub():
 
     recs = recommendations('pokedive')
     main = (
-        f'<main id="main">{hero}{status}{tasks}{preview}{updates}'
+        f'<main id="main">{hero}{status}{tasks}{spotlights}{preview}{updates}'
         f'<div class="wrap pd-guide-wrap"><h2 class="pd-guide-title" id="full-guide">The full starting guide</h2>'
         f'<div class="article-layout">{toc}{prose}</div>{faq}{recs}</div></main>'
     )
@@ -451,7 +481,14 @@ def build_routes():
     ) + '</ul>'
 
     route_rows = [
-        [f'<strong>{escape(name)}</strong>', escape(res), escape(PLATE_BY_ROUTE[name]), escape(types), escape(haz), f'<strong>{escape(deep)}</strong>: {escape(dmech)}']
+        [
+            f'<strong>{escape(name)}</strong>',
+            escape(res),
+            f'<a href="/pokedive/arceus/#plates">{escape(PLATE_BY_ROUTE[name])}</a>',
+            escape(types),
+            escape(haz),
+            f'<strong>{escape(deep)}</strong>: {escape(dmech)} · <a href="/pokedive/best-pokemon/?route={name.replace(" ", "+")}#apex-roster">Filter Apex →</a>',
+        ]
         for _, name, res, types, haz, deep, dmech, *_ in biomes
     ]
 
@@ -512,6 +549,14 @@ def build_routes():
     ) + '</nav>'
     prose = '<article class="prose">' + ''.join(f'<section id="{i}"><h2>{h}</h2>{t}</section>' for i, h, t in sections) + '</article>'
 
+    routes_strip = action_strip([
+        ('/pokedive/arceus/#plates', 'Arceus 9-Plate Checklist'),
+        ('/pokedive/garchomp/#getting-garchomp', 'Garchomp F9→F94+ Routes'),
+        ('/pokedive/best-pokemon/?route=Golden+Canyon#apex-roster', 'Golden Canyon Counters'),
+        ('/pokedive/best-pokemon/?route=Storm+Plant#apex-roster', 'Storm Plant Counters'),
+        ('/pokedive/moves/?sort=damage', 'Highest-Damage Moves'),
+    ], 'Route tools and build links')
+
     main = (
         f'<main class="wrap" id="main">'
         f'<nav class="crumbs" data-reg aria-label="Breadcrumb"><a href="/pokedive/">PokeDive</a> <span aria-hidden="true">›</span> <span aria-current="page">Routes, bosses &amp; legendaries</span></nav>'
@@ -519,6 +564,7 @@ def build_routes():
         f'<h1>{h1}</h1>'
         f'<div class="answer"><p><strong>PokéDive has 9 endless routes with alphas every 5 floors, Escape Ropes every 10, legendary guardians on floors 25/50/75/100, permanent Route Seals, 9 Arceus Plates, and a Deep Layer starting on floor 26.</strong> '
         f'Farm Berries in Mossy Woods/Gloom Marsh, Materials in Golden Canyon/Forgotten Ruins/Ember Crater, and Shards in Fungal Grove/Frost Grotto/Sunken Reef/Storm Plant.</p></div>'
+        f'{routes_strip}'
         f'<p class="byline">{BYLINE}</p></header>'
         f'<div class="article-layout">{toc}{prose}</div></main>'
     )
@@ -660,6 +706,14 @@ def build_haven():
     ) + '</nav>'
     prose = '<article class="prose">' + ''.join(f'<section id="{i}"><h2>{h}</h2>{t}</section>' for i, h, t in sections) + '</article>'
 
+    haven_strip = action_strip([
+        ('/pokedive/best-pokemon/?preset=garchomp#calculator', '65/35 Dojo Damage Calculator'),
+        ('/pokedive/moves/?status=Burned', 'Filter Burned Status Combos'),
+        ('/pokedive/garchomp/#items-routes', 'Garchomp Held Items'),
+        ('/pokedive/arceus/#shiny-reroll', 'Arceus Bottle Caps & Dojo'),
+        ('/pokedive/deoxys/#moves-items', 'Deoxys Safety Goggles Setup'),
+    ], 'Haven build calculators and item links')
+
     main = (
         f'<main class="wrap" id="main">'
         f'<nav class="crumbs" data-reg aria-label="Breadcrumb"><a href="/pokedive/">PokeDive</a> <span aria-hidden="true">›</span> <span aria-current="page">Haven, HMs &amp; items</span></nav>'
@@ -667,6 +721,7 @@ def build_haven():
         f'<h1>{h1}</h1>'
         f'<div class="answer"><p><strong>Build production buildings and Houses first, unlock MO01 Rock Smash at Smeargle’s Studio Lv 1, open IV Forge at Dojo Lv {IV_FORGE["standard_dojo_lv"]} + Floor {IV_FORGE["standard_floor"]}, and upgrade Unown Library Lv 1–4 for late-game Held Items.</strong> '
         f'Every attack scales off 65% of the higher attack stat + 35% of the lower one, and carrying an Everstone triggers awakening instead of mid-run evolution.</p></div>'
+        f'{haven_strip}'
         f'<p class="byline">{BYLINE}</p></header>'
         f'<div class="article-layout">{toc}{prose}</div></main>'
     )
@@ -678,49 +733,52 @@ def build_best_pokemon():
     desc = f'PokéDive best Pokémon & starters by official Pokédex rarity: all {len(APEX_LIST)} Apex Pokémon, {len(APEX_STARTERS)} Apex starter finals, Garchomp floors and the 18-type no-immunity chart.'
     h1 = 'PokeDive best Pokémon, starters & type counters'
 
-    def mon_card(slug, name, sub):
-        return (
-            f'<li class="pd-mon-card">'
-            f'<img class="px-art" src="/assets/pokedive/pokemon/{slug}-40.webp" width="40" height="40" loading="eager" alt="">'
-            f'<div><strong>{escape(name)}</strong><span>{escape(sub)}</span></div></li>'
+    def mon_card(slug, name, sub, href=None):
+        inner = (
+            f'<img class="px-art" src="/assets/pokedive/pokemon/{slug}-40.webp" width="40" height="40" loading="eager" alt="{escape(name)} portrait in PokéDive">'
+            f'<div><strong>{escape(name)}</strong><span>{escape(sub)}</span></div>'
         )
+        if href:
+            return f'<li><a class="pd-mon-card" href="{href}">{inner}</a></li>'
+        return f'<li class="pd-mon-card">{inner}</li>'
 
     starter_cards = '<ul class="pd-mon-grid">' + ''.join([
-        mon_card('charizard', 'Charizard (Charmander)', 'Apex · Fire / Flying'),
-        mon_card('typhlosion', 'Typhlosion (Cyndaquil)', 'Apex · Fire'),
-        mon_card('swampert', 'Swampert (Mudkip)', 'Apex · Water / Ground'),
-        mon_card('infernape', 'Infernape (Chimchar)', 'Apex · Fire / Fighting'),
-        mon_card('delphox', 'Delphox (Fennekin)', 'Apex · Fire / Psychic'),
+        mon_card('charizard', 'Charizard (Charmander)', 'Apex · Fire / Flying · Calc', '/pokedive/best-pokemon/?preset=charizard#calculator'),
+        mon_card('typhlosion', 'Typhlosion (Cyndaquil)', 'Apex · Fire · Moves', '/pokedive/moves/?type=Fire'),
+        mon_card('swampert', 'Swampert (Mudkip)', 'Apex · Water / Ground · Calc', '/pokedive/best-pokemon/?preset=swampert#calculator'),
+        mon_card('infernape', 'Infernape (Chimchar)', 'Apex · Fire / Fighting · Calc', '/pokedive/best-pokemon/?preset=infernape#calculator'),
+        mon_card('delphox', 'Delphox (Fennekin)', 'Apex · Fire / Psychic · Moves', '/pokedive/moves/?type=Psychic'),
     ]) + '</ul>'
 
     apex_feature_cards = '<ul class="pd-mon-grid">' + ''.join([
-        mon_card('garchomp', 'Garchomp (#445)', 'Apex · Dragon / Ground · F94+'),
-        mon_card('dragonite', 'Dragonite (#149)', 'Apex · Dragon / Flying · 5 routes'),
-        mon_card('metagross', 'Metagross (#376)', 'Apex · Steel / Psychic · 7 routes'),
-        mon_card('tyranitar', 'Tyranitar (#248)', 'Apex · Rock / Dark · 6 routes'),
-        mon_card('volcarona', 'Volcarona (#637)', 'Apex · Bug / Fire · 3 routes'),
+        mon_card('garchomp', 'Garchomp (#445)', 'Full Build Guide · F94+', '/pokedive/garchomp/'),
+        mon_card('arceus', 'Arceus (#493)', '9-Plate Raid & Build', '/pokedive/arceus/'),
+        mon_card('deoxys', 'Deoxys (#386)', '4 Formes & Orbital Raid', '/pokedive/deoxys/'),
+        mon_card('dragonite', 'Dragonite (#149)', 'Apex · Dragon / Flying · 5 routes', '/pokedive/moves/?type=Dragon'),
+        mon_card('metagross', 'Metagross (#376)', 'Apex · Steel / Psychic · 7 routes', '/pokedive/moves/?type=Steel'),
+        mon_card('tyranitar', 'Tyranitar (#248)', 'Apex · Rock / Dark · 6 routes', '/pokedive/moves/?type=Dark'),
     ]) + '</ul>'
 
     starter_rows = [
         [
             f'<strong>{escape(s["starter"])}</strong> → {escape(s["final"])}',
             f'<span class="pd-badge{" epic" if s["rarity"] != "Apex" else ""}">{escape(s["rarity"])}</span>',
-            escape(' / '.join(s['types'])),
+            ' / '.join(f'<a href="/pokedive/moves/?type={escape(tp)}">{escape(tp)}</a>' for tp in s['types']),
             escape(', '.join(s['biomes'])),
         ]
         for s in STARTERS_LIST
     ]
 
     route_counter_rows = [
-        ['<strong>Mossy Woods</strong> (Berries)', 'Grass, Bug, Normal, Flying, Fairy, Poison', '<strong>Fire, Ice, Flying, Steel</strong> (Fire sweeps Grass & Bug)', 'Grass, Fighting, Dark'],
-        ['<strong>Golden Canyon</strong> (Materials)', 'Ground, Rock, Fighting, Steel, Normal, Dark', '<strong>Water, Grass, Fighting, Ground</strong> (Swampert & Infernape cover 4 of 6)', 'Fire, Electric, Poison'],
-        ['<strong>Gloom Marsh</strong> (Berries)', 'Poison, Water, Grass, Bug, Ghost, Dark, Ground', '<strong>Ground, Psychic, Fire, Ice</strong> (Ground hits Poison hard with no immunities)', 'Fairy, Grass, Fighting'],
-        ['<strong>Forgotten Ruins</strong> (Materials)', 'Rock, Ground, Psychic, Ghost, Steel, Fighting', '<strong>Water, Ground, Dark, Ghost</strong> (Watch Fighting & Psychic incoming hits)', 'Normal, Poison, Electric'],
-        ['<strong>Ember Crater</strong> (Materials)', 'Fire, Rock, Ground, Dragon, Steel, Ghost, Dark', '<strong>Water, Ground, Fighting</strong> (Swampert & Garchomp shine here)', 'Grass, Bug, Ice, Steel'],
-        ['<strong>Fungal Grove</strong> (Shards)', 'Grass, Bug, Poison, Fairy, Psychic, Dark', '<strong>Fire, Flying, Steel, Poison</strong> (Fire/Flying & Bug/Fire clear fast)', 'Fighting, Dragon, Water'],
-        ['<strong>Frost Grotto</strong> (Shards)', 'Ice, Water, Steel, Psychic, Fairy, Normal', '<strong>Fighting, Fire, Electric, Steel</strong> (Infernape & Magnezone counter Ice/Steel)', 'Dragon, Grass, Flying'],
-        ['<strong>Sunken Reef</strong> (Shards)', 'Water, Ice, Poison, Psychic, Flying', '<strong>Electric, Rock, Grass, Dark</strong> (Electric hits Water & Flying hard)', 'Fire, Ground, Fighting'],
-        ['<strong>Storm Plant</strong> (Shards)', 'Electric, Steel', '<strong>Ground, Fire, Fighting</strong> (Ground hits both Electric & Steel super effectively)', 'Water, Flying, Ice'],
+        ['<strong>Mossy Woods</strong> (Berries)', 'Grass, Bug, Normal, Flying, Fairy, Poison', '<a href="/pokedive/moves/?type=Fire"><strong>Fire</strong></a>, Ice, Flying, Steel · <a href="/pokedive/best-pokemon/?route=Mossy+Woods#apex-roster">Filter Apex →</a>', 'Grass, Fighting, Dark'],
+        ['<strong>Golden Canyon</strong> (Materials)', 'Ground, Rock, Fighting, Steel, Normal, Dark', '<a href="/pokedive/moves/?type=Water"><strong>Water</strong></a>, Grass, Fighting, Ground · <a href="/pokedive/best-pokemon/?route=Golden+Canyon#apex-roster">Filter Apex →</a>', 'Fire, Electric, Poison'],
+        ['<strong>Gloom Marsh</strong> (Berries)', 'Poison, Water, Grass, Bug, Ghost, Dark, Ground', '<a href="/pokedive/moves/?type=Ground"><strong>Ground</strong></a>, Psychic, Fire, Ice · <a href="/pokedive/best-pokemon/?route=Gloom+Marsh#apex-roster">Filter Apex →</a>', 'Fairy, Grass, Fighting'],
+        ['<strong>Forgotten Ruins</strong> (Materials)', 'Rock, Ground, Psychic, Ghost, Steel, Fighting', '<a href="/pokedive/moves/?type=Ghost"><strong>Ghost</strong></a>, Water, Ground, Dark · <a href="/pokedive/best-pokemon/?route=Forgotten+Ruins#apex-roster">Filter Apex →</a>', 'Normal, Poison, Electric'],
+        ['<strong>Ember Crater</strong> (Materials)', 'Fire, Rock, Ground, Dragon, Steel, Ghost, Dark', '<a href="/pokedive/moves/?type=Water"><strong>Water</strong></a>, Ground, Fighting · <a href="/pokedive/best-pokemon/?route=Ember+Crater#apex-roster">Filter Apex →</a>', 'Grass, Bug, Ice, Steel'],
+        ['<strong>Fungal Grove</strong> (Shards)', 'Grass, Bug, Poison, Fairy, Psychic, Dark', '<a href="/pokedive/moves/?type=Fire"><strong>Fire</strong></a>, Flying, Steel, Poison · <a href="/pokedive/best-pokemon/?route=Fungal+Grove#apex-roster">Filter Apex →</a>', 'Fighting, Dragon, Water'],
+        ['<strong>Frost Grotto</strong> (Shards)', 'Ice, Water, Steel, Psychic, Fairy, Normal', '<a href="/pokedive/moves/?type=Fighting"><strong>Fighting</strong></a>, Fire, Electric, Steel · <a href="/pokedive/best-pokemon/?route=Frost+Grotto#apex-roster">Filter Apex →</a>', 'Dragon, Grass, Flying'],
+        ['<strong>Sunken Reef</strong> (Shards)', 'Water, Ice, Poison, Psychic, Flying', '<a href="/pokedive/moves/?type=Electric"><strong>Electric</strong></a>, Rock, Grass, Dark · <a href="/pokedive/best-pokemon/?route=Sunken+Reef#apex-roster">Filter Apex →</a>', 'Fire, Ground, Fighting'],
+        ['<strong>Storm Plant</strong> (Shards)', 'Electric, Steel', '<a href="/pokedive/moves/?type=Ground"><strong>Ground</strong></a>, Fire, Fighting · <a href="/pokedive/best-pokemon/?route=Storm+Plant#apex-roster">Filter Apex →</a>', 'Water, Flying, Ice'],
     ]
 
     no_imm_rows = [
@@ -739,12 +797,98 @@ def build_best_pokemon():
         for t in TYPE_CHART
     ]
 
-    apex_rows = [
-        [f'#{p["dex_no"]:04d}', f'<strong>{escape(p["name"])}</strong>', escape(' / '.join(p['types'])), escape(', '.join(p['biomes']))]
-        for p in APEX_LIST
-    ]
+    apex_routes = ['Mossy Woods', 'Golden Canyon', 'Gloom Marsh', 'Forgotten Ruins', 'Ember Crater', 'Fungal Grove', 'Frost Grotto', 'Sunken Reef', 'Storm Plant']
+    apex_types = sorted({tp for p in APEX_LIST for tp in p['types']})
+    route_opts = '<option value="">All 9 routes</option>' + ''.join(f'<option value="{escape(r)}">{escape(r)}</option>' for r in apex_routes)
+    apex_type_opts = '<option value="">All 18 types</option>' + ''.join(f'<option value="{escape(t)}">{escape(t)}</option>' for t in apex_types)
+
+    calc_html = (
+        '<div class="pd-calc-box">'
+        '<form id="pd-calc-form" class="pd-calc-grid" aria-label="PokéDive 65/35 Damage and Dojo Build Calculator">'
+        '<div class="pd-filter-field"><label for="pd-calc-preset">Pokémon preset</label>'
+        '<select id="pd-calc-preset">'
+        '<option value="garchomp">Garchomp (Apex · 130/80)</option>'
+        '<option value="arceus">Arceus (Legendary · 120/120)</option>'
+        '<option value="deoxys-attack">Deoxys Attack (180/180)</option>'
+        '<option value="deoxys-speed">Deoxys Speed (95/95 · 180 Spe)</option>'
+        '<option value="deoxys-defense">Deoxys Defense (70/70 · 160 Def)</option>'
+        '<option value="deoxys-normal">Deoxys Normal (150/150)</option>'
+        '<option value="charizard">Charizard (Apex · 84/109)</option>'
+        '<option value="swampert">Swampert (Apex · 110/85)</option>'
+        '<option value="infernape">Infernape (Apex · 104/104)</option>'
+        '</select></div>'
+        '<div class="pd-filter-field"><label for="pd-calc-dojo">Makuhita Dojo (+4%/sess)</label>'
+        '<select id="pd-calc-dojo">'
+        '<option value="0">0 sessions (+0%)</option>'
+        '<option value="3">Lv 1 max · 3 sessions (+12%)</option>'
+        '<option value="5">Lv 2 max · 5 sessions (+20%)</option>'
+        '<option value="8" selected>Lv 3 max · 8 sessions (+32%)</option>'
+        '</select></div>'
+        '<div class="pd-filter-field"><label for="pd-calc-nature">Nature / Mint</label>'
+        '<select id="pd-calc-nature">'
+        '<option value="1.1" selected>Offensive (+10%)</option>'
+        '<option value="1.0">Neutral (0%)</option>'
+        '<option value="0.9">Defensive (−10%)</option>'
+        '</select></div>'
+        '<div class="pd-filter-field"><label for="pd-calc-protein">Protein stacks (+15%)</label>'
+        '<select id="pd-calc-protein">'
+        '<option value="0">0 Protein (+0%)</option>'
+        '<option value="1" selected>1 Protein (+15%)</option>'
+        '<option value="2">2 Proteins (+30%)</option>'
+        '<option value="3">3 Proteins (+45%)</option>'
+        '</select></div>'
+        '</form>'
+        '<div class="pd-calc-checks">'
+        '<label><input type="checkbox" id="pd-calc-curry" checked> Spinda’s Spicy Curry (+12% Damage)</label>'
+        '<label><input type="checkbox" id="pd-calc-milk"> Spinda’s Moomoo Milk (+25 Max HP)</label>'
+        '</div>'
+        '<div class="pd-calc-stats" aria-live="polite">'
+        '<div class="pd-calc-stat"><span>65/35 Base Blend</span><b id="pd-out-blend">112.5</b></div>'
+        '<div class="pd-calc-stat"><span>Buffed Damage Index</span><b id="pd-out-dmg">210.4</b></div>'
+        '<div class="pd-calc-stat"><span>Avg Defense (Def/Sp.D)</span><b id="pd-out-def">90.0</b></div>'
+        '<div class="pd-calc-stat"><span>Effective HP Index</span><b id="pd-out-hp">142.6</b></div>'
+        '</div>'
+        '<p class="pd-calc-summary" id="pd-out-summary">Garchomp (Dragon / Ground): 65/35 base blend 112.5 (Atk 130 / Sp.A 80) → 210.4 with Dojo +32% (8/8), +10% nature, Protein ×1 + Spicy Curry.</p>'
+        '<div class="pd-tool-bar">'
+        '<div class="pd-calc-links" id="pd-out-links"><a href="/pokedive/garchomp/">Open Garchomp guide →</a><a href="/pokedive/moves/?type=Dragon">Filter Dragon mastery moves →</a></div>'
+        '<div class="pd-share-wrap"><button type="button" class="pd-share-btn" id="pd-calc-share">Copy Share Link</button><span class="pd-share-note" id="pd-calc-share-note" aria-live="polite"></span></div>'
+        '</div></div>'
+    )
+
+    apex_filter_bar = (
+        '<form class="filter-bar pd-filters pd-apex-filters" id="pd-apex-filter" role="search" aria-label="Filter all 63 PokéDive Apex Pokémon">'
+        '<div class="pd-filter-field"><label for="pd-apex-search">Search Apex Pokémon</label>'
+        '<input id="pd-apex-search" type="search" maxlength="80" placeholder="e.g. Garchomp, Metagross, Dragon…" autocomplete="off"></div>'
+        f'<div class="pd-filter-field"><label for="pd-apex-route">Route</label><select id="pd-apex-route">{route_opts}</select></div>'
+        f'<div class="pd-filter-field"><label for="pd-apex-type">Type</label><select id="pd-apex-type">{apex_type_opts}</select></div>'
+        '<button type="button" class="pd-filter-reset" id="pd-apex-reset">Reset</button>'
+        '</form>'
+        f'<p class="pd-filter-meta" id="pd-apex-count" aria-live="polite">Showing {len(APEX_LIST)} of {len(APEX_LIST)} official Apex Pokémon</p>'
+    )
+
+    apex_trs = []
+    for p in APEX_LIST:
+        biomes_attr = '|'.join(p['biomes'])
+        types_attr = '|'.join(p['types'])
+        search_attr = f'#{p["dex_no"]:04d} {p["name"]} {" ".join(p["types"])} {" ".join(p["biomes"])}'
+        name_cell = f'<a href="/pokedive/garchomp/"><strong>{escape(p["name"])}</strong> (Full Guide →)</a>' if p['slug'] == 'garchomp' else f'<strong>{escape(p["name"])}</strong>'
+        type_cell = ' / '.join(f'<a href="/pokedive/moves/?type={escape(tp)}">{escape(tp)}</a>' for tp in p['types'])
+        apex_trs.append(
+            f'<tr data-slug="{escape(p["slug"])}" data-biomes="{escape(biomes_attr, quote=True)}" data-types="{escape(types_attr, quote=True)}" data-search="{escape(search_attr, quote=True)}">'
+            f'<td>#{p["dex_no"]:04d}</td><td>{name_cell}</td><td>{type_cell}</td><td>{escape(", ".join(p["biomes"]))}</td></tr>'
+        )
+    apex_trs.append('<tr id="pd-apex-empty" class="pd-empty-row" hidden><td colspan="4">No Apex Pokémon match that route and type filter. Click Reset to show all 63.</td></tr>')
+    apex_table = (
+        '<div class="table-wrap" role="region" aria-label="All 63 official Apex rarity Pokémon in PokéDive; scroll on small screens" tabindex="0">'
+        '<table><thead><tr><th scope="col">Dex #</th><th scope="col">Apex Pokémon (63 total)</th><th scope="col">Types (Moves Link)</th><th scope="col">Routes where it spawns</th></tr></thead>'
+        f'<tbody id="pd-apex-body">{"".join(apex_trs)}</tbody></table></div>'
+    )
 
     sections = [
+        ('calculator', '65/35 Build Calculator (Dojo, Nature, Protein & Café)',
+         '<p>Because PokéDive scales every attack off <strong>65% of your higher attack stat + 35% of the lower one</strong>, use this zero-storage calculator to compare Apex carries and Raid mythicals with Makuhita Dojo (+32% max), Mints, Protein and Spinda’s Café dishes, then copy a shareable URL for your co-op squad:</p>'
+         + calc_html),
+
         ('starters', f'Best starters: {len(APEX_STARTERS)} Apex finals vs {len(EPIC_STARTERS)} Epic finals',
          f'<p>Across the {len(STARTERS_LIST)} Gen 1–9 starter lines in the official PokéDive Pokédex, exactly <strong>{len(APEX_STARTERS)} final evolutions</strong> sit in the <strong>Apex</strong> rarity tier (one tier below Legendary, alongside pseudo-legendaries) while the remaining {len(EPIC_STARTERS)} sit in <strong>Epic</strong>. '
          f'Because <strong>Fire</strong> sweeps your opening Mossy Woods runs and <strong>Water/Ground</strong> dominates Golden Canyon, Forgotten Ruins and Ember Crater, <strong>Mudkip (Swampert)</strong>, <strong>Chimchar (Infernape)</strong> and <strong>Charmander (Charizard)</strong> are the cleanest early-to-late picks:</p>'
@@ -753,19 +897,20 @@ def build_best_pokemon():
          + table(['Starter → Final form', 'Official rarity', 'Final types', 'Wild rescue routes (final form)'], starter_rows, 'All 27 Gen 1 to 9 starter final forms in PokéDive')),
 
         ('route-counters', 'Best types to bring on all 9 routes',
-         '<p>Routes never change enemy types mid-expedition, so matching your Pokémon’s type to the route matters more than chasing a single universal carry. Use this matrix alongside the <a href="/pokedive/routes/">9-route guardian guide</a> and <a href="/pokedive/raids-multiplayer/">10-player raid &amp; Deoxys 4-Forme roster guide</a>:</p>'
-         + table(['Route (resource)', 'Main enemy types', 'Best attacking types to bring', 'Avoid bringing (weak on route)'], route_counter_rows, 'Best counter types for all 9 PokéDive routes')),
+         '<p>Routes never change enemy types mid-expedition, so matching your Pokémon’s type to the route matters more than chasing a single universal carry. Use the direct links below to filter matching Apex carries or mastery moves alongside the <a href="/pokedive/routes/">9-route guardian guide</a> and <a href="/pokedive/raids-multiplayer/">10-player raid guide</a>:</p>'
+         + table(['Route (resource)', 'Main enemy types', 'Best attacking types & Apex filter', 'Avoid bringing (weak on route)'], route_counter_rows, 'Best counter types for all 9 PokéDive routes')),
 
         ('no-immunities', f'PokéDive’s no-immunity rule & full {len(TYPE_CHART)}-type chart',
          '<p><strong>In PokéDive, nothing is immune to any type.</strong> Every matchup that deals zero damage in the main-series games deals reduced ("not very effective") damage here instead. That means Ground can still damage Flying enemies, Electric still damages Ground enemies, and you can never rely on a Ghost or Flying immunity to ignore hits:</p>'
          + table(['Matchup', 'Main-series Pokémon', 'PokéDive rule'], no_imm_rows, 'Main-series immunities changed to resistances in PokéDive')
          + table(['Type', 'Hits hard (Super effective)', 'Hits weakly (Not very effective)', 'Careful against (Weak to)', 'Holds up well (Resists)'], type_rows, 'Complete 18-type PokéDive matchup chart')),
 
-        ('apex-roster', f'All {len(APEX_LIST)} official Apex Pokémon & where to rescue them',
+        ('apex-roster', f'Filter all {len(APEX_LIST)} official Apex Pokémon by route & type',
          f'<p>The official {ext(WIKI_URL, "PokéDive Pokédex")} classifies its {POKEDEX_TOTAL} Pokémon into six rarity tiers: <strong>Legendary (88)</strong>, <strong>Apex ({len(APEX_LIST)})</strong>, <strong>Epic (158)</strong>, <strong>Rare (266)</strong>, <strong>Uncommon (205)</strong> and <strong>Common (191)</strong>. '
-         f'Apex Pokémon are the top non-legendary targets for deep runs (including pseudo-legendaries, Ultra Beasts and Paradox forms). For example, <strong>Garchomp (#0445)</strong> spawns as a <em>Frequent</em> rescue from <strong>Floor 94+</strong> in Golden Canyon, Gloom Marsh, Forgotten Ruins and Ember Crater — or you can rescue Gible earlier and evolve it mid-run (Gible Lv 24 → Gabite Lv 48 → Garchomp):</p>'
+         f'Use our dedicated deep guides for <a href="/pokedive/garchomp/">Garchomp (Gible F9 → Garchomp F94+)</a>, <a href="/pokedive/arceus/">Arceus (9-Plate Raid)</a> and <a href="/pokedive/deoxys/">Deoxys (4 Formes)</a>, or filter all 63 Apex species below:</p>'
          + apex_feature_cards
-         + table(['Dex #', f'Apex Pokémon ({len(APEX_LIST)} total)', 'Types', 'Routes where it spawns'], apex_rows, 'All 63 official Apex rarity Pokémon in PokéDive')),
+         + apex_filter_bar
+         + apex_table),
 
         ('faq', 'Quick questions on best Pokémon & types',
          '<details><summary>What are the best starters in PokéDive?</summary><p>Five Gen 1–9 starters reach the official Apex rarity tier at final evolution: Mudkip (Swampert), Chimchar (Infernape), Charmander (Charizard), Cyndaquil (Typhlosion) and Fennekin (Delphox). Charmander/Chimchar clear early Mossy Woods fastest, while Mudkip covers Golden Canyon, Forgotten Ruins and Ember Crater.</p></details>'
@@ -774,9 +919,25 @@ def build_best_pokemon():
     ]
 
     toc = '<nav class="toc" aria-label="On this page"><strong>On this page</strong>' + ''.join(
-        f'<a href="#{i}">{h}</a>' for i, h, _ in sections
+        f'<a href="#{i}">{h}</a>' for i, h in [
+            ('calculator', '65/35 Build Calculator'),
+            ('starters', 'Best Starters (27)'),
+            ('route-counters', '9-Route Counters'),
+            ('no-immunities', '18-Type Chart'),
+            ('apex-roster', f'Filter {len(APEX_LIST)} Apex'),
+            ('faq', 'FAQ'),
+        ]
     ) + '</nav>'
     prose = '<article class="prose">' + ''.join(f'<section id="{i}"><h2>{h}</h2>{t}</section>' for i, h, t in sections) + '</article>'
+
+    best_strip = action_strip([
+        ('/pokedive/garchomp/', 'Garchomp Deep Build'),
+        ('/pokedive/arceus/', 'Arceus 9-Plate Raid'),
+        ('/pokedive/deoxys/', 'Deoxys 4 Formes'),
+        ('#calculator', '65/35 Damage Calculator'),
+        ('#apex-roster', 'Filter 63 Apex Pokémon'),
+        ('/pokedive/moves/', 'Filter 72 Move Evolutions'),
+    ], 'Best Pokémon tools and entity guides')
 
     main = (
         f'<main class="wrap" id="main">'
@@ -785,10 +946,12 @@ def build_best_pokemon():
         f'<h1>{h1}</h1>'
         f'<div class="answer"><p><strong>Five starter finals sit in PokéDive’s official Apex rarity tier — Charizard, Typhlosion, Swampert, Infernape and Delphox — alongside {len(APEX_LIST) - len(APEX_STARTERS)} other Apex powerhouses like Garchomp, Metagross and Dragonite.</strong> '
         f'Pick Fire for early Mossy Woods, Water/Ground for Canyon/Crater, and remember that PokéDive removes all type immunities.</p></div>'
+        f'{best_strip}'
         f'<p class="byline">{BYLINE}</p></header>'
         f'<div class="article-layout">{toc}{prose}</div></main>'
     )
-    return page_shell('/pokedive/best-pokemon/', title, desc, '/assets/pokedive/pokemon/garchomp-40.webp', 'other', main)
+    extra_js = '<script defer src="/assets/pokedive/roster-planner.js"></script>'
+    return page_shell('/pokedive/best-pokemon/', title, desc, '/assets/pokedive/pokemon/garchomp-40.webp', 'other', main, extra_scripts=extra_js)
 
 
 def build_moves():
@@ -810,17 +973,34 @@ def build_moves():
         '<option value="cooldown">Cooldown (Short–Long)</option>'
     )
 
+    preset_bar = (
+        '<div class="pd-preset-bar" aria-label="Quick filter presets">'
+        '<strong>Quick filters:</strong>'
+        '<a href="/pokedive/moves/?status=Burned" data-move-preset="status=Burned">Burned Combos</a>'
+        '<a href="/pokedive/moves/?status=Soaked" data-move-preset="status=Soaked">Soaked Combos</a>'
+        '<a href="/pokedive/moves/?status=Exposed" data-move-preset="status=Exposed">Exposed Combos</a>'
+        '<a href="/pokedive/moves/?status=Paralyzed" data-move-preset="status=Paralyzed">Paralyzed Combos</a>'
+        '<a href="/pokedive/moves/?shape=Line&amp;sort=damage" data-move-preset="shape=Line&sort=damage">High-Dmg Lines</a>'
+        '<a href="/pokedive/moves/?sort=cooldown" data-move-preset="sort=cooldown">Fast Cooldown</a>'
+        '</div>'
+    )
+
     filter_bar = (
         '<form class="filter-bar pd-filters" id="pd-moves-filter" role="search" aria-label="Filter and sort PokéDive move mastery chains">'
         '<div class="pd-filter-field"><label for="pd-move-search">Search move or evolution</label>'
-        '<input id="pd-move-search" type="search" placeholder="e.g. Flamethrower, Blast Burn, Freeze…" autocomplete="off"></div>'
+        '<input id="pd-move-search" type="search" maxlength="80" placeholder="e.g. Flamethrower, Blast Burn, Freeze…" autocomplete="off"></div>'
         f'<div class="pd-filter-field"><label for="pd-move-type">Type</label><select id="pd-move-type">{type_opts}</select></div>'
         f'<div class="pd-filter-field"><label for="pd-move-shape">Shape</label><select id="pd-move-shape">{shape_opts}</select></div>'
         f'<div class="pd-filter-field"><label for="pd-move-status">Status</label><select id="pd-move-status">{status_opts}</select></div>'
         f'<div class="pd-filter-field"><label for="pd-move-sort">Sort by</label><select id="pd-move-sort" data-sort="type">{sort_opts}</select></div>'
         '<button type="button" class="pd-filter-reset" id="pd-move-reset">Reset</button>'
         '</form>'
+        + preset_bar
+        + '<div class="pd-tool-bar">'
         f'<p class="pd-filter-meta" id="pd-moves-count" aria-live="polite">Showing {len(MASTERY_CHAINS)} of {len(MASTERY_CHAINS)} mastery evolution chains</p>'
+        '<div class="pd-share-wrap"><button type="button" class="pd-share-btn" id="pd-move-share">Copy Share Link</button>'
+        '<span class="pd-share-note" id="pd-move-share-note" aria-live="polite"></span></div>'
+        '</div>'
     )
 
     mastery_trs = []
@@ -908,9 +1088,17 @@ def build_moves():
         ]
     ) + '</nav>'
 
+    moves_strip = action_strip([
+        ('/pokedive/garchomp/#stats-moves', 'Garchomp Dragon/Ground Kit'),
+        ('/pokedive/arceus/#build-moves', 'Arceus Judgment Kit'),
+        ('/pokedive/deoxys/#moves-items', 'Deoxys Psychic Kit'),
+        ('/pokedive/best-pokemon/#calculator', '65/35 Build Calculator'),
+        ('/pokedive/haven/#held-items', 'Cell Battery & Held Items'),
+    ], 'Move build guides and calculators')
+
     prose = (
         '<article class="prose">'
-        f'<div id="mastery-chains">{filter_bar}{mastery_table}</div>'
+        f'<div id="mastery-chains">{filter_bar}{mastery_table}{moves_strip}</div>'
         + ''.join(f'<section id="{i}"><h2>{h}</h2>{t}</section>' for i, h, t in sections)
         + '</article>'
     )
@@ -1000,18 +1188,20 @@ def build_raids_multiplayer():
     sections = [
         ('arceus', f'Arceus Raid: all {len(ARCEUS_PLATES)} Plates, Azure Flute & Bottle Caps',
          f'<p><strong>Arceus is a 1–{PARTY_LIMITS["raid_max"]} player Lv 50 raid in the Hall of Origin (10-minute timer, no bag items, no Escape Rope).</strong> '
+         f'Read our dedicated <a href="/pokedive/arceus/"><strong>Arceus Raid, 9-Plate &amp; Judgment Build Guide →</strong></a> for exact 120-all-stats math, Held Items and Bottle Cap priorities. '
          f'Before you can enter from the Pillar in your haven, defeat the route guardians across all 9 biomes to collect all <strong>{len(ARCEUS_PLATES)} Plates</strong> and craft the <strong>Azure Flute</strong>:</p>'
          + plates_table
          + '<ol>'
          '<li>Craft the <strong>Azure Flute</strong> once all 9 Plates are collected and launch or join a 1–10 player lobby from the Town Pillar.</li>'
-         '<li>Prepare for <strong>three mid-fight Plate swaps</strong>: Arceus changes both its type and its Judgment attack type three times during the 10-minute Final Judgment countdown, so bring mixed party types (<a href="/pokedive/best-pokemon/#no-immunities">no type immunities apply</a>).</li>'
+         '<li>Prepare for <strong>three mid-fight Plate swaps</strong>: Arceus changes both its type and its Judgment attack type three times during the 10-minute Final Judgment countdown, so bring mixed party types (<a href="/pokedive/best-pokemon/?type=Fighting#apex-roster">filter Fighting counters →</a>; <a href="/pokedive/best-pokemon/#no-immunities">no type immunities apply</a>).</li>'
          '<li>After defeating Arceus, it joins your haven. Spend <strong>Bottle Caps</strong> to raise any chosen IV of your Arceus straight to <strong>31</strong>, or spend Raid Coins to <strong>reroll for Shiny Arceus</strong> (1% base + 5% pity per roll while preserving all IVs and Dojo training).</li>'
          '</ol>'),
 
         ('deoxys', f'Orbital Raid · Deoxys ({len(DEOXYS_FORMES)} Formes & Town Meteorite)',
          f'<p><strong>Collect 5 Fragments and calibrate the Orbital Radar</strong> to challenge Deoxys on Origin Island (1–{PARTY_LIMITS["raid_max"]} players, Lv 50, 8-minute timer, no items/Escape Rope). '
+         'See our dedicated <a href="/pokedive/deoxys/"><strong>Deoxys 4-Forme Build &amp; Orbital Raid Guide →</strong></a> for exact per-mode Forme loadouts, Psychic mastery moves and Safety Goggles thresholds. '
          'During the fight Deoxys rotates through four distinct phases: <strong>Gravity</strong> (pull/push core + asteroids), <strong>Zig-Zag</strong> (high-speed dashes leaving laser walls), <strong>Triangle Shield</strong> (flank or shatter the shield for a 5-second stun window), and <strong>Psycho Boost</strong> (take cover in rock shadows before the 3-second telegraph detonates).</p>'
-         '<p>Once recruited, place the 2×2 <strong>Town Meteorite</strong> decor in your haven to switch between all four Formes for free:</p>'
+         '<p>Once recruited, place the 2×2 <strong>Town Meteorite</strong> decor in your haven to switch between all four Formes for free (<a href="/pokedive/best-pokemon/?preset=deoxys-attack#calculator">compare all 4 Formes in the 65/35 Calculator →</a>):</p>'
          + deoxys_table),
 
         ('seasonal-raids', 'Articuno (Seafoam Islands) & Three Regis (Sealed Chamber)',
@@ -1054,6 +1244,14 @@ def build_raids_multiplayer():
         + '</article>'
     )
 
+    raids_strip = action_strip([
+        ('/pokedive/arceus/', 'Arceus 9-Plate Deep Guide'),
+        ('/pokedive/deoxys/', 'Deoxys 4-Forme Deep Guide'),
+        ('/pokedive/best-pokemon/?type=Fighting#apex-roster', 'Fighting Counters (Arceus)'),
+        ('/pokedive/best-pokemon/?type=Ghost#apex-roster', 'Ghost Counters (Deoxys)'),
+        ('/pokedive/best-pokemon/?preset=deoxys-attack#calculator', 'Raid 65/35 Damage Calc'),
+    ], 'Raid boss guides and counter filters')
+
     main = (
         f'<main class="wrap" id="main">'
         f'<nav class="crumbs" data-reg aria-label="Breadcrumb"><a href="/pokedive/">PokeDive</a> <span aria-hidden="true">›</span> <span aria-current="page">Raids, Coliseum &amp; co-op</span></nav>'
@@ -1061,6 +1259,7 @@ def build_raids_multiplayer():
         f'<h1>{h1}</h1>'
         f'<div class="answer"><p><strong>PokéDive features {len(RAIDS)} ten-player Lv 50 raids (Arceus, Deoxys, Articuno and Three Regis), a 4-league Coliseum arena with zero town-resource cost, and 1–{PARTY_LIMITS["expedition_max"]} player co-op expeditions.</strong> '
         f'Collect all 9 route Plates for the Azure Flute (Arceus) or 5 Fragments for the Orbital Radar (Deoxys), and clear Gold/Master Coliseum for Bottle Caps.</p></div>'
+        f'{raids_strip}'
         f'<p class="byline">{BYLINE}</p></header>'
         f'<div class="article-layout">{toc}{prose}</div></main>'
     )
@@ -1134,6 +1333,14 @@ def build_mobile():
     ) + '</nav>'
     prose = '<article class="prose"><div id="choose">' + quick_table + '</div>' + ''.join(f'<section id="{i}"><h2>{h}</h2>{t}</section>' for i, h, t in sections) + '</article>'
 
+    mobile_strip = action_strip([
+        ('/pokedive/best-pokemon/#calculator', '65/35 Build Calculator'),
+        ('/pokedive/moves/', 'Filter 72 Move Evolutions'),
+        ('/pokedive/garchomp/', 'Garchomp Build & Floors'),
+        ('/pokedive/arceus/', 'Arceus 9-Plate Raid'),
+        ('/pokedive/deoxys/', 'Deoxys 4 Formes'),
+    ], 'Quick links after mobile setup')
+
     main = (
         f'<main class="wrap" id="main">'
         f'<nav class="crumbs" data-reg aria-label="Breadcrumb"><a href="/pokedive/">PokeDive</a> <span aria-hidden="true">›</span> <span aria-current="page">Mobile, PWA &amp; offline limits</span></nav>'
@@ -1141,6 +1348,7 @@ def build_mobile():
         f'<h1>{h1}</h1>'
         f'<div class="answer"><p><strong>Play PokéDive on mobile in landscape via pokedive.com/en/ (22 client languages), or install it as a home-screen PWA and import your session with a Save Transfer Code.</strong> '
         f'There is no official APK/IPA download and no offline mode — use the HUD hide toggles and 60 FPS cap on phones.</p></div>'
+        f'{mobile_strip}'
         f'<p class="byline">{BYLINE}</p></header>'
         f'<div class="article-layout">{toc}{prose}</div></main>'
     )
@@ -1230,13 +1438,21 @@ def build_shinies():
          '<details><summary>Does Fauna Shake increase shiny odds in PokéDive?</summary><p>No. Spinda’s Café Fauna Shake improves species rarity on personal rescues with no shiny boost — use Premier Balls (×2 pull odds) or buy Gleam Incense at Kecleon Shop Lv 4 for +25% rescue shiny chance over 15 floors.</p></details>'),
 
         ('next', 'Next guides',
-         '<p>Plan where to hunt with <a href="/pokedive/routes/">all 9 routes and Deep Layers</a>, see <a href="/pokedive/raids-multiplayer/">Raid shiny rerolls &amp; Bottle Caps</a>, check <a href="/pokedive/best-pokemon/">all 63 Apex Pokémon</a>, or return to the <a href="/pokedive/">PokéDive start guide</a>.</p>'),
+         '<p>Plan where to hunt with <a href="/pokedive/routes/">all 9 routes and Deep Layers</a>, check <a href="/pokedive/arceus/#shiny-reroll">Arceus shiny rerolls &amp; Bottle Caps</a>, <a href="/pokedive/deoxys/#shiny-reroll">Deoxys global shiny milestones</a>, <a href="/pokedive/garchomp/#getting-garchomp">Garchomp rescue floors</a>, or open the <a href="/pokedive/best-pokemon/#calculator">65/35 Build Calculator &amp; 63 Apex filter</a>.</p>'),
     ]
 
     toc = '<nav class="toc" aria-label="On this page"><strong>On this page</strong>' + ''.join(
         f'<a href="#{i}">{h}</a>' for i, h, _ in sections
     ) + '</nav>'
     prose = '<article class="prose">' + ''.join(f'<section id="{i}"><h2>{h}</h2>{t}</section>' for i, h, t in sections) + '</article>'
+
+    shinies_strip = action_strip([
+        ('/pokedive/arceus/#shiny-reroll', 'Arceus Shiny Reroll Math'),
+        ('/pokedive/deoxys/#shiny-reroll', 'Deoxys Shiny Milestone'),
+        ('/pokedive/garchomp/#getting-garchomp', 'Garchomp Day Care & Floors'),
+        ('/pokedive/best-pokemon/#apex-roster', 'Filter 63 Apex Targets'),
+        ('/pokedive/haven/#prep', 'Premier Ball & Gleam Incense'),
+    ], 'Shiny hunting target guides')
 
     main = (
         f'<main class="wrap" id="main">'
@@ -1245,10 +1461,25 @@ def build_shinies():
         f'<h1>{h1}</h1>'
         f'<div class="answer"><p><strong>PokéDive’s baseline shiny rate is 1 in 200 (v0.6+), Premier Balls (Floor 25) double pull shiny odds (×2), and Gleam Incense at Kecleon Shop Lv 4 adds +25% shiny chance on rescues for 15 floors.</strong> '
         f'Always confirm shiny status back in your haven before releasing duplicates, and pair compatible species at Chansey Day Care Lv 3–4.</p></div>'
+        f'{shinies_strip}'
         f'<p class="byline">{BYLINE}</p></header>'
         f'<div class="article-layout">{toc}{prose}</div></main>'
     )
     return page_shell('/pokedive/shinies/', title, desc, '/assets/pokedive/grovyle-shiny-40.webp', 'other', main)
+
+
+def _entity_ctx():
+    return {
+        'table': table,
+        'ext': ext,
+        'page_shell': page_shell,
+        'BYLINE': BYLINE,
+        'ARCEUS_PLATES': ARCEUS_PLATES,
+        'DEOXYS_FORMES': DEOXYS_FORMES,
+        'MOVES_BY_SLUG': {m['slug']: m for m in MASTERY_CHAINS},
+        'GAME_URL': GAME_URL,
+        'DISCORD_URL': DISCORD_URL,
+    }
 
 
 BUILDERS = {
@@ -1260,6 +1491,9 @@ BUILDERS = {
     '/pokedive/raids-multiplayer/': build_raids_multiplayer,
     '/pokedive/mobile/': build_mobile,
     '/pokedive/shinies/': build_shinies,
+    '/pokedive/arceus/': lambda: build_arceus(_entity_ctx()),
+    '/pokedive/garchomp/': lambda: build_garchomp(_entity_ctx()),
+    '/pokedive/deoxys/': lambda: build_deoxys(_entity_ctx()),
 }
 
 
