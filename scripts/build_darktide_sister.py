@@ -3,7 +3,6 @@
 Single source of truth (zero third-party dependencies, Python stdlib only):
 - Game data: data/darktide-sister-data.json
 - Page manifest: data/darktide-sister-pages.json (synced with scripts/register_page.py)
-- Single-entity page renderers: scripts/darktide_sister_entities.py
 - Public contact: config/site-contact.json
 """
 import argparse
@@ -16,14 +15,6 @@ import sys
 from html import escape
 from pathlib import Path
 
-from darktide_sister_entities import (
-    build_eviscerator_page,
-    build_mace_page,
-    build_meltagun_page,
-    build_shield_page,
-    build_stakethrower_page,
-    next_actions_strip,
-)
 from site_analytics import write_html
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -209,6 +200,811 @@ def shell(
     )
     return clean_html(html)
 
+
+
+def next_actions_strip(links):
+    items = []
+    for href, label, primary in links:
+        cls = ' class="primary-action"' if primary else ""
+        items.append(f'<a{cls} href="{escape(href, quote=True)}">{escape(label)}</a>')
+    return '<div class="next-actions-strip" aria-label="Next build actions">' + "".join(items) + "</div>"
+
+
+def _toc(items):
+    return (
+        '<nav class="article-toc" aria-label="On this page">'
+        + "".join(f'<a href="{escape(href, quote=True)}">{escape(label)}</a>' for href, label in items)
+        + "</nav>"
+    )
+
+
+def build_mace_page(data, helpers):
+    m = data["meta"]
+    b = next(x for x in data["builds"] if x["id"] == "burning-mace-bruiser")
+    w = next(x for x in data["weapons"] if x["id"] == "mace-of-the-righteous")
+    img_tag = helpers["img_tag"]
+    faq_section = helpers["faq_section"]
+    breadcrumb_ld = helpers["breadcrumb_ld"]
+    shell = helpers["shell"]
+    BASE = helpers["BASE"]
+
+    faqs = [
+        {
+            "q": "What is the best dump stat for Mace of the Righteous in Darktide?",
+            "a": "Dump Defences to 60% and keep Damage, Capacity, Crowd Control, and Penetration at 80%. Capacity directly controls how fast you fill and hold the 3-segment Ardour smoke gauge, so never dump Capacity.",
+        },
+        {
+            "q": "Are Execution and Unstoppable Force the best Blessings for Mace of the Righteous?",
+            "a": "Yes for frontline Havoc and Auric play. Unstoppable Force lets fully charged heavies ignore Enemy Hit Mass for unlimited horde cleave, while Execution (+20% damage vs Staggered) amplifies both your mace swings and the Burn ticks applied once Ardour ignites.",
+        },
+        {
+            "q": "How does the Mace of the Righteous Ardour smoke special work?",
+            "a": "Landing attacks fills a 3-segment Ardour meter that ignites the weapon to inflict Burn stacks on hit. Pressing Weapon Special spends one-third of the bar to drop a Purifying Incense smoke cloud that burns nearby enemies and breaks enemy Gunner sightlines — chainable up to three times from a full meter.",
+        },
+        {
+            "q": "Should Burning Mace run 3x Health Curios or Toughness Curios?",
+            "a": "Run 3x +20% Health (400 Rating) if you pair Shield of Aversion with Unshakable Faith so soaking chip damage safely refunds up to 30% Faith. Swap to 2x +17% Toughness + 1x +20% Health if you prefer a larger Toughness cushion in pub lobbies.",
+        },
+    ]
+
+    calc_href = "/darktide-sister/acts-of-faith-talents/?preset=burning-mace#faith-calculator"
+    loadout_card = (
+        '<div class="loadout top-pick-loadout">'
+        '<div class="loadout-head">'
+        '<p class="loadout-title">Burning Mace Bruiser (80/80/80/80/60 Defences)</p>'
+        '<div class="loadout-meta">'
+        '<span class="tag-badge tier-s">S-Tier Bruiser</span>'
+        '<span class="tag-badge">Auric Damnation · Havoc</span>'
+        "</div></div>"
+        '<div class="loadout-slots">'
+        f'<div class="slot-card">{img_tag(b["melee_icon"], alt="", eager=True)}<div class="slot-info"><span class="slot-label">Melee · Dump Defences 60%</span><span class="slot-val">Mace of the Righteous Mk II</span><span class="slot-note">Execution IV + Unstoppable Force IV</span></div></div>'
+        f'<div class="slot-card">{img_tag("/assets/darktide-sister/icons/weapons/stakethrower.webp", alt="", eager=True)}<div class="slot-info"><span class="slot-label">Ranged · Dump Mobility 60%</span><span class="slot-val">Stakethrower Mk VII / Hand Flamer</span><span class="slot-note">Puncture + Surgical (or Blaze Away)</span></div></div>'
+        f'<div class="slot-card">{img_tag(b["keystone_icon"], alt="", eager=True)}<div class="slot-info"><span class="slot-label">Keystone · Center Branch</span><span class="slot-val">God Emperor\'s Beacon</span><span class="slot-note">25 Radiance = +25% DR · spend &ge;15 Faith for +50% Impact/Cleave (8s)</span></div></div>'
+        f'<div class="slot-card">{img_tag(b["acts"][0]["icon"], alt="", eager=True)}<div class="slot-info"><span class="slot-label">Acts · 85 Faith w/ Resilience</span><span class="slot-val">Shield of Aversion + Sanctification</span><span class="slot-note">65 + 35 Base · Unshakable Faith refund</span></div></div>'
+        "</div>"
+        f'<p class="slot-note"><strong>Perks:</strong> +25% Flak Armoured · +25% Carapace Armoured. <strong>Curios:</strong> 3x +20% Health (+4% Ability Regen, +20% Gunner DR, +12% Revive Speed). '
+        f'<a href="{calc_href}"><strong>Open this exact Faith setup in the Calculator &rarr;</strong></a></p>'
+        + next_actions_strip([
+            (calc_href, "Test 65+35 Faith in Calculator", True),
+            ("/darktide-sister/weapons-tier-list/?slot=Melee&q=Mace#weapon-table", "Filter Mace Blessings Table", False),
+            ("/darktide-sister/blade-and-shield-build/", "Compare Blade & Shield Tank", False),
+            ("/darktide-sister/penitent-eviscerator-build/", "Compare Eviscerator DPS", False),
+            ("/darktide-sister/stakethrower-guide/", "Stakethrower Pairing Guide", False),
+            ("/darktide-sister/leveling-guide/#leveling-tracker", "1-30 Leveling Checklist", False),
+        ])
+        + "</div>"
+    )
+
+    all_b_rows = "".join(
+        f'<tr><td><strong>{escape(bl.split(" (")[0])}</strong></td><td>{escape(bl[bl.find("(")+1:-1] if "(" in bl else bl)}</td></tr>'
+        for bl in w["all_blessings"]
+    )
+    alt_rows = "".join(
+        f'<tr><td>{escape(a["missing"])}</td><td><strong>{escape(a["swap"])}</strong></td><td>{escape(a["tradeoff"])}</td></tr>'
+        for a in b["alternatives"]
+    ) + (
+        '<tr><td>Need pure Carapace armor break</td><td><strong>Burning Persecution IV + Execution IV</strong></td>'
+        '<td>Adds up to 20% Brittleness on Burning Crushers; trades unlimited heavy cleave through mixed poxwalkers.</td></tr>'
+        '<tr><td>Want faster Toughness recovery on solo runs</td><td><strong>Slow and Steady IV + Unstoppable Force IV</strong></td>'
+        '<td>Restores 15–24% Toughness per charged Heavy; lowers single-target staggered Burn DPS compared to Execution.</td></tr>'
+    )
+
+    main_html = (
+        '<nav class="breadcrumbs" aria-label="Breadcrumb" data-reg></nav>'
+        "<h1>Darktide Mace of the Righteous Build, Dump Stat &amp; Best Blessings</h1>"
+        f'<p class="byline">Megabonk.org · Updated {escape(m["updated_display"])} <span class="patch-pill">{escape(m["patch"])}</span></p>'
+        + loadout_card
+        + _toc([
+            ("#dump-stat", "Dump Stat (60% Defences)"),
+            ("#blessings", "Best Blessings & Perks"),
+            ("#ardour-combos", "Ardour Smoke & Combos"),
+            ("#talents-faith", "Talents & Faith Loop"),
+            ("#alternatives", "Substitutions"),
+            ("#mistakes", "Mistakes"),
+            ("#faq", "FAQ"),
+        ])
+        + '<section id="dump-stat">'
+        "<h2>Best Dump Stat for Mace of the Righteous: Always Dump Defences (60%)</h2>"
+        "<p>Roll your Power 500 <strong>Sanctified Mk II Mace of the Righteous</strong> to <strong>80% Damage, 80% Capacity, 80% Crowd Control, 80% Penetration, and 60% Defences</strong>. "
+        "At Power 500 the mace outputs <strong>132 Light Attack</strong> and <strong>289 Heavy Attack</strong> baseline damage, relying on wide Relentless sweeps to stagger entire Rager and Mauler packs.</p>"
+        '<div class="table-wrap"><table class="ds-table">'
+        "<thead><tr><th>Modifier Bar</th><th>Target Roll</th><th>Why It Matters on Mace Mk II</th></tr></thead>"
+        "<tbody>"
+        "<tr><td><strong>Damage</strong></td><td>80%</td><td>Scales raw Heavy sweep damage (289 base) and vertical strikedown breakpoints on Flak and Carapace elites.</td></tr>"
+        "<tr><td><strong>Capacity</strong></td><td>80% (Never Dump)</td><td>Governs your 3-segment Ardour charge rate and Purifying Incense smoke charges — dumping Capacity starves both Burn uptime and anti-gunner smoke.</td></tr>"
+        "<tr><td><strong>Crowd Control</strong></td><td>80%</td><td>Increases cleave impact and attack speed so Heavy sweeps reliably stagger Maulers and trigger Execution (+20% damage vs Staggered).</td></tr>"
+        "<tr><td><strong>Penetration</strong></td><td>80%</td><td>Crucial for Carapace and Flak damage multipliers when chaining Push-Attack into vertical strikedowns on Crushers.</td></tr>"
+        '<tr><td><strong>Defences</strong></td><td><strong>60% Dump Stat</strong></td><td>Only affects sprint cost and block efficiency; Shield of Aversion (75% DR) and God Emperor\'s Beacon (+25% DR) cover frontline defense far better.</td></tr>'
+        "</tbody></table></div>"
+        '<div class="ds-grid-2">'
+        f'<figure class="game-frame">{img_tag("/assets/darktide-sister/frames/mace-loadout-800.webp", alt="In-game loadout screen showing Mace of the Righteous Mk II with Execution and Unstoppable Force, Stakethrower Mk VII, and triple 400 Rating Health Curios")}</figure>'
+        f'<figure class="game-frame">{img_tag("/assets/darktide-sister/frames/mace-burn-test-800.webp", alt="Mace of the Righteous testing in the Psykanium showing the three-segment Ardour flame arc around the crosshair")}</figure>'
+        "</div></section>"
+        + '<section id="blessings">'
+        "<h2>Best Blessings &amp; Perks (Execution + Unstoppable Force)</h2>"
+        "<p><strong>Primary pairing:</strong> <strong>Execution IV</strong> (+20% Damage Bonus vs Staggered enemies) + <strong>Unstoppable Force IV</strong> (+10% Damage on Fully Charged Heavies and ignores Enemy Hit Mass). "
+        "Because every charged Mace Heavy staggers targets on impact and applies Burn once Ardour ignites, Execution scales both your follow-up swings and your active Burn ticks, while Unstoppable Force prevents Carapace armor from stopping your sweep mid-pack.</p>"
+        "<p><strong>Perks:</strong> Lock <strong>+25% Flak Armoured</strong> and <strong>+25% Carapace Armoured</strong> so heavy strikedowns clean up Crushers and Scab Ragers without burning Stakethrower or Meltagun ammo.</p>"
+        '<div class="table-wrap"><table class="ds-table">'
+        "<thead><tr><th>Official Mace Blessing</th><th>Effect Range (Tier I–IV)</th></tr></thead>"
+        f"<tbody>{all_b_rows}</tbody></table></div>"
+        "</section>"
+        + '<section id="ardour-combos">'
+        "<h2>Ardour Gauge, Incense Smoke &amp; Optimal Attack Combos</h2>"
+        '<div class="ds-grid-2">'
+        '<div class="ds-card"><h3>Horde Clear &amp; Burn Loop</h3>'
+        "<p>Chain <strong>L1 or H1 &rarr; H2 &rarr; H1</strong> wide horizontal Relentless sweeps. Fully charge H1/H2 whenever Unstoppable Force is slotted so your swing ignores Enemy Hit Mass and fills all three Ardour segments in 2–3 packs.</p>"
+        "<p>Once the mace head glows, keep sweeping to stack up to 12 Burn across staggered elites while Sanctified Protection feeds you constant Toughness DR.</p></div>"
+        '<div class="ds-card"><h3>Crusher &amp; Gunner Line Loop</h3>'
+        "<p>For single-target Carapace, use <strong>Push-Attack &rarr; Heavy Push Follow-up &rarr; H3 &rarr; L2</strong> vertical overhead Strikedowns aimed at head height.</p>"
+        "<p>When advancing into open Gunner lanes, tap <strong>Weapon Special</strong> (spends 1/3 Ardour) to drop a Purifying Incense smoke cloud that breaks ranged line-of-sight and ignites chargers inside the mist. You can chain up to 3 clouds back-to-back from a full gauge.</p></div>"
+        "</div></section>"
+        + '<section id="talents-faith">'
+        "<h2>Talent Tree, Acts of Faith &amp; Combat Rotation</h2>"
+        "<p>Route down the center branch into <strong>God Emperor's Beacon</strong> (25 Radiance stacks = +25% DR and +37.5% Faith Regen Speed) and pair <strong>Shield of Aversion (65 Faith)</strong> with <strong>Sanctification Grenade (35 Faith)</strong>. "
+        "With <strong>Miraculous Resilience (-15% Faith Cost)</strong>, the combined pair drops to <strong>85 Faith</strong> (55.25 + 29.75), letting you double-cast both Acts out of a standard 100-Faith pool with 15 Faith left over.</p>"
+        '<div class="ds-grid-2">'
+        '<div class="ds-card"><h3>Mandatory Talent Nodes</h3><ul>'
+        + "".join(f"<li>{escape(t)}</li>" for t in b["key_talents"])
+        + "</ul></div>"
+        '<div class="ds-card"><h3>4-Step Havoc Rotation</h3><ol class="ds-steps">'
+        + "".join(f"<li>{escape(s)}</li>" for s in b["loop"])
+        + "</ol></div></div>"
+        '<div class="ds-grid-2">'
+        f'<figure class="game-frame">{img_tag("/assets/darktide-sister/frames/talents-beacon-tree-800.webp", alt="Sisters Novitiate center talent branch showing God Emperor Beacon keystone and Lethal Proximity (+15% Ranged and +10% Melee within 12.5m)")}</figure>'
+        f'<figure class="game-frame">{img_tag("/assets/darktide-sister/frames/curios-loadout-800.webp", alt="In-game Curio inspection showing Guardian of the Lost Casket at 400 Rating with +20% Maximum Health, +4% Combat Ability Regeneration, +12% Ally Revive Speed, and +20% Damage Resistance vs Gunners")}</figure>'
+        "</div></section>"
+        + '<section id="alternatives">'
+        "<h2>Blessing &amp; Curio Substitutions</h2>"
+        '<div class="table-wrap"><table class="ds-table">'
+        "<thead><tr><th>If Missing / Situation</th><th>Swap To</th><th>Trade-Off</th></tr></thead>"
+        f"<tbody>{alt_rows}</tbody></table></div>"
+        "</section>"
+        + '<section id="mistakes">'
+        "<h2>Common Mace of the Righteous Mistakes to Avoid</h2><ul>"
+        + "".join(f"<li>{escape(ms)}</li>" for ms in b["mistakes"])
+        + "<li><strong>Ignoring Unshakable Faith on Shield of Aversion:</strong> Stepping briefly into Bomber fire or ranged bursts while shielded refunds up to 30% Faith and fuels non-stop Beacon shockwaves.</li>"
+        "<li><strong>Forgetting to pair Ranged Anti-Special:</strong> The mace dominates close range; pair it with a <a href=\"/darktide-sister/stakethrower-guide/\">Banisher Mk VII Stakethrower</a> for distant Snipers/Trappers or a <a href=\"/darktide-sister/meltagun-guide/\">Kantrael Mk Ib Meltagun</a> if your squad lacks boss burst.</li>"
+        "</ul></section>"
+        + faq_section(faqs)
+        + '<section class="related-guides" data-reg></section>'
+    )
+
+    ld = breadcrumb_ld([
+        ("Darktide Sister", BASE),
+        ("Best Builds", BASE + "best-builds/"),
+        ("Mace of the Righteous Build", BASE + "mace-of-the-righteous-build/"),
+    ])
+    html = shell(
+        BASE + "mace-of-the-righteous-build/",
+        "Darktide Mace of the Righteous Build, Dump Stat & Best Blessings",
+        "Best Darktide Mace of the Righteous build for Hotfix 1.14.3: 60% Defences dump stat, Execution + Unstoppable Force Blessings, Ardour smoke combos, and God Emperor's Beacon tree.",
+        main_html,
+        "/assets/darktide-sister/frames/mace-loadout-800.webp",
+        fmt="build",
+        tools=False,
+        extra_ld=ld,
+    )
+    return html, [f["q"] for f in faqs]
+
+
+def build_shield_page(data, helpers):
+    m = data["meta"]
+    b = next(x for x in data["builds"] if x["id"] == "holy-knight-shield")
+    w = next(x for x in data["weapons"] if x["id"] == "novitiate-blade-shield")
+    img_tag = helpers["img_tag"]
+    faq_section = helpers["faq_section"]
+    breadcrumb_ld = helpers["breadcrumb_ld"]
+    shell = helpers["shell"]
+    BASE = helpers["BASE"]
+
+    faqs = [
+        {
+            "q": "What is the best dump stat for Novitiate Blade and Shield?",
+            "a": "Dump Defences to 60% and keep Damage, First Target, Crowd Control, and Penetration at 80%. Blessed Shield plus a +3 Stamina Curio with Stamina Regeneration already cover block costs against Crusher patrols.",
+        },
+        {
+            "q": "Should I use Hallowed Mk Ia or Mk IIb Novitiate Blade and Shield?",
+            "a": "Pick Hallowed Mk Ia for mixed H1 shield bash > L1 > L2 horde control and snappy single-target pokes (now much stronger after Hotfix 1.14.3 doubled Light Vanguard first-target Flak modifier from 0.3 to 0.6). Pick Hallowed Mk IIb if you prefer continuous chained heavy vanguard sweeps (H1 > H2 > H3 > H2) for maximum auto-block uptime.",
+        },
+        {
+            "q": "How do you make Shield of Aversion feel overpowered in Havoc 40?",
+            "a": "Combine Shield of Aversion (65 Faith) with Miraculous Resilience (-15% Faith Cost -> 55.25 Faith), Unshakable Faith (up to 30% Faith reimbursement when shielded allies absorb hits), and God Emperor's Beacon (+37.5% Faith Regen at 25 Radiance). Always snap-turn to face teammates so all three allies sit inside the 12.5m frontal cone.",
+        },
+        {
+            "q": "Can Novitiate Blade and Shield block Crusher overheads and gunfire?",
+            "a": "Yes. It is Darktide's first Sword & Shield weapon that natively blocks frontal gunfire and normally unblockable Crusher overheads — especially when paired with My Faith is Unbreakable (10 Faith blocks unblockable attacks and caps health damage at 75).",
+        },
+    ]
+
+    calc_href = "/darktide-sister/acts-of-faith-talents/?preset=holy-knight#faith-calculator"
+    loadout_card = (
+        '<div class="loadout top-pick-loadout">'
+        '<div class="loadout-head">'
+        '<p class="loadout-title">Holy Knight Aegis Tank (Havoc 40 Anchor)</p>'
+        '<div class="loadout-meta">'
+        '<span class="tag-badge tier-s">S-Tier Tank</span>'
+        '<span class="tag-badge">Hotfix 1.14.3 Flak Buff</span>'
+        "</div></div>"
+        '<div class="loadout-slots">'
+        f'<div class="slot-card">{img_tag(b["melee_icon"], alt="", eager=True)}<div class="slot-info"><span class="slot-label">Melee · Dump Defences 60%</span><span class="slot-val">Novitiate Blade &amp; Shield Mk Ia / IIb</span><span class="slot-note">Execution IV + Shield Warfare IV</span></div></div>'
+        f'<div class="slot-card">{img_tag(b["ranged_icon"], alt="", eager=True)}<div class="slot-info"><span class="slot-label">Ranged · Special / Boss</span><span class="slot-val">Stakethrower Mk VII or Meltagun</span><span class="slot-note">Puncture + Surgical / Overwhelming Fire</span></div></div>'
+        f'<div class="slot-card">{img_tag(b["keystone_icon"], alt="", eager=True)}<div class="slot-info"><span class="slot-label">Keystone · Center Branch</span><span class="slot-val">God Emperor\'s Beacon</span><span class="slot-note">25 Radiance = +25% DR · +37.5% Faith Regen</span></div></div>'
+        f'<div class="slot-card">{img_tag(b["acts"][0]["icon"], alt="", eager=True)}<div class="slot-info"><span class="slot-label">Acts · 140.25 Faith (150 Pool)</span><span class="slot-val">Shield of Aversion + Icon of Purity</span><span class="slot-note">Path of the Reliquarius + Resilience</span></div></div>'
+        "</div>"
+        f'<p class="slot-note"><strong>Curios:</strong> 1x +3 Stamina (420) + 2x +20% Health (400) — +4% Ability Regen, +20% Gunner DR, +12% Revive Speed / Stamina Regen. '
+        f'<a href="{calc_href}"><strong>Open 150-Faith Shield + Icon setup in Calculator &rarr;</strong></a></p>'
+        + next_actions_strip([
+            (calc_href, "Test Shield + Icon in Calculator", True),
+            ("/darktide-sister/weapons-tier-list/?slot=Melee&q=Shield#weapon-table", "Filter Shield Blessings", False),
+            ("/darktide-sister/mace-of-the-righteous-build/", "Compare Burning Mace Build", False),
+            ("/darktide-sister/stakethrower-guide/", "Stakethrower Pairing", False),
+            ("/darktide-sister/meltagun-guide/", "Meltagun Boss Swap", False),
+            ("/darktide-sister/acts-of-faith-talents/#zealot-synergy", "Zealot Unkillable Synergy", False),
+        ])
+        + "</div>"
+    )
+
+    all_b_rows = "".join(
+        f'<tr><td><strong>{escape(bl.split(" (")[0])}</strong></td><td>{escape(bl[bl.find("(")+1:-1] if "(" in bl else bl)}</td></tr>'
+        for bl in w["all_blessings"]
+    )
+    alt_rows = "".join(
+        f'<tr><td>{escape(a["missing"])}</td><td><strong>{escape(a["swap"])}</strong></td><td>{escape(a["tradeoff"])}</td></tr>'
+        for a in b["alternatives"]
+    ) + (
+        '<tr><td>Running without Path of the Reliquarius (100 Pool)</td><td><strong>Swap Icon of Purity &rarr; Sanctification Grenade (35)</strong></td>'
+        '<td>Drops combined cost to 85 Faith (with Resilience), enabling double-casts inside the default 100-Faith bar.</td></tr>'
+        '<tr><td>Struggling with Crusher stamina drain</td><td><strong>Slot Last Guard IV (-30% Block Cost)</strong></td>'
+        '<td>Creates a shockwave push on Block Break; trades away Shield Warfare bash damage.</td></tr>'
+    )
+
+    main_html = (
+        '<nav class="breadcrumbs" aria-label="Breadcrumb" data-reg></nav>'
+        "<h1>Darktide Novitiate Blade and Shield Build (Mk Ia vs Mk IIb Tank)</h1>"
+        f'<p class="byline">Megabonk.org · Updated {escape(m["updated_display"])} <span class="patch-pill">{escape(m["patch"])}</span></p>'
+        + loadout_card
+        + _toc([
+            ("#marks-comparison", "Mk Ia vs Mk IIb & 1.14.3 Buff"),
+            ("#dump-stat", "Dump Stat & Blessings"),
+            ("#blessed-shield", "Blessed Shield & Shield of Aversion"),
+            ("#talents-rotation", "Talents & Havoc 40 Rotation"),
+            ("#alternatives", "Substitutions"),
+            ("#mistakes", "Mistakes"),
+            ("#faq", "FAQ"),
+        ])
+        + '<section id="marks-comparison">'
+        "<h2>Hallowed Mk Ia vs Mk IIb &amp; Hotfix 1.14.3 Flak Buff</h2>"
+        "<p>Hotfix 1.14.3 (Dec 15, 2026) <strong>doubled the Light Vanguard first-target Flak modifier from 0.3 to 0.6</strong> on both Novitiate Blade and Novitiate Blade and Shield, turning Mk Ia's quick follow-up slashes into crisp Flak finishers while preserving full heavy-charge auto-blocking.</p>"
+        '<div class="table-wrap"><table class="ds-table">'
+        "<thead><tr><th>Mark</th><th>Horde Combo</th><th>Single-Target Combo</th><th>Best Fit</th></tr></thead>"
+        "<tbody>"
+        "<tr><td><strong>Hallowed Mk Ia</strong></td><td>H1 (shield bash) &rarr; L1 &rarr; L2 &rarr; H1</td><td>H1 / Push &rarr; H2 &rarr; L3 &rarr; H2</td><td>All-rounder Havoc anchor; maximizes 1.14.3 Light Flak buff between bashes.</td></tr>"
+        "<tr><td><strong>Hallowed Mk IIb</strong></td><td>H1 &rarr; H2 &rarr; H3 &rarr; H2 (heavy loop)</td><td>Push-Attack &rarr; Heavy follow-up &rarr; L3</td><td>Pure block-tank play; continuous Heavy charging keeps frontal auto-block active almost non-stop.</td></tr>"
+        "</tbody></table></div>"
+        '<div class="ds-grid-2">'
+        f'<figure class="game-frame">{img_tag("/assets/darktide-sister/frames/shield-loadout-800.webp", alt="In-game loadout screen showing Novitiate Blade and Shield Mk Ia with Execution, Shield Warfare, Stakethrower Mk VII, and 400-420 Rating Curios")}</figure>'
+        f'<figure class="game-frame">{img_tag("/assets/darktide-sister/frames/blade-flak-combat-800.webp", alt="Psykanium Flak Armoured melee damage test hitting a Scab enemy")}</figure>'
+        "</div></section>"
+        + '<section id="dump-stat">'
+        "<h2>Dump Stat (60% Defences) &amp; Complete Blessing Pool</h2>"
+        "<p>Roll <strong>80% Damage, 80% First Target, 80% Crowd Control, 80% Penetration, and 60% Defences</strong>. "
+        "Keep <strong>Execution IV</strong> (+20% Damage vs Staggered) permanently locked in slot 1, then run <strong>Shield Warfare IV</strong> (+10% Shield Strength, doubled to +20% while Blessed Shield is active) for aggressive stagger damage or <strong>Faith's Rebuke IV</strong> (+25% Strength on Block + Perfect Block stun) for defensive clutch play. "
+        "Roll <strong>+25% Flak Armoured</strong> and <strong>+25% Unarmoured</strong> (or Maniac for Rager packs).</p>"
+        '<div class="table-wrap"><table class="ds-table">'
+        "<thead><tr><th>Official Blade &amp; Shield Blessing</th><th>Effect Range (Tier I–IV)</th></tr></thead>"
+        f"<tbody>{all_b_rows}</tbody></table></div>"
+        "</section>"
+        + '<section id="blessed-shield">'
+        "<h2>How to Loop Blessed Shield, Accusing Oratory &amp; Shield of Aversion</h2>"
+        '<div class="ds-grid-2">'
+        '<div class="ds-card"><h3>1. Activate Blessed Shield Before Engaging</h3>'
+        "<p>Tap Weapon Special to spend a small slice of Faith and bless your shield. Blessed Shield widens push radius, slashes block cost, and doubles <strong>Shield Warfare IV</strong> from +10% to +20% Shield Melee Strength — while your Heavy charge frames automatically block frontal hits and gunfire.</p></div>"
+        '<div class="ds-card"><h3>2. Double-Cast Shield + Icon with 150 Max Faith</h3>'
+        "<p><strong>Shield of Aversion (65) + Icon of Purity (100)</strong> costs 165 base Faith. Pairing <strong>Path of the Reliquarius (+50 Max Faith &rarr; 150)</strong> with <strong>Miraculous Resilience (-15% Cost)</strong> reduces total cost to <strong>140.25 / 150 Faith</strong> (55.25 + 85), enabling back-to-back team Unkillable + Golden Toughness saves. "
+        f'<a href="{calc_href}">Verify exact refill math in the Faith Calculator &rarr;</a></p></div>'
+        "</div>"
+        '<div class="ds-grid-2">'
+        f'<figure class="game-frame">{img_tag("/assets/darktide-sister/frames/acts-rose-window-shield-800.webp", alt="Sisters Novitiate stained-glass rose window displaying all 6 Acts of Faith with Shield of Aversion tooltip (75% less damage, Unkillable 5s, 65 Faith)")}</figure>'
+        f'<figure class="game-frame">{img_tag("/assets/darktide-sister/frames/talents-beacon-tree-800.webp", alt="Sisters Novitiate center talent branch showing God Emperor Beacon keystone and Lethal Proximity (+15% Ranged and +10% Melee within 12.5m)")}</figure>'
+        "</div></section>"
+        + '<section id="talents-rotation">'
+        "<h2>Mandatory Talents &amp; Havoc 40 Anchor Rotation</h2>"
+        '<div class="ds-grid-2">'
+        '<div class="ds-card"><h3>Core Tank Nodes</h3><ul>'
+        + "".join(f"<li>{escape(t)}</li>" for t in b["key_talents"])
+        + "</ul></div>"
+        '<div class="ds-card"><h3>4-Step Chokepoint Loop</h3><ol class="ds-steps">'
+        + "".join(f"<li>{escape(s)}</li>" for s in b["loop"])
+        + "</ol></div></div></section>"
+        + '<section id="alternatives">'
+        "<h2>Substitutions &amp; Alternative Setups</h2>"
+        '<div class="table-wrap"><table class="ds-table">'
+        "<thead><tr><th>If Missing / Situation</th><th>Swap To</th><th>Trade-Off</th></tr></thead>"
+        f"<tbody>{alt_rows}</tbody></table></div>"
+        "</section>"
+        + '<section id="mistakes">'
+        "<h2>Common Blade &amp; Shield Mistakes to Avoid</h2><ul>"
+        + "".join(f"<li>{escape(ms)}</li>" for ms in b["mistakes"])
+        + "<li><strong>Skipping the +3 Stamina Curio:</strong> Running triple Health without a single +3 Stamina (420) Curio leaves you vulnerable to sudden guard breaks during multi-Crusher pushes.</li>"
+        "<li><strong>Forgetting Accusing Oratory:</strong> Double-tagging a Chaos Spawn or Crusher pack pulls aggro for 15s and cuts incoming damage from taunted targets by 25%, keeping your Psyker and Veteran firing freely.</li>"
+        "</ul></section>"
+        + faq_section(faqs)
+        + '<section class="related-guides" data-reg></section>'
+    )
+
+    ld = breadcrumb_ld([
+        ("Darktide Sister", BASE),
+        ("Best Builds", BASE + "best-builds/"),
+        ("Blade and Shield Build", BASE + "blade-and-shield-build/"),
+    ])
+    html = shell(
+        BASE + "blade-and-shield-build/",
+        "Darktide Novitiate Blade and Shield Build (Mk Ia vs Mk IIb Tank)",
+        "Havoc 40 Darktide Novitiate Blade and Shield tank build for Hotfix 1.14.3: Mk Ia vs Mk IIb combos, 60% Defences dump stat, Blessed Shield, and Shield of Aversion Faith loop.",
+        main_html,
+        "/assets/darktide-sister/frames/shield-loadout-800.webp",
+        fmt="build",
+        tools=False,
+        extra_ld=ld,
+    )
+    return html, [f["q"] for f in faqs]
+
+
+def build_eviscerator_page(data, helpers):
+    m = data["meta"]
+    b = next(x for x in data["builds"] if x["id"] == "eviscerator-auto-chastise")
+    w = next(x for x in data["weapons"] if x["id"] == "penitent-eviscerator")
+    img_tag = helpers["img_tag"]
+    faq_section = helpers["faq_section"]
+    breadcrumb_ld = helpers["breadcrumb_ld"]
+    shell = helpers["shell"]
+    BASE = helpers["BASE"]
+
+    faqs = [
+        {
+            "q": "What is the best dump stat for Penitent Eviscerator (Gloriana Mk III)?",
+            "a": "Dump Mobility to 60% and keep Damage, Cleave Targets, Shredder, and Penetration at 80%. The Gloriana Mk III already holds 3 Dodges and +3 Stamina, and Auto-Chastise adds up to +6% Movement Speed at 12 melee kill stacks.",
+        },
+        {
+            "q": "What are the best Blessings on Penitent Eviscerator?",
+            "a": "Run Rampage IV (+20% Strength for 3.5s on hitting 3 or more enemies) plus Shred IV (+4% Crit Chance per chained hit, stacking 5 times) for top DPS. Swap Shred to Momentum IV (+15% Toughness on hitting 3+ enemies) if you want extra frontline Toughness recovery.",
+        },
+        {
+            "q": "Why does Faith stop regenerating in the Auto-Chastise Eviscerator build?",
+            "a": "Auto-Chastise explicitly disables passive Faith generation whenever your ranged weapon is equipped. Swap to your Meltagun only for decisive bursts on Crushers or Monstrosities, then switch straight back to the Eviscerator.",
+        },
+        {
+            "q": "How do you avoid getting interrupted during Penitent Eviscerator heavy swings?",
+            "a": "Take Inviolable Onslaught on the right-hand Repentia branch to prevent hit-stun interruptions during heavy wind-ups, and use Push-Attack > H1 to clear space before chaining H1 > H2 horizontal sweeps.",
+        },
+    ]
+
+    calc_href = "/darktide-sister/acts-of-faith-talents/?preset=eviscerator-dps#faith-calculator"
+    loadout_card = (
+        '<div class="loadout top-pick-loadout">'
+        '<div class="loadout-head">'
+        '<p class="loadout-title">Penitent Eviscerator Auto-Chastise (Repentia DPS)</p>'
+        '<div class="loadout-meta">'
+        '<span class="tag-badge tier-s">S-Tier Melee DPS</span>'
+        '<span class="tag-badge">Havoc 40 · Boss Shredder</span>'
+        "</div></div>"
+        '<div class="loadout-slots">'
+        f'<div class="slot-card">{img_tag(b["melee_icon"], alt="", eager=True)}<div class="slot-info"><span class="slot-label">Melee · Dump Mobility 60%</span><span class="slot-val">Penitent Eviscerator Mk III</span><span class="slot-note">Rampage IV + Shred IV (alt: Momentum)</span></div></div>'
+        f'<div class="slot-card">{img_tag(b["ranged_icon"], alt="", eager=True)}<div class="slot-info"><span class="slot-label">Ranged · Boss Delete</span><span class="slot-val">Meltagun (Kantrael Mk Ib)</span><span class="slot-note">Overwhelming Fire + Quickflame</span></div></div>'
+        f'<div class="slot-card">{img_tag(b["keystone_icon"], alt="", eager=True)}<div class="slot-info"><span class="slot-label">Keystone · Right Branch</span><span class="slot-val">Auto-Chastise</span><span class="slot-note">25% Faith Shield · +12% Melee Str</span></div></div>'
+        f'<div class="slot-card">{img_tag(b["acts"][0]["icon"], alt="", eager=True)}<div class="slot-info"><span class="slot-label">Acts · 46.75 Faith w/ Resilience</span><span class="slot-val">Neural Whip + Sanctification</span><span class="slot-note">20 + 35 Base · Leaves 53+ Faith buffer</span></div></div>'
+        "</div>"
+        f'<p class="slot-note"><strong>Perks:</strong> +25% Flak Armoured · +25% Carapace Armoured. <strong>Curios:</strong> 2x +17% Toughness + 1x +20% Health (+4% Ability Regen, +20% Gunner DR, +5% Toughness). '
+        f'<a href="{calc_href}"><strong>Open 20+35 Faith buffer setup in Calculator &rarr;</strong></a></p>'
+        + next_actions_strip([
+            (calc_href, "Test Auto-Chastise Faith Buffer", True),
+            ("/darktide-sister/meltagun-guide/", "Full Meltagun Pairing Guide", False),
+            ("/darktide-sister/weapons-tier-list/?slot=Melee&q=Eviscerator#weapon-table", "Filter Eviscerator Table", False),
+            ("/darktide-sister/mace-of-the-righteous-build/", "Compare Burning Mace", False),
+            ("/darktide-sister/blade-and-shield-build/", "Compare Blade & Shield", False),
+            ("/darktide-sister/acts-of-faith-talents/#keystones", "Auto-Chastise Rules", False),
+        ])
+        + "</div>"
+    )
+
+    all_b_rows = "".join(
+        f'<tr><td><strong>{escape(bl.split(" (")[0])}</strong></td><td>{escape(bl[bl.find("(")+1:-1] if "(" in bl else bl)}</td></tr>'
+        for bl in w["all_blessings"]
+    )
+    alt_rows = "".join(
+        f'<tr><td>{escape(a["missing"])}</td><td><strong>{escape(a["swap"])}</strong></td><td>{escape(a["tradeoff"])}</td></tr>'
+        for a in b["alternatives"]
+    ) + (
+        '<tr><td>Taking too much Toughness chip in dense hordes</td><td><strong>Swap Shred IV &rarr; Momentum IV</strong></td>'
+        '<td>Restores +15% Toughness on hitting 3+ enemies; slight reduction to crit proc frequency.</td></tr>'
+        '<tr><td>Want armor-ignoring crit sweeps on mixed Crushers</td><td><strong>Perfect Strike IV + Shred IV</strong></td>'
+        '<td>Crits ignore Armour Hit Mass (+10% Crit Damage); loses Rampage flat +20% horde strength.</td></tr>'
+    )
+
+    main_html = (
+        '<nav class="breadcrumbs" aria-label="Breadcrumb" data-reg></nav>'
+        "<h1>Darktide Penitent Eviscerator Build (Auto-Chastise DPS &amp; Dump Stat)</h1>"
+        f'<p class="byline">Megabonk.org · Updated {escape(m["updated_display"])} <span class="patch-pill">{escape(m["patch"])}</span></p>'
+        + loadout_card
+        + _toc([
+            ("#power500-stats", "Power 500 Stats & Dump Stat"),
+            ("#combos", "Combos & Chainsaw Special"),
+            ("#blessings", "Best Blessings Pool"),
+            ("#autochastise-loop", "Auto-Chastise & Meltagun Loop"),
+            ("#alternatives", "Substitutions"),
+            ("#mistakes", "Mistakes"),
+            ("#faq", "FAQ"),
+        ])
+        + '<section id="power500-stats">'
+        "<h2>Power 500 Gloriana Mk III Damage Profile &amp; 60% Mobility Dump Stat</h2>"
+        "<p>Roll your <strong>Penitent Eviscerator (Gloriana Mk III)</strong> to <strong>80% Damage, 80% Cleave Targets, 80% Shredder, 80% Penetration, and 60% Mobility</strong>. "
+        "Power 500 in-game inspections confirm <strong>183 Light Attack</strong> and <strong>282 Heavy Attack</strong> baseline damage (scaling to <strong>334 Flak</strong> and <strong>172 Carapace</strong> on heavy swings), with 3 base Dodges and +3 Stamina.</p>"
+        '<div class="ds-grid-2">'
+        f'<figure class="game-frame">{img_tag("/assets/darktide-sister/frames/eviscerator-inspect-800.webp", alt="Penitent Eviscerator Gloriana Mk III Power 500 inspection showing Heavy Attack 282 and Flak, Carapace, and Unyielding damage table")}</figure>'
+        f'<figure class="game-frame">{img_tag("/assets/darktide-sister/frames/eviscerator-havoc40-800.webp", alt="Havoc 40 gameplay frame showing Penitent Eviscerator Mk III engaging a Blight-Marked Chaos Spawn with Auto-Chastise buffs and Faith HUD active")}</figure>'
+        "</div></section>"
+        + '<section id="combos">'
+        "<h2>Horde Sweeps vs Single-Target Sticky Sawing</h2>"
+        '<div class="ds-grid-2">'
+        '<div class="ds-card"><h3>Horde Clear (Never Get Locked In)</h3>'
+        "<p>Loop <strong>H1 &rarr; H2 &rarr; H1</strong> wide horizontal sweeps, weaving <strong>Push-Attack &rarr; H1</strong> whenever a pack compresses your dodge space. Unlike the Zealot Heavy Eviscerator, Gloriana Mk III Heavy swings glide cleanly through hordes without getting stuck in mid-pack.</p>"
+        "<p>Grab <strong>Inviolable Onslaught</strong> in the right tree so stray trash hits cannot interrupt your heavy wind-up.</p></div>"
+        '<div class="ds-card"><h3>Single-Target Elites &amp; Rev-Saw Timing</h3>'
+        "<p>Use <strong>L1 &rarr; L2</strong> vertical sticky strikedowns on isolated Ragers and Maulers, or hold <strong>Special 1 &rarr; Special 2</strong> for charged horizontal sawing once you have safe flank space.</p>"
+        "<p>Never lock into a Special saw animation inside a dense mixed horde — save the rev-saw for lone elites or staggered Maulers, and use the <a href=\"/darktide-sister/meltagun-guide/\">Meltagun</a> on Crusher walls and Monstrosities.</p></div>"
+        "</div></section>"
+        + '<section id="blessings">'
+        "<h2>Best Blessings (Rampage + Shred) &amp; Full Pool</h2>"
+        "<p><strong>Rampage IV</strong> (+20% Strength for 3.5s on hitting 3+ enemies) + <strong>Shred IV</strong> (+4% Crit Chance per chained hit, 5 stacks = +20%) delivers the fastest horde-to-elite carry. "
+        "Note that launch patch text wrote Damage while the in-game Tier IV tooltip reads +20% Strength. Roll <strong>+25% Flak Armoured</strong> and <strong>+25% Carapace Armoured</strong>.</p>"
+        '<div class="table-wrap"><table class="ds-table">'
+        "<thead><tr><th>Official Penitent Eviscerator Blessing</th><th>Effect Range (Tier I–IV)</th></tr></thead>"
+        f"<tbody>{all_b_rows}</tbody></table></div>"
+        "</section>"
+        + '<section id="autochastise-loop">'
+        "<h2>Auto-Chastise Faith Buffer &amp; Meltagun Boss Burst Loop</h2>"
+        "<p><strong>Auto-Chastise</strong> absorbs <strong>25% of incoming damage directly into your Faith bar</strong> and stacks up to 12 melee kills (+12% Melee Strength, +6% Move Speed), while <strong>Catechism of Repulsion</strong> restores 5% Toughness per kill at 8+ stacks. "
+        "That is why this build runs low-cost <strong>Neural Whip (20)</strong> + <strong>Sanctification Grenade (35)</strong> — with Miraculous Resilience (-15%), spending 17 Faith on Whip triggers <strong>Conduit of His Will</strong> while keeping over 80 Faith banked as your damage-absorption cushion.</p>"
+        '<div class="ds-grid-2">'
+        '<div class="ds-card"><h3>Core Right-Branch Talents</h3><ul>'
+        + "".join(f"<li>{escape(t)}</li>" for t in b["key_talents"])
+        + "</ul></div>"
+        '<div class="ds-card"><h3>4-Step Rip &amp; Burn Rotation</h3><ol class="ds-steps">'
+        + "".join(f"<li>{escape(s)}</li>" for s in b["loop"])
+        + "</ol></div></div>"
+        '<div class="ds-grid-2">'
+        f'<figure class="game-frame">{img_tag("/assets/darktide-sister/frames/talents-autochastise-tree-800.webp", alt="Sisters Novitiate right talent branch showing Auto-Chastise keystone and Catechism of Repulsion (5% Toughness on kill at >=8 stacks)")}</figure>'
+        f'<figure class="game-frame">{img_tag("/assets/darktide-sister/frames/eviscerator-loadout-800.webp", alt="Level 30 Sister Novitiate loadout screen featuring Power 500 Penitent Eviscerator Mk III and Stakethrower Mk VII")}</figure>'
+        "</div></section>"
+        + '<section id="alternatives">'
+        "<h2>Substitutions &amp; Early-Level Swaps</h2>"
+        '<div class="table-wrap"><table class="ds-table">'
+        "<thead><tr><th>If Missing / Situation</th><th>Swap To</th><th>Trade-Off</th></tr></thead>"
+        f"<tbody>{alt_rows}</tbody></table></div>"
+        "</section>"
+        + '<section id="mistakes">'
+        "<h2>Common Auto-Chastise Eviscerator Mistakes</h2><ul>"
+        + "".join(f"<li>{escape(ms)}</li>" for ms in b["mistakes"])
+        + "<li><strong>Using Special rev-saw mid-horde:</strong> The brief sticky lock leaves your flanks open to Poxwalker backstabs; stick to H1 &rarr; H2 sweeps until trash thins out.</li>"
+        "<li><strong>Forgetting Resolute scaling:</strong> Keeping Faith above 60% boosts damage via Resolute while simultaneously preserving your 25% Auto-Chastise Faith shield.</li>"
+        "</ul></section>"
+        + faq_section(faqs)
+        + '<section class="related-guides" data-reg></section>'
+    )
+
+    ld = breadcrumb_ld([
+        ("Darktide Sister", BASE),
+        ("Best Builds", BASE + "best-builds/"),
+        ("Penitent Eviscerator Build", BASE + "penitent-eviscerator-build/"),
+    ])
+    html = shell(
+        BASE + "penitent-eviscerator-build/",
+        "Darktide Penitent Eviscerator Build (Auto-Chastise DPS & Dump Stat)",
+        "Best Darktide Penitent Eviscerator Gloriana Mk III build for Hotfix 1.14.3: 60% Mobility dump stat, Rampage + Shred Blessings, Auto-Chastise Faith shield, and Meltagun boss burst.",
+        main_html,
+        "/assets/darktide-sister/frames/eviscerator-havoc40-800.webp",
+        fmt="build",
+        tools=False,
+        extra_ld=ld,
+    )
+    return html, [f["q"] for f in faqs]
+
+
+def build_meltagun_page(data, helpers):
+    m = data["meta"]
+    w = next(x for x in data["weapons"] if x["id"] == "meltagun")
+    img_tag = helpers["img_tag"]
+    faq_section = helpers["faq_section"]
+    breadcrumb_ld = helpers["breadcrumb_ld"]
+    shell = helpers["shell"]
+    BASE = helpers["BASE"]
+
+    faqs = [
+        {
+            "q": "What are the best Blessings for the Meltagun in Darktide?",
+            "a": "Overwhelming Fire IV is mandatory because it is the only direct damage Blessing in the Meltagun pool (+4% Strength per 25 single-target hits, reaching 5 stacks / +20% after 125 hits or roughly 3.1 seconds of sustained beam contact at 40 hits/s). Pair it with Quickflame IV (+30% Reload Speed when empty) for faster uptime, or Stripped Down IV (ranged immunity while sprinting above 45% Stamina) to leverage the Meltagun's +4 bonus Stamina.",
+        },
+        {
+            "q": "What is the best dump stat for the Meltagun?",
+            "a": "Dump Collateral (stagger multiplier on a beam that already deletes targets) or Mobility to 60%, keeping Damage and Ammo/Reload stats at 80%. Stability is an acceptable secondary dump if you only fire short braced bursts into big Crusher and Boss hitboxes.",
+        },
+        {
+            "q": "Do you need the Sisters Novitiate DLC to unlock the Meltagun?",
+            "a": "No. The Kantrael Mk Ib Meltagun launched free in Patch 1.14.0 for all Darktide players. Sisters Novitiate unlock it at Trust Level 18, while Veteran players unlock it at Trust Level 25 without owning the DLC.",
+        },
+        {
+            "q": "Should you aim for headshots with the Meltagun?",
+            "a": "Against regular elites (Crushers, Maulers, Bulwarks), center-mass body shots are fine because normal enemies take nearly identical damage. Against Monstrosities (Plague Ogryn, Beast of Nurgle, Chaos Spawn), always aim for weakspots — the Meltagun deals double damage on boss weakspots.",
+        },
+    ]
+
+    calc_href = "/darktide-sister/acts-of-faith-talents/?preset=eviscerator-dps#faith-calculator"
+    loadout_card = (
+        '<div class="loadout top-pick-loadout">'
+        '<div class="loadout-head">'
+        '<p class="loadout-title">Kantrael Mk Ib Meltagun (S-Tier Boss &amp; Carapace Melter)</p>'
+        '<div class="loadout-meta">'
+        '<span class="tag-badge tier-s">S-Tier Ranged</span>'
+        '<span class="tag-badge">Free Patch 1.14.0 · Lv 18 Nov / Lv 25 Vet</span>'
+        "</div></div>"
+        '<div class="loadout-slots">'
+        f'<div class="slot-card">{img_tag(w["icon"], alt="", eager=True)}<div class="slot-info"><span class="slot-label">Dump Stat · 60%</span><span class="slot-val">Collateral or Mobility</span><span class="slot-note">Keep Damage &amp; Ammo/Reload at 80%</span></div></div>'
+        f'<div class="slot-card">{img_tag("/assets/darktide-sister/icons/blessings/execution.webp", alt="", eager=True)}<div class="slot-info"><span class="slot-label">Blessing 1 (Mandatory)</span><span class="slot-val">Overwhelming Fire IV</span><span class="slot-note">+4% Str / 25 hits (5 stacks = +20%, ~3.1s at 40 hits/s)</span></div></div>'
+        f'<div class="slot-card">{img_tag("/assets/darktide-sister/icons/blessings/unstoppable-force.webp", alt="", eager=True)}<div class="slot-info"><span class="slot-label">Blessing 2 (Choice)</span><span class="slot-val">Quickflame IV / Stripped Down IV</span><span class="slot-note">+30% Empty Reload or Sprint Immunity</span></div></div>'
+        f'<div class="slot-card">{img_tag("/assets/darktide-sister/icons/weapons/penitent-eviscerator.webp", alt="", eager=True)}<div class="slot-info"><span class="slot-label">Best Perks</span><span class="slot-val">+25% Carapace · +25% Unyielding</span><span class="slot-note">Crushers + Monstrosity 2x weakspots</span></div></div>'
+        "</div>"
+        f'<p class="slot-note"><strong>Ammo Economy:</strong> 60 base reserve — Hipfire costs 4 ammo/burst (15 shots max); Braced Secondary Fire costs 5 ammo/burst (12 shots) with far higher damage-per-ammo. '
+        f'<a href="/darktide-sister/weapons-tier-list/?slot=Ranged#weapon-table"><strong>Compare Meltagun vs Stakethrower &amp; Hand Flamer &rarr;</strong></a></p>'
+        + next_actions_strip([
+            ("/darktide-sister/penitent-eviscerator-build/", "Best Novitiate Melta Build", True),
+            (calc_href, "Test Eviscerator Faith Buffer", False),
+            ("/darktide-sister/weapons-tier-list/?slot=Ranged#weapon-table", "Filter All Ranged Weapons", False),
+            ("/darktide-sister/stakethrower-guide/", "Compare Stakethrower Mk VII", False),
+            ("/darktide-sister/blade-and-shield-build/", "Shield + Meltagun Tank", False),
+            ("/darktide-sister/leveling-guide/#leveling-tracker", "Reach Lv 18 Melta Unlock", False),
+        ])
+        + "</div>"
+    )
+
+    all_b_rows = "".join(
+        f'<tr><td><strong>{escape(bl.split(" (")[0])}</strong></td><td>{escape(bl[bl.find("(")+1:-1] if "(" in bl else bl)}</td></tr>'
+        for bl in w["all_blessings"]
+    )
+
+    melta_frames = helpers.get("meltagun_frames", [])
+    frames_block = ""
+    if melta_frames:
+        frames_block = (
+            '<div class="ds-grid-2">'
+            + "".join(
+                f'<figure class="game-frame">{img_tag(src, alt=alt)}</figure>'
+                for src, alt in melta_frames
+            )
+            + "</div>"
+        )
+
+    main_html = (
+        '<nav class="breadcrumbs" aria-label="Breadcrumb" data-reg></nav>'
+        "<h1>Darktide Meltagun Guide: Best Blessings, Dump Stat &amp; Builds</h1>"
+        f'<p class="byline">Megabonk.org · Updated {escape(m["updated_display"])} <span class="patch-pill">{escape(m["patch"])}</span></p>'
+        + loadout_card
+        + _toc([
+            ("#mechanics", "40 Hits/s Beam & Boss Weakspots"),
+            ("#dump-stat", "Dump Stat & Perks"),
+            ("#blessings", "Best Blessings Pool (All 8)"),
+            ("#pairings", "Novitiate vs Veteran Pairings"),
+            ("#mistakes", "Common Mistakes"),
+            ("#faq", "FAQ"),
+        ])
+        + '<section id="mechanics">'
+        "<h2>How the Kantrael Mk Ib Meltagun Deals 4,000+ DPS</h2>"
+        "<p>Unlike single-projectile plasma shots, the <strong>Kantrael Mk Ib Meltagun</strong> fires a continuous superheated thermal ray ticking at <strong>40 hits per second</strong> (roughly 4,000 baseline DPS) while igniting nearby enemies along the beam. "
+        "It holds <strong>60 base ammo</strong> and carries <strong>+4 bonus Stamina</strong>, making it clunky to draw and reload, yet unmatched when deleting stacked Crushers, Bulwarks, and Monstrosities.</p>"
+        '<div class="table-wrap"><table class="ds-table">'
+        "<thead><tr><th>Fire Mode / Target</th><th>Ammo Cost</th><th>Combat Rule</th></tr></thead>"
+        "<tbody>"
+        "<tr><td><strong>Braced Secondary Fire</strong></td><td>5 ammo / burst (12 bursts)</td><td>Primary way to fire: longer sustained beam, tighter spread, and far better damage per ammo than hipfire.</td></tr>"
+        "<tr><td><strong>Hipfire Primary</strong></td><td>4 ammo / burst (15 bursts)</td><td>Emergency snap clear only; lower total damage efficiency per cell.</td></tr>"
+        "<tr><td><strong>Monstrosities (Bosses)</strong></td><td>Braced onto Weakspot</td><td><strong>Deals 2x damage on Boss weakspots</strong> (e.g., Plague Ogryn head or Beast of Nurgle back blister — ~277 vs ~138 body tick).</td></tr>"
+        "<tr><td><strong>Elites (Crushers / Maulers)</strong></td><td>Braced Center Mass</td><td>Body shots deal full Carapace melt; save aiming time and sweep straight across stacked armor packs.</td></tr>"
+        "</tbody></table></div>"
+        + frames_block
+        + "</section>"
+        + '<section id="dump-stat">'
+        "<h2>Best Meltagun Dump Stat &amp; Perks</h2>"
+        "<p><strong>Dump Collateral or Mobility to 60%:</strong> Collateral only scales stagger — and enemies caught in a braced Melta beam die in under a second anyway. "
+        "Mobility is equally safe to dump because you stay on your melee weapon (Penitent Eviscerator, Blade &amp; Shield, or Veteran Duelling Sword / Tactical Axe) for 90% of the mission and only swap to the Meltagun once you have spacing. "
+        "Stability can also sit at 60% if you strictly fire braced beams into large Crusher and Boss frames.</p>"
+        "<p><strong>Mandatory Perks:</strong> Lock <strong>+25% Damage vs Carapace Armoured</strong> and <strong>+25% Damage vs Unyielding</strong>. Every lighter enemy type already evaporates inside a single burst, so Perks should exclusively shorten Crusher and Monstrosity kill times.</p>"
+        "</section>"
+        + '<section id="blessings">'
+        "<h2>Best Meltagun Blessings (All 8 Official Blessings)</h2>"
+        "<p>Out of the Meltagun's 8 Blessings, only three stand out for Havoc 40 and Auric Damnation:</p>"
+        '<div class="ds-grid-3">'
+        f'<div class="ds-card"><div class="ds-card-head">{img_tag("/assets/darktide-sister/icons/blessings/execution.webp", alt="")}<h3>1. Overwhelming Fire (Lock)</h3></div><p>The <strong>only direct damage Blessing</strong> in the pool (+4% Strength per 25 single-target hits, 5 stacks = +20%). At 40 ticks/sec, reaching all 5 stacks takes 125 single-target hits (~3.1 seconds of sustained boss/Crusher beam contact).</p></div>'
+        f'<div class="ds-card"><div class="ds-card-head">{img_tag("/assets/darktide-sister/icons/blessings/unstoppable-force.webp", alt="")}<h3>2. Quickflame (Top Pick)</h3></div><p>+30% Reload Speed when empty. Because you almost always empty a tank into elites/bosses, Quickflame directly fixes the Meltagun\'s slowest bottleneck.</p></div>'
+        f'<div class="ds-card"><div class="ds-card-head">{img_tag("/assets/darktide-sister/icons/blessings/shield-warfare.webp", alt="")}<h3>3. Stripped Down (Alt)</h3></div><p>Grants ranged attack immunity while sprinting above 45% Stamina. Pairs naturally with the Meltagun\'s built-in <strong>+4 bonus Stamina</strong> to close distance on Gunner packs.</p></div>'
+        "</div>"
+        '<div class="table-wrap"><table class="ds-table">'
+        "<thead><tr><th>Official Meltagun Blessing</th><th>Effect Range (Tier I–IV)</th></tr></thead>"
+        f"<tbody>{all_b_rows}</tbody></table></div>"
+        "</section>"
+        + '<section id="pairings">'
+        "<h2>Best Novitiate (Lv 18) vs Veteran (Lv 25) Meltagun Pairings</h2>"
+        '<div class="ds-grid-2">'
+        f'<div class="ds-card"><div class="ds-card-head">{img_tag("/assets/darktide-sister/icons/keystones/auto-chastise.webp", alt="")}<h3>Sisters Novitiate (Unlocks Lv 18)</h3></div>'
+        "<p>Pair with <strong>Penitent Eviscerator Mk III</strong> (Auto-Chastise) or <strong>Novitiate Blade &amp; Shield</strong> (God Emperor's Beacon). "
+        "Clear hordes exclusively in melee to keep Faith generating — remember <strong>Auto-Chastise halts Faith regen while holding a ranged weapon</strong> — then step back behind cover or Shield of Aversion to melt Crushers and Bosses.</p>"
+        '<p><a href="/darktide-sister/penitent-eviscerator-build/"><strong>Open Full Eviscerator + Meltagun Build &rarr;</strong></a></p></div>'
+        f'<div class="ds-card"><div class="ds-card-head">{img_tag("/assets/darktide-sister/icons/weapons/meltagun.webp", alt="")}<h3>Veteran (Unlocks Lv 25)</h3></div>'
+        "<p>Pair with a snappy horde melee weapon (Tactical Axe, Combat Knife, or Duelling Sword), <strong>Weapon Specialist</strong> keystone for instant swap/reload tempo, and <strong>Infiltrate</strong> or <strong>Voice of Command</strong> to create safe firing windows. Smoke Grenades cover distant Gunners without wasting Melta ammo.</p></div>"
+        "</div></section>"
+        + '<section id="mistakes">'
+        "<h2>Common Meltagun Mistakes to Avoid</h2><ul>"
+        "<li><strong>Pulling out the Meltagun while cornered:</strong> Slow draw speed, slow spool-up, and restricted movement during the beam will get you downed by poxwalkers. Push/clear space in melee first.</li>"
+        "<li><strong>Wasting ammo on trash mobs or distant Snipers:</strong> With only 12 braced shots in reserve, save every cell for Crushers, Bulwark walls, Maulers, and Monstrosities; let melee or teammates handle lone shooters.</li>"
+        "<li><strong>Shooting Monstrosities in the chest:</strong> Aim for the head or Nurgle weakspot blister to double every single tick from ~138 to ~277.</li>"
+        "</ul></section>"
+        + faq_section(faqs)
+        + '<section class="related-guides" data-reg></section>'
+    )
+
+    ld = breadcrumb_ld([
+        ("Darktide Sister", BASE),
+        ("Weapons Tier List", BASE + "weapons-tier-list/"),
+        ("Meltagun Guide", BASE + "meltagun-guide/"),
+    ])
+    html = shell(
+        BASE + "meltagun-guide/",
+        "Darktide Meltagun Guide: Best Blessings, Dump Stat & Builds",
+        "Complete Darktide Kantrael Mk Ib Meltagun guide for Patch 1.14.3: Overwhelming Fire + Quickflame/Stripped Down, 60% dump stat, 2x boss weakspot damage, and Novitiate/Veteran pairings.",
+        main_html,
+        melta_frames[0][0] if melta_frames else "/assets/darktide-sister/frames/eviscerator-havoc40-800.webp",
+        fmt="build",
+        tools=False,
+        extra_ld=ld,
+    )
+    return html, [f["q"] for f in faqs]
+
+
+def build_stakethrower_page(data, helpers):
+    m = data["meta"]
+    w = next(x for x in data["weapons"] if x["id"] == "stakethrower")
+    img_tag = helpers["img_tag"]
+    faq_section = helpers["faq_section"]
+    breadcrumb_ld = helpers["breadcrumb_ld"]
+    shell = helpers["shell"]
+    BASE = helpers["BASE"]
+
+    faqs = [
+        {
+            "q": "What is the best dump stat for Condemnor Stakethrower (Banisher Mk VII)?",
+            "a": "Dump Mobility to 60% and keep Damage, Collateral, Reload Speed, and Stability at 80%. Because you pull out the Stakethrower briefly to snipe Snipers, Trappers, Bombers, and Gunners from cover, 60% Mobility costs you zero damage breakpoints.",
+        },
+        {
+            "q": "What are the best Blessings and Perks for the Stakethrower?",
+            "a": "Run Puncture IV (4 Bleed stacks per ranged hit, up to 16) + Surgical IV (+10% Crit Chance every 0.3s while aiming, up to 10 stacks) with +25% Carapace Armoured and +25% Unyielding (or +25% Flak Armoured for one-shotting Scab Gunners and Trappers).",
+        },
+        {
+            "q": "How does the Stakethrower's Faith-blessed bolt special work?",
+            "a": "Tapping Weapon Special spends a small amount of Faith to bless the top bolt in your magazine with bonus Strength and Sanctification stacks. Pair a blessed bolt with a brief Surgical ADS charge to one-shot priority specials or open on full-HP Monstrosities.",
+        },
+        {
+            "q": "Does the Stakethrower zoom rapid-fire exploit still work?",
+            "a": "No. Fatshark patched the Condemnor Stakethrower zoom rapid-fire exploit in Hotfix 1.14.1 (December 8, 2026). Play it as a deliberate high-damage DMR sniper.",
+        },
+    ]
+
+    calc_href = "/darktide-sister/acts-of-faith-talents/?preset=relic-support#faith-calculator"
+    loadout_card = (
+        '<div class="loadout top-pick-loadout">'
+        '<div class="loadout-head">'
+        '<p class="loadout-title">Condemnor Stakethrower (Banisher Mk VII · 743 Base Damage)</p>'
+        '<div class="loadout-meta">'
+        '<span class="tag-badge tier-a">A-Tier Precision Sniper</span>'
+        '<span class="tag-badge">Novitiate Exclusive · 16/64 Ammo</span>'
+        "</div></div>"
+        '<div class="loadout-slots">'
+        f'<div class="slot-card">{img_tag(w["icon"], alt="", eager=True)}<div class="slot-info"><span class="slot-label">Dump Stat · 60%</span><span class="slot-val">Mobility (60%)</span><span class="slot-note">Keep Damage, Collateral, Reload, Stability 80%</span></div></div>'
+        f'<div class="slot-card">{img_tag("/assets/darktide-sister/icons/blessings/execution.webp", alt="", eager=True)}<div class="slot-info"><span class="slot-label">Blessing 1</span><span class="slot-val">Puncture IV</span><span class="slot-note">4 Bleed stacks per hit (max 16)</span></div></div>'
+        f'<div class="slot-card">{img_tag("/assets/darktide-sister/icons/blessings/shield-warfare.webp", alt="", eager=True)}<div class="slot-info"><span class="slot-label">Blessing 2</span><span class="slot-val">Surgical IV</span><span class="slot-note">+10% Crit every 0.3s ADS (up to 100%)</span></div></div>'
+        f'<div class="slot-card">{img_tag("/assets/darktide-sister/icons/acts/icon-of-purity.webp", alt="", eager=True)}<div class="slot-info"><span class="slot-label">Best Perks</span><span class="slot-val">+25% Carapace · +25% Unyielding</span><span class="slot-note">Alt: +25% Flak for fast Gunner snipes</span></div></div>'
+        "</div>"
+        '<p class="slot-note"><strong>Best Synergy:</strong> Powers <strong>Apostate Execution</strong> (Elite/Specialist ranged kills boost Faith Regen) in both Shield Tank and Iconic Relic Support builds. '
+        '<a href="/darktide-sister/weapons-tier-list/?slot=Ranged&q=Stakethrower#weapon-table"><strong>Inspect Stakethrower in Weapons Database &rarr;</strong></a></p>'
+        + next_actions_strip([
+            ("/darktide-sister/blade-and-shield-build/", "Shield + Stakethrower Tank", True),
+            (calc_href, "Test Relic Support Faith Calc", False),
+            ("/darktide-sister/weapons-tier-list/?slot=Ranged#weapon-table", "Compare All Ranged Weapons", False),
+            ("/darktide-sister/meltagun-guide/", "Compare Meltagun vs Stakethrower", False),
+            ("/darktide-sister/mace-of-the-righteous-build/", "Burning Mace Pairing", False),
+            ("/darktide-sister/acts-of-faith-talents/#sanctification", "Sanctification DoT Math", False),
+        ])
+        + "</div>"
+    )
+
+    all_b_rows = "".join(
+        f'<tr><td><strong>{escape(bl.split(" (")[0])}</strong></td><td>{escape(bl[bl.find("(")+1:-1] if "(" in bl else bl)}</td></tr>'
+        for bl in w["all_blessings"]
+    )
+
+    main_html = (
+        '<nav class="breadcrumbs" aria-label="Breadcrumb" data-reg></nav>'
+        "<h1>Darktide Stakethrower Guide: Dump Stat, Puncture &amp; Surgical Build</h1>"
+        f'<p class="byline">Megabonk.org · Updated {escape(m["updated_display"])} <span class="patch-pill">{escape(m["patch"])}</span></p>'
+        + loadout_card
+        + _toc([
+            ("#dump-stat", "Dump Stat (60% Mobility) & Power 500"),
+            ("#blessings-perks", "Puncture + Surgical & Full Pool"),
+            ("#bless-bolt", "Faith-Blessed Bolt & Apostate Loop"),
+            ("#best-builds", "Best Pairings & When to Swap"),
+            ("#mistakes", "Common Mistakes"),
+            ("#faq", "FAQ"),
+        ])
+        + '<section id="dump-stat">'
+        "<h2>Condemnor Stakethrower Dump Stat: Always Dump Mobility (60%)</h2>"
+        "<p>Power 500 in-game inspection confirms <strong>743 base damage</strong> (Hip and Braced) and <strong>16/64 ammo capacity</strong> on the <strong>Banisher Mk VII Condemnor Stakethrower</strong>. "
+        "Roll <strong>80% Damage, 80% Collateral, 80% Reload Speed, 80% Stability, and 60% Mobility</strong>. "
+        "Because the Stakethrower acts as a long-range DMR specialist sniping tool rather than a sprint-and-gun sidearm, dumping Mobility protects every one-shot weakspot breakpoint.</p>"
+        '<div class="ds-grid-2">'
+        f'<figure class="game-frame">{img_tag("/assets/darktide-sister/frames/stakethrower-loadout-800.webp", alt="Banisher Mk VII Stakethrower Power 500 loadout showing 743 damage, 16/64 ammo, Mobility 60 dump stat, Puncture, and Surgical")}</figure>'
+        f'<figure class="game-frame">{img_tag("/assets/darktide-sister/frames/acts-rose-window-icon-800.webp", alt="Sisters Novitiate Acts of Faith rose window showing Icon of Purity tooltip (10 Toughness every 1.2s, +100 Golden Toughness, 30s duration, 100 Faith)")}</figure>'
+        "</div></section>"
+        + '<section id="blessings-perks">'
+        "<h2>Best Blessings (Puncture + Surgical) &amp; All 10 Official Blessings</h2>"
+        "<p><strong>Puncture IV</strong> (4 Bleed stacks per ranged hit, stacking to 16) + <strong>Surgical IV</strong> (+10% Crit Chance every 0.3s while aiming, up to 10 stacks) is the gold-standard sniper pair. "
+        "Holding ADS for 0.9–1.2 seconds builds 30–40%+ bonus crit chance before releasing a weakspot stake, letting Bleed finish surviving elites behind cover. "
+        "If you play aggressively into Gunner rooms, swap Puncture to <strong>Ghost IV</strong> (1.2s ranged immunity on Weakspot Hit) or <strong>Gloryhunter IV</strong> (+30% Toughness on Elite Kill).</p>"
+        "<p><strong>Perks:</strong> Run <strong>+25% Carapace Armoured</strong> + <strong>+25% Unyielding</strong> for mixed Havoc Crusher/Boss chip, or swap Unyielding to <strong>+25% Flak Armoured</strong> if your sole job is erasing Scab Gunners, Trappers, and Bombers.</p>"
+        '<div class="table-wrap"><table class="ds-table">'
+        "<thead><tr><th>Official Stakethrower Blessing</th><th>Effect Range (Tier I–IV)</th></tr></thead>"
+        f"<tbody>{all_b_rows}</tbody></table></div>"
+        "</section>"
+        + '<section id="bless-bolt">'
+        "<h2>Blessed Top Bolt, Sanctification &amp; Apostate Execution Loop</h2>"
+        '<ol class="ds-steps">'
+        "<li><strong>Tap Weapon Special before sighting a priority target:</strong> Spends a sliver of Faith to infuse your top bolt with extra Strength and <strong>Sanctification</strong> (2.5% current HP/s, capped at 200/tick).</li>"
+        "<li><strong>Brace ADS for 1 second to stack Surgical:</strong> Wait 3–4 ticks of Surgical (+30% to +40% crit) while tracking the head of a Sniper, Bomber, or Reaper.</li>"
+        "<li><strong>Trigger Apostate Execution:</strong> Every distant Specialist or Elite kill accelerates Faith Regeneration, immediately refunding your blessed bolt and accelerating Icon of Purity or Shield of Aversion uptime.</li>"
+        "<li><strong>Enjoy Wall-Pin Crowd Disruption:</strong> Killing enemies near walls has a 10–20% chance to pin them to terrain, while blessed Sanctification ticks prime bosses for allied Zealot Burn talents.</li>"
+        "</ol></section>"
+        + '<section id="best-builds">'
+        "<h2>Stakethrower vs Meltagun: Which Build Should Carry It?</h2>"
+        '<div class="table-wrap"><table class="ds-table">'
+        "<thead><tr><th>Novitiate Archetype</th><th>Best Ranged Pick</th><th>Why It Fits</th></tr></thead>"
+        "<tbody>"
+        f'<tr><td><div class="entity-cell">{img_tag("/assets/darktide-sister/icons/weapons/novitiate-blade-shield.webp", alt="")}<a href="/darktide-sister/blade-and-shield-build/"><strong>Holy Knight Shield Tank</strong></a></div></td><td><strong>Stakethrower Mk VII</strong></td><td>Covers long-range Snipers and Bombers while you hold frontal shield corridors; feeds Apostate Execution Faith regen.</td></tr>'
+        f'<tr><td><div class="entity-cell">{img_tag("/assets/darktide-sister/icons/weapons/mace-of-the-righteous.webp", alt="")}<a href="/darktide-sister/mace-of-the-righteous-build/"><strong>Burning Mace Bruiser</strong></a></div></td><td><strong>Stakethrower Mk VII</strong></td><td>Mace already dominates close-range stagger and Burn; Stakethrower covers distant specials without ammo starvation.</td></tr>'
+        f'<tr><td><div class="entity-cell">{img_tag("/assets/darktide-sister/icons/keystones/sainted-reliquae.webp", alt="")}<a href="/darktide-sister/best-builds/#iconic-relic-support"><strong>Iconic Relic Support</strong></a></div></td><td><strong>Stakethrower Mk VII</strong></td><td>Keeps safe sightlines around planted Icon of Purity banner while farming ranged Elite kills for 100-Faith refills.</td></tr>'
+        f'<tr><td><div class="entity-cell">{img_tag("/assets/darktide-sister/icons/weapons/meltagun.webp", alt="")}<a href="/darktide-sister/penitent-eviscerator-build/"><strong>Eviscerator Auto-Chastise</strong></a></div></td><td><a href="/darktide-sister/meltagun-guide/"><strong>Meltagun Mk Ib</strong></a></td><td>Auto-Chastise halts Faith regen while holding ranged guns, so quick high-burst boss deletion beats sustained sniping.</td></tr>'
+        "</tbody></table></div></section>"
+        + '<section id="mistakes">'
+        "<h2>Common Stakethrower Mistakes to Avoid</h2><ul>"
+        "<li><strong>Firing into poxwalker hordes:</strong> With 16/64 ammo, burning bolts on trash mobs leaves you dry when a Sniper or Bomber spawns across the arena.</li>"
+        "<li><strong>Trying the patched zoom-cancel exploit:</strong> Hotfix 1.14.1 fixed rapid-fire zoom canceling; deliberate Surgical weakspot shots now beat hipfire spam in both ammo economy and kill speed.</li>"
+        "<li><strong>Running Stakethrower on Auto-Chastise without swapping back:</strong> Lingering in ADS pauses Faith regeneration under Auto-Chastise; fire 1–2 shots and swap immediately to melee.</li>"
+        "</ul></section>"
+        + faq_section(faqs)
+        + '<section class="related-guides" data-reg></section>'
+    )
+
+    ld = breadcrumb_ld([
+        ("Darktide Sister", BASE),
+        ("Weapons Tier List", BASE + "weapons-tier-list/"),
+        ("Condemnor Stakethrower Guide", BASE + "stakethrower-guide/"),
+    ])
+    html = shell(
+        BASE + "stakethrower-guide/",
+        "Darktide Stakethrower Guide: Dump Stat, Puncture & Surgical Build",
+        "Complete Darktide Condemnor Stakethrower (Banisher Mk VII) guide for Hotfix 1.14.3: 60% Mobility dump stat, Puncture + Surgical Blessings, Faith-blessed bolts, and best builds.",
+        main_html,
+        "/assets/darktide-sister/frames/stakethrower-loadout-800.webp",
+        fmt="build",
+        tools=False,
+        extra_ld=ld,
+    )
+    return html, [f["q"] for f in faqs]
 
 def build_home(data):
     m = data["meta"]
