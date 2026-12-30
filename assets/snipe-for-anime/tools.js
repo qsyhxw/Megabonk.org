@@ -341,7 +341,7 @@
     var outNote = document.getElementById("gp-out-note");
     var presetBtns = Array.prototype.slice.call(box.querySelectorAll("[data-gp-preset]"));
 
-    var presetMap = {};
+    var presetMap = Object.create(null);
     for (var pb = 0; pb < presetBtns.length; pb++) {
       var pid = presetBtns[pb].getAttribute("data-gp-preset") || "";
       if (pid) {
@@ -388,8 +388,8 @@
     }
 
     function applyPreset(presetId) {
+      if (!presetId || !Object.prototype.hasOwnProperty.call(presetMap, presetId)) return false;
       var cfg = presetMap[presetId];
-      if (!cfg) return false;
       if (budgetInput) budgetInput.value = cfg.budget;
       selectByIds(cfg.picks);
       markPresetButton(presetId);
@@ -466,7 +466,7 @@
         }
         var q = new URLSearchParams();
         if (parsed.valid) q.set("budget", String(parsed.value));
-        if (pickedIds.length) q.set("picks", pickedIds.join(","));
+        q.set("picks", pickedIds.length ? pickedIds.join(",") : "none");
         updateBrowserUrl(q, "#robux-budget-planner");
         safeCopyText(buildFullUrl(q, "#robux-budget-planner"), shareBtn, null, outNote);
       });
@@ -474,27 +474,66 @@
 
     var urlParams = new URLSearchParams(window.location.search || "");
     var initPreset = urlParams.get("preset") || "";
-    var initPicks = (urlParams.get("picks") || "").split(",").filter(Boolean);
+    var hasPicksParam = urlParams.has("picks");
+    var rawPicks = (urlParams.get("picks") || "").trim();
+    var initPicks = (rawPicks && rawPicks !== "none") ? rawPicks.split(",").filter(Boolean) : [];
     var initBudget = urlParams.get("budget");
     if (initPreset && applyPreset(initPreset)) {
       return;
     }
     if (initBudget !== null && initBudget !== "") {
       if (budgetInput) budgetInput.value = initBudget;
-      if (initPicks.length) {
+      if (hasPicksParam) {
         selectByIds(initPicks);
-        update("Loaded custom Robux plan from URL.");
+        update(initPicks.length ? "Loaded custom Robux plan from URL." : "Loaded custom empty selection (0 R$) from URL.");
       } else {
         recommendForBudget("Auto-picked best combo for URL budget.");
       }
       return;
     }
-    if (initPicks.length) {
+    if (hasPicksParam) {
       selectByIds(initPicks);
-      update("Loaded selected GamePasses from URL.");
+      update(initPicks.length ? "Loaded selected GamePasses from URL." : "Loaded empty selection (0 R$) from URL.");
       return;
     }
     update("");
+  }
+
+  function calcExactPityProbability(targetPct, isLegPool, rolls, startPity) {
+    if (rolls <= 0) return 0;
+    var pTarget = targetPct / 100.0;
+    var pLeg = 0.02;
+    var pPityHit = isLegPool ? (pTarget / pLeg) : 0.0;
+
+    // 150-state exact Markov chain: state[k] = prob of NOT having pulled target yet and current pity counter = k (0..149)
+    var state = new Float64Array(150);
+    var next = new Float64Array(150);
+    state[Math.max(0, Math.min(149, startPity))] = 1.0;
+
+    var pResetOther = isLegPool ? (pLeg - pTarget) : pLeg;
+    var pAdvance = isLegPool ? (1.0 - pLeg) : (1.0 - pLeg - pTarget);
+
+    for (var step = 0; step < rolls; step++) {
+      next.fill(0);
+      for (var k = 0; k < 149; k++) {
+        var mass = state[k];
+        if (mass === 0) continue;
+        next[0] += mass * pResetOther;
+        next[k + 1] += mass * pAdvance;
+      }
+      var atCap = state[149];
+      if (atCap !== 0) {
+        // 150th spin replaces a normal spin with a guaranteed Legendary+ pity pull (resets pity to 0)
+        next[0] += atCap * (1.0 - pPityHit);
+      }
+      var tmp = state;
+      state = next;
+      next = tmp;
+    }
+
+    var survive = 0;
+    for (var i = 0; i < 150; i++) survive += state[i];
+    return Math.max(0, Math.min(1, 1.0 - survive));
   }
 
   function initPityCalculator() {
@@ -509,35 +548,28 @@
     var outAvg = document.getElementById("pity-out-avg");
     var outNote = document.getElementById("pity-out-note");
 
-    var rates = {
-      "shadow-monarch": { name: "Shadow Monarch (Secret)", pct: 0.05, pityPool: true, pityShare: 2.5 },
-      "six-eyes": { name: "Six Eyes (Mythic)", pct: 0.1, pityPool: true, pityShare: 5.0 },
-      "nine-tails": { name: "Nine Tails (Legendary)", pct: 1.85, pityPool: true, pityShare: 92.5 },
-      "demon-mark": { name: "Demon Mark (Epic)", pct: 8.0, pityPool: false, pityShare: 0 },
-      "water-breathing": { name: "Water Breathing (Rare)", pct: 20.0, pityPool: false, pityShare: 0 }
-    };
+    var rates = Object.create(null);
+    rates["shadow-monarch"] = { name: "Shadow Monarch (Secret)", pct: 0.05, pityPool: true, pityShare: 2.5 };
+    rates["six-eyes"] = { name: "Six Eyes (Mythic)", pct: 0.1, pityPool: true, pityShare: 5.0 };
+    rates["nine-tails"] = { name: "Nine Tails (Legendary)", pct: 1.85, pityPool: true, pityShare: 92.5 };
+    rates["demon-mark"] = { name: "Demon Mark (Epic)", pct: 8.0, pityPool: false, pityShare: 0 };
+    rates["water-breathing"] = { name: "Water Breathing (Rare)", pct: 20.0, pityPool: false, pityShare: 0 };
 
     function render() {
       var key = targetSel ? targetSel.value : "nine-tails";
-      var cfg = rates[key] || rates["nine-tails"];
+      var cfg = Object.prototype.hasOwnProperty.call(rates, key) ? rates[key] : rates["nine-tails"];
       var gRes = parseBoundedInt(gemsInput ? gemsInput.value : "190", 0, 50000, 190);
       var uRes = parseBoundedInt(usedInput ? usedInput.value : "0", 0, 149, 0);
       var rolls = gRes.value;
       var used = uRes.value;
-      var p = cfg.pct / 100.0;
-      var rawProb = rolls > 0 ? (1 - Math.pow(1 - p, rolls)) : 0;
+      var effProb = calcExactPityProbability(cfg.pct, cfg.pityPool, rolls, used);
       var neededForPity = Math.max(0, 150 - used);
-      var pityTriggers = Math.floor((used + rolls) / 150);
-      var effProb = rawProb;
-      if (cfg.pityPool && pityTriggers > 0) {
-        var missPity = Math.pow(1 - (cfg.pityShare / 100.0), pityTriggers);
-        effProb = 1 - ((1 - rawProb) * missPity);
-      }
+      var maxGuaranteedCycles = Math.floor((used + rolls) / 150);
 
-      if (outChance) outChance.textContent = (effProb * 100).toFixed(effProb < 0.01 ? 2 : 1) + "%";
+      if (outChance) outChance.textContent = (effProb * 100).toFixed(effProb > 0 && effProb < 0.1 ? 2 : 1) + "%";
       if (outPity) {
         if (rolls >= neededForPity) {
-          outPity.textContent = pityTriggers + "x Legendary+ Pity";
+          outPity.textContent = maxGuaranteedCycles + "x Legendary+ Pity";
         } else {
           outPity.textContent = (neededForPity - rolls) + " Gems to Pity";
         }
@@ -548,9 +580,9 @@
         if (gRes.note) notes.push(gRes.note);
         if (uRes.note) notes.push(uRes.note);
         if (cfg.pityPool) {
-          notes.push(cfg.name + " is " + cfg.pct + "% per 1-Gem spin (" + cfg.pityShare + "% share of each 150-roll Legendary+ pity).");
+          notes.push(cfg.name + " is " + cfg.pct + "% per 1-Gem spin (conditional 150-roll replacement model; estimated " + cfg.pityShare + "% proportional Legendary+ pity share, assuming reset on any Legendary+ pull).");
         } else {
-          notes.push(cfg.name + " is " + cfg.pct + "% per 1-Gem spin (below Legendary+ pity pool).");
+          notes.push(cfg.name + " is " + cfg.pct + "% on normal spins and 0% on the 150th guaranteed Legendary+ pity spin.");
         }
         outNote.textContent = notes.join(" ");
       }
@@ -631,13 +663,13 @@
       if (outAdvice) {
         outAdvice.textContent = (d.perHit === 220000 && z.range >= 98300000)
           ? "Upgrade to Magma ($43B) for 3.6x speed"
-          : (hitsNeeded > 50000 ? "Upgrade dummy tier or stack x2/x3 Range" : "Reachable in active 20–30 min bursts");
+          : (hitsNeeded > 50000 ? "Upgrade dummy tier or stack x2/x3 Range" : "Active burst feasible (depends on hit rate)");
       }
       if (outNote) {
         var basis = d.verified
-          ? "Uses observed " + d.name + " base (" + fmtNum(d.perHit) + "/hit)"
-          : "Uses estimated early-tier " + d.name + " tick (~" + fmtNum(d.perHit) + "/hit)";
-        outNote.textContent = basis + " x " + mult + "x boost x " + cl.name + " toward " + z.name + " (" + fmtNum(z.range) + " Range).";
+          ? "From 0 Range using observed " + d.name + " (" + fmtNum(d.perHit) + "/hit)"
+          : "From 0 Range using illustrative early-tier " + d.name + " estimate (~" + fmtNum(d.perHit) + "/hit)";
+        outNote.textContent = basis + " x " + mult + "x boost x " + cl.name + " toward " + z.name + " (" + fmtNum(z.range) + " Range). Session duration depends on your attack speed.";
       }
     }
 
@@ -676,35 +708,36 @@
     var outTarget = document.getElementById("lc-out-target");
     var outNote = document.getElementById("lc-out-note");
 
-    var classStats = {
-      "none": { name: "No Luck Class", mut: 0, size: 0 },
-      "demon-mark": { name: "Demon Mark (Epic)", mut: 10, size: 0 },
-      "nine-tails": { name: "Nine Tails (Legendary)", mut: 0, size: 15 },
-      "six-eyes": { name: "Six Eyes (Mythic)", mut: 10, size: 0 },
-      "shadow-monarch": { name: "Shadow Monarch (Secret)", mut: 20, size: 20 }
-    };
-    var eventInfo = {
-      "normal": { name: "Standard Farming", rubyMult: "1x", tip: "Keep Lucky Snipe OFF until an outer-zone Secret/Divine spawns." },
-      "blood-moon": { name: "Blood Moon Event", rubyMult: "3x Ruby", tip: "Stack Mutation Luck + Lucky Snipe on villains and Secret/Divine lanes." },
-      "lucky-snipe": { name: "Lucky Snipe Active", rubyMult: "Boosted Rolls", tip: "Ideal window for Colossal Sniper (26.3%) and Lucky Shot (1 in 50,000)." },
-      "unknown-spawn": { name: "Unknown Spawn (5s alert)", rubyMult: "1/100,000 Base", tip: "Sprint to the shooting alley immediately—combines naturally with Luck classes for $192M+/s catches." }
-    };
+    var classStats = Object.create(null);
+    classStats["none"] = { name: "No Luck Class", mut: 0, size: 0 };
+    classStats["demon-mark"] = { name: "Demon Mark (Epic)", mut: 10, size: 0 };
+    classStats["nine-tails"] = { name: "Nine Tails (Legendary)", mut: 0, size: 15 };
+    classStats["six-eyes"] = { name: "Six Eyes (Mythic)", mut: 10, size: 0 };
+    classStats["shadow-monarch"] = { name: "Shadow Monarch (Secret)", mut: 20, size: 20 };
+
+    var eventInfo = Object.create(null);
+    eventInfo["normal"] = { name: "Standard Farming", rubyMult: "1x", tip: "Keep Lucky Snipe OFF until an outer-zone Secret/Divine spawns." };
+    eventInfo["blood-moon"] = { name: "Blood Moon Event", rubyMult: "3x Ruby", tip: "Stack Mutation Luck + Lucky Snipe on villains and Secret/Divine lanes." };
+    eventInfo["lucky-snipe"] = { name: "Lucky Snipe Active", rubyMult: "Boosted Rolls", tip: "Ideal window for Colossal Sniper (21.9% badge rate) and Lucky Shot (1 in 50,000)." };
+    eventInfo["unknown-spawn"] = { name: "Unknown Spawn (5s alert)", rubyMult: "1/100,000 Base", tip: "Sprint to the shooting alley immediately—combines naturally with Luck classes for $192M+/s catches." };
 
     function render() {
       var dice = parseInt(diceSel ? diceSel.value : "6", 10) || 6;
-      var cl = classStats[classSel ? classSel.value : "shadow-monarch"] || classStats["shadow-monarch"];
-      var ev = eventInfo[eventSel ? eventSel.value : "blood-moon"] || eventInfo["blood-moon"];
+      var cKey = classSel ? classSel.value : "shadow-monarch";
+      var eKey = eventSel ? eventSel.value : "blood-moon";
+      var cl = Object.prototype.hasOwnProperty.call(classStats, cKey) ? classStats[cKey] : classStats["shadow-monarch"];
+      var ev = Object.prototype.hasOwnProperty.call(eventInfo, eKey) ? eventInfo[eKey] : eventInfo["blood-moon"];
 
       if (outMut) outMut.textContent = "+" + cl.mut + "% (" + ev.rubyMult + ")";
-      if (outSize) outSize.textContent = "+" + cl.size + "% Size";
+      if (outSize) outSize.textContent = "+" + cl.size + "% · " + dice + " Dice";
       if (outTarget) {
-        if (cl.size >= 15 && cl.mut >= 20) outTarget.textContent = "Colossal Ruby / Completionist";
-        else if (cl.size >= 15) outTarget.textContent = "Colossal Sniper (26.3% Badge)";
+        if (cl.size >= 15 && cl.mut >= 20) outTarget.textContent = (dice >= 8 ? "Endgame Colossal Ruby / Completionist" : "Colossal Ruby (Upgrade to 8-Dice)");
+        else if (cl.size >= 15) outTarget.textContent = "Colossal Sniper (21.9% Badge)";
         else if (cl.mut >= 10) outTarget.textContent = "Blood Moon Ruby / Lucky Shot";
         else outTarget.textContent = "Upgrade Rifle Dice or Roll Class";
       }
       if (outNote) {
-        outNote.textContent = dice + "-dice weapon + " + cl.name + " during " + ev.name + ". " + ev.tip;
+        outNote.textContent = "Build Synergy Advisor: " + dice + "-dice weapon + " + cl.name + " during " + ev.name + ". " + ev.tip;
       }
     }
 
