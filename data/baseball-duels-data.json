@@ -13,18 +13,18 @@
     "platform": "Roblox (PC, Mobile, Console)",
     "price": "Free-to-play",
     "created_date": "2026-11-28",
-    "checked_date": "2026-12-29",
-    "update_label": "2027 Update (Dec 29, 2026)",
+    "checked_date": "2026-12-30",
+    "update_label": "2027 Update (Dec 30, 2026)",
     "server_size": 20,
     "snapshot": {
-      "sampled_utc": "2026-12-29T12:57:00Z",
-      "playing": 1757,
-      "visits": 2628370,
-      "favorites": 16520,
-      "up_votes": 4911,
-      "down_votes": 545,
-      "approval_pct": 90.0,
-      "group_members": 17074,
+      "sampled_utc": "2026-12-30T03:20:20Z",
+      "playing": 1618,
+      "visits": 2902915,
+      "favorites": 18091,
+      "up_votes": 5389,
+      "down_votes": 603,
+      "approval_pct": 89.9,
+      "group_members": 18729,
       "badges_count": 0
     }
   },
@@ -60,6 +60,83 @@
       }
     ]
   },
+  "pity_presets": [
+    {
+      "id": "all-codes",
+      "label": "All Active Codes",
+      "tickets": 3000,
+      "lucky": 12,
+      "pity": 0,
+      "twox": false,
+      "note": "Pre-loads current active code rewards toward the 250 Legendary+ bar."
+    },
+    {
+      "id": "twin-mirage",
+      "label": "Twin Mirage Starter",
+      "tickets": 3000,
+      "lucky": 0,
+      "pity": 0,
+      "twox": false,
+      "note": "Uses Ticket Basic Spins (35.05% Rare odds) to lock Twin Mirage while saving Lucky Spins for 2x Luck."
+    },
+    {
+      "id": "boomerang",
+      "label": "Boomerang Starter",
+      "tickets": 2500,
+      "lucky": 2,
+      "pity": 0,
+      "twox": false,
+      "note": "10 Basic Spins + 2 Lucky Spins budget aimed at landing Boomerang and banking Slot 2 gems."
+    },
+    {
+      "id": "legendary-250",
+      "label": "250 Legendary Goal",
+      "tickets": 12500,
+      "lucky": 40,
+      "pity": 0,
+      "twox": true,
+      "note": "50 Basic Spins (50 Pity) + 40 Lucky Spins (200 Pity) = exact 250 Legendary+ guarantee during 2x Luck."
+    },
+    {
+      "id": "godlike-500",
+      "label": "500 Godlike Push",
+      "tickets": 25000,
+      "lucky": 80,
+      "pity": 0,
+      "twox": true,
+      "note": "100 Basic Spins (100 Pity) + 80 Lucky Spins (400 Pity) = exact 500 Godlike+ pity checkpoint."
+    }
+  ],
+  "shop_presets": [
+    {
+      "id": "code-loot",
+      "label": "Active Code Tickets Only",
+      "tickets": 3000,
+      "gems": 0,
+      "canes": 0
+    },
+    {
+      "id": "slot-2",
+      "label": "Demo: Slot 2 + 10 Spins",
+      "tickets": 2500,
+      "gems": 24,
+      "canes": 100
+    },
+    {
+      "id": "starter-pack",
+      "label": "Demo: 524-Gem Full Unlock",
+      "tickets": 5000,
+      "gems": 524,
+      "canes": 300
+    },
+    {
+      "id": "holiday-farm",
+      "label": "Demo: Holiday Event Farm",
+      "tickets": 1500,
+      "gems": 80,
+      "canes": 500
+    }
+  ],
   "rarity_odds": [
     {
       "slug": "common",
@@ -115,6 +192,7 @@
       "role": "Pitching",
       "activation": "Press F at 100% charge",
       "icon": "/assets/baseball-duels/icons/icon-pitching.webp",
+      "build_url": "/baseball-duels/abilities/twin-mirage/",
       "in_game_text": "One pitch, two shadows and a batter left guessing.",
       "tactical_use": "Best early strikeout pitch; pair with a sharp short-line fastball on 2-strike counts so batters swing at the decoy shadow."
     },
@@ -125,6 +203,7 @@
       "role": "Pitching",
       "activation": "Press F at 100% charge",
       "icon": "/assets/baseball-duels/icons/icon-abilities.webp",
+      "build_url": "/baseball-duels/abilities/boomerang/",
       "in_game_text": "Just when it looks foul, the ball hooks back into play.",
       "tactical_use": "Draw your aim path near the outer corner of the strike box so disciplined batters freeze and take a called strike."
     },
@@ -135,8 +214,9 @@
       "role": "Batting",
       "activation": "Press F at 100% charge",
       "icon": "/assets/baseball-duels/icons/icon-bat-lollipop.webp",
+      "build_url": "/baseball-duels/abilities/focus-and-small-ball/",
       "in_game_text": "Active batting meter observed on-screen as F FOCUS READY during live duels (exact tooltip wording not yet captured).",
-      "tactical_use": "Confirmed batting-side active ability triggered with F once charged to READY; exact buff values pending in-game tooltip capture."
+      "tactical_use": "Observed live on-screen as an F-key batting HUD bar (F FOCUS READY); exact activation buff values pending tooltip capture."
     },
     {
       "slug": "small-ball",
@@ -145,8 +225,604 @@
       "role": "Pitching",
       "activation": "Press F at 100% charge",
       "icon": "/assets/baseball-duels/icons/icon-spins.webp",
+      "build_url": "/baseball-duels/abilities/focus-and-small-ball/",
       "in_game_text": "Active pitch meter observed on-screen charging from 56% to F SMALL BALL READY (exact tooltip wording not yet captured).",
-      "tactical_use": "Confirmed pitching-side active ability triggered with F once charged to READY; exact visual/ball-size modifier pending tooltip capture."
+      "tactical_use": "Observed live on-screen as an F-key pitching HUD bar (56% -> F SMALL BALL READY); exact visual/gameplay modifier pending tooltip capture."
+    }
+  ],
+  "ability_builds": [
+    {
+      "slug": "twin-mirage",
+      "url_slug": "abilities/twin-mirage",
+      "name": "Twin Mirage",
+      "short": "Twin Mirage Build",
+      "title": "Baseball Duels Twin Mirage Build & Pitching Guide",
+      "h1": "Baseball Duels Twin Mirage Build & Pitching Guide",
+      "desc": "Best Twin Mirage pitching build in Baseball Duels: Rare 35.05% roll odds, short-line 108 MPH shadow combos, 24-Gem Slot 2 pairing, and count tactics.",
+      "rarity": "Rare (35.05% Basic Odds)",
+      "role": "Pitching · Deception / Strikeout",
+      "badge": "Best Early 1v1 Strikeout Kit",
+      "preset": "twin-mirage",
+      "og_image": "/assets/baseball-duels/frames/abilities-twin-mirage.webp",
+      "in_game_quote": "One pitch, two shadows and a batter left guessing.",
+      "summary": "Lock Twin Mirage in Slot 1 using early Basic Spins (35.05% Rare pool), pair it with a compact 108 MPH short-line fastball on 2-strike counts, and save 24 Gems to unlock Slot 2 before chasing Legendary or Godly rolls.",
+      "loadout_slots": [
+        {
+          "k": "Primary Ability",
+          "v": "Twin Mirage (Rare)",
+          "n": "35.05% Basic Odds · triggers on F at 100%",
+          "icon": "/assets/baseball-duels/icons/icon-pitching.webp"
+        },
+        {
+          "k": "Slot 2 Safety Net",
+          "v": "2nd Ability Slot (24 Gems)",
+          "n": "Protects Twin Mirage while rolling upgrades",
+          "icon": "/assets/baseball-duels/icons/icon-spins.webp"
+        },
+        {
+          "k": "Pitch Delivery",
+          "v": "Short-Line 108 MPH + Gold",
+          "n": "Compresses batter reaction time on decoy",
+          "icon": "/assets/baseball-duels/icons/icon-pass-premium.webp"
+        },
+        {
+          "k": "Best Modes",
+          "v": "1v1 & Rapid Queues",
+          "n": "High rally volume charges F meter quickly",
+          "icon": "/assets/baseball-duels/icons/icon-codes.webp"
+        }
+      ],
+      "media_cards": [
+        {
+          "img": "/assets/baseball-duels/frames/abilities-twin-mirage.webp",
+          "alt": "Baseball Duels Abilities menu showing Rare Twin Mirage equipped with its One pitch two shadows tooltip and 1/250 Legendary pity progress",
+          "title": "Exact Rare Roll & Tooltip",
+          "text": "Twin Mirage sits inside the 35.05% Rare bracket, making it reachable from launch code Basic Spins without burning your Lucky Spins early."
+        },
+        {
+          "img": "/assets/baseball-duels/frames/pitch-draw-line.webp",
+          "alt": "Live pitching view in Baseball Duels showing cyan S-curve line, 108 MPH Shorter is faster gauge, and F Twin Mirage meter at bottom",
+          "title": "108 MPH Short-Line Shadow Setup",
+          "text": "Keep your cyan line compact so the speed meter stays near 108 MPH. Faster travel forces the batter to commit before distinguishing the real ball from the decoy."
+        },
+        {
+          "img": "/assets/baseball-duels/frames/pitch-gold-meter.webp",
+          "alt": "Vertical pitching charge meter showing green Great band and top gold Release on gold cap during a live duel",
+          "title": "Gold-Zone Release Multiplier",
+          "text": "Hold the throw charge until the bar kisses the top gold cap (Release on gold). A weak bar gives disciplined batters enough time to track both shadows."
+        },
+        {
+          "img": "/assets/baseball-duels/frames/batting-focus-hud.webp",
+          "alt": "Batting view in Baseball Duels showing transparent strike zone, reticle aim, and F Focus Ready bar while facing a Twin Mirage pitcher",
+          "title": "Batting Counterplay Awareness",
+          "text": "When your opponent has F Focus Ready while batting, delay your Twin Mirage activation by one pitch or throw it off the top corner so they waste Focus."
+        }
+      ],
+      "pitch_order": [
+        {
+          "count": "0-0 First Pitch",
+          "line": "Short straight line to inner corner",
+          "meter": "Build F meter through rallies (observed starting from 5%)",
+          "goal": "Tactical tip: establish high short-line velocity early so the batter speeds up their swing."
+        },
+        {
+          "count": "0-1 / 1-1 Setup",
+          "line": "Medium S-curve finishing low-outside",
+          "meter": "Build F gauge toward 100% READY",
+          "goal": "Force an awkward contact swing or called strike to pull their reticle down."
+        },
+        {
+          "count": "0-2 / 1-2 Putaway",
+          "line": "Press F (Twin Mirage READY) + short high-outside line",
+          "meter": "Spend 100% Twin Mirage charge",
+          "goal": "High velocity plus two shadows makes batters chase the decoy shadow for a strikeout."
+        },
+        {
+          "count": "3-2 Full Count",
+          "line": "Short line aimed inside the strike box edge",
+          "meter": "Release on gold bar",
+          "goal": "Avoid walking a runner with an overly wide curve; trust speed and shadow deception inside the zone."
+        }
+      ],
+      "phases": [
+        "Early Lobby (Minutes 1-10): Claim all active codes for Tickets and Lucky Spins, then spend 250-Ticket Basic Spins until Twin Mirage drops from the 35.05% Rare pool. Do not spend Tickets on 500-Ticket Release Cases first.",
+        "Mid Progression (24 Gems): Immediately unlock the 2nd Ability Slot for 24 Gems. Keep Twin Mirage locked in Slot 1 so you never downgrade back to a 60% Common roll while working toward 250 Legendary+ pity.",
+        "Match Execution (1v1 & 2v2): Open innings with standard fastballs and medium curves to farm F charge. Save Twin Mirage for 2-strike counts or runners on base rather than firing it on 0-0.",
+        "Endgame Transition (2x Luck): Bank your Lucky Spins (+5 Pity each) for active 2x Luck banners and roll exclusively in Slot 2 while targeting higher rarity tiers (published Basic Odds are 4% Legendary, 0.94% Godly, and 0.01% Limited DOOM; separate Lucky Odds and 2x Luck multipliers are not published in-game)."
+      ],
+      "alternatives": [
+        {
+          "situation": "Rolled Boomerang instead of Twin Mirage",
+          "swap": "Keep Boomerang in Slot 1",
+          "tradeoff": "Trades double-shadow velocity deception for outer-corner hook strikeouts; equally strong early Rare."
+        },
+        {
+          "situation": "Still stuck on a Common ability",
+          "swap": "Convert match & code Tickets into 250-Ticket Basic Spins",
+          "tradeoff": "Rolling Basic Spins at 35.05%+ Rare-or-better odds quickly escapes Common before spending Robux."
+        },
+        {
+          "situation": "Unlocked 2nd Slot and want higher ceiling",
+          "swap": "Roll Slot 2 during 2x Luck toward 250 Pity",
+          "tradeoff": "Preserves Twin Mirage for ranked/1v1 wins while chasing Legendary+ guarantees."
+        }
+      ],
+      "mistakes": [
+        "Drawing giant looping scribbles when Twin Mirage is active: long lines slash velocity and let batters visually separate the decoy from the live baseball.",
+        "Rolling over Twin Mirage in Slot 1 before buying the 24-Gem 2nd Slot: a 60% Common drop immediately weakens your pitching win rate.",
+        "Triggering Twin Mirage on a 0-0 count with empty bases instead of holding it for a 2-strike putaway or a tie-breaking inning.",
+        "Ignoring the gold release bar: releasing in the lower meter reduces speed even on a short line, softening the shadow split."
+      ],
+      "faqs": [
+        [
+          "What rarity is Twin Mirage in Baseball Duels?",
+          "Twin Mirage is a Rare pitching ability in the 35.05% Basic Odds bracket, making it one of the easiest high-impact abilities to roll with free code Tickets."
+        ],
+        [
+          "How does Twin Mirage work in a match?",
+          "Once your bottom F-ability gauge reaches 100% READY during pitching rallies, press F before throwing to create two pitch shadows that force the batter to guess the true trajectory."
+        ],
+        [
+          "Should I use Twin Mirage or Boomerang as my starter Rare?",
+          "Choose Twin Mirage if you prefer high-speed short-line fastballs that punish late reactions, or choose Boomerang if you like painting the outer strike-zone border to freeze patient batters."
+        ]
+      ]
+    },
+    {
+      "slug": "boomerang",
+      "url_slug": "abilities/boomerang",
+      "name": "Boomerang",
+      "short": "Boomerang Build",
+      "title": "Baseball Duels Boomerang Build & Curveball Guide",
+      "h1": "Baseball Duels Boomerang Build & Curveball Guide",
+      "desc": "Master Boomerang in Baseball Duels: Rare 35.05% odds, outer-corner foul-to-strike hook lines, gold release timing, and Slot 2 progression.",
+      "rarity": "Rare (35.05% Basic Odds)",
+      "role": "Pitching · Corner Hook / Control",
+      "badge": "Best Outer-Corner Freeze Pitch",
+      "preset": "boomerang",
+      "og_image": "/assets/baseball-duels/frames/abilities-odds-boomerang.webp",
+      "in_game_quote": "Just when it looks foul, the ball hooks back into play.",
+      "summary": "Boomerang turns borderline outer-edge pitches into called strikeouts by hooking balls back into the strike box. Pair it with disciplined corner aiming, a gold-bar release, and the 24-Gem 2nd Ability Slot.",
+      "loadout_slots": [
+        {
+          "k": "Primary Ability",
+          "v": "Boomerang (Rare)",
+          "n": "35.05% Basic Odds · foul-to-strike hook",
+          "icon": "/assets/baseball-duels/icons/icon-abilities.webp"
+        },
+        {
+          "k": "Slot 2 Safety Net",
+          "v": "2nd Ability Slot (24 Gems)",
+          "n": "Locks Boomerang while chasing 250+ Pity",
+          "icon": "/assets/baseball-duels/icons/icon-legendary-case.webp"
+        },
+        {
+          "k": "Target Zone",
+          "v": "Outer Corner Border",
+          "n": "Looks outside early, clips strike box late",
+          "icon": "/assets/baseball-duels/icons/icon-pitching.webp"
+        },
+        {
+          "k": "Best Matchup",
+          "v": "Patient 1v1 & 2v2 Batters",
+          "n": "Punishes players who wait for walks",
+          "icon": "/assets/baseball-duels/icons/icon-pass-premium.webp"
+        }
+      ],
+      "media_cards": [
+        {
+          "img": "/assets/baseball-duels/frames/abilities-odds-boomerang.webp",
+          "alt": "Baseball Duels Abilities menu showing Rare Boomerang equipped with its Just when it looks foul the ball hooks back into play tooltip and Basic Odds panel",
+          "title": "Verified Boomerang Tooltip & Odds",
+          "text": "Confirmed in-game inside the 35.05% Rare pool: Boomerang hooks seemingly foul trajectories back into play right as the batter gives up on swinging."
+        },
+        {
+          "img": "/assets/baseball-duels/frames/pitch-gold-meter.webp",
+          "alt": "In-match pitching HUD showing a pitcher equipped with Rare Boomerang overhead, the vertical Release on gold power bar on the left, and an F SMALL BALL READY meter at the bottom",
+          "title": "Pairing Boomerang with Gold Release",
+          "text": "Tactical tip: aim for the top gold bar (Release on gold) so your throw leaves cleanly while Boomerang's outer-edge hook plays out (note: this live capture also shows the pitcher's F SMALL BALL READY meter at the bottom)."
+        },
+        {
+          "img": "/assets/baseball-duels/frames/pitch-draw-line.webp",
+          "alt": "Baseball Duels pitching draw screen illustrating cyan trajectory curvature and 108 MPH speed gauge",
+          "title": "Outer-Edge Tunneling",
+          "text": "Tunnel your Boomerang pitch off the same starting release angle as a standard fastball, letting the late hook carry the ball across the corner."
+        },
+        {
+          "img": "/assets/baseball-duels/frames/game-modes-menu.webp",
+          "alt": "Baseball Duels Game Modes menu showing 1v1, 2v2 NEW, RAPID, and Practice Area",
+          "title": "Practice Area Calibration",
+          "text": "Spend 2 minutes in the Practice Area testing how far outside the transparent box you can end your cyan line while still hooking back for a strike."
+        }
+      ],
+      "pitch_order": [
+        {
+          "count": "0-0 Opener",
+          "line": "Short fastball on the inside third",
+          "meter": "Gold release",
+          "goal": "Push the batter's aim reticle inward so the outer border feels far away."
+        },
+        {
+          "count": "1-0 / 1-1 Eye-Level",
+          "line": "Medium curve starting outside and fading wide",
+          "meter": "Build F charge",
+          "goal": "Condition the batter to believe pitches starting outside will stay balls."
+        },
+        {
+          "count": "1-2 / 2-2 Freeze",
+          "line": "Trigger Boomerang on outer border line",
+          "meter": "Spend 100% F charge + gold release",
+          "goal": "Ball appears foul/outside out of the hand, then hooks back into the strike box for a looking strikeout."
+        },
+        {
+          "count": "2-0 Hitter's Count",
+          "line": "Compact straight fastball center-low",
+          "meter": "Save F charge",
+          "goal": "Stay ahead without wasting Boomerang on a low-leverage count where batters expect strikes."
+        }
+      ],
+      "phases": [
+        "Getting Boomerang Cheaply: Spend match-earned and code Tickets on 250-Ticket Basic Spins until Boomerang appears from the 35.05% Rare pool. Save your Lucky Spins for 2x Luck.",
+        "Protecting Your Roll: Spend your first 24 Gems on the 2nd Ability Slot rather than buying a 40-Gem cosmetic Release Case. Keeping Boomerang in Slot 1 guarantees consistent pitching control.",
+        "Reading Opponent Tendencies: Against aggressive swingers who chase everything, aim Boomerang further toward the edge; against patient batters hunting 4-ball walks, paint the outer frame so the hook clips the strike zone.",
+        "2v2 Team Synergy: In 2v2 queues, Boomerang excels when your teammate pressures with fastballs, forcing opposing batters to adjust between raw speed and late horizontal hook."
+      ],
+      "alternatives": [
+        {
+          "situation": "Facing hyper-aggressive swingers who never take pitches",
+          "swap": "Pair or swap with Twin Mirage in Slot 2",
+          "tradeoff": "Twin Mirage's shadow decoy plus 108 MPH short-line speed punishes early swing spammers faster."
+        },
+        {
+          "situation": "Saving for 250 Legendary+ Pity",
+          "swap": "Keep Boomerang equipped while banking 50 Lucky Spins",
+          "tradeoff": "Keeps your Rare pitching setup intact while rolling Slot 2 toward 250 Legendary+ pity."
+        },
+        {
+          "situation": "Need extra spins fast without Robux",
+          "swap": "Queue RAPID mode + claim Daily & Level Rewards",
+          "tradeoff": "Rapid matches generate faster Tickets for 250-Ticket Basic Spins."
+        }
+      ],
+      "mistakes": [
+        "Aiming Boomerang straight down the middle: dead-center pitches erase the foul-to-strike illusion and hand batters easy Perfect Timing home runs.",
+        "Throwing the exact same outside hook three pitches in a row: mix short-line fastballs inside so opponents cannot park their reticle on the outer edge.",
+        "Spending 40 Gems on a cosmetic case before unlocking the 24-Gem 2nd Ability Slot.",
+        "Over-drawing long loopy lines that drop speed far below the 108 MPH cap, making the hook too slow to beat mouse tracking."
+      ],
+      "faqs": [
+        [
+          "What does the Boomerang ability do in Baseball Duels?",
+          "Boomerang's in-game tooltip reads: 'Just when it looks foul, the ball hooks back into play.' It curves borderline outside trajectories back across the strike box to freeze batters."
+        ],
+        [
+          "What are the odds of rolling Boomerang?",
+          "Boomerang is in the Rare rarity tier, which has a 35.05% Basic Odds roll rate (250 Tickets per Basic Spin)."
+        ],
+        [
+          "Is Boomerang better than Twin Mirage in Baseball Duels?",
+          "Both sit in the same Rare tier and are top starter abilities: Boomerang is stronger against patient batters who wait for balls, while Twin Mirage is stronger for raw-speed 2-strike strikeouts."
+        ]
+      ]
+    },
+    {
+      "slug": "focus-and-small-ball",
+      "url_slug": "abilities/focus-and-small-ball",
+      "name": "Focus & Small Ball",
+      "short": "Focus & Small Ball",
+      "title": "Baseball Duels Focus & Small Ball F-Ability Guide",
+      "h1": "Baseball Duels Focus & Small Ball Active Ability Guide",
+      "desc": "How Focus (batting) and Small Ball (pitching) work in Baseball Duels: verified F-key charge HUD, trigger timing, cross-play tips, and match pacing.",
+      "rarity": "In-Match Verified F-Abilities",
+      "role": "Batting (Focus) & Pitching (Small Ball)",
+      "badge": "Dual F-Key Active Meter Guide",
+      "preset": "all-codes",
+      "og_image": "/assets/baseball-duels/frames/batting-focus-hud.webp",
+      "in_game_quote": "Observed live on-screen as F FOCUS READY (batting) and F SMALL BALL READY (pitching) once the bottom ability bar reaches 100%.",
+      "summary": "Live match HUD frames display an F-key bottom meter showing F FOCUS READY while batting and charging from 56% to F SMALL BALL READY while pitching. Because exact tooltip stats are still pending capture, this guide documents verified HUD cues and general count-management timing tips.",
+      "loadout_slots": [
+        {
+          "k": "Batting HUD Label",
+          "v": "Focus (F FOCUS READY)",
+          "n": "Observed live on PC batting HUD when full",
+          "icon": "/assets/baseball-duels/icons/icon-bat-lollipop.webp"
+        },
+        {
+          "k": "Pitching HUD Label",
+          "v": "Small Ball (F SMALL BALL)",
+          "n": "Observed charging 56% -> READY on PC HUD",
+          "icon": "/assets/baseball-duels/icons/icon-spins.webp"
+        },
+        {
+          "k": "PC Key Prompt",
+          "v": "F Key HUD Prompt",
+          "n": "Live PC HUD shows F badge beside READY bar",
+          "icon": "/assets/baseball-duels/icons/icon-pitching.webp"
+        },
+        {
+          "k": "Verification Scope",
+          "v": "Live HUD Confirmed",
+          "n": "Exact tooltip stat numbers pending capture",
+          "icon": "/assets/baseball-duels/icons/icon-codes.webp"
+        }
+      ],
+      "media_cards": [
+        {
+          "img": "/assets/baseball-duels/frames/batting-focus-hud.webp",
+          "alt": "Baseball Duels batting HUD showing transparent strike zone, circular aim reticle, Mouse Aim and Left Click Swing hints, and F FOCUS READY glowing bar",
+          "title": "Focus Batting HUD Bar",
+          "text": "Observed in live matches: even when carrying a pitching ability like Twin Mirage, the batting bottom bar displays F FOCUS READY once charged."
+        },
+        {
+          "img": "/assets/baseball-duels/frames/pitch-gold-meter.webp",
+          "alt": "Baseball Duels live pitching frame showing F SMALL BALL READY glowing at the bottom alongside the left gold release bar",
+          "title": "Small Ball Pitching HUD Bar",
+          "text": "Observed charging from 56% up to F SMALL BALL READY during live pitching innings alongside the left gold release meter."
+        },
+        {
+          "img": "/assets/baseball-duels/frames/pitch-draw-line.webp",
+          "alt": "Baseball Duels match view showing opponent batter with green Focus nameplate label and mobile device icon facing a PC pitcher",
+          "title": "Cross-Play Nameplate Reads",
+          "text": "In live lobbies, player nameplates display both device icons (PC/Mobile) and equipped ability labels (e.g., green Focus vs. blue Twin Mirage)."
+        },
+        {
+          "img": "/assets/baseball-duels/frames/inventory-tabs.webp",
+          "alt": "Baseball Duels Inventory screen showing Classic and Lollipop bat skins plus Default hitting and Overhand pitching animations",
+          "title": "Cosmetics vs. Match Fundamentals",
+          "text": "Bat skins and hitting/pitching animations in Inventory are visual cosmetics; your core match fundamentals remain pitch-line control, gold release timing, and reticle accuracy."
+        }
+      ],
+      "pitch_order": [
+        {
+          "count": "Early Rallies (Charging Bar)",
+          "line": "Play clean fundamentals (short fastballs / center reticle)",
+          "meter": "Bottom HUD meter builds across rallies",
+          "goal": "Tactical tip: keep counts disciplined while your bottom ability meter fills toward READY."
+        },
+        {
+          "count": "Batting w/ Runners On",
+          "line": "Watch for F FOCUS READY bar before swinging",
+          "meter": "Tactical timing tip (exact buff stats pending)",
+          "goal": "Anchor your reticle inside the strike box and save F-key checks for high-leverage counts."
+        },
+        {
+          "count": "Pitching 2-Strike Count",
+          "line": "Watch for F SMALL BALL READY bar + compact line",
+          "meter": "Tactical timing tip (exact modifier pending)",
+          "goal": "Pair compact pitch lines and Release on gold timing with your charged pitching bar."
+        },
+        {
+          "count": "Tie Game / Final Out",
+          "line": "Read opponent nameplate before committing",
+          "meter": "Check HUD status in high leverage",
+          "goal": "Tactical tip: avoid rushing decisions on a 3-0 count or low-leverage first out."
+        }
+      ],
+      "phases": [
+        "Charging Phase: Live HUD captures show F SMALL BALL charging (56% -> READY) while pitching and F FOCUS READY appearing while batting. Stay disciplined on early counts while your bar builds.",
+        "HUD Prompt Awareness: Live PC captures display an F key badge next to the READY bar during matches; exact mechanical effect values and mobile button placement are still pending in-game capture.",
+        "Combining with Rare Slot Rolls: Live match frames show a player carrying Twin Mirage displaying F FOCUS READY while batting, indicating the batting HUD bar appears alongside a Rare pitching slot.",
+        "Data Transparency Note: Both Focus and Small Ball are confirmed directly from live gameplay HUD frames; exact numerical buff percentages or tooltip text will be added once captured in-game."
+      ],
+      "alternatives": [
+        {
+          "situation": "Want verified Rare pitching deception right away",
+          "swap": "Roll Twin Mirage or Boomerang in Slot 1",
+          "tradeoff": "Both have confirmed in-game tooltips (35.05% Rare pool) and clear pitching roles."
+        },
+        {
+          "situation": "Struggling to time batting swings",
+          "swap": "Warm up 3 minutes in the Practice Area",
+          "tradeoff": "Builds muscle memory for 108 MPH short-line pitches without risking match streaks."
+        },
+        {
+          "situation": "Want faster at-bat reps per hour",
+          "swap": "Queue RAPID mode instead of standard 1v1",
+          "tradeoff": "Shorter turnaround between at-bats accelerates mechanical practice and Ticket farming."
+        }
+      ],
+      "mistakes": [
+        "Rushing low-leverage counts on 0-0 with empty bases instead of keeping steady pitch and reticle discipline for 2-strike or runners-on situations.",
+        "Chasing pitches outside the transparent strike box—let obvious balls pass to work the 4-ball walk counter.",
+        "Assuming cosmetic bats like Lollipop or Classic change batting timing windows (Inventory bat skins are cosmetic only).",
+        "Ignoring the opponent's overhead ability nameplate before deciding whether to pitch short-line heat or off-speed curves."
+      ],
+      "faqs": [
+        [
+          "How are Focus and Small Ball shown in Baseball Duels?",
+          "Live PC match frames display an F key badge next to the bottom meter once charged (F FOCUS READY while batting and F SMALL BALL READY while pitching). Exact activation effects and mobile HUD controls remain pending in-game capture."
+        ],
+        [
+          "Are exact stat percentages published for Focus and Small Ball?",
+          "Not yet—both abilities are confirmed directly from live in-match HUD frames (F FOCUS READY and F SMALL BALL READY), and exact tooltip wording will be updated once captured in the Abilities menu."
+        ],
+        [
+          "Can Focus appear on the batting HUD if you have Twin Mirage equipped?",
+          "Live match captures show a player carrying Twin Mirage displaying a charged F FOCUS READY bar while batting; exact in-match activation effects and tooltip stats remain pending capture."
+        ]
+      ]
+    }
+  ],
+  "tier_list": {
+    "tiers": [
+      {
+        "grade": "S",
+        "label": "S-Tier · Chase Endgame",
+        "tone": "doom",
+        "entries": [
+          {
+            "name": "DOOM (Limited Tier)",
+            "slug": "doom-limited",
+            "odds": "0.01% Basic Odds · 1,000 Pity (50%)",
+            "role": "Limited Chase Pool",
+            "icon": "/assets/baseball-duels/icons/icon-requiem.webp",
+            "href": "/baseball-duels/abilities-and-spins/#basic-odds",
+            "why": "Rarest time-limited bracket in Baseball Duels; only chase during active 2x Luck windows with banked Lucky Spins."
+          },
+          {
+            "name": "Godly Tier Pool",
+            "slug": "godly-pool",
+            "odds": "0.94% Basic Odds · 500 Pity Guarantee",
+            "role": "Endgame Pool",
+            "icon": "/assets/baseball-duels/icons/icon-spins.webp",
+            "href": "/baseball-duels/abilities-and-spins/?preset=godlike-500#pity-calculator",
+            "why": "Guaranteed at 500 Pity (100 Lucky Spins or 125,000 Tickets); highest guaranteed ceiling without limited banner 50/50 risk."
+          }
+        ]
+      },
+      {
+        "grade": "A",
+        "label": "A-Tier · Competitive Core",
+        "tone": "legendary",
+        "entries": [
+          {
+            "name": "Legendary Tier Pool",
+            "slug": "legendary-pool",
+            "odds": "4.0% Basic Odds · 250 Pity Guarantee",
+            "role": "First Pity Checkpoint",
+            "icon": "/assets/baseball-duels/icons/icon-legendary-case.webp",
+            "href": "/baseball-duels/abilities-and-spins/?preset=legendary-250#pity-calculator",
+            "why": "First realistic guaranteed milestone (50 Lucky Spins or 62,500 Tickets); combine active code spins with match-earned Tickets to reach 250 Pity steadily."
+          },
+          {
+            "name": "Twin Mirage (Verified Rare)",
+            "slug": "twin-mirage",
+            "odds": "Rare · 35.05% Pool",
+            "role": "Pitching · Strikeouts",
+            "icon": "/assets/baseball-duels/icons/icon-pitching.webp",
+            "href": "/baseball-duels/abilities/twin-mirage/",
+            "why": "Top accessible pitching kit: pairs two pitch shadows with 108 MPH short-line fastballs to dominate 1v1 and Rapid lobbies."
+          },
+          {
+            "name": "Boomerang (Verified Rare)",
+            "slug": "boomerang",
+            "odds": "Rare · 35.05% Pool",
+            "role": "Pitching · Control",
+            "icon": "/assets/baseball-duels/icons/icon-abilities.webp",
+            "href": "/baseball-duels/abilities/boomerang/",
+            "why": "Hooks foul-looking outer-corner lines back into the strike zone; elite value for Slot 1 while banking Gems for Slot 2."
+          }
+        ]
+      },
+      {
+        "grade": "B",
+        "label": "B-Tier · Reliable Utility",
+        "tone": "rare",
+        "entries": [
+          {
+            "name": "Focus (Verified Batting F)",
+            "slug": "focus",
+            "odds": "In-Match Batting Active",
+            "role": "Batting · Reticle",
+            "icon": "/assets/baseball-duels/icons/icon-bat-lollipop.webp",
+            "href": "/baseball-duels/abilities/focus-and-small-ball/",
+            "why": "Essential batting-side F trigger during high-leverage counts; complements Rare pitching kits in every duel."
+          },
+          {
+            "name": "Small Ball (Verified Pitching F)",
+            "slug": "small-ball",
+            "odds": "In-Match Pitching Active",
+            "role": "Pitching · Disruption",
+            "icon": "/assets/baseball-duels/icons/icon-pass-premium.webp",
+            "href": "/baseball-duels/abilities/focus-and-small-ball/",
+            "why": "Confirmed live pitching F trigger (56% -> READY); solid change-of-pace option while rolling for Rare+ upgrades."
+          },
+          {
+            "name": "2nd Ability Slot (24 Gems)",
+            "slug": "second-slot",
+            "odds": "Fixed 24 Gems Unlock",
+            "role": "Account Progression",
+            "icon": "/assets/baseball-duels/icons/icon-codes.webp",
+            "href": "/baseball-duels/cases-and-shop/?bpreset=slot-2#budget-planner",
+            "why": "Mandatory progression unlock that lets you keep Twin Mirage or Boomerang safe while chasing Legendary/Godly pity."
+          }
+        ]
+      },
+      {
+        "grade": "C",
+        "label": "C-Tier · Replace Early",
+        "tone": "common",
+        "entries": [
+          {
+            "name": "Common Tier Pool",
+            "slug": "common-pool",
+            "odds": "60.0% Basic Odds · No Pity",
+            "role": "Starter Placeholder",
+            "icon": "/assets/baseball-duels/icons/icon-bat-classic.webp",
+            "href": "/baseball-duels/codes/",
+            "why": "Replace immediately using 250-Ticket Basic Spins from match rewards and active codes before playing ranked or 2v2 streaks."
+          },
+          {
+            "name": "Cosmetic Cases & Skins",
+            "slug": "cosmetic-skins",
+            "odds": "500 Tickets / 40 Gems",
+            "role": "Visual Only (0 Power)",
+            "icon": "/assets/baseball-duels/icons/icon-release-case.webp",
+            "href": "/baseball-duels/cases-and-shop/",
+            "why": "Bat skins (Classic, Lollipop, Requiem Bundle) add zero speed or timing buffs; claim free code cases instead of spending early Tickets."
+          }
+        ]
+      }
+    ],
+    "goal_picks": [
+      {
+        "goal": "Best Starter Roll (First 10 Minutes)",
+        "pick": "Twin Mirage or Boomerang (Rare, 35.05%)",
+        "why": "Reachable quickly from 250-Ticket Basic Spins while keeping Lucky Spins banked for 2x Luck windows.",
+        "tradeoff": "Lower ceiling than Legendary/Godly, so unlock Slot 2 (24 Gems) before rolling again."
+      },
+      {
+        "goal": "Best 1v1 Strikeout Setup",
+        "pick": "Twin Mirage + Short-Line 108 MPH Fastball",
+        "why": "High velocity compresses reaction time so opponents swing through the decoy shadow on 2-strike counts.",
+        "tradeoff": "Requires clean gold-bar releases; sloppy long curves weaken the shadow split."
+      },
+      {
+        "goal": "Best vs. Patient / Walk-Hunting Batters",
+        "pick": "Boomerang + Outer-Corner Hook",
+        "why": "Pitches look outside out of the hand and snap back into the strike box for looking strikeouts.",
+        "tradeoff": "Needs Practice Area calibration so you do not accidentally miss too far wide."
+      },
+      {
+        "goal": "Best Endgame Pity Target (F2P)",
+        "pick": "250 Pity Legendary+ -> 500 Pity Godlike+",
+        "why": "100% deterministic guarantees via Lucky Spins (+5 Pity each) during 2x Luck events.",
+        "tradeoff": "1,000-Pity Limited DOOM bar only guarantees a 50% coin flip, making 250/500 safer checkpoints."
+      }
+    ]
+  },
+  "pitch_patterns": [
+    {
+      "name": "High-Heat Fastball",
+      "shape": "Short straight cyan line to upper or outer corner",
+      "speed": "Up to 108 MPH (Shorter is faster!)",
+      "release": "Top Gold Bar (Release on gold)",
+      "best_count": "0-0 opener or 0-2 strikeout blow-by",
+      "ability_synergy": "Twin Mirage (decoy shadow arrives too fast to read)"
+    },
+    {
+      "name": "Outer-Corner Hook",
+      "shape": "Compact curved line starting slightly outside the box",
+      "speed": "High-medium velocity",
+      "release": "Top Gold Bar (Release on gold prompt)",
+      "best_count": "1-2 or 2-2 against patient batters",
+      "ability_synergy": "Boomerang (foul-looking flight hooks back for a strike)"
+    },
+    {
+      "name": "Late-Break S-Curve",
+      "shape": "Medium S-shaped path crossing the strike zone horizontally",
+      "speed": "Medium velocity (longer path drops MPH)",
+      "release": "Gold or Green GREAT band",
+      "best_count": "1-1 or 2-1 to disrupt fastball swing timing",
+      "ability_synergy": "Small Ball (layers visual change-of-pace on top of break)"
+    },
+    {
+      "name": "Low-Edge Waste Pitch",
+      "shape": "Short angled line finishing just below the bottom border",
+      "speed": "Fast drop near the zone edge",
+      "release": "Green GREAT or Gold band",
+      "best_count": "0-2 when ahead in the count",
+      "ability_synergy": "Baits aggressive swingers into chasing a non-strike"
     }
   ],
   "game_modes": [
@@ -306,7 +982,7 @@
       "currencies": ["robux"],
       "price_num": 279,
       "price_display": "279 Robux",
-      "alt_price": "1.9x Value",
+      "alt_price": "1.9x Value (regional pricing may vary)",
       "icon": "/assets/baseball-duels/icons/icon-pass-premium.webp",
       "priority": "Optional",
       "contents": "Entry seasonal pass track shown in Shop -> Offers above the code redemption bar."
@@ -347,8 +1023,8 @@
     },
     {
       "platform": "Mobile (iOS / Android)",
-      "supported": "Confirmed (Roblox native)",
-      "controls": "Touch-drag to sketch pitch paths and tap timing cues for pitching/batting.",
+      "supported": "Confirmed (Roblox native · Cross-play verified)",
+      "controls": "Touch-drag to sketch pitch paths and tap timing cues for pitching/batting; matches directly against PC players in public lobbies.",
       "private_server_note": "Private/VIP servers are currently disabled for Baseball Duels; join a friend's public server via the Roblox friends list to play together."
     },
     {
@@ -360,28 +1036,28 @@
   ],
   "latest_updates": [
     {
-      "date": "2026-12-29",
-      "slug": "codes",
-      "title": "2027 Update & 3 Fresh Lucky Spin Codes",
-      "summary": "Added codes 27, SORRYFORDELAY, and 2KCCU alongside the 7 in-game verified launch codes (12 Lucky Spins + 3,000 Tickets total)."
+      "date": "2026-12-30",
+      "slug": "tier-list",
+      "title": "Ability & Rarity Tier List + 3 Single-Entity Build Guides",
+      "summary": "Added the full S-to-C Ability & Rarity Tier List plus deep build pages for Twin Mirage, Boomerang, and Focus & Small Ball."
     },
     {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
+      "slug": "pitching-and-batting",
+      "title": "108 MPH Pitching Patterns & Batting Mastery Guide",
+      "summary": "Expanded pitch-drawing trajectories, gold vs. Great release mechanics, cross-play reads, and 1v1/2v2/Rapid strategies."
+    },
+    {
+      "date": "2026-12-30",
       "slug": "abilities-and-spins",
-      "title": "2x Luck Event, Exact Basic Odds & Pity Calculator",
-      "summary": "Documented the live 5-tier Basic Odds (60% down to 0.01% Limited DOOM), 250/500/1,000 pity checkpoints, and interactive budget tool."
+      "title": "Shareable ?preset= Pity & Shop Calculators",
+      "summary": "Upgraded the Spin & Pity Calculator and Shop Budget Planner with one-click URL presets and zero-storage share links."
     },
     {
-      "date": "2026-12-29",
-      "slug": "beginners-guide",
-      "title": "2v2 Queue, Practice Area & Gold Release Guide",
-      "summary": "Mapped the 108 MPH short-line pitch meter, top gold release timing, F-key ability activation, and all live lobby modes."
-    },
-    {
-      "date": "2026-12-29",
-      "slug": "cases-and-shop",
-      "title": "Shop Prices, Cases & Requiem Bundle Breakdown",
-      "summary": "Added exact Ticket, Gem, Candy Cane, and Robux prices across Release Cases, Christmas Cases, Starter Pack, and passes."
+      "date": "2026-12-30",
+      "slug": "codes",
+      "title": "Dec 30 Re-Check: 10 Active Codes (2.89M Visits Milestone)",
+      "summary": "Re-verified all 10 active launch and 2027 update codes (12 Lucky Spins + 3,000 Tickets + 7 free cases) with direct Pity Calculator presets."
     }
   ]
 }

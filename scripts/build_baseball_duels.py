@@ -21,7 +21,7 @@ from site_analytics import write_html
 GAME = "baseball-duels"
 BASE = "/baseball-duels/"
 SITE = "https://megabonk.org"
-BUILD_DATE = "2026-12-29"
+BUILD_DATE = "2026-12-30"
 
 NITRO_ADS = (
     '<script data-cfasync="false">window.nitroAds=window.nitroAds||'
@@ -148,6 +148,10 @@ def compute_metrics(data: dict, codes_data: dict, as_of: dt.date) -> dict:
     tickets_basic_spins = total_tickets // basic_cost
     code_pity_total = total_lucky * lucky_pity + tickets_basic_spins
 
+    visible_bonus = [
+        b for b in codes_data.get("bonus_unconfirmed_codes", [])
+        if not b.get("added") or as_of >= parse_iso_date(b["added"])
+    ]
     return {
         "checked_date": checked_date,
         "updated_en": format_date_en(checked_date),
@@ -157,7 +161,7 @@ def compute_metrics(data: dict, codes_data: dict, as_of: dt.date) -> dict:
         "review_by_en": format_date_en(codes_data["review_by"]),
         "active_codes": active,
         "expired_codes": expired,
-        "bonus_codes": codes_data.get("bonus_unconfirmed_codes", []),
+        "bonus_codes": visible_bonus,
         "active_codes_count": len(active),
         "expired_codes_count": len(expired),
         "codes_stale": is_stale,
@@ -178,9 +182,16 @@ def compute_metrics(data: dict, codes_data: dict, as_of: dt.date) -> dict:
         "favorites": int(data["meta"]["snapshot"]["favorites"]),
         "approval_pct": data["meta"]["snapshot"]["approval_pct"],
         "group_members": int(data["meta"]["snapshot"]["group_members"]),
+        "sampled_utc": data["meta"]["snapshot"].get("sampled_utc", f"{checked_date}T00:00:00Z"),
+        "as_of": as_of,
+        "has_2kccu_active": any(c["code"] == "2KCCU" for c in active),
+        "pity_alt_2kccu": max(0, code_pity_total - 15),
+        "lucky_alt_2kccu": max(0, total_lucky - 3),
+        "release_alt_2kccu": total_release_cases + 5,
         "shop_items_count": len(data["shop_items"]),
         "abilities_count": len(data["verified_abilities"]),
         "rarity_tiers_count": len(data["rarity_odds"]),
+        "builds_count": len(data.get("ability_builds", [])),
     }
 
 
@@ -194,6 +205,15 @@ def icon_slot(web_path: str, *, large: bool = False) -> str:
     w, h = image_dims(web_path)
     cls = "bd-icon-slot bd-icon-slot--lg" if large else "bd-icon-slot"
     return f'<span class="{cls}"><img src="{esc(web_path)}" width="{w}" height="{h}" alt="" loading="lazy"></span>'
+
+
+def render_next_steps(items: list, aria_label: str = "Next guide actions") -> str:
+    links = "".join(
+        f'<a href="{esc(href)}"{" class=\"is-primary\"" if primary else ""}>'
+        f'<span>{esc(label)}</span><span aria-hidden="true">&rarr;</span></a>'
+        for label, href, primary in items
+    )
+    return f'<nav class="next-steps-bar" aria-label="{esc(aria_label)}">{links}</nav>'
 
 
 def render_faq_section(faq_pairs: list, heading: str = "Frequently Asked Questions") -> str:
@@ -293,7 +313,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         stale_hidden = "" if m["codes_stale"] else " hidden"
         stale_note = (
             f'<div class="stale-banner" data-review-by="{esc(m["review_by"])}"{stale_hidden}>'
-            f'Verification due: {m["active_codes_count"]} listed codes were last checked {esc(m["codes_updated_en"])} (scheduled re-check {esc(m["review_by_en"])}).</div>'
+            f'Verification due: {m["active_codes_count"]} listed codes from our {esc(m["codes_updated_en"])} pass (scheduled re-check {esc(m["review_by_en"])}).</div>'
         )
         rows = "".join(
             f'<tr><td><span class="code-pill">{esc(c["code"])}</span></td>'
@@ -339,43 +359,59 @@ def render_hub(data: dict, m: dict) -> tuple:
             True,
         ),
         (
-            f"{BASE}abilities-and-spins/",
-            "Abilities, Exact Odds & Pity Calculator",
-            f"All {m['rarity_tiers_count']} Basic Odds tiers (60% Common to 0.01% Limited DOOM), 250/500/1,000 pity tracker, and verified ability kits.",
-            f"/assets/{GAME}/icons/icon-abilities.webp",
-            "Calculate Pity",
+            f"{BASE}tier-list/",
+            "Ability & Rarity Tier List",
+            "S-to-C ranking across all 5 Basic Odds tiers and verified in-game abilities (Twin Mirage, Boomerang, Focus, Small Ball) by match goal.",
+            f"/assets/{GAME}/icons/icon-legendary-case.webp",
+            "View Tier List",
             True,
         ),
         (
-            f"{BASE}beginners-guide/",
-            "Beginner's Guide & Controls",
-            "First-30-minute route, 108 MPH short-line pitching, gold release bar, F-key abilities, and 1v1 / 2v2 / Rapid modes.",
+            f"{BASE}abilities-and-spins/",
+            "Abilities, Odds & Pity Calculator",
+            f"All {m['rarity_tiers_count']} Basic Odds tiers (60% to 0.01% Limited DOOM) with shareable ?preset= pity budget links.",
+            f"/assets/{GAME}/icons/icon-abilities.webp",
+            "Calculate Pity",
+            False,
+        ),
+        (
+            f"{BASE}pitching-and-batting/",
+            "Pitching & Batting Mastery",
+            "108 MPH short-line pitch patterns, gold vs. Great release bar timing, batting reticle reads, and 1v1/2v2/Rapid tactics.",
             f"/assets/{GAME}/icons/icon-pitching.webp",
-            "Learn Controls",
+            "Master Pitching",
+            False,
+        ),
+        (
+            f"{BASE}abilities/twin-mirage/",
+            "Twin Mirage Build Guide",
+            "Rare 35.05% strikeout setup: short-line shadow combos, 2-strike putaways, and 24-Gem Slot 2 pairing.",
+            f"/assets/{GAME}/icons/icon-spins.webp",
+            "Twin Mirage Build",
+            False,
+        ),
+        (
+            f"{BASE}abilities/boomerang/",
+            "Boomerang Build Guide",
+            "Rare 35.05% outer-corner hook setup: foul-to-strike tunneling, Practice Area calibration, and walk-hunter counters.",
+            f"/assets/{GAME}/icons/icon-pass-premium.webp",
+            "Boomerang Build",
+            False,
+        ),
+        (
+            f"{BASE}beginners-guide/",
+            "Beginner's Guide & Platforms",
+            "First-30-minute checklist, 1v1/2v2/Rapid modes, cross-play controls, and verified private server API status.",
+            f"/assets/{GAME}/icons/icon-bat-lollipop.webp",
+            "Start Here",
             False,
         ),
         (
             f"{BASE}cases-and-shop/",
             "Cases, Bat Skins & Shop Value",
-            "Exact Ticket, Gem, Candy Cane, and Robux prices plus a Tickets-to-Spins vs. Release Cases planner.",
+            "All 10 tracked shop items with ?bpreset= currency planner for Tickets vs. Release Cases, Starter Pack, and Requiem Bundle.",
             f"/assets/{GAME}/icons/icon-release-case.webp",
             "Compare Shop Value",
-            False,
-        ),
-        (
-            f"{BASE}cases-and-shop/?cat=Passes#shop-database",
-            "Passes & Bundles (Skip Roll / Requiem)",
-            "Skip Roll (49 R$), Premium Pass (279 R$), Deluxe Pass (499 R$), Beginner Starter Pack (500 Gems), and Requiem Bundle.",
-            f"/assets/{GAME}/icons/icon-pass-premium.webp",
-            "Filter Passes",
-            False,
-        ),
-        (
-            f"{BASE}beginners-guide/#platforms-and-private-servers",
-            "Mobile, Console & Private Server Status",
-            "PC, iOS/Android, Xbox/PlayStation controls and verified Roblox API status showing private servers are currently disabled.",
-            f"/assets/{GAME}/icons/icon-bat-lollipop.webp",
-            "Check Platforms",
             False,
         ),
     ]
@@ -388,13 +424,47 @@ def render_hub(data: dict, m: dict) -> tuple:
         for href, title, desc, ico, cta, lead in entries
     )
 
-    updates_html = "".join(
-        '<article class="bd-update-item">'
-        f'<span class="bd-update-date">{esc(format_date_en(u["date"]))}</span>'
-        f'<h3><a href="{BASE}{esc(u["slug"])}/">{esc(u["title"])}</a></h3>'
-        f'<p>{esc(u["summary"])}</p></article>'
-        for u in data["latest_updates"]
+    build_cards_html = "".join(
+        '<article class="bd-build-card">'
+        f'<div class="bd-build-card-top">{icon_slot(b["loadout_slots"][0]["icon"], large=True)}'
+        f'<div><h3>{esc(b["name"])}</h3><span class="tag tag-rare">{esc(b["rarity"])}</span></div></div>'
+        f'<p>{esc(b["summary"])}</p>'
+        '<div class="bd-build-card-links">'
+        f'<a class="btn-primary" href="{BASE}{esc(b["url_slug"])}/">Full Build Guide</a>'
+        f'<a class="btn-secondary" href="{BASE}abilities-and-spins/?preset={esc(b["preset"])}#pity-calculator">Pity Preset</a>'
+        '</div></article>'
+        for b in data.get("ability_builds", [])
     )
+
+    visible_updates = [u for u in data["latest_updates"] if parse_iso_date(u["date"]) <= m["as_of"]]
+    update_cards = []
+    for u in visible_updates:
+        u_title = u["title"]
+        u_summary = u["summary"]
+        if u["slug"] == "codes":
+            if m["active_codes_count"] > 0:
+                u_title = f"Codes Re-Check: {m['active_codes_count']} Active Codes ({m['visits'] / 1_000_000:.2f}M Visits)"
+                u_summary = (
+                    f"Re-verified {m['active_codes_count']} active codes ({m['total_lucky']} Lucky Spins + "
+                    f"{m['total_tickets']:,} Tickets + {m['total_release_cases'] + m['total_xmas_cases']} free cases) with Pity Calculator presets."
+                )
+            else:
+                u_title = "Codes Re-Check: 0 Active Codes Listed"
+                u_summary = "No active codes are currently listed as of this snapshot; check the Codes tracker for expired drops and redeem steps."
+        update_cards.append(
+            '<article class="bd-update-item">'
+            f'<span class="bd-update-date">{esc(format_date_en(u["date"]))}</span>'
+            f'<h3><a href="{BASE}{esc(u["slug"])}/">{esc(u_title)}</a></h3>'
+            f'<p>{esc(u_summary)}</p></article>'
+        )
+    if not update_cards:
+        update_cards.append(
+            '<article class="bd-update-item">'
+            f'<span class="bd-update-date">{esc(format_date_en(m["as_of"].isoformat()))}</span>'
+            f'<h3><a href="{BASE}beginners-guide/">Baseline Guide Snapshot</a></h3>'
+            '<p>Core pitching/batting mechanics, 5-tier ability Basic Odds, and shop prices active for this date.</p></article>'
+        )
+    updates_html = "".join(update_cards)
 
     faqs = [
         (
@@ -414,16 +484,16 @@ def render_hub(data: dict, m: dict) -> tuple:
             "Finish the brief lobby tutorial, click Shop at the bottom of the screen, switch to the Offers tab (marked CODES), scroll to the bottom REDEEM CODE box, enter the code, and press Claim.",
         ),
         (
+            "Which starter ability is best in Baseball Duels?",
+            "Both Twin Mirage and Boomerang sit in the 35.05% Rare pool and are the strongest accessible pitching kits. Twin Mirage excels with short-line 108 MPH strikeout fastballs, while Boomerang freezes patient batters with outer-corner hooks.",
+        ),
+        (
             "How much does a Basic Spin cost and how does Pity work?",
             f"One Basic Spin costs {m['basic_cost']} Tickets and adds 1 Pity, while 1 Lucky Spin adds {m['lucky_pity']} Pity. The in-game checkpoints are 250 Pity for Legendary+, 500 Pity for Godlike+, and 1,000 Pity for a 50% Limited DOOM roll.",
         ),
         (
-            "What is the best first purchase for Gems and Tickets?",
-            f"Spend your first {m['slot_gems']} Gems on the 2nd Ability Slot so you can keep a strong Rare roll like Twin Mirage or Boomerang while rolling for upgrades, and put early Tickets into Basic Spins before cosmetic Release Cases.",
-        ),
-        (
             "Can you play Baseball Duels on Mobile or Console with friends?",
-            "Yes. Baseball Duels runs on PC, iOS/Android mobile, and Xbox/PlayStation via Roblox, with 1v1, 2v2, and Rapid queues live. Private/VIP servers are currently disabled by the developer (Roblox API: createVipServersAllowed = false), so join a friend's public 20-player lobby via Friends to queue together.",
+            "Yes. Baseball Duels runs on PC, iOS/Android mobile (cross-play confirmed in live lobbies), and Xbox/PlayStation via Roblox, with 1v1, 2v2, and Rapid queues live. Private/VIP servers are currently disabled by the developer (Roblox API: createVipServersAllowed = false), so join a friend's public 20-player lobby via Friends to queue together.",
         ),
     ]
 
@@ -448,10 +518,11 @@ def render_hub(data: dict, m: dict) -> tuple:
         "</div>"
         "<h1>Baseball Duels Guide &amp; Wiki</h1>"
         f'<p class="bd-hero-lead">Complete data-backed handbook for DUDEAC Games\' <strong>Baseball Duels</strong>: '
-        f'{hero_lead_codes}, exact 5-tier ability odds &amp; 250/500/1,000 pity calculator, short-line pitching mastery, and shop value tables.</p>'
+        f'{hero_lead_codes}, S-to-C ability tier list, single-ability build guides, shareable pity &amp; shop calculators, and 108 MPH pitching mastery.</p>'
         '<div class="bd-hero-actions">'
         f'<a class="btn-primary" href="{BASE}codes/">{hero_cta_codes}</a>'
-        f'<a class="btn-secondary" href="{BASE}abilities-and-spins/#pity-calculator">Open Pity Calculator</a>'
+        f'<a class="btn-secondary" href="{BASE}tier-list/">Ability Tier List</a>'
+        f'<a class="btn-secondary" href="{BASE}abilities-and-spins/?preset=all-codes#pity-calculator">Pity Calculator</a>'
         f'<a class="btn-secondary" href="{esc(m["official_url"])}" target="_blank" rel="noopener noreferrer">Play on Roblox</a>'
         "</div>"
         '<div class="bd-scoreboard" aria-label="Roblox live snapshot">'
@@ -460,6 +531,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         f'<div class="bd-score-cell"><span class="bd-score-num">{m["approval_pct"]:.0f}%</span><span class="bd-score-lbl">Approval</span></div>'
         f'<div class="bd-score-cell"><span class="bd-score-num">{m["active_codes_count"]}</span><span class="bd-score-lbl">Codes</span></div>'
         "</div>"
+        f'<p class="bd-hero-art-tag" style="text-align:left;margin-top:8px">Roblox API snapshot ({esc(m["sampled_utc"].replace("T", " ").replace("Z", " UTC"))}) · {m["favorites"]:,} Favorites · {m["group_members"]:,} DUDEAC Games members.</p>'
         "</div>"
         '<div class="bd-hero-art">'
         f'<img src="/assets/{GAME}/promo/hero-pitch-768.webp" width="{hero_w}" height="{hero_h}" '
@@ -473,6 +545,11 @@ def render_hub(data: dict, m: dict) -> tuple:
         "<h2>Core Baseball Duels Guides &amp; Tools</h2>"
         f'<div class="bd-entries-grid">{entries_html}</div>'
         "</section>"
+        '<section id="ability-builds" class="bd-section">'
+        "<h2>Meta Ability Builds at a Glance</h2>"
+        "<p>Deep single-ability blueprints for every verified in-match kit, paired with one-click Pity Calculator presets and 24-Gem Slot 2 progression paths.</p>"
+        f'<div class="bd-builds-grid">{build_cards_html}</div>'
+        "</section>"
         '<div class="bd-preview-split">'
         '<section id="codes-preview" class="bd-preview-card">'
         "<h2>Latest Active Codes Preview</h2>"
@@ -482,7 +559,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         "<h2>Ability Basic Odds &amp; Pity</h2>"
         f'<p>1 Basic Spin = <strong>{m["basic_cost"]} Tickets</strong> (1 Pity) · 1 Lucky Spin = <strong>{m["lucky_pity"]} Pity</strong> · 2nd Slot = <strong>{m["slot_gems"]} Gems</strong>.</p>'
         f'<div class="odds-bars">{odds_bars}</div>'
-        f'<p><a class="btn-secondary" href="{BASE}abilities-and-spins/">Full Odds &amp; Pity Calculator &rarr;</a></p>'
+        f'<p><a class="btn-secondary" href="{BASE}abilities-and-spins/?preset=all-codes#pity-calculator">Open Shareable Pity Calculator &rarr;</a></p>'
         "</section>"
         "</div>"
         '<section id="updates" class="bd-section">'
@@ -493,7 +570,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         "<h2>How Baseball Duels Works &amp; Stadium Modes</h2>"
         '<p>Developed by <strong>DUDEAC Games</strong> (Place ID 114183113258713), Baseball Duels strips baseball down to fast pitcher-vs-batter mind games. '
         'Pitchers sketch a custom line ending inside or around the strike zone and release on the top gold power bar for peak speed, while batters track the ball with their mouse or thumbstick for Perfect Timing hits. '
-        'Matches run in <strong>1v1</strong>, <strong>2v2</strong>, and <strong>Rapid</strong> queues (with 3v3 and 4v4 listed as Coming Soon), backed by F-key active abilities like Twin Mirage, Boomerang, Focus, and Small Ball.</p>'
+        f'Matches run in <strong>1v1</strong>, <strong>2v2</strong>, and <strong>Rapid</strong> queues (with 3v3 and 4v4 listed as Coming Soon), backed by F-key active abilities like <a href="{BASE}abilities/twin-mirage/">Twin Mirage</a>, <a href="{BASE}abilities/boomerang/">Boomerang</a>, and <a href="{BASE}abilities/focus-and-small-ball/">Focus &amp; Small Ball</a>.</p>'
         '<div class="bd-gallery-3">'
         f'<img src="/assets/{GAME}/promo/stadium-day-768.webp" width="{g1_w}" height="{g1_h}" alt="Daytime Baseball Duels stadium matchup showing pitcher and batter across the green diamond" loading="lazy">'
         f'<img src="/assets/{GAME}/promo/stadium-winter-768.webp" width="{g2_w}" height="{g2_h}" alt="Winter night Baseball Duels stadium event with snowy field and glowing pitch trail" loading="lazy">'
@@ -506,7 +583,7 @@ def render_hub(data: dict, m: dict) -> tuple:
 
     html_s = page_shell(
         title="Baseball Duels Guide & Wiki: Codes, Abilities & Controls",
-        desc=f"Baseball Duels Roblox guide ({m['update_label']}): {m['active_codes_count']} active codes, 5-tier ability odds & pity calculator, pitching controls, and shop prices.",
+        desc="Baseball Duels Roblox guide (2027 Update (Dec 29, 2026)): 10 active codes, 5-tier ability odds & pity calculator, pitching controls, and shop prices.",
         canonical=f"{SITE}{BASE}",
         body_classes=f"{GAME}-hub",
         data_format="hub",
@@ -523,7 +600,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
     stale_hidden = "" if m["codes_stale"] else " hidden"
     stale_banner = (
         f'<div class="stale-banner" data-review-by="{esc(m["review_by"])}"{stale_hidden}>'
-        f'Review reminder: Codes were last checked {esc(m["codes_updated_en"])} (scheduled re-check {esc(m["review_by_en"])}). Test each code in-game for server rotation.</div>'
+        f'Review reminder: Code list snapshot from {esc(m["codes_updated_en"])} (scheduled re-check {esc(m["review_by_en"])}). Test each code in-game for server rotation.</div>'
     )
 
     video_cnt = sum(1 for c in m["active_codes"] if c.get("verification") == "video_redeemed")
@@ -532,10 +609,10 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
     if m["active_codes_count"] > 0:
         active_rows = "".join(
             f'<tr><td><span class="code-pill">{esc(c["code"])}</span></td>'
-            f'<td><strong>{esc(c["reward"])}</strong></td>'
+            f'<td><strong>{esc(c["reward"])}{"*" if c["code"] == "2KCCU" else ""}</strong></td>'
             f'<td>{esc(format_date_en(c["added"]))}</td>'
             f'<td><span class="tag {"tag-ok" if c.get("verification") == "video_redeemed" else "tag-gold"}">'
-            f'{"In-game redeemed (Dec 28)" if c.get("verification") == "video_redeemed" else "Community-listed (Dec 29)"}</span></td>'
+            f'{"In-game redeemed (Dec 28)" if c.get("verification") == "video_redeemed" else ("Community-listed · payout conflict*" if c["code"] == "2KCCU" else "Community-listed (Dec 29)")}</span></td>'
             f'<td><button type="button" class="copy-btn" data-code="{esc(c["code"])}">Copy</button></td></tr>'
             for c in m["active_codes"]
         )
@@ -544,6 +621,13 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
             if comm_cnt > 0
             else f" ({video_cnt} in-game redeemed)"
         )
+        conflict_note = (
+            f'<p class="filter-meta">*<strong>2KCCU payout note:</strong> Most trackers list <strong>3 Lucky Spins</strong> '
+            f'(used for the {m["total_lucky"]} Lucky Spins / {m["code_pity_total"]} Pity total below), while one tracker lists <strong>5 Release Cases</strong> '
+            f'(which would put the active haul at {m["lucky_alt_2kccu"]} Lucky Spins / {m["pity_alt_2kccu"]} Pity and {m["release_alt_2kccu"]} Release Cases). Check your in-game claim popup.</p>'
+            if m["has_2kccu_active"]
+            else ""
+        )
         active_table = (
             f'<p class="meta-line"><strong>{m["active_codes_count"]} active codes</strong>{tier_note} · updated {esc(m["codes_updated_en"])} · '
             f'Total free haul: {m["total_lucky"]} Lucky Spins, {m["total_tickets"]:,} Tickets, {m["total_release_cases"]} Release Cases, {m["total_xmas_cases"]} Christmas Cases.</p>'
@@ -551,6 +635,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
             '<div class="table-wrap"><table class="bd-table">'
             '<thead><tr><th>Code</th><th>Reward</th><th>Added</th><th>Verification Tier</th><th>Copy</th></tr></thead>'
             f'<tbody>{active_rows}</tbody></table></div>'
+            f"{conflict_note}"
         )
     else:
         active_table = (
@@ -561,13 +646,22 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
             '<tbody><tr><td>None active</td><td>Waiting for next DUDEAC Games drop</td><td>Check expired list below</td></tr></tbody></table></div>'
         )
 
-    bonus_rows = "".join(
-        f'<tr><td><span class="code-pill">{esc(b["code"])}</span></td>'
-        f'<td>{esc(b["reward"])}</td>'
-        f'<td>{esc(b["notes"])}</td>'
-        f'<td><button type="button" class="copy-btn" data-code="{esc(b["code"])}">Copy</button></td></tr>'
-        for b in m["bonus_codes"]
-    )
+    if m["bonus_codes"]:
+        bonus_rows = "".join(
+            f'<tr><td><span class="code-pill">{esc(b["code"])}</span></td>'
+            f'<td>{esc(b["reward"])}</td>'
+            f'<td>{esc(b["notes"])}</td>'
+            f'<td><button type="button" class="copy-btn" data-code="{esc(b["code"])}">Copy</button></td></tr>'
+            for b in m["bonus_codes"]
+        )
+        bonus_block = (
+            "<p>These unconfirmed seasonal/milestone codes appear on community trackers and are excluded from the verified reward totals above:</p>"
+            '<div class="table-wrap"><table class="bd-table">'
+            '<thead><tr><th>Code</th><th>Listed Reward</th><th>Notes</th><th>Copy</th></tr></thead>'
+            f'<tbody>{bonus_rows}</tbody></table></div>'
+        )
+    else:
+        bonus_block = f"<p>No unconfirmed seasonal or bonus codes are tracked as of {esc(format_date_en(m['as_of'].isoformat()))}.</p>"
 
     if m["expired_codes"]:
         exp_rows = "".join(
@@ -580,24 +674,55 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
             '<thead><tr><th>Expired Code</th><th>Former Reward</th><th>Status</th></tr></thead>'
             f'<tbody>{exp_rows}</tbody></table></div>'
         )
-    else:
+    elif m["active_codes_count"] > 0:
         expired_block = (
             "<p>No launch codes have been confirmed expired yet as of "
-            f"{esc(m['codes_updated_en'])}. Seasonal codes like <strong>FIRSTSECRET</strong> and <strong>XMAS2026</strong> "
-            "are the most likely to rotate out first once the holiday event ends.</p>"
+            f"{esc(m['codes_updated_en'])}. Seasonal holiday codes are the most likely to rotate out first once the holiday event ends.</p>"
         )
+    else:
+        expired_block = f"<p>No expired codes are archived as of {esc(format_date_en(m['as_of'].isoformat()))}.</p>"
 
     steps_li = "".join(f"<li>{esc(s)}</li>" for s in codes_data["redeem_steps"])
+
+    next_bar = render_next_steps([
+        (
+            f"Load {m['code_pity_total']} Pity in Calculator" if m["active_codes_count"] > 0 else "Open Pity Calculator",
+            f"{BASE}abilities-and-spins/?preset=all-codes#pity-calculator",
+            True,
+        ),
+        ("Ability & Rarity Tier List", f"{BASE}tier-list/", False),
+        ("Twin Mirage Build Guide", f"{BASE}abilities/twin-mirage/", False),
+        ("Boomerang Build Guide", f"{BASE}abilities/boomerang/", False),
+        ("108 MPH Pitching Mastery", f"{BASE}pitching-and-batting/", False),
+        ("Tickets vs. Cases Planner", f"{BASE}cases-and-shop/?bpreset=code-loot#budget-planner", False),
+    ], aria_label="Next steps after redeeming codes")
+
+    sample_codes = [c["code"] for c in m["active_codes"][:2]]
+    rejoin_hint = (
+        f"so newly released milestone codes like {' or '.join(sample_codes)} register."
+        if sample_codes
+        else "so newly released milestone codes register."
+    )
+    release_hint = (
+        "DUDEAC Games releases codes on concurrent player milestones, favorite counts, update delays, and seasonal patches."
+        if not sample_codes
+        else f"DUDEAC Games releases codes on concurrent player milestones (such as {sample_codes[0]}), favorite counts, update delays, and seasonal patches."
+    )
+    pity_faq_alt = (
+        f" (or {m['pity_alt_2kccu']} Pity / {m['pity_alt_2kccu'] / 250 * 100:.1f}% if 2KCCU grants 5 Release Cases on your server)"
+        if m["has_2kccu_active"]
+        else ""
+    )
 
     faqs = [
         (
             "Why is my Baseball Duels code not working?",
-            "Finish the initial lobby tutorial before opening Shop, match uppercase letters without trailing spaces, and rejoin a fresh Roblox server after a patch so new milestone codes like 27 or 2KCCU register.",
+            f"Finish the initial lobby tutorial before opening Shop, match uppercase letters without trailing spaces, and rejoin a fresh Roblox server after a patch {rejoin_hint}",
         ),
         (
             "What is the total pity value of all active Baseball Duels codes?",
             (
-                f"Redeeming all {m['active_codes_count']} active codes gives {m['total_lucky']} Lucky Spins ({m['total_lucky'] * m['lucky_pity']} Pity) plus {m['total_tickets']:,} Tickets ({m['tickets_basic_spins']} Basic Spins = {m['tickets_basic_spins']} Pity), totaling {m['code_pity_total']} Pity toward the 250 Legendary+ threshold."
+                f"Redeeming all {m['active_codes_count']} active codes gives {m['total_lucky']} Lucky Spins ({m['total_lucky'] * m['lucky_pity']} Pity) plus {m['total_tickets']:,} Tickets ({m['tickets_basic_spins']} Basic Spins = {m['tickets_basic_spins']} Pity), totaling {m['code_pity_total']} Pity toward the 250 Legendary+ threshold{pity_faq_alt}."
                 if m["active_codes_count"] > 0
                 else "With 0 active codes currently listed, there is 0 Pity available from codes until DUDEAC Games releases a new drop."
             ),
@@ -606,13 +731,13 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
             "Should I spend code Tickets on Basic Spins or Release Cases?",
             (
                 f"Put your {m['total_tickets']:,} code Tickets into {m['tickets_basic_spins']} Basic Spins first until you roll a strong Rare or better ability like Twin Mirage or Boomerang. You also get {m['total_release_cases']} free Release Cases from active codes for cosmetic bat skins."
-                if m["total_tickets"] > 0
+                if m["active_codes_count"] > 0 and m["total_tickets"] > 0
                 else "Whenever Ticket codes are active, put early Tickets into 250-Ticket Basic Spins before 500-Ticket cosmetic Release Cases until you land a strong Rare+ ability."
             ),
         ),
         (
             "When do new Baseball Duels codes release?",
-            "DUDEAC Games releases codes on concurrent player milestones (1KCCU, 2KCCU), favorite counts, update delays (SORRYFORDELAY), and seasonal patches like the 2027 New Year update.",
+            release_hint,
         ),
     ]
 
@@ -621,6 +746,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         "<h1>Baseball Duels Codes (December 2026)</h1>"
         f'<p class="meta-line">Megabonk.org · Updated {esc(m["codes_updated_en"])} · {esc(m["update_label"])}</p>'
         f"{active_table}"
+        f"{next_bar}"
         "</div>"
         '<nav class="quick-jump" aria-label="On this page">'
         '<a href="#reward-value">Code Value Math</a>'
@@ -640,9 +766,14 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         "</div>"
         + (
             f"<p>Every Lucky Spin counts as <strong>5 Pity</strong> and each Basic Spin costs <strong>250 Tickets</strong> (1 Pity). "
-            f"If you convert all {m['total_tickets']:,} code Tickets into {m['tickets_basic_spins']} Basic Spins instead of buying 500-Ticket Release Cases, your active codes alone push you to "
-            f"<strong>{m['code_pity_total']} / 250 Pity ({m['code_pity_total'] / 250 * 100:.1f}%)</strong> toward the 250-Pity Legendary+ guarantee. "
-            f'Use the <a href="{BASE}abilities-and-spins/#pity-calculator">Abilities &amp; Pity Calculator</a> to see how many spins remain before your next guaranteed drop.</p>'
+            f"If you convert all {m['total_tickets']:,} code Tickets into {m['tickets_basic_spins']} Basic Spins instead of buying 500-Ticket Release Cases, your active codes push you to "
+            f"<strong>{m['code_pity_total']} / 250 Pity ({m['code_pity_total'] / 250 * 100:.1f}%)</strong> toward the 250-Pity Legendary+ guarantee"
+            + (
+                f" (or <strong>{m['pity_alt_2kccu']} / 250 Pity ({m['pity_alt_2kccu'] / 250 * 100:.1f}%)</strong> if 2KCCU grants 5 Release Cases instead of 3 Lucky Spins on your server). "
+                if m["has_2kccu_active"]
+                else ". "
+            )
+            + f'Use the <a href="{BASE}abilities-and-spins/?preset=all-codes#pity-calculator">Abilities &amp; Pity Calculator</a> to see how many spins remain, or compare starter rolls in our <a href="{BASE}tier-list/">Ability Tier List</a>.</p>'
             if m["active_codes_count"] > 0
             else f'<p>Every Lucky Spin counts as <strong>5 Pity</strong> and each Basic Spin costs <strong>250 Tickets</strong> (1 Pity). With 0 active codes listed right now, use the <a href="{BASE}abilities-and-spins/#pity-calculator">Abilities &amp; Pity Calculator</a> with your match-earned Tickets to plan toward the 250-Pity Legendary+ guarantee.</p>'
         )
@@ -659,10 +790,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         "</section>"
         '<section id="bonus-codes" class="bd-section">'
         "<h2>Unconfirmed &amp; Seasonal Codes to Test</h2>"
-        "<p>These three unconfirmed seasonal/milestone codes appear on community trackers and are excluded from the verified reward totals above:</p>"
-        '<div class="table-wrap"><table class="bd-table">'
-        '<thead><tr><th>Code</th><th>Listed Reward</th><th>Notes</th><th>Copy</th></tr></thead>'
-        f'<tbody>{bonus_rows}</tbody></table></div>'
+        f"{bonus_block}"
         "</section>"
         '<section id="expired-codes" class="bd-section">'
         "<h2>Expired Baseball Duels Codes</h2>"
@@ -673,7 +801,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         f'<p>DUDEAC Games posts fresh milestone codes in their community server linked from the official '
         f'<a href="{esc(m["group_url"])}" target="_blank" rel="noopener noreferrer">DUDEAC Games Roblox Group</a> '
         f'and on the <a href="{esc(m["official_url"])}" target="_blank" rel="noopener noreferrer">Baseball Duels Roblox page</a>. '
-        f'After claiming your spins, check the <a href="{BASE}beginners-guide/">Beginner\'s Guide</a> to practice short-line velocity and gold release timing.</p>'
+        f'After claiming your spins, practice 108 MPH lines in our <a href="{BASE}pitching-and-batting/">Pitching &amp; Batting Mastery Guide</a> or follow the <a href="{BASE}beginners-guide/">Beginner\'s Guide</a>.</p>'
         "</section>"
         f"{render_faq_section(faqs)}"
         '<p class="back-top"><a href="#main-content">Back to top &uarr;</a></p>'
@@ -690,6 +818,411 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         include_hub_css=False,
         include_ads=True,
         include_tools=True,
+    )
+    return html_s, faqs
+
+
+def render_tier_list(data: dict, m: dict) -> tuple:
+    tiers = data["tier_list"]["tiers"]
+    tier_rows_html = []
+    for t in tiers:
+        chips = "".join(
+            f'<a class="tier-chip" href="#{esc(e["slug"])}-detail">'
+            f'<img src="{esc(e["icon"])}" width="32" height="32" alt="" loading="lazy">'
+            f'<span>{esc(e["name"])}</span></a>'
+            for e in t["entries"]
+        )
+        tier_rows_html.append(
+            f'<div class="tier-row">'
+            f'<div class="tier-grade tier-grade--{esc(t["tone"])}">{esc(t["grade"])}</div>'
+            f'<div class="tier-chips">{chips}</div>'
+            "</div>"
+        )
+
+    goal_rows = "".join(
+        f'<tr><td><strong>{esc(g["goal"])}</strong></td>'
+        f'<td><strong>{esc(g["pick"])}</strong></td>'
+        f'<td>{esc(g["why"])}</td>'
+        f'<td>{esc(g["tradeoff"])}</td></tr>'
+        for g in data["tier_list"]["goal_picks"]
+    )
+
+    detail_sections = []
+    for t in tiers:
+        cards = "".join(
+            f'<article id="{esc(e["slug"])}-detail" class="info-card">'
+            f'<div class="info-card-head">{icon_slot(e["icon"])}'
+            f'<div><h3>{esc(e["name"])}</h3><span class="tag tag-{esc(t["tone"])}">{esc(e["odds"])}</span></div></div>'
+            f'<p><strong>Role:</strong> {esc(e["role"])}. {esc(e["why"])}</p>'
+            f'<p><a href="{esc(e["href"])}">Open detailed guide &rarr;</a></p>'
+            "</article>"
+            for e in t["entries"]
+        )
+        detail_sections.append(
+            f'<section id="tier-{esc(t["grade"].lower())}" class="bd-section">'
+            f'<h2>{esc(t["label"])}</h2>'
+            f'<div class="card-grid-2">{cards}</div>'
+            "</section>"
+        )
+
+    next_bar = render_next_steps([
+        ("Twin Mirage Build Guide", f"{BASE}abilities/twin-mirage/", True),
+        ("Boomerang Build Guide", f"{BASE}abilities/boomerang/", False),
+        ("Focus & Small Ball Guide", f"{BASE}abilities/focus-and-small-ball/", False),
+        ("Pity Calculator (250/500)", f"{BASE}abilities-and-spins/?preset=legendary-250#pity-calculator", False),
+        (f"Claim {m['active_codes_count']} Active Codes" if m["active_codes_count"] > 0 else "Check Active Codes", f"{BASE}codes/", False),
+        ("108 MPH Pitching Mastery", f"{BASE}pitching-and-batting/", False),
+    ], aria_label="Next tier list actions")
+
+    pity_code_answer = (
+        f"Active codes currently give {m['total_lucky']} Lucky Spins and {m['total_tickets']:,} Tickets ({m['code_pity_total']}/250 Pity toward Legendary+)."
+        if m["active_codes_count"] > 0
+        else "Earn Tickets in 1v1 and Rapid matches (250 Tickets = 1 Basic Spin = 1 Pity) and watch the Codes page for Lucky Spin drops."
+    )
+
+    faqs = [
+        (
+            "What is the best early ability in Baseball Duels?",
+            "Twin Mirage and Boomerang are our top editorial early-game picks because both sit in the 35.05% Rare pool and offer strong pitching utility in 1v1 and 2v2 matches before you reach 250 Legendary+ pity.",
+        ),
+        (
+            "How are Baseball Duels tier rankings structured right now?",
+            "Rankings combine the exact in-game 5-tier Basic Odds and pity hierarchy (DOOM 0.01%, Godly 0.94%, Legendary 4%, Rare 35.05%, Common 60%) with the four abilities verified directly in live matches (Twin Mirage, Boomerang, Focus, and Small Ball).",
+        ),
+        (
+            "Should I keep rolling for Godly or save for 2x Luck?",
+            f"Lock Twin Mirage or Boomerang in Slot 1, buy the 24-Gem 2nd Ability Slot, and bank Lucky Spins (+5 Pity each) for 2x Luck events. {pity_code_answer}",
+        ),
+        (
+            "Do Bat Skins or Finishers affect the Baseball Duels tier list?",
+            "No. Bat Skins (Classic, Lollipop, Requiem Bundle) and Finishers in Inventory are purely cosmetic and sit in C-Tier for progression spending.",
+        ),
+    ]
+
+    main_html = (
+        '<div class="article-head">'
+        "<h1>Baseball Duels Tier List (December 2026)</h1>"
+        f'<p class="meta-line">Megabonk.org · Updated {esc(m["updated_en"])} · {esc(m["update_label"])} · Editorial &amp; Community-Reported Progression Rankings · ranked for 1v1, 2v2 &amp; F2P progression</p>'
+        '<p class="lead-answer">This editorial progression tier list separates verified in-game rarity pools (<strong>DOOM 0.01%</strong>, <strong>Godly 0.94%</strong>, <strong>Legendary 4%</strong>, plus <strong>250 Legendary+</strong> and <strong>500 Godlike+</strong> "or higher" pity bars) from our match-value rankings of the four live-verified abilities (<strong>Twin Mirage</strong>, <strong>Boomerang</strong>, <strong>Focus</strong>, <strong>Small Ball</strong>) and the 24-Gem 2nd Slot.</p>'
+        f'<div class="tier-grid">{"".join(tier_rows_html)}</div>'
+        f"{next_bar}"
+        "</div>"
+        '<nav class="quick-jump" aria-label="On this page">'
+        '<a href="#best-by-goal">Best Picks by Goal</a>'
+        '<a href="#tier-s">S-Tier</a>'
+        '<a href="#tier-a">A-Tier</a>'
+        '<a href="#tier-b">B-Tier</a>'
+        '<a href="#tier-c">C-Tier</a>'
+        '<a href="#roll-roadmap">Pity Roadmap</a>'
+        '<a href="#faq">FAQ</a>'
+        "</nav>"
+        '<section id="best-by-goal" class="bd-section">'
+        "<h2>Best Picks by Match Goal</h2>"
+        '<div class="table-wrap"><table class="bd-table">'
+        '<thead><tr><th>Player Goal</th><th>Best Pick</th><th>Why It Wins</th><th>Trade-Off</th></tr></thead>'
+        f'<tbody>{goal_rows}</tbody></table></div>'
+        "</section>"
+        + "".join(detail_sections)
+        + '<section id="roll-roadmap" class="bd-section">'
+        "<h2>Patch 2027 Pity &amp; Roll Upgrade Roadmap</h2>"
+        "<ol>"
+        + (
+            f'<li><strong>Claim free spins first:</strong> Redeem <a href="{BASE}codes/">all {m["active_codes_count"]} active codes</a> ({m["total_lucky"]} Lucky Spins + {m["total_tickets"]:,} Tickets = {m["code_pity_total"]} Pity).</li>'
+            if m["active_codes_count"] > 0
+            else f'<li><strong>Check active drops first:</strong> Visit the <a href="{BASE}codes/">Codes page</a> and claim Daily/Level Rewards for free Basic Spins.</li>'
+        )
+        + f'<li><strong>Secure an A-Tier Rare starter:</strong> Roll 250-Ticket Basic Spins until you hit <a href="{BASE}abilities/twin-mirage/">Twin Mirage</a> or <a href="{BASE}abilities/boomerang/">Boomerang</a>.</li>'
+        f'<li><strong>Unlock Slot 2 ({m["slot_gems"]} Gems):</strong> Never roll over your starter Rare—unlock the second slot so Slot 2 absorbs all pity rolls.</li>'
+        f'<li><strong>Target 250 &amp; 500 Pity during 2x Luck:</strong> Track exact remaining spins in the <a href="{BASE}abilities-and-spins/?preset=legendary-250#pity-calculator">Shareable Pity Calculator</a>.</li>'
+        "</ol>"
+        + img_figure(
+            f"/assets/{GAME}/frames/abilities-odds-boomerang.webp",
+            "Baseball Duels Abilities menu displaying the 5-tier Basic Odds breakdown, 2x Luck indicator, and 250/500/1000 pity thresholds alongside Rare Boomerang",
+        )
+        + img_figure(
+            f"/assets/{GAME}/frames/abilities-twin-mirage.webp",
+            "Baseball Duels Abilities screen displaying Rare Twin Mirage with its two-shadow pitching description and active pity counter",
+        )
+        + "</section>"
+        f"{render_faq_section(faqs)}"
+        '<p class="back-top"><a href="#main-content">Back to top &uarr;</a></p>'
+    )
+
+    html_s = page_shell(
+        title="Baseball Duels Tier List (Dec 2026): Best Abilities & Rarities",
+        desc="Baseball Duels ability & rarity tier list: S-to-C rankings across DOOM, Godly, Legendary, Twin Mirage, Boomerang, Focus & Small Ball with pity roadmap.",
+        canonical=f"{SITE}{BASE}tier-list/",
+        body_classes=f"{GAME}-guide",
+        data_format="tier",
+        main_html=main_html,
+        og_image=f"/assets/{GAME}/frames/abilities-odds-boomerang.webp",
+        include_hub_css=False,
+        include_ads=True,
+        include_tools=False,
+    )
+    return html_s, faqs
+
+
+def render_ability_build(b: dict, data: dict, m: dict) -> tuple:
+    slots_html = "".join(
+        '<div class="loadout-slot">'
+        f'<img src="{esc(s["icon"])}" width="44" height="44" alt="" loading="eager">'
+        f'<div><div class="slot-k">{esc(s["k"])}</div>'
+        f'<div class="slot-v">{esc(s["v"])}</div>'
+        f'<div class="slot-n">{esc(s["n"])}</div></div></div>'
+        for s in b["loadout_slots"]
+    )
+
+    other_builds = [
+        (f"{ob['name']} Build", f"{BASE}{ob['url_slug']}/", False)
+        for ob in data.get("ability_builds", [])
+        if ob["slug"] != b["slug"]
+    ]
+    next_items = [
+        ("Exact 5-Tier Basic Odds", f"{BASE}abilities-and-spins/#basic-odds", True),
+        ("Ability & Rarity Tier List", f"{BASE}tier-list/", False),
+        ("108 MPH Pitching Mastery", f"{BASE}pitching-and-batting/", False),
+        (f"Active Codes ({m['active_codes_count']})" if m["active_codes_count"] > 0 else "Codes & Redeem Path", f"{BASE}codes/", False),
+    ] + other_builds[:2]
+    next_bar = render_next_steps(next_items, aria_label=f"Next actions for {b['name']} build")
+
+    media_cards_html = "".join(
+        '<div class="media-card">'
+        f'<img src="{esc(mc["img"])}" width="{image_dims(mc["img"])[0]}" height="{image_dims(mc["img"])[1]}" alt="{esc(mc["alt"])}" loading="lazy">'
+        f'<h3>{esc(mc["title"])}</h3>'
+        f'<p>{esc(mc["text"])}</p>'
+        "</div>"
+        for mc in b["media_cards"]
+    )
+
+    order_rows = "".join(
+        f'<tr><td><strong>{esc(r["count"])}</strong></td>'
+        f'<td>{esc(r["line"])}</td>'
+        f'<td>{esc(r["meter"])}</td>'
+        f'<td>{esc(r["goal"])}</td></tr>'
+        for r in b["pitch_order"]
+    )
+
+    phases_li = "".join(f"<li>{esc(p)}</li>" for p in b["phases"])
+
+    alt_rows = "".join(
+        f'<tr><td><strong>{esc(a["situation"])}</strong></td>'
+        f'<td>{esc(a["swap"])}</td>'
+        f'<td>{esc(a["tradeoff"])}</td></tr>'
+        for a in b["alternatives"]
+    )
+
+    mistakes_li = "".join(f"<li>{esc(mk)}</li>" for mk in b["mistakes"])
+    faqs = [(q, a) for q, a in b["faqs"]]
+
+    code_callout = (
+        f'Start with <a href="{BASE}codes/">all {m["active_codes_count"]} active codes</a> ({m["total_tickets"]:,} Tickets = {m["tickets_basic_spins"]} Basic Spins + {m["total_lucky"]} Lucky Spins) to roll without spending Robux.'
+        if m["active_codes_count"] > 0
+        else f'Check the <a href="{BASE}codes/">Codes page</a> and grind 1v1/Rapid matches for 250-Ticket Basic Spins.'
+    )
+
+    main_html = (
+        '<div class="article-head">'
+        f'<h1>{esc(b["h1"])}</h1>'
+        f'<p class="meta-line">Megabonk.org · Updated {esc(m["updated_en"])} · {esc(m["update_label"])} · {esc(b["rarity"])}</p>'
+        "</div>"
+        '<section class="loadout" aria-label="Recommended ability loadout">'
+        '<div class="loadout-head">'
+        f'<span class="loadout-title">{esc(b["name"])} · {esc(b["role"])}</span>'
+        f'<span class="budget-pill">{esc(b["badge"])}</span>'
+        "</div>"
+        f'<div class="loadout-grid">{slots_html}</div>'
+        f'<p class="loadout-summary"><strong>In-game note:</strong> &ldquo;{esc(b["in_game_quote"])}&rdquo; {esc(b["summary"])} {code_callout}</p>'
+        '<div class="loadout-cta-row">'
+        f'<a class="btn-primary" href="{BASE}abilities-and-spins/?preset={esc(b["preset"])}#pity-calculator">Load Preset in Pity Calculator &rarr;</a>'
+        f'<a class="btn-secondary" href="{BASE}cases-and-shop/?bpreset=slot-2#budget-planner">Plan 24-Gem Slot 2</a>'
+        "</div>"
+        f"{next_bar}"
+        "</section>"
+        '<nav class="quick-jump" aria-label="On this page">'
+        '<a href="#core-setup">Core Setup &amp; Visuals</a>'
+        '<a href="#count-priority">Count &amp; Trigger Order</a>'
+        '<a href="#match-phases">Progression &amp; Rotation</a>'
+        '<a href="#alternatives">Alternatives</a>'
+        '<a href="#mistakes">Common Mistakes</a>'
+        '<a href="#faq">FAQ</a>'
+        "</nav>"
+        '<section id="core-setup" class="bd-section">'
+        f'<h2>{esc(b["name"])} Core Setup &amp; In-Game Execution</h2>'
+        f'<div class="media-grid">{media_cards_html}</div>'
+        "</section>"
+        '<section id="count-priority" class="bd-section">'
+        "<h2>Count-by-Count Pitch &amp; Ability Priority</h2>"
+        '<div class="table-wrap"><table class="bd-table">'
+        '<thead><tr><th>Match Count / Phase</th><th>Drawn Line / Action</th><th>Meter &amp; Release</th><th>Tactical Goal</th></tr></thead>'
+        f'<tbody>{order_rows}</tbody></table></div>'
+        "</section>"
+        '<section id="match-phases" class="bd-section">'
+        "<h2>Stage-by-Stage Progression &amp; Match Rotation</h2>"
+        f"<ol>{phases_li}</ol>"
+        "</section>"
+        '<section id="alternatives" class="bd-section">'
+        "<h2>Alternatives &amp; Roll Substitutions</h2>"
+        '<div class="table-wrap"><table class="bd-table">'
+        '<thead><tr><th>Scenario</th><th>Recommended Swap</th><th>Trade-Off</th></tr></thead>'
+        f'<tbody>{alt_rows}</tbody></table></div>'
+        "</section>"
+        '<section id="mistakes" class="bd-section">'
+        f'<h2>Common {esc(b["name"])} Mistakes to Avoid</h2>'
+        f"<ul>{mistakes_li}</ul>"
+        f'<p>Compare {esc(b["name"])} against every tier in our <a href="{BASE}tier-list/">Ability &amp; Rarity Tier List</a> or refine your drawn curves in the <a href="{BASE}pitching-and-batting/">Pitching &amp; Batting Mastery Guide</a>.</p>'
+        "</section>"
+        f"{render_faq_section(faqs)}"
+        '<p class="back-top"><a href="#main-content">Back to top &uarr;</a></p>'
+    )
+
+    html_s = page_shell(
+        title=b["title"],
+        desc=b["desc"],
+        canonical=f"{SITE}{BASE}{b['url_slug']}/",
+        body_classes=f"{GAME}-guide",
+        data_format="build",
+        main_html=main_html,
+        og_image=b["og_image"],
+        include_hub_css=False,
+        include_ads=True,
+        include_tools=False,
+    )
+    return html_s, faqs
+
+
+def render_pitching_batting(data: dict, m: dict) -> tuple:
+    pattern_rows = "".join(
+        f'<tr><td><strong>{esc(p["name"])}</strong></td>'
+        f'<td>{esc(p["shape"])}</td>'
+        f'<td>{esc(p["speed"])}</td>'
+        f'<td>{esc(p["release"])}</td>'
+        f'<td>{esc(p["best_count"])}</td>'
+        f'<td>{esc(p["ability_synergy"])}</td></tr>'
+        for p in data["pitch_patterns"]
+    )
+
+    modes_rows = "".join(
+        f'<tr><td><strong>{esc(gm["name"])}</strong></td>'
+        f'<td><span class="tag {"tag-ok" if "Live" in gm["status"] else "tag-gold"}">{esc(gm["status"])}</span></td>'
+        f'<td>{esc(gm["format"])}</td>'
+        f'<td>{esc(gm["best_for"])}</td></tr>'
+        for gm in data["game_modes"]
+    )
+
+    next_bar = render_next_steps([
+        ("Twin Mirage Pitching Build", f"{BASE}abilities/twin-mirage/", True),
+        ("Boomerang Curveball Build", f"{BASE}abilities/boomerang/", False),
+        ("Focus & Small Ball Guide", f"{BASE}abilities/focus-and-small-ball/", False),
+        ("Ability & Rarity Tier List", f"{BASE}tier-list/", False),
+        ("Pity Budget Calculator", f"{BASE}abilities-and-spins/?preset=all-codes#pity-calculator", False),
+        ("Beginner 30-Min Checklist", f"{BASE}beginners-guide/", False),
+    ], aria_label="Next gameplay mastery actions")
+
+    faqs = [
+        (
+            "How do you reach 108 MPH pitches in Baseball Duels?",
+            "Keep your drawn cyan pitch line short and compact to the strike-zone edge (the left gauge confirms 'Shorter is faster!'), then hold the charge meter and let go inside the top gold zone (Release on gold).",
+        ),
+        (
+            "What is the difference between the gold zone and green GREAT zone when pitching?",
+            "The in-game charge bar prompts Release on gold at the top cap for peak release quality, while releasing slightly earlier inside the green band below it registers GREAT.",
+        ),
+        (
+            "How do you hit home runs consistently in Baseball Duels?",
+            "Anchor your circular aim reticle near the center of the transparent strike box, track short-line heat vs. curved trails early, let clear balls pass to work the 4-ball walk counter, and save F Focus Ready for high-leverage counts.",
+        ),
+        (
+            "Are 3v3 and 4v4 modes playable yet?",
+            "Not yet—1v1, 2v2 (NEW), and RAPID queues plus Play Area and Practice Area are live, while 3v3 and 4v4 appear locked as Coming Soon in the Game Modes menu.",
+        ),
+    ]
+
+    main_html = (
+        '<div class="article-head">'
+        "<h1>Baseball Duels Pitching &amp; Batting Guide: 108 MPH Fastballs &amp; Timing</h1>"
+        f'<p class="meta-line">Megabonk.org · Updated {esc(m["updated_en"])} · {esc(m["update_label"])}</p>'
+        '<div class="answer-box">'
+        "<p><strong>5 Rules That Immediately Raise Your Win Rate:</strong></p>"
+        "<ol>"
+        "<li><strong>Draw shorter lines for speed:</strong> Compact lines keep your gauge near the observed <strong>108 MPH</strong> cap, whereas wide looping scribbles lose velocity.</li>"
+        "<li><strong>Release on gold, not just green GREAT:</strong> Hold the left vertical bar until it hits the top gold cap on strikeout pitches.</li>"
+        "<li><strong>Tunnel fastballs and hooks off the same corner:</strong> Mix high-heat fastballs with <a href=\"/baseball-duels/abilities/boomerang/\">Boomerang</a> hooks or <a href=\"/baseball-duels/abilities/twin-mirage/\">Twin Mirage</a> shadows on 2-strike counts.</li>"
+        "<li><strong>Read the opponent's nameplate:</strong> Live HUD nameplates reveal both platform icons (PC/Mobile cross-play) and equipped ability tags before the pitch leaves their hand.</li>"
+        "<li><strong>Hold F-key abilities for leverage:</strong> Save <strong>F Focus Ready</strong> (batting) and <strong>F Small Ball / Twin Mirage Ready</strong> (pitching) for 2-strike or runner-on-base moments.</li>"
+        "</ol>"
+        "</div>"
+        f"{next_bar}"
+        "</div>"
+        '<nav class="quick-jump" aria-label="On this page">'
+        '<a href="#pitch-patterns">4 Pitch Patterns</a>'
+        '<a href="#gold-release">Gold vs. Great Release</a>'
+        '<a href="#batting-timing">Batting Reticle &amp; Focus</a>'
+        '<a href="#mode-tactics">1v1, 2v2 &amp; Rapid Tactics</a>'
+        '<a href="#faq">FAQ</a>'
+        "</nav>"
+        '<section id="pitch-patterns" class="bd-section">'
+        "<h2>4 Winning Pitch-Drawing Patterns (Speed vs. Break)</h2>"
+        "<p>Every pitch starts inside an 11-second countdown (<strong>DRAW YOUR PITCH — Release to set your aim</strong>). Use the four patterns below to avoid becoming predictable:</p>"
+        '<div class="table-wrap"><table class="bd-table">'
+        '<thead><tr><th>Pitch Pattern</th><th>Drawn Line Shape</th><th>Speed Profile</th><th>Target Release</th><th>Best Count</th><th>Ability Synergy</th></tr></thead>'
+        f'<tbody>{pattern_rows}</tbody></table></div>'
+        + img_figure(
+            f"/assets/{GAME}/frames/pitch-draw-line.webp",
+            "Baseball Duels pitching HUD showing cyan S-curve trajectory into the strike box, 108 MPH Shorter is faster gauge, and 11-second pitch clock",
+        )
+        + "</section>"
+        '<section id="gold-release" class="bd-section">'
+        "<h2>Gold Release Cap vs. Green GREAT Band</h2>"
+        "<p>After locking your trajectory, hold to fill the left vertical power bar:</p>"
+        "<ul>"
+        "<li><strong>Top Gold Zone (Release on gold):</strong> In-game HUD prompts <strong>Release on gold</strong> at the top of the vertical meter; tactical recommendation: aim for the gold cap on short-line fastballs and 2-strike putaways.</li>"
+        "<li><strong>Green GREAT Band:</strong> Registers <strong>GREAT</strong> when releasing slightly below the top gold cap, serving as a reliable timing fallback on medium S-curves.</li>"
+        "<li><strong>Warm-Up Calibration:</strong> Spend 2 minutes in the <strong>Practice Area</strong> hitting three consecutive gold releases whenever you switch between PC mouse, Mobile touch, or Console controller.</li>"
+        "</ul>"
+        + img_figure(
+            f"/assets/{GAME}/frames/pitch-gold-meter.webp",
+            "Baseball Duels vertical charge bar showing top gold Release on gold cap, green Great band, and F SMALL BALL READY active gauge",
+        )
+        + "</section>"
+        '<section id="batting-timing" class="bd-section">'
+        "<h2>Batting Reticle Control, Perfect Timing &amp; Cross-Play Reads</h2>"
+        "<ul>"
+        "<li><strong>Park Near Center, Snap to Edges:</strong> Keep your white circular reticle centered inside the transparent strike zone before the throw so you have the shortest mouse or thumbstick distance to all four corners.</li>"
+        "<li><strong>Work the Count (4 Balls / 3 Strikes / 3 Outs):</strong> Watch the top-right diamond HUD. Letting wide S-curves go by forces pitchers back into the strike box on 2-0 or 3-1 counts where you can hunt fastballs.</li>"
+        "<li><strong>Deploy F Focus Ready Smartly:</strong> Even if you carry a pitching Rare like Twin Mirage, your batting bar charges to <strong>F FOCUS READY</strong>—save it for runners on base or a pitcher's 2-strike putaway. Read our <a href=\"/baseball-duels/abilities/focus-and-small-ball/\">Focus &amp; Small Ball Guide</a> for full meter pacing.</li>"
+        "</ul>"
+        + img_figure(
+            f"/assets/{GAME}/frames/batting-focus-hud.webp",
+            "Baseball Duels batting view showing transparent strike zone, white aim reticle, Mouse Aim and Left Click Swing controls, and F FOCUS READY bar",
+        )
+        + "</section>"
+        '<section id="mode-tactics" class="bd-section">'
+        "<h2>1v1, 2v2, RAPID &amp; Upcoming 3v3/4v4 Mode Tactics</h2>"
+        '<div class="table-wrap"><table class="bd-table">'
+        '<thead><tr><th>Mode / Lobby Area</th><th>Status</th><th>Format</th><th>Best Strategy</th></tr></thead>'
+        f'<tbody>{modes_rows}</tbody></table></div>'
+        + img_figure(
+            f"/assets/{GAME}/frames/game-modes-menu.webp",
+            "Baseball Duels Game Modes menu showing live 1v1, NEW 2v2, RAPID, locked 3v3 and 4v4 Coming Soon, Play Area, and Practice Area",
+        )
+        + f'<p>Need more Tickets for Basic Spins? Queue <strong>RAPID</strong> for the fastest at-bats per minute, claim <a href="{BASE}codes/">active codes</a>, and plan your upgrades in the <a href="{BASE}cases-and-shop/">Cases &amp; Shop Value Guide</a>.</p>'
+        "</section>"
+        f"{render_faq_section(faqs)}"
+        '<p class="back-top"><a href="#main-content">Back to top &uarr;</a></p>'
+    )
+
+    html_s = page_shell(
+        title="Baseball Duels Pitching & Batting Guide: 108 MPH Fastballs & Timing",
+        desc="Master Baseball Duels gameplay: 108 MPH short-line pitch patterns, gold release bar timing, batting reticle Perfect Timing, F-abilities & 1v1/2v2/Rapid tactics.",
+        canonical=f"{SITE}{BASE}pitching-and-batting/",
+        body_classes=f"{GAME}-guide",
+        data_format="beginner",
+        main_html=main_html,
+        og_image=f"/assets/{GAME}/frames/pitch-draw-line.webp",
+        include_hub_css=False,
+        include_ads=True,
+        include_tools=False,
     )
     return html_s, faqs
 
@@ -715,7 +1248,7 @@ def render_abilities(data: dict, m: dict) -> tuple:
 
     ab_rows = "".join(
         f'<tr id="ab-{esc(a["slug"])}" data-slug="{esc(a["slug"])}" data-role="{esc(a["role"].lower())}" data-name="{esc(a["name"].lower())}" data-order="{idx}">'
-        f'<td><span class="entity-cell">{icon_slot(a["icon"])}<span>{esc(a["name"])}</span></span></td>'
+        f'<td><span class="entity-cell">{icon_slot(a["icon"])}<a href="{esc(a["build_url"])}">{esc(a["name"])}</a></span></td>'
         f'<td><span class="tag {"tag-rare" if a["rarity"] == "Rare" else "tag-gold"}">{esc(a["rarity"])}</span></td>'
         f'<td>{esc(a["role"])}</td>'
         f'<td>{esc(a["activation"])}</td>'
@@ -723,6 +1256,20 @@ def render_abilities(data: dict, m: dict) -> tuple:
         f'<td>{esc(a["tactical_use"])}</td></tr>'
         for idx, a in enumerate(data["verified_abilities"])
     )
+
+    preset_btns = "".join(
+        f'<button type="button" class="preset-btn pity-preset-btn" data-preset="{esc(pr["id"])}" aria-pressed="false">{esc(pr["label"])}</button>'
+        for pr in data.get("pity_presets", [])
+    )
+
+    next_bar = render_next_steps([
+        ("Ability & Rarity Tier List", f"{BASE}tier-list/", True),
+        ("Twin Mirage Build Guide", f"{BASE}abilities/twin-mirage/", False),
+        ("Boomerang Build Guide", f"{BASE}abilities/boomerang/", False),
+        ("Focus & Small Ball Guide", f"{BASE}abilities/focus-and-small-ball/", False),
+        (f"Claim {m['active_codes_count']} Active Codes" if m["active_codes_count"] > 0 else "Check Active Codes", f"{BASE}codes/", False),
+        ("Cases & Shop Budget Tool", f"{BASE}cases-and-shop/?bpreset=slot-2#budget-planner", False),
+    ], aria_label="Next abilities and spins actions")
 
     faqs = [
         (
@@ -749,12 +1296,14 @@ def render_abilities(data: dict, m: dict) -> tuple:
     leg_rem_txt = "Reached (0 Pity left)" if leg_rem == 0 else f"{leg_rem:,} Pity left"
     god_rem_txt = "Reached (0 Pity left)" if god_rem == 0 else f"{god_rem:,} Pity left"
     lim_rem_txt = "Reached 50% Limited Pity" if lim_rem == 0 else f"{lim_rem:,} Pity left"
+    default_share = f"{SITE}{BASE}abilities-and-spins/?tickets={m['total_tickets']}&lucky={m['total_lucky']}&pity=0#pity-calculator"
 
     main_html = (
         '<div class="article-head">'
         "<h1>Baseball Duels Abilities, Spin Odds &amp; Pity Calculator</h1>"
         f'<p class="meta-line">Megabonk.org · Updated {esc(m["updated_en"])} · {esc(m["update_label"])}</p>'
-        '<p class="lead-answer">Baseball Duels abilities use five Basic Odds tiers from <strong>60% Common</strong> down to <strong>0.01% Limited DOOM</strong>, with guaranteed pity at <strong>250 (Legendary+)</strong> and <strong>500 (Godlike+)</strong> plus a <strong>50% Limited DOOM pity at 1,000</strong> (1 Basic Spin = 250 Tickets, 1 Lucky Spin = 5 Pity). Filter verified abilities below or calculate your exact pity budget before rolling.</p>'
+        '<p class="lead-answer">Baseball Duels abilities use five Basic Odds tiers from <strong>60% Common</strong> down to <strong>0.01% Limited DOOM</strong>, with guaranteed pity at <strong>250 (Legendary+)</strong> and <strong>500 (Godlike+)</strong> plus a <strong>50% Limited DOOM pity at 1,000</strong> (1 Basic Spin = 250 Tickets, 1 Lucky Spin = 5 Pity). Filter verified abilities below or share a custom pity plan.</p>'
+        f"{next_bar}"
         "</div>"
         '<section id="abilities-database" class="bd-section">'
         "<h2>Verified In-Game Abilities Roster</h2>"
@@ -775,7 +1324,7 @@ def render_abilities(data: dict, m: dict) -> tuple:
         f'<tbody>{ab_rows}'
         '<tr id="ab-empty-row" hidden><td colspan="6">No verified abilities match that filter. Click Reset Filter to restore all rows.</td></tr>'
         "</tbody></table></div>"
-        "<p>This table lists only abilities directly confirmed on-screen in the current December patch; additional Legendary, Godly, and Limited DOOM entries will be added as their exact in-game descriptions are verified.</p>"
+        "<p>Click any ability name above to open its dedicated build guide. This table lists only abilities directly confirmed on-screen in the current December patch; additional Legendary, Godly, and Limited DOOM entries will be added as their exact in-game descriptions are verified.</p>"
         "</section>"
         '<nav class="quick-jump" aria-label="On this page">'
         '<a href="#abilities-database">Verified Abilities</a>'
@@ -786,8 +1335,9 @@ def render_abilities(data: dict, m: dict) -> tuple:
         "</nav>"
         '<section id="pity-calculator" class="bd-section">'
         "<h2>Interactive Spin &amp; Pity Budget Calculator</h2>"
-        "<p>Enter your current Tickets, Lucky Spins, and Pity counter from the bottom-right Abilities menu (defaults pre-loaded with all active launch code rewards):</p>"
-        '<div id="pity-calculator-app" class="tool-panel">'
+        "<p>Pick a quick preset or enter your current Tickets, Lucky Spins, and Pity counter from the bottom-right Abilities menu, then copy a shareable URL (zero cookies or browser storage):</p>"
+        f'<div id="pity-calculator-app" class="tool-panel" data-code-tickets="{m["total_tickets"]}" data-code-lucky="{m["total_lucky"]}">'
+        f'<div class="preset-bar" aria-label="Quick pity presets">{preset_btns}</div>'
         '<div class="calc-grid">'
         f'<div class="filter-field"><label for="calc-tickets">Tickets (250 = 1 Basic Spin)</label><input id="calc-tickets" type="number" min="0" step="50" value="{m["total_tickets"]}"></div>'
         f'<div class="filter-field"><label for="calc-lucky">Lucky Spins (1 = 5 Pity)</label><input id="calc-lucky" type="number" min="0" step="1" value="{m["total_lucky"]}"></div>'
@@ -800,6 +1350,10 @@ def render_abilities(data: dict, m: dict) -> tuple:
         f'<div class="calc-box"><h3>Godlike+ (500) &amp; 50% Limited (1,000)</h3><p id="out-god-rem">{god_rem_txt}</p><p id="out-lim-rem">{lim_rem_txt}</p></div>'
         "</div>"
         '<p id="out-pity-advice" class="filter-meta" aria-live="polite"></p>'
+        '<div class="share-bar">'
+        f'<input id="pity-share-url" type="text" readonly value="{esc(default_share)}" aria-label="Shareable pity calculator URL">'
+        '<button id="pity-copy-link" type="button" class="copy-btn">Copy Share Link</button>'
+        "</div>"
         "</div>"
         "</section>"
         '<section id="basic-odds" class="bd-section">'
@@ -819,10 +1373,14 @@ def render_abilities(data: dict, m: dict) -> tuple:
         '<section id="roll-strategy" class="bd-section">'
         "<h2>Rolling Priority: 2x Luck, Twin Mirage &amp; 2nd Slot</h2>"
         "<ol>"
-        f'<li><strong>Redeem all codes first:</strong> Claim <a href="{BASE}codes/">all {m["active_codes_count"]} active codes</a> for {m["total_lucky"]} Lucky Spins and {m["total_tickets"]:,} Tickets before spending Robux or Gems.</li>'
-        f'<li><strong>Unlock the 2nd Ability Slot ({m["slot_gems"]} Gems):</strong> Keep <strong>Twin Mirage</strong> or <strong>Boomerang</strong> safe in Slot 1 while using Slot 2 to chase Legendary, Godly, or Limited DOOM rolls.</li>'
+        + (
+            f'<li><strong>Redeem all codes first:</strong> Claim <a href="{BASE}codes/">all {m["active_codes_count"]} active codes</a> for {m["total_lucky"]} Lucky Spins and {m["total_tickets"]:,} Tickets before spending Robux or Gems.</li>'
+            if m["active_codes_count"] > 0
+            else f'<li><strong>Check active codes first:</strong> Visit the <a href="{BASE}codes/">Codes tracker</a> and claim Daily/Level Rewards before spending Gems.</li>'
+        )
+        + f'<li><strong>Unlock the 2nd Ability Slot ({m["slot_gems"]} Gems):</strong> Keep <a href="{BASE}abilities/twin-mirage/">Twin Mirage</a> or <a href="{BASE}abilities/boomerang/">Boomerang</a> safe in Slot 1 while using Slot 2 to chase Legendary, Godly, or Limited DOOM rolls.</li>'
         "<li><strong>Bank Lucky Spins for 2x Luck windows:</strong> Basic Spins from Tickets (250 Tickets, +1 Pity) are ideal for landing your starter Rare ability. Each Lucky Spin always grants a fixed +5 Pity regardless of events, and saving Lucky Spins for an active 2x Luck banner avoids missing event rate bonuses (exact Lucky Odds multipliers are not published in-game).</li>"
-        "<li><strong>Charge and press F in-match:</strong> Both pitching abilities (Twin Mirage, Small Ball) and batting abilities (Focus) fill a bottom gauge during duels and activate on <strong>F</strong> at 100% READY.</li>"
+        f'<li><strong>Charge and press F in-match:</strong> Both pitching abilities (Twin Mirage, Small Ball) and batting abilities (Focus) fill a bottom gauge during duels and activate on <strong>F</strong> at 100% READY. See our <a href="{BASE}abilities/focus-and-small-ball/">Focus &amp; Small Ball Guide</a>.</li>'
         "</ol>"
         + img_figure(
             f"/assets/{GAME}/frames/abilities-twin-mirage.webp",
@@ -832,7 +1390,7 @@ def render_abilities(data: dict, m: dict) -> tuple:
             f"/assets/{GAME}/frames/pitch-gold-meter.webp",
             "In-match pitching HUD showing the gold release power bar on the left and F SMALL BALL READY active ability gauge at the bottom",
         )
-        + f'<p>Need more free Tickets and Spins? Compare every currency pack in our <a href="{BASE}cases-and-shop/">Cases &amp; Shop Value Guide</a> or drill pitch timing in the <a href="{BASE}beginners-guide/">Beginner\'s Guide</a>.</p>'
+        + f'<p>Compare every tier in our <a href="{BASE}tier-list/">Ability Tier List</a>, check currency packs in the <a href="{BASE}cases-and-shop/">Cases &amp; Shop Value Guide</a>, or drill pitch lines in the <a href="{BASE}pitching-and-batting/">Pitching &amp; Batting Guide</a>.</p>'
         "</section>"
         f"{render_faq_section(faqs)}"
         '<p class="back-top"><a href="#main-content">Back to top &uarr;</a></p>'
@@ -869,6 +1427,15 @@ def render_beginner(data: dict, m: dict) -> tuple:
         for pl in data["platforms"]
     )
 
+    next_bar = render_next_steps([
+        (f"Claim {m['active_codes_count']} Active Codes" if m["active_codes_count"] > 0 else "Check Active Codes", f"{BASE}codes/", True),
+        ("108 MPH Pitching Mastery", f"{BASE}pitching-and-batting/", False),
+        ("Ability & Rarity Tier List", f"{BASE}tier-list/", False),
+        ("Twin Mirage Build Guide", f"{BASE}abilities/twin-mirage/", False),
+        ("Boomerang Build Guide", f"{BASE}abilities/boomerang/", False),
+        ("Shop & Cases Value Tool", f"{BASE}cases-and-shop/?bpreset=code-loot#budget-planner", False),
+    ], aria_label="Next beginner guide actions")
+
     faqs = [
         (
             "How do you throw faster pitches in Baseball Duels?",
@@ -884,7 +1451,7 @@ def render_beginner(data: dict, m: dict) -> tuple:
         ),
         (
             "Does Baseball Duels have private servers for PC, mobile, or console?",
-            "No—as of December 29, 2026, the official Roblox experience API reports createVipServersAllowed = false, meaning private/VIP servers are currently disabled. To play with friends on PC, mobile, or console, join the same 20-player public lobby through your Roblox Friends list and queue 1v1 or 2v2 together.",
+            f"No—as of {m['updated_en']}, the official Roblox experience API reports createVipServersAllowed = false, meaning private/VIP servers are currently disabled. To play with friends on PC, mobile, or console, join the same 20-player public lobby through your Roblox Friends list and queue 1v1 or 2v2 together.",
         ),
     ]
 
@@ -904,11 +1471,12 @@ def render_beginner(data: dict, m: dict) -> tuple:
         "<li>Finish the short intro tutorial to unlock the main lobby and bottom menu bar.</li>"
         "<li>Claim all freebies in <strong>Daily Rewards</strong> and <strong>Level Rewards</strong> for immediate Tickets and Basic Spins.</li>"
         f'{step3_codes}'
-        f'<li>Roll in <strong>Abilities</strong> until you equip a strong Rare pitching skill like <strong>Twin Mirage</strong> or <strong>Boomerang</strong> (save your first {m["slot_gems"]} Gems for the 2nd slot).</li>'
+        f'<li>Roll in <strong>Abilities</strong> until you equip <a href="{BASE}abilities/twin-mirage/">Twin Mirage</a> or <a href="{BASE}abilities/boomerang/">Boomerang</a> (save your first {m["slot_gems"]} Gems for the 2nd slot).</li>'
         "<li>Spend 3 minutes in the <strong>Practice Area</strong> testing short-line fastballs vs. curved S-lines and hitting the top gold release bar.</li>"
         "<li>Queue <strong>1v1</strong> or <strong>Rapid</strong> to farm Tickets and match experience before jumping into 2v2 team duels.</li>"
         "</ol>"
         "</div>"
+        f"{next_bar}"
         "</div>"
         '<nav class="quick-jump" aria-label="On this page">'
         '<a href="#pitching-guide">Pitching Mechanics</a>'
@@ -941,6 +1509,7 @@ def render_beginner(data: dict, m: dict) -> tuple:
         "<tr><td><strong>Late-Break S-Curve</strong></td><td>Medium curved line starting wide and finishing inside box</td><td>Moderate speed, strong visual shift</td><td>1-1 or 2-1 to disrupt timing</td></tr>"
         "<tr><td><strong>Mirage / Ability Pitch</strong></td><td>Press <strong>F</strong> at 100% READY, then short line</td><td>Fast release plus decoy shadow (Twin Mirage)</td><td>2-strike putaway or full count</td></tr>"
         "</tbody></table></div>"
+        f'<p>For full count-by-count pitch tunneling and batting drills, read our dedicated <a href="{BASE}pitching-and-batting/">Pitching &amp; Batting Mastery Guide</a>.</p>'
         "</section>"
         '<section id="batting-guide" class="bd-section">'
         "<h2>Batting Controls, Scoreboard HUD &amp; Active Abilities</h2>"
@@ -948,7 +1517,7 @@ def render_beginner(data: dict, m: dict) -> tuple:
         "<ul>"
         "<li><strong>Aim &amp; Swing (PC):</strong> Move your mouse to track the incoming ball inside the transparent strike zone and press <strong>Left Click</strong> to swing for <strong>Perfect Timing</strong> home runs.</li>"
         "<li><strong>Read the Scoreboard HUD:</strong> The top-right diamond tracks active baserunners alongside <strong>Balls</strong> (4 blue dots), <strong>Strikes</strong> (3 red dots), and <strong>Outs</strong> (3 yellow dots), plus the match progress bar.</li>"
-        "<li><strong>Trigger Abilities on F:</strong> Both batters (e.g., <strong>Focus</strong>) and pitchers (<strong>Twin Mirage</strong>, <strong>Small Ball</strong>) build meter over rallies. Press <strong>F</strong> as soon as the bottom bar flashes <strong>READY</strong> in a high-leverage count.</li>"
+        f'<li><strong>Trigger Abilities on F:</strong> Both batters (<strong>Focus</strong>) and pitchers (<strong>Twin Mirage</strong>, <strong>Small Ball</strong>) build meter over rallies. Press <strong>F</strong> as soon as the bottom bar flashes <strong>READY</strong> in a high-leverage count. See the <a href="{BASE}abilities/focus-and-small-ball/">Focus &amp; Small Ball Guide</a>.</li>'
         "</ul>"
         + img_figure(
             f"/assets/{GAME}/frames/batting-focus-hud.webp",
@@ -970,7 +1539,7 @@ def render_beginner(data: dict, m: dict) -> tuple:
         '<div class="table-wrap"><table class="bd-table">'
         '<thead><tr><th>Platform</th><th>Support</th><th>Controls Summary</th><th>Private Server Note</th></tr></thead>'
         f'<tbody>{plat_rows}</tbody></table></div>'
-        f'<p>Launch directly from the official <a href="{esc(m["official_url"])}" target="_blank" rel="noopener noreferrer">Baseball Duels Roblox page</a> (servers support up to 20 players in the lobby).</p>'
+        f'<p>Launch directly from the official <a href="{esc(m["official_url"])}" target="_blank" rel="noopener noreferrer">Baseball Duels Roblox page</a> (servers support up to 20 players in the lobby; PC and Mobile cross-play is live in public lobbies).</p>'
         "</section>"
         '<section id="beginner-mistakes" class="bd-section">'
         "<h2>4 Common Beginner Mistakes to Avoid</h2>"
@@ -980,7 +1549,7 @@ def render_beginner(data: dict, m: dict) -> tuple:
         "<li><strong>Overwriting a Rare ability without a 2nd slot:</strong> Rolling over Twin Mirage or Boomerang in Slot 1 risks dropping back to a 60% Common. Unlock Slot 2 for 24 Gems first.</li>"
         "<li><strong>Forgetting the Practice Area:</strong> Spend 2–3 minutes calibrating your gold release timing in the Practice Area whenever you change mouse sensitivity or switch devices.</li>"
         "</ul>"
-        f'<p>Ready to optimize your Ticket and Gem spending? Continue to the <a href="{BASE}cases-and-shop/">Cases &amp; Shop Value Guide</a> or open the <a href="{BASE}abilities-and-spins/">Abilities &amp; Pity Calculator</a>.</p>'
+        f'<p>Ready to optimize your rolls and spending? Continue to the <a href="{BASE}tier-list/">Ability Tier List</a>, <a href="{BASE}cases-and-shop/">Cases &amp; Shop Value Guide</a>, or <a href="{BASE}abilities-and-spins/">Abilities &amp; Pity Calculator</a>.</p>'
         "</section>"
         f"{render_faq_section(faqs)}"
         '<p class="back-top"><a href="#main-content">Back to top &uarr;</a></p>'
@@ -1026,6 +1595,20 @@ def render_shop(data: dict, m: dict) -> tuple:
         for iv in data["inventory_categories"]
     )
 
+    shop_preset_btns = "".join(
+        f'<button type="button" class="preset-btn shop-preset-btn" data-bpreset="{esc(pr["id"])}" aria-pressed="false">{esc(pr["label"])}</button>'
+        for pr in data.get("shop_presets", [])
+    )
+
+    next_bar = render_next_steps([
+        ("Open Shareable Pity Calculator", f"{BASE}abilities-and-spins/?preset=all-codes#pity-calculator", True),
+        (f"Claim {m['active_codes_count']} Active Codes" if m["active_codes_count"] > 0 else "Check Active Codes", f"{BASE}codes/", False),
+        ("Ability & Rarity Tier List", f"{BASE}tier-list/", False),
+        ("Twin Mirage Build Guide", f"{BASE}abilities/twin-mirage/", False),
+        ("Boomerang Build Guide", f"{BASE}abilities/boomerang/", False),
+        ("108 MPH Pitching Guide", f"{BASE}pitching-and-batting/", False),
+    ], aria_label="Next shop and currency actions")
+
     faqs = [
         (
             "What is the best thing to buy first in the Baseball Duels Shop?",
@@ -1045,11 +1628,14 @@ def render_shop(data: dict, m: dict) -> tuple:
         ),
     ]
 
+    default_shop_share = f"{SITE}{BASE}cases-and-shop/?tickets={m['total_tickets']}&gems=0&canes=0#budget-planner"
+
     main_html = (
         '<div class="article-head">'
         "<h1>Baseball Duels Cases, Bat Skins &amp; Shop Value Guide</h1>"
         f'<p class="meta-line">Megabonk.org · Updated {esc(m["updated_en"])} · {esc(m["update_label"])}</p>'
-        '<p class="lead-answer">Every cosmetic <strong>Release Case</strong> costs <strong>500 Tickets</strong> (2 Basic Spins), while gameplay progression comes from <strong>250-Ticket Basic Spins</strong> and the <strong>24-Gem 2nd Ability Slot</strong>. Filter 10 tracked shop items (9 captured in-game + 1 catalog-reported gamepass) below or compare your Ticket, Gem, and Candy Cane budget.</p>'
+        '<p class="lead-answer">Every cosmetic <strong>Release Case</strong> costs <strong>500 Tickets</strong> (2 Basic Spins), while gameplay progression comes from <strong>250-Ticket Basic Spins</strong> and the <strong>24-Gem 2nd Ability Slot</strong>. Filter 10 tracked shop items (9 captured in-game + 1 catalog-reported gamepass) below or share your currency budget plan.</p>'
+        f"{next_bar}"
         "</div>"
         '<section id="shop-database" class="bd-section">'
         "<h2>Complete Shop Prices &amp; Value Priority Table</h2>"
@@ -1083,17 +1669,22 @@ def render_shop(data: dict, m: dict) -> tuple:
         "</nav>"
         '<section id="budget-planner" class="bd-section">'
         "<h2>Tickets vs. Release Cases &amp; Gems Budget Planner</h2>"
-        "<p>Compare how far your current currencies go across gameplay spins versus cosmetic crates (pre-loaded with launch code Tickets):</p>"
-        '<div id="shop-budget-app" class="tool-panel">'
+        "<p>Pick a preset or enter your current currencies to compare gameplay spins versus cosmetic crates, then copy a zero-storage share link (note: active codes grant Tickets plus ready-made Release/Christmas Cases directly—0 Gems and 0 Candy Canes—while Demo presets illustrate common upgrade milestones):</p>"
+        f'<div id="shop-budget-app" class="tool-panel" data-code-tickets="{m["total_tickets"]}">'
+        f'<div class="preset-bar" aria-label="Quick shop budget presets">{shop_preset_btns}</div>'
         '<div class="calc-grid">'
         f'<div class="filter-field"><label for="shop-tickets">Tickets</label><input id="shop-tickets" type="number" min="0" step="100" value="{m["total_tickets"]}"></div>'
-        '<div class="filter-field"><label for="shop-gems">Gems</label><input id="shop-gems" type="number" min="0" step="10" value="50"></div>'
-        '<div class="filter-field"><label for="shop-canes">Candy Canes</label><input id="shop-canes" type="number" min="0" step="50" value="200"></div>'
+        '<div class="filter-field"><label for="shop-gems">Gems</label><input id="shop-gems" type="number" min="0" step="10" value="0"></div>'
+        '<div class="filter-field"><label for="shop-canes">Candy Canes</label><input id="shop-canes" type="number" min="0" step="50" value="0"></div>'
         "</div>"
         '<div class="calc-results">'
         f'<div class="calc-box"><h3>Tickets as Ability Spins</h3><p id="shop-out-spins" class="calc-num">{m["tickets_basic_spins"]:,} Basic Spins (+{m["tickets_basic_spins"]:,} Pity)</p><p>Recommended until Rare+ ability equipped</p></div>'
         f'<div class="calc-box"><h3>Tickets as Release Cases</h3><p id="shop-out-cases" class="calc-num">{m["total_tickets"] // 500:,} Release Cases</p><p>500 Tickets each (cosmetic bat skins)</p></div>'
-        '<div class="calc-box"><h3>Gems &amp; Candy Canes Plan</h3><p id="shop-out-gems">Can unlock 2nd Ability Slot (24 Gems) now with 26 Gems left; need 474 more Gems to buy both the 2nd Slot and the 500-Gem Beginner Starter Pack.</p><p id="shop-out-canes">2 Christmas Cases (100 Candy Canes each; 0 Candy Canes left)</p></div>'
+        '<div class="calc-box"><h3>Gems &amp; Candy Canes Plan</h3><p id="shop-out-gems">Need 24 more Gems to unlock the 2nd Ability Slot (24 Gems).</p><p id="shop-out-canes">Need 100 more Candy Canes for 1 Christmas Case.</p></div>'
+        "</div>"
+        '<div class="share-bar">'
+        f'<input id="shop-share-url" type="text" readonly value="{esc(default_shop_share)}" aria-label="Shareable shop budget URL">'
+        '<button id="shop-copy-link" type="button" class="copy-btn">Copy Share Link</button>'
         "</div>"
         "</div>"
         + img_figure(
@@ -1123,13 +1714,13 @@ def render_shop(data: dict, m: dict) -> tuple:
         )
         + "Spend Tickets on 250-Ticket Basic Spins and spend event Candy Canes exclusively on 100-Cane Christmas Cases.</li>"
         "<li><strong>Low-Spend Priority:</strong> Unlock the <strong>2nd Ability Slot (24 Gems)</strong> first, followed by the one-time <strong>Beginner Starter Pack (500 Gems)</strong> if you want a Legendary Case plus 10 spins (including 5 Lucky Spins = 25 Pity; 524 Gems total for both). If <strong>Skip Roll (49 Robux, catalog-reported)</strong> is live in your store menu, it is a pure animation-skip QoL option.</li>"
-        "<li><strong>Seasonal Passes &amp; Cosmetics:</strong> <strong>Premium Pass (279 Robux)</strong>, <strong>Deluxe Pass (499 Robux)</strong>, and the timed <strong>Requiem Bundle (1,199 Robux)</strong> are strictly optional cosmetic/reward accelerators—skip them until you know you enjoy 1v1 and 2v2 queues.</li>"
+        "<li><strong>Seasonal Passes &amp; Cosmetics:</strong> <strong>Premium Pass (279 Robux; regional pricing may vary)</strong>, <strong>Deluxe Pass (499 Robux)</strong>, and the timed <strong>Requiem Bundle (1,199 Robux)</strong> are strictly optional cosmetic/reward accelerators—skip them until you know you enjoy 1v1 and 2v2 queues.</li>"
         "</ul>"
         + img_figure(
             f"/assets/{GAME}/frames/redeem-codes-shop.webp",
             "Baseball Duels Shop Offers screen showing Premium Pass (279 Robux) and Deluxe Pass (499 Robux) above the code claim bar",
         )
-        + f'<p>Check how your spins translate to pity guarantees in the <a href="{BASE}abilities-and-spins/#pity-calculator">Abilities &amp; Pity Calculator</a>.</p>'
+        + f'<p>Check how your spins translate to pity guarantees in the <a href="{BASE}abilities-and-spins/?preset=all-codes#pity-calculator">Abilities &amp; Pity Calculator</a> or review the <a href="{BASE}tier-list/">Ability Tier List</a>.</p>'
         "</section>"
         f"{render_faq_section(faqs)}"
         '<p class="back-top"><a href="#main-content">Back to top &uarr;</a></p>'
@@ -1165,15 +1756,17 @@ def render_about(data: dict, m: dict, email: str) -> str:
         '<section class="bd-section">'
         "<h2>How We Maintain Data &amp; Verification Tiers</h2>"
         "<p>Facts in this Baseball Duels section follow three explicit verification tiers as of "
-        f"<strong>{esc(m['updated_en'])}</strong>: (1) <strong>Official Roblox metadata</strong> (Place ID 114183113258713, DUDEAC Games group, PC controls); "
-        "(2) <strong>In-game captured UI and gameplay frames</strong> (5-tier Basic Odds, 250/500/1,000 pity checkpoints, 9 shop prices, lobby modes, Twin Mirage/Boomerang/Focus/Small Ball, and 7 launch codes redeemed in-game); and "
+        f"<strong>{esc(m['updated_en'])}</strong>: (1) <strong>Official Roblox metadata</strong> (Place ID 114183113258713, DUDEAC Games group, PC controls, and createVipServersAllowed status); "
+        "(2) <strong>In-game captured UI and gameplay frames</strong> (5-tier Basic Odds, 250/500/1,000 pity checkpoints, 9 shop prices, lobby modes, Twin Mirage/Boomerang/Focus/Small Ball, PC/Mobile cross-play, and 7 launch codes redeemed in-game); and "
         "(3) <strong>Community-listed / catalog-reported entries</strong> clearly labeled in tables (3 Dec 29 milestone codes, 3 unconfirmed seasonal codes, and the catalog-reported 49-Robux Skip Roll gamepass). "
         "This guide covers the Roblox experience by DUDEAC Games rather than the Steam/PC indie title <em>2D Baseball Duel</em> or the mobile titles <em>Baseball Duel</em> and <em>Baseball Duel 2</em>.</p>"
         "<ul>"
         f'<li><a href="{BASE}codes/">Codes Tracker</a> — active codes, Ticket/Pity totals, and Shop redeem path.</li>'
-        f'<li><a href="{BASE}abilities-and-spins/">Abilities &amp; Spins</a> — verified ability kits, Basic Odds, and local Pity Calculator.</li>'
-        f'<li><a href="{BASE}beginners-guide/">Beginner\'s Guide</a> — short-line pitching, gold release timing, batting, and modes.</li>'
-        f'<li><a href="{BASE}cases-and-shop/">Cases &amp; Shop</a> — Inventory tabs, crate prices, passes, and budget planner.</li>'
+        f'<li><a href="{BASE}tier-list/">Ability &amp; Rarity Tier List</a> — S-to-C rankings and role picks.</li>'
+        f'<li><a href="{BASE}abilities-and-spins/">Abilities &amp; Spins</a> — verified ability kits, Basic Odds, and shareable Pity Calculator.</li>'
+        f'<li><a href="{BASE}pitching-and-batting/">Pitching &amp; Batting Mastery</a> — 108 MPH short-line patterns, gold release bar, and mode tactics.</li>'
+        f'<li><a href="{BASE}beginners-guide/">Beginner\'s Guide</a> — first-30-minute checklist and platform/private server status.</li>'
+        f'<li><a href="{BASE}cases-and-shop/">Cases &amp; Shop</a> — Inventory tabs, crate prices, passes, and shareable budget planner.</li>'
         "</ul>"
         "</section>"
         '<section class="bd-section">'
@@ -1236,18 +1829,22 @@ def render_404(m: dict) -> str:
         '<div class="article-head">'
         "<h1>Page Not Found — Baseball Duels Guide</h1>"
         "<p class=\"lead-answer\">That Baseball Duels URL does not exist or has moved. Jump straight to one of the active guides below:</p>"
-        '<div class="bd-hero-actions" style="margin-top:16px">'
-        f'<a class="btn-primary" href="{BASE}">Baseball Duels Home</a>'
-        f'<a class="btn-secondary" href="{BASE}codes/">Active Codes ({m["active_codes_count"]})</a>'
-        f'<a class="btn-secondary" href="{BASE}abilities-and-spins/">Abilities &amp; Pity</a>'
-        f'<a class="btn-secondary" href="{BASE}beginners-guide/">Beginner\'s Guide</a>'
-        f'<a class="btn-secondary" href="{BASE}cases-and-shop/">Cases &amp; Shop</a>'
         "</div>"
-        "</div>"
+        '<section class="bd-section">'
+        "<h2>Active Baseball Duels Pages</h2>"
+        + render_next_steps([
+            ("Baseball Duels Home", BASE, True),
+            (f"Active Codes ({m['active_codes_count']})" if m["active_codes_count"] > 0 else "Codes & Redeem Path", f"{BASE}codes/", False),
+            ("Ability Tier List", f"{BASE}tier-list/", False),
+            ("Abilities & Pity Calculator", f"{BASE}abilities-and-spins/", False),
+            ("Pitching & Batting Mastery", f"{BASE}pitching-and-batting/", False),
+            ("Cases & Shop Value", f"{BASE}cases-and-shop/", False),
+        ], aria_label="Baseball Duels recovery links")
+        + "</section>"
     )
     return page_shell(
         title="404 Not Found — Baseball Duels Guide",
-        desc="The requested Baseball Duels guide page could not be found. Browse active codes, ability odds, beginner controls, and shop guides.",
+        desc="The requested Baseball Duels guide page could not be found. Browse active codes, tier list, ability builds, pitching guides, and shop prices.",
         canonical=f"{SITE}{BASE}404",
         body_classes=f"{GAME}-guide",
         data_format="other",
@@ -1273,9 +1870,23 @@ def render_all(data: dict, codes_data: dict, email: str, as_of: dt.date) -> tupl
     outputs[f"{GAME}/codes/index.html"] = codes_html
     faqs[f"{GAME}/codes/index.html"] = codes_faqs
 
+    tier_html, tier_faqs = render_tier_list(data, m)
+    outputs[f"{GAME}/tier-list/index.html"] = tier_html
+    faqs[f"{GAME}/tier-list/index.html"] = tier_faqs
+
     ab_html, ab_faqs = render_abilities(data, m)
     outputs[f"{GAME}/abilities-and-spins/index.html"] = ab_html
     faqs[f"{GAME}/abilities-and-spins/index.html"] = ab_faqs
+
+    for b in data.get("ability_builds", []):
+        b_html, b_faqs = render_ability_build(b, data, m)
+        rel = f"{GAME}/{b['url_slug']}/index.html"
+        outputs[rel] = b_html
+        faqs[rel] = b_faqs
+
+    pb_html, pb_faqs = render_pitching_batting(data, m)
+    outputs[f"{GAME}/pitching-and-batting/index.html"] = pb_html
+    faqs[f"{GAME}/pitching-and-batting/index.html"] = pb_faqs
 
     beg_html, beg_faqs = render_beginner(data, m)
     outputs[f"{GAME}/beginners-guide/index.html"] = beg_html
@@ -1293,8 +1904,21 @@ def render_all(data: dict, codes_data: dict, email: str, as_of: dt.date) -> tupl
 
 
 def build_manifest_dict(data: dict, m: dict) -> dict:
+    build_pages = []
+    for b in data.get("ability_builds", []):
+        other_slugs = [ob["url_slug"] for ob in data.get("ability_builds", []) if ob["slug"] != b["slug"]]
+        build_pages.append({
+            "slug": b["url_slug"],
+            "title": b["title"],
+            "short": b["short"],
+            "section": "abilities",
+            "footer": True,
+            "updated": m["checked_date"],
+            "related": other_slugs + ["tier-list", "abilities-and-spins", "pitching-and-batting"],
+        })
+
     return {
-        "_note": "Baseball Duels GAME_HUB page manifest (SOP v3.24-v3.133). Nav, breadcrumbs, related tasks, footer, and shared registries are synced by scripts/register_page.py.",
+        "_note": "Baseball Duels GAME_HUB page manifest (SOP v3.24-v3.142). Nav, breadcrumbs, related tasks, footer, and shared registries are synced by scripts/register_page.py.",
         "game": GAME,
         "name": "Baseball Duels",
         "base": BASE,
@@ -1302,14 +1926,18 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
         "sections": [
             {"id": "home", "label": "Overview"},
             {"id": "codes", "label": "Codes"},
+            {"id": "tier-list", "label": "Tier List"},
             {"id": "abilities", "label": "Abilities & Spins"},
+            {"id": "gameplay", "label": "Pitching & Batting"},
             {"id": "beginner", "label": "Beginner Guide"},
             {"id": "shop", "label": "Cases & Shop"},
             {"id": "about", "label": "About"},
         ],
         "nav": [
             "codes",
+            "tier-list",
             "abilities-and-spins",
+            "pitching-and-batting",
             "beginners-guide",
             "cases-and-shop",
         ],
@@ -1317,28 +1945,29 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
             "all": ["nitropay-stub", "nitropay-loader", "nitropay-units"],
         },
         "footer": {
-            "tagline": f"Unofficial Baseball Duels Roblox guide: {m['active_codes_count']} active codes with Ticket/Pity value, exact 5-tier ability odds & pity calculator, pitching/batting controls, and shop value.",
+            "tagline": f"Unofficial Baseball Duels Roblox guide: {m['active_codes_count']} active codes, ability tier list, single-entity builds, shareable pity calculator, and shop value.",
             "disclaimer": "Unofficial fan guide by Megabonk.org. Not affiliated with DUDEAC Games or Roblox Corporation; game icons and screenshots belong to their respective owners.",
             "version": f"Updated {m['updated_en']} · {m['update_label']}",
             "columns": [
                 {
-                    "label": "Codes & Gameplay",
+                    "label": "Core Guides & Tools",
                     "sections": [],
                     "links": [
                         {"label": "Active Baseball Duels Codes", "href": f"{BASE}codes/"},
-                        {"label": "How to Redeem Codes (Shop Path)", "href": f"{BASE}codes/#how-to-redeem"},
-                        {"label": "Beginner's Guide & Controls", "href": f"{BASE}beginners-guide/"},
-                        {"label": "Pitch Line Speed & Gold Release", "href": f"{BASE}beginners-guide/#pitching-guide"},
+                        {"label": "Ability & Rarity Tier List", "href": f"{BASE}tier-list/"},
+                        {"label": "Abilities, Odds & Pity Calculator", "href": f"{BASE}abilities-and-spins/"},
+                        {"label": "Pitching & Batting Mastery", "href": f"{BASE}pitching-and-batting/"},
+                        {"label": "Beginner's Guide & Platforms", "href": f"{BASE}beginners-guide/"},
                     ],
                 },
                 {
-                    "label": "Abilities, Odds & Shop",
+                    "label": "Ability Builds & Shop",
                     "sections": [],
                     "links": [
-                        {"label": "Abilities, Odds & Pity Calculator", "href": f"{BASE}abilities-and-spins/"},
-                        {"label": "Pity Thresholds (250 / 500 / 1000)", "href": f"{BASE}abilities-and-spins/#pity-calculator"},
-                        {"label": "Cases, Bat Skins & Shop Prices", "href": f"{BASE}cases-and-shop/"},
-                        {"label": "Tickets vs. Cases Value Tool", "href": f"{BASE}cases-and-shop/#budget-planner"},
+                        {"label": "Twin Mirage Build Guide", "href": f"{BASE}abilities/twin-mirage/"},
+                        {"label": "Boomerang Build Guide", "href": f"{BASE}abilities/boomerang/"},
+                        {"label": "Focus & Small Ball Guide", "href": f"{BASE}abilities/focus-and-small-ball/"},
+                        {"label": "Cases, Bat Skins & Shop Value", "href": f"{BASE}cases-and-shop/"},
                     ],
                 },
             ],
@@ -1368,7 +1997,16 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
                 "section": "codes",
                 "footer": True,
                 "updated": m["codes_updated"],
-                "related": ["abilities-and-spins", "beginners-guide", "cases-and-shop"],
+                "related": ["tier-list", "abilities-and-spins", "abilities/twin-mirage", "cases-and-shop"],
+            },
+            {
+                "slug": "tier-list",
+                "title": "Baseball Duels Tier List (Dec 2026): Best Abilities & Rarities",
+                "short": "Tier List",
+                "section": "tier-list",
+                "footer": True,
+                "updated": m["checked_date"],
+                "related": ["abilities/twin-mirage", "abilities/boomerang", "abilities-and-spins", "codes"],
             },
             {
                 "slug": "abilities-and-spins",
@@ -1377,7 +2015,17 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
                 "section": "abilities",
                 "footer": True,
                 "updated": m["checked_date"],
-                "related": ["codes", "beginners-guide", "cases-and-shop"],
+                "related": ["tier-list", "abilities/twin-mirage", "abilities/boomerang", "codes"],
+            },
+            *build_pages,
+            {
+                "slug": "pitching-and-batting",
+                "title": "Baseball Duels Pitching & Batting Guide: 108 MPH Fastballs & Timing",
+                "short": "Pitching & Batting",
+                "section": "gameplay",
+                "footer": True,
+                "updated": m["checked_date"],
+                "related": ["abilities/twin-mirage", "abilities/boomerang", "beginners-guide", "tier-list"],
             },
             {
                 "slug": "beginners-guide",
@@ -1386,7 +2034,7 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
                 "section": "beginner",
                 "footer": True,
                 "updated": m["checked_date"],
-                "related": ["codes", "abilities-and-spins", "cases-and-shop"],
+                "related": ["codes", "pitching-and-batting", "tier-list", "cases-and-shop"],
             },
             {
                 "slug": "cases-and-shop",
@@ -1395,7 +2043,7 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
                 "section": "shop",
                 "footer": True,
                 "updated": m["checked_date"],
-                "related": ["codes", "abilities-and-spins", "beginners-guide"],
+                "related": ["codes", "abilities-and-spins", "tier-list", "beginners-guide"],
             },
             {
                 "slug": "about",
@@ -1430,16 +2078,35 @@ def sync_404_shell_html(hub_html: str, html_404: str) -> str:
     return out
 
 
-def sync_integrations() -> None:
-    p = ROOT / "config/integrations.json"
-    obj = json.loads(p.read_text(encoding="utf-8"))
-    ordinary_pages = [
+def ordinary_page_rels(data: dict) -> list:
+    rels = [
         f"{GAME}/index.html",
         f"{GAME}/codes/index.html",
+        f"{GAME}/tier-list/index.html",
         f"{GAME}/abilities-and-spins/index.html",
+    ]
+    for b in data.get("ability_builds", []):
+        rels.append(f"{GAME}/{b['url_slug']}/index.html")
+    rels.extend([
+        f"{GAME}/pitching-and-batting/index.html",
         f"{GAME}/beginners-guide/index.html",
         f"{GAME}/cases-and-shop/index.html",
+    ])
+    return rels
+
+
+def all_page_rels(data: dict) -> list:
+    return ordinary_page_rels(data) + [
+        f"{GAME}/about/index.html",
+        f"{GAME}/contact/index.html",
+        f"{GAME}/404.html",
     ]
+
+
+def sync_integrations(data: dict) -> None:
+    p = ROOT / "config/integrations.json"
+    obj = json.loads(p.read_text(encoding="utf-8"))
+    ordinary_pages = ordinary_page_rels(data)
     tools_pages = [
         f"{GAME}/index.html",
         f"{GAME}/codes/index.html",
@@ -1463,7 +2130,7 @@ def sync_integrations() -> None:
         "id": tool_id,
         "kind": "functional",
         "enabled": True,
-        "authorization": f"{BUILD_DATE} BD-EXEC local read-only code copy buttons, Ability Spin & Pity calculator, and Shop/Abilities filter tables; zero network or browser storage.",
+        "authorization": f"{BUILD_DATE} BD-BUQUAN local read-only code copy buttons, shareable ?preset= Spin & Pity calculator, Shop budget planner, and filter tables; zero network or browser storage.",
         "include": tools_pages,
         "exclude": [],
         "checks": [
@@ -1489,7 +2156,7 @@ def sync_integrations() -> None:
     cur_ref = str(obj.get("change_reference", ""))
     cur_ref_date = cur_ref[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", cur_ref) else ""
     if not cur_ref_date or cur_ref_date < BUILD_DATE:
-        obj["change_reference"] = f"{BUILD_DATE} BD-EXEC: add Baseball Duels GAME_HUB (5 ordinary NitroPay Site 2373 + 4 local functional tools.js; About/Contact/404 0 ads)."
+        obj["change_reference"] = f"{BUILD_DATE} BD-BUQUAN: expand Baseball Duels GAME_HUB to {len(ordinary_pages)} ordinary NitroPay Site 2373 pages + 4 local functional tools.js (About/Contact/404 0 ads)."
     write_preserving_eol(p, json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
@@ -1497,7 +2164,7 @@ def build_privacy_block(m: dict) -> str:
     return (
         f'<h2 id="{GAME}">Baseball Duels guides and local tools</h2>'
         f'<p>Updated {esc(m["updated_en"])}. The Baseball Duels code copy helpers, Spin &amp; Pity budget calculator, Tickets vs. Release Cases planner, and local Abilities/Shop filter tables run entirely in browser memory with zero network calls and zero browser storage writes. '
-        "Optional URL parameters such as ?cat=, ?cur=, ?role=, ?q=, or ?item= pre-select local table rows without storing personal data or connecting to Roblox accounts. "
+        "Optional URL parameters such as ?preset=, ?bpreset=, ?tickets=, ?lucky=, ?pity=, ?twox=, ?gems=, ?canes=, ?cat=, ?cur=, ?role=, ?q=, or ?item= pre-select local calculator presets or table rows and update shareable links via history.replaceState without storing personal data or connecting to Roblox accounts. "
         "Ordinary Baseball Duels guide pages inherit Megabonk.org's site-wide NitroPay advertising (Site 2373) and Umami analytics described above; section About, Contact, and 404 pages carry no advertising. "
         "External links to roblox.com open Roblox under its own terms and privacy policy.</p>"
     )
@@ -1519,7 +2186,7 @@ def sync_privacy_policy(m: dict) -> None:
     write_preserving_eol(p, txt)
 
 
-def sync_pages_list() -> None:
+def sync_pages_list(data: dict) -> None:
     p = ROOT / "pages_list.txt"
     orig_lines = p.read_text(encoding="utf-8").replace("\r\n", "\n").splitlines()
     prefix = f"{SITE}{BASE}"
@@ -1528,12 +2195,18 @@ def sync_pages_list() -> None:
     new_urls = [
         f"{SITE}{BASE}",
         f"{SITE}{BASE}codes/",
+        f"{SITE}{BASE}tier-list/",
         f"{SITE}{BASE}abilities-and-spins/",
+    ]
+    for b in data.get("ability_builds", []):
+        new_urls.append(f"{SITE}{BASE}{b['url_slug']}/")
+    new_urls.extend([
+        f"{SITE}{BASE}pitching-and-batting/",
         f"{SITE}{BASE}beginners-guide/",
         f"{SITE}{BASE}cases-and-shop/",
         f"{SITE}{BASE}about/",
         f"{SITE}{BASE}contact/",
-    ]
+    ])
     if first_idx is None:
         lines.extend(new_urls)
     else:
@@ -1549,7 +2222,7 @@ def build_discovery_entry(data: dict, m: dict) -> dict:
         "url": BASE,
         "image": f"/assets/game-discovery/{GAME}",
         "alt": "Official Baseball Duels Roblox artwork showing a hand drawing a curved cyan pitch path into the strike zone",
-        "summary": f"Roblox 1v1/2v2 baseball guide ({m['update_label']}): {m['active_codes_count']} active codes, 5-tier ability odds & pity calculator, short-line pitching controls & shop value.",
+        "summary": f"Roblox 1v1/2v2 baseball guide ({m['update_label']}): {m['active_codes_count']} active codes, ability tier list, Twin Mirage & Boomerang builds, shareable pity calculator & shop value.",
         "credit": "Official Roblox artwork © DUDEAC Games.",
         "action": "Codes & Wiki",
         "sizes": [320, 480],
@@ -1586,21 +2259,12 @@ def sync_discovery(data: dict, m: dict) -> None:
         write_preserving_eol(gp, json.dumps(gobj, indent=2, ensure_ascii=False) + "\n")
 
 
-def sync_game_seo(faqs_by_rel: dict, html_by_rel=None, apply_edit: bool = True) -> None:
+def sync_game_seo(data: dict, faqs_by_rel: dict, html_by_rel=None, apply_edit: bool = True) -> None:
     p = ROOT / "data/game-seo.json"
     obj = json.loads(p.read_text(encoding="utf-8"))
     pages_map = obj.get("pages")
     if isinstance(pages_map, dict):
-        all_rel = [
-            f"{GAME}/index.html",
-            f"{GAME}/codes/index.html",
-            f"{GAME}/abilities-and-spins/index.html",
-            f"{GAME}/beginners-guide/index.html",
-            f"{GAME}/cases-and-shop/index.html",
-            f"{GAME}/about/index.html",
-            f"{GAME}/contact/index.html",
-            f"{GAME}/404.html",
-        ]
+        all_rel = all_page_rels(data)
         for rel in all_rel:
             html_s = html_by_rel[rel] if (html_by_rel and rel in html_by_rel) else (ROOT / rel).read_text(encoding="utf-8")
             qs = [q for q, _ in faqs_by_rel.get(rel, [])]
@@ -1647,11 +2311,11 @@ def build(argv: list) -> None:
     manifest_path = ROOT / f"data/{GAME}-pages.json"
     write_preserving_eol(manifest_path, json.dumps(build_manifest_dict(data, m), indent=2, ensure_ascii=False) + "\n")
 
-    sync_game_seo(faqs, html_by_rel=outputs, apply_edit=False)
-    sync_integrations()
+    sync_game_seo(data, faqs, html_by_rel=outputs, apply_edit=False)
+    sync_integrations(data)
     sync_privacy_policy(m)
     sync_discovery(data, m)
-    sync_pages_list()
+    sync_pages_list(data)
 
     for rel, html_s in outputs.items():
         fp = ROOT / rel
@@ -1669,7 +2333,7 @@ def build(argv: list) -> None:
     p404 = ROOT / f"{GAME}/404.html"
     write_html(p404, sync_404_shell_html(hub_html, p404.read_text(encoding="utf-8")), encoding="utf-8")
 
-    sync_game_seo(faqs, apply_edit=True)
+    sync_game_seo(data, faqs, apply_edit=True)
 
     gidx_script = ROOT / "scripts/build_games_index.py"
     if gidx_script.exists():
@@ -1698,6 +2362,8 @@ def self_test() -> None:
     def must(cond, msg):
         if not cond:
             raise RuntimeError(f"SELF-TEST FAILED: {msg}")
+
+    must(len(outputs) == 13, f"expected 13 rendered HTML pages, got {len(outputs)}")
 
     ids_by_url = {}
     for rel, html_s in outputs.items():
@@ -1732,7 +2398,17 @@ def self_test() -> None:
             must(target_path in ids_by_url, f"unknown section link {target_path} in {rel}")
             must(frag in ids_by_url[target_path], f"broken cross-page anchor {target_path}#{frag} from {rel}")
 
-    # Dynamic mutation checks
+    # Verify new benchmark pages & shareable calculator controls
+    must("pity-copy-link" in outputs[f"{GAME}/abilities-and-spins/index.html"], "missing pity share button")
+    must("shop-copy-link" in outputs[f"{GAME}/cases-and-shop/index.html"], "missing shop share button")
+    must("tier-grid" in outputs[f"{GAME}/tier-list/index.html"], "missing tier-grid on tier-list")
+    for slug in ("twin-mirage", "boomerang", "focus-and-small-ball"):
+        b_rel = f"{GAME}/abilities/{slug}/index.html"
+        must(b_rel in outputs, f"missing entity build page {b_rel}")
+        must('class="loadout"' in outputs[b_rel], f"missing loadout card in {b_rel}")
+        must("next-steps-bar" in outputs[b_rel], f"missing next-steps-bar in {b_rel}")
+
+    # Dynamic mutation checks (+1 code & -1 code)
     mut_d = copy.deepcopy(data)
     mut_c = copy.deepcopy(codes_data)
     mut_c["codes"].append({
@@ -1740,18 +2416,30 @@ def self_test() -> None:
         "reward": "4 Lucky Spins",
         "reward_type": "lucky_spins",
         "amount": 4,
-        "added": "2026-12-29",
+        "added": "2026-12-30",
         "status": "active",
         "verification": "cross_checked",
         "notes": "Mutation test",
     })
-    out_m, _f_m, mm = render_all(mut_d, mut_c, email, dt.date(2026, 12, 29))
+    out_m, _f_m, mm = render_all(mut_d, mut_c, email, dt.date(2026, 12, 30))
     must(mm["active_codes_count"] == m0["active_codes_count"] + 1, "active_codes_count mutation mismatch")
     must(mm["total_lucky"] == m0["total_lucky"] + 4, "total_lucky mutation mismatch")
     must(mm["code_pity_total"] == m0["code_pity_total"] + 20, "code_pity_total mutation mismatch")
     must("TESTHOMERUN" in out_m[f"{GAME}/codes/index.html"], "new code missing on codes page")
 
-    print(f"SELF-TEST PASS ({GAME}): {len(outputs)} pages + FAQ/anchor + dynamic mutation assertions OK.")
+    # Zero-code state conflict check across all 13 pages
+    mut_zero = copy.deepcopy(codes_data)
+    for item in mut_zero["codes"]:
+        item["status"] = "expired"
+        item["expired_observed"] = "2026-12-30"
+    out_z, _f_z, mz = render_all(mut_d, mut_zero, email, dt.date(2026, 12, 30))
+    must(mz["active_codes_count"] == 0, "zero-code count mismatch")
+    for rel, html_s in out_z.items():
+        must("Get 0 Active Codes" not in html_s, f"zero-code CTA leak in {rel}")
+        must("Claim 0 Active Codes" not in html_s, f"zero-code action leak in {rel}")
+        must("72 Pity" not in html_s, f"stale 72 Pity leak in {rel}")
+
+    print(f"SELF-TEST PASS ({GAME}): {len(outputs)} pages + FAQ/anchor + preset/share + dynamic mutation assertions OK.")
 
 
 if __name__ == "__main__":

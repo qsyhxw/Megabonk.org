@@ -1,4 +1,4 @@
-"""Unit tests for Baseball Duels dual-clock codes, zero-leak replay & pity derivation (zero third-party deps)."""
+"""Unit tests for Baseball Duels dual-clock codes, zero-leak replay, entity builds & pity derivation (zero third-party deps)."""
 import copy
 import datetime as dt
 import sys
@@ -18,11 +18,11 @@ class TestBaseballDuelsCodes(unittest.TestCase):
         self.codes_data = mod.load_codes()
 
     def test_current_active_codes_and_rewards(self):
-        active, expired, stale = mod.partition_codes(self.codes_data, dt.date(2026, 12, 29))
+        active, expired, stale = mod.partition_codes(self.codes_data, dt.date(2026, 12, 30))
         self.assertEqual(len(active), 10)
         self.assertEqual(len(expired), 0)
         self.assertFalse(stale)
-        m = mod.compute_metrics(self.data, self.codes_data, dt.date(2026, 12, 29))
+        m = mod.compute_metrics(self.data, self.codes_data, dt.date(2026, 12, 30))
         self.assertEqual(m["total_lucky"], 12)
         self.assertEqual(m["total_tickets"], 3000)
         self.assertEqual(m["total_release_cases"], 5)
@@ -40,12 +40,22 @@ class TestBaseballDuelsCodes(unittest.TestCase):
         codes = outputs["baseball-duels/codes/index.html"]
         ab = outputs["baseball-duels/abilities-and-spins/index.html"]
         shop = outputs["baseball-duels/cases-and-shop/index.html"]
+        tier = outputs["baseball-duels/tier-list/index.html"]
         self.assertNotIn("Get 0 Active Codes", hub)
+        self.assertNotIn("10 Active Codes", hub)
+        self.assertNotIn("12 Lucky Spins", hub)
+        self.assertNotIn("3,000 Tickets", hub)
         self.assertIn("Check Codes &amp; Redeem Path", hub)
         self.assertIn("0 Basic + 0 Lucky", ab)
         self.assertIn("0 Pity (+0)", ab)
         self.assertNotIn("72 Pity", ab)
+        self.assertNotIn("72/250 Pity", tier)
         self.assertNotIn("3,000 code Tickets", codes)
+        self.assertNotIn("FIRSTSECRET", codes)
+        self.assertNotIn("XMAS2026", codes)
+        self.assertNotIn("REQUIEM", codes)
+        self.assertNotIn("SORRYFORDELAY", codes)
+        self.assertNotIn("2KCCU", codes)
         self.assertNotIn("nearly a third", codes)
         self.assertIn("With 0 active codes listed right now", codes)
         self.assertIn("0 Basic Spins (+0 Pity)", shop)
@@ -63,36 +73,61 @@ class TestBaseballDuelsCodes(unittest.TestCase):
         ab = outputs["baseball-duels/abilities-and-spins/index.html"]
         codes = outputs["baseball-duels/codes/index.html"]
         self.assertIn("37 / 250 Pity (14.8%)", codes)
+        self.assertNotIn("2KCCU", codes)
+        self.assertNotIn("SORRYFORDELAY", codes)
+        self.assertNotIn("like 27", codes)
         self.assertNotIn("nearly a third", codes)
         self.assertIn("12 Basic + 5 Lucky", ab)
         self.assertIn("37 Pity (+37)", ab)
         self.assertIn("213 Pity left", ab)
         self.assertNotIn("72 Pity", ab)
 
-    def test_review_by_boundary_jan05_hidden_jan06_visible(self):
-        out_ok, _f1, m1 = mod.render_all(self.data, self.codes_data, "contact@megabonk.org", dt.date(2027, 1, 5))
+    def test_review_by_boundary_jan06_hidden_jan07_visible(self):
+        out_ok, _f1, m1 = mod.render_all(self.data, self.codes_data, "contact@megabonk.org", dt.date(2027, 1, 6))
         self.assertFalse(m1["codes_stale"])
-        self.assertIn('data-review-by="2027-01-05" hidden>', out_ok["baseball-duels/codes/index.html"])
-        self.assertIn('data-review-by="2027-01-05" hidden>', out_ok["baseball-duels/index.html"])
+        self.assertIn('data-review-by="2027-01-06" hidden>', out_ok["baseball-duels/codes/index.html"])
+        self.assertIn('data-review-by="2027-01-06" hidden>', out_ok["baseball-duels/index.html"])
 
-        out_due, _f2, m2 = mod.render_all(self.data, self.codes_data, "contact@megabonk.org", dt.date(2027, 1, 6))
+        out_due, _f2, m2 = mod.render_all(self.data, self.codes_data, "contact@megabonk.org", dt.date(2027, 1, 7))
         self.assertTrue(m2["codes_stale"])
-        self.assertIn('data-review-by="2027-01-05">', out_due["baseball-duels/codes/index.html"])
-        self.assertIn('data-review-by="2027-01-05">', out_due["baseball-duels/index.html"])
+        self.assertIn('data-review-by="2027-01-06">', out_due["baseball-duels/codes/index.html"])
+        self.assertIn('data-review-by="2027-01-06">', out_due["baseball-duels/index.html"])
 
     def test_zero_active_codes_state(self):
         c = copy.deepcopy(self.codes_data)
         for item in c["codes"]:
             item["status"] = "expired"
-            item["expired_observed"] = "2026-12-29"
-        active, expired, _stale = mod.partition_codes(c, dt.date(2026, 12, 29))
+            item["expired_observed"] = "2026-12-30"
+        active, expired, _stale = mod.partition_codes(c, dt.date(2026, 12, 30))
         self.assertEqual(len(active), 0)
         self.assertEqual(len(expired), 10)
-        outputs, _faqs, m = mod.render_all(self.data, c, "contact@megabonk.org", dt.date(2026, 12, 29))
+        outputs, _faqs, m = mod.render_all(self.data, c, "contact@megabonk.org", dt.date(2026, 12, 30))
         self.assertEqual(m["active_codes_count"], 0)
         self.assertIn("0 active codes", outputs["baseball-duels/codes/index.html"])
         self.assertIn("No active codes listed", outputs["baseball-duels/index.html"])
+        self.assertNotIn("10 Active Codes", outputs["baseball-duels/index.html"])
+        self.assertNotIn("12 Lucky Spins", outputs["baseball-duels/index.html"])
+        self.assertNotIn("3,000 Tickets", outputs["baseball-duels/index.html"])
         self.assertNotIn("Get 0 Active Codes", outputs["baseball-duels/index.html"])
+        self.assertNotIn("Claim 0 Active Codes", outputs["baseball-duels/tier-list/index.html"])
+
+    def test_benchmark_pages_and_presets_rendered(self):
+        outputs, _faqs, _m = mod.render_all(self.data, self.codes_data, "contact@megabonk.org", dt.date(2026, 12, 30))
+        self.assertEqual(len(outputs), 13)
+        for rel in (
+            "baseball-duels/tier-list/index.html",
+            "baseball-duels/pitching-and-batting/index.html",
+            "baseball-duels/abilities/twin-mirage/index.html",
+            "baseball-duels/abilities/boomerang/index.html",
+            "baseball-duels/abilities/focus-and-small-ball/index.html",
+        ):
+            self.assertIn(rel, outputs)
+            self.assertIn("next-steps-bar", outputs[rel])
+        self.assertIn("pity-copy-link", outputs["baseball-duels/abilities-and-spins/index.html"])
+        self.assertIn("shop-copy-link", outputs["baseball-duels/cases-and-shop/index.html"])
+        self.assertIn("2KCCU payout note", outputs["baseball-duels/codes/index.html"])
+        self.assertIn("57 Pity", outputs["baseball-duels/codes/index.html"])
+        self.assertIn("2026-12-30 03:20:20 UTC", outputs["baseball-duels/index.html"])
 
     def test_rarity_odds_sum_exact_100(self):
         total = round(sum(float(r["basic_odds_pct"]) for r in self.data["rarity_odds"]), 2)

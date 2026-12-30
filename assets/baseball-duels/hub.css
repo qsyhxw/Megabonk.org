@@ -337,6 +337,59 @@
   color: var(--muted);
 }
 
+/* Meta Ability Builds Showcase on Hub (calamityroblox.org benchmark) */
+.bd-builds-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.bd-build-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--pale);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bd-build-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bd-build-card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.bd-build-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.bd-build-card-links {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.bd-build-card-links a {
+  text-decoration: none;
+  font-size: 0.84rem;
+  padding: 8px 12px;
+  min-height: 44px;
+}
+
 /* Gallery strip for official ballpark views */
 .bd-gallery-3 {
   display: grid;
@@ -356,7 +409,8 @@
 
 @media (max-width: 960px) {
   .bd-hero-inner,
-  .bd-preview-split {
+  .bd-preview-split,
+  .bd-builds-grid {
     grid-template-columns: 1fr;
   }
   .bd-entry-card,

@@ -1,12 +1,27 @@
 /* Baseball Duels local interactive tools — zero network calls, zero browser storage.
  * Provides:
- * 1. Safe one-click code copy with strict clipboard + execCommand fallback.
- * 2. Ability Spin & Pity Budget Calculator (250 Tickets/Basic Spin, 1 Lucky Spin = 5 Pity, 250/500/1000 pity bars).
- * 3. Tickets vs. Release Cases Value Planner.
+ * 1. Safe one-click code copy & share-link copy with strict clipboard + execCommand fallback ("Copy manually").
+ * 2. Ability Spin & Pity Budget Calculator with ?preset=/?tickets=/?lucky=/?pity=/?twox= URL params & Copy Share Link.
+ * 3. Tickets vs. Release Cases Shop Budget Planner with ?bpreset=/?tickets=/?gems=/?canes= URL params & Copy Share Link.
  * 4. Accessible table filters with URL query pre-selection (?cat=, ?cur=, ?role=, ?q=, ?item=), zero CSS-selector injection.
  */
 (function () {
   "use strict";
+
+  var PITY_PRESETS = {
+    "all-codes": { tickets: 3000, lucky: 12, pity: 0, twox: false },
+    "twin-mirage": { tickets: 3000, lucky: 0, pity: 0, twox: false },
+    "boomerang": { tickets: 2500, lucky: 2, pity: 0, twox: false },
+    "legendary-250": { tickets: 12500, lucky: 40, pity: 0, twox: true },
+    "godlike-500": { tickets: 25000, lucky: 80, pity: 0, twox: true }
+  };
+
+  var SHOP_PRESETS = {
+    "code-loot": { tickets: 3000, gems: 0, canes: 0 },
+    "slot-2": { tickets: 2500, gems: 24, canes: 100 },
+    "starter-pack": { tickets: 5000, gems: 524, canes: 300 },
+    "holiday-farm": { tickets: 1500, gems: 80, canes: 500 }
+  };
 
   function safeSelectOption(selectEl, targetVal) {
     if (!selectEl || targetVal == null || targetVal === "") return false;
@@ -20,14 +35,20 @@
     return false;
   }
 
-  function selectCodeText(btn) {
-    var row = btn.closest("tr");
-    if (!row) return;
-    var pill = row.querySelector(".code-pill");
-    if (!pill || !window.getSelection || !document.createRange) return;
+  function selectElementText(el) {
+    if (!el) return;
     try {
+      if (typeof el.focus === "function" && typeof el.select === "function" && (el.tagName === "INPUT" || el.tagName === "TEXTAREA")) {
+        el.focus();
+        el.select();
+        if (typeof el.setSelectionRange === "function") {
+          el.setSelectionRange(0, String(el.value || "").length);
+        }
+        return;
+      }
+      if (!window.getSelection || !document.createRange) return;
       var range = document.createRange();
-      range.selectNodeContents(pill);
+      range.selectNodeContents(el);
       var sel = window.getSelection();
       sel.removeAllRanges();
       sel.addRange(range);
@@ -43,16 +64,17 @@
     window.setTimeout(function () {
       btn.textContent = orig;
       btn.classList.remove("is-copied", "is-manual");
-    }, 2000);
+    }, 2200);
   }
 
-  function fallbackCopy(text) {
+  function fallbackCopy(text, restoreFocusEl) {
     var ta = document.createElement("textarea");
     ta.value = text;
     ta.setAttribute("readonly", "");
     ta.style.position = "fixed";
     ta.style.left = "-9999px";
     document.body.appendChild(ta);
+    ta.focus();
     ta.select();
     var ok = false;
     try {
@@ -61,51 +83,72 @@
       ok = false;
     }
     document.body.removeChild(ta);
+    if (restoreFocusEl && typeof restoreFocusEl.focus === "function") {
+      try {
+        restoreFocusEl.focus();
+      } catch (_f) {}
+    }
     return ok;
+  }
+
+  function copyTextSafely(text, btn, fallbackEl) {
+    function onOk() {
+      setBtnFeedback(btn, "Copied", "is-copied");
+    }
+    function onFail() {
+      if (fallbackEl) selectElementText(fallbackEl);
+      setBtnFeedback(btn, "Copy manually", "is-manual");
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        var p = navigator.clipboard.writeText(text);
+        if (p && typeof p.then === "function") {
+          p.then(onOk, function () {
+            if (fallbackCopy(text, btn)) onOk();
+            else onFail();
+          });
+          return;
+        }
+      } catch (_err) {
+        // Fall through to execCommand fallback
+      }
+    }
+    if (fallbackCopy(text, btn)) onOk();
+    else onFail();
   }
 
   function initCopyButtons() {
     var btns = document.querySelectorAll(".copy-btn[data-code]");
     for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("data-orig-label", btns[i].textContent.trim() || "Copy");
       btns[i].addEventListener("click", function () {
         var btn = this;
         var code = btn.getAttribute("data-code") || "";
         if (!code) return;
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-          try {
-            var p = navigator.clipboard.writeText(code);
-            if (p && typeof p.then === "function") {
-              p.then(
-                function () {
-                  setBtnFeedback(btn, "Copied", "is-copied");
-                },
-                function () {
-                  if (fallbackCopy(code)) {
-                    setBtnFeedback(btn, "Copied", "is-copied");
-                  } else {
-                    selectCodeText(btn);
-                    setBtnFeedback(btn, "Copy manually", "is-manual");
-                  }
-                }
-              );
-              return;
-            }
-          } catch (_err) {
-            // Fall through to execCommand fallback
-          }
-        }
-        if (fallbackCopy(code)) {
-          setBtnFeedback(btn, "Copied", "is-copied");
-        } else {
-          selectCodeText(btn);
-          setBtnFeedback(btn, "Copy manually", "is-manual");
-        }
+        var row = btn.closest("tr");
+        var pill = row ? row.querySelector(".code-pill") : null;
+        copyTextSafely(code, btn, pill);
       });
     }
   }
 
   function fmtInt(n) {
     return Math.max(0, Math.floor(Number(n) || 0)).toLocaleString("en-US");
+  }
+
+  function parseNonNegInt(raw, fallbackVal) {
+    if (raw === null || raw === undefined || String(raw).trim() === "") return fallbackVal;
+    if (!/^\d+$/.test(String(raw).trim())) return fallbackVal;
+    var n = parseInt(String(raw).trim(), 10);
+    return Number.isFinite(n) && n >= 0 ? Math.min(10000000, n) : fallbackVal;
+  }
+
+  function syncUrlWithoutStorage(queryStr, hashStr) {
+    if (!window.history || typeof window.history.replaceState !== "function") return;
+    try {
+      var nextUrl = window.location.pathname + (queryStr ? "?" + queryStr : "") + (hashStr || "");
+      window.history.replaceState(null, "", nextUrl);
+    } catch (_e) {}
   }
 
   function initPityCalculator() {
@@ -122,11 +165,68 @@
     var outGod = document.getElementById("out-god-rem");
     var outLim = document.getElementById("out-lim-rem");
     var outAdvice = document.getElementById("out-pity-advice");
+    var shareInput = document.getElementById("pity-share-url");
+    var shareBtn = document.getElementById("pity-copy-link");
+    var presetBtns = Array.prototype.slice.call(root.querySelectorAll(".pity-preset-btn[data-preset]"));
 
-    function update() {
-      var tickets = Math.max(0, parseInt(inpTickets.value, 10) || 0);
-      var lucky = Math.max(0, parseInt(inpLucky.value, 10) || 0);
-      var curPity = Math.max(0, parseInt(inpPity.value, 10) || 0);
+    var activePreset = "";
+
+    // Load default preset values from data attributes if present (keeps single source of truth with active codes)
+    var codeTicketsAttr = parseNonNegInt(root.getAttribute("data-code-tickets"), 3000);
+    var codeLuckyAttr = parseNonNegInt(root.getAttribute("data-code-lucky"), 12);
+    PITY_PRESETS["all-codes"] = { tickets: codeTicketsAttr, lucky: codeLuckyAttr, pity: 0, twox: false };
+
+    function applyUrlParams() {
+      var params = new URLSearchParams(window.location.search);
+      var pKey = (params.get("preset") || "").toLowerCase().trim();
+      if (pKey && Object.prototype.hasOwnProperty.call(PITY_PRESETS, pKey)) {
+        var cfg = PITY_PRESETS[pKey];
+        inpTickets.value = String(cfg.tickets);
+        inpLucky.value = String(cfg.lucky);
+        inpPity.value = String(cfg.pity);
+        if (chkLuck) chkLuck.checked = Boolean(cfg.twox);
+      }
+      if (params.has("tickets")) {
+        inpTickets.value = String(parseNonNegInt(params.get("tickets"), parseNonNegInt(inpTickets.value, 0)));
+      }
+      if (params.has("lucky")) {
+        inpLucky.value = String(parseNonNegInt(params.get("lucky"), parseNonNegInt(inpLucky.value, 0)));
+      }
+      if (params.has("pity")) {
+        inpPity.value = String(parseNonNegInt(params.get("pity"), parseNonNegInt(inpPity.value, 0)));
+      }
+      if (params.has("twox") && chkLuck) {
+        var tx = (params.get("twox") || "").toLowerCase();
+        chkLuck.checked = tx === "1" || tx === "true";
+      }
+    }
+
+    function syncPresets(tickets, lucky, curPity, twoX) {
+      activePreset = "";
+      for (var i = 0; i < presetBtns.length; i++) {
+        var btn = presetBtns[i];
+        var key = btn.getAttribute("data-preset") || "";
+        var cfg = Object.prototype.hasOwnProperty.call(PITY_PRESETS, key) ? PITY_PRESETS[key] : null;
+        var match = Boolean(cfg && cfg.tickets === tickets && cfg.lucky === lucky && cfg.pity === curPity && Boolean(cfg.twox) === twoX);
+        if (match) activePreset = key;
+        btn.classList.toggle("is-active", match);
+        btn.setAttribute("aria-pressed", match ? "true" : "false");
+      }
+    }
+
+    function buildShareQuery(tickets, lucky, curPity, twoX) {
+      var params = new URLSearchParams();
+      params.set("tickets", String(tickets));
+      params.set("lucky", String(lucky));
+      params.set("pity", String(curPity));
+      if (twoX) params.set("twox", "1");
+      return params.toString();
+    }
+
+    function update(pushUrl) {
+      var tickets = parseNonNegInt(inpTickets.value, 0);
+      var lucky = parseNonNegInt(inpLucky.value, 0);
+      var curPity = parseNonNegInt(inpPity.value, 0);
       var twoX = !!(chkLuck && chkLuck.checked);
 
       var basicSpins = Math.floor(tickets / 250);
@@ -162,14 +262,45 @@
         outAdvice.textContent =
           "Standard scenario: use Basic Spins (250 Tickets, +1 Pity) for an early Rare roll (Twin Mirage or Boomerang), and consider saving Lucky Spins (+5 Pity each) if a 2x Luck event is active on your server.";
       }
+
+      syncPresets(tickets, lucky, curPity, twoX);
+      var qStr = buildShareQuery(tickets, lucky, curPity, twoX);
+      var fullShare = window.location.origin + window.location.pathname + "?" + qStr + "#pity-calculator";
+      if (shareInput) shareInput.value = fullShare;
+      if (pushUrl) {
+        syncUrlWithoutStorage(qStr, "#pity-calculator");
+      }
+    }
+
+    for (var i = 0; i < presetBtns.length; i++) {
+      presetBtns[i].addEventListener("click", function () {
+        var key = this.getAttribute("data-preset") || "";
+        if (!Object.prototype.hasOwnProperty.call(PITY_PRESETS, key)) return;
+        var cfg = PITY_PRESETS[key];
+        inpTickets.value = String(cfg.tickets);
+        inpLucky.value = String(cfg.lucky);
+        inpPity.value = String(cfg.pity);
+        if (chkLuck) chkLuck.checked = Boolean(cfg.twox);
+        update(true);
+      });
+    }
+
+    if (shareBtn) {
+      shareBtn.setAttribute("data-orig-label", shareBtn.textContent.trim() || "Copy Share Link");
+      shareBtn.addEventListener("click", function () {
+        var shareUrl = shareInput ? shareInput.value : window.location.href;
+        copyTextSafely(shareUrl, shareBtn, shareInput);
+      });
     }
 
     [inpTickets, inpLucky, inpPity, chkLuck].forEach(function (el) {
       if (!el) return;
-      el.addEventListener("input", update);
-      el.addEventListener("change", update);
+      el.addEventListener("input", function () { update(true); });
+      el.addEventListener("change", function () { update(true); });
     });
-    update();
+
+    applyUrlParams();
+    update(false);
   }
 
   function initShopBudgetPlanner() {
@@ -183,11 +314,59 @@
     var outCases = document.getElementById("shop-out-cases");
     var outGemsPlan = document.getElementById("shop-out-gems");
     var outCanesPlan = document.getElementById("shop-out-canes");
+    var shareInput = document.getElementById("shop-share-url");
+    var shareBtn = document.getElementById("shop-copy-link");
+    var presetBtns = Array.prototype.slice.call(root.querySelectorAll(".shop-preset-btn[data-bpreset]"));
 
-    function update() {
-      var tickets = Math.max(0, parseInt(inpTickets.value, 10) || 0);
-      var gems = Math.max(0, parseInt(inpGems.value, 10) || 0);
-      var canes = Math.max(0, parseInt(inpCanes.value, 10) || 0);
+    var activePreset = "";
+    var codeTicketsAttr = parseNonNegInt(root.getAttribute("data-code-tickets"), 3000);
+    SHOP_PRESETS["code-loot"] = { tickets: codeTicketsAttr, gems: 0, canes: 0 };
+
+    function applyUrlParams() {
+      var params = new URLSearchParams(window.location.search);
+      var bKey = (params.get("bpreset") || "").toLowerCase().trim();
+      if (bKey && Object.prototype.hasOwnProperty.call(SHOP_PRESETS, bKey)) {
+        var cfg = SHOP_PRESETS[bKey];
+        inpTickets.value = String(cfg.tickets);
+        inpGems.value = String(cfg.gems);
+        inpCanes.value = String(cfg.canes);
+      }
+      if (params.has("tickets")) {
+        inpTickets.value = String(parseNonNegInt(params.get("tickets"), parseNonNegInt(inpTickets.value, 0)));
+      }
+      if (params.has("gems")) {
+        inpGems.value = String(parseNonNegInt(params.get("gems"), parseNonNegInt(inpGems.value, 0)));
+      }
+      if (params.has("canes")) {
+        inpCanes.value = String(parseNonNegInt(params.get("canes"), parseNonNegInt(inpCanes.value, 0)));
+      }
+    }
+
+    function syncPresets(tickets, gems, canes) {
+      activePreset = "";
+      for (var i = 0; i < presetBtns.length; i++) {
+        var btn = presetBtns[i];
+        var key = btn.getAttribute("data-bpreset") || "";
+        var cfg = Object.prototype.hasOwnProperty.call(SHOP_PRESETS, key) ? SHOP_PRESETS[key] : null;
+        var match = Boolean(cfg && cfg.tickets === tickets && cfg.gems === gems && cfg.canes === canes);
+        if (match) activePreset = key;
+        btn.classList.toggle("is-active", match);
+        btn.setAttribute("aria-pressed", match ? "true" : "false");
+      }
+    }
+
+    function buildShareQuery(tickets, gems, canes) {
+      var params = new URLSearchParams();
+      params.set("tickets", String(tickets));
+      params.set("gems", String(gems));
+      params.set("canes", String(canes));
+      return params.toString();
+    }
+
+    function update(pushUrl) {
+      var tickets = parseNonNegInt(inpTickets.value, 0);
+      var gems = parseNonNegInt(inpGems.value, 0);
+      var canes = parseNonNegInt(inpCanes.value, 0);
 
       var basicCount = Math.floor(tickets / 250);
       var releaseCount = Math.floor(tickets / 500);
@@ -223,14 +402,44 @@
         xmasCount > 0
           ? fmtInt(xmasCount) + " Christmas Cases (100 Candy Canes each; " + fmtInt(canes % 100) + " Candy Canes left)"
           : "Need " + fmtInt(100 - canes) + " more Candy Canes for 1 Christmas Case.";
+
+      syncPresets(tickets, gems, canes);
+      var qStr = buildShareQuery(tickets, gems, canes);
+      var fullShare = window.location.origin + window.location.pathname + "?" + qStr + "#budget-planner";
+      if (shareInput) shareInput.value = fullShare;
+      if (pushUrl) {
+        syncUrlWithoutStorage(qStr, "#budget-planner");
+      }
+    }
+
+    for (var i = 0; i < presetBtns.length; i++) {
+      presetBtns[i].addEventListener("click", function () {
+        var key = this.getAttribute("data-bpreset") || "";
+        if (!Object.prototype.hasOwnProperty.call(SHOP_PRESETS, key)) return;
+        var cfg = SHOP_PRESETS[key];
+        inpTickets.value = String(cfg.tickets);
+        inpGems.value = String(cfg.gems);
+        inpCanes.value = String(cfg.canes);
+        update(true);
+      });
+    }
+
+    if (shareBtn) {
+      shareBtn.setAttribute("data-orig-label", shareBtn.textContent.trim() || "Copy Share Link");
+      shareBtn.addEventListener("click", function () {
+        var shareUrl = shareInput ? shareInput.value : window.location.href;
+        copyTextSafely(shareUrl, shareBtn, shareInput);
+      });
     }
 
     [inpTickets, inpGems, inpCanes].forEach(function (el) {
       if (!el) return;
-      el.addEventListener("input", update);
-      el.addEventListener("change", update);
+      el.addEventListener("input", function () { update(true); });
+      el.addEventListener("change", function () { update(true); });
     });
-    update();
+
+    applyUrlParams();
+    update(false);
   }
 
   function initFilterTable(cfg) {
@@ -377,6 +586,7 @@
         if (sel1) sel1.selectedIndex = 0;
         if (sel2) sel2.selectedIndex = 0;
         applyFilter();
+        target.classList.add("is-highlighted");
         target.scrollIntoView();
       }
     }
