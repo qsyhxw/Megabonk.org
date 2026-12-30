@@ -1,14 +1,14 @@
 /* Midgard Survivors hub layout (home only, 02 §2.1). Mobile first: copy → image → task cards → download window. */
 .mg-hub main.wrap { padding-bottom: 28px; }
-.mg-hub .mg-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 20px 40px; align-items: center; padding: 34px 0 20px; }
+.mg-hub .mg-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 16px 34px; align-items: center; padding: 20px 0 14px; }
 .mg-hub .mg-copy { min-width: 0; }
-.mg-hub .mg-hero h1 { margin: .22em 0 .38em; font-size: clamp(2.3rem, 5.2vw, 3.8rem); line-height: 1.04; background: linear-gradient(#fff 30%, #a8c4ff); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 0; filter: drop-shadow(0 3px 0 #0a1a55) drop-shadow(0 0 18px #3c68d855); }
-.mg-hub .mg-deck { margin: 0 0 14px; max-width: 46ch; font-size: 1.12rem; line-height: 1.6; color: #e3ecff; }
-.mg-hub .mg-status { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
-.mg-hub .mg-status li { padding: 3px 12px; border: 1px solid var(--mg-edge); border-radius: 999px; background: #0e1a42; color: #cfe0ff; font: 700 12.5px/1.7 var(--body); }
+.mg-hub .mg-hero h1 { margin: .15em 0 .28em; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.06; color: #f2f6ff; text-shadow: 0 3px 0 #0a1a55, 0 0 18px #3c68d855; }
+.mg-hub .mg-deck { margin: 0 0 12px; max-width: 52ch; font-size: 1.02rem; line-height: 1.52; color: #e3ecff; }
+.mg-hub .mg-status { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+.mg-hub .mg-status li { padding: 2px 11px; border: 1px solid var(--mg-edge); border-radius: 999px; background: #0e1a42; color: #cfe0ff; font: 700 12px/1.6 var(--body); }
 .mg-hub .mg-status li:first-child { border-color: #7a6a2c; color: var(--mg-gold); }
 .mg-hub .mg-status li.status-closed { border-color: #c84b63; background: #2c1222; color: #ffd4dc; }
-.mg-hub .mg-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; }
+.mg-hub .mg-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
 .mg-hub .mg-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 12px; font: 800 16px/1 var(--display); text-decoration: none; }
 .mg-hub .mg-btn.primary { color: #261800; background: linear-gradient(#ffdf86, var(--mg-gold) 55%, var(--mg-gold-deep)); box-shadow: 0 3px 0 #8a5a10, 0 8px 20px #f4c45133; }
 .mg-hub .mg-btn.primary:hover { color: #000; filter: brightness(1.06); }
@@ -74,16 +74,16 @@
   .mg-hub .mg-groups { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  .mg-hub .mg-hero { padding: 16px 0 12px; gap: 12px; }
-  .mg-hub .mg-hero h1 { font-size: 2.15rem; }
-  .mg-hub .mg-deck { font-size: .98rem; line-height: 1.5; margin-bottom: 10px; }
+  .mg-hub .mg-hero { padding: 12px 0 8px; gap: 10px; }
+  .mg-hub .mg-hero h1 { font-size: 1.75rem; margin: .15em 0 .25em; }
+  .mg-hub .mg-deck { font-size: .92rem; line-height: 1.45; margin-bottom: 8px; }
   .mg-hub .mg-byline { display: none; }
-  .mg-hub .mg-kicker { font-size: 10.5px; letter-spacing: .1em; }
-  .mg-hub .mg-status { gap: 6px; margin-bottom: 12px; }
-  .mg-hub .mg-status li { font-size: 11.5px; padding: 1px 10px; }
-  .mg-hub .mg-btn { flex: 1 1 100%; min-height: 46px; }
-  .mg-hub .mg-actions { gap: 8px; }
-  .mg-hub .mg-media figure.game-image img { max-height: 110px; }
+  .mg-hub .mg-kicker { font-size: 10px; letter-spacing: .09em; }
+  .mg-hub .mg-status { gap: 5px; margin-bottom: 10px; }
+  .mg-hub .mg-status li { font-size: 11px; padding: 1px 9px; }
+  .mg-hub .mg-btn { flex: 1 1 45%; min-height: 40px; padding: 0 12px; font-size: 14px; }
+  .mg-hub .mg-actions { gap: 6px; }
+  .mg-hub .mg-media figure.game-image img { max-height: 115px; }
   .mg-hub .mg-cards { gap: 10px; }
   .mg-hub .mg-card { grid-template-columns: 1fr; grid-template-areas: "ico" "title" "text"; gap: 6px; padding: 12px 12px 14px; }
   .mg-hub .mg-card.wide { grid-column: span 2; grid-template-columns: 44px minmax(0, 1fr); grid-template-areas: "ico title" "ico text"; gap: 2px 12px; }

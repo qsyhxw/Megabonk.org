@@ -3,7 +3,7 @@
   "site": "megabonk.org",
   "reviewed": true,
   "baseline_revision": "59ea81c1bdb55d7abefd63276f74e1d1f2fa6fe8",
-  "review_date": "2026-12-30",
+  "review_date": "2026-12-31",
   "integrations": [
     {
       "id": "existing-inline-0",
@@ -1753,7 +1753,11 @@
         "dead-island-2/dlc-order-haus-sola/index.html",
         "ball-x-pit/bosses/index.html",
         "ball-x-pit/cohabitants-build/index.html",
-        "ball-x-pit/sisyphus-empty-nester-build/index.html"
+        "ball-x-pit/sisyphus-empty-nester-build/index.html",
+        "midgard-survivors/build-planner/index.html",
+        "midgard-survivors/high-wizard-build/index.html",
+        "midgard-survivors/super-novice-build/index.html",
+        "midgard-survivors/mvp-bosses/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -2751,7 +2755,11 @@
         "dead-island-2/dlc-order-haus-sola/index.html",
         "ball-x-pit/bosses/index.html",
         "ball-x-pit/cohabitants-build/index.html",
-        "ball-x-pit/sisyphus-empty-nester-build/index.html"
+        "ball-x-pit/sisyphus-empty-nester-build/index.html",
+        "midgard-survivors/build-planner/index.html",
+        "midgard-survivors/high-wizard-build/index.html",
+        "midgard-survivors/super-novice-build/index.html",
+        "midgard-survivors/mvp-bosses/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -3751,7 +3759,11 @@
         "dead-island-2/dlc-order-haus-sola/index.html",
         "ball-x-pit/bosses/index.html",
         "ball-x-pit/cohabitants-build/index.html",
-        "ball-x-pit/sisyphus-empty-nester-build/index.html"
+        "ball-x-pit/sisyphus-empty-nester-build/index.html",
+        "midgard-survivors/build-planner/index.html",
+        "midgard-survivors/high-wizard-build/index.html",
+        "midgard-survivors/super-novice-build/index.html",
+        "midgard-survivors/mvp-bosses/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -12568,9 +12580,35 @@
           "count": 1
         }
       ]
+    },
+    {
+      "id": "midgard-survivors-tools",
+      "kind": "functional",
+      "enabled": true,
+      "authorization": "2026-12-31 MGS-BUQUAN local zero-storage URL-shareable Build Planner (?preset=/?class=/?set=/?pacts=) and filter tables (?class=/?set=/?map=/?boss=/?mechanic=); zero network or browser storage.",
+      "include": [
+        "midgard-survivors/build-planner/index.html",
+        "midgard-survivors/builds/index.html",
+        "midgard-survivors/equipment/index.html",
+        "midgard-survivors/mvp-bosses/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "tag": "script",
+          "attrs": {
+            "src": "/assets/midgard-survivors/tools.js?v=73f3f6d3"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "location": "head",
+          "count": 1
+        }
+      ]
     }
   ],
-  "change_reference": "2026-12-30 Pokémon GO (/buquan): add 3 entity builds, /team-builder/, /gbl-schedule-and-move-changes/ to NitroPay & local tools.js.",
+  "change_reference": "2026-12-31 midgard-survivors buquan benchmark upgrade",
   "protected_containers": {
     "pokebonk/play/index.html": [
       {

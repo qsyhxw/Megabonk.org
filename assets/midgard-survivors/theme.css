@@ -71,14 +71,14 @@ body.midgard-theme {
 .midgard-theme .answer p { margin: .2rem 0; }
 .midgard-theme .closure-banner { margin: .85rem 0 .4rem; padding: 12px 16px; border: 1px solid #8a2c44; border-left: 4px solid var(--mg-red); border-radius: 0 10px 10px 0; background: #2b1120; color: #ffd9e0; font-size: 0.96rem; line-height: 1.6; max-width: 78ch; }
 .midgard-theme .closure-banner strong { color: #fff; }
-.midgard-theme .closure-banner a { color: #fff; text-decoration: underline; }
+.midgard-theme .closure-banner a { color: #fff; text-decoration: none; border-bottom: 1px solid #ffa8b8; }
 .midgard-theme .prose .closure-banner, .mg-hub .mg-win .closure-banner { max-width: none; margin: 10px 0 16px; background: #fdf1f3; border-color: #e4b4be; border-left-color: var(--mg-red); color: #5e1624; }
 .midgard-theme .prose .closure-banner strong, .mg-hub .mg-win .closure-banner strong { color: #470e19; }
-.midgard-theme .prose .closure-banner a, .mg-hub .mg-win .closure-banner a { color: #8c1d35; }
+.midgard-theme .prose .closure-banner a, .mg-hub .mg-win .closure-banner a { color: #8c1d35; border-bottom-color: #8c1d35; }
 .midgard-theme .byline { font-size: 12.5px; color: var(--mg-dim); margin: .5rem 0 0; }
 .midgard-theme .article-layout { max-width: 1040px; margin: 0 auto; padding-bottom: 8px; gap: 16px; }
 .midgard-theme .article-layout > .toc { background: var(--mg-deep); border: 1px solid var(--mg-edge); border-radius: 10px; padding: 10px 12px; }
-.midgard-theme .toc a { background: #0d1633; border: 1px solid var(--mg-edge); border-radius: 6px; color: #cfe0ff; font-size: 13px; }
+.midgard-theme .toc a { background: #0d1633; border: 1px solid var(--mg-edge); border-radius: 6px; color: #cfe0ff; font-size: 13px; text-decoration: none; }
 .midgard-theme .toc a:hover { border-color: var(--mg-gold); color: #fff; }
 
 /* Reading window: the classic blue RO frame holds the article prose */
@@ -106,6 +106,95 @@ body.midgard-theme {
 .midgard-theme.guide-layout figure.game-image { max-width: 860px; margin: 22px auto; padding: 6px; border-radius: 8px; background: #fff; border: 1px solid #93a9cb; box-shadow: 0 3px 0 #c5d2e6; }
 .midgard-theme.guide-layout figure.game-image img { border-radius: 4px; }
 .midgard-theme.guide-layout figure.game-image figcaption { color: #52617f; }
+
+/* Related guides (generated) */
+.midgard-theme [hidden] { display: none !important; }
+.midgard-theme .mg-next-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.midgard-theme .mg-next-bar a { display: inline-flex; align-items: center; min-height: 38px; padding: 6px 13px; border-radius: 8px; border: 1px solid var(--mg-edge); background: #142254; color: #e8f0ff; font: 700 13.5px/1.3 var(--body); text-decoration: none; }
+.midgard-theme .mg-next-bar a:hover { border-color: var(--mg-gold); background: #1d3173; color: #fff; }
+.midgard-theme .mg-next-bar a.mg-next-primary { background: linear-gradient(#ffdf86, var(--mg-gold) 55%, var(--mg-gold-deep)); border-color: #a7741a; color: #1f1400; font-weight: 800; }
+.midgard-theme .mg-next-bar a.mg-next-primary:hover { filter: brightness(1.06); color: #000; }
+
+/* Single-entity loadout card (F2/F4 above-the-fold answer) */
+.midgard-theme .mg-loadout { margin: 12px 0 18px; padding: 16px 18px; border: 1px solid #93a9cb; border-left: 4px solid #2c528f; border-radius: 10px; background: #fff; color: var(--mg-win-ink); }
+.midgard-theme .mg-loadout-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.midgard-theme .mg-loadout-sprite { width: 52px; height: auto; max-height: 92px; object-fit: contain; image-rendering: pixelated; flex-shrink: 0; background: #eef4fc; border: 1px solid #c5d5ec; border-radius: 8px; padding: 4px; }
+.midgard-theme .mg-loadout-head h3 { margin: 0 0 3px; font-size: 1.15rem; color: #142a54; }
+.midgard-theme .mg-loadout-head p { margin: 0; font-size: 13.5px; color: #415270; }
+.midgard-theme .mg-loadout-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.midgard-theme .mg-slot { padding: 10px 12px; border: 1px solid #c9d7ec; border-radius: 8px; background: #f5f9ff; }
+.midgard-theme .mg-slot span { display: block; font: 800 11px/1.3 var(--body); letter-spacing: .07em; text-transform: uppercase; color: #465d85; margin-bottom: 3px; }
+.midgard-theme .mg-slot strong { display: block; font-size: 14px; line-height: 1.35; color: #13284f; }
+.midgard-theme .mg-loadout-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.midgard-theme .mg-loadout-cta a { display: inline-flex; align-items: center; min-height: 40px; padding: 7px 14px; border-radius: 8px; font: 700 14px/1.3 var(--body); text-decoration: none; border: 1px solid #2b4e8c; background: #eef4fc; color: #16366b; }
+.midgard-theme .mg-loadout-cta a:hover { background: #dde8fa; color: #0c2247; }
+.midgard-theme .mg-loadout-cta a.mg-cta-gold { background: linear-gradient(#ffdf86, var(--mg-gold) 55%, var(--mg-gold-deep)); border-color: #9e6b14; color: #1f1400; font-weight: 800; }
+.midgard-theme .mg-loadout-cta a.mg-cta-gold:hover { filter: brightness(1.05); color: #000; }
+
+/* Real gameplay media grid */
+.midgard-theme .mg-media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 20px; align-items: start; }
+.midgard-theme .mg-media-grid figure.game-image { margin: 0; max-width: none; }
+.midgard-theme .mg-media-grid figcaption { font-size: 13px; line-height: 1.45; padding: 6px 4px 2px; color: #3d4d6b; }
+.midgard-theme .mg-gal-card { min-width: 0; }
+.midgard-theme .mg-gal-cap { margin: 6px 2px 0; font: 700 13.5px/1.4 var(--body); }
+
+/* Filter bar & sprite table cells */
+.midgard-theme .mg-filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 10px; padding: 12px 14px; border: 1px solid #4c6a99; border-radius: 8px; background: #e8f0fb; }
+.midgard-theme .mg-filter-bar input, .midgard-theme .mg-filter-bar select { max-width: 100%; min-width: 0; min-height: 38px; padding: 6px 10px; border: 1px solid #435f8c; border-radius: 6px; background: #fff; color: #152544; font: 600 14px var(--body); }
+.midgard-theme .mg-filter-bar input { flex: 1 1 200px; }
+.midgard-theme .mg-filter-bar button { min-height: 38px; padding: 6px 14px; border-radius: 6px; border: 1px solid #30558f; background: #1c3a6e; color: #fff; font: 700 13.5px var(--body); cursor: pointer; }
+.midgard-theme .mg-filter-bar button:hover { background: #132a54; }
+.midgard-theme .mg-filter-count { font: 700 13px var(--body); color: #2b426b; margin-left: auto; }
+.midgard-theme .mg-filter-banner { margin: 0 0 10px; padding: 8px 12px; border-radius: 6px; border: 1px solid #8a6d20; background: #fff8df; color: #473200; font: 700 13.5px/1.4 var(--body); }
+.midgard-theme tr.mg-row-focus td { background: #fff8df; }
+.midgard-theme .mg-entity-cell { display: flex; align-items: center; gap: 10px; }
+.midgard-theme .mg-sprite { width: 42px; height: auto; max-height: 64px; object-fit: contain; image-rendering: pixelated; flex-shrink: 0; background: #edf3fc; border: 1px solid #c6d5ec; border-radius: 6px; padding: 2px; }
+.midgard-theme .mg-boss-sprite { width: 58px; height: auto; max-height: 68px; object-fit: contain; image-rendering: pixelated; flex-shrink: 0; background: #131f44; border: 1px solid #415c96; border-radius: 6px; padding: 3px; }
+.midgard-theme .mg-row-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.midgard-theme .mg-row-links a { display: inline-block; padding: 3px 8px; border-radius: 5px; border: 1px solid #8ba4cc; background: #eef4fc; color: #163a74; font: 700 12.5px/1.3 var(--body); text-decoration: none; }
+.midgard-theme .mg-row-links a:hover { background: #d8e7fb; color: #0c2247; }
+
+/* Interactive Build Planner (sticky right output prevents GRID_IMBALANCE / STRETCHED_BOX) */
+.midgard-theme .mg-planner-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 18px; align-items: start; margin: 14px 0 20px; max-width: 100%; }
+.midgard-theme .mg-planner-controls, .midgard-theme .mg-planner-out { border: 1px solid #4c6a99; border-radius: 10px; background: #fff; padding: 16px 18px; min-width: 0; max-width: 100%; }
+.midgard-theme .mg-planner-out { position: sticky; top: 1rem; }
+.midgard-theme .mg-field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; margin-bottom: 14px; min-width: 0; }
+.midgard-theme .mg-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.midgard-theme .mg-field.full { grid-column: 1 / -1; }
+.midgard-theme .mg-field label { font: 800 12px/1.3 var(--body); letter-spacing: .04em; text-transform: uppercase; color: #2b4470; }
+.midgard-theme .mg-field select, .midgard-theme .mg-field input { width: 100%; min-width: 0; max-width: 100%; min-height: 38px; padding: 6px 10px; border: 1px solid #435f8c; border-radius: 6px; background: #f8fbff; color: #142544; font: 600 14px var(--body); }
+.midgard-theme .mg-pacts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; max-height: 280px; overflow-y: auto; padding: 10px; border: 1px solid #4c6a99; border-radius: 8px; background: #f7faff; margin-bottom: 14px; min-width: 0; max-width: 100%; }
+.midgard-theme .mg-pact-opt { display: flex; align-items: flex-start; gap: 7px; font-size: 13px; line-height: 1.35; color: #1d3154; cursor: pointer; }
+.midgard-theme .mg-pact-opt input { margin-top: 3px; flex-shrink: 0; }
+.midgard-theme .mg-out-head { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #d5e0f0; margin-bottom: 12px; }
+.midgard-theme .mg-out-head h3 { margin: 0 0 2px; font-size: 1.1rem; color: #142a54; }
+.midgard-theme .mg-out-head p { margin: 0; font-size: 13px; color: #4a5e80; }
+.midgard-theme .mg-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.midgard-theme .mg-kpi { padding: 9px 10px; border: 1px solid #c8d7ec; border-radius: 8px; background: #f3f8ff; }
+.midgard-theme .mg-kpi span { display: block; font: 800 11px/1.3 var(--body); text-transform: uppercase; letter-spacing: .05em; color: #496088; }
+.midgard-theme .mg-kpi strong { display: block; font: 800 15.5px/1.3 var(--display); color: #152f61; }
+.midgard-theme .mg-kv { display: grid; gap: 6px; margin-bottom: 12px; font-size: 13.5px; }
+.midgard-theme .mg-kv-row { display: grid; grid-template-columns: minmax(0, 130px) minmax(0, 1fr); gap: 8px; padding: 5px 0; border-bottom: 1px solid #e4ecf8; }
+.midgard-theme .mg-kv-row span { color: #4a5e80; font-weight: 700; }
+.midgard-theme .mg-kv-row strong { color: #142a54; font-weight: 700; }
+.midgard-theme .mg-alerts { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 6px; }
+.midgard-theme .mg-alerts li { padding: 8px 10px; border-radius: 6px; font: 700 13px/1.4 var(--body); }
+.midgard-theme .mg-alert-ok { background: #e8f7ee; border: 1px solid #7fc39c; color: #144d2d; }
+.midgard-theme .mg-alert-warn { background: #fff7df; border: 1px solid #d4a63a; color: #543b00; }
+.midgard-theme .mg-alert-err { background: #fdecef; border: 1px solid #d95d74; color: #6e1022; }
+.midgard-theme .mg-planner-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.midgard-theme .mg-planner-btns button { min-height: 40px; padding: 7px 14px; border-radius: 8px; font: 800 14px var(--body); cursor: pointer; }
+.midgard-theme .mg-btn-share { background: linear-gradient(#ffdf86, var(--mg-gold) 55%, var(--mg-gold-deep)); border: 1px solid #9c6a12; color: #1f1400; }
+.midgard-theme .mg-btn-reset { background: #eef4fc; border: 1px solid #86a0c9; color: #173466; }
+.midgard-theme .mg-share-status { margin: 0 0 10px; font: 700 12.5px/1.4 var(--body); color: #2b4a7c; min-height: 18px; }
+.midgard-theme .mg-out-links { display: grid; gap: 6px; }
+.midgard-theme .mg-deep-link { display: block; padding: 8px 11px; border: 1px solid #8fa9d1; border-radius: 7px; background: #eef4fc; color: #153973; font: 700 13.5px/1.3 var(--body); text-decoration: none; }
+.midgard-theme .mg-deep-link:hover { background: #d9e7fa; color: #0c2247; }
+
+/* FAQ accordion inside article prose */
+.midgard-theme .prose details { margin: 10px 0; border: 1px solid #b5c7e2; border-radius: 8px; background: #fff; }
+.midgard-theme .prose details summary { cursor: pointer; padding: 12px 16px; font: 800 15.5px/1.4 var(--display); color: #173161; }
+.midgard-theme .prose details p { margin: 0; padding: 0 16px 12px; color: #213457; }
 
 /* Related guides (generated) */
 .midgard-theme .related-tasks { margin: 26px 0 0; padding-top: 6px; border-top: 1px solid var(--mg-win-line); }
@@ -142,18 +231,37 @@ body.midgard-theme {
 @media (max-width: 900px) {
   .midgard-theme .desktop-nav { display: none; }
   .midgard-theme .mobile-nav { display: block; }
+  .midgard-theme .mg-planner-grid { grid-template-columns: minmax(0, 1fr); }
+  .midgard-theme .mg-planner-out { position: static; }
+  .midgard-theme .mg-loadout-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .midgard-theme .mg-media-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
-  .midgard-theme { font-size: 16px; }
-  .midgard-theme .wrap { width: calc(100% - 32px); }
-  .midgard-theme .top > .wrap { min-height: 60px; }
-  .midgard-theme .brand { font-size: 17px; gap: 9px; }
-  .midgard-theme .brand img { width: 32px; height: 32px; }
+  .midgard-theme { font-size: 15.5px; }
+  .midgard-theme .wrap { width: calc(100% - 28px); }
+  .midgard-theme .top > .wrap { min-height: 52px; }
+  .midgard-theme .brand { font-size: 16.5px; gap: 8px; }
+  .midgard-theme .brand img { width: 30px; height: 30px; }
   .midgard-theme .brand small { display: none; }
-  .midgard-theme .crumbs { padding-top: 12px; }
-  .midgard-theme .article-head h1 { font-size: 1.85rem; }
-  .midgard-theme .answer { font-size: 1rem; padding: 12px 14px; }
-  .midgard-theme .prose { padding: 4px 16px 18px; }
+  .midgard-theme .crumbs { padding: 8px 0 0; font-size: 11.5px; }
+  .midgard-theme .article-head { padding: 4px 0 6px; }
+  .midgard-theme .article-head > p:first-of-type { font-size: 10.5px; line-height: 1.3; }
+  .midgard-theme .article-head h1 { font-size: 1.42rem; margin: .12em 0 .22em; line-height: 1.15; }
+  .midgard-theme .answer { font-size: .9rem; line-height: 1.42; padding: 8px 11px; margin: .35rem 0 .3rem; }
+  .midgard-theme .closure-banner { font-size: .8rem; line-height: 1.35; padding: 6px 10px; margin: .3rem 0 .25rem; }
+  .midgard-theme .byline { font-size: 11.5px; margin: .25rem 0 0; }
+  .midgard-theme .article-layout { gap: 8px; }
+  .midgard-theme .article-layout > .toc { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 6px 8px; }
+  .midgard-theme .toc a { white-space: nowrap; flex-shrink: 0; font-size: 12px; padding: 5px 9px; }
+  .midgard-theme .mg-next-bar { gap: 5px; margin: 6px 0 4px; }
+  .midgard-theme .mg-next-bar a { min-height: 32px; padding: 4px 9px; font-size: 12px; }
+  .midgard-theme .mg-planner-controls, .midgard-theme .mg-planner-out { padding: 12px; }
+  .midgard-theme .mg-field-grid, .midgard-theme .mg-pacts-grid, .midgard-theme .mg-loadout-slots { grid-template-columns: minmax(0, 1fr); }
+  .midgard-theme .mg-kv-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .midgard-theme .mg-filter-bar select, .midgard-theme .mg-filter-bar input { width: 100%; }
+  .midgard-theme .mg-filter-count { margin-left: 0; width: 100%; }
+  .midgard-theme .prose { padding: 4px 14px 16px; min-width: 0; }
+  .midgard-theme .prose h2 { margin: 14px -14px 10px; padding: 8px 14px; font-size: 1.1rem; }
   .midgard-theme .prose h2 { margin-inline: -16px; padding-inline: 16px; font-size: 1.15rem; }
   .midgard-theme .legal { padding: 4px 16px 16px; }
   .midgard-theme .footer-grid { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
