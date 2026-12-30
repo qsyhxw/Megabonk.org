@@ -1,4 +1,4 @@
-/* Spires of Azeroth 51-Point Talent Calculator & URL Build Sharer (zero-storage, zero deps). */
+/* Spires of Azeroth 51-Point Talent Calculator & URL Build Sharer (zero-storage, zero deps, official TBC race-class matrix). */
 (function () {
   "use strict";
 
@@ -17,10 +17,13 @@
   DATA.classes.forEach(function (c) { CLASSES[c.id] = c; });
   var RACIALS = {};
   DATA.racials.forEach(function (r) { RACIALS[r.race] = r; });
+  var BOSSES = {};
+  (DATA.bosses || []).forEach(function (b) { BOSSES[b.id] = b; });
 
   var state = {
     classId: DATA.classes[0].id,
     raceId: DATA.racials[0].race,
+    bossId: (DATA.bosses && DATA.bosses[0] ? DATA.bosses[0].id : "ragnaros"),
     points: [[], [], []],
     midRun: 0,
     presetNote: ""
@@ -29,6 +32,7 @@
   var classTabsEl = document.getElementById("pl-class-tabs");
   var raceSelectEl = document.getElementById("pl-race");
   var racePreviewEl = document.getElementById("pl-race-preview");
+  var bossSelectEl = document.getElementById("pl-boss");
   var treesEl = document.getElementById("pl-trees");
   var spentEl = document.getElementById("pl-spent");
   var leftEl = document.getElementById("pl-left");
@@ -44,6 +48,26 @@
   var btnReset = document.getElementById("pl-reset");
   var btnShare = document.getElementById("pl-share");
   var btnCopyText = document.getElementById("pl-copy-text");
+
+  function allowedRacesFor(cid) {
+    var cls = CLASSES[cid];
+    if (cls && Array.isArray(cls.allowedRaces) && cls.allowedRaces.length) {
+      return cls.allowedRaces;
+    }
+    return DATA.racials.map(function (r) { return r.race; });
+  }
+
+  function isRaceAllowed(cid, rid) {
+    return allowedRacesFor(cid).indexOf(rid) !== -1;
+  }
+
+  function defaultRaceFor(cid) {
+    var preset = DATA.presets[cid];
+    if (preset && preset.race && isRaceAllowed(cid, preset.race)) {
+      return preset.race;
+    }
+    return allowedRacesFor(cid)[0];
+  }
 
   function zeroPoints(cls) {
     return cls.trees.map(function (tr) {
@@ -109,6 +133,7 @@
     params.set("r", state.raceId);
     params.set("t", tStr);
     if (state.midRun > 0) params.set("m", String(state.midRun));
+    if (state.bossId && state.bossId !== "ragnaros") params.set("boss", state.bossId);
     return window.location.origin + window.location.pathname + "?" + params.toString();
   }
 
@@ -118,9 +143,7 @@
       if (window.history && typeof window.history.replaceState === "function") {
         window.history.replaceState(null, "", url);
       }
-    } catch (_e) {
-      // Ignore history restrictions in sandboxed views
-    }
+    } catch (_e) {}
   }
 
   function loadPreset(cid, keepNotice) {
@@ -134,11 +157,10 @@
           state.points[ti] = preset.trees[ti].slice();
         }
       }
-      if (preset.race && RACIALS[preset.race]) {
-        state.raceId = preset.race;
-      }
+      state.raceId = defaultRaceFor(cls.id);
       state.presetNote = preset.label || (cls.name + " 51-pt preset");
     } else {
+      state.raceId = defaultRaceFor(cls.id);
       state.presetNote = cls.name + " custom build";
     }
     if (!keepNotice && statusEl) {
@@ -149,6 +171,9 @@
   function parseInitialUrl() {
     try {
       var params = new URLSearchParams(window.location.search);
+      var bParam = (params.get("boss") || "").trim().toLowerCase();
+      if (bParam && BOSSES[bParam]) state.bossId = bParam;
+
       var presetParam = (params.get("preset") || "").trim().toLowerCase();
       if (presetParam && CLASSES[presetParam]) {
         loadPreset(presetParam, true);
@@ -164,7 +189,14 @@
         state.classId = cParam;
         var cls = CLASSES[cParam];
         state.points = zeroPoints(cls);
-        if (rParam && RACIALS[rParam]) state.raceId = rParam;
+        if (rParam && isRaceAllowed(cParam, rParam)) {
+          state.raceId = rParam;
+        } else {
+          state.raceId = defaultRaceFor(cParam);
+          if (rParam && statusEl) {
+            statusEl.textContent = "Selected race is not valid for " + cls.name + " in build " + DATA.build + "; switched to " + RACIALS[state.raceId].raceName + ".";
+          }
+        }
         if (!isNaN(mParam) && mParam >= 0 && mParam <= CAP) state.midRun = mParam;
         if (tParam) {
           var parts = tParam.split("-");
@@ -191,11 +223,10 @@
           }
         }
         loadPreset(cParam, true);
+        if (rParam && isRaceAllowed(cParam, rParam)) state.raceId = rParam;
         return;
       }
-    } catch (_e) {
-      // Fallback to default preset
-    }
+    } catch (_e) {}
     loadPreset("warrior", true);
   }
 
@@ -230,29 +261,34 @@
 
   function renderRace() {
     if (!raceSelectEl) return;
-    if (!raceSelectEl.options.length) {
-      DATA.racials.forEach(function (r) {
-        var opt = document.createElement("option");
-        opt.value = r.race;
-        opt.textContent = r.raceName + " (" + r.faction + ") — " + r.cardName;
-        raceSelectEl.appendChild(opt);
-      });
+    var allowed = allowedRacesFor(state.classId);
+    if (allowed.indexOf(state.raceId) === -1) {
+      state.raceId = defaultRaceFor(state.classId);
     }
+    raceSelectEl.textContent = "";
+    allowed.forEach(function (rid) {
+      var r = RACIALS[rid];
+      if (!r) return;
+      var opt = document.createElement("option");
+      opt.value = r.race;
+      opt.textContent = r.raceName + " (" + r.faction + ") — " + r.cardName;
+      raceSelectEl.appendChild(opt);
+    });
     raceSelectEl.value = state.raceId;
-    var r = RACIALS[state.raceId] || DATA.racials[0];
-    if (racePreviewEl && r) {
+    var curR = RACIALS[state.raceId] || RACIALS[allowed[0]];
+    if (racePreviewEl && curR) {
       racePreviewEl.textContent = "";
       var img = document.createElement("img");
-      img.src = "/assets/spires-of-azeroth/icons/" + r.icon + ".webp";
+      img.src = "/assets/spires-of-azeroth/icons/" + curR.icon + ".webp";
       img.width = 28;
       img.height = 28;
       img.alt = "";
       img.className = "saz-icon saz-icon--sm";
       var txt = document.createElement("div");
       var strong = document.createElement("strong");
-      strong.textContent = r.raceName + " · " + r.cardName + " (0 Energy, Exhaust)";
+      strong.textContent = curR.raceName + " · " + curR.cardName + " (0 Energy, Exhaust)";
       var p = document.createElement("span");
-      p.textContent = r.text;
+      p.textContent = curR.text;
       txt.appendChild(strong);
       txt.appendChild(p);
       racePreviewEl.appendChild(img);
@@ -262,14 +298,24 @@
 
   function renderMidRun() {
     if (!midInputEl || !midOutEl) return;
+    if (bossSelectEl && !bossSelectEl.options.length && Array.isArray(DATA.bosses)) {
+      DATA.bosses.forEach(function (b) {
+        var opt = document.createElement("option");
+        opt.value = b.id;
+        opt.textContent = b.name + " (" + b.hp[0] + "–" + b.hp[1] + " base HP)";
+        bossSelectEl.appendChild(opt);
+      });
+    }
+    if (bossSelectEl) bossSelectEl.value = state.bossId;
+    var boss = BOSSES[state.bossId] || { name: "Ragnaros", hp: [820, 900] };
     midInputEl.value = String(state.midRun);
     var pct = (state.midRun * MID_PRESSURE * 100).toFixed(1).replace(/\.0$/, "");
-    var ragLo = Math.round(820 * (1 + state.midRun * MID_PRESSURE));
-    var ragHi = Math.round(900 * (1 + state.midRun * MID_PRESSURE));
+    var lo = Math.round(boss.hp[0] * (1 + state.midRun * MID_PRESSURE));
+    var hi = Math.round(boss.hp[1] * (1 + state.midRun * MID_PRESSURE));
     if (state.midRun === 0) {
-      midOutEl.textContent = "0 mid-run pts = +0% enemy HP (allocate between runs for zero Hardened Foes penalty; Ragnaros stays 820–900 HP).";
+      midOutEl.textContent = "0 mid-run pts = +0% enemy HP (allocate between runs for zero Hardened Foes penalty; " + boss.name + " stays " + boss.hp[0] + "–" + boss.hp[1] + " HP).";
     } else {
-      midOutEl.textContent = state.midRun + " mid-run pt(s) = +" + pct + "% Hardened Foes enemy HP for this run (Ragnaros scales to " + ragLo + "–" + ragHi + " HP).";
+      midOutEl.textContent = state.midRun + " mid-run pt(s) = +" + pct + "% Hardened Foes enemy HP for this run (" + boss.name + " scales to " + lo + "–" + hi + " HP).";
     }
   }
 
@@ -457,9 +503,21 @@
 
   if (raceSelectEl) {
     raceSelectEl.addEventListener("change", function () {
-      state.raceId = raceSelectEl.value;
-      syncHistory();
-      renderRace();
+      if (isRaceAllowed(state.classId, raceSelectEl.value)) {
+        state.raceId = raceSelectEl.value;
+        syncHistory();
+        renderRace();
+      }
+    });
+  }
+
+  if (bossSelectEl) {
+    bossSelectEl.addEventListener("change", function () {
+      if (BOSSES[bossSelectEl.value]) {
+        state.bossId = bossSelectEl.value;
+        syncHistory();
+        renderMidRun();
+      }
     });
   }
 

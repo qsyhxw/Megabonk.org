@@ -21,90 +21,104 @@ BUILD = '20261126a'
 DESKTOP_VER = 'v1.0.6'
 UPDATED = '30 December 2026'
 
-# Exact 10-race mapping verified from engine/racials.js (build 20261126a)
+# Official TBC Classic race x class matrix verified from engine/character.js (build 20261126a)
+RACE_CLASS_MATRIX = {
+    'human': ['warrior', 'paladin', 'rogue', 'priest', 'mage', 'warlock'],
+    'dwarf': ['warrior', 'paladin', 'hunter', 'rogue', 'priest'],
+    'nightelf': ['warrior', 'hunter', 'rogue', 'priest', 'druid'],
+    'gnome': ['warrior', 'rogue', 'mage', 'warlock'],
+    'draenei': ['warrior', 'paladin', 'hunter', 'priest', 'shaman', 'mage'],
+    'orc': ['warrior', 'hunter', 'rogue', 'shaman', 'warlock'],
+    'undead': ['warrior', 'rogue', 'priest', 'mage', 'warlock'],
+    'tauren': ['warrior', 'hunter', 'shaman', 'druid'],
+    'troll': ['warrior', 'hunter', 'rogue', 'priest', 'shaman', 'mage'],
+    'bloodelf': ['paladin', 'hunter', 'rogue', 'priest', 'mage', 'warlock'],
+}
+
+# Exact 10-race mapping verified from engine/racials.js & engine/character.js (build 20261126a)
 RACE_CATALOG = [
     {
         'race': 'draenei', 'raceName': 'Draenei', 'faction': 'Alliance', 'cardId': 'racial-gift-of-the-naaru',
         'tier': 'S', 'drawback': 'None (zero penalty, exhausts after use)',
-        'bestFor': 'Shaman, Mage, Rogue, first clears',
+        'bestFor': 'Shaman, Mage, Priest, Paladin, Warrior, Hunter (first clears)',
         'bestClasses': ['shaman', 'mage', 'priest'],
         'bossEdge': 'Smooths Act 5–6 chip damage across Ragnaros and C\'Thun without hurting your turn.',
     },
     {
         'race': 'undead', 'raceName': 'Undead', 'faction': 'Horde', 'cardId': 'racial-will-of-the-forsaken',
         'tier': 'S', 'drawback': 'Situational cleanse (still grants 4 Block for 0 Energy)',
-        'bestFor': 'Warlock, Priest, Rogue, Nefarian & C\'Thun clears',
+        'bestFor': 'Warlock, Priest, Rogue, Mage, Warrior (Nefarian & C\'Thun clears)',
         'bestClasses': ['warlock', 'priest', 'rogue'],
-        'bossEdge': 'Hard-counters Nefarian Bellowing Roar (Fear) and C\'Thun Madness while adding 4 free Block.',
+        'bossEdge': 'Cleanses Nefarian Bellowing Roar (Fear) and C\'Thun Madness while adding 4 free Block.',
     },
     {
         'race': 'bloodelf', 'raceName': 'Blood Elf', 'faction': 'Horde', 'cardId': 'racial-arcane-torrent',
         'tier': 'S', 'drawback': 'Lose 3 HP',
-        'bestFor': 'Warrior, Paladin, Warlock (classes wanting an extra 0-cost interrupt)',
+        'bestFor': 'Paladin, Warlock, Mage, Priest, Hunter, Rogue (extra 0-cost interrupt)',
         'bestClasses': ['paladin', 'warlock', 'mage'],
         'bossEdge': 'Free 0-Energy cast interrupt against Nefarian Shadow Flame, Kel\'Thuzad Detonate Mana and Ragnaros Magma Blast.',
     },
     {
         'race': 'human', 'raceName': 'Human', 'faction': 'Alliance', 'cardId': 'racial-perception',
         'tier': 'A', 'drawback': 'Veiled removal is situational, but Scry 3 + Draw 1 is always deck-neutral',
-        'bestFor': 'Mage, Rogue, Warrior, Paladin (combo consistency)',
+        'bestFor': 'Warrior, Paladin, Mage, Rogue, Priest, Warlock (combo consistency)',
         'bestClasses': ['warrior', 'paladin', 'mage'],
         'bossEdge': 'Digs 3 cards deep for Shield Wall, Ice Block or an interrupt before lethal raid boss turns.',
     },
     {
         'race': 'gnome', 'raceName': 'Gnome', 'faction': 'Alliance', 'cardId': 'racial-escape-artist',
         'tier': 'A', 'drawback': 'Cleanse is situational, though 3 Block + Draw 1 cycles cleanly for 0 Energy',
-        'bestFor': 'Mage, Warlock, Kel\'Thuzad & Ragnaros runs',
+        'bestFor': 'Mage, Warlock, Warrior, Rogue (Kel\'Thuzad & Ragnaros runs)',
         'bestClasses': ['mage', 'warlock'],
         'bossEdge': 'Clears Kel\'Thuzad Frozen, Ragnaros Stun (Hand of Ragnaros) and Nefarian Fear/Tail Lash Stun in one 0-cost cycle.',
     },
     {
         'race': 'troll', 'raceName': 'Troll', 'faction': 'Horde', 'cardId': 'racial-berserking',
         'tier': 'A', 'drawback': 'Gain 1 Vulnerable (+50% damage taken that turn)',
-        'bestFor': 'Rogue, Hunter, Shaman (explosive burst turns)',
+        'bestFor': 'Hunter, Rogue, Shaman, Mage, Warrior, Priest (explosive burst turns)',
         'bestClasses': ['hunter', 'rogue', 'shaman'],
-        'bossEdge': 'Turns sub-50% HP boss phases into +2 Energy + 1 Draw lethal turns; play on non-attack or stunned boss turns.',
+        'bossEdge': 'When your hero drops below 50% HP, Berserking adds +2 Energy and +1 Draw for lethal burst turns; play on stunned or non-attack turns.',
     },
     {
         'race': 'dwarf', 'raceName': 'Dwarf', 'faction': 'Alliance', 'cardId': 'racial-stoneform',
         'tier': 'A', 'drawback': 'Gain 2 Weak (reduces your attack damage)',
-        'bestFor': 'Warrior, Paladin, Priest (defensive spell/Block turns)',
+        'bestFor': 'Warrior, Paladin, Priest, Hunter, Rogue (defensive spell/Block turns)',
         'bestClasses': ['warrior', 'paladin', 'priest'],
         'bossEdge': 'Cleanses Poison/Bleed/Disease (including C\'Thun Swallow Whole Disease) plus 8 free Block.',
     },
     {
         'race': 'orc', 'raceName': 'Orc', 'faction': 'Horde', 'cardId': 'racial-blood-fury',
         'tier': 'B', 'drawback': 'Gain 2 Disease (50% reduced healing)',
-        'bestFor': 'Warrior, Hunter, Rogue (multi-hit Attack decks)',
+        'bestFor': 'Warrior, Hunter, Rogue, Shaman, Warlock (multi-hit Attack decks)',
         'bestClasses': ['warrior', 'hunter', 'rogue'],
         'bossEdge': '+2 permanent Strength scales Whirlwind, Volley and Blade Flurry rapidly if your deck relies on Block over healing.',
     },
     {
         'race': 'nightelf', 'raceName': 'Night Elf', 'faction': 'Alliance', 'cardId': 'racial-shadowmeld',
         'tier': 'B', 'drawback': 'Ends your turn immediately',
-        'bestFor': 'Druid, Hunter, Rogue (dodging single-target 50–60 dmg strikes)',
+        'bestFor': 'Druid, Hunter, Rogue, Warrior, Priest (dodging single-target 50–60 dmg strikes)',
         'bestClasses': ['druid', 'hunter', 'rogue'],
         'bossEdge': 'Play as your final card of the turn to completely dodge Ragnaros Sulfuras Smash (60 dmg) or C\'Thun Swallow Whole (50 dmg).',
     },
     {
         'race': 'tauren', 'raceName': 'Tauren', 'faction': 'Horde', 'cardId': 'racial-war-stomp',
         'tier': 'B', 'drawback': 'Lose 4 HP and -1 Energy next turn',
-        'bestFor': 'Druid, Warrior, Shaman (emergency AoE stun vs summons)',
+        'bestFor': 'Druid, Warrior, Shaman, Hunter (emergency AoE stun vs summons)',
         'bestClasses': ['druid', 'warrior', 'shaman'],
         'bossEdge': 'Stuns an entire room of Sons of Flame, Tentacles or Guardians of Icecrown to buy one critical recovery turn.',
     },
 ]
 
-# Best default race per class (single source of truth shared across Build Pages, Races & Talent Calculator)
+# Best default race per class (strictly verified against RACE_CLASS_MATRIX)
 BEST_RACE_BY_CLASS = {
-    'warrior': ('human', 'Perception (Scry 3 + Draw 1 finds Shield Wall/Shield Slam on boss turns) or Blood Elf for a free Arcane Torrent interrupt.'),
+    'warrior': ('human', 'Perception (Scry 3 + Draw 1 finds Shield Wall/Shield Slam on boss turns) or Dwarf Stoneform for 8 free Block and Bleed/Disease cleanse.'),
     'paladin': ('bloodelf', 'Arcane Torrent adds a 0-cost interrupt that Paladin lacks in its base deck, while Dwarf Stoneform pairs cleanly with Holy Shield Block turns.'),
     'hunter': ('troll', 'Berserking fuels massive Rapid Fire + Aimed Shot burst turns while your Guardian Pet absorbs hits; Night Elf Shadowmeld dodges single-target boss nukes.'),
-    'rogue': ('undead', 'Will of the Forsaken clears Fear/Silence before Stealth combo turns while adding 4 free Block; Troll Berserking is the top speed-burst option.'),
-    'priest': ('undead', 'Will of the Forsaken protects caster turns from Nefarian Fear and C\'Thun Madness; Draenei Gift of the Naaru adds effortless zero-downside Regen.'),
-    'shaman': ('draenei', 'Gift of the Naaru patches Shaman\'s low 66 base HP with zero downside; Troll Berserking unlocks early Chain Lightning burst turns.'),
+    'rogue': ('undead', 'Will of the Forsaken clears Fear and Silence before Stealth combo turns while adding 4 free Block; Troll Berserking is the top speed-burst option.'),
+    'priest': ('undead', 'Will of the Forsaken cleanses Nefarian Fear and C\'Thun Madness after they land; Draenei Gift of the Naaru adds effortless zero-downside Regen.'),
+    'shaman': ('draenei', 'Gift of the Naaru patches Shaman\'s low 66 base HP with zero downside; Troll Berserking unlocks explosive Chain Lightning turns when low on HP.'),
     'mage': ('gnome', 'Escape Artist cycles for 0 Energy with 3 Block + Draw 1 and cleanses Frozen/Stun; Draenei Gift of the Naaru is the safest first-clear pick.'),
-    'warlock': ('undead', 'Will of the Forsaken gives 4 free Block plus Fear/Madness immunity while Life Tap keeps your hand full; Blood Elf Arcane Torrent covers interrupts.'),
+    'warlock': ('undead', 'Will of the Forsaken gives 4 free Block and cleanses Fear, Madness and Silence while Life Tap keeps your hand full; Blood Elf Arcane Torrent covers interrupts.'),
     'druid': ('nightelf', 'Shadowmeld played at end-of-turn dodges lethal single-target boss swings when Cat Form gets caught out; Tauren War Stomp buys AoE stun turns.'),
 }
 
@@ -197,11 +211,21 @@ PRESET_ALLOCATIONS = {
 
 
 def validate_presets(data):
-    """Hard build-time assertion verifying every class preset is exactly 51/51 and obeys 5-pt/row unlocks."""
+    """Hard build-time assertion verifying every class preset is 51/51, obeys 5-pt/row unlocks and official race-class matrix."""
     by_id = {c['id']: c for c in data['classes']}
+    for rc in RACE_CATALOG:
+        allowed = set(RACE_CLASS_MATRIX.get(rc['race'], []))
+        for bc in rc['bestClasses']:
+            if bc not in allowed:
+                raise RuntimeError(f'Invalid RACE_CATALOG pairing: {rc["race"]} cannot be {bc}')
+    for cid, (rid, _note) in BEST_RACE_BY_CLASS.items():
+        if cid not in RACE_CLASS_MATRIX.get(rid, []):
+            raise RuntimeError(f'Invalid BEST_RACE_BY_CLASS pairing: {rid} cannot be {cid}')
     for cid, preset in PRESET_ALLOCATIONS.items():
         if cid not in by_id:
             raise RuntimeError(f'Unknown preset class id: {cid}')
+        if cid not in RACE_CLASS_MATRIX.get(preset['race'], []):
+            raise RuntimeError(f'Invalid preset race {preset["race"]} for class {cid}')
         cl = by_id[cid]
         total = 0
         for ti, tr in enumerate(cl['trees']):
@@ -341,6 +365,7 @@ def build_talent_calculator(data):
     planner_classes = []
     for cl in data['classes']:
         nv = cl.get('novice') or {}
+        allowed_races = [rc['race'] for rc in RACE_CATALOG if cl['id'] in RACE_CLASS_MATRIX.get(rc['race'], [])]
         planner_classes.append({
             'id': cl['id'],
             'name': cl['name'],
@@ -349,6 +374,7 @@ def build_talent_calculator(data):
             'noviceHp': nv.get('hp', 0),
             'cardCount': cl['cardCount'],
             't1Set': (cl.get('set') or {}).get('name', 'Tier 1 Set'),
+            'allowedRaces': allowed_races,
             'trees': [
                 {
                     'name': tr['name'],
@@ -387,6 +413,7 @@ def build_talent_calculator(data):
         'mid_pressure': 0.035,
         'classes': planner_classes,
         'racials': planner_racials,
+        'bosses': [{'id': b['id'], 'name': b['name'], 'hp': b['hp']} for b in data['bosses']],
         'presets': PRESET_ALLOCATIONS,
     }
 
@@ -452,6 +479,9 @@ def build_talent_calculator(data):
   </div>
   <div class="saz-pl-box">
     <label for="pl-midrun">Mid-Run Points Spent (Hardened Foes +3.5% Enemy HP / pt)</label>
+    <div style="display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:4px">
+      <select id="pl-boss" aria-label="Target Act 6 Raid Boss for Hardened Foes HP preview"></select>
+    </div>
     <input id="pl-midrun" type="range" min="0" max="20" step="1" value="0">
     <p id="pl-midrun-out" style="margin:6px 0 0;font-size:13px;line-height:1.45;color:var(--saz-wood)">0 mid-run pts = +0% enemy HP (allocate between runs for zero Hardened Foes penalty; Ragnaros stays 820–900 HP).</p>
   </div>
@@ -497,7 +527,7 @@ BOSS_GUIDES_META = {
         'tips': [
             'Ragnaros carries <strong>resist:fire</strong>—Mage and Warlock decks should lean into Frost or Shadow damage instead of Fireball/Immolate.',
             '<strong>Wrath of Ragnaros</strong> hits for 34 damage and discards your entire hand (10 random cards), so never rely on Retain setups without Block already active.',
-            'At <strong>50% HP (Sons of Ragnaros)</strong>, four Sons of Flame (60–70 HP each, fire-resistant) spawn immediately while Ragnaros Submerges for 40 Block. Save one AoE card (Whirlwind, Blizzard, Volley, Blade Flurry, Chain Lightning) entering 50%.',
+            'At <strong>50% HP (Sons of Ragnaros)</strong>, entering Phase 2 immediately summons four Sons of Flame (60–70 HP each, fire-resistant), and Ragnaros’s Phase 2 rotation then cycles <strong>Submerge</strong> (40 Block) with Wrath of Ragnaros. Save one AoE card (Whirlwind, Blizzard, Volley, Blade Flurry, Chain Lightning) before crossing 50%.',
             'At <strong>25% HP (Lava Burst)</strong>, Ragnaros gains Enrage and cycles Lava Burst (16×4 = 64 multi-hit) into Sulfuras Smash (60 dmg + 8 Burn). Hold Shield Wall, Ice Block, Divine Shield, Barkskin or Shadowmeld to survive the finish.',
         ],
         'faqs': [
@@ -523,13 +553,13 @@ BOSS_GUIDES_META = {
         'curse_ids': ['nefarian-class-call'],
         'tips': [
             '<strong>Shadow Flame</strong> is Nefarian\'s only interruptible cast and appears in all three phases. Cancelling 30 shadow damage plus a random discard swings the entire fight.',
-            'At <strong>66% HP (Raise Skeletal Champions)</strong>, three Skeletal Champions (55–65 HP with the <em>revive</em> trait) enter immediately alongside Class Call adding 2 unplayable Ethereal cards to your discard.',
+            'At <strong>66% HP (Raise Skeletal Champions)</strong>, entering Phase 2 immediately summons three Skeletal Champions (55–65 HP with the <em>revive</em> trait), and Nefarian’s Phase 2 rotation then mixes in <strong>Class Call</strong> (adding 2 unplayable Ethereal cards to your discard) alongside Shadow Flame.',
             'At <strong>33% HP (Class Call: Screech)</strong>, Nefarian gains Enrage, adds 2 Class Calls directly to your <strong>draw pile</strong>, Silences you for 1 turn, and mixes in Dragon Rend (18×3 = 54 dmg).',
             'Carry at least one draw engine (Arcane Brilliance, Life Tap, Battle Shout, Perception) so Ethereal Class Call clogs do not leave you with 2-card hands in Phase 3.',
         ],
         'faqs': [
             ('What are Nefarian\'s phase thresholds in Spires of Azeroth?',
-             'Nefarian has 780–860 HP. Phase 2 triggers below 66% HP by summoning three reviving Skeletal Champions and adding Class Call clogs; Phase 3 triggers below 33% HP with Enrage, Class Call: Screech (Silence + 2 clogs to draw pile) and 18×3 Dragon Rend.'),
+             'Nefarian has 780–860 HP. Entering Phase 2 below 66% HP immediately summons three reviving Skeletal Champions and unlocks Class Call in his rotation; entering Phase 3 below 33% HP grants self-Enrage and adds Class Call: Screech (Silence + 2 clogs to draw pile) and 18×3 Dragon Rend.'),
             ('How do you counter Nefarian\'s Bellowing Roar Fear and Silence?',
              'Undead Will of the Forsaken cleanses both Fear and Silence for 0 Energy plus 4 Block. Priest Fear Ward and Gnome Escape Artist (for Fear/Stun) are the strongest alternatives.'),
             ('Which Nefarian attack should you always interrupt?',
@@ -540,27 +570,27 @@ BOSS_GUIDES_META = {
         'slug': 'cthun',
         'title': 'How to Beat C’Thun in Spires of Azeroth (Boss Guide)',
         'seo_title': 'Spires of Azeroth C\'Thun Boss Guide | Megabonk',
-        'desc': 'Beat C\'Thun in Spires of Azeroth (20261126a): 850–900 HP phases, 5 tentacle summons, Digestive Acid Madness cleanse and Eye Beam interrupts.',
+        'desc': 'Beat C\'Thun in Spires of Azeroth (20261126a): 850–900 HP phases, 5 tentacle summons, Digestive Acid Madness cleanse and Eye Beam/Mind Rend interrupts.',
         'zone_hint': 'Temple of Ahn\'Qiraj / Act 6 Final Raid Boss',
-        'summary': 'Interrupt <strong>Eye Beam</strong> (12×3 arcane) and <strong>Dark Glare</strong> (26 shadow + 3 Madness), cleave down <strong>5 tentacle summon types</strong> before board damage spirals, and play <strong>Digestive Acid</strong> (5 nature dmg, Exhaust) in Phase 3 to purge Madness stacks.',
+        'summary': 'Interrupt <strong>Eye Beam</strong> (12×3 arcane), <strong>Dark Glare</strong> (26 shadow + 1 Marked) and Phase 2 <strong>Mind Rend</strong> (34 shadow + -1 Energy next turn), cleave down <strong>5 tentacle summon types</strong>, and play <strong>Digestive Acid</strong> (5 nature dmg, Exhaust) in Phase 3 to purge Madness stacks.',
         'best_classes': [('mage', 'Blizzard + Cone of Cold freeze/clear tentacles while Ice Block survives Swallow Whole'), ('hunter', 'Volley + Multi-Shot clear tentacles cleanly; Guardian Pet soaks 50-dmg Swallow Whole'), ('warlock', 'Rain of Fire + Hellfire AoE with Siphon Life healing back Digestive Acid damage'), ('warrior', 'Whirlwind + Sweeping Strikes + high Block mitigates multi-tentacle turns')],
-        'best_races': [('undead', 'Will of the Forsaken clears Madness stacks directly without taking Digestive Acid damage.'), ('dwarf', 'Stoneform cleanses the 4 Disease from Swallow Whole plus 8 free Block.'), ('nightelf', 'Shadowmeld at end-of-turn dodges 50-dmg Swallow Whole completely.')],
-        'key_interrupts': ['Eye Beam (12×3 = 36 arcane dmg)', 'Dark Glare (26 shadow dmg + 3 Madness)'],
+        'best_races': [('undead', 'Will of the Forsaken cleanses Madness stacks directly without taking Digestive Acid damage.'), ('dwarf', 'Stoneform cleanses the 4 Disease from Swallow Whole plus 8 free Block.'), ('nightelf', 'Shadowmeld at end-of-turn dodges 50-dmg Swallow Whole completely.')],
+        'key_interrupts': ['Mind Rend (34 shadow dmg + -1 Energy next turn, Phase 2)', 'Eye Beam (12×3 = 36 arcane dmg)', 'Dark Glare (26 shadow dmg + 1 Marked)'],
         'summon_ids': ['eye-tentacle', 'claw-tentacle', 'giant-claw-tentacle', 'giant-eye-tentacle', 'flesh-tentacle'],
         'curse_ids': ['whisper-of-cthun', 'digestive-acid'],
         'tips': [
-            'C\'Thun has the largest boss HP pool in build 20261126a (<strong>850–900 HP</strong>) and floods the board across all three phases with Eye/Claw Tentacles (45–65 HP), Giant Tentacles (100–125 HP at 66% HP) and Flesh Tentacles (60–70 HP at 33% HP).',
-            'Never ignore <strong>Eye Beam (12×3)</strong> or <strong>Dark Glare (26 + 3 Madness)</strong>—both are interruptible casts that punish unshielded turns severely.',
-            'In Phase 3 (below 33% HP), C\'Thun casts <strong>Digestive Acid</strong> (adds 2 Digestive Acid cards to hand) and <strong>Swallow Whole</strong> (50 dmg + 4 Disease). Spend 5 HP to play Digestive Acid whenever Madness stacks threaten your deck.',
+            'C\'Thun has the largest boss HP pool in build 20261126a (<strong>850–900 HP</strong>) and floods the board across all three phases with Eye/Claw Tentacles (45–65 HP), Giant Tentacles (100–125 HP entering Phase 2 below 66% HP) and two Flesh Tentacles (60–70 HP entering Phase 3 below 33% HP).',
+            'All three of C\'Thun\'s cast abilities are interruptible: <strong>Eye Beam (12×3 arcane)</strong>, <strong>Dark Glare (26 shadow + 1 Marked)</strong> and Phase 2 <strong>Mind Rend (34 shadow + -1 Energy next turn)</strong>. Prioritizing Mind Rend and Eye Beam stops huge tempo losses.',
+            'In Phase 3 (below 33% HP), C\'Thun rotates <strong>Digestive Acid</strong> (22 dmg + 4 Madness + adds 1 Digestive Acid card to your hand) and <strong>Swallow Whole</strong> (50 dmg + 4 Disease). Spend 5 HP to play Digestive Acid whenever Madness stacks threaten your hand.',
             'Prioritize Giant Eye Tentacles (100–115 HP, caster) and Giant Claw Tentacles (110–125 HP) as soon as Phase 2 starts—leaving them alive alongside C\'Thun deals fatal combined damage.',
         ],
         'faqs': [
             ('How does Digestive Acid work against C\'Thun?',
-             'Digestive Acid is an Exhaust card C\'Thun adds to your hand below 33% HP: playing it deals 5 nature damage to you and removes 1 stack of Madness. Play it proactively when Madness stacks pile up, or use Undead Will of the Forsaken to cleanse Madness for free.'),
+             'In Phase 3 (below 33% HP), C\'Thun\'s Digestive Acid move deals 22 damage, applies 4 Madness and adds 1 Digestive Acid Exhaust card to your hand. Playing that card deals 5 nature damage to you and removes 1 stack of Madness; Undead Will of the Forsaken can also cleanse Madness without self-damage.'),
             ('What are C\'Thun\'s phase thresholds and tentacle HP values?',
-             'Below 66% HP, C\'Thun enters Phase 2 and summons a Giant Claw Tentacle (110–125 HP) plus Giant Eye Tentacles (100–115 HP). Below 33% HP, Phase 3 spawns two Flesh Tentacles (60–70 HP) and unlocks Digestive Acid and 50-damage Swallow Whole.'),
+             'Entering Phase 2 below 66% HP immediately summons a Giant Claw Tentacle (110–125 HP) while unlocking Giant Eye Tentacles (100–115 HP). Entering Phase 3 below 33% HP immediately spawns two Flesh Tentacles (60–70 HP) and unlocks Digestive Acid and 50-damage Swallow Whole.'),
             ('Which C\'Thun moves can be interrupted?',
-             'Eye Beam (12×3 arcane damage) and Dark Glare (26 shadow damage + 3 Madness) are both interruptible. Mind Rend, Swallow Whole and tentacle summons cannot be interrupted.'),
+             'Three C\'Thun casts are interruptible: Eye Beam (12×3 arcane damage), Dark Glare (26 shadow damage + 1 Marked) and Phase 2 Mind Rend (34 shadow damage + -1 Energy next turn). Swallow Whole, Digestive Acid and tentacle summons cannot be interrupted.'),
         ],
     },
     'kelthuzad': {
@@ -624,8 +654,8 @@ def build_boss_page(data, bid):
         f'<p class="loadout-why">{meta["summary"]}</p>'
         f'<div class="loadout-cards">{int_chips}</div>'
         f'<div class="loadout-cta-row">'
-        f'<a class="loadout-cta" href="{P}talent-calculator/?preset={meta["best_classes"][0][0]}">Plan a 51-Pt Counter Build →</a>'
-        f'<span class="loadout-cta-note">Test Hardened Foes (+3.5%/pt) HP scaling on {escape(b["name"])} in the calculator.</span>'
+        f'<a class="loadout-cta" href="{P}talent-calculator/?preset={meta["best_classes"][0][0]}&amp;boss={bid}">Plan a 51-Pt Counter Build →</a>'
+        f'<span class="loadout-cta-note">Pre-selects {escape(b["name"])} ({b["hp"][0]}–{b["hp"][1]} base HP) to test Hardened Foes (+3.5%/pt) scaling.</span>'
         f'</div></div>'
     )
 
@@ -849,8 +879,19 @@ def build_races_page(data):
         extra_before_h2=tier_grid,
     )
 
+    # Official 10-race x 9-class availability matrix table
+    matrix_rows = []
+    for rc in RACE_CATALOG:
+        allowed_list = RACE_CLASS_MATRIX.get(rc['race'], [])
+        cls_names = ', '.join(classes_by_id[c]['name'] for c in allowed_list if c in classes_by_id)
+        matrix_rows.append(
+            f'<tr><td><strong>{escape(rc["raceName"])}</strong> ({escape(rc["faction"])})</td>'
+            f'<td>{len(allowed_list)} classes</td><td>{escape(cls_names)}</td></tr>'
+        )
+
     toc = _toc([
         ('all-races', 'All 10 Races Table'),
+        ('race-class-matrix', 'Allowed Class Matrix'),
         ('best-by-class', 'Best Race per Class'),
         ('boss-counters', 'Raid Boss Counters'),
         ('faq', 'FAQ'),
@@ -860,6 +901,11 @@ def build_races_page(data):
 <p>Unlike passive stat bonuses in WoW, Spires of Azeroth implements racials as 0-Energy Exhaust cards injected into your starter deck by the run engine. Every card except Draenei’s Gift of the Naaru carries either a situational condition or a deliberate trade-off:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="All 10 races and exact racial card effects"><table><thead><tr><th>Race</th><th>Faction &amp; Tier</th><th>Racial Card</th><th>Exact Effect (Build {BUILD})</th><th>Drawback / Trade-off</th></tr></thead><tbody>{''.join(all_rows)}</tbody></table></div>
 {fig_img('/assets/spires-of-azeroth/images/saz-class-select', 1280, 720, 'Spires of Azeroth Create a Character menu showing all 5 Alliance races, 5 Horde races and 9 Classic classes', eager=True)}
+</section>
+
+<section id="race-class-matrix"><h2>Official Race × Class Availability Matrix</h2>
+<p>Character creation enforces the TBC Classic race-class rules from <code>engine/character.js</code> (for example, Undead cannot play Shaman and Blood Elves cannot play Warrior). Our <a href="{P}talent-calculator/">51-Point Talent Calculator</a> automatically filters races to match this table:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Official race and class availability matrix"><table><thead><tr><th>Race</th><th>Count</th><th>Playable Classes (Build {BUILD})</th></tr></thead><tbody>{''.join(matrix_rows)}</tbody></table></div>
 </section>
 
 <section id="best-by-class"><h2>Best Race for Every Class (All 9 Pairings)</h2>
@@ -882,11 +928,11 @@ def build_races_page(data):
 def build_updates_page(data):
     """F4 Patch Notes, Version History & Verified Zero-Code Codes Status (Benchmark Rule #10)."""
     versions_rows = [
-        ('Browser 20261126a', 'Nov 26, 2026 (Current Live)', 'Live thewowdb.com browser build', 'Current authoritative balance and content baseline: 9 classes, 429 cards, 324 talents, 73 jewellery relics, 43 potions, 40 zones, 4 Level-63 Raid Bosses and 2-player online Co-op.'),
-        ('App Release v1.0.6', 'Nov 8, 2026 (Current Package)', 'Windows, Mac, Linux, Android APK, iOS IPA', 'Added native remote-asset interceptor on Android so 3D models, spell art and sounds load cleanly from thewowdb.com.'),
-        ('App Release v1.0.5', 'Nov 5, 2026', 'Desktop + Android + iOS', 'Synced bundled client to build 20261104b and introduced the official unsigned iOS (.ipa) sideload workflow (AltStore, Sideloadly, TrollStore).'),
-        ('App Release v1.0.4', 'Nov 1, 2026', 'Desktop + Android', 'Synced bundled client to build 20261031a: added all 10 racial starter cards, mid-run talent spending (+3.5% Hardened Foes rule), Mend Pet updates, armor cap and FX pass.'),
-        ('App Release v1.0.2', 'Oct 29, 2026', 'Desktop + Android', 'Bundled core Three.js runtime and 11 MB of hero/campfire/totem/boss 3D models + sw.js CORS fetch to resolve the v1.0.0–v1.0.1 Android startup black screen.'),
+        ('Browser 20261126a', 'Nov 26, 2026 (Current Live)', 'Live thewowdb.com browser build', 'Current authoritative browser data baseline: 9 classes, 429 total database cards (81 XP-unlockable), 324 talents, 73 jewellery relics, 43 potions, 40 zones, 4 Level-63 Raid Bosses and 2-player online Co-op.'),
+        ('GitHub Release v1.0.6', 'Nov 8, 2026 (Latest Package)', 'Windows, Mac, Linux, Android APK, iOS IPA', 'Public GitHub release (commit 422207c9): added native Android remote-asset interceptor so 3D models, spell art and sounds load reliably from thewowdb.com.'),
+        ('GitHub Release v1.0.5', 'Nov 5, 2026 (Public Package)', 'Desktop + Android + iOS', 'Public GitHub release (commit acbfd625): refreshed bundled client to build 20261104b and added the unsigned iOS (.ipa) sideload build workflow (AltStore, Sideloadly, TrollStore).'),
+        ('Repo Milestone 20261031a', 'Nov 1, 2026 (Git Commit 36a3478e)', 'Merged into v1.0.5 / v1.0.6 packages', 'Repository commit bumping bundled game to build 20261031a (10 racial starter cards, mid-run talent spending with +3.5% Hardened Foes rule, Mend Pet updates, armor cap and FX pass); not published as a separate GitHub Release tag.'),
+        ('GitHub Release v1.0.2', 'Oct 29, 2026 (Public Package)', 'Desktop + Android', 'Public GitHub release (commits ab1a8db3 & 68932e11): bundled core 3D models (11 MB) and sw.js CORS fetch to resolve early v1.0.0–v1.0.1 Android black-screen issues.'),
     ]
     v_html = ''.join(
         f'<tr><td><strong>{escape(v)}</strong></td><td>{escape(dt)}</td><td>{escape(plat)}</td><td>{escape(notes)}</td></tr>'
@@ -902,9 +948,9 @@ def build_updates_page(data):
         f'<span class="loadout-pill">No Redeem Box · No Microtransactions</span>'
         f'<span class="loadout-pill">100% Free Unlock Progression</span>'
         f'</div></div></div>'
-        f'<p class="loadout-why">Spires of Azeroth has <strong>no promo code or coupon redemption box</strong>. It is a free, open-source project with zero paid currency or locked paywalls—every card, talent point and Tier 1 armor piece unlocks purely by playing runs.</p>'
+        f'<p class="loadout-why">Spires of Azeroth has <strong>no promo code or coupon redemption box</strong>. It is a free, open-source project with zero paid currency or locked paywalls—all 81 unlockable class cards, 51 talent points and 9 Tier 1 armor sets unlock purely by playing runs.</p>'
         f'<div class="loadout-cards">'
-        f'<div class="loadout-chip">{icon_img("spell_holy_blessingofstrength", "saz-icon", 32, "")}<div><strong>81 Class Cards</strong><span>Unlock via Class XP: 30 / 80 / 160 XP</span></div></div>'
+        f'<div class="loadout-chip">{icon_img("spell_holy_blessingofstrength", "saz-icon", 32, "")}<div><strong>81 Unlockable Cards</strong><span>Unlock via Class XP: 30 / 80 / 160 XP (Tiers 1–3)</span></div></div>'
         f'<div class="loadout-chip">{icon_img("ability_warrior_shieldbash", "saz-icon", 32, "")}<div><strong>51 Talent Points</strong><span>1 pt / 5 floors · +1/Act · +5/Victory</span></div></div>'
         f'<div class="loadout-chip">{icon_img("inv_chest_plate03", "saz-icon", 32, "")}<div><strong>9 Tier 1 Sets &amp; Weapons</strong><span>Fixed-order drop on every Act 6 clear</span></div></div>'
         f'<div class="loadout-chip">{icon_img("inv_misc_book_07", "saz-icon", 32, "")}<div><strong>Co-op Room Codes</strong><span>6-letter session codes (not gift codes)</span></div></div>'
@@ -913,25 +959,25 @@ def build_updates_page(data):
 
     faqs = [
         ('Are there any working promo codes for Spires of Azeroth?',
-         'No. As of 30 December 2026 (browser build 20261126a and app release v1.0.6), Spires of Azeroth has no promo code system, no login store and no microtransactions. Websites listing gift codes are mistaken or confusing 6-letter Co-op lobby codes with promo codes.'),
+         'No. As of 30 December 2026 (browser build 20261126a and app release v1.0.6), Spires of Azeroth has no promo code system, no login store and no microtransactions. Sites listing gift codes are mistaken or confusing 6-letter Co-op lobby codes with promo codes.'),
         ('What is the difference between browser build 20261126a and GitHub release v1.0.6?',
-         'The live browser version hosted at thewowdb.com receives card, balance and data updates first (currently 20261126a), while packaged Windows/Mac/Linux/Android/iOS installers on GitHub are cut periodically (latest: v1.0.6).'),
-        ('How do I unlock everything without codes?',
-         'Play runs to earn Class XP (unlocking 3 cards per class at 30, 80 and 160 XP), accumulate up to 51 account talent points (1 per 5 floors, +1 per act, +5 per win), and clear Act 6 Raid Bosses to collect your class weapon and 8-piece Tier 1 armor set in order.'),
+         'The live browser version hosted at thewowdb.com receives card, balance and data updates first (currently 20261126a), while packaged Windows/Mac/Linux/Android/iOS installers on GitHub are published periodically (public releases: v1.0.0, v1.0.1, v1.0.2, v1.0.5 and v1.0.6).'),
+        ('How do I unlock all class cards and gear without codes?',
+         'Out of 429 total database cards, 81 class cards unlock through Class XP thresholds at 30 XP (Unlock Tier 1), 80 XP (Tier 2) and 160 XP (Tier 3)—9 per class—while the remaining starter, reward, neutral and racial cards are already in-game. Earn up to 51 talent points and collect your class weapon and 8-piece Tier 1 set by clearing Act 6 Raid Bosses.'),
         ('Where do official Spires of Azeroth updates get published?',
          'Live browser builds deploy directly to thewowdb.com/spiresofazeroth/, while standalone desktop and mobile packages are published on the Chrisl252/spiresofazeroth GitHub releases page.'),
     ]
 
     quick_status_table = f'''<div class="table-wrap" tabindex="0" role="region" aria-label="Spires of Azeroth version and codes status"><table><thead><tr><th>Track</th><th>Current Status</th><th>Details</th></tr></thead><tbody>
-<tr><td>Live Browser Build</td><td><strong>{BUILD}</strong></td><td>Hosted at thewowdb.com: 9 classes, 429 cards, 324 talents, 40 zones, 4 Raid Bosses</td></tr>
-<tr><td>Desktop &amp; Mobile App</td><td><strong>{DESKTOP_VER}</strong></td><td>GitHub packages for Windows, macOS, Linux, Android APK &amp; unsigned iOS IPA</td></tr>
-<tr><td>Promo / Gift Codes</td><td><strong>0 Active Codes</strong></td><td>Free open-source game with no redeem box—unlocks use Class XP (30/80/160) &amp; wins</td></tr>
+<tr><td>Live Browser Build</td><td><strong>{BUILD}</strong></td><td>Hosted at thewowdb.com: 9 classes, 429 database cards (81 XP-unlockable), 324 talents, 40 zones, 4 Raid Bosses</td></tr>
+<tr><td>Desktop &amp; Mobile App</td><td><strong>{DESKTOP_VER}</strong></td><td>Public GitHub releases (v1.0.0, v1.0.1, v1.0.2, v1.0.5, v1.0.6) for Windows, macOS, Linux, Android &amp; iOS</td></tr>
+<tr><td>Promo / Gift Codes</td><td><strong>0 Active Codes</strong></td><td>Free open-source game with no redeem box—unlocks use Class XP (30/80/160) &amp; Act 6 wins</td></tr>
 </tbody></table></div>'''
 
     head = _page_head(
         f'PATCH NOTES & CODES STATUS · {BUILD}',
         'Spires of Azeroth Updates, Patch Notes & Codes Status',
-        f'<p>Live browser build <strong>{BUILD}</strong> and GitHub desktop/mobile package <strong>{DESKTOP_VER}</strong> are the latest official releases. There are <strong>zero promo codes</strong>—all 429 cards, 324 talents and 9 Tier 1 sets unlock free through normal runs.</p>',
+        f'<p>Live browser build <strong>{BUILD}</strong> and GitHub desktop/mobile package <strong>{DESKTOP_VER}</strong> are the latest official releases. There are <strong>zero promo codes</strong>—all 81 XP-unlockable class cards (out of 429 total cards in the database), 51 talent points per class and 9 Tier 1 sets unlock free through normal runs.</p>',
         next_items=[
             ('Download & Platforms', f'{P}download-platforms/'),
             ('51-Pt Talent Calculator', f'{P}talent-calculator/'),
@@ -957,7 +1003,7 @@ def build_updates_page(data):
 
 <section id="free-unlocks"><h2>Fastest Way to Unlock Cards, Talents &amp; Gear (Without Codes)</h2>
 <ol>
-<li><strong>Farm Class XP to Level 4 (160 XP):</strong> every cleared act adds +10 XP and a full victory adds +40 XP on top of floor XP. Reaching 30 / 80 / 160 XP unlocks all nine extra cards for your class—check every card in <a href="{P}talents-unlocks/#unlock-ladder">Talents &amp; Unlocks</a>.</li>
+<li><strong>Farm Class XP to 160 XP (Unlock Tier 3):</strong> every cleared act adds +10 XP and a full victory adds +40 XP on top of floor XP. Crossing the three engine thresholds (<strong>30 / 80 / 160 XP</strong>, returned by <code>classLevel()</code> as levels 1 / 2 / 3) unlocks 3 cards per tier—all 9 extra cards for that class (81 across all 9 classes, while the remaining cards in the 429-card database are already available as starter, reward, neutral or racial cards). Check every ladder in <a href="{P}talents-unlocks/#unlock-ladder">Talents &amp; Unlocks</a>.</li>
 <li><strong>Stack 51 Permanent Talent Points:</strong> clear 5 floors for 1 point, complete acts for +1 and beat an Act 6 Raid Boss for +5. Allocate points <em>between runs</em> via our <a href="{P}talent-calculator/">51-Point Talent Calculator</a> to avoid the +3.5% mid-run Hardened Foes enemy HP penalty.</li>
 <li><strong>Collect All 9 Tier 1 Set Drops:</strong> every Act 6 victory drops your class’s next piece in fixed order (weapon → chest → legs → head → shoulders → hands → feet → waist → wrists)—inspect all 9 sets in <a href="{P}relics-gear/#tier-sets">Relics &amp; Gear</a>.</li>
 </ol>
