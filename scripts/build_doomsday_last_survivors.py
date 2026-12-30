@@ -801,7 +801,7 @@ def build_combinations(data):
 
     def beast_opts_for(default_slug):
         return "".join(
-            f'<option value="{escape(b["slug"], quote=True)}"{" selected" if b["slug"] == default_slug else ""}>{escape(b["name"])} ({escape(b["element"])} · {escape(b["rarity"])})</option>'
+            f'<option value="{escape(b["slug"], quote=True)}"{" selected" if b["slug"] == default_slug else ""}>{escape(b["name"])} ({escape(b["element"])})</option>'
             for b in data["beasts"]
         )
 
@@ -894,7 +894,7 @@ def build_combinations(data):
         f'<div class="calc-field"><label for="sp-assistant">Assistant Hero (Skills Only)</label><select id="sp-assistant">{assistant_opts}</select></div>'
         f'<div class="calc-field"><label for="sp-lbeast">Leader Beast (Element Active)</label><select id="sp-lbeast">{lbeast_opts}</select></div>'
         f'<div class="calc-field"><label for="sp-sbeast">Support Beast (Stats &amp; Chips Transfer)</label><select id="sp-sbeast">{sbeast_opts}</select></div>'
-        f'<div class="calc-field"><label for="sp-cs">Combat Support Research</label><select id="sp-cs"><option value="1">Combat Support I (30%)</option><option value="2">Combat Support II (40%)</option><option value="3">Combat Support III (50%)</option><option value="4">Combat Support IV (60%)</option><option value="5" selected>Combat Support V (70% Max)</option></select></div>'
+        f'<div class="calc-field"><label for="sp-cs">Combat Support Research</label><select id="sp-cs"><option value="1">CS I (30%)</option><option value="2">CS II (40%)</option><option value="3">CS III (50%)</option><option value="4">CS IV (60%)</option><option value="5" selected>CS V (70% Max)</option></select></div>'
         f'</div>'
         f'<div id="sp-summary" class="calc-out-grid" aria-live="polite"></div>'
         f'<ul id="sp-alerts" class="calc-alerts" aria-live="polite"></ul>'
@@ -1305,25 +1305,27 @@ def build_events(data):
     ]
 
     tc_id_map = {
-        "Speed Boost": "speed-boost",
-        "Greatest Hunter": "greatest-hunter",
-        "Armament Pro (Honing)": "armament-pro-2",
-        "Armament Pro (Trackers)": "armament-pro",
-        "Troop Training": "troop-training",
-        "Hero Enhancement": "hero-enhancement",
-        "Workshop Specialist": "workshop-specialist",
-        "Effective Cleanup": "effective-cleanup",
+        "Speed Boost": ("speed-boost", True),
+        "Greatest Hunter": ("greatest-hunter", True),
+        "Armament Pro (Honing)": ("armament-pro-2", False),
+        "Armament Pro (Trackers)": ("armament-pro", False),
+        "Troop Training": ("troop-training", True),
+        "Hero Enhancement": ("hero-enhancement", True),
+        "Workshop Specialist": ("workshop-specialist", True),
+        "Effective Cleanup": ("effective-cleanup", True),
     }
     tc_checks = []
     default_checked = {"speed-boost", "armament-pro", "armament-pro-2"}
     for ch in tc:
-        cid = tc_id_map.get(ch["name"])
-        if not cid:
+        meta = tc_id_map.get(ch["name"])
+        if not meta:
             continue
+        cid, super_ok = meta
         chk_attr = " checked" if cid in default_checked else ""
+        sup_tag = "Phase I-IV Superstar eligible" if super_ok else "Phase V/VI — 1x base only"
         tc_checks.append(
-            f'<label class="tc-check-item"><input type="checkbox" data-tc-id="{cid}" data-tc-pts="{ch["points"]}"{chk_attr}>'
-            f'<span><strong>{escape(ch["name"])}</strong> (Phase {escape(ch["phases"])}) — {ch["points"]:,} pts</span></label>'
+            f'<label class="tc-check-item"><input type="checkbox" data-tc-id="{cid}" data-tc-pts="{ch["points"]}" data-tc-super="{"1" if super_ok else "0"}"{chk_attr}>'
+            f'<span><strong>{escape(ch["name"])}</strong> (Phase {escape(ch["phases"])}) — {ch["points"]:,} pts · <small>{sup_tag}</small></span></label>'
         )
 
     main_html = (
@@ -1340,16 +1342,16 @@ def build_events(data):
         f'<h2>Top Commander Points &amp; Superstar Cap Calculator (Shareable URL)</h2>'
         f'<div id="tc-calc-app" class="calc-panel">'
         f'<div class="calc-presets" role="group" aria-label="Top Commander hoard presets">'
-        f'<button type="button" class="preset-btn" data-tc-preset="armament-dump" aria-pressed="false">Phase V/VI Armament + Speed Dump</button>'
-        f'<button type="button" class="preset-btn" data-tc-preset="f2p-hoard" aria-pressed="false">F2P 4-Task Hoard</button>'
-        f'<button type="button" class="preset-btn" data-tc-preset="full-hoard" aria-pressed="false">Full 8-Task Dump (Tests 3M Cap)</button>'
+        f'<button type="button" class="preset-btn" data-tc-preset="armament-dump" aria-pressed="false">Phase V/VI Armament + Phase I Speed</button>'
+        f'<button type="button" class="preset-btn" data-tc-preset="f2p-hoard" aria-pressed="false">F2P Phase I-IV Superstar Hoard</button>'
+        f'<button type="button" class="preset-btn" data-tc-preset="full-hoard" aria-pressed="false">All 8 Challenges (Multi-Phase Sum)</button>'
         f'</div>'
         f'<div class="tc-check-grid">{"".join(tc_checks)}</div>'
-        f'<label class="tc-super-row"><input id="tc-superstar" type="checkbox" checked> Apply Superstar +100% Bonus Window (capped at +3,000,000 pts)</label>'
+        f'<label class="tc-super-row"><input id="tc-superstar" type="checkbox" checked> Apply Superstar +100% Bonus Window (Phases I-IV only, capped at +3,000,000 pts)</label>'
         f'<div class="calc-out-grid" aria-live="polite">'
-        f'<div><span>Base Timed Challenge Points</span><strong id="tc-out-base">1,970,000 pts</strong></div>'
-        f'<div><span>Superstar +100% Bonus</span><strong id="tc-out-bonus">+1,970,000 pts (3,000,000 cap)</strong></div>'
-        f'<div><span>Projected Total Score</span><strong id="tc-out-total">3,940,000 Total TC Points</strong></div>'
+        f'<div><span>Base Timed Challenge Points</span><strong id="tc-out-base">1,970,000 pts (900,000 Phase I-IV eligible)</strong></div>'
+        f'<div><span>Superstar +100% Bonus</span><strong id="tc-out-bonus">+900,000 pts (Phase I-IV only, 3M cap)</strong></div>'
+        f'<div><span>Projected Multi-Phase Total</span><strong id="tc-out-total">2,870,000 Multi-Phase TC Points</strong></div>'
         f'</div>'
         f'<p id="tc-out-advice" class="calc-note"></p>'
         f'<div class="calc-share-row"><label for="tc-share-url" class="skip">Shareable Top Commander calculator URL</label><input id="tc-share-url" type="text" readonly value="{SITE}{BASE}events/?tcpreset=armament-dump#tc-calculator"><button type="button" id="tc-copy-link" class="btn-share">Copy Share Link</button></div>'
@@ -1779,7 +1781,7 @@ def build_hero_guide(data, slug):
         )
         secondary_shot = (
             "/assets/doomsday-last-survivors/icons/beasts/biochemical-beast-type-advantage.webp",
-            "Biochemical Beast elemental advantage chart highlighting Water beating Fire and Fire beating Grass for Rider marches",
+            "Biochemical Beast elemental advantage chart illustrating Fire beats Grass, Grass beats Water, and Water beats Fire",
         )
         next_tiles = [
             (f"{BASE}hero-combinations/?preset=felix-chasey#squad-planner", "Load Felix + Chasey Planner", "Customize Assistant, Beasts & CS V"),
@@ -1813,7 +1815,7 @@ def build_hero_guide(data, slug):
     else:
         hero_shot = (
             "/assets/doomsday-last-survivors/promo/screen-3.webp",
-            "Doomsday: Last Survivors ranged squad defense combat showing heavy backline firepower targeting an advancing boss",
+            "Doomsday: Last Survivors general defensive combat scene showing shelter turrets and survivor defenders firing on a boss",
         )
         secondary_shot = (
             "/assets/doomsday-last-survivors/icons/beasts/biochemical-beasts-blaze-sabretooth.webp",
@@ -1833,7 +1835,7 @@ def build_hero_guide(data, slug):
             ),
             (
                 "Should Sophie lead Alliance Rallies or stay in Open-Field?",
-                "Sophie performs strongest in Open-Field skirmishes and boss DPS (like Antpede Hunt) because Skill 2 (Shoulder Ride: +20% Speed, +32% Ranged ATK) specifically applies when not rallying. Use Julia + Bard for pure Ranged rallies.",
+                "Sophie performs strongest in Open-Field skirmishes because Skill 2 (Shoulder Ride: +20% Speed, +32% Ranged ATK) applies only when not rallying. In Antpede rallies, her value comes from her 900-Rage Giant's Wrath (+20% enemy Skill DMG taken) and Charge AoE cycle rather than Skill 2; for PvP Ranged rallies against Garrison walls, use Julia + Bard.",
             ),
             (
                 "Who is the best partner for Sophie in v1.64.0?",
@@ -1906,13 +1908,13 @@ def build_hero_guide(data, slug):
         f'{toc_bar([("skills", "All 5 Max Skills"), ("talents", "74-Pt Talent Split"), ("pairings", "Best Hero Pairs"), ("beasts", "Beasts & Chips"), ("progression", "Skill & Gear Order"), ("mistakes", "Common Mistakes"), ("faq", "FAQ")])}'
         f'<section id="skills" class="section-block">'
         f'<h2>{escape(hg["name"])} Skills &amp; Upgrade Priority (Max Level Stats)</h2>'
-        f'<p class="prose-narrow">Community-verified maximum-level values for all four core skills plus {escape(hg["name"])}\'s Awakened skill. Never star up past 1-Star until Skill 1 reaches level 5:</p>'
+        f'<p class="prose-narrow">Community-recorded maximum-level values (checked Dec 2026 against doomsday.quest and community references) for all four core skills plus {escape(hg["name"])}\'s Awakened skill. Never star up past 1-Star until Skill 1 reaches level 5:</p>'
         f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Slot</th><th>Skill Name</th><th>Unlock</th><th>Max-Level Effect</th><th>Priority</th></tr></thead>'
         f'<tbody>{skill_rows}</tbody></table></div>'
         f'</section>'
         f'<section id="talents" class="section-block">'
         f'<h2>Recommended 74-Point Talent Tree Route (33 / 41 / 0)</h2>'
-        f'<p class="prose-narrow">Remember that only your <strong>Primary hero\'s</strong> talent tree and Armaments apply to the march. Follow the verified 74-point split below when leading with {escape(hg["name"])}:</p>'
+        f'<p class="prose-narrow">Remember that only your <strong>Primary hero\'s</strong> talent tree and Armaments apply to the march. Follow the in-game recommended 74-point plan below when leading with {escape(hg["name"])}:</p>'
         f'<div class="info-grid">{talent_cards}</div>'
         f'</section>'
         f'<section id="pairings" class="section-block">'
@@ -1956,10 +1958,17 @@ def build_antpede_bosses(data):
         "Rider": "/assets/doomsday-last-survivors/icons/ui/rider-squad-talents.webp",
         "Ranged": "/assets/doomsday-last-survivors/icons/ui/ranged-squad-talents.webp",
     }
-    titan_rows = "".join(
-        f'<tr><td><strong>{escape(t["titan"])}</strong></td><td><a class="entity-cell" href="{BASE}tier-list/?troop={escape(t["troop_param"], quote=True)}#roster-table">{icon_img(titan_icons.get(t["troop_param"], "/assets/doomsday-last-survivors/icons/ui/leader-talents.webp"), "elem-icon")}<strong>{escape(t["weak_to"])}</strong></a></td><td>{escape(t["recommended_pair"])}</td><td>{escape(t["beast"])}</td></tr>'
-        for t in bg["titan_counters"]
-    )
+    titan_rows_list = []
+    for t in bg["titan_counters"]:
+        tp = t.get("troop_param") or ""
+        if tp:
+            weak_cell = f'<a class="entity-cell" href="{BASE}tier-list/?troop={escape(tp, quote=True)}#roster-table">{icon_img(titan_icons.get(tp, "/assets/doomsday-last-survivors/icons/ui/leader-talents.webp"), "elem-icon")}<strong>{escape(t["weak_to"])}</strong></a>'
+        else:
+            weak_cell = f'<span class="entity-cell">{icon_img("/assets/doomsday-last-survivors/icons/ui/leader-talents.webp", "elem-icon")}<strong>{escape(t["weak_to"])}</strong></span>'
+        titan_rows_list.append(
+            f'<tr><td><strong>{escape(t["titan"])}</strong></td><td>{weak_cell}</td><td>{escape(t["recommended_pair"])}</td><td>{escape(t["beast"])}</td></tr>'
+        )
+    titan_rows = "".join(titan_rows_list)
 
     faq_items = [
         (
@@ -2051,7 +2060,7 @@ def build_about(data):
         f'<h2>How We Verify Guide Data</h2>'
         f'<ul>'
         f'<li><strong>Official Portals &amp; Storefronts:</strong> Platform availability, crossplay tags, PC download channels, and web Exchange Center mechanics are checked directly against Steam (AppID 2439510), App Store (ID 1552206075), and IGG\'s official website (<code>dls.igg.com</code>).</li>'
-        f'<li><strong>Multi-Source Cross-Checking:</strong> Hero troop classifications, talent tree paths, Biochemical Beast formulas, Beast Chips values, Commander Equipment grades, Enhanced Alloy costs, Top Commander challenges, and Headquarters 1-25 prerequisites are cross-checked against community databases and live gameplay captures for Version {escape(patch)}.</li>'
+        f'<li><strong>Multi-Source Cross-Checking:</strong> Hero troop classifications, in-game recommended 74-point talent plans, Biochemical Beast formulas, Beast Chips values, Commander Equipment grades, Enhanced Alloy costs, Top Commander challenges, and Headquarters 1-25 prerequisites are cross-checked against community databases and live gameplay captures using Version {escape(patch)} as our cross-platform editorial baseline (individual store clients such as Samsung Galaxy Store may show minor hotfix digits).</li>'
         f'<li><strong>Transparent Code Tracking:</strong> Gift codes distinguish official published windows from community-tracked deadlines, with scheduled manual review dates rather than guessed timestamps.</li>'
         f'</ul>'
         f'</section>'

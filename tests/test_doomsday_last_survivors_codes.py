@@ -29,18 +29,26 @@ class TestDoomsdayCodesDualClock(unittest.TestCase):
         self.assertIn("2026THANKSGIVING", active_codes)
 
     def test_review_by_exact_day_and_next_day_boundary(self):
-        # Earliest active review_by is 2027-01-05 (DLSWORLDRECORD, THX2ALL2026WCS, FIELDOFPASSION, DLSFAIRYTAIL)
-        on_day = datetime.datetime(2027, 1, 5, 12, 0, tzinfo=datetime.timezone.utc)
+        # Earliest active review_by is 2026-12-31 (DLSWORLDRECORD)
+        on_day = datetime.datetime(2026, 12, 31, 12, 0, tzinfo=datetime.timezone.utc)
         st_on = dls.filter_codes(self.payload, on_day)
         self.assertFalse(st_on["needs_review"])
         self.assertEqual(st_on["disputed_count"], 3)
+        self.assertIn("DLSWORLDRECORD", {c["code"] for c in st_on["active"]})
         self.assertIn("DLSXMAS2026", {c["code"] for c in st_on["active"]})
 
+        # After 2026-12-31T23:59:59Z, DLSWORLDRECORD moves to expired automatically
+        after_wr = datetime.datetime(2027, 1, 1, 0, 5, tzinfo=datetime.timezone.utc)
+        st_after_wr = dls.filter_codes(self.payload, after_wr)
+        self.assertNotIn("DLSWORLDRECORD", {c["code"] for c in st_after_wr["active"]})
+        self.assertIn("DLSWORLDRECORD", {c["code"] for c in st_after_wr["expired"]})
+
+        # Disputed codes have review_by 2027-01-05; next day triggers needs_review
         next_day = datetime.datetime(2027, 1, 6, 12, 0, tzinfo=datetime.timezone.utc)
         st_next = dls.filter_codes(self.payload, next_day)
         self.assertTrue(st_next["needs_review"])
         overdue_codes = {c["code"] for c in st_next["active"] if c["overdue_review"]}
-        self.assertEqual(overdue_codes, {"DLSWORLDRECORD", "THX2ALL2026WCS", "FIELDOFPASSION", "DLSFAIRYTAIL"})
+        self.assertEqual(overdue_codes, {"THX2ALL2026WCS", "FIELDOFPASSION", "DLSFAIRYTAIL"})
 
     def test_overdue_review_by_flags_without_expiring_and_xmas_expires_after_jan31(self):
         # On 2027-01-10, codes with review_by 2027-01-05 remain active (no official expires_at) but set needs_review=True

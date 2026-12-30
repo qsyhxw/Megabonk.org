@@ -517,6 +517,22 @@
         }
       }
 
+      var hasConflicts = errors.length > 0;
+      if (shareBtn) {
+        shareBtn.disabled = hasConflicts;
+        if (hasConflicts) {
+          shareBtn.textContent = "Fix conflicts to share";
+          shareBtn.removeAttribute("data-state");
+        } else {
+          shareBtn.textContent = shareBtn.getAttribute("data-orig-label") || "Copy Share Link";
+        }
+      }
+
+      if (hasConflicts) {
+        if (shareInput) shareInput.value = "Resolve duplicate hero/beast conflict before sharing.";
+        return;
+      }
+
       var sp = new URLSearchParams();
       if (matchedPreset) {
         sp.set("preset", matchedPreset);
@@ -545,7 +561,10 @@
     });
 
     if (shareBtn) {
+      shareBtn.setAttribute("data-orig-label", shareBtn.textContent.trim() || "Copy Share Link");
       shareBtn.addEventListener("click", function () {
+        if (shareBtn.disabled) return;
+        if (selPrimary.value === selAssistant.value || selLBeast.value === selSBeast.value) return;
         copyTextSafely(shareInput ? shareInput.value : window.location.href, shareBtn, shareInput);
       });
     }
@@ -834,7 +853,8 @@
         applyChecks(TC_PRESETS[pk].checks, TC_PRESETS[pk].superstar);
       }
       if (params.has("tasks")) {
-        var parts = String(params.get("tasks") || "").split(",").map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
+        var rawTasks = String(params.get("tasks") || "").trim();
+        var parts = rawTasks ? rawTasks.split(",").map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean) : [];
         applyChecks(parts, chkSuper ? chkSuper.checked : true);
       }
       if (params.has("superstar") && chkSuper) {
@@ -845,30 +865,42 @@
 
     function update(pushUrl) {
       var base = 0;
+      var eligibleBase = 0;
+      var phase56Base = 0;
       var selected = [];
       boxes.forEach(function (cb) {
         if (cb.checked) {
+          var pts = Number(cb.getAttribute("data-tc-pts") || 0);
           selected.push(cb.getAttribute("data-tc-id"));
-          base += Number(cb.getAttribute("data-tc-pts") || 0);
+          base += pts;
+          if (cb.getAttribute("data-tc-super") === "1") {
+            eligibleBase += pts;
+          } else {
+            phase56Base += pts;
+          }
         }
       });
       var supOn = !!(chkSuper && chkSuper.checked);
-      var bonus = supOn ? Math.min(base, SUPERSTAR_CAP) : 0;
+      var bonus = supOn ? Math.min(eligibleBase, SUPERSTAR_CAP) : 0;
       var total = base + bonus;
 
-      outBase.textContent = fmtInt(base) + " pts";
-      outBonus.textContent = supOn ? ("+" + fmtInt(bonus) + " pts (3,000,000 cap)") : "0 pts (Superstar off)";
-      outTotal.textContent = fmtInt(total) + " Total TC Points";
+      outBase.textContent = fmtInt(base) + " pts (" + fmtInt(eligibleBase) + " Phase I-IV eligible)";
+      outBonus.textContent = supOn
+        ? ("+" + fmtInt(bonus) + " pts (Phase I-IV only, 3M cap)")
+        : "0 pts (Superstar off)";
+      outTotal.textContent = fmtInt(total) + " Multi-Phase TC Points";
 
       if (outAdvice) {
         if (selected.length === 0) {
-          outAdvice.textContent = "Select at least one Top Commander timed challenge above to calculate your hoard score.";
-        } else if (supOn && base > SUPERSTAR_CAP) {
-          outAdvice.textContent = "Superstar cap hit: your base dump (" + fmtInt(base) + " pts) exceeds the 3,000,000 bonus cap by " + fmtInt(base - SUPERSTAR_CAP) + " pts — split excess tasks into a second phase.";
+          outAdvice.textContent = "Select at least one Top Commander timed challenge above to calculate your multi-phase hoard score.";
+        } else if (supOn && eligibleBase === 0) {
+          outAdvice.textContent = "Phase V/VI tasks only (" + fmtInt(phase56Base) + " pts): Superstar runs strictly during Phases I-IV, so Phase V/VI Armament tasks receive 0 Superstar bonus.";
+        } else if (supOn && phase56Base > 0) {
+          outAdvice.textContent = "Multi-phase hoard sum: Superstar +100% applies only to Phase I-IV eligible tasks (" + fmtInt(eligibleBase) + " pts -> +" + fmtInt(bonus) + " bonus); Phase V/VI Armament tasks (" + fmtInt(phase56Base) + " pts) are added at 1x base.";
         } else if (supOn) {
-          outAdvice.textContent = "Superstar +100% active: " + fmtInt(SUPERSTAR_CAP - base) + " base-point headroom left before hitting the 3,000,000 bonus cap.";
+          outAdvice.textContent = "Phase I-IV Superstar window active: +" + fmtInt(bonus) + " bonus (" + fmtInt(Math.max(0, SUPERSTAR_CAP - eligibleBase)) + " eligible headroom left under the 3,000,000 cap).";
         } else {
-          outAdvice.textContent = "Tip: activating a Superstar +100% window on these same tasks would add +" + fmtInt(Math.min(base, SUPERSTAR_CAP)) + " free bonus points.";
+          outAdvice.textContent = "Tip: activating Superstar +100% during Phases I-IV on your eligible tasks (" + fmtInt(eligibleBase) + " pts) would add +" + fmtInt(Math.min(eligibleBase, SUPERSTAR_CAP)) + " bonus points.";
         }
       }
 
@@ -887,7 +919,7 @@
       if (matched) {
         sp.set("tcpreset", matched);
       } else {
-        if (selected.length) sp.set("tasks", selected.join(","));
+        sp.set("tasks", selected.join(","));
         sp.set("superstar", supOn ? "1" : "0");
       }
       var qs = sp.toString();
