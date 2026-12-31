@@ -361,8 +361,8 @@ def render_hub(data: dict, m: dict) -> tuple:
         '<p class="sfa-hero-status">'
         f'<span>Roblox · Free</span><span>{esc(m["update_label"])}</span>'
         f'<span>Updated {esc(m["updated_en"])}</span></p>'
-        '<p class="sfa-hero-lead">Complete guide to YWD Games\' <strong>[PVP] Snipe For Anime</strong>: '
-        f'{m["active_codes_count"]} listed codes (2 gameplay-checked, 3 community-listed; {m["active_gems_total"]} Gems if all 5 remain active), all {m["classes_count"]} Classes with dedicated S-Tier build guides, '
+        '<p class="sfa-hero-lead">Complete guide to YWD Games\' <strong>Snipe For Anime</strong> (formerly titled [PVP] Snipe For Anime): '
+        f'{m["active_codes_count"]} listed codes ({m["active_gems_total"]} Gems &amp; {m["active_lucky_snipes_total"]} Lucky Snipes if all remain active), all {m["classes_count"]} Classes with dedicated S-Tier build guides, '
         f'{m["weapons_count"]} guns &amp; {m["dummies_count"]} dummy tiers to Devil City (25.2B Range), Blood Moon mutations, and the {m["gamepasses_count"]}-pass Robux calculator.</p>'
         '<div class="sfa-hero-actions">'
         f'<a class="btn btn-hero-red" href="{BASE}codes/">Get Active Codes</a>'
@@ -392,7 +392,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         f'<a class="sfa-entry-card sfa-entry-card--feature" href="{BASE}codes/">'
         f'<div class="sfa-entry-head">{icon_slot(f"/assets/{GAME}/icons/badge-lucky-shot.webp", large=True)}'
         f'<span class="sfa-entry-title">Codes ({m["active_codes_count"]} Listed · {m["active_gems_total"]} Gems)</span></div>'
-        '<p class="sfa-entry-desc">Copy 2 gameplay-checked and 3 community-listed codes (up to 190 Gems &amp; 12 Lucky Snipes if all 5 remain active) plus exact Shop-bottom redeem steps.</p>'
+        f'<p class="sfa-entry-desc">Copy {m["active_codes_count"]} listed active codes (2 gameplay-checked Dec 28 plus community-listed milestone/update drops—up to {m["active_gems_total"]} Gems &amp; {m["active_lucky_snipes_total"]} Lucky Snipes if all remain active) plus exact Shop-bottom redeem steps.</p>'
         '<span class="sfa-entry-cta">Open Codes &amp; Redeem Steps →</span></a>'
         f'<a class="sfa-entry-card sfa-entry-card--feature" href="{BASE}guns-and-zones/">'
         f'<div class="sfa-entry-head">{icon_slot(f"/assets/{GAME}/icons/gp-x3-range.webp", large=True)}'
@@ -504,11 +504,11 @@ def render_hub(data: dict, m: dict) -> tuple:
     faqs = [
         (
             "What is the official Snipe for Anime game on Roblox?",
-            "The official experience is [PVP] Snipe For Anime by YWD Games (Place ID 119411665146303, Universe ID 10780419410). Avoid copycat listings like Scope for Anime! (108022672764813) or sister titles like Snipe For Animals (134649509355224), which do not share codes or progress.",
+            "The official experience is Snipe For Anime by YWD Games (Place ID 119411665146303, Universe ID 10780419410; formerly titled [PVP] Snipe For Anime). Avoid copycat listings like Scope for Anime! (108022672764813) or sister titles like Snipe For Animals (134649509355224), which do not share codes or progress.",
         ),
         (
             "Does Snipe for Anime have working codes right now?",
-            f"Yes. As of {m['codes_updated_en']}, {m['active_codes_count']} codes are listed active (1MILVISITS and 10KLIKES gameplay-checked Dec 28, plus community-listed 100KFAVS, 5KLIKES, and 2KCCU—up to {m['active_gems_total']} Gems and {m['active_lucky_snipes_total']} Lucky Snipes if all remain redeemable), while RELEASE has expired. Open the blue Shop button on the left and scroll to the bottom Codes box to redeem.",
+            f"Yes. As of {m['codes_updated_en']}, {m['active_codes_count']} codes are listed active (including 1MILVISITS and 10KLIKES gameplay-checked Dec 28, plus community-listed 20KLIKES, 150KMEMBERS, 10KCCU, PVP, GOBLINRUSH, 100KFAVS, 5KLIKES, and 2KCCU—up to {m['active_gems_total']} Gems and {m['active_lucky_snipes_total']} Lucky Snipes if all remain redeemable), while RELEASE has expired. Open the blue Shop button on the left and scroll to the bottom Codes box to redeem.",
         ),
         (
             "What is the best class in Snipe for Anime?",
@@ -612,7 +612,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         ),
         (
             "Are the listed code Gems enough to guarantee a Legendary+ Class?",
-            f"If all {m['active_codes_count']} listed active codes remain redeemable (2 gameplay-checked Dec 28, 3 community-listed), they award {m['active_gems_total']} Gems combined. Because Class spins cost 1 Gem each and Legendary+ pity triggers at 150 rolls, that covers a full pity cycle without spending Robux.",
+            f"If all {m['active_codes_count']} listed active codes remain redeemable (2 gameplay-checked Dec 28 plus community-listed milestone/update codes), they award {m['active_gems_total']} Gems combined. Because Class spins cost 1 Gem each and Legendary+ pity triggers at 150 rolls, that covers more than a full pity cycle without spending Robux.",
         ),
         (
             "Why does the RELEASE code not work anymore?",
@@ -646,7 +646,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         "</div>"
         '<nav class="toc-bar" aria-label="On this page">'
         '<a href="#how-to-redeem">How to Redeem</a>'
-        '<a href="#gem-pity-plan">How to Spend 190 Gems</a>'
+        f'<a href="#gem-pity-plan">How to Spend {m["active_gems_total"]} Gems</a>'
         '<a href="#boost-timing">Best Boost Timing</a>'
         '<a href="#expired-codes">Expired Codes</a>'
         '<a href="#where-codes-drop">Where New Codes Drop</a>'
@@ -655,7 +655,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         '<section id="how-to-redeem" class="sfa-section">'
         "<h2>How to Redeem Snipe for Anime Codes</h2>"
         '<ol class="prose-block">'
-        f'<li>Launch <a href="{esc(m["official_url"])}" target="_blank" rel="noopener noreferrer">[PVP] Snipe For Anime on Roblox</a> (verify creator <strong>YWD Games</strong>, Place ID <code>119411665146303</code>).</li>'
+        f'<li>Launch <a href="{esc(m["official_url"])}" target="_blank" rel="noopener noreferrer">Snipe For Anime on Roblox</a> (verify creator <strong>YWD Games</strong>, Place ID <code>119411665146303</code>).</li>'
         "<li>Click the blue <strong>Shop</strong> button on the left side of your screen.</li>"
         "<li>Scroll down to the very bottom of the Shop popup until you see the <strong>Codes</strong> input bar.</li>"
         "<li>Paste an active code (such as <code>1MILVISITS</code> or <code>10KLIKES</code>) in all caps and click the green <strong>REDEEM</strong> button.</li>"
@@ -1772,7 +1772,7 @@ def render_about(data: dict, m: dict, email: str) -> str:
         '<div class="page-head">'
         "<h1>About This Snipe for Anime Guide</h1>"
         f'<p class="page-meta"><span>Megabonk.org</span><span>Updated {esc(m["updated_en"])}</span></p>'
-        '<p class="page-lead">Independent, unofficial player guide and reference hub for YWD Games\' Roblox experience <strong>[PVP] Snipe For Anime</strong>.</p>'
+        '<p class="page-lead">Independent, unofficial player guide and reference hub for YWD Games\' Roblox experience <strong>Snipe For Anime</strong> (formerly titled [PVP] Snipe For Anime).</p>'
         "</div>"
         '<section class="sfa-card">'
         "<h2>Publisher Independence &amp; Affiliation</h2>"
@@ -1781,7 +1781,7 @@ def render_about(data: dict, m: dict, email: str) -> str:
         f'<p>Core experience details (Place ID <code>119411665146303</code>, Universe ID <code>10780419410</code>, live snapshot counts, all {m["badges_count"]} official badges, all {m["gamepasses_count"]} active GamePasses totaling {m["gamepasses_total_robux"]} R$, and Virtual Events schedule) are queried directly from public Roblox APIs. '
         f'In-game mechanics—including Shop-bottom code redemption, all {m["classes_count"]} Classes with 150-roll pity, {m["weapons_count"]} Gun Shop weapons, {m["dummies_count"]} training dummy tiers, zone Range gates up to Devil City (25.2B), Blood Moon (3x Ruby), Goblin Rush, Santa Egg, and PVP Battle—are cross-checked across gameplay recordings and independent guides and clearly separated from official API metrics.</p>'
         "<h2>Clone &amp; Sister Game Disambiguation</h2>"
-        "<p>This hub covers only YWD Games' <strong>[PVP] Snipe For Anime</strong> (Place <code>119411665146303</code>). We explicitly exclude clone listings such as <em>Scope for Anime!</em> (<code>108022672764813</code>) and separate titles like <em>Snipe For Animals</em> or <em>Snipe For Baddies</em> so codes, guns, and mechanics never mix.</p>"
+        "<p>This hub covers only YWD Games' <strong>Snipe For Anime</strong> (Place <code>119411665146303</code>). We explicitly exclude clone listings such as <em>Scope for Anime!</em> (<code>108022672764813</code>) and separate titles like <em>Snipe For Animals</em> or <em>Snipe For Baddies</em> so codes, guns, and mechanics never mix.</p>"
         "<h2>Corrections &amp; Contact</h2>"
         f'<p>Spotted an expired code, a Saturday Admin Abuse update change, or a new Class or Gun price? Reach us on our <a href="{BASE}contact/">Contact page</a> or email <a href="mailto:{esc(email)}">{esc(email)}</a>.</p>'
         "</section>"
@@ -1906,7 +1906,7 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
             "all": ["nitropay-stub", "nitropay-loader", "nitropay-units"],
         },
         "footer": {
-            "tagline": f"Unofficial Roblox guide & wiki for [PVP] Snipe For Anime: {m['active_codes_count']} active codes ({m['active_gems_total']} Gems), {m['classes_count']} Classes & builds, {m['weapons_count']} guns, {m['dummies_count']} dummies & {m['gamepasses_count']} GamePasses.",
+            "tagline": f"Unofficial Roblox guide & wiki for Snipe For Anime: {m['active_codes_count']} active codes ({m['active_gems_total']} Gems), {m['classes_count']} Classes & builds, {m['weapons_count']} guns, {m['dummies_count']} dummies & {m['gamepasses_count']} GamePasses.",
             "disclaimer": "Unofficial fan guide by Megabonk.org. Not affiliated with YWD Games or Roblox; game icons and artwork belong to their owners.",
             "version": f"Updated {m['updated_en']} · {m['update_label']}",
             "columns": [

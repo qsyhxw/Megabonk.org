@@ -361,14 +361,14 @@ def render_hub(data: dict, m: dict) -> tuple:
         (
             "Are there any working codes for MECHA on Roblox right now?",
             (
-                f'There are currently {m["active_codes_count"]} active promo codes for MECHA [REBALANCED] as of {m["codes_updated_en"]}.'
+                f'There are currently {m["active_codes_count"]} active promo codes for MECHA as of {m["codes_updated_en"]}.'
                 if m["active_codes_count"] > 0
                 else f'No. As of {m["codes_updated_en"]}, no active promo codes are listed in Unbound Archives\' official Roblox description or update announcements. Codes for Break Apart: Mech Battles or Mechs vs Kaiju do not work here.'
             ),
         ),
         (
-            "How many mechs are in MECHA [REBALANCED]?",
-            "MECHA [REBALANCED] features three playable mechs—Annihilator (heavy dual-cannon ranged pressure), Riot (close-quarters wall breacher and grabber), and Prowler (blade-armed melee hunter)—all playable for free in Sandbox mode.",
+            "How many mechs are in MECHA?",
+            "MECHA features three playable mechs—Annihilator (heavy dual-cannon ranged pressure), Riot (close-quarters wall breacher and grabber), and Prowler (blade-armed melee hunter)—all playable for free in Sandbox mode.",
         ),
         (
             "How do Radio Towers and radios work after the Rebalancing update?",
@@ -391,13 +391,13 @@ def render_hub(data: dict, m: dict) -> tuple:
             f'VIP costs {m["vip_price"]} Robux and includes the Gilded Skin Pack (gold skins for every mech and your flashlight), the Hologram emote, +50% XP and +50% Cash from every round, and a gold VIP name tag.',
         ),
         (
-            "What platforms support MECHA [REBALANCED]?",
+            "What platforms support MECHA on Roblox?",
             "MECHA is free to play on Roblox across PC, mobile, tablet, console, and full VR (added in the December 28 Rebalancing update), with up to 16 players per server.",
         ),
     ]
     faq_links = {
         "Are there any working codes for MECHA on Roblox right now?": ("Check MECHA Codes & Free Cash/XP Guide →", f"{BASE}codes/"),
-        "How many mechs are in MECHA [REBALANCED]?": ("Compare all 3 mechs & 5 maps →", f"{BASE}mechs-and-maps/"),
+        "How many mechs are in MECHA?": ("Compare all 3 mechs & 5 maps →", f"{BASE}mechs-and-maps/"),
         "How do Radio Towers and radios work after the Rebalancing update?": ("Use the Radio Rescue Timer Calculator →", f"{BASE}survival-guide/#radio-calculator"),
         "What is the rarest badge in MECHA on Roblox?": ("View all 9 official badges & unlock routes →", f"{BASE}badges/"),
     }
@@ -413,7 +413,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         f'<span>{esc(m["update_label"])}</span>'
         f'<span>Updated {esc(m["updated_en"])}</span>'
         '</div>'
-        '<p class="mc-hero-copy">Complete guide to <strong>MECHA [REBALANCED]</strong> by Unbound Archives: Annihilator, Riot &amp; Prowler counters, Radio Tower &amp; map-chest overhaul, badge API rates, and codes status.</p>'
+        '<p class="mc-hero-copy">Complete guide to <strong>MECHA</strong> (formerly titled MECHA [REBALANCED]) by Unbound Archives: Annihilator, Riot &amp; Prowler counters, Radio Tower &amp; map-chest overhaul, badge API rates, and codes status.</p>'
         '<div class="mc-hero-actions">'
         f'<a class="mc-btn mc-btn--primary" href="{BASE}survival-guide/">Survival Guide</a>'
         f'<a class="mc-btn mc-btn--ghost" href="{esc(m["official_url"])}" rel="noopener noreferrer" target="_blank">Play on Roblox</a>'
@@ -449,7 +449,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         '</section>'
         '<section id="disambiguation" class="panel">'
         '<h2>Verify You Have the Right Roblox MECHA Game</h2>'
-        '<p>Several unrelated Roblox experiences share the word "Mecha." This guide covers <strong>MECHA [REBALANCED]</strong> by <strong>Unbound Archives</strong> (Place ID <code>79030830346089</code>).</p>'
+        '<p>Several unrelated Roblox experiences share the word "Mecha." This guide covers <strong>MECHA</strong> (formerly titled MECHA [REBALANCED]) by <strong>Unbound Archives</strong> (Place ID <code>79030830346089</code>).</p>'
         '<div class="table-scroll"><table class="mc-table"><thead><tr><th>Other Game</th><th>Key Difference</th></tr></thead>'
         f'<tbody>{disambig_rows}</tbody></table></div>'
         '</section>'
@@ -504,7 +504,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         )
         lead_answer = (
             f'<strong>0 active codes</strong> as of {esc(m["codes_updated_en"])}. '
-            'No official MECHA [REBALANCED] promo codes are listed in Unbound Archives\' Roblox description or update announcements—use the free Cash/XP bonuses below or compare the 299 Robux VIP pass.'
+            'No official MECHA promo codes are listed in Unbound Archives\' Roblox description or update announcements—use the free Cash/XP bonuses below or compare the 299 Robux VIP pass.'
         )
 
     expired_html = ""
@@ -540,7 +540,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         ),
         (
             "Why did XMAS or BREAK APART fail in MECHA?",
-            "Those codes belong to Break Apart: Mech Battles, a separate Roblox arena game. MECHA [REBALANCED] is made by Unbound Archives and does not share codes with other mech games.",
+            "Those codes belong to Break Apart: Mech Battles, a separate Roblox arena game. MECHA is made by Unbound Archives and does not share codes with other mech games.",
         ),
         (
             "Is the 299 Robux VIP GamePass worth buying in MECHA?",
@@ -553,7 +553,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         '<header class="article-head">'
         '<h1>MECHA Codes (Dec 2026) &amp; VIP Value Calculator</h1>'
         f'<div class="guide-meta"><span>Megabonk.org</span><span>Updated {esc(m["codes_updated_en"])}</span><span>{esc(m["update_label"])}</span></div>'
-        f'<p class="guide-lead">Verified MECHA [REBALANCED] promo code status, why third-party mech codes fail, free Cash/XP routes, and a +50% VIP bonus calculator.</p>'
+        f'<p class="guide-lead">Verified MECHA promo code status, why third-party mech codes fail, free Cash/XP routes, and a +50% VIP bonus calculator.</p>'
         '</header>'
         '<div class="answer-box">'
         f'<p>{lead_answer} {stale_badge}</p>'
@@ -727,7 +727,7 @@ def render_mechs_maps(data: dict, m: dict) -> tuple:
 
     faqs = [
         (
-            "Which MECHA is quieter in MECHA [REBALANCED]?",
+            "Which MECHA is quieter on Roblox?",
             "The official Roblox description confirms that most mechs shake the ground with every step while one of them is much quieter, though it does not name that chassis in writing. Prowler is the slim blade-armed melee mech confirmed in the Dec 23 patch notes—test all three audio profiles for free in Sandbox mode.",
         ),
         (
@@ -757,7 +757,7 @@ def render_mechs_maps(data: dict, m: dict) -> tuple:
         f'<p class="guide-lead">Filter all {m["mechs_count"]} rebalanced mechs, {m["maps_count"]} tracked maps ({m["permanent_maps_count"]} rebuilt +40% larger plus seasonal rotation), and {m["modes_count"]} game modes.</p>'
         '</header>'
         '<div class="answer-box">'
-        f'<p>MECHA [REBALANCED] includes <strong>3 playable mechs</strong> (Annihilator, Riot, Prowler), <strong>4 permanent maps rebuilt 40% larger</strong> (Town, Factory, Forest, Moon Base), {maps_intro_line}, plus Standard 1 vs All, Infection, and Free Sandbox.</p>'
+        f'<p>MECHA includes <strong>3 playable mechs</strong> (Annihilator, Riot, Prowler), <strong>4 permanent maps rebuilt 40% larger</strong> (Town, Factory, Forest, Moon Base), {maps_intro_line}, plus Standard 1 vs All, Infection, and Free Sandbox.</p>'
         '<div class="tool-controls">'
         '<div class="filter-field"><label for="mm-search">Search Mech, Map, or Mode</label><input id="mm-search" type="search" placeholder="e.g. Prowler, Moon Base, Infection"></div>'
         '<div class="filter-field"><label for="mm-cat">Filter Category</label>'
@@ -964,14 +964,20 @@ def render_badges(data: dict, m: dict) -> tuple:
         for b in badges
     )
 
+    badge_by_slug = {b["slug"]: b for b in badges}
+    b_welcome = badge_by_slug["welcome-to-mecha"]
+    b_no_one = badge_by_slug["no-one-left-behind"]
+    b_no_surv = badge_by_slug["no-survivors-left"]
+    b_grounded = badge_by_slug["grounded"]
+
     faqs = [
         (
-            "What is the rarest badge in MECHA [REBALANCED]?",
-            f'No One Left Behind is the rarest badge by total unlocks ({m["rarest_badge"]["awarded_total"]:,} earned overall, 1.7% daily win rate), followed by No Survivors Left (3,341 total, 1.7% daily rate).',
+            "What is the rarest badge in MECHA on Roblox?",
+            f'No One Left Behind is the rarest badge by total unlocks ({b_no_one["awarded_total"]:,} earned overall, {b_no_one["win_rate_pct"]:.1f}% daily win rate), followed by No Survivors Left ({b_no_surv["awarded_total"]:,} total, {b_no_surv["win_rate_pct"]:.1f}% daily rate).',
         ),
         (
             "Why do some sites claim Welcome to MECHA has a 0% unlock rate?",
-            f'Welcome to MECHA was added on December 25, 2026 and temporarily showed 1 unlock on early scraper caches. Our {m["updated_en"]} Roblox Badges API snapshot shows 90,760 unlocks in 24 hours (100.0% win rate)—it unlocks automatically when you join.',
+            f'Welcome to MECHA was added on December 25, 2026 and temporarily showed 1 unlock on early scraper caches. Our {m["updated_en"]} Roblox Badges API snapshot shows {b_welcome["awarded_24h"]:,} unlocks in 24 hours ({b_welcome["win_rate_pct"]:.1f}% win rate)—it unlocks automatically when you join.',
         ),
         (
             "Which mech is easiest for unlocking Grounded?",
@@ -984,10 +990,10 @@ def render_badges(data: dict, m: dict) -> tuple:
         '<header class="article-head">'
         '<h1>All 9 MECHA Badges: API Snapshot Rates &amp; Unlocks</h1>'
         f'<div class="guide-meta"><span>Megabonk.org</span><span>Updated {esc(m["updated_en"])}</span><span>Roblox Badges API Snapshot ({esc(m["snapshot_utc"])})</span></div>'
-        '<p class="guide-lead">Filter and sort every official MECHA [REBALANCED] badge by role, daily win rate, and total unlocks from our verified Roblox API snapshot, with unlock routes for the rarest achievements.</p>'
+        '<p class="guide-lead">Filter and sort every official MECHA badge by role, daily win rate, and total unlocks from our verified Roblox API snapshot, with unlock routes for the rarest achievements.</p>'
         '</header>'
         '<div class="answer-box">'
-        f'<p>MECHA has <strong>{m["badges_count"]} official Roblox badges</strong> (5 Survivor, 3 MECHA, 1 General). The rarest overall unlock is <strong>No One Left Behind</strong> (962 total), while <strong>Welcome to MECHA</strong> is an automatic join badge with 90,760 daily unlocks.</p>'
+        f'<p>MECHA has <strong>{m["badges_count"]} official Roblox badges</strong> (5 Survivor, 3 MECHA, 1 General). The rarest overall unlock is <strong>No One Left Behind</strong> ({b_no_one["awarded_total"]:,} total), while <strong>Welcome to MECHA</strong> is an automatic join badge with {b_welcome["awarded_24h"]:,} daily unlocks.</p>'
         '<div class="tool-controls">'
         '<div class="filter-field"><label for="badge-search">Search Badge or Requirement</label><input id="badge-search" type="search" placeholder="e.g. helicopter, downed, Grounded"></div>'
         '<div class="filter-field"><label for="badge-role">Filter Role</label>'
@@ -1010,9 +1016,9 @@ def render_badges(data: dict, m: dict) -> tuple:
         '<section id="rare-badge-routes" class="panel">'
         '<h2>Priority Routes for the 3 Hardest Badges</h2>'
         '<div class="card-grid-3">'
-        '<div class="info-card"><h3>No One Left Behind (1.7%)</h3><p>Grab an Electric Pad from map chests and shadow a teammate near the landing pad. When they get hit with a broken leg, drop the pad between the mech and the helicopter, carry them aboard, and wait for lift-off together.</p></div>'
-        '<div class="info-card"><h3>No Survivors Left (1.7%)</h3><p>Queue into a server with at least 3 survivors. Break Radio Tower stations early so extraction takes longer, hunt glowing Shovel tunnel markers, and finish every survivor yourself.</p></div>'
-        '<div class="info-card"><h3>Grounded (11.1%)</h3><p>Use Annihilator\'s cannons and missiles to down every rescue helicopter from medium range so the Rebalancing anti-camp turret guns cannot stall your movement.</p></div>'
+        f'<div class="info-card"><h3>No One Left Behind ({b_no_one["win_rate_pct"]:.1f}%)</h3><p>Grab an Electric Pad from map chests and shadow a teammate near the landing pad. When they get hit with a broken leg, drop the pad between the mech and the helicopter, carry them aboard, and wait for lift-off together.</p></div>'
+        f'<div class="info-card"><h3>No Survivors Left ({b_no_surv["win_rate_pct"]:.1f}%)</h3><p>Queue into a server with at least 3 survivors. Break Radio Tower stations early so extraction takes longer, hunt glowing Shovel tunnel markers, and finish every survivor yourself.</p></div>'
+        f'<div class="info-card"><h3>Grounded ({b_grounded["win_rate_pct"]:.1f}%)</h3><p>Use Annihilator\'s cannons and missiles to down every rescue helicopter from medium range so the Rebalancing anti-camp turret guns cannot stall your movement.</p></div>'
         '</div>'
         + render_media_frame(
             "/assets/mecha/frames/annihilator-helicopter-battle.webp",
@@ -1058,7 +1064,7 @@ def render_about(data: dict, m: dict, email: str) -> str:
         '</section>'
         '<section class="panel">'
         '<h2>How Facts Are Verified</h2>'
-        f'<p>Game stats, patch notes (including the {esc(m["update_label"])}), all {m["badges_count"]} badge totals, and the {m["vip_price"]}-Robux VIP GamePass details are verified against official Roblox public APIs, official Unbound Archives event announcements, and recorded gameplay captures. We clearly separate MECHA [REBALANCED] from unrelated Roblox titles such as Break Apart: Mech Battles, Mechs vs Kaiju\'s Ragdoll, and Mecha Chameleon.</p>'
+        f'<p>Game stats, patch notes (including the {esc(m["update_label"])}), all {m["badges_count"]} badge totals, and the {m["vip_price"]}-Robux VIP GamePass details are verified against official Roblox public APIs, official Unbound Archives event announcements, and recorded gameplay captures. We clearly separate MECHA (formerly titled MECHA [REBALANCED]) from unrelated Roblox titles such as Break Apart: Mech Battles, Mechs vs Kaiju\'s Ragdoll, and Mecha Chameleon.</p>'
         '<p>Our guides cover codes status and VIP value, all 3 playable mechs and 5 maps, Rebalancing survival mechanics, and badge unlock strategies. When major updates change mech balance or add promo codes, affected pages and calculators are updated from our central data files.</p>'
         '</section>'
         '<section class="panel">'
@@ -1177,7 +1183,7 @@ def render_all(data: dict, codes_data: dict, email: str, as_of: dt.date) -> tupl
 
 def build_manifest_dict(data: dict, m: dict) -> dict:
     return {
-        "_note": "MECHA [REBALANCED] GAME_HUB manifest (SOP v3.24-v3.134). Nav, breadcrumbs, related guides, footer, and registries are synced by scripts/register_page.py.",
+        "_note": "MECHA GAME_HUB manifest (SOP v3.24-v3.134). Nav, breadcrumbs, related guides, footer, and registries are synced by scripts/register_page.py.",
         "game": GAME,
         "name": "MECHA",
         "base": BASE,
@@ -1195,7 +1201,7 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
             "all": ["nitropay-stub", "nitropay-loader", "nitropay-units"],
         },
         "footer": {
-            "tagline": f'Unofficial Roblox field guide for MECHA [REBALANCED]: all {m["mechs_count"]} mechs, {m["maps_count"]} tracked maps, Radio Tower timer, chest tools, {m["badges_count"]} badges & VIP math.',
+            "tagline": f'Unofficial Roblox field guide for MECHA: all {m["mechs_count"]} mechs, {m["maps_count"]} tracked maps, Radio Tower timer, chest tools, {m["badges_count"]} badges & VIP math.',
             "disclaimer": "Unofficial fan guide by Megabonk.org. Not affiliated with Unbound Archives or Roblox; game names, badges, and artwork belong to their owners.",
             "version": f'Updated {m["updated_en"]} · {m["update_label"]}',
             "columns": [

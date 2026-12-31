@@ -18,7 +18,7 @@ class TestMechaCodes(unittest.TestCase):
         self.email = bm.load_contact_email()
 
     def test_zero_active_state_clean(self):
-        as_of = dt.date(2026, 12, 29)
+        as_of = dt.date(2027, 1, 1)
         active, expired, stale = bm.partition_codes(self.codes, as_of)
         self.assertEqual(len(active), 0)
         self.assertEqual(len(expired), 0)
@@ -29,11 +29,11 @@ class TestMechaCodes(unittest.TestCase):
         self.assertNotIn("data-copy-code=", outputs["mecha/codes/index.html"])
 
     def test_review_by_past_flags_stale(self):
-        as_of = dt.date(2027, 1, 6)
+        as_of = dt.date(2027, 1, 9)
         _active, _expired, stale = bm.partition_codes(self.codes, as_of)
         self.assertTrue(stale)
         outputs, _faqs, _m = bm.render_all(self.data, self.codes, self.email, as_of)
-        self.assertIn("Recheck due after January 5, 2027", outputs["mecha/codes/index.html"])
+        self.assertIn("Recheck due after January 8, 2027", outputs["mecha/codes/index.html"])
 
     def test_future_added_code_filtered_on_earlier_date(self):
         mut = copy.deepcopy(self.codes)
