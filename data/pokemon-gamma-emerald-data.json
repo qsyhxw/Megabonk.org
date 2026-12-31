@@ -2,9 +2,9 @@
   "game_name": "Pokémon Gamma Emerald",
   "official_title": "Gamma Emerald - Early Access",
   "developer": "UndreamedPanic",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "ea_release_date": "2026-08-15",
-  "gj_modified_date": "2026-12-22",
+  "gj_modified_date": "2026-12-28",
   "version_label": "Early Access · Hoenn Part 1 (3 Gyms)",
   "official_builds": [
     {
@@ -154,42 +154,49 @@
   "fixes": [
     {
       "slug": "pure-virtual-function",
+      "category": "crash",
       "symptom": "LowLevelFatalError / Pure virtual function being called (Line 439) on launch or New Game",
       "cause": "Unreal Engine 5 shader/buffer initialization conflict (first widely documented in the June 2025 Demo build) or non-English Windows IME input",
       "fix": "Community-reported workaround (originated in the June 2025 Demo; verify on current EA): open title-screen Options and set Shadow Quality and Texture Buffer to Low before starting or loading a save, switch Windows keyboard input to English, and if a Windows folder-permission crash persists on a protected path, move the game out of Program Files rather than routinely running as Administrator."
     },
     {
       "slug": "black-screen-startup",
+      "category": "crash",
       "symptom": "Black screen or frozen window on first launch",
       "cause": "Official known behavior: first-time Unreal Engine 5 shader compilation caching",
       "fix": "Wait several full minutes without clicking or force-closing the window. Closing early can interrupt shader initialization; subsequent launches load noticeably faster."
     },
     {
       "slug": "cutscene-freeze",
+      "category": "crash",
       "symptom": "Freeze or crash leaving the moving truck or entering Littleroot interiors",
       "cause": "Community-reported heavy lighting/shadow pass stalling on lower-VRAM GPUs",
       "fix": "Relaunch the game and try pressing F5 on the title screen (community-reported graphics toggle) before loading your save or starting a New Game."
     },
     {
       "slug": "controller-ui-lock",
+      "category": "controller",
       "symptom": "Controller stops responding, only A button works, or menus lock up",
       "cause": "Official known issue: switching between controller, keyboard, and mouse clogs the UE5 UI system",
       "fix": "Restart the game and follow UndreamedPanic's strong recommendation to commit to a single peripheral per session (controller only OR keyboard only). On Steam Deck, use one Gamepad layout and avoid touching the trackpad/mouse."
     },
     {
       "slug": "save-missing-or-update",
+      "category": "save",
       "symptom": "Progress missing after updating or lost after a crash",
       "cause": "Official reminder to save often; no background autosave and local Saved folders are separate from fresh archives",
       "fix": "Save manually via the in-game menu (Escape/Tab/Start) every 15–20 minutes. Before extracting a newer EA build, back up both C:\\Users\\<YourUsername>\\AppData\\Local\\PokemonEmerald\\Saved and the install folder's Saved/Logs/ directory."
     },
     {
       "slug": "render-thread-timeout",
+      "category": "performance",
       "symptom": "Slow async route loading or battle hitches (swapping, XP, attacking)",
       "cause": "Official known issue on lower-RAM or slower-storage systems",
       "fix": "Update GPU drivers, close browser tabs and background apps to free RAM (16 GB recommended), move the extracted game folder to an SSD, and keep resolution at 1280×720."
     },
     {
       "slug": "settings-not-saving",
+      "category": "save",
       "symptom": "Zoomed-in screen or Options resetting on handhelds / high-DPI monitors",
       "cause": "Community-reported display scaling mismatch on handhelds or Windows DPI scaling",
       "fix": "Adjust resolution (e.g., 1280×720) directly from the title-screen Options menu before loading a save, and set high-DPI scaling override to Application in Windows Compatibility settings if menus clip off-screen."
@@ -198,56 +205,68 @@
   "secrets": [
     {
       "slug": "mysterious-flower",
+      "scope": "community",
       "name": "Mysterious Flower (Guaranteed Shiny)",
       "type": "Community-Reported Key Item",
       "location": "Devon Corp, Rustboro City (President's Office)",
       "requirement": "Defeat Gym 1 (Roxanne) and rescue Wingull in the cave (community-reported EA route)",
       "icon": "/assets/pokemon-gamma-emerald/thumbs/thumb-hm.webp",
+      "deep_url": "/pokemon-gamma-emerald/mew-and-mysterious-flower/",
       "summary": "Community Early Access guides report that choosing Mysterious Flower instead of Devon Dividends cash grants a single-use guaranteed Shiny item—save manually before triggering it."
     },
     {
       "slug": "mew-shiny-hunt",
+      "scope": "community",
       "name": "Mew & Shiny Mew Hunt",
       "type": "Community-Reported Mythical Hunt",
       "location": "Special Early Access overworld encounter mechanics",
       "requirement": "Community shiny-hunt clips recommend Repels and extra Poké Balls before resetting",
       "icon": "/assets/pokemon-survivors/icons/p-151.webp",
+      "deep_url": "/pokemon-gamma-emerald/mew-and-mysterious-flower/#mew-hunt",
       "summary": "Early Access shiny-hunting clips show players hunting Mew and restarting the PC client to reset encounters, since classic GBA button-combo soft resets do not exist in UE5."
     },
     {
       "slug": "ralts-route-102",
+      "scope": "community",
       "name": "Ralts Early Psychic Catch",
       "type": "Rare Wild Spawn",
       "location": "Route 102 tall grass (between Oldale Town and Petalburg City)",
       "requirement": "Available once you receive Poké Balls after helping Professor Birch",
       "icon": "/assets/pokemon-survivors/icons/p-280.webp",
+      "deep_url": "/pokemon-gamma-emerald/ralts-location-and-build/",
       "summary": "Ralts is integrated into Early Access as a rare early-route catch (exact EA encounter percentage is not officially published). Adding it early gives a clean Psychic answer for Brawly."
     },
     {
       "slug": "automatic-hms-cut",
+      "scope": "official",
       "name": "Automatic HMs (Cut & Rock Smash)",
       "type": "Official Exploration QoL",
       "location": "Cutter's House (Rustboro City) & Mauville City progression",
       "requirement": "Obtain the HM item during Early Access progression",
       "icon": "/assets/pokemon-gamma-emerald/thumbs/thumb-secrets.webp",
+      "deep_url": "",
       "summary": "Official EA feature: you do not need to teach HMs to party move slots. Once obtained, interact directly with trees, rocks, or boulders and your party clears them automatically."
     },
     {
       "slug": "daycare-berries",
+      "scope": "official",
       "name": "Full Daycare Breeding & 8-Hour Berries",
       "type": "Official Overworld Systems",
       "location": "Route 117 Daycare (west of Mauville City) & Berry soil patches",
       "requirement": "Reach Mauville / Route 117 for Daycare; Berries track real-world clock",
       "icon": "/assets/pokemon-gamma-emerald/thumbs/thumb-beginner.webp",
+      "deep_url": "",
       "summary": "Official EA systems: Daycare egg breeding is fully implemented, and planted Berries grow on an 8-hour real-world clock."
     },
     {
       "slug": "post-ea-rematch-p2p",
+      "scope": "official",
       "name": "2F Trainer Rematches (3 Badges) & P2P Trading",
       "type": "Official Multiplayer & Post-EA",
       "location": "2nd Floor of any Pokémon Center (Rematch Counter) & built-in P2P Trading",
       "requirement": "Rematches require Stone, Knuckle, and Dynamo Badges; P2P Trading has no 3-Badge gate listed",
       "icon": "/assets/pokemon-gamma-emerald/thumbs/thumb-codes.webp",
+      "deep_url": "/pokemon-gamma-emerald/gym-leaders-and-bosses/#rematches",
       "summary": "Official EA features: earning all 3 Early Access Badges unlocks 2nd-floor Pokémon Center Trainer Rematches, while built-in peer-to-peer (P2P) trading lets friends trade and shiny hunt together."
     }
   ],
@@ -262,6 +281,7 @@
       "wattson": "Dominant (Electric Immune)",
       "icon": "/assets/pokemon-survivors/icons/p-258.webp",
       "evo_icon": "/assets/pokemon-survivors/icons/p-260.webp",
+      "preset": "mudkip-core",
       "why": "Evolving Mudkip into Marshtomp at Lv. 16 gives you Ground typing before Mauville, sweeping Gym 1 (Roxanne) with Water moves and walling Gym 3 (Wattson) with Electric immunity."
     },
     {
@@ -274,6 +294,7 @@
       "wattson": "Good (Resists Electric)",
       "icon": "/assets/pokemon-survivors/icons/p-252.webp",
       "evo_icon": "/assets/pokemon-survivors/icons/p-254.webp",
+      "preset": "treecko-fast",
       "why": "Breezes past Roxanne and resists Wattson's Electric moves; pair with Ralts or Wingull for Brawly and a Ground type like Geodude for Wattson's Magneton."
     },
     {
@@ -286,38 +307,57 @@
       "wattson": "Strong vs Magneton",
       "icon": "/assets/pokemon-survivors/icons/p-255.webp",
       "evo_icon": "/assets/pokemon-survivors/icons/p-257.webp",
+      "preset": "torchic-breaker",
       "why": "Slowest start into Roxanne unless evolved to Combusken at Lv. 16 for Double Kick, but Combusken's Fighting STAB hits Magneton hard at Mauville."
     }
   ],
   "gyms": [
     {
       "num": 1,
+      "slug": "roxanne",
       "leader": "Roxanne",
       "city": "Rustboro City",
       "badge": "Stone Badge",
       "type": "Rock",
       "ace_icon": "/assets/pokemon-platinum/icons/nosepass.webp",
+      "secondary_icon": "/assets/pokemon-platinum/icons/geodude.webp",
+      "preset": "mudkip-core",
       "counters": "Mudkip, Treecko, Shroomish (Petalburg Woods), or Combusken Lv. 16",
+      "hoenn_baseline": "Classic Hoenn Rock roster centered around Geodude lines and defensive Nosepass ace (exact EA levels and movesets may vary across builds).",
+      "strategy": "Water and Grass moves exploit Rock/Ground weaknesses immediately. If you picked Torchic, catch Shroomish in Petalburg Woods or Wingull on Route 103/104 so you do not have to grind to Lv. 16 Double Kick alone.",
+      "unlocks": "Unlocks Rustboro progression, Devon Corp story reward choice (check Mysterious Flower before picking cash), and Cut HM route access.",
       "note": "First Early Access Badge; opens Rustboro story progression including Devon Corp."
     },
     {
       "num": 2,
+      "slug": "brawly",
       "leader": "Brawly",
       "city": "Dewford Town",
       "badge": "Knuckle Badge",
       "type": "Fighting",
-      "ace_icon": "/assets/pokemon-survivors/icons/p-280.webp",
+      "ace_icon": "/assets/pokemon-platinum/icons/meditite.webp",
+      "secondary_icon": "/assets/pokemon-platinum/icons/machop.webp",
+      "preset": "ralts-brawly",
       "counters": "Ralts (Route 102), Abra (Granite Cave), Wingull (Route 103/104), or Taillow (Route 116)",
+      "hoenn_baseline": "Classic Hoenn Fighting gym (Machop, Meditite, and Makuhita ace) running under Gamma Emerald's Gen 6 Physical/Special split rules.",
+      "strategy": "Special Psychic attacks (Ralts/Kirlia or Abra) and Flying STAB (Wingull) punish Brawly's Fighting types before Bulk Up stacks snowball. Use portable PC swaps to rotate injured leads without running back to Dewford Center.",
+      "unlocks": "Opens smooth progression through Granite Cave, Slateport City, and Route 110 toward Mauville City.",
       "note": "Gen 6 Physical/Special split rules let special Psychic and Flying moves cut through Brawly's Fighting team."
     },
     {
       "num": 3,
+      "slug": "wattson",
       "leader": "Wattson",
       "city": "Mauville City",
       "badge": "Dynamo Badge",
       "type": "Electric",
       "ace_icon": "/assets/pokemon-survivors/icons/p-310.webp",
+      "secondary_icon": "/assets/pokemon-platinum/icons/magneton.webp",
+      "preset": "wattson-wall",
       "counters": "Marshtomp (Water/Ground), Geodude (Granite Cave), Combusken (Fire/Fighting), or Shroomish",
+      "hoenn_baseline": "Final Early Access Gym featuring Electric speedsters plus Steel/Electric Magneton and Manectric ace.",
+      "strategy": "Marshtomp (Water/Ground) walls Electric attacks outright and hits Magneton for heavy Ground damage. Treecko and Torchic teams should bring Granite Cave Geodude or Combusken's Fighting STAB so Magneton's Steel resistances do not stall your run.",
+      "unlocks": "Holding all 3 Early Access Badges (Stone, Knuckle, Dynamo) unlocks 2nd-floor Pokémon Center Trainer Rematches; roads past Mauville currently have a development roadblock.",
       "note": "Final Gym in Early Access Part 1. Holding all 3 Badges unlocks Pokémon Center 2nd-floor Trainer Rematches; roads past Mauville are currently roadblocked."
     }
   ],
@@ -328,6 +368,8 @@
       "types": "Water / Ground",
       "location": "Starter (Route 101)",
       "best_vs": "Roxanne & Wattson",
+      "gym_tags": ["roxanne", "wattson", "rematches"],
+      "is_starter": true,
       "role": "Core Carry",
       "icon": "/assets/pokemon-survivors/icons/p-258.webp",
       "note": "Highest-value Early Access carry; beats 2 of 3 available Gyms once evolved to Marshtomp."
@@ -337,9 +379,12 @@
       "name": "Ralts (Kirlia / Gardevoir)",
       "types": "Psychic / Fairy",
       "location": "Route 102 (rare tall grass)",
-      "best_vs": "Brawly",
+      "best_vs": "Brawly & Rematches",
+      "gym_tags": ["brawly", "rematches"],
+      "is_starter": false,
       "role": "Special Sweeper",
       "icon": "/assets/pokemon-survivors/icons/p-280.webp",
+      "deep_url": "/pokemon-gamma-emerald/ralts-location-and-build/",
       "note": "Worth searching Route 102 for; shuts down Brawly and remains strong through Mauville Rematches."
     },
     {
@@ -348,9 +393,11 @@
       "types": "Grass (→ Grass/Fighting)",
       "location": "Petalburg Woods",
       "best_vs": "Roxanne & Wattson",
-      "role": "Status & Physical",
+      "gym_tags": ["roxanne", "wattson", "rematches"],
+      "is_starter": false,
+      "role": "Status & Catcher",
       "icon": "/assets/pokemon-survivors/icons/p-285.webp",
-      "note": "Reliable backup if you picked Torchic; Leech Seed and Grass STAB cruise past Roxanne."
+      "note": "Reliable backup if you picked Torchic; Leech Seed, status support, and Grass STAB cruise past Roxanne and assist Mew catches."
     },
     {
       "slug": "geodude",
@@ -358,6 +405,8 @@
       "types": "Rock / Ground",
       "location": "Granite Cave (Dewford)",
       "best_vs": "Wattson",
+      "gym_tags": ["wattson"],
+      "is_starter": false,
       "role": "Electric Wall",
       "icon": "/assets/pokemon-survivors/icons/p-74.webp",
       "note": "Go-to Ground wall for Treecko or Torchic runs heading into Wattson's Mauville Gym."
@@ -368,6 +417,8 @@
       "types": "Water / Flying",
       "location": "Routes 103 & 104",
       "best_vs": "Roxanne & Brawly",
+      "gym_tags": ["roxanne", "brawly"],
+      "is_starter": false,
       "role": "Dual Coverage",
       "icon": "/assets/pokemon-platinum/icons/wingull.webp",
       "note": "Easy early catch covering both Rock (Water Gun) and Fighting (Wing Attack) Gyms."
@@ -377,7 +428,9 @@
       "name": "Abra",
       "types": "Psychic",
       "location": "Granite Cave (Dewford)",
-      "best_vs": "Brawly",
+      "best_vs": "Brawly & Rematches",
+      "gym_tags": ["brawly", "rematches"],
+      "is_starter": false,
       "role": "Fast Special",
       "icon": "/assets/pokemon-survivors/icons/p-63.webp",
       "note": "Alternative to Ralts if you skipped the Route 102 hunt; pairs well with P2P Trading for Alakazam."
@@ -387,7 +440,9 @@
       "name": "Aron",
       "types": "Steel / Rock",
       "location": "Granite Cave (Dewford)",
-      "best_vs": "General Tank",
+      "best_vs": "General Tank & Rematches",
+      "gym_tags": ["rematches"],
+      "is_starter": false,
       "role": "Physical Wall",
       "icon": "/assets/pokemon-survivors/icons/p-304.webp",
       "note": "Resists Normal, Flying, and Rock trainer routes around Slateport and Mauville."
@@ -398,6 +453,8 @@
       "types": "Electric / Steel",
       "location": "Reported Mystery Gift ZAPPY (verify at 2F)",
       "best_vs": "Rematches & Water Routes",
+      "gym_tags": ["rematches"],
+      "is_starter": false,
       "role": "Special Wallbreaker",
       "icon": "/assets/pokemon-survivors/icons/p-81.webp",
       "note": "If the community-reported ZAPPY Mystery Gift still claims on your build, Steel/Electric typing dominates coastal routes."
@@ -408,6 +465,8 @@
       "types": "Grass",
       "location": "Starter (Route 101)",
       "best_vs": "Roxanne",
+      "gym_tags": ["roxanne", "rematches"],
+      "is_starter": true,
       "role": "Fast Striker",
       "icon": "/assets/pokemon-survivors/icons/p-252.webp",
       "note": "Fastest starter with strong Gen 6 physical Leaf Blade scaling."
@@ -418,9 +477,55 @@
       "types": "Fire / Fighting",
       "location": "Starter (Route 101)",
       "best_vs": "Wattson (Magneton)",
+      "gym_tags": ["wattson", "rematches"],
+      "is_starter": true,
       "role": "Mixed Breaker",
       "icon": "/assets/pokemon-survivors/icons/p-255.webp",
       "note": "High offense after Lv. 16 evolution; melts Steel types in Mauville."
+    }
+  ],
+  "team_presets": [
+    {
+      "id": "mudkip-core",
+      "label": "Mudkip 3-Gym Sweep",
+      "starter": "mudkip",
+      "team": ["mudkip", "ralts", "shroomish", "wingull", "geodude", "aron"],
+      "summary": "Balanced 6-slot core built around Marshtomp (Roxanne + Wattson) and Ralts (Brawly), with zero weak links through 2F Rematches."
+    },
+    {
+      "id": "ralts-brawly",
+      "label": "Ralts & Brawly Counter",
+      "starter": "mudkip",
+      "team": ["mudkip", "ralts", "wingull", "abra", "geodude", "aron"],
+      "summary": "Double-Psychic + Flying coverage tailored around Route 102 Ralts so Gym 2 (Brawly) falls quickly without stalling."
+    },
+    {
+      "id": "wattson-wall",
+      "label": "Wattson Electric Wall",
+      "starter": "mudkip",
+      "team": ["mudkip", "geodude", "shroomish", "ralts", "aron", "magnemite"],
+      "summary": "Double Ground immunity (Marshtomp + Geodude) plus Shroomish and optional ZAPPY Shiny Magnemite for Mauville and 2F Rematches."
+    },
+    {
+      "id": "treecko-fast",
+      "label": "Treecko Fast Hoenn",
+      "starter": "treecko",
+      "team": ["treecko", "ralts", "geodude", "wingull", "aron", "shroomish"],
+      "summary": "Covers Treecko's Mauville Magneton matchup with Granite Cave Geodude while sweeping Roxanne and Brawly cleanly."
+    },
+    {
+      "id": "torchic-breaker",
+      "label": "Torchic Roxanne Clear",
+      "starter": "torchic",
+      "team": ["torchic", "shroomish", "wingull", "ralts", "geodude", "aron"],
+      "summary": "Solves Torchic's slow Gym 1 opening by pairing Petalburg Woods Shroomish and Route 103 Wingull before Combusken melts Mauville."
+    },
+    {
+      "id": "shiny-hunt",
+      "label": "Mew & Shiny Hunt Prep",
+      "starter": "mudkip",
+      "team": ["mudkip", "shroomish", "ralts", "wingull", "aron", "magnemite"],
+      "summary": "Pairs Shroomish status utility with bulky pivots (Marshtomp, Aron) and Ralts special pressure for Mysterious Flower and Mew hunting."
     }
   ]
 }

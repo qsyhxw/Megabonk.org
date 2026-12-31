@@ -1,4 +1,4 @@
-"""Build the Pokémon Gamma Emerald game hub, 5 guide pages, trust pages, and 404 on Megabonk.org.
+"""Build the Pokémon Gamma Emerald game hub, 8 guide pages, trust pages, and 404 on Megabonk.org.
 
 Single source of truth:
 - Game & guide data: data/pokemon-gamma-emerald-data.json
@@ -26,7 +26,7 @@ BASE = "/pokemon-gamma-emerald/"
 SITE = "https://megabonk.org"
 GAME_SLUG = "pokemon-gamma-emerald"
 AD = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
-CHANGE_DATE = "2026-12-23"
+CHANGE_DATE = "2026-12-31"
 
 
 def asset_hash(rel_path):
@@ -95,8 +95,30 @@ def fig(src, alt, eager=False, caption=""):
     )
 
 
+def media_card(src, alt, heading, body, eager=False):
+    w, h = image_dims(src)
+    ld = "eager" if eager else "lazy"
+    return (
+        f'<div class="media-card">'
+        f'<img src="{escape(src, quote=True)}" width="{w}" height="{h}" loading="{ld}" alt="{escape(alt, quote=True)}">'
+        f'<h3>{escape(heading)}</h3>'
+        f'<p>{body}</p>'
+        f'</div>'
+    )
+
+
 def icon_img(src, size=36, cls="pkm-icon"):
     return f'<img class="{cls}" src="{escape(src, quote=True)}" width="{size}" height="{size}" alt="" loading="lazy">'
+
+
+def action_strip(links, label="Next actions"):
+    items = []
+    for item in links:
+        href, text = item[0], item[1]
+        is_primary = len(item) > 2 and item[2]
+        cls = ' class="is-primary"' if is_primary else ""
+        items.append(f'<a{cls} href="{escape(href, quote=True)}">{escape(text)}</a>')
+    return f'<nav class="action-strip" aria-label="{escape(label, quote=True)}">{"".join(items)}</nav>'
 
 
 def parse_as_of(argv, codes_data):
@@ -236,20 +258,22 @@ def build_home(data, codes_eval):
     n_secrets = len(data["secrets"])
     n_fixes = len(data["fixes"])
     n_picks = len(data["early_team_picks"])
+    n_presets = len(data["team_presets"])
     status_date = codes_eval["as_of_date"]
     gj_b = data["official_builds"][0]
     itch_b = data["official_builds"][1]
 
     hero_w, hero_h = image_dims("/assets/pokemon-gamma-emerald/promo/hero-hoenn-battle-1280.webp")
 
+    # 9 balanced cards across a 12-col grid: 2 featured (6+6) + 3 spotlight single-entity deep guides (4+4+4) + 4 core tools (3+3+3+3)
     entries = [
         (
             "Featured · Setup",
             "Download, Steam Deck & Android Guide",
-            f"Game Jolt {gj_b['version']} ({gj_b['filename']}) vs itch.io {itch_b['version']} ({itch_b['filename']}), {n_platforms}-platform matrix, and Proton setup.",
+            f"Game Jolt {gj_b['version']} ({gj_b['filename']}) vs itch.io {itch_b['version']} ({itch_b['filename']}), {n_platforms}-platform filter, and Proton setup.",
             f"{BASE}download-and-platforms/",
             "/assets/pokemon-gamma-emerald/thumbs/thumb-download.webp",
-            True,
+            "featured",
         ),
         (
             f"Featured · {n_ea} Reported EA Codes",
@@ -257,44 +281,68 @@ def build_home(data, codes_eval):
             f"Copy {n_ea} community-reported Early Access Mystery Gift codes (verify at Pokémon Center 2F), {n_demo} legacy demo record, and GBA cheat limits.",
             f"{BASE}codes/",
             "/assets/pokemon-gamma-emerald/thumbs/thumb-codes.webp",
-            True,
+            "featured",
         ),
         (
-            f"{n_fixes} Fixes · UE5",
+            "Deep Guide · Mythical & Shiny",
+            "Mew & Mysterious Flower Guide",
+            "Devon Corp choice warning (skip Devon Dividends), guaranteed Shiny target priority, and UE5 client reset prep for Mew.",
+            f"{BASE}mew-and-mysterious-flower/",
+            "/assets/pokemon-gamma-emerald/thumbs/thumb-mew.webp",
+            "spotlight",
+        ),
+        (
+            "Deep Build · Route 102 Carry",
+            "Ralts Location & Gardevoir Build",
+            "Route 102 hunting prep, Gen 6 Psychic/Fairy scaling, Change Move TMs, Brawly sweep setup, and one-click Team Builder preset.",
+            f"{BASE}ralts-location-and-build/",
+            "/assets/pokemon-gamma-emerald/thumbs/thumb-ralts.webp",
+            "spotlight",
+        ),
+        (
+            f"Deep Bosses · All {n_gyms} EA Gyms",
+            "Gym Leaders: Roxanne, Brawly & Wattson",
+            "Complete 3-Gym counter plans for Mudkip, Treecko, and Torchic runs plus Mauville roadblock and 2F Trainer Rematches.",
+            f"{BASE}gym-leaders-and-bosses/",
+            "/assets/pokemon-gamma-emerald/thumbs/thumb-gyms.webp",
+            "spotlight",
+        ),
+        (
+            f"Interactive Tool · {n_presets} Presets",
+            "3-Gym Team Builder & Beginner Guide",
+            f"Zero-storage URL-shareable 6-slot team calculator, {n_picks} picks filter, starter comparison, and first 30 minutes checklist.",
+            f"{BASE}beginners-guide-and-best-team/#team-builder",
+            "/assets/pokemon-gamma-emerald/thumbs/thumb-beginner.webp",
+            "",
+        ),
+        (
+            f"{n_fixes} Fixes · Filterable",
             "Crash, Fatal Error & Save Fixes",
-            "First-boot shader black screens, community crash workarounds, single-peripheral controller rule, and Saved folder paths.",
+            "Filterable UE5 symptom matrix: shader black screen, Pure Virtual Function, single-peripheral rule, and Saved folder paths.",
             f"{BASE}crash-and-save-fixes/",
             "/assets/pokemon-gamma-emerald/thumbs/thumb-fixes.webp",
-            False,
+            "",
         ),
         (
-            f"{n_secrets} Secrets · Map",
-            "Mysterious Flower, Mew & Ralts",
-            "Community-reported Mysterious Flower & Mew hunts, Route 102 Ralts, official automatic HMs, Daycare, and 2F Rematches.",
+            f"{n_secrets} Systems · Map",
+            "Secrets, Automatic HMs & Daycare",
+            "Filter official vs community EA systems: automatic Cut/Rock Smash, 8-hour Berries, Daycare eggs, and P2P Trading.",
             f"{BASE}secrets-and-locations/",
             "/assets/pokemon-gamma-emerald/thumbs/thumb-secrets.webp",
-            False,
+            "",
         ),
         (
-            f"{n_gyms} Gyms · {n_picks} Picks",
-            "Beginner Guide & Best EA Team",
-            "First 30 minutes checklist, Mudkip vs Treecko vs Torchic for all 3 Early Access Gyms, TM Change Move screen, and post-EA Rematches.",
-            f"{BASE}beginners-guide-and-best-team/",
-            "/assets/pokemon-gamma-emerald/thumbs/thumb-beginner.webp",
-            False,
-        ),
-        (
-            "Controls · Spec",
-            "Official Controls & Hardware Specs",
-            "Full Keyboard vs Controller bindings, single-peripheral rule, and Windows 10/11 64-bit RAM/GPU requirements.",
-            f"{BASE}crash-and-save-fixes/#controls",
-            "/assets/pokemon-gamma-emerald/thumbs/thumb-fixes.webp",
-            False,
+            "Controls · Steam Deck",
+            "Steam Deck & Controller Quick Filter",
+            "Jump straight to Proton Experimental setup, 1280×720 handheld tips, and official keyboard vs gamepad bindings.",
+            f"{BASE}download-and-platforms/?platform=steam-deck",
+            "/assets/pokemon-gamma-emerald/thumbs/thumb-hm.webp",
+            "",
         ),
     ]
     entry_cards = []
-    for kicker, title, desc, href, thumb, feat in entries:
-        fcls = " featured" if feat else ""
+    for kicker, title, desc, href, thumb, kind in entries:
+        fcls = f" {kind}" if kind else ""
         entry_cards.append(
             f'<a class="pge-entry-card{fcls}" href="{escape(href, quote=True)}">'
             f'<img class="pge-entry-thumb" src="{escape(thumb, quote=True)}" width="64" height="64" alt="" loading="eager">'
@@ -317,9 +365,9 @@ def build_home(data, codes_eval):
 
     gym_items = "".join(
         f'<li><div class="preview-mini-left">{icon_img(g["ace_icon"], 34)}'
-        f'<div><strong>Gym {g["num"]}: {escape(g["leader"])}</strong> ({escape(g["city"])})<br>'
+        f'<div><a href="{BASE}gym-leaders-and-bosses/#gym-{g["num"]}"><strong>Gym {g["num"]}: {escape(g["leader"])}</strong></a> ({escape(g["city"])})<br>'
         f'<span style="font-size:0.86rem;color:var(--pge-muted)">{escape(g["type"])} · {escape(g["badge"])}</span></div></div>'
-        f'<span class="badge badge-warn">EA Part 1</span></li>'
+        f'<a class="badge badge-ok" href="{BASE}beginners-guide-and-best-team/?gym={escape(g["slug"], quote=True)}#team-builder" style="text-decoration:none;">Counters →</a></li>'
         for g in data["gyms"]
     )
 
@@ -376,16 +424,16 @@ def build_home(data, codes_eval):
         f'<div>'
         f'<span class="pge-eyebrow">Unofficial Fan Guide · Unreal Engine 5 HD-2D</span>'
         f'<h1>Pokémon Gamma Emerald Guide &amp; Wiki</h1>'
-        f'<p class="pge-hero-sub">Complete Early Access reference for UndreamedPanic\'s standalone Hoenn remake: Game Jolt ({escape(gj_b["version"])}) &amp; itch.io ({escape(itch_b["version"])}) downloads, Steam Deck Proton setup, {n_ea} reported Mystery Gift codes, UE5 crash fixes, secrets, and 3-Gym teams.</p>'
+        f'<p class="pge-hero-sub">Complete Early Access reference for UndreamedPanic\'s standalone Hoenn remake: Game Jolt ({escape(gj_b["version"])}) &amp; itch.io ({escape(itch_b["version"])}) downloads, Steam Deck Proton setup, {n_ea} reported Mystery Gift codes, Mew &amp; Ralts deep builds, 3-Gym Boss plans, and a shareable Team Builder.</p>'
         f'<div class="pge-status-strip">'
         f'<span>Windows 10/11 (64-bit) · Free</span>'
         f'<span>·</span>'
         f'<span>Early Access ({n_gyms} Gyms · 3–6 hrs)</span>'
         f'<span>·</span>'
-        f'<span>Updated {escape(status_date)}</span>'
+        f'<span>Updated {escape(data["updated"])}</span>'
         f'</div>'
         f'<div class="pge-hero-cta">'
-        f'<a class="pge-btn-primary" href="{BASE}download-and-platforms/">Download &amp; Deck</a>'
+        f'<a class="pge-btn-primary" href="{BASE}beginners-guide-and-best-team/#team-builder">3-Gym Team Builder</a>'
         f'<a class="pge-btn-secondary" href="{BASE}codes/">Codes ({n_ea} Reported)</a>'
         f'</div></div>'
         f'<aside class="pge-hero-snapshot" aria-label="Early Access quick facts">'
@@ -395,7 +443,7 @@ def build_home(data, codes_eval):
         f'<li><strong>Game Jolt</strong><span>{ext(gj_b["url"], gj_b["version"] + " · " + gj_b["filename"])}</span></li>'
         f'<li><strong>itch.io</strong><span>{ext(itch_b["url"], itch_b["version"] + " · zip")}</span></li>'
         f'<li><strong>EA Codes Tracked</strong><span>{n_ea} reported (verify at 2F)</span></li>'
-        f'<li><strong>Multiplayer &amp; Post-EA</strong><span>P2P Trading · 2F Rematches (3 Badges)</span></li>'
+        f'<li><strong>Deep Guides</strong><span><a href="{BASE}mew-and-mysterious-flower/">Mew</a> · <a href="{BASE}ralts-location-and-build/">Ralts</a> · <a href="{BASE}gym-leaders-and-bosses/">3 Gyms</a></span></li>'
         f'</ul></aside>'
         f'</div></section>'
         f'<div class="pge-container">'
@@ -413,9 +461,9 @@ def build_home(data, codes_eval):
         f'</div>'
         f'<div class="preview-panel">'
         f'<h3>Early Access {n_gyms}-Gym Progression Cap</h3>'
-        f'<p style="margin:0 0 10px;font-size:0.92rem;color:var(--pge-muted)">Collecting all {n_gyms} Badges unlocks 2F Pokémon Center Trainer Rematches; P2P Trading is built into Early Access separately.</p>'
+        f'<p style="margin:0 0 10px;font-size:0.92rem;color:var(--pge-muted)">Jump straight into each Boss breakdown or click Counters to pre-load matching squads in the Team Builder.</p>'
         f'<ul class="preview-mini-list">{gym_items}</ul>'
-        f'<a class="preview-action" href="{BASE}beginners-guide-and-best-team/#gyms">View best starter &amp; {n_picks}-pick EA team filter →</a>'
+        f'<a class="preview-action" href="{BASE}gym-leaders-and-bosses/">Open full 3-Gym Boss breakdown &amp; 2F Rematch guide →</a>'
         f'</div></div></section>'
         f'<section class="hub-band" id="vs-emerald">'
         f'<h2>Pokémon Gamma Emerald vs Original GBA Emerald</h2>'
@@ -426,14 +474,15 @@ def build_home(data, codes_eval):
         f'<section class="hub-band" id="updates">'
         f'<h2>Latest Updates &amp; Roadmap</h2>'
         f'<ul class="updates-list">'
+        f'<li><span class="updates-date">{escape(data["updated"])}</span><span>Added 3 dedicated entity guides (<a href="{BASE}mew-and-mysterious-flower/">Mew &amp; Mysterious Flower</a>, <a href="{BASE}ralts-location-and-build/">Ralts &amp; Gardevoir Build</a>, and <a href="{BASE}gym-leaders-and-bosses/">3 Gym Leaders &amp; Bosses</a>) plus an interactive URL-shareable <a href="{BASE}beginners-guide-and-best-team/#team-builder">3-Gym Team Builder</a> and cross-page filter deep links.</span></li>'
         f'<li><span class="updates-date">{escape(data["gj_modified_date"])}</span><span>Game Jolt Early Access listing updated ({ext(gj_b["url"], "Game Jolt " + gj_b["version"])}, <code>{escape(gj_b["filename"])}</code>); itch.io hosts {escape(itch_b["version"])} (<code>{escape(itch_b["filename"])}</code>).</span></li>'
-        f'<li><span class="updates-date">{escape(data["updated"])}</span><span>Published all 5 core Early Access guides covering <a href="{BASE}download-and-platforms/">{n_platforms} platforms</a>, <a href="{BASE}codes/">{n_ea} reported EA codes</a>, <a href="{BASE}crash-and-save-fixes/">{n_fixes} crash fixes</a>, <a href="{BASE}secrets-and-locations/">{n_secrets} secrets</a>, and <a href="{BASE}beginners-guide-and-best-team/">best 3-Gym teams</a>.</span></li>'
         f'<li><span class="updates-date">{escape(data["ea_release_date"])}</span><span>Official Early Access launch (Littleroot Town through Mauville City) replacing the unsupported 2025 Demo build. Next announced milestones: areas past Mauville, expanded National Dex, and localization.</span></li>'
         f'</ul></section>'
         f'{faq_section(faq_items)}'
         f'</div>'
     )
 
+    # Protect existing hub TDK (00 §5A)
     title = "Pokémon Gamma Emerald Guide & Wiki: Download, Codes & Fixes"
     desc = (
         f"Unofficial Pokémon Gamma Emerald Early Access guide: Game Jolt {gj_b['version']} & itch.io {itch_b['version']} downloads, "
@@ -503,6 +552,14 @@ def build_download_platforms(data):
         ),
     ]
 
+    dl_actions = action_strip([
+        (f"{BASE}crash-and-save-fixes/?symptom=black-screen-startup#symptom-table", "Fix First-Boot Black Screen", True),
+        (f"{BASE}crash-and-save-fixes/?symptom=controller-ui-lock#symptom-table", "Fix Steam Deck / Controller Lock"),
+        (f"{BASE}crash-and-save-fixes/?symptom=save-missing-or-update#symptom-table", "Save Backup Path"),
+        (f"{BASE}beginners-guide-and-best-team/?preset=mudkip-core#team-builder", "Plan 3-Gym Starter Team"),
+        (f"{BASE}codes/", "Check Mystery Gift Codes"),
+    ], label="Setup next steps")
+
     main_html = (
         f'<header class="article-head">'
         f'<h1>Pokémon Gamma Emerald Download: Game Jolt, Steam Deck &amp; Android</h1>'
@@ -510,7 +567,14 @@ def build_download_platforms(data):
         f'</header>'
         f'<div class="answer-panel">'
         f'<p class="lead"><strong>Direct answer:</strong> Officially, Pokémon Gamma Emerald Early Access supports <strong>Windows 10/11 (64-bit)</strong> only—choose either {ext(gj_b["url"], "Game Jolt (" + gj_b["version"] + " · " + gj_b["filename"] + ")")} or {ext(itch_b["url"], "itch.io (" + itch_b["version"] + " · " + itch_b["filename"] + ")")}. Steam Deck and Linux rely on community Proton setups, Snapdragon handheld translation (Winlator) is unofficial and crash-prone, and there is <strong>no official Android, iOS, Mac, Switch, 3DS, or GBA emulator build</strong>.</p>'
-        f'<div data-filter-root data-filter-noun="platforms">'
+        f'<div data-filter-root data-filter-noun="platforms" data-param-entity="platform">'
+        f'<div class="quick-pills" aria-label="Quick platform filters">'
+        f'<button type="button" class="quick-pill" data-quick-filter data-quick-key="entity" data-quick-val="windows-pc">Windows PC</button>'
+        f'<button type="button" class="quick-pill" data-quick-filter data-quick-key="entity" data-quick-val="steam-deck">Steam Deck (Proton)</button>'
+        f'<button type="button" class="quick-pill" data-quick-filter data-quick-key="entity" data-quick-val="ayn-thor-winlator">AYN Thor / Winlator</button>'
+        f'<button type="button" class="quick-pill" data-quick-filter data-quick-key="entity" data-quick-val="android-ios">Android / iOS</button>'
+        f'<button type="button" class="quick-pill" data-quick-filter data-quick-key="entity" data-quick-val="macos">macOS</button>'
+        f'</div>'
         f'<div class="filter-bar">'
         f'<div class="filter-field"><label for="plat-search">Search platform or tool</label><input id="plat-search" type="search" placeholder="e.g. Steam Deck, Android, Mac, Winlator" data-filter-search></div>'
         f'<div class="filter-field"><label for="plat-support">Support status</label>'
@@ -520,16 +584,20 @@ def build_download_platforms(data):
         f'<option value="workaround">Proton / community workaround</option>'
         f'<option value="unsupported">Not supported</option>'
         f'</select></div>'
+        f'<button type="button" class="filter-share" data-filter-share>Copy Share Link</button>'
         f'<button type="button" class="filter-reset" data-filter-reset>Reset</button>'
         f'</div>'
         f'<p class="filter-status" aria-live="polite" data-filter-status>Showing {n_plat} of {n_plat} platforms</p>'
+        f'<p class="share-status" aria-live="polite" data-filter-share-status></p>'
         f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Platform</th><th>Status</th><th>Install Method</th><th>Key Boundary / Notes</th></tr></thead>'
         f'<tbody data-filter-body>{"".join(rows)}</tbody></table></div>'
-        f'</div></div>'
+        f'</div>'
+        f'{dl_actions}'
+        f'</div>'
         f'{toc_bar([("pc-install", "Windows PC Install"), ("steam-deck", "Steam Deck Setup"), ("android-thor", "Android & AYN Thor"), ("specs", "System Requirements"), ("update-safe", "Safe Updating"), ("faq", "FAQ")])}'
         f'<section id="pc-install" class="section-block">'
         f'<h2>How to Download and Install on Windows PC (Game Jolt vs itch.io)</h2>'
-        f'<p>Check the two official host packages before downloading so you have the right archive tool ready:</p>'
+        f'<p>Check the two official host packages before downloading so you have the right archive tool ready (Game Jolt page last modified {escape(data["gj_modified_date"])}):</p>'
         f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Official Host</th><th>Listed Version</th><th>Archive File</th><th>Size</th><th>Extraction Tool</th></tr></thead>'
         f'<tbody>{build_rows}</tbody></table></div>'
         f'<ol>'
@@ -537,9 +605,9 @@ def build_download_platforms(data):
         f'<li>Verify at least <strong>5 GB</strong> of free space on a standard user folder (such as <code>C:\\Games\\GammaEmeraldEA\\</code>, outside protected Windows directories like <code>Program Files</code>).</li>'
         f'<li>Extract the entire archive first: use <strong>7-Zip or WinRAR</strong> for Game Jolt\'s <code>{escape(gj_b["filename"])}</code>, or built-in Windows <strong>Extract All</strong> for itch.io\'s <code>{escape(itch_b["filename"])}</code>. Never run the executable from inside an archive preview window.</li>'
         f'<li>Launch the extracted Windows 64-bit executable. If Windows SmartScreen displays an unrecognized-app prompt for the unsigned fan executable you just downloaded from an official host, verify the file source and click <strong>More info → Run anyway</strong>—do not elevate it to Administrator because of SmartScreen.</li>'
-        f'<li>On your very first launch, wait several full minutes on the black screen while Unreal Engine 5 compiles shaders (see our <a href="{BASE}crash-and-save-fixes/">Crash &amp; Fatal Error Fixes</a> if startup stalls).</li>'
+        f'<li>On your very first launch, wait several full minutes on the black screen while Unreal Engine 5 compiles shaders (see our <a href="{BASE}crash-and-save-fixes/?symptom=black-screen-startup#symptom-table">First-Boot Black Screen Fix</a> if startup stalls).</li>'
         f'</ol>'
-        f'{fig("/assets/pokemon-gamma-emerald/frames/coastal-battle-1280.webp", "Skarmory coastal trainer battle showing widescreen 2.5D Unreal Engine 5 HUD and battle log in Pokémon Gamma Emerald", eager=True, caption="Widescreen PC battle UI in Pokémon Gamma Emerald Early Access.")}'
+        f'{fig("/assets/pokemon-gamma-emerald/frames/coastal-battle-1280.webp", "Skarmory coastal trainer battle showing widescreen 2.5D Unreal Engine 5 HUD and battle log in Pokémon Gamma Emerald", eager=True)}'
         f'</section>'
         f'<section id="steam-deck" class="section-block">'
         f'<h2>Steam Deck &amp; Linux Setup Guide (Community Proton Method)</h2>'
@@ -550,7 +618,7 @@ def build_download_platforms(data):
         f'<li>Open Steam in Desktop Mode, click <strong>Games → Add a Non-Steam Game to My Library</strong>, browse to the extracted folder, and add the main Windows <code>.exe</code>.</li>'
         f'<li>Open <strong>Properties → Compatibility</strong>, enable <em>Force the use of a specific Steam Play compatibility tool</em>, and choose <strong>Proton Experimental</strong> (or the latest GE-Proton).</li>'
         f'<li>Switch back to Gaming Mode, wait out first-boot shader compilation, then set resolution to <strong>1280×720</strong> in title-screen Options.</li>'
-        f'<li>Community Steam Deck OLED showcases (August 2026) test a <strong>30 FPS</strong> cap via the SteamOS Quick Access menu; following UndreamedPanic\'s general recommendation to commit to one peripheral per session, avoid mixing trackpad/mouse and gamepad inputs mid-run.</li>'
+        f'<li>Community Steam Deck OLED showcases test a <strong>30 FPS</strong> cap via the SteamOS Quick Access menu; following UndreamedPanic\'s general recommendation to commit to one peripheral per session, avoid mixing trackpad/mouse and gamepad inputs mid-run (see <a href="{BASE}crash-and-save-fixes/?symptom=controller-ui-lock#symptom-table">Controller Lock Fix</a>).</li>'
         f'</ol></section>'
         f'<section id="android-thor" class="section-block">'
         f'<h2>Android, iPhone, AYN Thor &amp; Winlator Boundaries</h2>'
@@ -560,7 +628,7 @@ def build_download_platforms(data):
         f'<li><strong>Unofficial Winlator / GameHub Lite / GameNative route:</strong> Requires copying the extracted Windows folder onto a high-RAM Snapdragon device and tuning a Windows translation container (e.g., Turnip/Zink graphics drivers). Expect high risk of out-of-memory errors and shader timeouts with no developer support.</li>'
         f'<li><strong>Why Delta, mGBA, and JoiPlay fail:</strong> Gamma Emerald is neither a <code>.gba</code> ROM nor an RPG Maker XP project, so emulator apps and JoiPlay cannot parse it.</li>'
         f'</ul>'
-        f'{fig("/assets/pokemon-gamma-emerald/frames/hoenn-map-1280.webp", "Hand-drawn full Hoenn regional map from Pokémon Gamma Emerald Early Access showing Slateport City selected", caption="Hand-drawn Hoenn Town Map; Early Access Part 1 currently spans Littleroot Town through Mauville City.")}'
+        f'{fig("/assets/pokemon-gamma-emerald/frames/hoenn-map-1280.webp", "Hand-drawn full Hoenn regional map from Pokémon Gamma Emerald Early Access showing Slateport City selected")}'
         f'</section>'
         f'<section id="specs" class="section-block">'
         f'<h2>Official Windows System Requirements</h2>'
@@ -569,12 +637,13 @@ def build_download_platforms(data):
         f'</section>'
         f'<section id="update-safe" class="section-block">'
         f'<h2>How to Update Safely Without Losing Saves</h2>'
-        f'<p>Early Access updates ship as fresh archives rather than an auto-updater. Before replacing files, copy your <code>Saved</code> directory from <code>C:\\Users\\&lt;YourUsername&gt;\\AppData\\Local\\PokemonEmerald\\Saved</code> and check your existing install folder\'s <code>Saved/Logs/</code> folder. Extract the newer build into a clean directory and verify your save loads before removing the old folder. Next, review our <a href="{BASE}beginners-guide-and-best-team/">Beginner Guide &amp; 3-Gym Team Planner</a> or check the <a href="{BASE}codes/">Mystery Gift Codes Tracker</a>.</p>'
+        f'<p>Early Access updates ship as fresh archives rather than an auto-updater. Before replacing files, copy your <code>Saved</code> directory from <code>C:\\Users\\&lt;YourUsername&gt;\\AppData\\Local\\PokemonEmerald\\Saved</code> and check your existing install folder\'s <code>Saved/Logs/</code> folder. Extract the newer build into a clean directory and verify your save loads before removing the old folder. Next, build your party in the <a href="{BASE}beginners-guide-and-best-team/?preset=mudkip-core#team-builder">3-Gym Team Builder</a> or check the <a href="{BASE}codes/">Mystery Gift Codes Tracker</a>.</p>'
         f'</section>'
         f'{faq_section(faq_items)}'
         f'<p class="back-top"><a href="#guide">Back to top ↑</a></p>'
     )
 
+    # Protect existing TDK (00 §5A)
     title = "Pokémon Gamma Emerald Download: Game Jolt, Steam Deck & Android"
     desc = (
         f"Download Pokémon Gamma Emerald Early Access from Game Jolt ({gj_b['version']} {gj_b['filename']}) or itch.io ({itch_b['version']} zip), "
@@ -682,6 +751,14 @@ def build_codes(data, codes_data, codes_eval):
         ),
     ]
 
+    # Note: keep replay-safe links (never mention future code names in replay snapshots)
+    codes_actions = action_strip([
+        (f"{BASE}beginners-guide-and-best-team/?team=mudkip,ralts,shroomish,wingull,geodude,magnemite#team-builder", "Add Gift Slot to Team Builder", True),
+        (f"{BASE}mew-and-mysterious-flower/", "Mew & Mysterious Flower Guide"),
+        (f"{BASE}gym-leaders-and-bosses/", "3 Gym Bosses & 2F Rematches"),
+        (f"{BASE}crash-and-save-fixes/?symptom=save-missing-or-update#symptom-table", "Backup Save Before Redeeming"),
+    ], label="After redeeming codes")
+
     main_html = (
         f'<header class="article-head">'
         f'<h1>Pokémon Gamma Emerald Mystery Gift Codes &amp; Redeem Guide</h1>'
@@ -692,12 +769,13 @@ def build_codes(data, codes_data, codes_eval):
         f'{review_note}'
         f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Code</th><th>Reported Reward</th><th>First Reported</th><th>Status</th><th>Copy</th></tr></thead>'
         f'<tbody>{ea_rows}</tbody></table></div>'
+        f'{codes_actions}'
         f'</div>'
         f'{toc_bar([("how-to-redeem", "How to Redeem"), ("legacy-codes", "Legacy Demo & Expired"), ("cheats-rule", "Why GBA Cheats Fail"), ("new-codes", "Where New Codes Drop"), ("faq", "FAQ")])}'
         f'<section id="how-to-redeem" class="section-block">'
         f'<h2>How to Redeem Mystery Gift Codes (Pokémon Center 2F)</h2>'
         f'<ol>{steps_html}</ol>'
-        f'{fig("/assets/pokemon-gamma-emerald/frames/poke-center-2f-1280.webp", "Unreal Engine 5 Pokémon Center interior in Pokémon Gamma Emerald showing staircases leading to the 2nd-floor Online Counter", eager=True, caption="Head up either staircase inside any Pokémon Center to reach the 2nd-floor Online Counter.")}'
+        f'{fig("/assets/pokemon-gamma-emerald/frames/poke-center-2f-1280.webp", "Unreal Engine 5 Pokémon Center interior in Pokémon Gamma Emerald showing staircases leading to the 2nd-floor Online Counter", eager=True)}'
         f'</section>'
         f'<section id="legacy-codes" class="section-block">'
         f'<h2>Legacy Demo-Era &amp; Retired Codes ({n_demo + n_exp})</h2>'
@@ -710,8 +788,8 @@ def build_codes(data, codes_data, codes_eval):
         f'<p>Many players searching for <em>Pokémon Gamma Emerald cheat codes</em> try pasting classic Pokémon Emerald GameShark or Action Replay lines for infinite Rare Candies or Master Balls. Those hex memory patches only target Game Boy Advance emulators. Because Gamma Emerald is compiled natively in <strong>Unreal Engine 5</strong>, GBA cheat tables have no effect.</p>'
         f'<p>To progress or hunt shinies cleanly inside Early Access, use these in-game routes instead:</p>'
         f'<ul>'
-        f'<li>Check the community-reported <strong>Mysterious Flower</strong> reward at Devon Corp after Gym 1 (see our <a href="{BASE}secrets-and-locations/">Secrets &amp; Locations Guide</a>).</li>'
-        f'<li>Earn all 3 Early Access Badges to unlock <strong>Pokémon Center 2F Trainer Rematches</strong> for repeatable XP and cash.</li>'
+        f'<li>Check the community-reported <strong>Mysterious Flower</strong> reward at Devon Corp after Gym 1 (see our dedicated <a href="{BASE}mew-and-mysterious-flower/">Mew &amp; Mysterious Flower Guide</a>).</li>'
+        f'<li>Earn all 3 Early Access Badges to unlock <strong>Pokémon Center 2F Trainer Rematches</strong> for repeatable XP and cash (see <a href="{BASE}gym-leaders-and-bosses/#rematches">3 Gym Bosses &amp; Rematches</a>).</li>'
         f'<li>Use Early Access\'s built-in <strong>Peer-to-Peer (P2P) Trading</strong> with friends to share catches and shiny hunts.</li>'
         f'</ul></section>'
         f'<section id="new-codes" class="section-block">'
@@ -722,6 +800,7 @@ def build_codes(data, codes_data, codes_eval):
         f'<p class="back-top"><a href="#guide">Back to top ↑</a></p>'
     )
 
+    # Strictly preserve winning page TDK (00 §5A)
     title = "Pokémon Gamma Emerald Mystery Gift Codes & Redeem Guide"
     desc = (
         f"Track {n_ea} community-reported Early Access Mystery Gift codes and {n_demo} legacy demo record for Pokémon Gamma Emerald "
@@ -742,7 +821,7 @@ def build_codes(data, codes_data, codes_eval):
 def build_crash_fixes(data):
     n_fixes = len(data["fixes"])
     fix_rows = "".join(
-        f'<tr id="fix-{escape(f["slug"], quote=True)}">'
+        f'<tr id="fix-{escape(f["slug"], quote=True)}" data-slug="{escape(f["slug"], quote=True)}" data-category="{escape(f["category"], quote=True)}">'
         f'<td><strong>{escape(f["symptom"])}</strong></td>'
         f'<td>{escape(f["cause"])}</td>'
         f'<td>{escape(f["fix"])}</td></tr>'
@@ -768,6 +847,13 @@ def build_crash_fixes(data):
         ),
     ]
 
+    fix_actions = action_strip([
+        (f"{BASE}download-and-platforms/?platform=steam-deck", "Steam Deck Proton Setup", True),
+        (f"{BASE}download-and-platforms/?platform=windows-pc", "Verify Official PC Archive"),
+        (f"{BASE}mew-and-mysterious-flower/#reset-loop", "UE5 Shiny Reset Loop"),
+        (f"{BASE}beginners-guide-and-best-team/#team-builder", "Open 3-Gym Team Builder"),
+    ], label="Troubleshooting next steps")
+
     main_html = (
         f'<header class="article-head">'
         f'<h1>Pokémon Gamma Emerald Crash Fixes, Fatal Error &amp; Save Location</h1>'
@@ -780,20 +866,44 @@ def build_crash_fixes(data):
         f'<li><strong>Stick to one peripheral (official):</strong> Use controller only or keyboard only—mixing inputs clogs UI menus.</li>'
         f'<li><strong>Lower Shadow &amp; Texture Buffer (2025 Demo workaround):</strong> Set both to Low in title Options before loading.</li>'
         f'<li><strong>Use an English IME &amp; writable folder:</strong> Extract outside <code>Program Files</code> and keep Windows keyboard on English.</li>'
-        f'</ol></div>'
+        f'</ol>'
+        f'{fix_actions}'
+        f'</div>'
         f'{toc_bar([("symptom-table", "All 7 Symptom Fixes"), ("controls", "Official Controls & Controller Fix"), ("save-location", "Save File & Logs Path"), ("report-bug", "Bug Reports"), ("faq", "FAQ")])}'
         f'<section id="symptom-table" class="section-block">'
         f'<h2>All {n_fixes} Crash, Black Screen &amp; Performance Fixes</h2>'
-        f'<p>The table below separates <strong>official Early Access known issues</strong> (first-boot shader compilation, low-RAM async/battle hitching, and single-peripheral UI locks) from <strong>community-reported workarounds</strong> (such as the June 2025 Demo low-shadow workaround for Pure Virtual Function errors).</p>'
+        f'<p>Filter by symptom or category below—every view supports direct <code>?symptom=</code> and <code>?category=</code> links you can share or bookmark.</p>'
+        f'<div data-filter-root data-filter-noun="fixes" data-param-entity="symptom" data-filter-hash="#symptom-table">'
+        f'<div class="quick-pills" aria-label="Quick symptom filters">'
+        f'<button type="button" class="quick-pill" data-quick-filter data-quick-key="entity" data-quick-val="pure-virtual-function">Pure Virtual Function</button>'
+        f'<button type="button" class="quick-pill" data-quick-filter data-quick-key="entity" data-quick-val="black-screen-startup">Black Screen</button>'
+        f'<button type="button" class="quick-pill" data-quick-filter data-quick-key="entity" data-quick-val="controller-ui-lock">Controller Lock</button>'
+        f'<button type="button" class="quick-pill" data-quick-filter data-quick-key="entity" data-quick-val="save-missing-or-update">Save / Update Loss</button>'
+        f'</div>'
+        f'<div class="filter-bar">'
+        f'<div class="filter-field"><label for="fix-search">Search error or keyword</label><input id="fix-search" type="search" placeholder="e.g. Line 439, shader, controller, Saved" data-filter-search></div>'
+        f'<div class="filter-field"><label for="fix-cat">Issue category</label>'
+        f'<select id="fix-cat" data-filter-key="category">'
+        f'<option value="all">All {n_fixes} fixes</option>'
+        f'<option value="crash">Crash &amp; startup errors</option>'
+        f'<option value="controller">Controller &amp; UI lock</option>'
+        f'<option value="save">Saves &amp; settings</option>'
+        f'<option value="performance">Performance &amp; loading</option>'
+        f'</select></div>'
+        f'<button type="button" class="filter-share" data-filter-share>Copy Share Link</button>'
+        f'<button type="button" class="filter-reset" data-filter-reset>Reset</button>'
+        f'</div>'
+        f'<p class="filter-status" aria-live="polite" data-filter-status>Showing {n_fixes} of {n_fixes} fixes</p>'
+        f'<p class="share-status" aria-live="polite" data-filter-share-status></p>'
         f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Symptom</th><th>Cause &amp; Scope</th><th>Recommended Fix</th></tr></thead>'
-        f'<tbody>{fix_rows}</tbody></table></div>'
-        f'</section>'
+        f'<tbody data-filter-body>{fix_rows}</tbody></table></div>'
+        f'</div></section>'
         f'<section id="controls" class="section-block">'
         f'<h2>Official Controls &amp; Single-Peripheral Controller Rule</h2>'
         f'<div class="callout"><strong>Official developer guidance:</strong> UndreamedPanic strongly recommends committing to a single peripheral per session because switching between controller, keyboard, and mouse can clog the Unreal Engine UI system and cause unexpected menu bugs.</div>'
         f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Action</th><th>Keyboard</th><th>Controller</th></tr></thead>'
         f'<tbody>{ctrl_rows}</tbody></table></div>'
-        f'{fig("/assets/pokemon-gamma-emerald/frames/change-move-tms-1280.webp", "Change Move and Available TMs menu showing LB and RB controller shoulder prompts in Pokémon Gamma Emerald", eager=True, caption="In-game menus display controller prompts like LB/RB Cycle Moves—stay on one input device to avoid UI lockups.")}'
+        f'{fig("/assets/pokemon-gamma-emerald/frames/change-move-tms-1280.webp", "Change Move and Available TMs menu showing LB and RB controller shoulder prompts in Pokémon Gamma Emerald", eager=True)}'
         f'</section>'
         f'<section id="save-location" class="section-block">'
         f'<h2>Save File Location, Manual Saving &amp; Soft Resets</h2>'
@@ -801,9 +911,9 @@ def build_crash_fixes(data):
         f'<li><strong>Windows Save &amp; Config Path (community-reported):</strong> <code>C:\\Users\\&lt;YourUsername&gt;\\AppData\\Local\\PokemonEmerald\\Saved</code> (press <code>Win + R</code>, type <code>%LOCALAPPDATA%\\PokemonEmerald\\Saved</code>, and press Enter).</li>'
         f'<li><strong>Crash Logs Folder (official):</strong> Inside your extracted game install directory under <code>Saved/Logs/</code>. Attach the latest log file when reporting a crash.</li>'
         f'<li><strong>Save Often:</strong> Open the menu with <code>Escape</code>, <code>Tab</code>, or <code>Start</code> and save manually every 15–20 minutes, especially before major cave transitions or using rare one-time items.</li>'
-        f'<li><strong>Resetting for Shinies:</strong> Classic GBA soft-reset shortcuts do not exist in UE5. Close the window cleanly and relaunch the executable when resetting encounters.</li>'
+        f'<li><strong>Resetting for Shinies:</strong> Classic GBA soft-reset shortcuts do not exist in UE5. Close the window cleanly and relaunch the executable when resetting encounters (see our <a href="{BASE}mew-and-mysterious-flower/#reset-loop">Mew &amp; Mysterious Flower Reset Loop</a>).</li>'
         f'</ul>'
-        f'{fig("/assets/pokemon-gamma-emerald/frames/birch-lab-1280.webp", "Professor Birch laboratory interior rendered in Unreal Engine 5 inside Pokémon Gamma Emerald", caption="Installing on an SSD helps reduce official known async loading pauses on lower-spec PCs.")}'
+        f'{fig("/assets/pokemon-gamma-emerald/frames/birch-lab-1280.webp", "Professor Birch laboratory interior rendered in Unreal Engine 5 inside Pokémon Gamma Emerald")}'
         f'</section>'
         f'<section id="report-bug" class="section-block">'
         f'<h2>Still Crashing? How to Submit a Useful Crash Report</h2>'
@@ -813,6 +923,7 @@ def build_crash_fixes(data):
         f'<p class="back-top"><a href="#guide">Back to top ↑</a></p>'
     )
 
+    # Protect existing TDK (00 §5A)
     title = "Pokémon Gamma Emerald Crash Fixes, Fatal Error & Save Location"
     desc = (
         f"Fix {n_fixes} Pokémon Gamma Emerald UE5 issues: first-launch shader black screen, Pure Virtual Function workarounds, "
@@ -825,21 +936,28 @@ def build_crash_fixes(data):
         main_html,
         "/assets/pokemon-gamma-emerald/frames/change-move-tms-800.webp",
         fmt="fix",
+        tools=True,
     )
     return html, [q for q, _ in faq_items]
 
 
 def build_secrets_locations(data):
     n_sec = len(data["secrets"])
-    sec_rows = "".join(
-        f'<tr>'
-        f'<td><div class="cell-entity">{icon_img(s["icon"], 36)}<a href="#secret-{escape(s["slug"], quote=True)}">{escape(s["name"])}</a></div></td>'
-        f'<td>{escape(s["type"])}</td>'
-        f'<td>{escape(s["location"])}</td>'
-        f'<td>{escape(s["requirement"])}</td>'
-        f'</tr>'
-        for s in data["secrets"]
-    )
+    sec_rows = []
+    for s in data["secrets"]:
+        deep_link = (
+            f' <a href="{escape(s["deep_url"], quote=True)}" style="font-size:0.84rem;">Full guide →</a>'
+            if s.get("deep_url")
+            else ""
+        )
+        sec_rows.append(
+            f'<tr data-slug="{escape(s["slug"], quote=True)}" data-scope="{escape(s["scope"], quote=True)}">'
+            f'<td><div class="cell-entity">{icon_img(s["icon"], 36)}<div><a href="#secret-{escape(s["slug"], quote=True)}">{escape(s["name"])}</a>{deep_link}</div></div></td>'
+            f'<td>{escape(s["type"])}</td>'
+            f'<td>{escape(s["location"])}</td>'
+            f'<td>{escape(s["requirement"])}</td>'
+            f'</tr>'
+        )
 
     faq_items = [
         (
@@ -856,6 +974,13 @@ def build_secrets_locations(data):
         ),
     ]
 
+    sec_actions = action_strip([
+        (f"{BASE}mew-and-mysterious-flower/", "Mew & Mysterious Flower Deep Guide", True),
+        (f"{BASE}ralts-location-and-build/", "Ralts Route 102 & Gardevoir Build"),
+        (f"{BASE}gym-leaders-and-bosses/", "3 Gym Bosses & 2F Rematches"),
+        (f"{BASE}beginners-guide-and-best-team/?preset=shiny-hunt#team-builder", "Shiny-Hunt Team Preset"),
+    ], label="Secrets next steps")
+
     main_html = (
         f'<header class="article-head">'
         f'<h1>Pokémon Gamma Emerald Secrets: Mysterious Flower, Mew &amp; Ralts</h1>'
@@ -864,16 +989,31 @@ def build_secrets_locations(data):
         f'<div class="answer-panel">'
         f'<p class="lead"><strong>Quick Early Access route summary:</strong> Official EA systems include <strong>Automatic HMs</strong>, <strong>Daycare breeding</strong>, <strong>8-hour real-time Berries</strong>, built-in <strong>P2P Trading</strong>, and <strong>3-Badge 2F Rematches</strong>. Community Early Access guides also highlight <strong>Route 102 Ralts</strong>, the one-time <strong>Mysterious Flower</strong> at Devon Corp, and <strong>Mew</strong> shiny hunts (verify details on your current build).</p>'
         f'{fig("/assets/pokemon-gamma-emerald/frames/hoenn-map-1280.webp", "Hand-drawn full Hoenn regional map from Pokémon Gamma Emerald Early Access showing Slateport City selected", eager=True)}'
+        f'{sec_actions}'
         f'</div>'
         f'{toc_bar([("secrets-index", "All 6 Secrets Table"), ("secret-mysterious-flower", "Mysterious Flower"), ("secret-mew-shiny-hunt", "Mew & Shiny Mew"), ("secret-ralts-route-102", "Ralts & Early Rares"), ("secret-automatic-hms-cut", "Automatic HMs & Cut"), ("secret-daycare-berries", "Daycare & Rematches"), ("faq", "FAQ")])}'
         f'<section id="secrets-index" class="section-block">'
         f'<h2>All {n_sec} Early Access Secrets, QoL &amp; Rare Locations</h2>'
+        f'<div data-filter-root data-filter-noun="secrets" data-param-entity="secret" data-filter-hash="#secrets-index">'
+        f'<div class="filter-bar">'
+        f'<div class="filter-field"><label for="sec-search">Search secret, town, or system</label><input id="sec-search" type="search" placeholder="e.g. Mysterious Flower, Ralts, Daycare, HM" data-filter-search></div>'
+        f'<div class="filter-field"><label for="sec-scope">Source scope</label>'
+        f'<select id="sec-scope" data-filter-key="scope">'
+        f'<option value="all">All {n_sec} entries</option>'
+        f'<option value="official">Official EA systems</option>'
+        f'<option value="community">Community-reported hunts</option>'
+        f'</select></div>'
+        f'<button type="button" class="filter-share" data-filter-share>Copy Share Link</button>'
+        f'<button type="button" class="filter-reset" data-filter-reset>Reset</button>'
+        f'</div>'
+        f'<p class="filter-status" aria-live="polite" data-filter-status>Showing {n_sec} of {n_sec} secrets</p>'
+        f'<p class="share-status" aria-live="polite" data-filter-share-status></p>'
         f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Secret / System</th><th>Source Scope</th><th>Location</th><th>Unlock Requirement</th></tr></thead>'
-        f'<tbody>{sec_rows}</tbody></table></div>'
-        f'</section>'
+        f'<tbody data-filter-body>{"".join(sec_rows)}</tbody></table></div>'
+        f'</div></section>'
         f'<section id="secret-mysterious-flower" class="section-block">'
         f'<h2>Mysterious Flower (Community-Reported Guaranteed Shiny)</h2>'
-        f'<div class="callout"><strong>Community EA note:</strong> August 2026 Early Access gameplay guides report choosing <strong>Mysterious Flower</strong> over Devon Dividends cash at Devon Corp for a single-use guaranteed Shiny item. Because this mechanic is community-reported rather than documented in official patch notes, save manually before claiming or using it.</div>'
+        f'<div class="callout"><strong>Community EA note:</strong> August 2026 Early Access gameplay guides report choosing <strong>Mysterious Flower</strong> over Devon Dividends cash at Devon Corp for a single-use guaranteed Shiny item. Read our full <a href="{BASE}mew-and-mysterious-flower/">Mew &amp; Mysterious Flower Guide</a> for the complete Devon Corp comparison table and target list before spending it.</div>'
         f'<ol>'
         f'<li>Defeat <strong>Roxanne</strong> at the Rustboro City Gym to earn the Stone Badge.</li>'
         f'<li>Follow the Rustboro story east to rescue the Wingull in the cave and recover Devon Goods.</li>'
@@ -882,22 +1022,22 @@ def build_secrets_locations(data):
         f'</ol></section>'
         f'<section id="secret-mew-shiny-hunt" class="section-block">'
         f'<h2>Mew &amp; Shiny Mew Hunting (Community-Reported EA Route)</h2>'
-        f'<p>Early Access shiny-hunting showcases feature players encountering and shiny hunting Mew inside Gamma Emerald, though UndreamedPanic has not published official spawn tables or shiny odds.</p>'
+        f'<p>Early Access shiny-hunting showcases feature players encountering and shiny hunting Mew inside Gamma Emerald, though UndreamedPanic has not published official spawn tables or shiny odds. See our dedicated <a href="{BASE}mew-and-mysterious-flower/#mew-hunt">Mew &amp; Shiny Mew Prep Guide</a> or load the <a href="{BASE}beginners-guide-and-best-team/?preset=shiny-hunt#team-builder">Shiny-Hunt Prep Squad in the Team Builder</a>.</p>'
         f'<ul>'
-        f'<li><strong>Prepare Repels &amp; extra Balls:</strong> Community hunters bring Repels to cut down standard wild interruptions alongside status moves (like Shroomish\'s Stun Spore) and plenty of Poké Balls.</li>'
-        f'<li><strong>Manual save &amp; client restart:</strong> Community shiny-hunt clips show players saving manually before an attempt and closing/relaunching the Windows client between tries because GBA button soft resets do not exist in UE5 (exact spawn-loop rules are community-reported rather than officially documented; see <a href="{BASE}crash-and-save-fixes/#save-location">Save &amp; Reset Rules</a>).</li>'
+        f'<li><strong>Prepare Repels &amp; extra Balls:</strong> Bring Repels to cut down standard wild interruptions alongside status moves (like Shroomish\'s Stun Spore) and plenty of Poké Balls.</li>'
+        f'<li><strong>Manual save &amp; client restart:</strong> Save manually before an attempt and close/relaunch the Windows client between tries because GBA button soft resets do not exist in UE5 (see <a href="{BASE}crash-and-save-fixes/?symptom=save-missing-or-update#symptom-table">Save &amp; Reset Rules</a>).</li>'
         f'</ul></section>'
         f'<section id="secret-ralts-route-102" class="section-block">'
         f'<h2>Ralts Location, Beldum &amp; Day/Night Encounters</h2>'
         f'<ul>'
-        f'<li><strong>Ralts (Route 102, community-reported):</strong> Community Early Access guides report Ralts as a rare tall-grass catch between Oldale Town and Petalburg City (official EA encounter tables and rates are not published). If you catch one early, it serves as a strong Psychic answer for Brawly in our <a href="{BASE}beginners-guide-and-best-team/">Best Early Access Team</a>.</li>'
+        f'<li><strong>Ralts (Route 102, community-reported):</strong> Rare tall-grass catch between Oldale Town and Petalburg City (official EA encounter tables and rates are not published). Follow our full <a href="{BASE}ralts-location-and-build/">Ralts Location &amp; Gardevoir Build Guide</a> for Route 102 prep, Change Move TMs, and Gym 2 (Brawly) counters.</li>'
         f'<li><strong>Official Day/Night Shift:</strong> Gamma Emerald includes a real-time Day/Night system that adjusts wild encounters with the time of day, so check routes during both daytime and nighttime windows.</li>'
         f'<li><strong>Beldum &amp; Late-Hoenn Targets:</strong> In vanilla Emerald, Steven\'s gift Beldum does not unlock until Mossdeep City well past Mauville. Early Access currently ends at the Mauville roadblock, so National Dex targets past Part 1 await future chapters (or community trades via built-in P2P Trading and reported <a href="{BASE}codes/">Mystery Gift Codes</a>).</li>'
         f'</ul></section>'
         f'<section id="secret-automatic-hms-cut" class="section-block">'
         f'<h2>Automatic HMs (Official Early Access Feature)</h2>'
         f'<p>Officially confirmed by UndreamedPanic: HMs are automatic in Early Access. Once you obtain an HM item (such as Cut in Rustboro City or Rock Smash in Mauville progression), walk up to small trees, cracked rocks, or boulders and press Confirm—your party clears the obstacle automatically without spending a move slot.</p>'
-        f'{fig("/assets/pokemon-gamma-emerald/frames/auto-hm-rock-1280.webp", "Cave overworld screen showing Your Pokémon came to break the rock for you automatic HM prompt with follower Pokémon", caption="Official Automatic HM system clearing a rock on interact while your lead Pokémon follows behind you.")}'
+        f'{fig("/assets/pokemon-gamma-emerald/frames/auto-hm-rock-1280.webp", "Cave overworld screen showing Your Pokémon came to break the rock for you automatic HM prompt with follower Pokémon")}'
         f'</section>'
         f'<section id="secret-daycare-berries" class="section-block">'
         f'<h2>Full Daycare Breeding, 8-Hour Berries, P2P Trading &amp; 2F Rematches</h2>'
@@ -906,15 +1046,16 @@ def build_secrets_locations(data):
         f'<li><strong>Full Daycare Breeding:</strong> Implemented in Early Access for egg hatching and breeding projects.</li>'
         f'<li><strong>8-Hour Real-Time Berries:</strong> Planted Berries follow your real-world clock and take <strong>8 real hours</strong> to grow.</li>'
         f'<li><strong>Built-In P2P Trading:</strong> Peer-to-peer trading is built directly into Early Access so friends can trade or shiny hunt together (no 3-Badge gate is stated by the developer).</li>'
-        f'<li><strong>2F Pokémon Center Rematches (3-Badge Unlock):</strong> Once you hold the Stone Badge, Knuckle Badge, and Dynamo Badge, talk to the attendant on the 2nd floor of any Pokémon Center to rematch trainers.</li>'
+        f'<li><strong>2F Pokémon Center Rematches (3-Badge Unlock):</strong> Once you hold the Stone Badge, Knuckle Badge, and Dynamo Badge, talk to the attendant on the 2nd floor of any Pokémon Center to rematch trainers (see <a href="{BASE}gym-leaders-and-bosses/#rematches">3 Gym Bosses &amp; Rematch Guide</a>).</li>'
         f'<li><strong>Game Corner:</strong> Added in Early Access, though the developer notes some listed Pokémon prizes are currently out of stock.</li>'
         f'</ul>'
-        f'{fig("/assets/pokemon-gamma-emerald/frames/egg-hatch-1280.webp", "Pixel egg hatching under a dark spotlight in Pokémon Gamma Emerald Daycare system", caption="Full Daycare egg breeding is already active in Early Access Part 1.")}'
+        f'{fig("/assets/pokemon-gamma-emerald/frames/egg-hatch-1280.webp", "Pixel egg hatching under a dark spotlight in Pokémon Gamma Emerald Daycare system")}'
         f'</section>'
         f'{faq_section(faq_items)}'
         f'<p class="back-top"><a href="#guide">Back to top ↑</a></p>'
     )
 
+    # Protect existing TDK (00 §5A)
     title = "Pokémon Gamma Emerald Secrets: Mysterious Flower, Mew & Ralts"
     desc = (
         f"All {n_sec} Pokémon Gamma Emerald Early Access secrets and systems: community-reported Mysterious Flower & Mew hunts, "
@@ -927,6 +1068,7 @@ def build_secrets_locations(data):
         main_html,
         "/assets/pokemon-gamma-emerald/frames/hoenn-map-800.webp",
         fmt="location",
+        tools=True,
     )
     return html, [q for q, _ in faq_items]
 
@@ -934,6 +1076,7 @@ def build_secrets_locations(data):
 def build_beginner_team(data):
     n_gyms = len(data["gyms"])
     n_picks = len(data["early_team_picks"])
+    n_presets = len(data["team_presets"])
 
     starter_cards = []
     for st in data["starters"]:
@@ -946,7 +1089,9 @@ def build_beginner_team(data):
             f'<li><strong>Gym 1 (Roxanne):</strong> {escape(st["roxanne"])}</li>'
             f'<li><strong>Gym 2 (Brawly):</strong> {escape(st["brawly"])}</li>'
             f'<li><strong>Gym 3 (Wattson):</strong> {escape(st["wattson"])}</li>'
-            f'</ul></article>'
+            f'</ul>'
+            f'<p style="margin:10px 0 0;"><a href="{BASE}beginners-guide-and-best-team/?preset={escape(st["preset"], quote=True)}#team-builder"><strong>Load {escape(st["slug"].title())} preset in Team Builder →</strong></a></p>'
+            f'</article>'
         )
 
     gym_cards = []
@@ -956,22 +1101,46 @@ def build_beginner_team(data):
             f'<h3>{icon_img(g["ace_icon"], 40)} Gym {g["num"]}: {escape(g["leader"])}</h3>'
             f'<p><strong>{escape(g["city"])}</strong> · {escape(g["type"])} Type · <em>{escape(g["badge"])}</em></p>'
             f'<p><strong>Best counters:</strong> {escape(g["counters"])}</p>'
-            f'<p>{escape(g["note"])}</p></article>'
+            f'<p>{escape(g["note"])}</p>'
+            f'<p style="margin:10px 0 0;"><a href="{BASE}gym-leaders-and-bosses/#gym-{g["num"]}">Full {escape(g["leader"])} Boss guide →</a> · <a href="{BASE}beginners-guide-and-best-team/?gym={escape(g["slug"], quote=True)}#team-builder">Filter counters</a></p>'
+            f'</article>'
         )
 
     pick_rows = []
     for p in data["early_team_picks"]:
         vs_key = p["best_vs"].lower()
         role_key = p["role"].lower()
+        deep_tag = (
+            f' <a href="{escape(p["deep_url"], quote=True)}" style="font-size:0.82rem;">Build guide →</a>'
+            if p.get("deep_url")
+            else ""
+        )
         pick_rows.append(
             f'<tr data-slug="{escape(p["slug"], quote=True)}" data-gym="{escape(vs_key, quote=True)}" data-role="{escape(role_key, quote=True)}">'
-            f'<td><div class="cell-entity">{icon_img(p["icon"], 36)}<span>{escape(p["name"])}</span></div></td>'
+            f'<td><div class="cell-entity">{icon_img(p["icon"], 36)}<div><span>{escape(p["name"])}</span>{deep_tag}</div></div></td>'
             f'<td>{escape(p["types"])}</td>'
             f'<td>{escape(p["location"])}</td>'
             f'<td><strong>{escape(p["best_vs"])}</strong></td>'
             f'<td>{escape(p["note"])}</td>'
+            f'<td><button type="button" class="tb-add-btn" data-tb-add="{escape(p["slug"], quote=True)}">+ Add</button></td>'
             f'</tr>'
         )
+
+    preset_btns = "".join(
+        f'<button type="button" class="preset-btn" data-tb-preset="{escape(pr["id"], quote=True)}">{escape(pr["label"])}</button>'
+        for pr in data["team_presets"]
+    )
+    pool_btns = "".join(
+        f'<button type="button" class="tb-pool-btn" data-tb-toggle="{escape(p["slug"], quote=True)}">'
+        f'{icon_img(p["icon"], 26)}<span>{escape(p["name"])}</span></button>'
+        for p in data["early_team_picks"]
+        if not p.get("is_starter")
+    )
+
+    builder_payload = json.dumps(
+        {"picks": data["early_team_picks"], "presets": data["team_presets"]},
+        ensure_ascii=False,
+    ).replace("</", "<\\/")
 
     faq_items = [
         (
@@ -988,6 +1157,15 @@ def build_beginner_team(data):
         ),
     ]
 
+    bg_actions = action_strip([
+        ("#team-builder", f"Open 3-Gym Team Builder ({n_presets} Presets)", True),
+        (f"{BASE}gym-leaders-and-bosses/", "All 3 Gym Leaders & Bosses"),
+        (f"{BASE}ralts-location-and-build/", "Ralts Route 102 & Gardevoir Build"),
+        (f"{BASE}mew-and-mysterious-flower/", "Mew & Mysterious Flower Shiny"),
+        (f"{BASE}codes/", "Mystery Gift Codes"),
+        (f"{BASE}crash-and-save-fixes/?symptom=controller-ui-lock#symptom-table", "Fix Controller / Crash Issues"),
+    ], label="Beginner & team next steps")
+
     main_html = (
         f'<header class="article-head">'
         f'<h1>Pokémon Gamma Emerald Beginner Guide, 3 Gyms &amp; Best Team</h1>'
@@ -999,22 +1177,55 @@ def build_beginner_team(data):
         f'<li><strong>Stick to one input:</strong> Controller only or keyboard only—mixing inputs clogs menus.</li>'
         f'<li><strong>Pick Mudkip</strong> to sweep Gym 1 (Roxanne) and wall Gym 3 (Wattson) once evolved.</li>'
         f'<li><strong>Save manually (Escape/Tab/Start)</strong> every 15–20 minutes (developer advises saving often).</li>'
-        f'<li><strong>Search Route 102 for Ralts</strong> (or Route 103/104 for Wingull) for Gym 2 (Brawly).</li>'
+        f'<li><strong>Search Route 102 for Ralts</strong> (see our <a href="{BASE}ralts-location-and-build/">Ralts Build Guide</a>) or Route 103/104 for Wingull for Gym 2 (Brawly).</li>'
         f'<li><strong>Test reported 2F Mystery Gift codes</strong> (such as <code>ZAPPY</code>) via our <a href="{BASE}codes/">Codes Tracker</a>.</li>'
         f'<li><strong>Teach TMs in Change Move</strong> (<em>Available TMs</em> tab), not from the Bag.</li>'
-        f'<li><strong>Check Devon Corp rewards</strong> after Gym 1 (community guides recommend Mysterious Flower over cash).</li>'
-        f'</ol></div>'
-        f'{toc_bar([("starters", "Best Starter"), ("team-planner", "10 Best EA Team Picks"), ("gyms", "All 3 EA Gyms"), ("mechanics", "Key UE5 QoL Mechanics"), ("mistakes", "Common Mistakes"), ("faq", "FAQ")])}'
+        f'<li><strong>Check Devon Corp rewards</strong> after Gym 1 (pick <a href="{BASE}mew-and-mysterious-flower/">Mysterious Flower</a> over cash).</li>'
+        f'</ol>'
+        f'{bg_actions}'
+        f'</div>'
+        f'{toc_bar([("team-builder", "Interactive Team Builder"), ("starters", "Best Starter"), ("team-planner", "10 Best EA Team Picks"), ("gyms", "All 3 EA Gyms"), ("mechanics", "Key UE5 QoL Mechanics"), ("mistakes", "Common Mistakes"), ("faq", "FAQ")])}'
+        f'<section id="team-builder" class="section-block">'
+        f'<h2>Interactive 3-Gym Team Builder &amp; Coverage Calculator</h2>'
+        f'<p>Build a 6-Pokémon Early Access squad, check live coverage across Roxanne, Brawly, Wattson, and 2F Trainer Rematches, and share your exact lineup via URL parameters (<code>?preset=</code>, <code>?starter=</code>, or <code>?team=</code>) with zero browser storage or logins.</p>'
+        f'<div class="builder-shell" id="pge-team-builder">'
+        f'<div class="builder-top">'
+        f'<h3>Early Access 6-Slot Squad Builder</h3>'
+        f'<span class="budget-pill" id="tb-count">6 / 6 Slots</span>'
+        f'</div>'
+        f'<div class="preset-row" aria-label="One-click team presets">{preset_btns}</div>'
+        f'<div class="builder-controls">'
+        f'<div class="filter-field"><label for="tb-starter">Starter Pokémon</label>'
+        f'<select id="tb-starter">'
+        f'<option value="mudkip">Mudkip → Marshtomp (Water/Ground · S-Tier)</option>'
+        f'<option value="treecko">Treecko → Grovyle (Grass · A-Tier)</option>'
+        f'<option value="torchic">Torchic → Combusken (Fire/Fighting · A-Tier)</option>'
+        f'</select></div>'
+        f'<div class="builder-actions">'
+        f'<button type="button" class="filter-share" id="tb-share">Copy Share Link</button>'
+        f'<button type="button" class="copy-btn" id="tb-copy">Copy Team Summary</button>'
+        f'<button type="button" class="filter-reset" id="tb-reset">Reset</button>'
+        f'</div></div>'
+        f'<p class="loadout-summary" id="tb-summary" style="margin-bottom:12px;">Balanced 6-slot core built around Marshtomp (Roxanne + Wattson) and Ralts (Brawly), with zero weak links through 2F Rematches.</p>'
+        f'<div class="tb-slots-grid" id="tb-slots" aria-label="Active 6-Pokémon squad"></div>'
+        f'<p class="tb-pool-label">Toggle Early Access teammates (up to 6 total):</p>'
+        f'<div class="tb-pool" aria-label="Early Access teammate pool">{pool_btns}</div>'
+        f'<div class="tb-coverage-grid" id="tb-coverage" aria-label="3-Gym coverage breakdown"></div>'
+        f'<ul class="tb-alerts" id="tb-alerts" aria-live="polite"></ul>'
+        f'<p class="share-status" id="tb-copy-status" aria-live="polite"></p>'
+        f'</div>'
+        f'<script type="application/json" id="pge-builder-data">{builder_payload}</script>'
+        f'</section>'
         f'<section id="starters" class="section-block">'
         f'<h2>Best Starter for Early Access (Mudkip vs Treecko vs Torchic)</h2>'
         f'<p>Early Access spans roughly 3–6 hours through Mauville City using <strong>Gen 6 Physical/Special split</strong> formulas and Single Battles only. Here is how all three Hoenn starters line up against the {n_gyms} available Gyms.</p>'
         f'<div class="card-grid">{"".join(starter_cards)}</div>'
-        f'{fig("/assets/pokemon-gamma-emerald/frames/birch-lab-1280.webp", "Professor Birch laboratory interior in Littleroot Town rebuilt in Unreal Engine 5", eager=True, caption="Your starter choice sets the pace for all 3 Early Access Gyms from Littleroot through Mauville.")}'
+        f'{fig("/assets/pokemon-gamma-emerald/frames/birch-lab-1280.webp", "Professor Birch laboratory interior in Littleroot Town rebuilt in Unreal Engine 5", eager=True)}'
         f'</section>'
         f'<section id="team-planner" class="section-block">'
         f'<h2>Best Early Access Team Picks ({n_picks} Recommended Pokémon)</h2>'
-        f'<p>Filter the {n_picks} highest-value Early Access catches and reported gifts by target Gym or search term. A balanced 6-Pokémon core for Part 1 is <strong>Marshtomp + Gardevoir (Ralts) + Shroomish + Wingull + Geodude + Aron</strong> (or Shiny Magnemite if <code>ZAPPY</code> claims on your build).</p>'
-        f'<div data-filter-root data-filter-noun="team picks">'
+        f'<p>Filter the {n_picks} highest-value Early Access catches and reported gifts by target Gym, search keyword, or direct URL (<code>?gym=wattson</code>, <code>?pokemon=ralts</code>). Click <strong>+ Add</strong> on any row to toggle it directly inside the Team Builder above.</p>'
+        f'<div data-filter-root data-filter-noun="team picks" data-param-entity="pokemon" data-filter-hash="#team-planner">'
         f'<div class="filter-bar">'
         f'<div class="filter-field"><label for="team-search">Search Pokémon, type, or route</label><input id="team-search" type="search" placeholder="e.g. Ralts, Ground, Granite Cave" data-filter-search></div>'
         f'<div class="filter-field"><label for="team-gym">Best against Gym</label>'
@@ -1025,16 +1236,18 @@ def build_beginner_team(data):
         f'<option value="wattson">Gym 3: Wattson (Electric)</option>'
         f'<option value="rematches">Post-EA Rematches</option>'
         f'</select></div>'
+        f'<button type="button" class="filter-share" data-filter-share>Copy Share Link</button>'
         f'<button type="button" class="filter-reset" data-filter-reset>Reset</button>'
         f'</div>'
         f'<p class="filter-status" aria-live="polite" data-filter-status>Showing {n_picks} of {n_picks} team picks</p>'
-        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Pokémon</th><th>Type</th><th>Where to Get</th><th>Best Against</th><th>Why It Works in EA</th></tr></thead>'
+        f'<p class="share-status" aria-live="polite" data-filter-share-status></p>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Pokémon</th><th>Type</th><th>Where to Get</th><th>Best Against</th><th>Why It Works in EA</th><th>Builder</th></tr></thead>'
         f'<tbody data-filter-body>{"".join(pick_rows)}</tbody></table></div>'
         f'</div></section>'
         f'<section id="gyms" class="section-block">'
         f'<h2>Early Access {n_gyms}-Gym Walkthrough &amp; Post-EA Rematches</h2>'
         f'<div class="card-grid">{"".join(gym_cards)}</div>'
-        f'<p>Once you defeat Wattson and hold all {n_gyms} Badges, roads past Mauville display a development roadblock. Head to the 2nd floor of any Pokémon Center for <strong>Trainer Rematches</strong>, breed at Daycare, or use built-in P2P Trading with friends for trade evolutions like Alakazam.</p>'
+        f'<p>Once you defeat Wattson and hold all {n_gyms} Badges, roads past Mauville display a development roadblock. Head to the 2nd floor of any Pokémon Center for <strong>Trainer Rematches</strong>, breed at Daycare, or use built-in P2P Trading with friends for trade evolutions like Alakazam (see our full <a href="{BASE}gym-leaders-and-bosses/">Gym Leaders &amp; Bosses Guide</a>).</p>'
         f'</section>'
         f'<section id="mechanics" class="section-block">'
         f'<h2>Key UE5 Quality-of-Life Systems You Should Use Immediately</h2>'
@@ -1044,13 +1257,13 @@ def build_beginner_team(data):
         f'<li><strong>Automatic HMs:</strong> Never teach Cut or Rock Smash to a battle slot—interact directly with trees and rocks once you own the HM.</li>'
         f'<li><strong>Lead Pokémon Follows You:</strong> Your first party slot walks beside you in the overworld across day and night lighting.</li>'
         f'</ul>'
-        f'{fig("/assets/pokemon-gamma-emerald/frames/change-move-tms-1280.webp", "Available TMs tab inside the Change Move interface in Pokémon Gamma Emerald", caption="TMs are taught directly from the Change Move → Available TMs screen rather than from your Bag.")}'
-        f'{fig("/assets/pokemon-gamma-emerald/frames/poke-mart-1280.webp", "Unreal Engine 5 Poké Mart interior in Pokémon Gamma Emerald", caption="Stock up on Repels and Poké Balls early at Poké Marts before hunting Route 102 Ralts or rare encounters.")}'
+        f'{fig("/assets/pokemon-gamma-emerald/frames/change-move-tms-1280.webp", "Available TMs tab inside the Change Move interface in Pokémon Gamma Emerald")}'
+        f'{fig("/assets/pokemon-gamma-emerald/frames/poke-mart-1280.webp", "Unreal Engine 5 Poké Mart interior in Pokémon Gamma Emerald")}'
         f'</section>'
         f'<section id="mistakes" class="section-block">'
         f'<h2>4 Common Early Access Mistakes to Avoid</h2>'
         f'<ul>'
-        f'<li><strong>Rushing Devon Corp dialogue:</strong> Community EA guides recommend checking the Mysterious Flower reward rather than picking Devon Dividends cash (see <a href="{BASE}secrets-and-locations/#secret-mysterious-flower">Mysterious Flower Notes</a>).</li>'
+        f'<li><strong>Rushing Devon Corp dialogue:</strong> Pick the <a href="{BASE}mew-and-mysterious-flower/">Mysterious Flower</a> reward rather than Devon Dividends cash.</li>'
         f'<li><strong>Forgetting manual saves:</strong> Always save manually before entering caves or major cutscenes.</li>'
         f'<li><strong>Mixing controller and mouse inputs:</strong> Stick to one input method per session or menus can freeze.</li>'
         f'<li><strong>Downloading the outdated 2025 Demo:</strong> Confirm you installed Early Access from our <a href="{BASE}download-and-platforms/">Download Guide</a> so your save spans all {n_gyms} Gyms.</li>'
@@ -1059,6 +1272,7 @@ def build_beginner_team(data):
         f'<p class="back-top"><a href="#guide">Back to top ↑</a></p>'
     )
 
+    # Protect existing TDK (00 §5A)
     title = "Pokémon Gamma Emerald Beginner Guide, 3 Gyms & Best Team"
     desc = (
         f"Pokémon Gamma Emerald Early Access beginner guide: first 30 minutes checklist, best starter, "
@@ -1076,11 +1290,398 @@ def build_beginner_team(data):
     return html, [q for q, _ in faq_items]
 
 
+def build_mew_mysterious_flower(data):
+    """Single-entity deep guide #1: Mew & Mysterious Flower Guaranteed Shiny Route."""
+    faq_items = [
+        (
+            "Should I pick Mysterious Flower or Devon Dividends at Devon Corp?",
+            "Pick Mysterious Flower. Community Early Access guides report that Devon Dividends only awards cash—which you can farm later via 2F Pokémon Center Trainer Rematches—whereas Mysterious Flower is a one-time guaranteed Shiny item.",
+        ),
+        (
+            "Is the Mysterious Flower reusable in Pokémon Gamma Emerald?",
+            "No. Community Early Access reports treat Mysterious Flower as a single-use consumable item that disappears once it triggers a Shiny encounter. Save manually before activating it.",
+        ),
+        (
+            "How do you reset for Shiny Mew in Pokémon Gamma Emerald without GBA soft reset?",
+            "Classic A+B+Start+Select GBA soft resets do not exist in Unreal Engine 5. Save manually right before your encounter attempt, then cleanly close and relaunch the Windows executable between tries.",
+        ),
+        (
+            "Are official Mew spawn rates or shiny odds published for Early Access?",
+            "No. UndreamedPanic has not published official Early Access encounter tables or shiny probability numbers; treat exact spawn mechanics and rates as community-reported and test on your current build.",
+        ),
+    ]
+
+    loadout_actions = action_strip([
+        (f"{BASE}beginners-guide-and-best-team/?preset=shiny-hunt#team-builder", "Load Shiny-Hunt Prep Squad", True),
+        (f"{BASE}ralts-location-and-build/", "Ralts Shiny Target Build"),
+        (f"{BASE}gym-leaders-and-bosses/#gym-1", "Beat Gym 1 (Roxanne) First"),
+        (f"{BASE}crash-and-save-fixes/?symptom=save-missing-or-update#symptom-table", "Backup Save Folder First"),
+        (f"{BASE}codes/", "Check Mystery Gift Codes"),
+        (f"{BASE}secrets-and-locations/?secret=mysterious-flower#secrets-index", "All EA Secrets Index"),
+    ], label="Mew & Mysterious Flower next actions")
+
+    main_html = (
+        f'<header class="article-head">'
+        f'<h1>Pokémon Gamma Emerald Mew &amp; Mysterious Flower Guide</h1>'
+        f'<p class="meta-line">Megabonk.org · Updated {escape(data["updated"])} · {escape(data["version_label"])}</p>'
+        f'</header>'
+        f'<section class="loadout" aria-label="Mysterious Flower and Mew hunt prep kit">'
+        f'<div class="loadout-head">'
+        f'<h2 class="loadout-title">Mysterious Flower &amp; Mew Shiny-Hunt Prep Kit</h2>'
+        f'<span class="budget-pill">Community-Reported EA Route · One-Time Item</span>'
+        f'</div>'
+        f'<div class="loadout-grid">'
+        f'<div class="loadout-slot">{icon_img("/assets/pokemon-gamma-emerald/thumbs/thumb-hm.webp", 40)}<div><div class="slot-k">Devon Corp Choice</div><div class="slot-v">Mysterious Flower</div><div class="slot-n">Skip Devon Dividends cash after Gym 1</div></div></div>'
+        f'<div class="loadout-slot">{icon_img("/assets/pokemon-survivors/icons/p-151.webp", 40)}<div><div class="slot-k">Mythical Target</div><div class="slot-v">Mew / Rare Shinies</div><div class="slot-n">Bring Repels + extra Poké Balls</div></div></div>'
+        f'<div class="loadout-slot">{icon_img("/assets/pokemon-survivors/icons/p-285.webp", 40)}<div><div class="slot-k">Status Catcher</div><div class="slot-v">Shroomish + Marshtomp</div><div class="slot-n">Stun Spore &amp; chip damage without KO</div></div></div>'
+        f'<div class="loadout-slot">{icon_img("/assets/pokemon-gamma-emerald/thumbs/thumb-fixes.webp", 40)}<div><div class="slot-k">UE5 Reset Method</div><div class="slot-v">Manual Save + Restart</div><div class="slot-n">No GBA A+B+Start+Select soft reset</div></div></div>'
+        f'</div>'
+        f'<p class="loadout-summary">Beat <strong>Roxanne</strong> in Rustboro City, rescue the Wingull in the cave, then pick <strong>Mysterious Flower</strong> (not Devon Dividends cash) from the Devon Corp President. Back up your local <code>Saved</code> folder before spending it or resetting for Mew. <a class="loadout-cta" href="{BASE}beginners-guide-and-best-team/?preset=shiny-hunt#team-builder">Load this exact Shiny-Hunt Prep Squad in the Team Builder →</a></p>'
+        f'{loadout_actions}'
+        f'</section>'
+        f'{toc_bar([("devon-choice", "Devon Corp Choice"), ("get-flower", "5-Step Unlock Route"), ("best-targets", "Best Shiny Targets"), ("mew-hunt", "Mew Hunt & Prep"), ("reset-loop", "UE5 Safe Reset Loop"), ("mistakes", "4 Mistakes to Avoid"), ("faq", "FAQ")])}'
+        f'<section id="devon-choice" class="section-block">'
+        f'<h2>Mysterious Flower vs Devon Dividends: Which Reward to Pick</h2>'
+        f'<p>Community Early Access playthroughs highlight an easily missed dialogue branch at Devon Corp right after Rustboro City\'s early story beats. Never button-mash past the President\'s offer:</p>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Devon Corp Option</th><th>What You Get</th><th>Long-Term Value in Early Access</th><th>Recommendation</th></tr></thead>'
+        f'<tbody>'
+        f'<tr><td><strong>Mysterious Flower</strong></td><td>Community-reported single-use guaranteed Shiny item</td><td>Irreplaceable inside Early Access Part 1; cannot be repurchased at Poké Marts</td><td><span class="badge badge-ok">Pick Always</span></td></tr>'
+        f'<tr><td><strong>Devon Dividends</strong></td><td>One-time cash payout</td><td>Easy to replace once 3 Badges unlock 2F Pokémon Center Trainer Rematches</td><td><span class="badge badge-no">Skip</span></td></tr>'
+        f'</tbody></table></div>'
+        f'</section>'
+        f'<section id="get-flower" class="section-block">'
+        f'<h2>How to Get the Mysterious Flower (5-Step Route)</h2>'
+        f'<ol>'
+        f'<li><strong>Clear Gym 1 (Roxanne) in Rustboro City:</strong> Bring Mudkip, Treecko, or Petalburg Woods Shroomish to claim the Stone Badge cleanly (see <a href="{BASE}gym-leaders-and-bosses/#gym-1">Roxanne Boss Strategy</a>).</li>'
+        f'<li><strong>Complete the Rustboro cave rescue:</strong> Follow the story east past Route 116 to rescue the Wingull and recover the stolen Devon Goods.</li>'
+        f'<li><strong>Save manually before entering Devon Corp:</strong> Open the menu (<code>Escape</code>, <code>Tab</code>, or <code>Start</code>) and write a manual save so a misclick never locks you into cash.</li>'
+        f'<li><strong>Speak to the Devon Corp President:</strong> When prompted for your reward, select <strong>Mysterious Flower</strong> instead of Devon Dividends.</li>'
+        f'<li><strong>Hold the item until your catch squad is ready:</strong> Because Early Access builds can adjust item rules and the flower is consumed on use, keep it safely in your Bag until you have stocked Poké Balls and a status lead.</li>'
+        f'</ol>'
+        f'<div class="media-grid">'
+        f'{media_card("/assets/pokemon-gamma-emerald/frames/poke-mart-1280.webp", "Unreal Engine 5 Poké Mart interior in Pokémon Gamma Emerald", "Stock Balls & Repels First", "Buy Repels, Potions, and at least 20–30 Poké Balls or Great Balls before triggering any rare shiny encounter.", eager=True)}'
+        f'{media_card("/assets/pokemon-gamma-emerald/frames/hoenn-map-1280.webp", "Hand-drawn Hoenn Town Map in Pokémon Gamma Emerald", "Check Early Access Map Scope", "Early Access Part 1 spans Littleroot Town through Mauville City—verify your target spawns inside the first 3-Gym region.")}'
+        f'</div>'
+        f'</section>'
+        f'<section id="best-targets" class="section-block">'
+        f'<h2>Best Targets to Save Mysterious Flower For</h2>'
+        f'<p>Because Mysterious Flower is reported as a one-time item, spend it on a Pokémon that stays in your main roster through Wattson and 2F Trainer Rematches—or keep it for future Hoenn chapters. Click any target to inspect or add it inside the Team Builder:</p>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Target</th><th>Where Found (EA Part 1)</th><th>Why Worth a Guaranteed Shiny</th><th>Team Builder Link</th></tr></thead>'
+        f'<tbody>'
+        f'<tr><td><div class="cell-entity">{icon_img("/assets/pokemon-survivors/icons/p-151.webp", 34)}<span>Mew (Community Hunt)</span></div></td><td>Community-reported EA Mythical encounter</td><td>Rarest showcase target in Early Access; verify trigger behavior on your exact build before saving over your file</td><td><a href="{BASE}beginners-guide-and-best-team/?preset=shiny-hunt#team-builder">Shiny-Hunt Prep →</a></td></tr>'
+        f'<tr><td><div class="cell-entity">{icon_img("/assets/pokemon-survivors/icons/p-280.webp", 34)}<a href="{BASE}ralts-location-and-build/">Ralts (Gardevoir)</a></div></td><td>Route 102 tall grass (rare spawn)</td><td>Low encounter rate on Route 102 and carries Gym 2 (Brawly) plus 2F Rematches as Psychic/Fairy</td><td><a href="{BASE}beginners-guide-and-best-team/?pokemon=ralts#team-planner">Inspect Ralts →</a></td></tr>'
+        f'<tr><td><div class="cell-entity">{icon_img("/assets/pokemon-survivors/icons/p-304.webp", 34)}<span>Aron (Lairon / Aggron)</span></div></td><td>Granite Cave (Dewford)</td><td>Reliable Steel/Rock defensive pivot that shines in post-EA trainer rematches</td><td><a href="{BASE}beginners-guide-and-best-team/?pokemon=aron#team-planner">Inspect Aron →</a></td></tr>'
+        f'<tr><td><div class="cell-entity">{icon_img("/assets/pokemon-survivors/icons/p-63.webp", 34)}<span>Abra (Alakazam via P2P)</span></div></td><td>Granite Cave (Dewford)</td><td>Built-in P2P Trading lets you evolve Shiny Kadabra into Shiny Alakazam with a friend</td><td><a href="{BASE}beginners-guide-and-best-team/?pokemon=abra#team-planner">Inspect Abra →</a></td></tr>'
+        f'</tbody></table></div>'
+        f'</section>'
+        f'<section id="mew-hunt" class="section-block">'
+        f'<h2>Mew &amp; Shiny Mew Hunting Preparation (Community-Reported EA Route)</h2>'
+        f'<p>Early Access gameplay showcases feature players hunting Mew and Shiny Mew inside Hoenn Part 1, though UndreamedPanic has not published official spawn tables or shiny odds. Prepare your squad properly before starting any reset session so you never run out of Balls or accidentally KO the encounter:</p>'
+        f'<ul>'
+        f'<li><strong>Lead with Shroomish (Petalburg Woods):</strong> Paralysis (Stun Spore) or sleep keeps Mew from sweeping your team while boosting catch reliability without risking burn/poison KO ticks.</li>'
+        f'<li><strong>Pack Repels &amp; Healing:</strong> Repels reduce standard wild interruptions while navigating tall grass or cave tiles, and Potions keep your catcher alive during long ball cycles.</li>'
+        f'<li><strong>Use Portable PC Storage:</strong> Early Access lets you open your PC Box anywhere—swap in a lower-level chip attacker before starting the encounter so an overleveled Marshtomp does not one-shot a rare spawn.</li>'
+        f'<li><strong>Check Day/Night Lighting:</strong> Gamma Emerald\'s official Day/Night cycle shifts overworld encounters, so note the in-game time window whenever you verify a route spawn.</li>'
+        f'</ul>'
+        f'{fig("/assets/pokemon-gamma-emerald/frames/auto-hm-rock-1280.webp", "Cave overworld screen showing follower Pokémon and automatic HM prompt in Pokémon Gamma Emerald")}'
+        f'</section>'
+        f'<section id="reset-loop" class="section-block">'
+        f'<h2>UE5 Safe Save Backup &amp; Client Reset Loop</h2>'
+        f'<p>Unlike Game Boy Advance emulators, Unreal Engine 5 has no button-combo soft reset and no save-state hotkeys. Follow this safe loop before hunting:</p>'
+        f'<ol>'
+        f'<li><strong>Copy your Windows Save folder:</strong> Back up <code>%LOCALAPPDATA%\\PokemonEmerald\\Saved</code> to a separate backup folder before spending Mysterious Flower or starting a long reset session (see <a href="{BASE}crash-and-save-fixes/?symptom=save-missing-or-update#symptom-table">Save File Location Guide</a>).</li>'
+        f'<li><strong>Commit to one peripheral:</strong> Keep either controller-only or keyboard-only active during rapid restarts so UE5 UI menus never lock up.</li>'
+        f'<li><strong>Save manually right before the trigger:</strong> Use <code>Escape</code> / <code>Tab</code> / <code>Start</code> → Save, verify confirmation, then trigger the encounter.</li>'
+        f'<li><strong>Close cleanly and relaunch to reset:</strong> If you need to retry, exit the executable normally and relaunch—after first-boot shaders are cached, subsequent boots load quickly on SSDs.</li>'
+        f'</ol>'
+        f'</section>'
+        f'<section id="mistakes" class="section-block">'
+        f'<h2>4 Common Mysterious Flower &amp; Mew Mistakes to Avoid</h2>'
+        f'<ul>'
+        f'<li><strong>Picking Devon Dividends cash:</strong> Cash is farmable via 2F Pokémon Center Trainer Rematches; the Mysterious Flower choice is reported as one-time only.</li>'
+        f'<li><strong>Saving after triggering a non-target encounter:</strong> Never overwrite your manual save until you confirm you caught your intended Shiny target.</li>'
+        f'<li><strong>Trying GBA emulator cheat codes:</strong> GameShark and Action Replay encounter codes do not work in Gamma Emerald\'s standalone UE5 build (see <a href="{BASE}codes/#cheats-rule">Why GBA Cheats Fail</a>).</li>'
+        f'<li><strong>Mixing mouse clicks and gamepad inputs while resetting:</strong> Switching input devices clogs the UE5 interface and can freeze menus mid-battle.</li>'
+        f'</ul></section>'
+        f'{faq_section(faq_items)}'
+        f'<p class="back-top"><a href="#guide">Back to top ↑</a></p>'
+    )
+
+    title = "Mew & Mysterious Flower Guide in Pokémon Gamma Emerald"
+    desc = (
+        "How to get the Mysterious Flower at Devon Corp (skip Devon Dividends), prepare for Mew and Shiny Mew hunts, "
+        "back up UE5 saves, and load the Shiny-Hunt prep squad in Pokémon Gamma Emerald Early Access."
+    )
+    html = shell(
+        f"{BASE}mew-and-mysterious-flower/",
+        title,
+        desc,
+        main_html,
+        "/assets/pokemon-gamma-emerald/frames/hoenn-map-800.webp",
+        fmt="location",
+    )
+    return html, [q for q, _ in faq_items]
+
+
+def build_ralts_build(data):
+    """Single-entity deep guide #2: Ralts Location, Shiny Hunt & Gardevoir Build."""
+    faq_items = [
+        (
+            "Where do you catch Ralts in Pokémon Gamma Emerald?",
+            "Community Early Access guides report finding Ralts as a rare wild encounter in Route 102 tall grass between Oldale Town and Petalburg City. Exact Early Access encounter percentages have not been officially published.",
+        ),
+        (
+            "When does Ralts evolve into Kirlia and Gardevoir?",
+            "Following standard Hoenn evolution milestones, Ralts evolves into Kirlia at Level 20 and Kirlia evolves into Gardevoir at Level 30. Early Access Part 1 uses Gen 6 Physical/Special split battle mechanics.",
+        ),
+        (
+            "How do I teach TMs to Ralts or Kirlia in Pokémon Gamma Emerald?",
+            "Open Ralts or Kirlia's Change Move screen and press Q/E (keyboard) or LB/RB (controller) to switch to the Available TMs tab. TMs are taught there rather than directly from your Bag.",
+        ),
+        (
+            "Who should I use if I do not want to grind Route 102 for Ralts?",
+            "Catch Wingull on Route 103/104 or Abra inside Granite Cave on Dewford Island. Both cover Gym 2 (Brawly), and Abra can evolve into Alakazam via Early Access's built-in P2P Trading.",
+        ),
+    ]
+
+    loadout_actions = action_strip([
+        (f"{BASE}beginners-guide-and-best-team/?preset=ralts-brawly#team-builder", "Load Ralts + Brawly Core", True),
+        (f"{BASE}beginners-guide-and-best-team/?pokemon=ralts#team-planner", "View Ralts in Team Filter"),
+        (f"{BASE}gym-leaders-and-bosses/#gym-2", "Gym 2 (Brawly) Boss Guide"),
+        (f"{BASE}mew-and-mysterious-flower/", "Mysterious Flower Shiny Option"),
+        (f"{BASE}beginners-guide-and-best-team/#mechanics", "TM Change Move Screen"),
+        (f"{BASE}crash-and-save-fixes/?symptom=save-missing-or-update#symptom-table", "Save & Reset Rules"),
+    ], label="Ralts build next actions")
+
+    main_html = (
+        f'<header class="article-head">'
+        f'<h1>Pokémon Gamma Emerald Ralts Location &amp; Gardevoir Build</h1>'
+        f'<p class="meta-line">Megabonk.org · Updated {escape(data["updated"])} · {escape(data["version_label"])}</p>'
+        f'</header>'
+        f'<section class="loadout" aria-label="Recommended Early Access Ralts and Gardevoir build">'
+        f'<div class="loadout-head">'
+        f'<h2 class="loadout-title">Early Access Ralts → Kirlia / Gardevoir Core</h2>'
+        f'<span class="budget-pill">Route 102 Catch · Gen 6 Special Carry</span>'
+        f'</div>'
+        f'<div class="loadout-grid">'
+        f'<div class="loadout-slot">{icon_img("/assets/pokemon-survivors/icons/p-280.webp", 40)}<div><div class="slot-k">Catch Route</div><div class="slot-v">Route 102 Grass</div><div class="slot-n">Rare spawn between Oldale &amp; Petalburg</div></div></div>'
+        f'<div class="loadout-slot">{icon_img("/assets/pokemon-platinum/icons/kirlia.webp", 40)}<div><div class="slot-k">Evolution Path</div><div class="slot-v">Kirlia 20 → Gardevoir 30</div><div class="slot-n">Psychic / Fairy special attacker</div></div></div>'
+        f'<div class="loadout-slot">{icon_img("/assets/pokemon-survivors/icons/p-282.webp", 40)}<div><div class="slot-k">Best Matchup</div><div class="slot-v">Gym 2 (Brawly) Sweep</div><div class="slot-n">Punishes Fighting types &amp; 2F Rematches</div></div></div>'
+        f'<div class="loadout-slot">{icon_img("/assets/pokemon-survivors/icons/p-258.webp", 40)}<div><div class="slot-k">Ideal Partners</div><div class="slot-v">Marshtomp + Geodude</div><div class="slot-n">Covers Steel/Electric &amp; physical tanks</div></div></div>'
+        f'</div>'
+        f'<p class="loadout-summary">Catch Ralts on <strong>Route 102</strong> right after Professor Birch hands out Poké Balls, then teach coverage TMs through the <strong>Change Move → Available TMs</strong> tab. Pairing Ralts with Marshtomp and Granite Cave Geodude clears all 3 Early Access Gyms cleanly. <a class="loadout-cta" href="{BASE}beginners-guide-and-best-team/?preset=ralts-brawly#team-builder">Load this exact Ralts Core in the 3-Gym Team Builder →</a></p>'
+        f'{loadout_actions}'
+        f'</section>'
+        f'{toc_bar([("route-102", "Route 102 Location"), ("progression", "Evolution & Move Order"), ("gym-matchups", "All 3 Gym Matchups"), ("alternatives", "Alternatives if Skipped"), ("mistakes", "Common Mistakes"), ("faq", "FAQ")])}'
+        f'<section id="route-102" class="section-block">'
+        f'<h2>Where to Find Ralts &amp; Route 102 Hunting Checklist</h2>'
+        f'<p>Community Early Access guides confirm Ralts appears in the tall grass on <strong>Route 102</strong> (just west of Oldale Town on the way to Petalburg City). Because UndreamedPanic has not published official Early Access encounter tables or exact percentages, expect Ralts to take several minutes of tall-grass checks.</p>'
+        f'<ol>'
+        f'<li><strong>Buy 10+ Poké Balls at Oldale Mart:</strong> Do not step into Route 102 with only your starter Balls—low-level Ralts can chip down fast if you land a critical hit.</li>'
+        f'<li><strong>Avoid one-shotting Ralts:</strong> Throw Poké Balls immediately or chip carefully with weak non-STAB moves; Ralts has fragile early HP.</li>'
+        f'<li><strong>Check both Day and Night windows:</strong> Gamma Emerald\'s official Day/Night cycle alters route encounters over time, so rotate patches if spawns feel stagnant.</li>'
+        f'<li><strong>Save manually right after catching:</strong> Press <code>Escape</code> / <code>Tab</code> / <code>Start</code> and save immediately so a crash never erases a rare catch.</li>'
+        f'</ol>'
+        f'<div class="media-grid">'
+        f'{media_card("/assets/pokemon-gamma-emerald/frames/birch-lab-1280.webp", "Professor Birch laboratory in Littleroot Town rebuilt in Unreal Engine 5", "Start Right After Birch Lab", "As soon as you finish the Route 103 rival skirmish and receive Poké Balls, head straight west onto Route 102.", eager=True)}'
+        f'{media_card("/assets/pokemon-gamma-emerald/frames/change-move-tms-1280.webp", "Change Move and Available TMs screen in Pokémon Gamma Emerald", "Teach TMs in Change Move", "Remember that TMs live under Change Move → Available TMs (LB/RB or Q/E), not inside your Bag inventory.")}'
+        f'</div>'
+        f'</section>'
+        f'<section id="progression" class="section-block">'
+        f'<h2>Ralts → Kirlia → Gardevoir Milestone &amp; Move Priority</h2>'
+        f'<p>Gamma Emerald Early Access runs on <strong>Gen 6 Physical/Special split</strong> battle rules (Single Battles only), which lets Ralts\'s Special Attack scale cleanly across every special Psychic and Fairy attack you unlock:</p>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Stage</th><th>Role in Early Access</th><th>Priority Moves &amp; Setup</th><th>Best Zone / Boss</th></tr></thead>'
+        f'<tbody>'
+        f'<tr><td><strong>Ralts (Early Route)</strong></td><td>Switch-in XP trainee</td><td>Confusion for instant Special STAB; switch-train against Rustboro trainers until self-sufficient</td><td>Route 104, Petalburg Woods</td></tr>'
+        f'<tr><td><strong>Ralts → Kirlia (Lv. 20)</strong></td><td>Primary Fighting counter</td><td>Psychic/Fairy special coverage + Calm Mind setup when facing slow opponents</td><td>Gym 2 (Brawly), Granite Cave, Slateport</td></tr>'
+        f'<tr><td><strong>Gardevoir (Lv. 30 / Post-EA)</strong></td><td>Special Sweeper</td><td>Full Special Attack core paired with Available TMs from Change Move for repeatable trainer clears</td><td>Gym 3 support &amp; 2F Pokémon Center Rematches</td></tr>'
+        f'</tbody></table></div>'
+        f'</section>'
+        f'<section id="gym-matchups" class="section-block">'
+        f'<h2>How Ralts Performs Against All 3 Early Access Gyms</h2>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Early Access Gym</th><th>Ralts / Kirlia Rating</th><th>How to Play the Matchup</th><th>Recommended Teammate</th></tr></thead>'
+        f'<tbody>'
+        f'<tr><td><strong>Gym 1: Roxanne (Rock)</strong></td><td><span class="badge badge-warn">Support Only</span></td><td>Low physical Defense makes Rock Tomb dangerous; let your Water/Grass lead sweep Roxanne while Ralts soaks XP</td><td><a href="{BASE}beginners-guide-and-best-team/?pokemon=mudkip#team-planner">Mudkip</a> or <a href="{BASE}beginners-guide-and-best-team/?pokemon=shroomish#team-planner">Shroomish</a></td></tr>'
+        f'<tr><td><strong>Gym 2: Brawly (Fighting)</strong></td><td><span class="badge badge-ok">MVP Counter</span></td><td>Super-effective Psychic/Fairy hits melt Brawly\'s Fighting roster before Bulk Up stacks spiral</td><td><a href="{BASE}beginners-guide-and-best-team/?pokemon=wingull#team-planner">Wingull</a> backup</td></tr>'
+        f'<tr><td><strong>Gym 3: Wattson (Electric)</strong></td><td><span class="badge badge-warn">Secondary Pivot</span></td><td>Magneton\'s Steel typing resists Psychic/Fairy; switch to a Ground wall for Magneton and bring Kirlia back on neutral targets</td><td><a href="{BASE}beginners-guide-and-best-team/?pokemon=geodude#team-planner">Geodude</a> or Marshtomp</td></tr>'
+        f'</tbody></table></div>'
+        f'</section>'
+        f'<section id="alternatives" class="section-block">'
+        f'<h2>Best Alternatives If You Skip the Route 102 Hunt</h2>'
+        f'<p>You do not have to stall your run for an hour if Route 102 refuses to cooperate. Swap into one of these three verified Early Access picks instead:</p>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Alternative</th><th>Location</th><th>Trade-Off vs Ralts</th><th>Open in Builder</th></tr></thead>'
+        f'<tbody>'
+        f'<tr><td><div class="cell-entity">{icon_img("/assets/pokemon-survivors/icons/p-63.webp", 34)}<span>Abra</span></div></td><td>Granite Cave (Dewford)</td><td>Faster Psychic burst; uses Teleport in wild battles, but evolves into Alakazam via built-in P2P Trading</td><td><a href="{BASE}beginners-guide-and-best-team/?pokemon=abra#team-planner">Filter Abra →</a></td></tr>'
+        f'<tr><td><div class="cell-entity">{icon_img("/assets/pokemon-platinum/icons/wingull.webp", 34)}<span>Wingull</span></div></td><td>Routes 103 &amp; 104</td><td>Easy common catch covering both Roxanne (Water) and Brawly (Flying), though weak to Wattson</td><td><a href="{BASE}beginners-guide-and-best-team/?pokemon=wingull#team-planner">Filter Wingull →</a></td></tr>'
+        f'<tr><td><div class="cell-entity">{icon_img("/assets/pokemon-survivors/icons/p-285.webp", 34)}<span>Shroomish</span></div></td><td>Petalburg Woods</td><td>Trades Psychic coverage for Rock/Electric control plus status utility for Shiny hunting</td><td><a href="{BASE}beginners-guide-and-best-team/?pokemon=shroomish#team-planner">Filter Shroomish →</a></td></tr>'
+        f'</tbody></table></div>'
+        f'</section>'
+        f'<section id="mistakes" class="section-block">'
+        f'<h2>3 Common Ralts Mistakes to Avoid</h2>'
+        f'<ul>'
+        f'<li><strong>Sending fragile Lv. 4–8 Ralts straight into Rock Tomb:</strong> Let Mudkip, Treecko, or Shroomish clear Roxanne first so Ralts evolves cleanly for Dewford.</li>'
+        f'<li><strong>Hunting Shiny Ralts before checking Devon Corp:</strong> If you want a guaranteed Shiny Ralts without hours of manual restarts, check our <a href="{BASE}mew-and-mysterious-flower/">Mysterious Flower Guide</a> after Gym 1.</li>'
+        f'<li><strong>Leaving Ralts against Wattson\'s Magneton:</strong> Steel resists both Psychic and Fairy—always pivot to Marshtomp, Geodude, or Combusken at Mauville Gym (see <a href="{BASE}gym-leaders-and-bosses/#gym-3">Wattson Strategy</a>).</li>'
+        f'</ul></section>'
+        f'{faq_section(faq_items)}'
+        f'<p class="back-top"><a href="#guide">Back to top ↑</a></p>'
+    )
+
+    title = "Ralts Location, Shiny Hunt & Gardevoir Build in Gamma Emerald"
+    desc = (
+        "Where to catch Ralts on Route 102 in Pokémon Gamma Emerald Early Access, Kirlia and Gardevoir Gen 6 build, "
+        "Change Move TMs, Brawly Gym counter plan, and one-click Team Builder preset."
+    )
+    html = shell(
+        f"{BASE}ralts-location-and-build/",
+        title,
+        desc,
+        main_html,
+        "/assets/pokemon-gamma-emerald/frames/change-move-tms-800.webp",
+        fmt="build",
+    )
+    return html, [q for q, _ in faq_items]
+
+
+def build_gym_leaders_bosses(data):
+    """Single-entity deep guide #3: All 3 Early Access Gym Leaders & Bosses (Roxanne, Brawly, Wattson)."""
+    n_gyms = len(data["gyms"])
+    faq_items = [
+        (
+            "How many Gym Leaders are in Pokémon Gamma Emerald Early Access?",
+            "Early Access Part 1 includes 3 Gym Leaders covering the first third of Hoenn: Roxanne in Rustboro City (Stone Badge), Brawly in Dewford Town (Knuckle Badge), and Wattson in Mauville City (Dynamo Badge). Routes past Mauville are currently roadblocked.",
+        ),
+        (
+            "Who is the hardest Gym Leader in Pokémon Gamma Emerald Early Access?",
+            "Wattson in Mauville City is the sharpest check for Treecko and Torchic runs because Steel/Electric Magneton resists most early-game attacks. Bringing Marshtomp (Mudkip) or Granite Cave Geodude neutralizes his Electric pressure.",
+        ),
+        (
+            "What unlocks after beating all 3 Early Access Gyms?",
+            "Holding the Stone, Knuckle, and Dynamo Badges unlocks repeatable Trainer Rematches on the 2nd floor of every Pokémon Center. Built-in P2P Trading, Daycare breeding, and 8-hour Berries also remain available.",
+        ),
+        (
+            "Can I fight Flannery, Norman, or the Elite Four in Early Access?",
+            "Not yet. UndreamedPanic confirmed Early Access covers Littleroot Town through Mauville City (roughly 3 to 6 hours) while areas past Mauville remain on the future roadmap.",
+        ),
+    ]
+
+    gym_summary_rows = "".join(
+        f'<tr>'
+        f'<td><div class="cell-entity">{icon_img(g["ace_icon"], 36)}<a href="#gym-{g["num"]}">Gym {g["num"]}: {escape(g["leader"])}</a></div></td>'
+        f'<td>{escape(g["city"])}</td>'
+        f'<td><strong>{escape(g["type"])}</strong> ({escape(g["badge"])})</td>'
+        f'<td>{escape(g["counters"])}</td>'
+        f'<td><a href="{BASE}beginners-guide-and-best-team/?preset={escape(g["preset"], quote=True)}&amp;gym={escape(g["slug"], quote=True)}#team-builder"><strong>Load Counter Squad →</strong></a></td>'
+        f'</tr>'
+        for g in data["gyms"]
+    )
+
+    gym_sections = []
+    for g in data["gyms"]:
+        gym_sections.append(
+            f'<section id="gym-{g["num"]}" class="section-block">'
+            f'<h2>Gym {g["num"]}: {escape(g["leader"])} ({escape(g["city"])} · {escape(g["type"])} Type)</h2>'
+            f'<div class="card-grid">'
+            f'<article class="info-card">'
+            f'<h3>{icon_img(g["ace_icon"], 40)} {escape(g["leader"])} Overview</h3>'
+            f'<p><strong>Badge:</strong> {escape(g["badge"])} · <strong>Type:</strong> {escape(g["type"])}</p>'
+            f'<p><strong>Hoenn Baseline:</strong> {escape(g["hoenn_baseline"])}</p>'
+            f'<p><strong>Progression Unlock:</strong> {escape(g["unlocks"])}</p>'
+            f'</article>'
+            f'<article class="info-card">'
+            f'<h3>{icon_img(g["secondary_icon"], 40)} Winning Counter Plan</h3>'
+            f'<p><strong>Top EA Counters:</strong> {escape(g["counters"])}</p>'
+            f'<p>{escape(g["strategy"])}</p>'
+            f'<p style="margin:10px 0 0;"><a href="{BASE}beginners-guide-and-best-team/?preset={escape(g["preset"], quote=True)}&amp;gym={escape(g["slug"], quote=True)}#team-builder"><strong>Open {escape(g["leader"])} counter preset in Team Builder →</strong></a></p>'
+            f'</article>'
+            f'</div>'
+            f'</section>'
+        )
+
+    boss_actions = action_strip([
+        (f"{BASE}beginners-guide-and-best-team/?gym=roxanne#team-builder", "Gym 1: Roxanne Counters", True),
+        (f"{BASE}beginners-guide-and-best-team/?gym=brawly#team-builder", "Gym 2: Brawly Counters"),
+        (f"{BASE}beginners-guide-and-best-team/?gym=wattson#team-builder", "Gym 3: Wattson Counters"),
+        (f"{BASE}beginners-guide-and-best-team/?preset=treecko-fast#team-builder", "Treecko 3-Gym Preset"),
+        (f"{BASE}beginners-guide-and-best-team/?preset=torchic-breaker#team-builder", "Torchic 3-Gym Preset"),
+        (f"{BASE}ralts-location-and-build/", "Ralts Build for Brawly"),
+    ], label="Gym boss counter actions")
+
+    main_html = (
+        f'<header class="article-head">'
+        f'<h1>Pokémon Gamma Emerald Gym Leaders &amp; Bosses (All {n_gyms} EA Gyms)</h1>'
+        f'<p class="meta-line">Megabonk.org · Updated {escape(data["updated"])} · {escape(data["version_label"])}</p>'
+        f'</header>'
+        f'<section class="loadout" aria-label="Early Access 3-Gym boss summary">'
+        f'<div class="loadout-head">'
+        f'<h2 class="loadout-title">Early Access 3-Gym Sweep Core (Littleroot → Mauville)</h2>'
+        f'<span class="budget-pill">3 Official Badges · Single Battles · Gen 6 Split</span>'
+        f'</div>'
+        f'<div class="loadout-grid">'
+        f'<div class="loadout-slot">{icon_img("/assets/pokemon-platinum/icons/nosepass.webp", 40)}<div><div class="slot-k">Gym 1 · Rustboro</div><div class="slot-v">Roxanne (Rock)</div><div class="slot-n">Sweep with Mudkip, Treecko, or Shroomish</div></div></div>'
+        f'<div class="loadout-slot">{icon_img("/assets/pokemon-platinum/icons/meditite.webp", 40)}<div><div class="slot-k">Gym 2 · Dewford</div><div class="slot-v">Brawly (Fighting)</div><div class="slot-n">Counter with Route 102 Ralts or Wingull</div></div></div>'
+        f'<div class="loadout-slot">{icon_img("/assets/pokemon-survivors/icons/p-310.webp", 40)}<div><div class="slot-k">Gym 3 · Mauville</div><div class="slot-v">Wattson (Electric)</div><div class="slot-n">Wall with Marshtomp or Granite Cave Geodude</div></div></div>'
+        f'<div class="loadout-slot">{icon_img("/assets/pokemon-gamma-emerald/thumbs/thumb-codes.webp", 40)}<div><div class="slot-k">Post-EA Endgame</div><div class="slot-v">2F Trainer Rematches</div><div class="slot-n">Unlocks after Stone + Knuckle + Dynamo Badges</div></div></div>'
+        f'</div>'
+        f'<p class="loadout-summary">All {n_gyms} Early Access Gyms use <strong>Single Battles</strong> and <strong>Gen 6 Physical/Special split</strong> formulas. Click any Gym below to jump directly into pre-configured counter squads inside the Team Builder. <a class="loadout-cta" href="{BASE}beginners-guide-and-best-team/?preset=mudkip-core#team-builder">Customize this 3-Gym Sweep Squad in the Team Builder →</a></p>'
+        f'{boss_actions}'
+        f'</section>'
+        f'{toc_bar([("boss-matrix", "All 3 Gyms Matrix"), ("gym-1", "Gym 1: Roxanne"), ("gym-2", "Gym 2: Brawly"), ("gym-3", "Gym 3: Wattson"), ("starter-routes", "Starter Boss Routes"), ("rematches", "Post-EA 2F Rematches"), ("faq", "FAQ")])}'
+        f'<section id="boss-matrix" class="section-block">'
+        f'<h2>All {n_gyms} Early Access Gym Leaders &amp; Counter Matrix</h2>'
+        f'<p>Early Access Part 1 ends after Mauville City with a developer roadblock on outbound routes. Exact trainer levels and secondary moves can shift across Early Access patches, so build around type immunities and Gen 6 special/physical roles:</p>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Gym Leader</th><th>City</th><th>Type &amp; Badge</th><th>Best Early Access Counters</th><th>Team Builder</th></tr></thead>'
+        f'<tbody>{gym_summary_rows}</tbody></table></div>'
+        f'<div class="media-grid">'
+        f'{media_card("/assets/pokemon-gamma-emerald/frames/coastal-battle-1280.webp", "Skarmory trainer battle HUD in Pokémon Gamma Emerald", "Single Battles & Gen 6 Split", "Every Early Access Gym battle runs as Single Battles with Gen 6 Physical/Special formulas—check move categories before setting up.", eager=True)}'
+        f'{media_card("/assets/pokemon-gamma-emerald/frames/poke-center-2f-1280.webp", "Pokémon Center stairs leading to 2nd floor Online Counter in Pokémon Gamma Emerald", "2F Rematches Unlock at 3 Badges", "Once Wattson falls, climb to the 2nd floor of any Pokémon Center for repeatable Trainer Rematches and cash farming.")}'
+        f'</div>'
+        f'</section>'
+        f'{"".join(gym_sections)}'
+        f'<section id="starter-routes" class="section-block">'
+        f'<h2>How Each Starter Clears All 3 Early Access Bosses</h2>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Starter</th><th>Key Teammate Additions</th><th>Toughest Gym Check</th><th>One-Click Builder Preset</th></tr></thead>'
+        f'<tbody>'
+        f'<tr><td><div class="cell-entity">{icon_img("/assets/pokemon-survivors/icons/p-258.webp", 34)}<span>Mudkip (Marshtomp)</span></div></td><td>Route 102 <a href="{BASE}ralts-location-and-build/">Ralts</a> + Wingull for Brawly</td><td>None—Water/Ground dominates Roxanne &amp; Wattson</td><td><a href="{BASE}beginners-guide-and-best-team/?preset=mudkip-core#team-builder">Load Mudkip Core →</a></td></tr>'
+        f'<tr><td><div class="cell-entity">{icon_img("/assets/pokemon-survivors/icons/p-252.webp", 34)}<span>Treecko (Grovyle)</span></div></td><td>Ralts for Brawly + Granite Cave Geodude for Wattson</td><td>Wattson\'s Steel/Electric Magneton resists Grass</td><td><a href="{BASE}beginners-guide-and-best-team/?preset=treecko-fast#team-builder">Load Treecko Fast →</a></td></tr>'
+        f'<tr><td><div class="cell-entity">{icon_img("/assets/pokemon-survivors/icons/p-255.webp", 34)}<span>Torchic (Combusken)</span></div></td><td>Petalburg Woods Shroomish + Route 103 Wingull for Roxanne</td><td>Roxanne before Lv. 16 Combusken Double Kick</td><td><a href="{BASE}beginners-guide-and-best-team/?preset=torchic-breaker#team-builder">Load Torchic Breaker →</a></td></tr>'
+        f'</tbody></table></div>'
+        f'</section>'
+        f'<section id="rematches" class="section-block">'
+        f'<h2>What to Do After Wattson: 2F Rematches, Daycare &amp; Shiny Hunts</h2>'
+        f'<p>Defeating Wattson earns the Dynamo Badge and completes the main Early Access Part 1 story loop. Four official systems stay active past Gym 3:</p>'
+        f'<ul>'
+        f'<li><strong>Pokémon Center 2F Trainer Rematches (Official 3-Badge Unlock):</strong> Walk upstairs in any Pokémon Center to rematch trainers for XP, money, and move testing.</li>'
+        f'<li><strong>Built-In P2P Trading (Official):</strong> Trade with friends to trigger trade evolutions like Alakazam or swap shiny targets.</li>'
+        f'<li><strong>Full Daycare Breeding &amp; 8-Hour Berries (Official):</strong> Breed optimal natures/egg moves on Route 117 and harvest Berries on an 8-hour real-world clock.</li>'
+        f'<li><strong>Mysterious Flower &amp; Mew Hunts:</strong> If you saved your Devon Corp reward, follow our <a href="{BASE}mew-and-mysterious-flower/">Mew &amp; Mysterious Flower Guide</a> and check <a href="{BASE}codes/">Mystery Gift Codes</a> before starting a new save.</li>'
+        f'</ul></section>'
+        f'{faq_section(faq_items)}'
+        f'<p class="back-top"><a href="#guide">Back to top ↑</a></p>'
+    )
+
+    title = "Pokémon Gamma Emerald Gym Leaders & Bosses: Roxanne, Brawly & Wattson"
+    desc = (
+        "Complete Pokémon Gamma Emerald Early Access 3-Gym Boss guide: Roxanne, Brawly, and Wattson counter teams, "
+        "starter routes, 2F Trainer Rematches unlock, and one-click Team Builder presets."
+    )
+    html = shell(
+        f"{BASE}gym-leaders-and-bosses/",
+        title,
+        desc,
+        main_html,
+        "/assets/pokemon-gamma-emerald/frames/coastal-battle-800.webp",
+        fmt="location",
+    )
+    return html, [q for q, _ in faq_items]
+
+
 def build_trust_and_404(data, codes_eval, email):
     n_ea = len(codes_eval["reported_ea"])
     n_plat = len(data["platforms"])
     n_fixes = len(data["fixes"])
     n_picks = len(data["early_team_picks"])
+    n_presets = len(data["team_presets"])
     gj_b = data["official_builds"][0]
     itch_b = data["official_builds"][1]
 
@@ -1094,7 +1695,7 @@ def build_trust_and_404(data, codes_eval, email):
         f'<p>This Pokémon Gamma Emerald section on Megabonk.org is an independent fan guide covering UndreamedPanic\'s free Unreal Engine 5 Early Access remake (Littleroot Town through Mauville City, 3 Gyms). It is not affiliated with, endorsed by, or connected to UndreamedPanic, Nintendo, The Pokémon Company, Creatures, or GAME FREAK.</p>'
         f'<h2>How Guide Facts Are Verified</h2>'
         f'<p>Core specifications—including Game Jolt ({escape(gj_b["version"])} <code>{escape(gj_b["filename"])}</code>) and itch.io ({escape(itch_b["version"])} <code>{escape(itch_b["filename"])}</code>) packages, Early Access scope, automatic HMs, Change Move TM teaching, single-battle Gen 6 rules, built-in P2P trading, 3-Badge 2nd-floor Rematches, official controls, Windows 10/11 system requirements, and no-mobile-build boundaries—are checked directly against UndreamedPanic\'s official Early Access listings (last verified {escape(data["updated"])}).</p>'
-        f'<p>Current coverage spans the hub overview, {n_plat}-platform download matrix, {n_ea} community-reported Early Access Mystery Gift codes tracker, {n_fixes} Unreal Engine 5 crash and save fixes, 6 Early Access secrets and QoL systems, and a {n_picks}-pick Early Access team guide. Community-reported workarounds, Steam Deck Proton recipes, and shiny-hunting routes are clearly separated from official developer specifications.</p>'
+        f'<p>Current coverage spans the hub overview, {n_plat}-platform download matrix, {n_ea} community-reported Early Access Mystery Gift codes tracker, {n_fixes} Unreal Engine 5 crash and save fixes, 6 Early Access secrets and QoL systems, a {n_picks}-pick interactive 3-Gym Team Builder ({n_presets} shareable presets), and 3 dedicated single-entity guides for Mew &amp; Mysterious Flower, Ralts &amp; Gardevoir, and all 3 Early Access Gym Leaders. Community-reported workarounds, Steam Deck Proton recipes, and shiny-hunting routes are clearly separated from official developer specifications.</p>'
         f'<h2>Screenshots &amp; Corrections</h2>'
         f'<p>In-game screenshots come from UndreamedPanic\'s official Early Access galleries on Game Jolt and itch.io to illustrate real UE5 UI menus and locations; non-commercial third-party portrait packs are excluded. If a new build changes a code, save path, or Gym roadblock, report it on our <a href="{BASE}contact/">Contact page</a>.</p>'
         f'</section>'
@@ -1102,7 +1703,7 @@ def build_trust_and_404(data, codes_eval, email):
     about_html = shell(
         f"{BASE}about/",
         "About This Pokémon Gamma Emerald Guide",
-        f"Editorial scope, official Game Jolt & itch.io verification method, and coverage of {n_ea} reported EA codes and 5 guides for Pokémon Gamma Emerald on Megabonk.org.",
+        f"Editorial scope, official Game Jolt & itch.io verification method, and coverage of {n_ea} reported EA codes and 8 guides for Pokémon Gamma Emerald on Megabonk.org.",
         about_main,
         "/assets/pokemon-gamma-emerald/promo/hero-hoenn-battle-800.webp",
         trust=True,
@@ -1143,7 +1744,10 @@ def build_trust_and_404(data, codes_eval, email):
         f'<li><a href="{BASE}codes/">Mystery Gift Codes ({n_ea} Reported EA)</a></li>'
         f'<li><a href="{BASE}crash-and-save-fixes/">Crash, Pure Virtual Function &amp; Save Location Fixes</a></li>'
         f'<li><a href="{BASE}secrets-and-locations/">Secrets: Mysterious Flower, Mew &amp; Ralts</a></li>'
-        f'<li><a href="{BASE}beginners-guide-and-best-team/">Beginner Guide, 3 Gyms &amp; Best Team ({n_picks} Picks)</a></li>'
+        f'<li><a href="{BASE}beginners-guide-and-best-team/">3-Gym Team Builder &amp; Beginner Guide ({n_picks} Picks)</a></li>'
+        f'<li><a href="{BASE}mew-and-mysterious-flower/">Mew &amp; Mysterious Flower Shiny Guide</a></li>'
+        f'<li><a href="{BASE}ralts-location-and-build/">Ralts Location &amp; Gardevoir Build</a></li>'
+        f'<li><a href="{BASE}gym-leaders-and-bosses/">All 3 EA Gym Leaders &amp; Bosses</a></li>'
         f'</ul></div>'
     )
     e404_html = shell(
@@ -1165,8 +1769,8 @@ def patch_privacy():
     s = raw.decode("utf-8")
     block = (
         '<h2 id="pokemon-gamma-emerald">Pokémon Gamma Emerald guides and local tools</h2>'
-        '<p>Updated 23 December 2026. The Pokémon Gamma Emerald platform compatibility filter, Early Access team filter, and Mystery Gift copy buttons run locally in your browser. '
-        'They do not collect personal data, transmit input, connect to Game Jolt or itch.io accounts, or read local save files. '
+        '<p>Updated 31 December 2026. The Pokémon Gamma Emerald platform compatibility filter, crash-symptom filter, secrets filter, interactive 3-Gym Team Builder, URL share links, and Mystery Gift copy buttons run locally in your browser in memory only with zero cookies or browser localStorage. '
+        'Free-text table search stays strictly in memory and is not written to the page URL; optional controlled selection parameters (?preset=, ?starter=, ?team=, ?gym=, ?pokemon=, ?platform=, ?support=, ?symptom=, ?category=, ?secret=, or ?scope=) pre-select or share local views without connecting to Game Jolt or itch.io accounts or reading local save files, though opening a shared URL with query parameters may still be recorded as a standard pageview URL by Megabonk.org\'s site-wide analytics described above. '
         'Ordinary Pokémon Gamma Emerald guide pages inherit Megabonk.org\'s site-wide Umami analytics and advertising policies described above; '
         'section About, Contact, and 404 pages carry no advertising. External links to Game Jolt, itch.io, and Discord open external websites governed by their own policies.</p>'
     )
@@ -1194,13 +1798,15 @@ def sync_integrations_tools_script():
     tools_pages = [
         "pokemon-gamma-emerald/download-and-platforms/index.html",
         "pokemon-gamma-emerald/codes/index.html",
+        "pokemon-gamma-emerald/crash-and-save-fixes/index.html",
+        "pokemon-gamma-emerald/secrets-and-locations/index.html",
         "pokemon-gamma-emerald/beginners-guide-and-best-team/index.html",
     ]
     entry = {
         "id": "pokemon-gamma-emerald-tools",
         "kind": "functional",
         "enabled": True,
-        "authorization": "2026-12-23 Pokémon Gamma Emerald (/yanjiu) local platform filter, Early Access team filter, and Mystery Gift code copy buttons; no network or storage.",
+        "authorization": "2026-12-31 Pokémon Gamma Emerald (/buquan) local zero-storage URL-shareable 3-Gym Team Builder, platform/symptom/secrets filters, and Mystery Gift copy buttons; no network or storage.",
         "include": tools_pages,
         "exclude": [],
         "checks": [
@@ -1231,7 +1837,7 @@ def sync_integrations_tools_script():
 
     cur_ref = str(cfg.get("change_reference", ""))
     if changed and (not cur_ref or cur_ref[:10] < CHANGE_DATE):
-        cfg["change_reference"] = f"{CHANGE_DATE} Pokémon Gamma Emerald (/yanjiu): add GAME_HUB pages to AdSense & local tools.js."
+        cfg["change_reference"] = f"{CHANGE_DATE} Pokémon Gamma Emerald (/buquan): add 3 entity pages (Mew/Ralts/Gym Bosses) & zero-storage URL-shareable Team Builder/filters."
 
     new_text = json.dumps(cfg, ensure_ascii=False, indent=2) + "\n"
     new_bytes = new_text.replace("\n", eol).encode("utf-8")
@@ -1252,9 +1858,9 @@ def sync_game_sections(data, codes_eval):
         "url": BASE,
         "image": "/assets/game-discovery/pokemon-gamma-emerald",
         "alt": "Sceptile and Swampert battling in a sunlit 2.5D Unreal Engine 5 forest in Pokémon Gamma Emerald",
-        "summary": f"UE5 HD-2D Hoenn Early Access guide: Game Jolt v1.13.2 & itch.io v1.13.1 downloads, Steam Deck setup, {n_ea} reported Mystery Gift codes, crash fixes & 3-Gym teams.",
+        "summary": f"UE5 HD-2D Hoenn Early Access guide: Game Jolt v1.13.2 & itch.io v1.13.1 downloads, Steam Deck setup, {n_ea} reported Mystery Gift codes, Mew & Ralts builds, 3-Gym Bosses & Team Builder.",
         "credit": "In-game Unreal Engine 5 capture from Gamma Emerald Early Access by UndreamedPanic.",
-        "action": "Guides, codes & fixes",
+        "action": "Guides, codes & builder",
         "sizes": [320, 480],
         "width": 800,
         "height": 450,
@@ -1328,6 +1934,9 @@ def register_seo_and_pages_list(faq_map):
         f"{SITE}{BASE}crash-and-save-fixes/",
         f"{SITE}{BASE}secrets-and-locations/",
         f"{SITE}{BASE}beginners-guide-and-best-team/",
+        f"{SITE}{BASE}mew-and-mysterious-flower/",
+        f"{SITE}{BASE}ralts-location-and-build/",
+        f"{SITE}{BASE}gym-leaders-and-bosses/",
         f"{SITE}{BASE}about/",
         f"{SITE}{BASE}contact/",
     ]
@@ -1353,6 +1962,9 @@ def build(argv=None):
     fx_html, fx_qs = build_crash_fixes(data)
     sc_html, sc_qs = build_secrets_locations(data)
     bg_html, bg_qs = build_beginner_team(data)
+    mew_html, mew_qs = build_mew_mysterious_flower(data)
+    ralts_html, ralts_qs = build_ralts_build(data)
+    boss_html, boss_qs = build_gym_leaders_bosses(data)
     about_html, contact_html, e404_html = build_trust_and_404(data, codes_eval, email)
 
     outputs = [
@@ -1362,6 +1974,9 @@ def build(argv=None):
         (f"{GAME_SLUG}/crash-and-save-fixes/index.html", fx_html, fx_qs),
         (f"{GAME_SLUG}/secrets-and-locations/index.html", sc_html, sc_qs),
         (f"{GAME_SLUG}/beginners-guide-and-best-team/index.html", bg_html, bg_qs),
+        (f"{GAME_SLUG}/mew-and-mysterious-flower/index.html", mew_html, mew_qs),
+        (f"{GAME_SLUG}/ralts-location-and-build/index.html", ralts_html, ralts_qs),
+        (f"{GAME_SLUG}/gym-leaders-and-bosses/index.html", boss_html, boss_qs),
         (f"{GAME_SLUG}/about/index.html", about_html, []),
         (f"{GAME_SLUG}/contact/index.html", contact_html, []),
         (f"{GAME_SLUG}/404.html", e404_html, []),
@@ -1427,6 +2042,8 @@ def run_self_test():
     email = load_contact_email()
     n_plat = len(data["platforms"])
     n_picks = len(data["early_team_picks"])
+    n_fixes = len(data["fixes"])
+    n_sec = len(data["secrets"])
 
     # 1. Baseline (--as-of-updated) partitioned assertions
     dt0, d0 = parse_as_of(["--as-of-updated"], codes_data)
@@ -1439,7 +2056,12 @@ def run_self_test():
     home0, _ = build_home(data, ev0)
     cd0, _ = build_codes(data, codes_data, ev0)
     dl0, _ = build_download_platforms(data)
+    fx0, _ = build_crash_fixes(data)
+    sc0, _ = build_secrets_locations(data)
     bg0, _ = build_beginner_team(data)
+    mew0, _ = build_mew_mysterious_flower(data)
+    ralts0, _ = build_ralts_build(data)
+    boss0, _ = build_gym_leaders_bosses(data)
     ab0, _, e4040 = build_trust_and_404(data, ev0, email)
 
     _assert_section(cd0, r'<meta name="description" content="[^"]+"', f"Track {n_ea0} community-reported Early Access", "codes-meta")
@@ -1448,8 +2070,15 @@ def run_self_test():
     _assert_section(dl0, r'data-filter-status[^>]*>.*?</p>', f"Showing {n_plat} of {n_plat} platforms", "dl-status")
     _assert_section(dl0, r'<section id="pc-install".*?</section>', "windows.rar", "dl-gj-rar")
     _assert_section(dl0, r'<section id="pc-install".*?</section>', "gamma-emerald-ea-windows.zip", "dl-itch-zip")
+    _assert_section(fx0, r'data-filter-status[^>]*>.*?</p>', f"Showing {n_fixes} of {n_fixes} fixes", "fx-status")
+    _assert_section(sc0, r'data-filter-status[^>]*>.*?</p>', f"Showing {n_sec} of {n_sec} secrets", "sc-status")
     _assert_section(bg0, r'data-filter-status[^>]*>.*?</p>', f"Showing {n_picks} of {n_picks} team picks", "bg-status")
+    _assert_section(bg0, r'<section id="team-builder".*?</section>', 'id="pge-builder-data"', "bg-builder")
+    _assert_section(mew0, r'<section class="loadout".*?</section>', "?preset=shiny-hunt", "mew-param-link")
+    _assert_section(ralts0, r'<section class="loadout".*?</section>', "?preset=ralts-brawly", "ralts-param-link")
+    _assert_section(boss0, r'<section class="loadout".*?</section>', "?gym=wattson", "boss-param-link")
     _assert_section(home0, r'<section class="pge-hero">.*?</section>', f"{n_ea0} reported Mystery Gift codes", "home-hero")
+    _assert_section(home0, r'<section class="pge-entries-band".*?</section>', "mew-and-mysterious-flower", "home-entity-card")
     _assert_section(ab0, r'<main id="main">.*?</main>', f"{n_ea0} community-reported Early Access Mystery Gift codes", "about")
     _assert_section(e4040, r'<main id="main">.*?</main>', f"Mystery Gift Codes ({n_ea0} Reported EA)", "404")
 
@@ -1529,10 +2158,19 @@ def run_self_test():
         raise RuntimeError("[mut-register] register_page.apply_page did not inject breadcrumbs/footer")
     if f"{n_ea0 - 1} reported Early Access codes" not in applied:
         raise RuntimeError("[mut-register] mutated code count lost after register_page.apply_page")
+    for ent_slug, ent_html in [
+        ("mew-and-mysterious-flower", mew0),
+        ("ralts-location-and-build", ralts0),
+        ("gym-leaders-and-bosses", boss0),
+    ]:
+        ent_applied = rp.apply_page(ent_html, m, ent_slug)
+        if 'class="crumbs"' not in ent_applied or 'class="related-tasks"' not in ent_applied:
+            raise RuntimeError(f"[mut-register-{ent_slug}] register_page.apply_page missing crumbs/related")
 
     print(
         f"build_pokemon_gamma_emerald.py --self-test PASS "
-        f"(ea={n_ea0}->{n_ea0-1}, zero=0, utc_tz=OK, replay=2026-06-01, review_by=OK, platforms={n_plat}->{n_plat-1}, picks={n_picks}->{n_picks-1})."
+        f"(ea={n_ea0}->{n_ea0-1}, zero=0, utc_tz=OK, replay=2026-06-01, review_by=OK, "
+        f"platforms={n_plat}->{n_plat-1}, picks={n_picks}->{n_picks-1}, fixes={n_fixes}, secrets={n_sec}, entities=3)."
     )
 
 
