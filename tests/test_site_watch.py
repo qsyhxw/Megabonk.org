@@ -491,6 +491,62 @@ class SiteWatchTests(unittest.TestCase):
         self.assertEqual(ach_src["appid"], 4617500)
         self.assertGreaterEqual(ach_src["min_count"], 50)
 
+    def test_long_json_fingerprint_bounds_issue_title_and_summarizes_changed_fields(self):
+        long_desc = ("MECHA survival horror description line.\n" * 35).strip()
+        src = {
+            "id": "mecha-roblox",
+            "name": "MECHA official Roblox title & description",
+            "type": "json",
+            "url": "https://games.roblox.com/v1/games?universeIds=10782204119",
+            "fields": ["data.0.name", "data.0.description"],
+            "affected": ["/mecha/"],
+        }
+        old_vals = {"data.0.name": "MECHA [REBALANCED]", "data.0.description": long_desc}
+        new_payload = json.dumps({
+            "data": [{"name": "MECHA", "description": long_desc}]
+        }).encode("utf-8")
+        prev_state = {
+            "fp": json.dumps(old_vals, sort_keys=True),
+            "summary": {"values": old_vals},
+            "at": "2026-12-29T13:56Z",
+        }
+        issues = DummyIssues({"sentinel:mecha-roblox": (prev_state, "https://example.test/issues/291")})
+        cfg = {"site": "megabonk.org", "sources": [src]}
+        out = io.StringIO()
+        with mock.patch.object(site_watch, "http_get", return_value=new_payload), redirect_stdout(out):
+            failures, warnings = site_watch.run_sentinel(cfg, issues)
+
+        self.assertEqual(failures, [])
+        self.assertEqual(warnings, [])
+        self.assertEqual(len(issues.created), 1)
+        title, key, state, closed = issues.created[0]
+        self.assertFalse(closed)
+        self.assertEqual(key, "sentinel:mecha-roblox")
+        self.assertLessEqual(len(title), 256)
+        self.assertNotIn("\n", title)
+        self.assertIn("data.0.name=MECHA", title)
+        # Full fingerprint remains intact in persisted state for backward-compatible comparisons
+        self.assertGreater(len(state["fp"]), 1000)
+
+    def test_issues_create_truncates_oversized_multiline_title(self):
+        with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "qsyhxw/Megabonk.org", "GITHUB_TOKEN": "tok"}, clear=False):
+            issues = site_watch.Issues(dry_run=False)
+        captured = {}
+
+        def fake_call(method, path, payload=None):
+            captured["payload"] = payload
+            return {"number": 999, "html_url": "https://github.com/qsyhxw/Megabonk.org/issues/999"}
+
+        with mock.patch.object(issues, "_call", side_effect=fake_call):
+            url = issues.create("Title\nwith\n" + "x" * 500, "body", "auto-sentinel", "sentinel:demo", {"fp": "1"})
+
+        self.assertEqual(url, "https://github.com/qsyhxw/Megabonk.org/issues/999")
+        sent_title = captured["payload"]["title"]
+        self.assertLessEqual(len(sent_title), site_watch.TITLE_LIMIT)
+        self.assertLessEqual(len(sent_title), 256)
+        self.assertNotIn("\n", sent_title)
+        self.assertTrue(sent_title.endswith("…"))
+
 
 if __name__ == "__main__":
     unittest.main()

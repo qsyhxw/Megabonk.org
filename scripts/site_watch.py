@@ -15,9 +15,36 @@ import xml.etree.ElementTree as ET
 
 UA = "site-watch/1.0 (+notify-only; fan site content freshness)"
 API = "https://api.github.com"
+TITLE_LIMIT = 240
 BODY_LIMIT = 60000
 KEY_RE = re.compile(r"<!-- site-watch-key (\S+) -->")
 STATE_RE = re.compile(r"<!-- site-watch-state (\S+) -->")
+
+
+def _compact_title(text, limit=TITLE_LIMIT):
+    """Normalize whitespace and bound GitHub issue titles below GitHub's 256-char API limit."""
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(text) <= limit:
+        return text
+    return text[: max(1, limit - 1)].rstrip() + "…"
+
+
+def _sentinel_title_hint(fp, prev, summary, rows, limit=80):
+    if rows:
+        return _compact_title(rows[0].get("title", ""), 60)
+    if "values" in summary:
+        ov = prev.get("summary", {}).get("values", {})
+        changed = []
+        for k, v in summary["values"].items():
+            if ov.get(k) != v:
+                val_str = _compact_title(
+                    v if isinstance(v, str) else json.dumps(v, ensure_ascii=False, sort_keys=True),
+                    50,
+                )
+                changed.append(f"{k}={val_str}")
+        if changed:
+            return _compact_title(", ".join(changed), limit)
+    return _compact_title(fp, limit)
 
 
 class WatchError(Exception):
@@ -148,6 +175,7 @@ class Issues:
                 raise
 
     def create(self, title, body, label, key, state, close=False):
+        title = _compact_title(title, TITLE_LIMIT)
         blob = base64.b64encode(json.dumps(state, separators=(",", ":")).encode()).decode()
         tail = f"\n\n<!-- site-watch-key {key} -->\n<!-- site-watch-state {blob} -->\n"
         if len(body) + len(tail) > BODY_LIMIT:
@@ -499,7 +527,7 @@ def run_sentinel(cfg, issues):
             body += ["", "### 建议处理分类（处理时勾选）", "- [ ] 数值直接修改（生成源/data 中的字段）",
                      "- [ ] 需要人工判断（推荐、Tier、路线、机制解释）", "- [ ] 可能需要新建页面（进 01 题库评估）",
                      "- [ ] 无需改动（说明原因）", handoff(cfg, "weihu")]
-            title_hint = rows[0]["title"][:60] if rows else fp
+            title_hint = _sentinel_title_hint(fp, prev, summary, rows)
             url = issues.create(f"[哨兵] {src['id']} 有更新：{title_hint}", "\n".join(body), label, key, state)
             changes = body[body.index("### 变化") + 1: body.index("### 可能受影响的页面") - 1]
             note(f"{src.get('name', src['id'])} 有更新", url,
