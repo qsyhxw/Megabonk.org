@@ -1,7 +1,7 @@
 """Pokémon Battlegrounds inner guide pages: Tier List (F3), Mobile & Download (F7), Ranks & Rules (F4/Entry).
 
 Single source of truth:
-- Ladder usage, 321 fighters, 15 held items & 10 G-Max data: data/pokemon-battlegrounds-tier-data.json
+- Ladder usage, 324 fighters, 15 held items & 10 G-Max data: data/pokemon-battlegrounds-tier-data.json
 - Pure Python stdlib only (CI zero third-party deps, SOP v3.46).
 """
 from html import escape
@@ -18,10 +18,10 @@ BASE = "/pokemon-battlegrounds/"
 GAME = "https://pbranked.com/"
 USAGE_URL = "https://pbranked.com/usage"
 ADS = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
-UPDATED = "2026-12-31"
-UPDATED_LABEL = "31 December 2026"
+UPDATED = "2027-01-01"
+UPDATED_LABEL = "1 January 2027"
 MOBILE_UPDATED_LABEL = "30 December 2026"
-TIER_UPDATED_LABEL = "31 December 2026"
+TIER_UPDATED_LABEL = "1 January 2027"
 
 BUILD_GUIDES = {
     "armarouge": ("/pokemon-battlegrounds/builds/armarouge/", "armarouge-zapdos-magearna"),
@@ -400,7 +400,7 @@ def build_tier_list():
 <p class="eyebrow">Pokémon Battlegrounds · Meta &amp; Usage</p>
 <h1>Pokémon Battlegrounds Tier List (PB Ranked Meta)</h1>
 <p class="byline">Megabonk.org · Updated {TIER_UPDATED_LABEL} · 14-day Official Ladder Data (3v3: Master Ball+ {m3["teams"]:,} / All {a3["teams"]:,} teams · 6v6: Master Ball+ {m6["teams"]:,} / All {a6["teams"]:,} teams)</p>
-<p class="article-deck"><strong>Magearna holds solo S-tier in Master Ball+ 3v3</strong> (5.9% usage / 62.6% WR, just ahead of top-usage OU staples Armarouge at 35.5% usage / 54.1% WR, Zapdos at 22.3% / 57.3% WR, Golisopod at 16.6% / 58.0% WR and Garchomp at 10.5% / 59.4% WR in A-tier). Rankings below combine official 14-day PB Ranked usage tiers (OU ≥4.5%, UU ≥1.5%, RU ≥0.5%) with win rates across all {len(all_keys)} fighters (314 standard + 7 earned legendaries, including new Fighting additions Hitmonlee and Hitmonchan). Click any fighter chip to jump straight to its full stats row.</p>
+<p class="article-deck"><strong>Magearna holds solo S-tier in Master Ball+ 3v3</strong> (5.6% usage / 61.0% WR, just ahead of top-usage OU staples Armarouge at 35.0% usage / 53.5% WR, Zapdos at 21.6% / 56.4% WR, Golisopod at 17.3% / 56.8% WR and Garchomp at 10.4% / 57.0% WR in A-tier). Rankings below combine official 14-day PB Ranked usage tiers (OU ≥4.5%, UU ≥1.5%, RU ≥0.5%) with win rates across all {len(all_keys)} fighters (317 standard + 7 earned legendaries, including new Ground/Water additions Sandslash, Quagsire and Hippowdon). Click any fighter chip to jump straight to its full stats row.</p>
 </header>
 <nav class="pbg-toc filter-bar" aria-label="On this page"><a href="#by-goal">Best Picks by Goal</a><a href="#s-tier">S-Tier</a><a href="#a-tier">A-Tier</a><a href="#all-fighters">All {len(all_keys)} Fighters</a><a href="#held-items">Held Items (15)</a><a href="#faq">FAQ</a></nav>
 <section class="pbg-tier-hero" id="tier-grid" aria-label="3v3 Master Ball+ Tier List">
@@ -686,7 +686,7 @@ def build_ranks():
 
 <nav class="pbg-action-bar" aria-label="PB Ranked quick tools">
   <a href="/pokemon-battlegrounds/team-builder/?preset=armarouge-zapdos-magearna">Validate 3v3 / 6v6 Team →</a>
-  <a href="/pokemon-battlegrounds/tier-list/?mode=master_3v3&amp;sort=winrate#all-fighters">Master Ball+ Tier List (321 Fighters)</a>
+  <a href="/pokemon-battlegrounds/tier-list/?mode=master_3v3&amp;sort=winrate#all-fighters">Master Ball+ Tier List (324 Fighters)</a>
   <a href="/pokemon-battlegrounds/tier-list/?filter=free-legend&amp;sort=usage#all-fighters">Filter Gimmick-Free Legends</a>
   <a href="/pokemon-battlegrounds/tier-list/?filter=mega&amp;sort=winrate#all-fighters">Filter All Mega Fighters</a>
   <a href="/pokemon-battlegrounds/tier-list/?filter=gmax#all-fighters">Filter All G-Max Fighters</a>

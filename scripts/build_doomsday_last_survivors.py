@@ -173,6 +173,9 @@ def json_script(el_id, obj):
     return f'<script type="application/json" id="{escape(el_id, quote=True)}">{raw}</script>'
 
 
+CURRENT_PATCH = "1.64.5"
+
+
 def shell(route, title, desc, main_html, og_image, fmt="other", home=False, trust=False, error=False, tools=False):
     theme_v = asset_hash("assets/doomsday-last-survivors/theme.css")
     hub_v = asset_hash("assets/doomsday-last-survivors/hub.css") if home else ""
@@ -213,7 +216,7 @@ def shell(route, title, desc, main_html, og_image, fmt="other", home=False, trus
         f'<header class="top"><div class="wrap">'
         f'<a class="brand" href="{BASE}">'
         f'<img src="/assets/doomsday-last-survivors/logo.svg" width="38" height="38" alt="">'
-        f'<span><span class="brand-title">Doomsday: Last Survivors</span><small>v1.64.0 Tactical Guides &amp; Meta</small></span></a>'
+        f'<span><span class="brand-title">Doomsday: Last Survivors</span><small>v{escape(CURRENT_PATCH)} Tactical Guides &amp; Meta</small></span></a>'
         f'<nav class="desktop-nav" aria-label="Doomsday: Last Survivors guides"></nav>'
         f'<details class="mobile-nav"><summary>Menu</summary>'
         f'<nav class="mobile-links" aria-label="Doomsday: Last Survivors guides"></nav></details>'
@@ -285,7 +288,7 @@ def build_home(data, codes_state):
         if codes_state["needs_review"]:
             code_badge += " · review due"
         code_card_desc = (
-            f"One-click copy for {n_active} community-tracked December 2026 codes"
+            f"One-click copy for {n_active} community-tracked January 2027 codes"
             + (f" ({n_disputed} flagged may-have-expired — verify in-game)" if n_disputed else "")
             + " plus the official IGG web Exchange Center and in-game redeem steps."
         )
@@ -487,7 +490,7 @@ def build_home(data, codes_state):
         f'<div>'
         f'<div class="dls-status-strip"><span class="dls-pill">Unofficial Guide</span><span>PC (Steam / Windows) · Android · iOS · Free</span><span>v{escape(patch)}</span><span class="dls-date">Updated {escape(guide_updated)}</span></div>'
         f'<h1>Doomsday: Last Survivors Guide &amp; Wiki</h1>'
-        f'<p class="dls-sub">Community-tracked December 2026 gift codes, {n_heroes}-hero tier list ({escape(tier_labels)}), {n_pairs} squad pairs, {n_beasts} Biochemical Beasts &amp; Chips, Equipment &amp; Armaments costs, Top Commander &amp; War Events, HQ 1-{n_hq}, Beginners/VIP 13, and Migration rules.</p>'
+        f'<p class="dls-sub">Community-tracked January 2027 gift codes, {n_heroes}-hero tier list ({escape(tier_labels)}), {n_pairs} squad pairs, {n_beasts} Biochemical Beasts &amp; Chips, Equipment &amp; Armaments costs, Top Commander &amp; War Events, HQ 1-{n_hq}, Beginners/VIP 13, and Migration rules.</p>'
         f'<div class="dls-cta-row">'
         f'<a class="dls-btn-primary" href="{BASE}codes/">{escape(cta_codes)}</a>'
         f'<a class="dls-btn-secondary" href="{BASE}tier-list/">Hero Tier List ({n_heroes})</a>'
@@ -526,10 +529,11 @@ def build_home(data, codes_state):
         f'<section id="updates" class="section-block">'
         f'<h2>Latest Guide Updates</h2>'
         f'<ul class="dls-updates-list">'
-        f'<li><span class="u-date">{escape(guide_updated)}</span><a href="{BASE}felix-build/">Felix Build</a> &amp; <a href="{BASE}sophie-build/">Sophie Build</a> — Added dedicated 5-skill, 74-point talent (33/41) &amp; beast deep guides with one-click Squad Planner presets.</li>'
-        f'<li><span class="u-date">{escape(guide_updated)}</span><a href="{BASE}antpede-and-bosses/">Antpede &amp; Alliance Bosses</a> — Added 30-min Seismic Wave Trap rules, Hidden Caves, Hivemind Lv 1-7 Top Commander points &amp; Titan counters.</li>'
-        f'<li><span class="u-date">{escape(guide_updated)}</span><a href="{BASE}hero-combinations/#squad-planner">4 Shareable Calculators</a> — Launched zero-storage URL-shareable Squad Planner, Beast Trigger/T13 Calc, Alloy +1..+20 Calc &amp; Top Commander Calc.</li>'
-        f'<li><span class="u-date">{escape(guide_updated)}</span><a href="{BASE}codes/">Gift Codes</a> &amp; <a href="{BASE}tier-list/">Hero Roster ({n_heroes})</a> — {codes_update_text} Corrected Felix\'s verified 3rd talent tree to Skills.</li>'
+        f'<li><span class="u-date">{escape(guide_updated)}</span><strong>Version {escape(patch)} Live (31 Dec 2026)</strong> — <em>New Dawn Prologue</em> themed event starts 1/01 (UTC); new Legendary Rider heroes <strong>Daisy Quinn</strong> (&ldquo;Fate Gambler&rdquo;) &amp; <strong>Oliver Grant</strong> (&ldquo;Deep-Earth Explorer&rdquo;) arrive 1/11 (UTC); Doomsday Express adds Quick Raid/Refresh All/Quick Deploy; Metropolis adds Federation Buff scheduling; <em>Russell\'s Salvation</em> upgraded to <em>Gwon Hana\'s Trial</em> (Gwon Hana shards).</li>'
+        f'<li><span class="u-date">{escape(guide_updated)}</span><a href="{BASE}codes/">Gift Codes</a> &amp; <a href="{BASE}tier-list/">Hero Roster ({n_heroes})</a> — {codes_update_text} Retired expired <code>DLSWORLDRECORD</code> (31 Dec UTC deadline).</li>'
+        f'<li><span class="u-date">2026-12-30</span><a href="{BASE}felix-build/">Felix Build</a> &amp; <a href="{BASE}sophie-build/">Sophie Build</a> — Added dedicated 5-skill, 74-point talent (33/41) &amp; beast deep guides with one-click Squad Planner presets.</li>'
+        f'<li><span class="u-date">2026-12-30</span><a href="{BASE}antpede-and-bosses/">Antpede &amp; Alliance Bosses</a> — Added 30-min Seismic Wave Trap rules, Hidden Caves, Hivemind Lv 1-7 Top Commander points &amp; Titan counters.</li>'
+        f'<li><span class="u-date">2026-12-30</span><a href="{BASE}hero-combinations/#squad-planner">4 Shareable Calculators</a> — Launched zero-storage URL-shareable Squad Planner, Beast Trigger/T13 Calc, Alloy +1..+20 Calc &amp; Top Commander Calc.</li>'
         f'</ul>'
         f'</section>'
         f'<section id="overview" class="section-block prose-narrow">'
@@ -622,7 +626,7 @@ def build_codes(data, codes_state):
     main_html = (
         f'<main id="main" class="guide-main">'
         f'<div class="breadcrumbs"><a href="{BASE}">Doomsday: Last Survivors</a> › <span>Gift Codes</span></div>'
-        f'<div class="page-head"><h1>Doomsday: Last Survivors Codes (December 2026)</h1>'
+        f'<div class="page-head"><h1>Doomsday: Last Survivors Codes (January 2027)</h1>'
         f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · Community-Tracked</span><span>Megabonk.org · Updated {escape(as_of)}</span><span>{escape(meta_count_label)}</span></p></div>'
         f'<div class="answer-box">'
         f'<p class="lead-kicker">Community-Tracked Codes Summary</p>'
@@ -663,10 +667,10 @@ def build_codes(data, codes_state):
     )
     if n_active > 0:
         disp_str = f"; {n_disputed} disputed" if n_disputed else ""
-        desc = f"{n_active} community-tracked Doomsday: Last Survivors codes (Dec 2026, v{patch}{disp_str}). Copy codes and redeem via the IGG web Exchange Center or in-game."
+        desc = f"{n_active} community-tracked Doomsday: Last Survivors codes (Jan 2027, v{patch}{disp_str}). Copy codes and redeem via the IGG web Exchange Center or in-game."
     else:
         desc = f"0 active Doomsday: Last Survivors gift codes on record as of {as_of} (v{patch}). View observed expired codes and official IGG web Exchange Center redeem steps."
-    return shell(f"{BASE}codes/", "Doomsday: Last Survivors Codes (Dec 2026) & Redeem Guide", desc, main_html, "/assets/doomsday-last-survivors/store-ui/exchange-center.webp", fmt="codes", tools=True), faq_items
+    return shell(f"{BASE}codes/", "Doomsday: Last Survivors Codes (Jan 2027) & Redeem Guide", desc, main_html, "/assets/doomsday-last-survivors/store-ui/exchange-center.webp", fmt="codes", tools=True), faq_items
 
 
 def build_tier_list(data):
@@ -724,7 +728,7 @@ def build_tier_list(data):
 
     faq_items = [
         (
-            "Who are the best S-tier heroes in Doomsday: Last Survivors v1.64.0?",
+            f"Who are the best S-tier heroes in Doomsday: Last Survivors v{patch}?",
             "Sophie, Charon, Julia, and Ethan headline Ranged squads; Eren Yeager, Felix, Chasey, and Daryl dominate Rider open-field and rally fights; Cassius, Marco & Eri, and Sakura anchor Infantry marches, with Claude Le Blanc leading mixed-troop support.",
         ),
         (
@@ -777,13 +781,14 @@ def build_tier_list(data):
         f'<section id="corrections" class="section-block prose-narrow">'
         f'<h2>Key Troop-Class Cross-Checks &amp; Roster Notes (v{escape(patch)})</h2>'
         f'<p>Several older English tier lists group heroes under outdated or mismatched troop headings. Before spending universal fragments or crafting <a href="{BASE}equipment-and-armaments/">commander gear</a>, verify each hero\'s Red talent tree: <strong>Ethan</strong>, <strong>Louis</strong>, and <strong>Jack Bronte</strong> lead <em>Ranged Squads</em>; <strong>Rubina</strong>, <strong>Chasey</strong>, <strong>Mai Shiranui</strong>, and <strong>Park Dong-wook</strong> lead <em>Rider Squads</em>; <strong>Lee Seung-won</strong>, <strong>Hank Jannowitz</strong>, <strong>Peter Karelin</strong>, and <strong>Victor Blackwood</strong> sit in the <em>Leader</em> tree; and <strong>Alexander Sokolov</strong>, <strong>Peggy</strong>, <strong>Martin</strong>, and <strong>Xia</strong> use <em>Overall</em>. Note also that legacy hero <strong>Adut</strong> was replaced by <strong>Ammara</strong> (Infantry) and <strong>Edward</strong> by <strong>Gwon Hana</strong> (Infantry) in newer client builds, while early story Ranged hero <strong>Norah</strong> serves mainly as a starter bridge rather than a universal-fragment investment. Once you pick a main class, pair two commanders using our <a href="{BASE}hero-combinations/">Best Hero Combinations guide</a>.</p>'
+        f'<p><strong>Version {escape(patch)} upcoming Riders (11 Jan 2027 UTC):</strong> IGG\'s v1.64.5 release notes announce two new Legendary Rider heroes—<strong>Daisy Quinn</strong> (&ldquo;Fate Gambler&rdquo;) and <strong>Oliver Grant</strong> (&ldquo;Deep-Earth Explorer&rdquo;)—scheduled to launch on January 11 (UTC), alongside upgrading <em>Russell\'s Salvation</em> to <em>Gwon Hana\'s Trial</em> (switching Zombie Warrior Helmet and Zombie Commander Vest drops from Captain Russell fragments to Gwon Hana fragments). Both new Riders will be ranked in the 60+ roster once live skill testing completes.</p>'
         f'</section>'
         f'{faq_section(faq_items)}'
         f'<section class="related-guides"></section>'
         f'</main>'
     )
     desc = f"Doomsday: Last Survivors v{patch} hero tier list ranking {n_heroes} heroes with cross-checked Infantry, Rider, Ranged & Leader classes, roles, talent trees, and F2P filters."
-    return shell(f"{BASE}tier-list/", "Doomsday: Last Survivors Hero Tier List (v1.64.0)", desc, main_html, "/assets/doomsday-last-survivors/promo/screen-2.webp", fmt="tier", tools=True), faq_items
+    return shell(f"{BASE}tier-list/", f"Doomsday: Last Survivors Hero Tier List (v{patch})", desc, main_html, "/assets/doomsday-last-survivors/promo/screen-2.webp", fmt="tier", tools=True), faq_items
 
 
 def build_combinations(data):
@@ -1397,6 +1402,7 @@ def build_events(data):
         f'<li><strong>Antpede Hunt:</strong> Pure PvE single-target DPS race (immune to Silence and Rage Reduction). See our full <a href="{BASE}antpede-and-bosses/">Antpede Hunt, Hivemind &amp; Alliance Bosses guide</a> for Hidden Caves, Carbon Steel farming, and pure DPS rallies.</li>'
         f'<li><strong>All-Star Night &amp; Great Hunter:</strong> Combine Great Hunter Arrow spending (100 Arrows = 750,000 bonus points in Phases IV-VI) and Splendid Stele milestones with Top Commander days so every gem counts twice.</li>'
         f'<li><strong>Alliance League:</strong> Open to alliances with 10+ active members at HQ Lv 8+ (excluding 7-day offline players). Abandoned quests are not refunded; R4/R5 officers should purge low-score quests every 10 minutes.</li>'
+        f'<li><strong>Version {escape(patch)} Seasonal &amp; QoL Updates (31 Dec 2026):</strong> <em>New Dawn Prologue</em> themed event starts 1 January 2027 (UTC); <strong>Doomsday Express</strong> adds <em>Quick Raid</em>, <em>Refresh All</em>, and <em>Quick Deploy</em> buttons; <strong>Metropolis</strong> adds Federation Buff scheduling; and <em>Russell\'s Salvation</em> upgrades to <em>Gwon Hana\'s Trial</em> (dropping Gwon Hana fragments instead of Captain Russell fragments from Zombie Warrior Helmets and Zombie Commander Vests).</li>'
         f'</ul>'
         f'</section>'
         f'{faq_section(faq_items)}'
@@ -1672,7 +1678,7 @@ def build_hq(data):
         f'<h2>How to Level Up Your HQ Fast Without Wasting Speedups</h2>'
         f'<div class="info-grid">'
         f'<div class="info-card"><h3>Hoard Resource Crates in Bag</h3><p>Never open Food, Wood, Steel, or Oil boxes until you start the upgrade — unpacked resources above your Warehouse cap can be looted during raids or block <a href="{BASE}migration/">server migration</a>.</p></div>'
-        f'<div class="info-card"><h3>Stack Alliance Helps &amp; Speed Buffs</h3><p>Wait for full Alliance Help clicks before burning universal speedups, and pair big finishes with <a href="{BASE}events/">Top Commander</a> and <a href="{BASE}codes/">December 2026 gift codes</a>.</p></div>'
+        f'<div class="info-card"><h3>Stack Alliance Helps &amp; Speed Buffs</h3><p>Wait for full Alliance Help clicks before burning universal speedups, and pair big finishes with <a href="{BASE}events/">Top Commander</a> and <a href="{BASE}codes/">January 2027 gift codes</a>.</p></div>'
         f'<div class="info-card"><h3>Pre-Build Rotating Barracks</h3><p>HQ 18-25 alternates strictly between Barracks, Garage, and Range alongside Barricade. Queue the next cycle\'s prerequisite building while your current HQ timer runs.</p></div>'
         f'</div>'
         f'</section>'
@@ -1709,7 +1715,7 @@ def build_download_mods(data):
         ),
         (
             "Does Doomsday: Last Survivors run natively on Mac or Nintendo Switch?",
-            "No. IGG's official PC client is Windows-only, and there is no native macOS Steam build or Nintendo Switch release as of December 2026.",
+            "No. IGG's official PC client is Windows-only, and there is no native macOS Steam build or Nintendo Switch release as of January 2027.",
         ),
     ]
 
@@ -1840,7 +1846,7 @@ def build_hero_guide(data, slug):
                 "Sophie performs strongest in Open-Field skirmishes because Skill 2 (Shoulder Ride: +20% Speed, +32% Ranged ATK) applies only when not rallying. In Antpede rallies, her value comes from her 900-Rage Giant's Wrath (+20% enemy Skill DMG taken) and Charge AoE cycle rather than Skill 2; for PvP Ranged rallies against Garrison walls, use Julia + Bard.",
             ),
             (
-                "Who is the best partner for Sophie in v1.64.0?",
+                f"Who is the best partner for Sophie in v{patch}?",
                 "Charon delivers the highest open-field Ranged damage ceiling alongside Sophie's +20% enemy Skill DMG debuff, while Julia dominates Antpede boss DPS and Nova adds survivability against enemy Rider flankers.",
             ),
             (
@@ -2041,7 +2047,7 @@ def build_antpede_bosses(data):
         f'</main>'
     )
     desc = f"Doomsday: Last Survivors boss guide (v{patch}): Antpede 30-min Seismic Wave Trap, Carbon Steel & Hidden Caves, Hivemind Lv 1-7 points & Titan counters."
-    return shell(f"{BASE}antpede-and-bosses/", "Antpede Hunt, Hivemind & Bosses Guide (DLS v1.64.0)", desc, main_html, "/assets/doomsday-last-survivors/frames/antpede-hunt-map.webp", fmt="location", tools=False), faq_items
+    return shell(f"{BASE}antpede-and-bosses/", f"Antpede Hunt, Hivemind & Bosses Guide (DLS v{patch})", desc, main_html, "/assets/doomsday-last-survivors/frames/antpede-hunt-map.webp", fmt="location", tools=False), faq_items
 
 
 def build_about(data):
@@ -2072,7 +2078,7 @@ def build_about(data):
         f'</section>'
         f'</main>'
     )
-    return shell(f"{BASE}about/", "About This Doomsday: Last Survivors Guide", "Editorial methodology, Version 1.64.0 data verification, and non-affiliation notice for Megabonk.org's Doomsday: Last Survivors guide hub.", main_html, "/assets/doomsday-last-survivors/promo/hero-dls-800.webp", trust=True)
+    return shell(f"{BASE}about/", "About This Doomsday: Last Survivors Guide", f"Editorial methodology, Version {patch} data verification, and non-affiliation notice for Megabonk.org's Doomsday: Last Survivors guide hub.", main_html, "/assets/doomsday-last-survivors/promo/hero-dls-800.webp", trust=True)
 
 
 def build_contact(data):
@@ -2110,7 +2116,7 @@ def build_404(data):
         f'<h2>Active Doomsday: Last Survivors Guides</h2>'
         f'<div class="info-grid">'
         f'<div class="info-card"><h3><a href="{BASE}">Doomsday: Last Survivors Hub</a></h3><p>Return to the main tactical overview and latest updates.</p></div>'
-        f'<div class="info-card"><h3><a href="{BASE}codes/">Tracked Gift Codes</a></h3><p>View community-tracked December 2026 gift codes, status notes, and web Exchange Center steps.</p></div>'
+        f'<div class="info-card"><h3><a href="{BASE}codes/">Tracked Gift Codes</a></h3><p>View community-tracked January 2027 gift codes, status notes, and web Exchange Center steps.</p></div>'
         f'<div class="info-card"><h3><a href="{BASE}tier-list/">Hero Tier List</a></h3><p>Filter {len(data["heroes"])} cross-checked heroes across Infantry, Riders, and Ranged.</p></div>'
         f'<div class="info-card"><h3><a href="{BASE}events/">Events &amp; Top Commander</a></h3><p>Check all {len(data["events"])} war/growth modes and {len(data["top_commander_challenges"])} timed Top Commander point thresholds.</p></div>'
         f'</div>'
@@ -2345,7 +2351,9 @@ def sync_discovery(data, codes_state):
 
 
 def render_all(as_of_dt):
+    global CURRENT_PATCH
     data = load_data()
+    CURRENT_PATCH = data["patch"]
     codes_payload = load_codes_data()
     codes_state = filter_codes(codes_payload, as_of_dt)
 

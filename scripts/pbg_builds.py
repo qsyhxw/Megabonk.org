@@ -327,7 +327,7 @@ def build_team_builder():
     ("Mega Magearna Build", f"{BASE}builds/magearna/"),
     ("Zapdos 580-BST Build", f"{BASE}builds/zapdos/"),
     ("Filter Gimmick-Free Legends", f"{BASE}tier-list/?filter=free-legend&sort=usage#all-fighters"),
-    ("Full 321-Fighter Tier List", f"{BASE}tier-list/?mode=master_3v3&sort=winrate#all-fighters"),
+    ("Full 324-Fighter Tier List", f"{BASE}tier-list/?mode=master_3v3&sort=winrate#all-fighters"),
     ("Ranks &amp; Gimmick Rules", f"{BASE}ranks/#gimmicks"),
 ], "Team builder quick routes")}
 

@@ -43,16 +43,22 @@ class TestDoomsdayCodesDualClock(unittest.TestCase):
         self.assertNotIn("DLSWORLDRECORD", {c["code"] for c in st_after_wr["active"]})
         self.assertIn("DLSWORLDRECORD", {c["code"] for c in st_after_wr["expired"]})
 
-        # Disputed codes have review_by 2027-01-05; next day triggers needs_review
-        next_day = datetime.datetime(2027, 1, 6, 12, 0, tzinfo=datetime.timezone.utc)
+        # Disputed codes share payload review_by (2027-01-12); exact day is clean, next day triggers needs_review
+        rb_date = datetime.date.fromisoformat(self.payload["review_by"])
+        rb_day = datetime.datetime(rb_date.year, rb_date.month, rb_date.day, 12, 0, tzinfo=datetime.timezone.utc)
+        st_rb = dls.filter_codes(self.payload, rb_day)
+        self.assertFalse(st_rb["needs_review"])
+
+        next_day = rb_day + datetime.timedelta(days=1)
         st_next = dls.filter_codes(self.payload, next_day)
         self.assertTrue(st_next["needs_review"])
         overdue_codes = {c["code"] for c in st_next["active"] if c["overdue_review"]}
         self.assertEqual(overdue_codes, {"THX2ALL2026WCS", "FIELDOFPASSION", "DLSFAIRYTAIL"})
 
     def test_overdue_review_by_flags_without_expiring_and_xmas_expires_after_jan31(self):
-        # On 2027-01-10, codes with review_by 2027-01-05 remain active (no official expires_at) but set needs_review=True
-        dt = datetime.datetime(2027, 1, 10, 12, 0, tzinfo=datetime.timezone.utc)
+        # Two days past review_by, disputed codes remain active (no official expires_at) but set needs_review=True
+        rb_date = datetime.date.fromisoformat(self.payload["review_by"])
+        dt = datetime.datetime(rb_date.year, rb_date.month, rb_date.day, 12, 0, tzinfo=datetime.timezone.utc) + datetime.timedelta(days=2)
         st = dls.filter_codes(self.payload, dt)
         self.assertTrue(st["needs_review"])
         self.assertGreater(len(st["active"]), 0)
