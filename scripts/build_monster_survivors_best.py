@@ -513,7 +513,7 @@ def build_hub(data: dict, m: dict):
   <section id="which-version">
     <h2>About Monster Survivors (VOODOO Mobile)</h2>
     <p>Monster Survivors (also listed as <em>Monster Survivors: Last Stand</em>) is a 3D top-down roguelike action survival game published by VOODOO and developed by Rivvy Games for iOS ({escape(data["ios_version"])}, {escape(m["ios_mb"])}, {escape(data["ios_min_os"])}, {fmt_int(data["ios_ratings_count"])} US ratings at {data["ios_rating_score"]:.2f}/5) and Android ({escape(data["android_version"])}, {escape(data["android_reviews_label"])} reviews at {data["android_rating_score"]:.1f}/5). Official downloads: {ext_link(data["ios_url"], "Apple App Store")} and {ext_link(data["android_url"], "Google Play Store")}.</p>
-    <p>Want another reference for the mobile RPG edition of Monster Survivors by VOODOO? Check our dedicated <a href="https://monstersurvivors.plus/guides/">VOODOO Monster Survivors walkthrough &amp; tier list</a> for weapon paths, hero builds, and version notes.</p>
+    <p>Want another reference for the mobile RPG edition of Monster Survivors by VOODOO? Check our dedicated VOODOO Monster Survivors walkthrough &amp; tier list for weapon paths, hero builds, and version notes.</p>
   </section>
 
   {faq_block(faqs)}
