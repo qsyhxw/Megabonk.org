@@ -152,13 +152,7 @@
     });
 
     function collectFilterParams() {
-      var p = new URLSearchParams(window.location.search);
-      p.delete(entityParamName);
-      p.delete("entity");
-      p.delete("q");
-      selects.forEach(function (sel) {
-        p.delete(sel.getAttribute("data-filter-key"));
-      });
+      var p = new URLSearchParams();
       if (activeSlug) {
         p.set(entityParamName, activeSlug);
       }
@@ -316,10 +310,12 @@
     if (!dataEl || !root) return;
 
     var DATA = JSON.parse(dataEl.textContent);
-    var picksBySlug = {};
+    var picksBySlug = Object.create(null);
     DATA.picks.forEach(function (p) { picksBySlug[p.slug] = p; });
-    var presetsById = {};
+    var presetsById = Object.create(null);
     DATA.presets.forEach(function (pr) { presetsById[pr.id] = pr; });
+    function hasPick(slug) { return Boolean(slug && Object.prototype.hasOwnProperty.call(picksBySlug, slug)); }
+    function hasPreset(id) { return Boolean(id && Object.prototype.hasOwnProperty.call(presetsById, id)); }
 
     var starterSel = document.getElementById("tb-starter");
     var slotsGrid = document.getElementById("tb-slots");
@@ -344,11 +340,11 @@
 
     function sanitizeTeam(list, starter) {
       var out = [];
-      if (starter && picksBySlug[starter]) {
+      if (hasPick(starter)) {
         out.push(starter);
       }
       list.forEach(function (s) {
-        if (!picksBySlug[s]) return;
+        if (!hasPick(s)) return;
         if (starterSlugs.indexOf(s) !== -1 && s !== starter) return;
         if (out.indexOf(s) === -1 && out.length < 6) {
           out.push(s);
@@ -389,11 +385,8 @@
     }
 
     function buildBuilderParams() {
-      var p = new URLSearchParams(window.location.search);
-      p.delete("preset");
-      p.delete("starter");
-      p.delete("team");
-      if (state.preset && presetsById[state.preset]) {
+      var p = new URLSearchParams();
+      if (hasPreset(state.preset)) {
         p.set("preset", state.preset);
       } else {
         p.set("starter", state.starter);
@@ -541,7 +534,7 @@
       }
 
       if (summaryText) {
-        if (state.preset && presetsById[state.preset]) {
+        if (hasPreset(state.preset)) {
           summaryText.textContent = presetsById[state.preset].summary;
         } else {
           summaryText.textContent = "Custom " + state.team.length + "-Pokémon Early Access squad built around " + picksBySlug[state.starter].name + ". Copy the Share URL to keep or send this exact lineup.";
@@ -554,8 +547,8 @@
     }
 
     function applyPreset(presetId, syncUrl) {
+      if (!hasPreset(presetId)) return;
       var pr = presetsById[presetId];
-      if (!pr) return;
       state.preset = pr.id;
       state.starter = pr.starter;
       state.team = sanitizeTeam(pr.team.slice(), pr.starter);
@@ -563,7 +556,7 @@
     }
 
     function toggleMember(slug) {
-      if (!picksBySlug[slug]) return;
+      if (!hasPick(slug)) return;
       if (starterSlugs.indexOf(slug) !== -1) {
         state.starter = slug;
         state.preset = "";
@@ -671,7 +664,7 @@
     var pGym = (params.get("gym") || "").trim().toLowerCase();
 
     if (pTeam) {
-      var list = pTeam.split(",").map(function (s) { return s.trim().toLowerCase(); }).filter(function (s) { return !!picksBySlug[s]; });
+      var list = pTeam.split(",").map(function (s) { return s.trim().toLowerCase(); }).filter(function (s) { return hasPick(s); });
       var detectedStarter = (starterSlugs.indexOf(pStarter) !== -1) ? pStarter : "";
       if (!detectedStarter) {
         list.forEach(function (s) {
@@ -683,7 +676,7 @@
       state.team = sanitizeTeam(list, state.starter);
       renderBuilder(false);
       if (statusEl) statusEl.textContent = "Loaded shared team from URL.";
-    } else if (pPreset && presetsById[pPreset]) {
+    } else if (hasPreset(pPreset)) {
       applyPreset(pPreset, false);
       if (statusEl) statusEl.textContent = "Loaded preset from URL: " + presetsById[pPreset].label;
     } else if (pStarter && starterSlugs.indexOf(pStarter) !== -1) {
@@ -696,7 +689,7 @@
       applyPreset("wattson-wall", false);
     } else if (pGym === "roxanne") {
       applyPreset("mudkip-core", false);
-    } else if (pPokemon && picksBySlug[pPokemon]) {
+    } else if (hasPick(pPokemon)) {
       if (starterSlugs.indexOf(pPokemon) !== -1) {
         var sm = { mudkip: "mudkip-core", treecko: "treecko-fast", torchic: "torchic-breaker" };
         applyPreset(sm[pPokemon], false);

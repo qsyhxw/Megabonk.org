@@ -962,11 +962,11 @@ def build_secrets_locations(data):
     faq_items = [
         (
             "How do you get the Mysterious Flower in Pokémon Gamma Emerald?",
-            "Community Early Access guides report that after beating Gym 1 (Roxanne) and rescuing the Wingull in the cave, returning to the Devon Corp President in Rustboro lets you pick Mysterious Flower instead of Devon Dividends cash. Exact rewards may change across Early Access builds.",
+            "Defeat Gym 1 (Roxanne) in Rustboro City, rescue the Wingull in the cave, then speak with the Devon Corp President and select Mysterious Flower instead of Devon Dividends cash. Exact reward behavior is not listed in official patch notes and can change across Early Access builds.",
         ),
         (
             "Where do you catch Ralts in Pokémon Gamma Emerald?",
-            "Community Early Access guides report finding Ralts as a rare encounter in Route 102 tall grass between Oldale Town and Petalburg City; official EA spawn tables and exact encounter percentages are not published.",
+            "Search the tall grass on Route 102 between Oldale Town and Petalburg City once you receive Poké Balls. Official Early Access spawn tables and exact encounter percentages have not been published.",
         ),
         (
             "How do Automatic HMs like Cut and Rock Smash work in Gamma Emerald?",
@@ -1295,19 +1295,19 @@ def build_mew_mysterious_flower(data):
     faq_items = [
         (
             "Should I pick Mysterious Flower or Devon Dividends at Devon Corp?",
-            "Pick Mysterious Flower. Community Early Access guides report that Devon Dividends only awards cash—which you can farm later via 2F Pokémon Center Trainer Rematches—whereas Mysterious Flower is a one-time guaranteed Shiny item.",
+            "Pick Mysterious Flower. Devon Dividends only grants cash—which you can farm later via 2F Pokémon Center Trainer Rematches—whereas Mysterious Flower acts as a one-time guaranteed Shiny item (not documented in official patch notes; verify on your current Early Access build).",
         ),
         (
             "Is the Mysterious Flower reusable in Pokémon Gamma Emerald?",
-            "No. Community Early Access reports treat Mysterious Flower as a single-use consumable item that disappears once it triggers a Shiny encounter. Save manually before activating it.",
+            "No. Treat Mysterious Flower as a single-use consumable item that disappears after triggering a Shiny encounter; save manually before activating it.",
         ),
         (
             "How do you reset for Shiny Mew in Pokémon Gamma Emerald without GBA soft reset?",
             "Classic A+B+Start+Select GBA soft resets do not exist in Unreal Engine 5. Save manually right before your encounter attempt, then cleanly close and relaunch the Windows executable between tries.",
         ),
         (
-            "Are official Mew spawn rates or shiny odds published for Early Access?",
-            "No. UndreamedPanic has not published official Early Access encounter tables or shiny probability numbers; treat exact spawn mechanics and rates as community-reported and test on your current build.",
+            "Are official Mew encounter triggers, spawn rates, or shiny odds published for Early Access?",
+            "No. UndreamedPanic has not published official Early Access Mew trigger coordinates, encounter tables, or shiny odds; confirm current-build unlock details in-game or via official Discord updates before starting a long reset loop.",
         ),
     ]
 
@@ -1375,10 +1375,10 @@ def build_mew_mysterious_flower(data):
         f'</tbody></table></div>'
         f'</section>'
         f'<section id="mew-hunt" class="section-block">'
-        f'<h2>Mew &amp; Shiny Mew Hunting Preparation (Community-Reported EA Route)</h2>'
-        f'<p>Early Access gameplay showcases feature players hunting Mew and Shiny Mew inside Hoenn Part 1, though UndreamedPanic has not published official spawn tables or shiny odds. Prepare your squad properly before starting any reset session so you never run out of Balls or accidentally KO the encounter:</p>'
+        f'<h2>Mew &amp; Rare Encounter Catch Preparation (No Official Spawn Table)</h2>'
+        f'<div class="callout"><strong>Scope boundary:</strong> UndreamedPanic has not published official Early Access Mew trigger coordinates, encounter requirements, or shiny odds. This section covers the catch squad, items, and UE5 reset preparation you should have ready before triggering any rare or Shiny encounter on your current build.</div>'
         f'<ul>'
-        f'<li><strong>Lead with Shroomish (Petalburg Woods):</strong> Paralysis (Stun Spore) or sleep keeps Mew from sweeping your team while boosting catch reliability without risking burn/poison KO ticks.</li>'
+        f'<li><strong>Lead with Shroomish (Petalburg Woods):</strong> Paralysis (Stun Spore) or sleep keeps rare targets from sweeping your team while boosting catch reliability without risking burn/poison KO ticks.</li>'
         f'<li><strong>Pack Repels &amp; Healing:</strong> Repels reduce standard wild interruptions while navigating tall grass or cave tiles, and Potions keep your catcher alive during long ball cycles.</li>'
         f'<li><strong>Use Portable PC Storage:</strong> Early Access lets you open your PC Box anywhere—swap in a lower-level chip attacker before starting the encounter so an overleveled Marshtomp does not one-shot a rare spawn.</li>'
         f'<li><strong>Check Day/Night Lighting:</strong> Gamma Emerald\'s official Day/Night cycle shifts overworld encounters, so note the in-game time window whenever you verify a route spawn.</li>'
@@ -1428,7 +1428,7 @@ def build_ralts_build(data):
     faq_items = [
         (
             "Where do you catch Ralts in Pokémon Gamma Emerald?",
-            "Community Early Access guides report finding Ralts as a rare wild encounter in Route 102 tall grass between Oldale Town and Petalburg City. Exact Early Access encounter percentages have not been officially published.",
+            "Search the tall grass on Route 102 between Oldale Town and Petalburg City once you have Poké Balls. Official Early Access encounter percentages have not been published, so allow extra grass checks.",
         ),
         (
             "When does Ralts evolve into Kirlia and Gardevoir?",
@@ -1469,13 +1469,13 @@ def build_ralts_build(data):
         f'<div class="loadout-slot">{icon_img("/assets/pokemon-survivors/icons/p-282.webp", 40)}<div><div class="slot-k">Best Matchup</div><div class="slot-v">Gym 2 (Brawly) Sweep</div><div class="slot-n">Punishes Fighting types &amp; 2F Rematches</div></div></div>'
         f'<div class="loadout-slot">{icon_img("/assets/pokemon-survivors/icons/p-258.webp", 40)}<div><div class="slot-k">Ideal Partners</div><div class="slot-v">Marshtomp + Geodude</div><div class="slot-n">Covers Steel/Electric &amp; physical tanks</div></div></div>'
         f'</div>'
-        f'<p class="loadout-summary">Catch Ralts on <strong>Route 102</strong> right after Professor Birch hands out Poké Balls, then teach coverage TMs through the <strong>Change Move → Available TMs</strong> tab. Pairing Ralts with Marshtomp and Granite Cave Geodude clears all 3 Early Access Gyms cleanly. <a class="loadout-cta" href="{BASE}beginners-guide-and-best-team/?preset=ralts-brawly#team-builder">Load this exact Ralts Core in the 3-Gym Team Builder →</a></p>'
+        f'<p class="loadout-summary">Search <strong>Route 102</strong> tall grass right after Professor Birch hands out Poké Balls (unverified exact EA spawn rate), then teach coverage TMs through the <strong>Change Move → Available TMs</strong> tab. Pairing Ralts with Marshtomp and Granite Cave Geodude clears all 3 Early Access Gyms cleanly. <a class="loadout-cta" href="{BASE}beginners-guide-and-best-team/?preset=ralts-brawly#team-builder">Load this exact Ralts Core in the 3-Gym Team Builder →</a></p>'
         f'{loadout_actions}'
         f'</section>'
         f'{toc_bar([("route-102", "Route 102 Location"), ("progression", "Evolution & Move Order"), ("gym-matchups", "All 3 Gym Matchups"), ("alternatives", "Alternatives if Skipped"), ("mistakes", "Common Mistakes"), ("faq", "FAQ")])}'
         f'<section id="route-102" class="section-block">'
         f'<h2>Where to Find Ralts &amp; Route 102 Hunting Checklist</h2>'
-        f'<p>Community Early Access guides confirm Ralts appears in the tall grass on <strong>Route 102</strong> (just west of Oldale Town on the way to Petalburg City). Because UndreamedPanic has not published official Early Access encounter tables or exact percentages, expect Ralts to take several minutes of tall-grass checks.</p>'
+        f'<p>Search the tall grass on <strong>Route 102</strong> (just west of Oldale Town on the way to Petalburg City). Because UndreamedPanic has not published official Early Access encounter tables or exact percentages, expect Ralts to require patience across multiple tall-grass checks.</p>'
         f'<ol>'
         f'<li><strong>Buy 10+ Poké Balls at Oldale Mart:</strong> Do not step into Route 102 with only your starter Balls—low-level Ralts can chip down fast if you land a critical hit.</li>'
         f'<li><strong>Avoid one-shotting Ralts:</strong> Throw Poké Balls immediately or chip carefully with weak non-STAB moves; Ralts has fragile early HP.</li>'
@@ -1519,8 +1519,8 @@ def build_ralts_build(data):
         f'<section id="mistakes" class="section-block">'
         f'<h2>3 Common Ralts Mistakes to Avoid</h2>'
         f'<ul>'
-        f'<li><strong>Sending fragile Lv. 4–8 Ralts straight into Rock Tomb:</strong> Let Mudkip, Treecko, or Shroomish clear Roxanne first so Ralts evolves cleanly for Dewford.</li>'
-        f'<li><strong>Hunting Shiny Ralts before checking Devon Corp:</strong> If you want a guaranteed Shiny Ralts without hours of manual restarts, check our <a href="{BASE}mew-and-mysterious-flower/">Mysterious Flower Guide</a> after Gym 1.</li>'
+        f'<li><strong>Sending fragile early-caught Ralts straight into Rock Tomb:</strong> Let Mudkip, Treecko, or Shroomish clear Roxanne first so Ralts evolves cleanly for Dewford.</li>'
+        f'<li><strong>Starting a Shiny hunt without a manual save routine:</strong> Because UE5 lacks GBA button soft resets and official shiny odds are unpublished, review our <a href="{BASE}mew-and-mysterious-flower/">Mysterious Flower &amp; Reset Prep Guide</a> before spending hours restarting.</li>'
         f'<li><strong>Leaving Ralts against Wattson\'s Magneton:</strong> Steel resists both Psychic and Fairy—always pivot to Marshtomp, Geodude, or Combusken at Mauville Gym (see <a href="{BASE}gym-leaders-and-bosses/#gym-3">Wattson Strategy</a>).</li>'
         f'</ul></section>'
         f'{faq_section(faq_items)}'
