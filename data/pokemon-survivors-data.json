@@ -5,9 +5,9 @@
     "official_url": "https://www.pokemonsurvivors.com/en/",
     "repo_url": "https://github.com/pedrobarretto/pokemon-survivors",
     "license": "MIT (original code only)",
-    "checked_date": "2026-12-29",
-    "latest_update_date": "2026-12-28",
-    "latest_update_title": "Year-end Fixes (Dec 28, 2026)",
+    "checked_date": "2027-01-01",
+    "latest_update_date": "2026-12-31",
+    "latest_update_title": "Happy New Year 2027! (Dec 31, 2026)",
     "tier_snapshot_date": "2026-10-23",
     "tier_snapshot_days": 30,
     "tier_total_runs": 26774,
@@ -16,7 +16,7 @@
     "total_ranked_families": 86,
     "total_move_evos": 53,
     "total_duo_moves": 7,
-    "total_held_items": 32,
+    "total_held_items": 36,
     "total_megas": 71,
     "total_mega_lines": 63,
     "total_dual_mega_forms": 16,
@@ -24,7 +24,9 @@
     "total_source_legendaries": 63,
     "total_chalet_boxes": 15,
     "total_legend_paths": 5,
-    "total_builds": 6
+    "total_builds": 6,
+    "total_family_items": 4,
+    "total_duo_moves_outcomes": 8
   },
   "christmas": {
     "event_from": "2026-12-12",
@@ -141,7 +143,8 @@
         "reward": "Dragonite Courier Cosmetic (Opens Dec 25)",
         "window": "Dec 25 – Jan 4"
       }
-    ]
+    ],
+    "decor_removed": "2026-12-28"
   },
   "starters": [
     {
@@ -3179,8 +3182,8 @@
         "Fire",
         "Electric"
       ],
-      "name": "Fusion Flare",
-      "effect": "A white-hot comet falls on the biggest crowd, explodes and leaves the ground smoldering. Burns."
+      "name": "Fusion Flare / Fusion Bolt",
+      "effect": "Choose between Fusion Flare (Fire: white-hot comet that explodes, leaves smoldering ground, and burns) or Fusion Bolt (Electric: lightning comet that explodes, leaves crackling ground, and paralyzes); the stronger ingredient’s type is offered first."
     },
     {
       "types": [
@@ -3349,6 +3352,42 @@
       "evolves": [
         "Seed Flare"
       ]
+    },
+    {
+      "slug": "scope-lens",
+      "name": "Scope Lens",
+      "effect": "+6% critical hit chance per level (2× damage, ignores resistance & shields). Lv 3 reaction: slicing moves’ crits cleave 2 extra foes within 64 px (40% damage). Not in Arena.",
+      "max_lv": 3,
+      "category": "Move-Family",
+      "family": "Slicing",
+      "evolves": []
+    },
+    {
+      "slug": "rocky-helmet",
+      "name": "Rocky Helmet",
+      "effect": "Taking a hit hurts and shoves foes within 52 px (1.25× contact power per level). Lv 3 reaction: taking a hit immediately recharges punch moves (max once every 2 s). Not in Arena.",
+      "max_lv": 3,
+      "category": "Move-Family",
+      "family": "Punches",
+      "evolves": []
+    },
+    {
+      "slug": "razor-fang",
+      "name": "Razor Fang",
+      "effect": "Hits finish off regular foes left at or below 7% HP per level (21% at Lv 3; not bosses). Lv 3 reaction: a bite KO stuns up to 4 foes within 56 px for 0.4 s. Not in Arena.",
+      "max_lv": 3,
+      "category": "Move-Family",
+      "family": "Bites",
+      "evolves": []
+    },
+    {
+      "slug": "shell-bell",
+      "name": "Shell Bell",
+      "effect": "Every 25 KOs, tolls to heal 1% max HP per level (max once every 4 s). Lv 3 reaction: sound moves echo 0.3 s after the toll at half damage. Not in Arena.",
+      "max_lv": 3,
+      "category": "Move-Family",
+      "family": "Sound",
+      "evolves": []
     },
     {
       "slug": "charcoal",
@@ -5399,10 +5438,10 @@
       "touch": "MEGA button above Special"
     },
     {
-      "action": "Lunge (Quick Attack / Extreme Speed)",
+      "action": "Manual move / Lunge (Quick Attack, U-turn, Flame Charge)",
       "keyboard": "Shift",
       "gamepad": "X (Xbox) / Square (PlayStation)",
-      "touch": "Round button left of Special"
+      "touch": "Round button left of Special (max 1 manual move/run)"
     },
     {
       "action": "Pause",
@@ -5417,10 +5456,28 @@
       "touch": "Tap upgrade card"
     },
     {
-      "action": "Open Poké Realm",
+      "action": "Open Pokémon Lab (Pokédex, guide & credits)",
       "keyboard": "K (in lobby)",
-      "gamepad": "Lobby Realm button",
-      "touch": "Tap Realm in lobby"
+      "gamepad": "Select plaza Lab card + A",
+      "touch": "Plaza / Collection tab → Lab"
+    },
+    {
+      "action": "Open Kecleon Shop",
+      "keyboard": "L (lobby or partner select)",
+      "gamepad": "D-pad to Shop + A",
+      "touch": "Tap Shop in lobby or Plaza tab"
+    },
+    {
+      "action": "Mastery progress / Mute toggle",
+      "keyboard": "M (Mastery on partner select; Sound toggle in run)",
+      "gamepad": "Open Details on partner select",
+      "touch": "Tap Mastery bar on partner select"
+    },
+    {
+      "action": "Ranking: Time survived ↔ Fastest win",
+      "keyboard": "V (on Ranking screen)",
+      "gamepad": "Toggle board header",
+      "touch": "Tap board selector in Ranking"
     }
   ],
   "game_modes": [
@@ -5469,8 +5526,12 @@
   ],
   "coop_rules": [
     {
-      "rule": "Max team size",
-      "value": "Up to 4 players via invite link, 5-character room code, or Friends list"
+      "rule": "Max team size & invites",
+      "value": "Up to 4 players via invite link, 5-character room code, or Friends list (shows who is online, in a room, or playing)"
+    },
+    {
+      "rule": "Public queue (Find a partner)",
+      "value": "Added Dec 31, 2026: pairs two signed-in players seeking the same mode (Standard or Legend) and a mutually accepted difficulty into a standard room. Matches nearby players first for lower lag (warns if far apart), keeps @handles hidden until matched, and lets you requeue if a partner leaves."
     },
     {
       "rule": "Supported Co-op modes",
@@ -5478,19 +5539,19 @@
     },
     {
       "rule": "EXP & leveling",
-      "value": "Shared team EXP; all players level up together and pick within 15s (auto-pick after timeout)"
+      "value": "Shared team EXP; all players level up together and pick within 15s (auto-pick after timeout). In-run 2nd/3rd Reroll and Skip cost ₽300 / ₽900 from the team’s purse (1st of each is free)."
     },
     {
       "rule": "Revives",
       "value": "Fainted teammates become a Poké Ball; stand nearby for 3 seconds to revive at 40% HP"
     },
     {
-      "rule": "Scaling formula",
-      "value": "Scales by 1 + per × (n − 1) active players (horde spawn +50%/extra player, tougher bosses, ₽ split at run end)"
+      "rule": "Scaling formula & boss draw",
+      "value": "Scales per extra player (+50% horde spawn rate, +40% horde cap, +25% enemy HP, +75% boss/Alpha/legendary HP, +40% ₽ collected, split at run end). Everyone faces the same per-run boss attack/rhythm draw."
     },
     {
       "rule": "Standard Co-op exclusions",
-      "value": "Bag items, Shop Bottle Caps, Cave/Graveyard/Sky places, and Domain rift arenas remain disabled in Co-op"
+      "value": "Bag items, Shop Bottle Caps, Cave/Graveyard/Sky places, and Domain rift arenas remain disabled in Co-op; personal armed Shop TMs (1 drawn at Lv 3 if 2 are armed) and evolution items still work for you alone."
     }
   ],
   "vs_comparison": [
@@ -5530,5 +5591,110 @@
       "pokesurvivor": "Settings → Codes (active codes on Megabonk)",
       "burst": "Secret passwords (active list on Megabonk)"
     }
-  ]
+  ],
+  "new_year": {
+    "year": 2027,
+    "gift_from": "2027-01-01",
+    "gift_to": "2027-01-07",
+    "clock": "local device clock",
+    "account_required": false,
+    "rewards": [
+      "1× Kecleon Egg (hatches Porygon, Exeggcute, Scraggy, or Smeargle)",
+      "1× Lure for your Bag (2× wild shiny odds in the run you use it)",
+      "₽2,027 Poké Dollars"
+    ],
+    "full_incubator_rule": "If your incubator and waiting line are full, the whole gift box stays unopened so you can hatch an egg and claim it by January 7, 2027.",
+    "fireworks_date": "2027-01-01",
+    "fireworks_note": "At midnight on January 1 (your device clock), a 10-second countdown and ~60-second fireworks show fill the lobby and Poké Realm sky (writing 2027 at the finale; reduced motion shows a still 2027 sky; runs display a short Happy New Year banner only)."
+  },
+  "move_reactions": [
+    {
+      "item": "Scope Lens",
+      "slug": "scope-lens",
+      "family": "Slicing",
+      "reaction": "Slicing moves’ critical hits cleave up to 2 extra foes within 64 px for 40% of the crit damage.",
+      "moves": "Razor Leaf, Fury Cutter, Sacred Sword, Water Shuriken, Leaf Blade, Razor Shell, Leaf Storm, Aqua Cutter, Trailblaze, Liquidation, Bitter Blade, Fury Swipes, Thief, Swords Dance, Kowtow Cleave, Stone Axe, Aerial Ace, Cross Poison, Guillotine, Icicle Spear, Night Slash, X-Scissor, Shadow Claw, Iron Tail, Psycho Cut, Dual Chop, Razor Wind, Wing Attack, Crush Claw, Air Cutter"
+    },
+    {
+      "item": "Rocky Helmet",
+      "slug": "rocky-helmet",
+      "family": "Punches",
+      "reaction": "Taking a hit immediately recharges your punch moves (triggers at most once every 2 s).",
+      "moves": "Meteor Mash, Dynamic Punch, Mach Punch, Focus Punch, Superpower, Drain Punch, Sky Uppercut, Power-Up Punch, Wicked Blow, Double Iron Bash, Plasma Fists, Cross Chop, Jet Punch, Fire Punch, Shadow Punch, Ice Punch, Hammer Arm, Poison Jab, Thunder Punch, Headlong Rush, Comet Punch, Dizzy Punch, Fake Out"
+    },
+    {
+      "item": "Razor Fang",
+      "slug": "razor-fang",
+      "family": "Bites",
+      "reaction": "Knocking out a foe with a bite stuns up to 4 regular foes within 56 px for 0.4 s.",
+      "moves": "Crunch, Jaw Lock, Leech Life, Fire Fang, Thunder Fang, Belch, Bite, Poison Fang, Power Trip, Bug Bite, Vise Grip, Bolt Beak, Fishious Rend"
+    },
+    {
+      "item": "Shell Bell",
+      "slug": "shell-bell",
+      "family": "Sound",
+      "reaction": "When the bell tolls (every 25 KOs, max once every 4 s), your sound moves echo 0.3 s later at half damage.",
+      "moves": "Sparkling Aria, Snarl, Echoed Voice, Drum Beating, Disarming Voice, Torch Song, Giga Drain, Burning Jealousy, Alluring Voice, Overdrive, Perish Song, Clanging Scales, Sing, Hyper Voice, Bug Buzz, Uproar"
+    }
+  ],
+  "mastery": {
+    "min_minutes": 5,
+    "counted_modes": "Standard, Daily Challenge, Legend Mode, and Co-op (wins or losses; evolutions, shiny, and Shadow share one counter)",
+    "account_note": "Signed-in accounts retroactively count prior recorded runs and deliver earned prizes on login; guest saves start counting from the Dec 31, 2026 update.",
+    "first_50_title": "True Partner (Mystery Gift on your first Pokémon to reach 50 runs)",
+    "milestones": [
+      {
+        "runs": 5,
+        "reward": "₽3,000"
+      },
+      {
+        "runs": 10,
+        "reward": "3× Lures"
+      },
+      {
+        "runs": 20,
+        "reward": "2× Quick Incubators"
+      },
+      {
+        "runs": 40,
+        "reward": "Stone Statue"
+      },
+      {
+        "runs": 50,
+        "reward": "Golden Statue (+ True Partner title on first Pokémon)"
+      }
+    ]
+  },
+  "shop_economy": {
+    "incubator_slots": [
+      {
+        "slot": "Slot 4",
+        "shop_req": "Tent (Lv 2)",
+        "price": "₽40,000"
+      },
+      {
+        "slot": "Slot 5",
+        "shop_req": "Shop (Lv 3)",
+        "price": "₽80,000"
+      },
+      {
+        "slot": "Slot 6",
+        "shop_req": "Kecleon Mart (Lv 4)",
+        "price": "₽160,000"
+      },
+      {
+        "slot": "Slot 7",
+        "shop_req": "Department Store (Lv 5)",
+        "price": "₽320,000"
+      },
+      {
+        "slot": "Slot 8",
+        "shop_req": "Department Store (Lv 5)",
+        "price": "₽640,000"
+      }
+    ],
+    "incubator_total": "₽1,240,000 (reduced from ₽7,650,000 on Dec 31, 2026)",
+    "kecleon_egg_prices": "₽10,000 → ₽15,000 → ₽25,000 → ₽40,000 → ₽60,000 → ₽90,000 (all 6 daily eggs = ₽240,000, down from ₽630,000)",
+    "quick_incubator_price": "₽5,000 (2× hatch speed for one egg)"
+  }
 }

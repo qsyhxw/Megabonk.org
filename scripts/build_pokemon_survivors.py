@@ -37,7 +37,8 @@ ITEM_ICON_DEX = {
     "Muscle Band": 66, "Quick Claw": 25, "Wide Lens": 137, "Light Clay": 175,
     "Loaded Dice": 133, "Leftovers": 143, "Choice Scarf": 656, "Lucky Egg": 113,
     "Dowsing Machine": 81, "King's Rock": 60, "Toxic Orb": 92, "Assault Vest": 650,
-    "Metronome": 35, "Power Herb": 1, "Charcoal": 4, "Mystic Water": 7,
+    "Metronome": 35, "Power Herb": 1, "Scope Lens": 123, "Rocky Helmet": 448,
+    "Razor Fang": 248, "Shell Bell": 848, "Charcoal": 4, "Mystic Water": 7,
     "Miracle Seed": 1, "Silk Scarf": 133, "Magnet": 25, "Poison Barb": 92,
     "Sharp Beak": 16, "Never-Melt Ice": 363, "Hard Stone": 246, "Silver Powder": 123,
     "Dragon Fang": 147, "Black Belt": 66, "Metal Coat": 374, "Spell Tag": 94,
@@ -161,7 +162,9 @@ def compute_counts(data):
         "duo_move_count": len(duo_moves),
         "held_item_count": len(held_items),
         "universal_item_count": sum(1 for i in held_items if i["category"] == "Universal"),
+        "family_item_count": sum(1 for i in held_items if i["category"] == "Move-Family"),
         "type_item_count": sum(1 for i in held_items if i["category"] == "Type-Boost"),
+        "move_reaction_count": len(data.get("move_reactions", [])),
         "mega_count": len(megas),
         "dual_mega_count": len(dual_megas),
         "legendary_count": len(legendaries),
@@ -177,23 +180,33 @@ def parse_as_of_date(as_of_arg, updated_date):
     return datetime.date.fromisoformat(as_of_arg.strip()[:10])
 
 
-def christmas_status_label(xmas, as_of_date):
+def christmas_status_label(xmas, as_of_date, new_year=None):
     p_from = datetime.date.fromisoformat(xmas["party_from"])
     p_to = datetime.date.fromisoformat(xmas["party_to"])
     g_to = datetime.date.fromisoformat(xmas["grace_to"])
+    ny_from = datetime.date.fromisoformat(new_year["gift_from"]) if new_year else None
+    ny_to = datetime.date.fromisoformat(new_year["gift_to"]) if new_year else None
+    ny_live = bool(ny_from and ny_to and ny_from <= as_of_date <= ny_to)
     if p_from <= as_of_date <= p_to:
         return f'No Code Box · Christmas Party Active ({xmas["party_from"]} to {xmas["party_to"]})'
     if p_to < as_of_date <= g_to:
+        if ny_live:
+            return f'No Code Box · New Year Gift (Jan 1–7) & Chalet Grace (through {xmas["grace_to"]})'
         return f'No Code Box · Chalet Grace Window (through {xmas["grace_to"]})'
+    if ny_live:
+        return f'No Code Box · New Year 2027 Gift Active ({new_year["gift_from"]} to {new_year["gift_to"]}) · Natal 2026 Event Concluded ({xmas["grace_to"]})'
     if as_of_date < p_from:
         return f'No Code Box · Christmas Party Scheduled ({xmas["party_from"]} to {xmas["party_to"]})'
     return f'No Code Box · Natal 2026 Event Concluded ({xmas["grace_to"]})'
 
 
-def christmas_home_copy(xmas, as_of_date):
+def christmas_home_copy(xmas, as_of_date, new_year=None):
     p_from = datetime.date.fromisoformat(xmas["party_from"])
     p_to = datetime.date.fromisoformat(xmas["party_to"])
     g_to = datetime.date.fromisoformat(xmas["grace_to"])
+    ny_from = datetime.date.fromisoformat(new_year["gift_from"]) if new_year else None
+    ny_to = datetime.date.fromisoformat(new_year["gift_to"]) if new_year else None
+    ny_live = bool(ny_from and ny_to and ny_from <= as_of_date <= ny_to)
     if p_from <= as_of_date <= p_to:
         return (
             "Christmas Party: Dec 22–25",
@@ -201,10 +214,22 @@ def christmas_home_copy(xmas, as_of_date):
             "Double presents drop in every run through December 25 (Brasília time) while an Iron Bundle boss crashes at minute 6. Two separate December 25 prizes unlock: Delibird’s Chalet Golden Box (Dragonite Courier cosmetic, claimable until Jan 4) and the Community Tree goal (playable shiny Iron Bundle for everyone). There is no redeem-code box.",
         )
     if p_to < as_of_date <= g_to:
+        if ny_live:
+            return (
+                "New Year 2027 Gift (Jan 1–7) · Chalet Grace: Through Jan 4",
+                "Happy New Year 2027! Lobby Gift Box (Jan 1–7) &amp; Chalet Grace (Through Jan 4)",
+                "Open the lobby Gifts card between January 1 and January 7 (your device clock, with or without an account) for a free Kecleon Egg, 1 Lure (2× wild shiny odds), and ₽2,027—plus midnight fireworks on January 1. Winter snow and lights packed away early, while uncollected Delibird’s Chalet boxes (1 per day + Golden Box) and Delibird’s stall stay open through January 4. There is no redeem-code box.",
+            )
         return (
-            "Chalet Grace: Through Jan 4 · Dec 28 Fixes",
-            "Christmas Chalet Grace Window &amp; Iron Bundle (Through Jan 4)",
-            "The Dec 22–25 double-present Christmas Party has wrapped up, and the holiday grace period runs through January 4, 2027: uncollected Delibird’s Chalet boxes plus the Dec 25 Golden Box (Dragonite Courier cosmetic) remain open, and playable shiny Iron Bundle unlocks via the Community Tree. There is no redeem-code box.",
+            "Chalet Grace: Through Jan 4 · Dec 31 Update",
+            "Christmas Chalet Grace Window &amp; New Year 2027 Preview (Through Jan 4)",
+            "The Dec 22–25 double-present Christmas Party has wrapped up, and the holiday grace period runs through January 4, 2027: uncollected Delibird’s Chalet boxes plus the Dec 25 Golden Box (Dragonite Courier cosmetic) remain open, and the Jan 1–7 New Year 2027 Gift Box (Kecleon Egg, 1 Lure &amp; ₽2,027) opens in the lobby with or without an account. There is no redeem-code box.",
+        )
+    if ny_live:
+        return (
+            "New Year 2027 Gift (Jan 1–7) · Natal 2026 Archived",
+            "New Year 2027 Lobby Gift Box (Through Jan 7) &amp; Holiday Archive",
+            "The Natal 2026 Chalet grace window ended on January 4, 2027, while the New Year 2027 Gift Box (Kecleon Egg, 1 Lure &amp; ₽2,027—no account required) stays open in the lobby Gifts card through January 7 on your device clock. Pokémon Survivors still has no redeem-code box.",
         )
     if as_of_date < p_from:
         return (
@@ -214,8 +239,8 @@ def christmas_home_copy(xmas, as_of_date):
         )
     return (
         "Natal 2026 Archived · No Code Box",
-        "Natal 2026 Holiday Archive &amp; Free Rewards",
-        "The Natal 2026 Delibird’s Chalet grace window ended on January 4, 2027. Pokémon Survivors still has no redeem-code box—review the archived 15 fixed Chalet rewards, Iron Bundle event notes, and permanent free ₽ progression below.",
+        "Natal 2026 &amp; New Year 2027 Holiday Archive",
+        "The Natal 2026 Delibird’s Chalet grace window (Jan 4) and New Year 2027 Gift Box (Jan 7) have ended. Pokémon Survivors still has no redeem-code box—review the archived rewards, per-Pokémon Mastery milestones, and permanent free ₽ progression below.",
     )
 
 
@@ -295,7 +320,7 @@ def build_home(data, pages_manifest, as_of_date=None):
     c = compute_counts(data)
     if as_of_date is None:
         as_of_date = parse_as_of_date("__UPDATED__", meta["checked_date"])
-    hero_xmas_pill, event_band_h2, event_band_p = christmas_home_copy(data["christmas"], as_of_date)
+    hero_xmas_pill, event_band_h2, event_band_p = christmas_home_copy(data["christmas"], as_of_date, data.get("new_year"))
     s_tier = [r for r in data["tier_list"] if r["tier"] == "S"]
     hero_w, hero_h = image_dims("/assets/pokemon-survivors/promo/hero-aurora.webp")
 
@@ -313,8 +338,8 @@ def build_home(data, pages_manifest, as_of_date=None):
         "evolutions": f'{c["move_evo_count"]} evolutions · {c["held_item_count"]} items',
         "builds": f'{c["build_count"]} full 6-move loadouts',
         "legendaries-and-megas": f'{c["mega_count"]} Megas · {c["legendary_count"]} bosses',
-        "codes": f'{c["chalet_box_count"]} fixed Chalet gifts',
-        "beginners-guide": "7 modes · 4-player Co-op",
+        "codes": f'New Year Gift + {c["chalet_box_count"]} Chalet gifts',
+        "beginners-guide": "7 modes · Co-op Queue & Lab",
     }
     card_pages = sorted([p for p in pages_manifest["pages"] if p.get("card")], key=lambda x: x["card"])
     cards_html = []
@@ -406,13 +431,13 @@ def build_home(data, pages_manifest, as_of_date=None):
         '<div>'
         f'<h2>{event_band_h2}</h2>'
         f'<p>{event_band_p}</p>'
-        f'<a class="ps-btn ps-btn-primary" href="{BASE}codes/">See All {c["chalet_box_count"]} Fixed Chalet Gifts</a>'
+        f'<a class="ps-btn ps-btn-primary" href="{BASE}codes/">See New Year Gift &amp; {c["chalet_box_count"]} Chalet Boxes</a>'
         '</div>'
         '<div class="ps-event-pills">'
-        '<div class="ps-event-box"><strong>Dec 22–25</strong>2× run presents + 6-min Iron Bundle boss</div>'
-        '<div class="ps-event-box"><strong>Chalet Golden Box (Dec 25)</strong>Dragonite Courier cosmetic (open until Jan 4)</div>'
-        '<div class="ps-event-box"><strong>Community Tree (Dec 25)</strong>Playable shiny Iron Bundle for all players</div>'
-        '<div class="ps-event-box"><strong>Looking for Codes?</strong>Links to PokéSurvivor &amp; Burst codes inside</div>'
+        '<div class="ps-event-box"><strong>New Year Gift (Jan 1–7)</strong>Kecleon Egg + 1 Lure + ₽2,027 in lobby (no account needed)</div>'
+        '<div class="ps-event-box"><strong>Midnight Fireworks (Jan 1)</strong>60-second sky show in lobby &amp; Poké Realm (local clock)</div>'
+        '<div class="ps-event-box"><strong>Chalet Grace (Through Jan 4)</strong>1 late box/day + Golden Box + shiny Iron Bundle; snow packed away</div>'
+        '<div class="ps-event-box"><strong>Looking for Codes?</strong>No code box here — PokéSurvivor &amp; Burst links inside</div>'
         '</div>'
         '</section>'
         '<div class="hub-split">'
@@ -634,7 +659,12 @@ def build_evolutions(data):
     item_rows = []
     for it in items:
         idex = ITEM_ICON_DEX.get(it["name"], 25)
-        evos_str = ", ".join(it["evolves"]) if it["evolves"] else "Stat passive only"
+        if it["evolves"]:
+            evos_str = ", ".join(it["evolves"])
+        elif it.get("family"):
+            evos_str = f'Lv 3 {it["family"]} reaction (not in Arena)'
+        else:
+            evos_str = "Stat passive only"
         item_rows.append(
             f'<tr id="item-{it["slug"]}" data-row="1" data-slug="{it["slug"]}" data-cat="{escape(it["category"], quote=True)}" data-sort-name="{escape(it["name"], quote=True)}">'
             f'<th scope="row"><span class="cell-entity">{px_img(idex, 32, alt="")}<strong>{escape(it["name"])}</strong></span></th>'
@@ -648,13 +678,24 @@ def build_evolutions(data):
         f'<tr class="empty-row" data-empty-row hidden><td colspan="5">No held items matched. Click Reset to show all {c["held_item_count"]} items.</td></tr>'
     )
 
+    reaction_rows = "".join(
+        f'<tr id="reaction-{r["slug"]}">'
+        f'<th scope="row"><span class="cell-entity">{px_img(ITEM_ICON_DEX.get(r["item"], 25), 32, alt="")}'
+        f'<a href="#item-{r["slug"]}"><strong>{escape(r["item"])}</strong></a></span></th>'
+        f'<td><span class="type-tag">{escape(r["family"])}</span></td>'
+        f'<td>{escape(r["reaction"])}</td>'
+        f'<td><small>{escape(r["moves"])}</small></td>'
+        f'</tr>'
+        for r in data.get("move_reactions", [])
+    )
+
     type_opts = "".join(f'<option value="{escape(t, quote=True)}">{escape(t)}</option>' for t in types_list)
     item_opts = "".join(f'<option value="{escape(i, quote=True)}">{escape(i)}</option>' for i in items_list)
 
     faqs = [
         (
-            "Do I need to max out the held item to evolve a move in Pokémon Survivors?",
-            "No. Your base move must reach max level (Lv 8), while the paired held item only needs to be equipped at Lv 1 or higher in one of your 6 passive item slots.",
+            "Do I need to max out the held item to evolve a move or trigger a move reaction?",
+            "For Lv 8 move evolutions, no—your base move must reach Lv 8 while the paired held item only needs to be equipped at Lv 1+. By contrast, the four Move-Family items added on Dec 31, 2026 (Scope Lens, Rocky Helmet, Razor Fang, Shell Bell) must reach max level (Lv 3) to trigger their move reactions, which also work on signature and TM moves.",
         ),
         (
             "Can one held item evolve two different moves in the same run?",
@@ -672,7 +713,7 @@ def build_evolutions(data):
         f'<p class="page-meta"><span>Megabonk.org · Updated {meta["checked_date"]}</span>'
         f'<span class="meta-pill">{c["move_evo_count"]} Evolutions · {c["duo_move_count"]} Duo Moves · {c["held_item_count"]} Held Items</span></p>'
         '<div class="answer">'
-        f'<p>Every Pokémon Survivors move evolves Vampire Survivors–style: level a base move to <strong>Lv 8</strong> while holding its paired passive item. Search all <strong>{c["move_evo_count"]} move evolutions</strong>, <strong>{c["duo_move_count"]} dual-type Duo Moves</strong>, and <strong>{c["held_item_count"]} held items</strong> ({c["universal_item_count"]} universal + {c["type_item_count"]} type boosters) below.</p>'
+        f'<p>Every Pokémon Survivors move evolves Vampire Survivors–style: level a base move to <strong>Lv 8</strong> while holding its paired passive item. Search all <strong>{c["move_evo_count"]} move evolutions</strong>, <strong>{c["duo_move_count"]} dual-type Duo Move recipes (8 Duo Moves)</strong>, <strong>{c["held_item_count"]} held items</strong> ({c["universal_item_count"]} universal + {c["family_item_count"]} Move-Family reaction items + {c["type_item_count"]} type boosters), and all <strong>{c["move_reaction_count"]} Lv 3 move reactions</strong> below.</p>'
         '</div>'
         '<section id="evolutions-db" class="wide-block" data-filter-widget data-deeplink-param="move" data-count-unit="move evolutions">'
         '<div class="filter-bar">'
@@ -684,8 +725,9 @@ def build_evolutions(data):
         f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {c["move_evo_count"]} of {c["move_evo_count"]} move evolutions</span><button type="button" class="filter-reset" data-filter-reset>Reset filters</button></div>'
         '<nav class="toc-bar" aria-label="On this page">'
         f'<a href="#evolutions-db">All {c["move_evo_count"]} Evolutions</a>'
-        f'<a href="#duo-moves">{c["duo_move_count"]} Duo Moves</a>'
+        f'<a href="#duo-moves">{c["duo_move_count"]} Duo Recipes</a>'
         f'<a href="#held-items">All {c["held_item_count"]} Held Items</a>'
+        f'<a href="#move-reactions">{c["move_reaction_count"]} Move Reactions</a>'
         '<a href="#faq">FAQ</a>'
         '</nav>'
         f'<h2>All {c["move_evo_count"]} Move Evolution Recipes</h2>'
@@ -699,15 +741,21 @@ def build_evolutions(data):
         f'<tbody>{"".join(duo_rows)}</tbody></table></div>'
         '</section>'
         f'<section id="held-items" class="wide-block" data-filter-widget data-deeplink-param="item" data-count-unit="held items">'
-        f'<h2>All {c["held_item_count"]} Held Items ({c["universal_item_count"]} Universal + {c["type_item_count"]} Type Boosters)</h2>'
-        '<p>Universal items appear for any Pokémon; type-boosting items (+10% damage per level, Lv 3 max) only roll for Pokémon that learn moves of that type. Lucky Egg also grants +5% Might per level once your build is completely maxed.</p>'
+        f'<h2>All {c["held_item_count"]} Held Items ({c["universal_item_count"]} Universal + {c["family_item_count"]} Move-Family + {c["type_item_count"]} Type Boosters)</h2>'
+        '<p>Universal items appear for any Pokémon; Move-Family items (added Dec 31, 2026: Scope Lens, Rocky Helmet, Razor Fang, Shell Bell) only roll if your Pokémon learns or already holds a matching move family and never appear in the Arena; type-boosting items (+10% damage per level, Lv 3 max) only roll for Pokémon that learn moves of that type. Lucky Egg also grants +5% Might per level once your build is completely maxed.</p>'
         '<div class="filter-bar">'
-        '<div class="filter-field"><label for="it-q">Search Held Item</label><input id="it-q" type="search" data-filter-search placeholder="e.g. Quick Claw, Leftovers, Spell Tag..."></div>'
-        f'<div class="filter-field"><label for="it-cat">Category</label><select id="it-cat" data-filter-key="cat"><option value="all">All {c["held_item_count"]} Items</option><option value="Universal">{c["universal_item_count"]} Universal Items</option><option value="Type-Boost">{c["type_item_count"]} Type-Boost Items</option></select></div>'
+        '<div class="filter-field"><label for="it-q">Search Held Item</label><input id="it-q" type="search" data-filter-search placeholder="e.g. Scope Lens, Rocky Helmet, Quick Claw..."></div>'
+        f'<div class="filter-field"><label for="it-cat">Category</label><select id="it-cat" data-filter-key="cat"><option value="all">All {c["held_item_count"]} Items</option><option value="Universal">{c["universal_item_count"]} Universal Items</option><option value="Move-Family">{c["family_item_count"]} Move-Family Items</option><option value="Type-Boost">{c["type_item_count"]} Type-Boost Items</option></select></div>'
         '</div>'
         f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {c["held_item_count"]} of {c["held_item_count"]} held items</span><button type="button" class="filter-reset" data-filter-reset>Reset filters</button></div>'
-        '<div class="table-wrap"><table class="data-table" data-filter-table><thead><tr><th>Held Item</th><th>Category</th><th>Max Lv</th><th>Effect per Level</th><th>Evolves</th></tr></thead>'
+        '<div class="table-wrap"><table class="data-table" data-filter-table><thead><tr><th>Held Item</th><th>Category</th><th>Max Lv</th><th>Effect per Level</th><th>Evolves / Reaction</th></tr></thead>'
         f'<tbody>{"".join(item_rows)}</tbody></table></div>'
+        '</section>'
+        '<section id="move-reactions" class="wide-block">'
+        f'<h2>Moves That React to a Held Item ({c["move_reaction_count"]} Move-Family Reactions, Dec 31, 2026)</h2>'
+        '<p>Each Move-Family item triggers a special reaction once leveled to <strong>Lv 3</strong>. Unlike single-move evolutions, reactions apply to <strong>signature moves and TM moves</strong> too. Every qualifying move card displays which item it reacts to, and the pause menu indicates when a reaction is active.</p>'
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>Item (Lv 3)</th><th>Move Family</th><th>Max-Level Reaction</th><th>Qualifying Moves</th></tr></thead>'
+        f'<tbody>{reaction_rows}</tbody></table></div>'
         f'{frame_fig("/assets/pokemon-survivors/frames/combat-hud-controls.webp", "Pokémon Survivors top-left HUD displaying 6 move slots on the upper row and 6 held item slots on the lower row", "Top-left HUD layout showing the 6 active move slots above the 6 passive held item slots (evolutions match by recipe table, not column alignment).")}'
         '</section>'
         f'{faq_section(faqs)}'
@@ -786,10 +834,20 @@ def build_builds(data):
         '<p><strong>Data-Synthesis Loadouts:</strong> Built strictly from verified official learnsets &amp; evolution recipes (cited win rates are official family totals, not single-build playtests).</p>'
         '</div>'
         f'{first_card}'
-        f'<nav class="toc-bar" aria-label="Jump to build">{toc_links}<a href="#mistakes">Common Mistakes</a><a href="#faq">FAQ</a></nav>'
+        f'<nav class="toc-bar" aria-label="Jump to build">{toc_links}<a href="#dec-31-mechanics">Dec 31 Build Rules</a><a href="#mistakes">Common Mistakes</a><a href="#faq">FAQ</a></nav>'
         '<section id="all-builds">'
         f'<h2>More Meta &amp; Legend Mode Builds ({c["build_count"] - 1} Setups)</h2>'
         f'{rest_cards}'
+        '</section>'
+        '<section id="dec-31-mechanics" class="prose">'
+        '<h2>Dec 31, 2026 Build Mechanics: Improv, 2-TM Draws &amp; Move Reactions</h2>'
+        '<ul>'
+        '<li><strong>Improv (+6% damage per off-learnset move, max +18%):</strong> Each move learned from a boss TM or the Move Tutor that your Pokémon would never learn naturally carries an <code>IMPROV</code> tag for +6% damage (up to 3 moves = +18%), and the bonus stays even if that move evolves or fuses into a Duo Move. Shop TMs and legendary gold TMs do not count.</li>'
+        '<li><strong>Shop 2-TM Lv 3 Trade-Off:</strong> From the Kecleon Mart (Shop Lv 4) onward, arming two Shop TMs makes each run randomly draw one of the two—but it arrives at <strong>Lv 3</strong> immediately. Arming only one Shop TM still guarantees that exact move at Lv 1.</li>'
+        '<li><strong>Move-Family Reaction Synergies (Lv 3):</strong> Four new held items react with specific move tags (including signatures and TMs; see our <a href="/pokemon-survivors/evolutions/#move-reactions">full Move Reactions table</a>). In the loadouts above, <strong>Kartana</strong> triggers <strong>Scope Lens</strong> (Slicing) across Leaf Storm, Trailblaze, Sacred Sword, Swords Dance, and Night Slash; <strong>Chespin</strong> can pair Slicing (Leaf Storm/Trailblaze/Stone Axe), Punches (Mach Punch/Superpower → <strong>Rocky Helmet</strong>), or Sound (Drum Beating/Giga Drain → <strong>Shell Bell</strong>); <strong>Spheal</strong> triggers Scope Lens on Aqua Cutter and Liquidation; and <strong>Mewtwo</strong> triggers Rocky Helmet on Focus Punch / Sky Uppercut.</li>'
+        '<li><strong>Reroll, Skip &amp; Forget Budgets:</strong> Your first Reroll and first Skip each run are free; the 2nd costs <code>₽300</code> and the 3rd costs <code>₽900</code> out of the run’s Poké Dollars (team purse in Co-op). Only the <strong>first boss beaten</strong> now drops a Forget charge (Escape Rope, evolution, and awakening charges remain unchanged).</li>'
+        '<li><strong>Manual Flame Charge (1 Manual Move Cap):</strong> Flame Charge now waits for your lunge press (<code>Shift</code> / <code>X</code> / <code>□</code>, same as U-turn) outside the Arena, and runs allow only one manual move at a time.</li>'
+        '</ul>'
         '</section>'
         '<section id="mistakes" class="prose">'
         '<h2>5 Common Build Mistakes to Avoid</h2>'
@@ -952,8 +1010,9 @@ def build_codes(data, as_of_date):
     meta = data["meta"]
     c = compute_counts(data)
     xmas = data["christmas"]
+    ny = data.get("new_year", {})
     boxes = xmas["chalet_boxes"]
-    status_pill = christmas_status_label(xmas, as_of_date)
+    status_pill = christmas_status_label(xmas, as_of_date, ny)
 
     cats = sorted({b["category"] for b in boxes})
     cat_opts = "".join(f'<option value="{escape(cat, quote=True)}">{escape(cat)}</option>' for cat in cats)
@@ -983,8 +1042,8 @@ def build_codes(data, as_of_date):
             "Yes. According to src/data/chaletGifts.ts, boxes b01 through b14 plus the December 25 Golden Box contain the exact same fixed reward for every account, and you can open one box per day in any order through January 4, 2027.",
         ),
         (
-            "How do you unlock playable shiny Iron Bundle?",
-            "During the December 22–25 Christmas Party, Iron Bundle crashes every standard run around the 6-minute mark and drops bonus presents when defeated. Once the community tree completes, playable Iron Bundle (including its shiny variant) unlocks for everyone starting December 25, 2026.",
+            "Do I need an account to claim the New Year 2027 Gift Box?",
+            "No. Open the Gifts card in the lobby between January 1 and the end of January 7, 2027 (on your device’s own clock) with or without an account to receive 1 Kecleon Egg, 1 Lure, and ₽2,027. If your incubator and waiting line are full, the whole gift waits unopened so you can hatch an egg and claim it before January 7 ends.",
         ),
     ]
 
@@ -994,8 +1053,17 @@ def build_codes(data, as_of_date):
         f'<p class="page-meta"><span>Megabonk.org · Updated {meta["checked_date"]}</span>'
         f'<span class="meta-pill crimson">{escape(status_pill)}</span></p>'
         '<div class="answer">'
-        f'<p><strong>No redeem-code box exists in Pokémon Survivors.</strong> Claim <strong>{c["chalet_box_count"]} fixed Delibird’s Chalet boxes</strong> (open through Jan 4, 2027, including the Dec 25 Golden Box for Dragonite Courier) and the separate <strong>Community Tree</strong> playable shiny Iron Bundle reward (from Dec 25).</p>'
+        f'<p><strong>No redeem-code box exists in Pokémon Survivors.</strong> Claim the <strong>New Year 2027 Gift Box</strong> in the lobby (<strong>Jan 1–7, 2027</strong> on your device clock: 1× Kecleon Egg, 1× Lure &amp; ₽2,027, <strong>no account required</strong>), plus <strong>{c["chalet_box_count"]} fixed Delibird’s Chalet boxes</strong> (open through Jan 4, 2027) and the <strong>Community Tree</strong> shiny Iron Bundle reward.</p>'
         '</div>'
+        '<section id="new-year-2027" class="prose">'
+        '<h2>New Year 2027 Gift Box (Jan 1–7) &amp; Midnight Fireworks</h2>'
+        '<ul>'
+        '<li><strong>Claim Window &amp; Account Rule:</strong> Open the <strong>Gifts</strong> card in the lobby between <strong>January 1 and the end of January 7, 2027</strong> (based on your own device’s clock, not Brasília time). One box per player, <strong>with or without an account</strong>.</li>'
+        '<li><strong>Exact Contents:</strong> <strong>1× Kecleon Egg</strong> (hatches Porygon, Exeggcute, Scraggy, or Smeargle), <strong>1× Lure</strong> for your Bag (doubles wild shiny odds during the run you arm it), and <strong>₽2,027 Poké Dollars</strong>—all delivered at once.</li>'
+        '<li><strong>Full Incubator Protection:</strong> If your incubator and its waiting line are full, the entire box stays intact so you can hatch an egg and come back to open it by January 7.</li>'
+        '<li><strong>Jan 1 Midnight Fireworks:</strong> At midnight on January 1 (your device clock), a 10-second countdown and ~60-second fireworks show play over the lobby and Poké Realm sky (writing <code>2027</code> at the finale; entering after midnight on Jan 1 plays the full show on your first visit, followed by lighter fireworks all day). You can launch a run mid-show; runs show a short Happy New Year message only, and reduced-motion devices see a static <code>2027</code> sky.</li>'
+        '</ul>'
+        '</section>'
         f'<section id="chalet-gifts" class="wide-block" data-filter-widget data-deeplink-param="box" data-count-unit="Chalet boxes">'
         '<div class="filter-bar">'
         '<div class="filter-field"><label for="ch-q">Search Reward</label><input id="ch-q" type="search" data-filter-search placeholder="e.g. Gems, Egg, Ice Stone, Dragonite..."></div>'
@@ -1006,9 +1074,10 @@ def build_codes(data, as_of_date):
         '<p><strong>Looking for active gift codes or passwords from a similarly named game?</strong> Visit our dedicated <a href="/poke-survivor/codes/">PokéSurvivor (pokesurvivor.com) Active Codes</a> or <a href="/pokemon-survivor-burst/codes/">Pokémon Survivor Burst Secret Passwords</a> pages.</p>'
         '</div>'
         '<nav class="toc-bar" aria-label="On this page">'
+        '<a href="#new-year-2027">New Year 2027 Gift (Jan 1–7)</a>'
         f'<a href="#chalet-gifts">All {c["chalet_box_count"]} Chalet Boxes</a>'
-        '<a href="#christmas-party">Christmas Party &amp; Iron Bundle</a>'
-        '<a href="#other-free">Other Free Ways to Earn ₽</a>'
+        '<a href="#christmas-party">Christmas Grace &amp; Decorations</a>'
+        '<a href="#other-free">Mastery &amp; Free ₽</a>'
         '<a href="#faq">FAQ</a>'
         '</nav>'
         f'<h2>All {c["chalet_box_count"]} Fixed Delibird’s Chalet Gift Boxes (Natal 2026)</h2>'
@@ -1022,7 +1091,7 @@ def build_codes(data, as_of_date):
         '<li><strong>Double Run Presents (Dec 22–25, Brasília time — ended):</strong> During the four-day party, every wrapped present dropped by fainted Pokémon or Blizzard Bosses counted double toward holiday rewards.</li>'
         '<li><strong>Minute-6 Iron Bundle Boss Crash (Dec 22–25):</strong> Iron Bundle (the game’s first Paradox Pokémon) crashed standard runs around the 6-minute mark and dropped more presents than Blizzard Bosses.</li>'
         '<li><strong>December 25 Unlocks (Live Now):</strong> Open the Golden Box in Delibird’s Chalet for the Dragonite Courier cosmetic and claim playable Iron Bundle (shiny included) from the completed 17-ornament community tree.</li>'
-        '<li><strong>Grace Period (Dec 29 – Jan 4, 2027 — Active):</strong> Delibird’s stall, winter decorations, and any uncollected Chalet boxes remain accessible through January 4, 2027.</li>'
+        '<li><strong>Grace Period &amp; Early Decoration Removal (Dec 29 – Jan 4, 2027 — Active):</strong> Winter snow, lights, the plaza village, and the pier skating rink packed away early in the Dec 31 update, leaving a small tree, the sleigh, and Snom in Poké Realm. Through January 4, 2027, Delibird’s Chalet still opens one late present per day (plus the Golden Box), the Sleigh Stop stays in the lobby, and Delibird’s stall and Christmas mini games keep running. Everything you earned or bought—and Christmas Radio songs you already heard—stays yours permanently.</li>'
         '<li><strong>Dec 23–25 Lobby Holiday Ad (Ended, No In-Game Reward):</strong> Through the end of December 25 (Brasília time), Santa and Delibird stood in the lobby with a tap-to-open external ad for a third-party site that creates a living-room Santa photo (picture free, AI video paid). It never appeared during runs, closed in one tap, opened automatically at most twice per day, and gave no redeem code or in-game bonus.</li>'
         '</ol>'
         f'{frame_fig("/assets/pokemon-survivors/frames/christmas-sleigh-intro.webp", "Pokémon Survivors winter aurora scene showing Delibird flying its sleigh overhead and the decorated holiday shop stall", "Delibird flying its sleigh over the aurora snowfield during the December 2026 holiday event.")}'
@@ -1030,6 +1099,8 @@ def build_codes(data, as_of_date):
         '<section id="other-free" class="prose">'
         '<h2>Free Progression Without Codes</h2>'
         '<ul>'
+        '<li><strong>Per-Pokémon Mastery Prizes (Added Dec 31, 2026):</strong> Every 5+ minute run with a Pokémon (wins or losses across Standard, Daily Challenge, Legend Mode, and Co-op) counts toward five free milestones per species: <strong>5 runs → ₽3,000</strong>, <strong>10 → 3× Lures</strong>, <strong>20 → 2× Quick Incubators</strong>, <strong>40 → Stone Statue</strong>, and <strong>50 → Golden Statue</strong> (your first 50-run Pokémon also unlocks the <em>True Partner</em> title via Mystery Gift).</li>'
+        '<li><strong>Lower Incubator &amp; Kecleon Egg Prices (Dec 31, 2026):</strong> Extra incubator slots 4–8 dropped from ₽7,650,000 total to <strong>₽1,240,000</strong> (₽40k / ₽80k / ₽160k / ₽320k / ₽640k), daily Kecleon Eggs 1–6 dropped from ₽630,000 to <strong>₽240,000</strong> (₽10k / ₽15k / ₽25k / ₽40k / ₽60k / ₽90k), and Quick Incubators cost <strong>₽5,000</strong>.</li>'
         '<li><strong>No Pay-to-Win:</strong> Optional Gems only buy cosmetics and secret-base furniture; Poké Dollars (<code>₽</code>) cannot be purchased with real money.</li>'
         '<li><strong>Daily Challenge &amp; Outbreaks:</strong> Complete seeded daily runs and hunt Mass Outbreaks for boosted shiny odds and fast egg steps.</li>'
         '<li><strong>Play directly:</strong> Launch the official event in your browser at ' + ext(OFFICIAL, "pokemonsurvivors.com") + '.</li>'
@@ -1110,7 +1181,8 @@ def build_beginners_guide(data):
         '<nav class="toc-bar" aria-label="On this page">'
         '<a href="#controls">Controls</a>'
         '<a href="#modes">All 7 Game Modes</a>'
-        '<a href="#coop">Online Co-op Scaling</a>'
+        '<a href="#coop">Online Co-op &amp; Public Queue</a>'
+        '<a href="#mastery-shop">Mastery, Bosses &amp; Shop Prices</a>'
         '<a href="#difficulty">Difficulty Multipliers</a>'
         '<a href="#mobile">Android, iOS &amp; PWA</a>'
         '<a href="#comparison">vs PokéSurvivor &amp; Burst</a>'
@@ -1122,15 +1194,33 @@ def build_beginners_guide(data):
         '</section>'
         '<section id="modes">'
         '<h2>All 7 Game Modes &amp; Poké Realm Overview</h2>'
-        '<p>Poké Realm places signed-in players into four town channels (Pallet Town, Cerulean City, Goldenrod City, Jubilife City—up to 40 trainers each) with quick-chat/emotes only, 12×9 Secret Bases (up to 60 pieces from Bibarel’s Carpentry’s 167 catalog items: 121 for ₽, 46 for Gems), Fishing, Arcade, Café tables, Safari Zone, and Delibird’s Chalet.</p>'
+        '<p>Poké Realm places signed-in players into four town channels (Pallet Town, Cerulean City, Goldenrod City, Jubilife City—up to 40 trainers each) with quick-chat/emotes only, 12×9 Secret Bases (up to 60 pieces from Bibarel’s Carpentry’s 167 catalog items: 121 for ₽, 46 for Gems), Fishing, Arcade, Café tables, two newly sittable beach chairs under the Pier parasols, Safari Zone, and Delibird’s Chalet. In the lobby north-west of center, Smeargle’s new <strong>Pokémon Lab</strong> (press <code>K</code> on PC, or open from the Plaza/Collection tab on mobile) houses your Pokédex, the site Pokédex, Tier List, guide Library, and the <strong>Art Studio</strong> crediting every sprite and portrait artist.</p>'
         '<p><strong>Dec 28, 2026 Year-end fixes:</strong> Opening a move-choice or evolution screen while walking over a <strong>Tera Shard</strong> now resets the shard timer with a brief walk-off buffer instead of switching your Tera type (stand still until the ring fills to switch). In <strong>Mine Dig</strong>, after 10 walls without a missing fossil, the guaranteed fossil on the next wall now always fits even when that wall also holds Meltan’s Mystery Box or Diancie’s Pink Diamond (dig it out completely before the wall collapses, or the next wall spawns another). In <strong>Express Delivery</strong>, chimney spacing from Delibird now stays consistent across portrait, landscape, tablet, and desktop screens.</p>'
         '<div class="table-wrap"><table class="data-table"><thead><tr><th>Mode</th><th>Account</th><th>What You Do</th></tr></thead>'
         f'<tbody>{mode_rows}</tbody></table></div>'
         '</section>'
         '<section id="coop">'
-        '<h2>4-Player Online Co-op Rules &amp; Scaling</h2>'
+        '<h2>4-Player Online Co-op Rules, Public Queue &amp; Scaling</h2>'
         '<div class="table-wrap"><table class="data-table"><thead><tr><th>Rule</th><th>Verified Co-op Behavior</th></tr></thead>'
         f'<tbody>{coop_rows}</tbody></table></div>'
+        '</section>'
+        '<section id="mastery-shop">'
+        '<h2>Pokémon Mastery, Boss Fight Variety, Fastest Win &amp; Shop Price Cuts (Dec 31, 2026)</h2>'
+        '<h3>Per-Pokémon Mastery Milestones</h3>'
+        f'<p>Every run lasting <strong>{data["mastery"]["min_minutes"]} minutes or longer</strong> counts toward that Pokémon’s Mastery ({escape(data["mastery"]["counted_modes"])}). {escape(data["mastery"]["account_note"])} Check progress on the partner select screen (press <code>M</code> on desktop or tap the Mastery line on mobile).</p>'
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>Runs (≥5 min)</th><th>Milestone Reward</th></tr></thead><tbody>'
+        + "".join(f'<tr><th scope="row"><strong>{m["runs"]} runs</strong></th><td>{escape(m["reward"])}</td></tr>' for m in data["mastery"]["milestones"])
+        + '</tbody></table></div>'
+        '<h3>Dynamic Boss Fights &amp; Fastest Win Board</h3>'
+        '<ul>'
+        '<li><strong>Per-Run Boss Draws &amp; Red “!” Warnings:</strong> Onix, Snorlax, Blizzard bosses, and map legendaries/mythicals (including Mewtwo) now draw attack substitutions, order, and rhythm (steady, paired with rest, or accelerating to a pause) each run—with a red <code>!</code> on attack start, <code>!!</code> before chained attacks, dotted trajectory lines before projectile rings fire, and ground circles rendered on top of the horde. Daily Challenge and Co-op share the same draw; rift bosses, Tera Raids, and Arceus remain fixed.</li>'
+        '<li><strong>Fastest Win Ranking (<code>V</code> Key):</strong> Switch between <em>Time survived</em> and <em>Fastest win</em> in Ranking to compare server-verified solo Mewtwo clear times down to the hundredth of a second per difficulty (ties break by earlier run start; solo only, no prizes; starts fresh from Dec 31, 2026).</li>'
+        '</ul>'
+        '<h3>Updated Incubator &amp; Kecleon Egg Prices</h3>'
+        f'<p>Extra incubator slots 4–8 now total <strong>{escape(data["shop_economy"]["incubator_total"])}</strong> (slots 5 and 6 moved down to Shop Lv 3 and Lv 4), daily Kecleon Eggs cost <strong>{escape(data["shop_economy"]["kecleon_egg_prices"])}</strong>, and Quick Incubators cost <strong>{escape(data["shop_economy"]["quick_incubator_price"])}</strong>. Permanent upgrades, shop levels, Bag items, TMs, evolution items, Bottle Caps, and styles kept their prices.</p>'
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>Incubator Slot</th><th>Shop Level Required</th><th>New Price</th></tr></thead><tbody>'
+        + "".join(f'<tr><th scope="row"><strong>{s["slot"]}</strong></th><td>{escape(s["shop_req"])}</td><td><strong>{escape(s["price"])}</strong></td></tr>' for s in data["shop_economy"]["incubator_slots"])
+        + '</tbody></table></div>'
         '</section>'
         '<section id="difficulty">'
         '<h2>Standard Mode Difficulty Multipliers (Normal, Hard &amp; Nightmare)</h2>'
@@ -1185,7 +1275,7 @@ def build_trust_and_404(data, email):
         '<h2>Independence and Attribution</h2>'
         '<p>Megabonk.org is not affiliated with, endorsed by, or sponsored by Pedro Barretto, Nintendo, Creatures Inc., GAME FREAK inc., The Pokémon Company, or Spike Chunsoft. To respect the non-commercial CC BY-NC 4.0 license on PMD SpriteCollab fan portraits used inside the game, this hub does not redistribute SpriteCollab portrait files; table and build reference icons use standard Pokédex sprite references (via PokéAPI sprites, consistent with other Pokémon sections on Megabonk.org), while in-game interface captures document gameplay directly from the public browser edition.</p>'
         '<h2>Data Sources and Verification Scope</h2>'
-        f'<p>Game rules, held-item scaling, move evolution pairs, Mega Stones, Legend Paths, and Natal 2026 Chalet rewards are verified directly against the official English guide, changelog, and MIT-licensed open-source repository ({ext(REPO, "pedrobarretto/pokemon-survivors")}) checked on {meta["checked_date"]}. Tier List win rates reflect the official 30-day snapshot of {meta["tier_total_runs"]:,} standard runs through {meta["tier_snapshot_date"]}. Loadout setups on our Builds page combine those verified mechanics into practical 6-move plans.</p>'
+        f'<p>Game rules, held-item scaling, move evolution pairs, Lv 3 move reactions, Mega Stones, Legend Paths, per-Pokémon Mastery, New Year 2027 gifts, and Natal 2026 Chalet rewards are verified directly against the official English guide, changelog, and MIT-licensed open-source repository ({ext(REPO, "pedrobarretto/pokemon-survivors")}) checked on {meta["checked_date"]}. Tier List win rates reflect the official 30-day snapshot of {meta["tier_total_runs"]:,} standard runs through {meta["tier_snapshot_date"]}. Loadout setups on our Builds page combine those verified mechanics into practical 6-move plans.</p>'
         '<h2>Section Coverage and Corrections</h2>'
         f'<p>This hub maintains six dedicated guides: Tier List ({c["ranked_count"]} ranked families), Move Evolutions &amp; Held Items ({c["move_evo_count"]} evolutions + {c["held_item_count"]} items), Builds ({c["build_count"]} loadouts), Mega Evolutions &amp; Legendaries ({c["mega_count"]} Megas + {c["legendary_count"]} bosses), Codes &amp; Christmas Chalet Gifts ({c["chalet_box_count"]} boxes), and Beginner’s Guide &amp; Co-op. To report changes or errors, visit our <a href="/pokemon-survivors/contact/">Contact page</a>.</p>'
         '</div>',
@@ -1245,7 +1335,7 @@ def patch_privacy():
     s = raw.decode("utf-8")
     block = (
         '<h2 id="pokemon-survivors">Pokémon Survivors tier list, evolution filters, and guides</h2>'
-        '<p>Updated 23 December 2026. The Pokémon Survivors tier-list table, 53-move evolution and 32-held-item filters, '
+        '<p>Updated 1 January 2027. The Pokémon Survivors tier-list table, 53-move evolution and 36-held-item filters, '
         '71-Mega and Legend Mode lookup, and Delibird’s Chalet gift table run locally in your browser using read-only page data. '
         'Optional URL parameters such as ?pokemon=, ?tier=, ?move=, or ?item= pre-select local table filters without storing personal data, '
         'sending analytics, or connecting to Pokémon Survivors accounts or servers. '
@@ -1402,19 +1492,20 @@ def self_test():
     as_of_d = parse_as_of_date("__UPDATED__", mut["meta"]["checked_date"])
 
     home_mut, _ = build_home(mut, pages_manifest, as_of_d)
-    home_archived, _ = build_home(mut, pages_manifest, datetime.date(2027, 1, 5))
+    home_archived, _ = build_home(mut, pages_manifest, datetime.date(2027, 1, 8))
     tl_html, _ = build_tier_list(mut)
     ev_html, _ = build_evolutions(mut)
     mg_html, _ = build_legendaries_megas(mut)
     cd_party, _ = build_codes(mut, datetime.date(2026, 12, 24))
     cd_after, _ = build_codes(mut, datetime.date(2026, 12, 29))
-    cd_concluded, _ = build_codes(mut, datetime.date(2027, 1, 5))
+    cd_ny, _ = build_codes(mut, datetime.date(2027, 1, 1))
+    cd_concluded, _ = build_codes(mut, datetime.date(2027, 1, 8))
     about_html, _, e404_html = build_trust_and_404(mut, email)
 
     # Scoped assertions in homepage FAQ/hero, meta description, H1, filter dropdowns, counter, status, and trust/404 pages
     check(f'Across all {cm["ranked_runs_sum"]:,} tracked standard runs' in home_mut, "Home FAQ total_runs failed dynamic mutation (B07)")
     check(f'({cm["ranked_count"]} ranked families from {cm["ranked_runs_sum"]:,} runs)' in home_mut, "Home hero runs failed dynamic mutation")
-    check("Chalet Grace: Through Jan 4" in home_mut and "Natal 2026 Archived" in home_archived, "Home Christmas archive switch failed (2027-01-05)")
+    check("Chalet Grace: Through Jan 4" in home_mut and "Natal 2026 Archived" in home_archived, "Home Christmas/New Year archive switch failed (2027-01-08)")
     check(f'({cm["ranked_count"]} Ranked)' in tl_html, "Tier list H1/title failed dynamic mutation")
     check(f'Starters + Eggs ({cm["ranked_count"]})' in tl_html, "Tier list dropdown failed dynamic mutation")
     check(f'Showing {cm["ranked_count"]} of {cm["ranked_count"]} ranked families' in tl_html, "Tier list counter failed mutation")
@@ -1425,7 +1516,7 @@ def self_test():
     check(f'All {cm["mega_count"]} Megas' in mg_html, "Megas dropdown failed dynamic mutation (B07)")
     check(f'Dual-Mega Families ({cm["dual_mega_count"]} forms)' in mg_html, "Dual-Mega count failed mutation")
     check(f'({cm["chalet_box_count"]} Fixed Boxes)' in cd_party, "Codes H1 failed mutation")
-    check("Christmas Party Active" in cd_party and "Chalet Grace Window" in cd_after and "Natal 2026 Event Concluded" in cd_concluded, "Christmas status date switch failed (A01)")
+    check("Christmas Party Active" in cd_party and "Chalet Grace Window" in cd_after and "New Year Gift (Jan 1–7)" in cd_ny and "Natal 2026 Event Concluded" in cd_concluded, "Christmas/New Year status date switch failed (A01)")
     check(f'({cm["ranked_count"]} ranked families)' in about_html, "About page count failed dynamic mutation")
     check(f'Tier List ({cm["ranked_count"]})' in e404_html, "404 page count failed dynamic mutation")
     print(f"SELF-TEST PASS: all 5 list mutations & date switch verified ({c0['ranked_count']}->{cm['ranked_count']} ranked, {c0['move_evo_count']}->{cm['move_evo_count']} evos, {c0['held_item_count']}->{cm['held_item_count']} items, {c0['mega_count']}->{cm['mega_count']} megas, {c0['chalet_box_count']}->{cm['chalet_box_count']} boxes).")
