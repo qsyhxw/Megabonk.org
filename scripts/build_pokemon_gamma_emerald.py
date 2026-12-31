@@ -618,7 +618,7 @@ def build_download_platforms(data):
         f'<li>Open Steam in Desktop Mode, click <strong>Games → Add a Non-Steam Game to My Library</strong>, browse to the extracted folder, and add the main Windows <code>.exe</code>.</li>'
         f'<li>Open <strong>Properties → Compatibility</strong>, enable <em>Force the use of a specific Steam Play compatibility tool</em>, and choose <strong>Proton Experimental</strong> (or the latest GE-Proton).</li>'
         f'<li>Switch back to Gaming Mode, wait out first-boot shader compilation, then set resolution to <strong>1280×720</strong> in title-screen Options.</li>'
-        f'<li>Community Steam Deck OLED showcases test a <strong>30 FPS</strong> cap via the SteamOS Quick Access menu; following UndreamedPanic\'s general recommendation to commit to one peripheral per session, avoid mixing trackpad/mouse and gamepad inputs mid-run (see <a href="{BASE}crash-and-save-fixes/?symptom=controller-ui-lock#symptom-table">Controller Lock Fix</a>).</li>'
+        f'<li>Use a <strong>30 FPS</strong> cap via the SteamOS Quick Access menu on OLED handhelds (unverified official setting); following UndreamedPanic\'s general recommendation to commit to one peripheral per session, avoid mixing trackpad/mouse and gamepad inputs mid-run (see <a href="{BASE}crash-and-save-fixes/?symptom=controller-ui-lock#symptom-table">Controller Lock Fix</a>).</li>'
         f'</ol></section>'
         f'<section id="android-thor" class="section-block">'
         f'<h2>Android, iPhone, AYN Thor &amp; Winlator Boundaries</h2>'
@@ -835,7 +835,7 @@ def build_crash_fixes(data):
     faq_items = [
         (
             "How do I fix Pure Virtual Function Being Called in Pokémon Gamma Emerald?",
-            "Community fixes documented in the June 2025 Demo build recommend setting Shadow Quality and Texture Buffer to Low in title-screen Options before loading, switching Windows keyboard input to English, and extracting the game into a non-protected user folder. Test these steps on your current Early Access build and keep GPU drivers updated.",
+            "Set Shadow Quality and Texture Buffer to Low in title-screen Options before loading, switch Windows keyboard input to English, and extract the game into a non-protected user folder (originally a June 2025 Demo workaround—verify on your current Early Access build and keep GPU drivers updated).",
         ),
         (
             "Where is the Pokémon Gamma Emerald save file location on Windows?",
