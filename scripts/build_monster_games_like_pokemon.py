@@ -606,6 +606,7 @@ def build_pc_steam(data: dict, m: dict) -> str:
         + '    <div class="info-card"><h3>2025-2026 AAA Presentation</h3><p>Try the official Steam demos for <strong>Digimon Story Time Stranger</strong> (93%, 8,436 reviews) and <strong>Monster Hunter Stories 3: Twisted Reflection</strong> before committing $69.99, or jump into <strong>Aniimo</strong> for free.</p></div>\n'
         + f'    <div class="info-card"><h3>Official Storefront &amp; Console Check</h3><p>Base prices reflect standard US Steam list prices (Steam seasonal sales frequently drop indie titles to $3-$10). Browse live discounts on the {ext("https://store.steampowered.com/tags/en/Creature%20Collector/", "Steam Creature Collector catalog")}, or check <a href="{BASE}nintendo-switch-consoles/">Switch &amp; Console availability</a>.</p></div>\n'
         + "  </div>\n"
+        + '  <p>Looking for a cozy life-sim break alongside farming-hybrid monster tamers like Moonstone Island, Ooblets, and Chronomon? If you also enjoy Heartopia, our companion <a href="https://heartopia.life/">Heartopia Guide</a> covers beginner tips, unlock routes, and reference tables.</p>\n'
         + "</section>\n"
         + render_faq_section(qa)
         + "</main>\n"
