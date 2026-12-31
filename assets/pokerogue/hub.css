@@ -111,3 +111,14 @@
 @media(max-width:900px){.pr-hub .pr-hero{padding:34px 26px 30px}.pr-hub .pr-hero::after{background:#14101fcc}}
 @media(max-width:600px){.pr-hub .pr-hero{padding:20px 16px 20px;box-shadow:inset 0 0 0 3px var(--stone),inset 0 0 0 4px var(--rim)}.pr-hub .pr-h1-sub{font-size:.4em}.pr-hub .pr-card{box-shadow:none}}
 @media(prefers-reduced-motion:reduce){.pr-hub .pr-card{transition:none}}
+
+/* 首页 Hero 内嵌实体聚焦快捷条（对标 calamityroblox.org 标杆） */
+.pr-hub .pr-hero-entities{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 0}
+.pr-hub .pr-hero-pill{display:flex;align-items:center;gap:10px;padding:9px 11px;background:#1d1928e6;border:1px solid var(--hub-accent-dim);border-radius:4px;text-decoration:none;min-height:56px;min-width:0;transition:border-color .15s,background .15s}
+.pr-hub .pr-hero-pill:hover{border-color:var(--gold-hi);background:#2c2542f2}
+.pr-hub .pr-hero-pill img{width:42px;height:42px;object-fit:contain;image-rendering:pixelated;flex:none}
+.pr-hub .pr-hero-pill span{min-width:0}
+.pr-hub .pr-hero-pill strong{display:block;font:700 13.5px/1.25 var(--display);color:#fff3d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-hub .pr-hero-pill small{display:block;font-size:12px;line-height:1.35;color:#d9d2ea}
+@media(max-width:980px){.pr-hub .pr-hero-entities{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pr-hub .pr-hero-entities{gap:8px;margin-top:12px}.pr-hub .pr-hero-pill{padding:7px 8px}.pr-hub .pr-hero-pill img{width:34px;height:34px}.pr-hub .pr-hero-pill strong{font-size:12px;white-space:normal}.pr-hub .pr-hero-pill small{font-size:11px}}

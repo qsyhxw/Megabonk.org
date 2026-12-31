@@ -1,6 +1,6 @@
 {
   "version": "v1.12.3.1",
-  "checked": "2026-12-19",
+  "checked": "2026-12-31",
   "gmax_species": [
     "Venusaur",
     "Charizard",
@@ -433,143 +433,899 @@
   "biomes": [
     {
       "biome": "Abyss",
-      "exits": []
+      "slug": "abyss",
+      "exits": [
+        "Cave (100%)",
+        "Space (50%)",
+        "Wasteland (50%)"
+      ],
+      "links": [
+        {
+          "target": "Cave",
+          "slug": "cave",
+          "chance": 100.0
+        },
+        {
+          "target": "Space",
+          "slug": "space",
+          "chance": 50.0
+        },
+        {
+          "target": "Wasteland",
+          "slug": "wasteland",
+          "chance": 50.0
+        }
+      ],
+      "notable_bosses": [
+        "Palkia",
+        "Yveltal",
+        "Darkrai",
+        "Galar Moltres",
+        "Umbreon"
+      ]
     },
     {
       "biome": "Badlands",
-      "exits": []
+      "slug": "badlands",
+      "exits": [
+        "Desert (100%)",
+        "Mountain (100%)"
+      ],
+      "links": [
+        {
+          "target": "Desert",
+          "slug": "desert",
+          "chance": 100.0
+        },
+        {
+          "target": "Mountain",
+          "slug": "mountain",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": [
+        "Groudon",
+        "Landorus",
+        "Okidogi",
+        "Steelix",
+        "Sinistcha"
+      ]
     },
     {
       "biome": "Beach",
-      "exits": []
+      "slug": "beach",
+      "exits": [
+        "Sea (100%)",
+        "Island (50%)"
+      ],
+      "links": [
+        {
+          "target": "Sea",
+          "slug": "sea",
+          "chance": 100.0
+        },
+        {
+          "target": "Island",
+          "slug": "island",
+          "chance": 50.0
+        }
+      ],
+      "notable_bosses": [
+        "Cresselia",
+        "Keldeo",
+        "Tapu Fini",
+        "Carracosta",
+        "Quaquaval"
+      ]
     },
     {
       "biome": "Cave",
-      "exits": []
+      "slug": "cave",
+      "exits": [
+        "Badlands (100%)",
+        "Lake (100%)",
+        "Laboratory (50%)"
+      ],
+      "links": [
+        {
+          "target": "Badlands",
+          "slug": "badlands",
+          "chance": 100.0
+        },
+        {
+          "target": "Lake",
+          "slug": "lake",
+          "chance": 100.0
+        },
+        {
+          "target": "Laboratory",
+          "slug": "laboratory",
+          "chance": 50.0
+        }
+      ],
+      "notable_bosses": [
+        "Terapagos",
+        "Uxie",
+        "Lycanroc",
+        "Shuckle",
+        "Ferrothorn"
+      ]
     },
     {
       "biome": "Construction Site",
-      "exits": []
+      "slug": "construction-site",
+      "exits": [
+        "Power Plant (100%)",
+        "Dojo (50%)"
+      ],
+      "links": [
+        {
+          "target": "Power Plant",
+          "slug": "power-plant",
+          "chance": 100.0
+        },
+        {
+          "target": "Dojo",
+          "slug": "dojo",
+          "chance": 50.0
+        }
+      ],
+      "notable_bosses": [
+        "Cobalion",
+        "Stakataka",
+        "Perrserker",
+        "Archaludon"
+      ]
     },
     {
       "biome": "Desert",
-      "exits": []
+      "slug": "desert",
+      "exits": [
+        "Ruins (100%)",
+        "Construction Site (50%)"
+      ],
+      "links": [
+        {
+          "target": "Ruins",
+          "slug": "ruins",
+          "chance": 100.0
+        },
+        {
+          "target": "Construction Site",
+          "slug": "construction-site",
+          "chance": 50.0
+        }
+      ],
+      "notable_bosses": [
+        "Regirock",
+        "Tapu Bulu",
+        "Pheromosa",
+        "Dodrio",
+        "Cradily"
+      ]
     },
     {
       "biome": "Dojo",
-      "exits": []
+      "slug": "dojo",
+      "exits": [
+        "Plains (100%)",
+        "Jungle (50%)",
+        "Temple (50%)"
+      ],
+      "links": [
+        {
+          "target": "Plains",
+          "slug": "plains",
+          "chance": 100.0
+        },
+        {
+          "target": "Jungle",
+          "slug": "jungle",
+          "chance": 50.0
+        },
+        {
+          "target": "Temple",
+          "slug": "temple",
+          "chance": 50.0
+        }
+      ],
+      "notable_bosses": [
+        "Zamazenta",
+        "Terrakion",
+        "Kubfu",
+        "Galar Zapdos",
+        "Hitmontop"
+      ]
     },
     {
       "biome": "End",
-      "exits": []
+      "slug": "end",
+      "exits": [],
+      "links": [],
+      "notable_bosses": []
     },
     {
       "biome": "Factory",
-      "exits": []
+      "slug": "factory",
+      "exits": [
+        "Plains (100%)",
+        "Laboratory (50%)"
+      ],
+      "links": [
+        {
+          "target": "Plains",
+          "slug": "plains",
+          "chance": 100.0
+        },
+        {
+          "target": "Laboratory",
+          "slug": "laboratory",
+          "chance": 50.0
+        }
+      ],
+      "notable_bosses": [
+        "Genesect",
+        "Magearna",
+        "Metagross"
+      ]
     },
     {
       "biome": "Fairy Cave",
-      "exits": []
+      "slug": "fairy-cave",
+      "exits": [
+        "Ice Cave (100%)",
+        "Space (50%)"
+      ],
+      "links": [
+        {
+          "target": "Ice Cave",
+          "slug": "ice-cave",
+          "chance": 100.0
+        },
+        {
+          "target": "Space",
+          "slug": "space",
+          "chance": 50.0
+        }
+      ],
+      "notable_bosses": [
+        "Xerneas",
+        "Diancie",
+        "Eternal Floette",
+        "Delphox",
+        "Grimmsnarl"
+      ]
     },
     {
       "biome": "Forest",
-      "exits": []
+      "slug": "forest",
+      "exits": [
+        "Jungle (100%)",
+        "Meadow (100%)"
+      ],
+      "links": [
+        {
+          "target": "Jungle",
+          "slug": "jungle",
+          "chance": 100.0
+        },
+        {
+          "target": "Meadow",
+          "slug": "meadow",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": [
+        "Calyrex",
+        "Kartana",
+        "Wo-Chien",
+        "Stantler",
+        "Lycanroc"
+      ]
     },
     {
       "biome": "Grass",
-      "exits": []
+      "slug": "grass",
+      "exits": [
+        "Tall Grass (100%)"
+      ],
+      "links": [
+        {
+          "target": "Tall Grass",
+          "slug": "tall-grass",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": [
+        "Virizion",
+        "Venusaur",
+        "Arcanine",
+        "Sudowoodo",
+        "Torterra"
+      ]
     },
     {
       "biome": "Graveyard",
-      "exits": []
+      "slug": "graveyard",
+      "exits": [
+        "Abyss (100%)"
+      ],
+      "links": [
+        {
+          "target": "Abyss",
+          "slug": "abyss",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": [
+        "Giratina",
+        "Marshadow",
+        "Spectrier",
+        "Skeledirge",
+        "Ceruledge"
+      ]
     },
     {
       "biome": "Ice Cave",
-      "exits": []
+      "slug": "ice-cave",
+      "exits": [
+        "Snowy Forest (100%)"
+      ],
+      "links": [
+        {
+          "target": "Snowy Forest",
+          "slug": "snowy-forest",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": [
+        "Kyurem",
+        "Articuno",
+        "Regice",
+        "Jynx",
+        "Lapras"
+      ]
     },
     {
       "biome": "Island",
-      "exits": []
+      "slug": "island",
+      "exits": [
+        "Sea (100%)"
+      ],
+      "links": [
+        {
+          "target": "Sea",
+          "slug": "sea",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": [
+        "Blacephalon"
+      ]
     },
     {
       "biome": "Jungle",
-      "exits": []
+      "slug": "jungle",
+      "exits": [
+        "Temple (100%)"
+      ],
+      "links": [
+        {
+          "target": "Temple",
+          "slug": "temple",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": [
+        "Tapu Lele",
+        "Buzzwole",
+        "Zarude",
+        "Munkidori",
+        "Amoonguss"
+      ]
     },
     {
       "biome": "Laboratory",
-      "exits": []
+      "slug": "laboratory",
+      "exits": [
+        "Construction Site (100%)",
+        "Island (100%)"
+      ],
+      "links": [
+        {
+          "target": "Construction Site",
+          "slug": "construction-site",
+          "chance": 100.0
+        },
+        {
+          "target": "Island",
+          "slug": "island",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": [
+        "Mewtwo",
+        "Miraidon",
+        "Zygarde",
+        "Type Null",
+        "Porygon-Z"
+      ]
     },
     {
       "biome": "Lake",
-      "exits": []
+      "slug": "lake",
+      "exits": [
+        "Beach (100%)",
+        "Swamp (100%)",
+        "Construction Site (100%)"
+      ],
+      "links": [
+        {
+          "target": "Beach",
+          "slug": "beach",
+          "chance": 100.0
+        },
+        {
+          "target": "Swamp",
+          "slug": "swamp",
+          "chance": 100.0
+        },
+        {
+          "target": "Construction Site",
+          "slug": "construction-site",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": [
+        "Suicune",
+        "Mesprit",
+        "Blastoise",
+        "Gyarados",
+        "Vaporeon"
+      ]
     },
     {
       "biome": "Meadow",
-      "exits": []
+      "slug": "meadow",
+      "exits": [
+        "Plains (100%)",
+        "Fairy Cave (100%)"
+      ],
+      "links": [
+        {
+          "target": "Plains",
+          "slug": "plains",
+          "chance": 100.0
+        },
+        {
+          "target": "Fairy Cave",
+          "slug": "fairy-cave",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": [
+        "Shaymin",
+        "Meloetta",
+        "Enamorus",
+        "Hisui Lilligant",
+        "Blissey"
+      ]
     },
     {
       "biome": "Metropolis",
-      "exits": []
+      "slug": "metropolis",
+      "exits": [
+        "Slum (100%)"
+      ],
+      "links": [
+        {
+          "target": "Slum",
+          "slug": "slum",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": [
+        "Maushold",
+        "Revavroom"
+      ]
     },
     {
       "biome": "Mountain",
-      "exits": []
+      "slug": "mountain",
+      "exits": [
+        "Volcano (100%)",
+        "Wasteland (50%)",
+        "Space (33.3%)"
+      ],
+      "links": [
+        {
+          "target": "Volcano",
+          "slug": "volcano",
+          "chance": 100.0
+        },
+        {
+          "target": "Wasteland",
+          "slug": "wasteland",
+          "chance": 50.0
+        },
+        {
+          "target": "Space",
+          "slug": "space",
+          "chance": 33.3
+        }
+      ],
+      "notable_bosses": [
+        "Ho-Oh",
+        "Tornadus",
+        "Ting-Lu",
+        "Ogerpon",
+        "Hisui Braviary"
+      ]
     },
     {
       "biome": "Plains",
-      "exits": []
+      "slug": "plains",
+      "exits": [
+        "Grass (100%)",
+        "Metropolis (100%)",
+        "Lake (100%)"
+      ],
+      "links": [
+        {
+          "target": "Grass",
+          "slug": "grass",
+          "chance": 100.0
+        },
+        {
+          "target": "Metropolis",
+          "slug": "metropolis",
+          "chance": 100.0
+        },
+        {
+          "target": "Lake",
+          "slug": "lake",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": [
+        "Latias",
+        "Latios",
+        "Pawmot",
+        "Paldea Tauros",
+        "Lycanroc"
+      ]
     },
     {
       "biome": "Power Plant",
-      "exits": []
+      "slug": "power-plant",
+      "exits": [
+        "Factory (100%)"
+      ],
+      "links": [
+        {
+          "target": "Factory",
+          "slug": "factory",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": [
+        "Zekrom",
+        "Zapdos",
+        "Thundurus",
+        "Xurkitree",
+        "Zeraora"
+      ]
     },
     {
       "biome": "Ruins",
-      "exits": []
+      "slug": "ruins",
+      "exits": [
+        "Mountain (100%)",
+        "Forest (50%)"
+      ],
+      "links": [
+        {
+          "target": "Mountain",
+          "slug": "mountain",
+          "chance": 100.0
+        },
+        {
+          "target": "Forest",
+          "slug": "forest",
+          "chance": 50.0
+        }
+      ],
+      "notable_bosses": [
+        "Koraidon",
+        "Registeel",
+        "Fezandipiti",
+        "Espeon",
+        "Runerigus"
+      ]
     },
     {
       "biome": "Sea",
-      "exits": []
+      "slug": "sea",
+      "exits": [
+        "Seabed (100%)",
+        "Ice Cave (100%)"
+      ],
+      "links": [
+        {
+          "target": "Seabed",
+          "slug": "seabed",
+          "chance": 100.0
+        },
+        {
+          "target": "Ice Cave",
+          "slug": "ice-cave",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": [
+        "Lugia",
+        "Gyarados",
+        "Kingdra",
+        "Empoleon",
+        "Primarina"
+      ]
     },
     {
       "biome": "Seabed",
-      "exits": []
+      "slug": "seabed",
+      "exits": [
+        "Cave (100%)",
+        "Volcano (33.3%)"
+      ],
+      "links": [
+        {
+          "target": "Cave",
+          "slug": "cave",
+          "chance": 100.0
+        },
+        {
+          "target": "Volcano",
+          "slug": "volcano",
+          "chance": 33.3
+        }
+      ],
+      "notable_bosses": [
+        "Kyogre",
+        "Nihilego",
+        "Omastar",
+        "Kabutops",
+        "Milotic"
+      ]
     },
     {
       "biome": "Slum",
-      "exits": []
+      "slug": "slum",
+      "exits": [
+        "Construction Site (100%)",
+        "Swamp (50%)"
+      ],
+      "links": [
+        {
+          "target": "Construction Site",
+          "slug": "construction-site",
+          "chance": 100.0
+        },
+        {
+          "target": "Swamp",
+          "slug": "swamp",
+          "chance": 50.0
+        }
+      ],
+      "notable_bosses": [
+        "Guzzlord",
+        "Weavile",
+        "Toxtricity",
+        "Revavroom",
+        "Galar Weezing"
+      ]
     },
     {
       "biome": "Snowy Forest",
-      "exits": []
+      "slug": "snowy-forest",
+      "exits": [
+        "Forest (100%)",
+        "Mountain (50%)",
+        "Lake (50%)"
+      ],
+      "links": [
+        {
+          "target": "Forest",
+          "slug": "forest",
+          "chance": 100.0
+        },
+        {
+          "target": "Mountain",
+          "slug": "mountain",
+          "chance": 50.0
+        },
+        {
+          "target": "Lake",
+          "slug": "lake",
+          "chance": 50.0
+        }
+      ],
+      "notable_bosses": [
+        "Zacian",
+        "Glastrier",
+        "Chien-Pao",
+        "Galar Articuno",
+        "Sneasler"
+      ]
     },
     {
       "biome": "Space",
-      "exits": []
+      "slug": "space",
+      "exits": [
+        "Ruins (100%)"
+      ],
+      "links": [
+        {
+          "target": "Ruins",
+          "slug": "ruins",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": [
+        "Solgaleo",
+        "Lunala",
+        "Rayquaza",
+        "Necrozma",
+        "Celesteela"
+      ]
     },
     {
       "biome": "Swamp",
-      "exits": []
+      "slug": "swamp",
+      "exits": [
+        "Graveyard (100%)",
+        "Tall Grass (100%)"
+      ],
+      "links": [
+        {
+          "target": "Graveyard",
+          "slug": "graveyard",
+          "chance": 100.0
+        },
+        {
+          "target": "Tall Grass",
+          "slug": "tall-grass",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": [
+        "Azelf",
+        "Poipole",
+        "Galar Slowbro",
+        "Galar Slowking",
+        "Hisui Goodra"
+      ]
     },
     {
       "biome": "Tall Grass",
-      "exits": []
+      "slug": "tall-grass",
+      "exits": [
+        "Forest (100%)",
+        "Cave (100%)"
+      ],
+      "links": [
+        {
+          "target": "Forest",
+          "slug": "forest",
+          "chance": 100.0
+        },
+        {
+          "target": "Cave",
+          "slug": "cave",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": [
+        "Raikou",
+        "Entei",
+        "Bellossom",
+        "Scyther",
+        "Pinsir"
+      ]
     },
     {
       "biome": "Temple",
-      "exits": []
+      "slug": "temple",
+      "exits": [
+        "Desert (100%)",
+        "Swamp (50%)",
+        "Ruins (50%)"
+      ],
+      "links": [
+        {
+          "target": "Desert",
+          "slug": "desert",
+          "chance": 100.0
+        },
+        {
+          "target": "Swamp",
+          "slug": "swamp",
+          "chance": 50.0
+        },
+        {
+          "target": "Ruins",
+          "slug": "ruins",
+          "chance": 50.0
+        }
+      ],
+      "notable_bosses": [
+        "Regigigas",
+        "Hoopa",
+        "Tapu Koko",
+        "Gholdengo"
+      ]
     },
     {
       "biome": "Town",
-      "exits": []
+      "slug": "town",
+      "exits": [
+        "Plains (100%)"
+      ],
+      "links": [
+        {
+          "target": "Plains",
+          "slug": "plains",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": []
     },
     {
       "biome": "Volcano",
-      "exits": []
+      "slug": "volcano",
+      "exits": [
+        "Beach (100%)",
+        "Ice Cave (33.3%)"
+      ],
+      "links": [
+        {
+          "target": "Beach",
+          "slug": "beach",
+          "chance": 100.0
+        },
+        {
+          "target": "Ice Cave",
+          "slug": "ice-cave",
+          "chance": 33.3
+        }
+      ],
+      "notable_bosses": [
+        "Reshiram",
+        "Moltres",
+        "Heatran",
+        "Volcanion",
+        "Chi-Yu"
+      ]
     },
     {
       "biome": "Wasteland",
-      "exits": []
+      "slug": "wasteland",
+      "exits": [
+        "Badlands (100%)"
+      ],
+      "links": [
+        {
+          "target": "Badlands",
+          "slug": "badlands",
+          "chance": 100.0
+        }
+      ],
+      "notable_bosses": [
+        "Dialga",
+        "Regidrago",
+        "Aerodactyl",
+        "Druddigon",
+        "Tyrantrum"
+      ]
     }
   ],
   "mystery_encounters": [
@@ -577,187 +1333,1054 @@
       "slug": "a-trainers-test",
       "title": "A Trainers Test",
       "tier": "Rogue",
-      "waves": "10–180"
+      "wave_min": 100,
+      "wave_max": 180,
+      "waves": "100–180",
+      "reqs": [],
+      "tip": "High-level trainer gauntlet (waves 100–180); fight only with a healthy carry for Rogue-tier rewards."
     },
     {
       "slug": "absolute-avarice",
       "title": "Absolute Avarice",
       "tier": "Great",
-      "waves": "10–180"
+      "wave_min": 20,
+      "wave_max": 180,
+      "waves": "20–180",
+      "reqs": [
+        "Party holds >= 6 Berries"
+      ],
+      "tip": "Steal Berries (triggers Greedent boss fight) or pay/leave safely; fight if your carry can one-shot Greedent."
     },
     {
       "slug": "an-offer-you-cant-refuse",
       "title": "An Offer You Cant Refuse",
       "tier": "Great",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 180,
+      "waves": "10–180",
+      "reqs": [
+        "Party >= 2"
+      ],
+      "tip": "Trade a held item for cash/rewards or fight to keep items; refuse if your carry needs its core held item."
     },
     {
       "slug": "berries-abound",
       "title": "Berries Abound",
       "tier": "Common",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 180,
+      "waves": "10–180",
+      "reqs": [],
+      "tip": "Free berry pickup or extra harvest with wild ambush risk; safe low-risk resource boost."
     },
     {
       "slug": "bug-type-superfan",
       "title": "Bug Type Superfan",
       "tier": "Great",
-      "waves": "10–180"
+      "wave_min": 30,
+      "wave_max": 180,
+      "waves": "30–180",
+      "reqs": [
+        "Party >= 3",
+        "Bug-type member or eligible Bug item"
+      ],
+      "tip": "Fight the Bug trainer for the Golden Bug Net (boosts wild Bug encounter/catch value) or trade/leave if weak to Bug."
     },
     {
       "slug": "clowning-around",
       "title": "Clowning Around",
       "tier": "Ultra",
-      "waves": "10–180"
+      "wave_min": 80,
+      "wave_max": 180,
+      "waves": "80–180",
+      "reqs": [
+        "No Single Type"
+      ],
+      "tip": "Beat Boss Mr. Mime + Blacephalon (Taunt + Role Play) for a permanent Ability swap, or shuffle held items / secondary types."
     },
     {
       "slug": "dancing-lessons",
       "title": "Dancing Lessons",
       "tier": "Great",
-      "waves": "10–180"
+      "wave_min": 30,
+      "wave_max": 180,
+      "waves": "30–180",
+      "reqs": [],
+      "tip": "Teach a dance move (Quiver/Dragon/Swords/Fiery Dance depending on options) or skip; huge value for setup sweepers."
     },
     {
       "slug": "dark-deal",
       "title": "Dark Deal",
       "tier": "Rogue",
-      "waves": "10–180"
+      "wave_min": 30,
+      "wave_max": 180,
+      "waves": "30–180",
+      "reqs": [
+        "Party >= 2",
+        "No Hardcore/Single Generation (Single-Type handled in options)"
+      ],
+      "tip": "Refuse unless you can lose a random party member; accepting gives 5 Rogue Balls + a catchable high-cost boss."
     },
     {
       "slug": "delibirdy",
       "title": "Delibirdy",
       "tier": "Great",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 180,
+      "waves": "10–180",
+      "reqs": [
+        "Money check"
+      ],
+      "tip": "Buy/donate for presents or battle Delibird; great early economy and item boost."
     },
     {
       "slug": "department-store-sale",
       "title": "Department Store Sale",
       "tier": "Common",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 100,
+      "waves": "10–100",
+      "reqs": [],
+      "tip": "Waves 10–100 discounted bulk item shop (X Items, Balls, TMs); buy X Items or Evo stones if cash allows."
     },
     {
       "slug": "field-trip",
       "title": "Field Trip",
       "tier": "Common",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 100,
+      "waves": "10–100",
+      "reqs": [],
+      "tip": "Waves 10–100 low-level trainer battle or quiz/activity for early EXP and rewards."
     },
     {
       "slug": "fiery-fallout",
       "title": "Fiery Fallout",
       "tier": "Common",
-      "waves": "10–180"
+      "wave_min": 40,
+      "wave_max": 180,
+      "waves": "40–180",
+      "reqs": [],
+      "tip": "Waves 40–180 Fire/Volcanic event; bring Water/Ground coverage if choosing the boss battle."
     },
     {
       "slug": "fight-or-flight",
       "title": "Fight Or Flight",
       "tier": "Common",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 180,
+      "waves": "10–180",
+      "reqs": [],
+      "tip": "Quick wild boss encounter vs flee; fight for EXP/capture or flee safely if low HP."
     },
     {
       "slug": "fun-and-games",
       "title": "Fun And Games",
       "tier": "Great",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 180,
+      "waves": "10–180",
+      "reqs": [
+        "Money check"
+      ],
+      "tip": "Mini-game / Wobbuffet challenge for Rogue/Ultra rewards; watch out for Counter/Mirror Coat."
     },
     {
       "slug": "global-trade-system",
       "title": "Global Trade System",
       "tier": "Common",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 180,
+      "waves": "10–180",
+      "reqs": [],
+      "tip": "Trade a bench Pokémon for a random species of similar tier; avoid risking your main carry."
     },
     {
       "slug": "lost-at-sea",
       "title": "Lost At Sea",
       "tier": "Common",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 180,
+      "waves": "10–180",
+      "reqs": [],
+      "tip": "Oceanic supply event; grab items or battle wild Water boss depending on party health."
     },
     {
       "slug": "mysterious-challengers",
       "title": "Mysterious Challengers",
       "tier": "Great",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 180,
+      "waves": "10–180",
+      "reqs": [],
+      "tip": "Pick between trainer challenges for extra money and shop tier rewards; check HP before committing."
     },
     {
       "slug": "mysterious-chest",
       "title": "Mysterious Chest",
       "tier": "Common",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 180,
+      "waves": "10–180",
+      "reqs": [
+        "Party >= 2"
+      ],
+      "tip": "Open chest for items (may trigger mimic/Gimmighoul fight) or leave; strong reward if party >= 2 is healthy."
     },
     {
       "slug": "part-timer",
       "title": "Part Timer",
       "tier": "Common",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 180,
+      "waves": "10–180",
+      "reqs": [],
+      "tip": "Short job task for quick Pokédollars and utility items with minimal run risk."
     },
     {
       "slug": "safari-zone",
       "title": "Safari Zone",
       "tier": "Great",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 180,
+      "waves": "10–180",
+      "reqs": [
+        "Money check"
+      ],
+      "tip": "Catch-focused encounter with Safari Balls; great for starter dex/candy progress without risking a wipe."
     },
     {
       "slug": "shady-vitamin-dealer",
       "title": "Shady Vitamin Dealer",
       "tier": "Common",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 180,
+      "waves": "10–180",
+      "reqs": [
+        "Money check"
+      ],
+      "tip": "Buy discounted Vitamins with catch/risk or walk away; solid stat boost when flush with cash."
     },
     {
       "slug": "slumbering-snorlax",
       "title": "Slumbering Snorlax",
       "tier": "Great",
-      "waves": "10–180"
+      "wave_min": 15,
+      "wave_max": 150,
+      "waves": "15–150",
+      "reqs": [
+        "No Moveset Randomizer"
+      ],
+      "tip": "Waves 15–150: wake and fight/catch Boss Snorlax for Leftovers/high-tier loot, or sneak past."
     },
     {
       "slug": "teleporting-hijinks",
       "title": "Teleporting Hijinks",
       "tier": "Common",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 180,
+      "waves": "10–180",
+      "reqs": [
+        "Wave ends in 2, 3 or 4",
+        "Money check"
+      ],
+      "tip": "Pay or gamble to warp to a new biome (useful to escape bad loops) or stay on current path.",
+      "wave_mod": "2,3,4"
     },
     {
       "slug": "the-expert-pokemon-breeder",
       "title": "The Expert Pokemon Breeder",
       "tier": "Ultra",
-      "waves": "10–180"
+      "wave_min": 25,
+      "wave_max": 180,
+      "waves": "25–180",
+      "reqs": [
+        "Party >= 4",
+        "No Hardcore"
+      ],
+      "tip": "Waves 25–180 (Party >= 4): forces a battle using your lowest-friendship/bench slots for Egg Vouchers."
     },
     {
       "slug": "the-pokemon-salesman",
       "title": "The Pokemon Salesman",
       "tier": "Ultra",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 180,
+      "waves": "10–180",
+      "reqs": [
+        "Money check"
+      ],
+      "tip": "Buy a mystery/rare starter or Egg Voucher with Pokédollars; check wallet before buying."
     },
     {
       "slug": "the-strong-stuff",
       "title": "The Strong Stuff",
       "tier": "Common",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 180,
+      "waves": "10–180",
+      "reqs": [
+        "Party >= 3"
+      ],
+      "tip": "Party >= 3: take stat-boosting berries/drinks or fight a boosted boss; check type coverage first."
     },
     {
       "slug": "the-winstrate-challenge",
       "title": "The Winstrate Challenge",
       "tier": "Rogue",
-      "waves": "10–180"
+      "wave_min": 100,
+      "wave_max": 180,
+      "waves": "100–180",
+      "reqs": [
+        "Party >= 3"
+      ],
+      "tip": "Waves 100–180 (Party >= 3): back-to-back trainer gauntlet for Macho Brace (huge Candy/Friendship boost)."
     },
     {
       "slug": "training-session",
       "title": "Training Session",
       "tier": "Ultra",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 180,
+      "waves": "10–180",
+      "reqs": [
+        "Party >= 2",
+        ">= 1 unfused Pokémon",
+        "No Ability Randomizer"
+      ],
+      "tip": "Train a party member to permanently change Nature, IVs or Ability/moves via a sparring match."
     },
     {
       "slug": "trash-to-treasure",
       "title": "Trash To Treasure",
       "tier": "Ultra",
-      "waves": "10–180"
+      "wave_min": 100,
+      "wave_max": 180,
+      "waves": "100–180",
+      "reqs": [
+        "Party >= 3"
+      ],
+      "tip": "Waves 100–180 (Party >= 3): fight G-Max Garbodor (opens Toxic + Stockpile) to avoid the permanent 2.5× shop penalty."
     },
     {
       "slug": "uncommon-breed",
       "title": "Uncommon Breed",
       "tier": "Common",
-      "waves": "10–180"
+      "wave_min": 10,
+      "wave_max": 180,
+      "waves": "10–180",
+      "reqs": [],
+      "tip": "Wild rare/uncommon spawn encounter; bring Poké Balls to unlock new starters or Candies."
     },
     {
       "slug": "weird-dream",
       "title": "Weird Dream",
       "tier": "Rogue",
-      "waves": "10–180"
+      "wave_min": 30,
+      "wave_max": 140,
+      "waves": "30–140",
+      "reqs": [
+        "Party >= 3",
+        "No Single Generation/Single Type"
+      ],
+      "tip": "Waves 30–140 (Party >= 3): replaces your entire party with randomized higher-BST species; skip if protecting a Wave 200 team."
+    }
+  ],
+  "fusion_roster": [
+    {
+      "slug": "kyogre",
+      "name": "Kyogre",
+      "types": [
+        "Water"
+      ],
+      "ability": "Drizzle",
+      "passive": "Mold Breaker",
+      "stats": [
+        100,
+        100,
+        90,
+        150,
+        140,
+        90
+      ],
+      "cost": 9,
+      "sprite": "382.png"
+    },
+    {
+      "slug": "primal-kyogre",
+      "name": "Primal Kyogre",
+      "types": [
+        "Water"
+      ],
+      "ability": "Primordial Sea",
+      "passive": "Teravolt",
+      "stats": [
+        100,
+        150,
+        90,
+        180,
+        160,
+        90
+      ],
+      "cost": 9,
+      "sprite": "382-primal.png"
+    },
+    {
+      "slug": "rayquaza",
+      "name": "Rayquaza",
+      "types": [
+        "Dragon",
+        "Flying"
+      ],
+      "ability": "Air Lock",
+      "passive": "Unnerve",
+      "stats": [
+        105,
+        150,
+        90,
+        150,
+        90,
+        95
+      ],
+      "cost": 9,
+      "sprite": "384.png"
+    },
+    {
+      "slug": "mega-rayquaza",
+      "name": "Mega Rayquaza",
+      "types": [
+        "Dragon",
+        "Flying"
+      ],
+      "ability": "Delta Stream",
+      "passive": "Unnerve",
+      "stats": [
+        105,
+        180,
+        100,
+        180,
+        100,
+        115
+      ],
+      "cost": 9,
+      "sprite": "384-mega.png"
+    },
+    {
+      "slug": "zacian",
+      "name": "Zacian",
+      "types": [
+        "Fairy"
+      ],
+      "ability": "Intrepid Sword",
+      "passive": "Unnerve",
+      "stats": [
+        92,
+        120,
+        115,
+        80,
+        115,
+        138
+      ],
+      "cost": 9,
+      "sprite": "888-crowned.png"
+    },
+    {
+      "slug": "miraidon",
+      "name": "Miraidon",
+      "types": [
+        "Electric",
+        "Dragon"
+      ],
+      "ability": "Hadron Engine",
+      "passive": "Compound Eyes",
+      "stats": [
+        100,
+        85,
+        100,
+        135,
+        115,
+        135
+      ],
+      "cost": 9,
+      "sprite": ""
+    },
+    {
+      "slug": "primal-groudon",
+      "name": "Primal Groudon",
+      "types": [
+        "Ground",
+        "Fire"
+      ],
+      "ability": "Desolate Land",
+      "passive": "Turboblaze",
+      "stats": [
+        100,
+        180,
+        160,
+        150,
+        90,
+        90
+      ],
+      "cost": 9,
+      "sprite": "383-primal.png"
+    },
+    {
+      "slug": "reshiram",
+      "name": "Reshiram",
+      "types": [
+        "Dragon",
+        "Fire"
+      ],
+      "ability": "Turboblaze",
+      "passive": "Orichalcum Pulse",
+      "stats": [
+        100,
+        120,
+        100,
+        150,
+        120,
+        90
+      ],
+      "cost": 8,
+      "sprite": ""
+    },
+    {
+      "slug": "darkrai",
+      "name": "Darkrai",
+      "types": [
+        "Dark"
+      ],
+      "ability": "Bad Dreams",
+      "passive": "Unnerve",
+      "stats": [
+        70,
+        90,
+        90,
+        135,
+        90,
+        125
+      ],
+      "cost": 7,
+      "sprite": ""
+    },
+    {
+      "slug": "tinkaton",
+      "name": "Tinkaton",
+      "types": [
+        "Fairy",
+        "Steel"
+      ],
+      "ability": "Mold Breaker",
+      "passive": "Steelworker",
+      "stats": [
+        85,
+        75,
+        77,
+        70,
+        105,
+        94
+      ],
+      "cost": 4,
+      "sprite": "959.png"
+    },
+    {
+      "slug": "garganacl",
+      "name": "Garganacl",
+      "types": [
+        "Rock"
+      ],
+      "ability": "Sturdy (or Purifying Salt)",
+      "passive": "Solid Rock",
+      "stats": [
+        100,
+        100,
+        130,
+        45,
+        90,
+        35
+      ],
+      "cost": 4,
+      "sprite": "934.png"
+    },
+    {
+      "slug": "dachsbun",
+      "name": "Dachsbun",
+      "types": [
+        "Fairy"
+      ],
+      "ability": "Well-Baked Body",
+      "passive": "Water Absorb",
+      "stats": [
+        57,
+        80,
+        115,
+        50,
+        80,
+        95
+      ],
+      "cost": 2,
+      "sprite": "927.png"
+    },
+    {
+      "slug": "skeledirge",
+      "name": "Skeledirge",
+      "types": [
+        "Fire",
+        "Ghost"
+      ],
+      "ability": "Unaware (or Blaze)",
+      "passive": "Punk Rock",
+      "stats": [
+        104,
+        75,
+        100,
+        110,
+        75,
+        66
+      ],
+      "cost": 4,
+      "sprite": "911.png"
+    },
+    {
+      "slug": "venusaur",
+      "name": "Venusaur",
+      "types": [
+        "Grass",
+        "Poison"
+      ],
+      "ability": "Overgrow",
+      "passive": "Grassy Surge",
+      "stats": [
+        80,
+        82,
+        83,
+        100,
+        100,
+        80
+      ],
+      "cost": 3,
+      "sprite": ""
+    },
+    {
+      "slug": "swampert",
+      "name": "Swampert",
+      "types": [
+        "Water",
+        "Ground"
+      ],
+      "ability": "Torrent",
+      "passive": "Regenerator",
+      "stats": [
+        100,
+        110,
+        90,
+        85,
+        90,
+        60
+      ],
+      "cost": 3,
+      "sprite": ""
+    },
+    {
+      "slug": "meowscarada",
+      "name": "Meowscarada",
+      "types": [
+        "Grass",
+        "Dark"
+      ],
+      "ability": "Overgrow",
+      "passive": "Magician",
+      "stats": [
+        76,
+        110,
+        70,
+        81,
+        70,
+        123
+      ],
+      "cost": 4,
+      "sprite": ""
+    },
+    {
+      "slug": "archaludon",
+      "name": "Archaludon",
+      "types": [
+        "Steel",
+        "Dragon"
+      ],
+      "ability": "Sturdy (or Stamina)",
+      "passive": "Transistor",
+      "stats": [
+        90,
+        105,
+        130,
+        125,
+        65,
+        85
+      ],
+      "cost": 5,
+      "sprite": "1018.png"
+    },
+    {
+      "slug": "blissey",
+      "name": "Blissey",
+      "types": [
+        "Normal"
+      ],
+      "ability": "Natural Cure",
+      "passive": "Fur Coat",
+      "stats": [
+        255,
+        10,
+        10,
+        75,
+        135,
+        55
+      ],
+      "cost": 2,
+      "sprite": "242.png"
+    },
+    {
+      "slug": "wobbuffet",
+      "name": "Wobbuffet",
+      "types": [
+        "Psychic"
+      ],
+      "ability": "Shadow Tag",
+      "passive": "Sturdy",
+      "stats": [
+        190,
+        33,
+        58,
+        33,
+        58,
+        33
+      ],
+      "cost": 2,
+      "sprite": ""
+    },
+    {
+      "slug": "shedinja",
+      "name": "Shedinja",
+      "types": [
+        "Bug",
+        "Ghost"
+      ],
+      "ability": "Wonder Guard",
+      "passive": "Magic Guard",
+      "stats": [
+        1,
+        90,
+        45,
+        30,
+        30,
+        40
+      ],
+      "cost": 4,
+      "sprite": "292.png"
+    },
+    {
+      "slug": "kartana",
+      "name": "Kartana",
+      "types": [
+        "Grass",
+        "Steel"
+      ],
+      "ability": "Beast Boost",
+      "passive": "Technician",
+      "stats": [
+        59,
+        181,
+        131,
+        59,
+        31,
+        109
+      ],
+      "cost": 8,
+      "sprite": ""
+    },
+    {
+      "slug": "azumarill",
+      "name": "Azumarill",
+      "types": [
+        "Water",
+        "Fairy"
+      ],
+      "ability": "Huge Power",
+      "passive": "Misty Surge",
+      "stats": [
+        100,
+        50,
+        80,
+        60,
+        80,
+        50
+      ],
+      "cost": 4,
+      "sprite": ""
+    },
+    {
+      "slug": "medicham",
+      "name": "Medicham",
+      "types": [
+        "Fighting",
+        "Psychic"
+      ],
+      "ability": "Pure Power",
+      "passive": "Mind's Eye",
+      "stats": [
+        60,
+        60,
+        75,
+        60,
+        75,
+        80
+      ],
+      "cost": 3,
+      "sprite": ""
+    },
+    {
+      "slug": "excadrill",
+      "name": "Excadrill",
+      "types": [
+        "Ground",
+        "Steel"
+      ],
+      "ability": "Sand Rush",
+      "passive": "Sturdy",
+      "stats": [
+        110,
+        135,
+        60,
+        50,
+        65,
+        88
+      ],
+      "cost": 4,
+      "sprite": "530.png"
+    },
+    {
+      "slug": "magnezone",
+      "name": "Magnezone",
+      "types": [
+        "Electric",
+        "Steel"
+      ],
+      "ability": "Sturdy",
+      "passive": "Levitate",
+      "stats": [
+        70,
+        70,
+        115,
+        130,
+        90,
+        60
+      ],
+      "cost": 4,
+      "sprite": ""
+    },
+    {
+      "slug": "linoone",
+      "name": "Linoone",
+      "types": [
+        "Normal"
+      ],
+      "ability": "Pickup",
+      "passive": "Run Away",
+      "stats": [
+        78,
+        70,
+        61,
+        50,
+        61,
+        100
+      ],
+      "cost": 2,
+      "sprite": ""
+    },
+    {
+      "slug": "gholdengo",
+      "name": "Gholdengo",
+      "types": [
+        "Steel",
+        "Ghost"
+      ],
+      "ability": "Good As Gold",
+      "passive": "Honey Gather",
+      "stats": [
+        87,
+        60,
+        95,
+        133,
+        91,
+        84
+      ],
+      "cost": 4,
+      "sprite": "1000.png"
+    },
+    {
+      "slug": "blacephalon",
+      "name": "Blacephalon",
+      "types": [
+        "Fire",
+        "Ghost"
+      ],
+      "ability": "Beast Boost",
+      "passive": "Magic Guard",
+      "stats": [
+        53,
+        127,
+        53,
+        151,
+        79,
+        107
+      ],
+      "cost": 7,
+      "sprite": "806.png"
+    },
+    {
+      "slug": "mr-mime",
+      "name": "Mr. Mime",
+      "types": [
+        "Psychic",
+        "Fairy"
+      ],
+      "ability": "Soundproof",
+      "passive": "Prankster",
+      "stats": [
+        40,
+        45,
+        65,
+        100,
+        120,
+        90
+      ],
+      "cost": 2,
+      "sprite": "122.png"
+    },
+    {
+      "slug": "gardevoir",
+      "name": "Gardevoir",
+      "types": [
+        "Psychic",
+        "Fairy"
+      ],
+      "ability": "Synchronize",
+      "passive": "Neuroforce",
+      "stats": [
+        68,
+        65,
+        65,
+        125,
+        115,
+        80
+      ],
+      "cost": 4,
+      "sprite": "282.png"
+    },
+    {
+      "slug": "aggron",
+      "name": "Aggron",
+      "types": [
+        "Steel",
+        "Rock"
+      ],
+      "ability": "Sturdy",
+      "passive": "Earth Eater",
+      "stats": [
+        70,
+        110,
+        180,
+        60,
+        60,
+        50
+      ],
+      "cost": 3,
+      "sprite": ""
+    },
+    {
+      "slug": "whimsicott",
+      "name": "Whimsicott",
+      "types": [
+        "Grass",
+        "Fairy"
+      ],
+      "ability": "Prankster",
+      "passive": "Fluffy",
+      "stats": [
+        60,
+        67,
+        85,
+        77,
+        75,
+        116
+      ],
+      "cost": 3,
+      "sprite": ""
+    },
+    {
+      "slug": "eternatus",
+      "name": "Eternatus",
+      "types": [
+        "Poison",
+        "Dragon"
+      ],
+      "ability": "Pressure",
+      "passive": "Neutralizing Gas",
+      "stats": [
+        140,
+        85,
+        95,
+        145,
+        95,
+        130
+      ],
+      "cost": 10,
+      "sprite": "890.png"
+    }
+  ],
+  "fusion_presets": [
+    {
+      "id": "blissey-garganacl",
+      "label": "Endless Metal Burst Wall (Blissey + Garganacl)",
+      "p1": "blissey",
+      "p2": "garganacl",
+      "note": "High base HP (178 avg via ceil) + Sturdy + Fur Coat passive (if unlocked) lets you survive any Endless hit and reflect lethal Metal Burst damage."
+    },
+    {
+      "id": "archaludon-garganacl",
+      "label": "Endless Sturdy Burst (Archaludon + Garganacl)",
+      "p1": "archaludon",
+      "p2": "garganacl",
+      "note": "Steel/Rock Sturdy anchor with Transistor passive and natural Metal Burst / Salt Cure access."
+    },
+    {
+      "id": "tinkaton-dachsbun",
+      "label": "Wave 200 Eternatus Immunity (Tinkaton + Dachsbun)",
+      "p1": "tinkaton",
+      "p2": "dachsbun",
+      "note": "Keeps Fairy/Steel via two-tier type fallback (BST 493) + Well-Baked Body = full Dragon, Poison and Fire immunity against Wave 200 Eternatus."
+    },
+    {
+      "id": "kyogre-archaludon",
+      "label": "Primal Kyogre Rain Core (Primal Kyogre + Archaludon)",
+      "p1": "primal-kyogre",
+      "p2": "archaludon",
+      "note": "Water/Dragon typing with Teravolt passive (if unlocked) + Sturdy/Stamina bulk. Note: putting Archaludon 2nd replaces Primordial Sea, so bring a separate rain setter if relying on Heavy Rain."
+    },
+    {
+      "id": "rayquaza-shedinja",
+      "label": "Wonder Guard Experiment (Rayquaza + Shedinja)",
+      "p1": "rayquaza",
+      "p2": "shedinja",
+      "note": "Dragon/Ghost Wonder Guard is immune to 13 types (only weak to Ice, Dragon, Ghost, Dark, Fairy); beware weather/status chip."
+    },
+    {
+      "id": "zacian-kartana",
+      "label": "Hyper Physical Carry (Zacian + Kartana)",
+      "p1": "zacian",
+      "p2": "kartana",
+      "note": "Fairy/Steel typing (150 Avg Attack, 123 Avg Speed) with Unnerve passive + Beast Boost snowballing."
     }
   ]
 }

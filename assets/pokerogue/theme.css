@@ -175,6 +175,7 @@ body.pr-theme{margin:0;background:radial-gradient(900px 420px at 50% -140px,#4a2
 .pr-theme.pr-guide .game-image img[width="39"]{width:117px;max-width:100%;height:auto;margin-inline:auto;display:block}
 .pr-theme.pr-guide .game-image img[width="44"]{width:176px;max-width:100%;height:auto;margin-inline:auto;display:block}
 .pr-theme.pr-guide .game-image img[width="47"]{width:141px;max-width:100%;height:auto;margin-inline:auto;display:block}
+.pr-theme.pr-guide .game-image img[width="66"]{width:132px;max-width:100%;height:auto;margin-inline:auto;display:block}
 .pr-theme.pr-guide .game-image img[width="95"],
 .pr-theme.pr-guide .game-image img[width="96"],
 .pr-theme.pr-guide .game-image img[width="97"]{width:192px;max-width:100%;height:auto;margin-inline:auto;display:block}
@@ -184,8 +185,93 @@ body.pr-theme{margin:0;background:radial-gradient(900px 420px at 50% -140px,#4a2
 .pr-theme.pr-guide .game-image:has(img[width="39"]),
 .pr-theme.pr-guide .game-image:has(img[width="44"]),
 .pr-theme.pr-guide .game-image:has(img[width="47"]),
+.pr-theme.pr-guide .game-image:has(img[width="66"]),
 .pr-theme.pr-guide .game-image:has(img[width="95"]),
 .pr-theme.pr-guide .game-image:has(img[width="96"]),
 .pr-theme.pr-guide .game-image:has(img[width="97"]),
 .pr-theme.pr-guide .game-image:has(img[width="320"]),
 .pr-theme.pr-guide .game-image:has(img[width="419"]){text-align:center;width:fit-content;max-width:100%;margin-inline:auto;padding:12px 24px}
+
+/* 2026-12-31 标杆深化组件：满配答案卡(.loadout)、首屏防跳出行动条(.next-actions)、实机画廊(.media-grid)、零存储交互工具(.pr-tool) */
+.pr-theme .loadout{background:linear-gradient(180deg,var(--panel-hi),var(--panel));border:1px solid var(--gold);border-left:5px solid var(--blood-hi);border-radius:4px;padding:18px 20px;margin:16px 0 20px;box-shadow:inset 0 0 0 3px var(--stone)}
+.pr-theme .loadout-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--rim)}
+.pr-theme .loadout-sprite{width:72px;height:72px;object-fit:contain;image-rendering:pixelated;background:var(--stone);border:1px solid var(--rim);border-radius:4px;padding:4px;flex:none}
+.pr-theme .loadout-title{min-width:0;flex:1}
+.pr-theme .loadout-title strong{display:block;font:700 1.2rem/1.25 var(--display);color:#fff3d6}
+.pr-theme .loadout-title span{display:block;font-size:13px;color:var(--dim);margin-top:3px}
+.pr-theme .loadout-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pr-theme .loadout-slot{background:var(--stone);border:1px solid var(--rim);border-radius:4px;padding:10px 12px;display:flex;align-items:flex-start;gap:10px;min-width:0}
+.pr-theme .loadout-slot img{width:36px;height:36px;object-fit:contain;image-rendering:pixelated;flex:none}
+.pr-theme .loadout-slot .slot-k{display:block;font:700 11px/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.pr-theme .loadout-slot .slot-v{display:block;font-size:14px;line-height:1.4;color:#f4efe0;font-weight:650;margin-top:2px}
+.pr-theme .loadout-cta{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* 首屏 4-6 格防跳出下一步行动条 */
+.pr-theme .next-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:14px 0 22px}
+.pr-theme .next-action{display:flex;flex-direction:column;gap:3px;padding:10px 12px;background:var(--stone);border:1px solid var(--rim);border-top:2px solid var(--gold);border-radius:4px;text-decoration:none;min-height:48px;transition:border-color .15s,background .15s}
+.pr-theme .next-action:hover{border-color:var(--gold-hi);background:var(--panel-hi)}
+.pr-theme .next-action strong{font:700 13.5px/1.3 var(--display);color:#fff3d6}
+.pr-theme .next-action span{font-size:12.5px;line-height:1.4;color:var(--dim)}
+
+/* 实机截帧与实体图画廊 */
+.pr-theme .media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+.pr-theme .media-grid figure.game-image{margin:0;width:100%;max-width:100%;padding:8px;text-align:left;background:var(--stone);border:1px solid var(--rim);border-radius:4px}
+.pr-theme .media-grid figure.game-image img{width:100%;max-width:100%;height:auto;max-height:min(70vh,420px);object-fit:contain;image-rendering:auto;display:block;margin:0}
+.pr-theme .media-grid figure.game-image figcaption{font-size:13px;line-height:1.45;color:var(--dim);margin-top:8px}
+.pr-theme .entity-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 20px}
+.pr-theme .entity-badge{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--panel);border:1px solid var(--rim);border-radius:4px;min-width:0}
+.pr-theme .entity-badge img{width:48px;height:48px;object-fit:contain;image-rendering:pixelated;flex:none}
+.pr-theme .entity-badge strong{display:block;font-size:14px;color:#fff3d6;line-height:1.25}
+.pr-theme .entity-badge span{display:block;font-size:12px;color:var(--dim);line-height:1.35}
+.pr-theme .tbl-icon{width:28px;height:28px;object-fit:contain;image-rendering:pixelated;vertical-align:middle;margin-right:8px}
+
+/* 纯前端零存储交互工具（DNA Splicers / Biomes / Mystery Encounters / Form Items） */
+.pr-theme .pr-tool{padding:20px;border:1px solid var(--gold);border-radius:4px;background:var(--stone);box-shadow:inset 0 0 0 3px var(--night),inset 0 0 0 4px var(--rim);margin:16px 0 24px}
+.pr-theme .pr-tool-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.pr-theme .pr-tool-head h2{margin:0;font-size:1.35rem}
+.pr-theme .pr-tool-head h2::before{display:none}
+.pr-theme .pr-filter-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.pr-theme .pr-filter-field{flex:1 1 180px;min-width:0}
+.pr-theme .pr-filter-field label{display:block;font-size:13px;font-weight:700;color:var(--gold-hi);margin-bottom:6px}
+.pr-theme .pr-filter-field input,.pr-theme .pr-filter-field select{display:block;width:100%;min-width:0;max-width:100%;min-height:44px;padding:9px 12px;background:var(--panel);color:var(--text);border:1px solid var(--gold);border-radius:3px;font:15px/1.3 var(--body);margin:0}
+.pr-theme .pr-tool-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pr-theme .pr-tool-actions button{margin:0;min-height:44px;padding:9px 14px;font-size:13.5px}
+.pr-theme .pr-tool-actions button.secondary{background:transparent;color:var(--gold-hi);border:1px solid var(--gold)}
+.pr-theme .pr-chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.pr-theme .pr-chip{margin:0;padding:7px 11px;min-height:38px;font:650 12.5px/1.3 var(--body);background:var(--panel);color:var(--text);border:1px solid #968ab8;border-radius:3px;cursor:pointer}
+.pr-theme .pr-chip:hover,.pr-theme .pr-chip[aria-pressed="true"]{border-color:var(--gold-hi);background:var(--panel-hi);color:#fff3d6;box-shadow:inset 0 0 0 1px var(--gold)}
+.pr-theme .pr-tool-status{font-size:13.5px;color:var(--gold-hi);margin:10px 0 0;min-height:1.4em}
+.pr-theme .pr-tool-output{margin-top:14px;padding:16px;background:var(--panel);border:1px solid var(--rim);border-left:4px solid var(--blood-hi);border-radius:4px}
+.pr-theme .pr-fuse-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.pr-theme .pr-mini-sprite{width:56px;height:56px;object-fit:contain;image-rendering:pixelated;background:var(--stone);border:1px solid var(--rim);border-radius:4px;padding:3px}
+.pr-theme .pr-fuse-plus{font:700 20px/1 var(--display);color:var(--gold)}
+.pr-theme .pr-fuse-title strong{display:block;font:700 1.15rem/1.3 var(--display);color:#fff3d6}
+.pr-theme .pr-type-line{display:block;font-size:14px;color:var(--gold-hi);font-weight:700}
+.pr-theme .pr-preset-note{background:var(--stone);border-left:3px solid var(--gold);padding:8px 12px;margin:8px 0 12px;font-size:14px;color:#f4efe0}
+.pr-theme .pr-fuse-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 14px}
+.pr-theme .pr-fuse-cell{background:var(--stone);border:1px solid var(--rim);border-radius:4px;padding:10px 12px}
+.pr-theme .pr-cell-k{display:block;font:700 11px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.pr-theme .pr-cell-v{display:block;font-size:14.5px;color:#fff3d6;margin-top:3px}
+.pr-theme .pr-def-box{margin-top:12px;padding-top:10px;border-top:1px solid var(--rim);font-size:14px}
+.pr-theme .pr-def-box p{margin:.35rem 0}
+.pr-theme .pr-boss-tag{color:var(--gold-hi);font-weight:700}
+.pr-theme .pr-warn{color:#ffd2cc;font-weight:700;margin:0}
+.pr-theme .pr-route-steps{font:700 15px/1.5 var(--body);color:#fff3d6;margin:.4rem 0}
+.pr-theme .pr-route-meta{font-size:13.5px;color:var(--dim);margin:.3rem 0 0}
+.pr-theme .pr-faq-list details{border:1px solid var(--rim);background:var(--stone);padding:12px 16px;margin:10px 0;border-radius:4px}
+.pr-theme .pr-faq-list summary{cursor:pointer;color:var(--gold-hi);font-weight:700;min-height:44px;display:flex;align-items:center}
+
+@media(max-width:780px){
+ .pr-theme .loadout-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pr-theme .media-grid{grid-template-columns:1fr}
+ .pr-theme .pr-fuse-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .pr-theme .loadout{padding:12px 13px;margin:10px 0 14px}
+ .pr-theme .loadout-grid{grid-template-columns:1fr}
+ .pr-theme .next-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .pr-theme .next-action{padding:8px 10px}
+ .pr-theme .pr-tool{padding:14px}
+ .pr-theme .pr-filter-field{flex:1 1 100%}
+ .pr-theme .entity-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

@@ -64,7 +64,7 @@ def build(shell):
     }
     for slug, (page, main) in pages.items():
         route = f'{P}{slug}/'
-        html = shell(route, page, 'pr-guide', '', main)
+        html = shell(route, page, 'pr-guide', '', main, data_format='')
         p = ROOT / 'pokerogue' / slug / 'index.html'
         p.parent.mkdir(parents=True, exist_ok=True)
         write_html(p, html, encoding='utf-8')
