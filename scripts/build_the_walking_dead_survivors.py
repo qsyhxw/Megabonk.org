@@ -2800,6 +2800,9 @@ def main():
     sync_privacy_policy()
     sync_integrations()
     sync_discovery(load_data(), codes_state)
+    gidx_script = ROOT / "scripts/build_games_index.py"
+    if gidx_script.exists():
+        subprocess.run([sys.executable, str(gidx_script)], check=True)
     sync_pages_list()
 
     subprocess.run([sys.executable, str(ROOT / "scripts/register_page.py"), str(ROOT), GAME, "--sync-dates"], check=True)
