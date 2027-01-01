@@ -11,8 +11,31 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = 'https://pokeversus.com/'
 ITCH = 'https://chacoon.itch.io/'
 P = '/pokeversus/'
-UPDATED_EN = '25 December 2026'
-UPDATED_ES = '25 de diciembre de 2026'
+UPDATED_EN = '1 January 2027'
+UPDATED_ES = '1 de enero de 2027'
+
+
+def action_strip(links):
+    parts = []
+    for idx, (href, label) in enumerate(links):
+        pcls = ' class="pv-act-primary"' if idx == 0 else ''
+        parts.append(f'<a href="{escape(href, quote=True)}"{pcls}>{escape(label)}</a>')
+    return f'<div class="pv-action-strip-light" aria-label="Next actions">{"".join(parts)}</div>'
+
+
+def media_card(stem, heading, desc, alt):
+    src_800 = f'{stem}-800.webp'
+    src_1280 = f'{stem}-1280.webp'
+    w, h = webp_size(src_1280)
+    return (
+        f'<div class="pv-media-card">'
+        f'<a href="{src_1280}" aria-label="Open full screenshot">'
+        f'<img src="{src_800}" srcset="{src_800} 800w, {src_1280} 1280w" '
+        f'sizes="(max-width:820px) calc(100vw - 36px), 520px" '
+        f'width="{w}" height="{h}" loading="lazy" decoding="async" alt="{escape(alt, quote=True)}"></a>'
+        f'<div class="pv-media-card-body"><h3>{escape(heading)}</h3><p>{escape(desc)}</p></div>'
+        f'</div>'
+    )
 
 
 def webp_size(rel_path):
@@ -146,7 +169,7 @@ def build_starters(d):
             f'You pick three starters when creating a profile: one Grass, one Fire and one Water from {len(all_starters)} total choices (9 per type). All three evolve automatically during matches.',
         ),
         (
-            'Which starters have Mega Evolutions in client v3.6?',
+            f'Which starters have Mega Evolutions in client v{ver}?',
             f'{len(mega_starters)} of the {len(all_starters)} starters have Mega Evolutions in v{ver}: Bulbasaur, Chikorita, Treecko, Chespin, Charmander, Torchic, Tepig, Fennekin, Squirtle, Totodile, Mudkip and Froakie.',
         ),
         (
@@ -156,12 +179,20 @@ def build_starters(d):
     ]
 
     body = f'''<article class="pv-guide-article" id="guide">
-<header class="pv-guide-head">
+<header class="article-head pv-guide-head">
   <span class="tag">PokéVersus · Starters · v{ver}</span>
   <h1>Best Starters in PokéVersus (All {len(all_starters)} Picks)</h1>
   <p class="pv-byline">Megabonk.org · Updated {UPDATED_EN} · Patch v{ver}</p>
   <p class="pv-lead">Pick one Grass, one Fire and one Water starter when your account starts. The strongest balanced opening trio in v{ver} is <strong>Treecko</strong> (long-range Sniper + Mega Sceptile), <strong>Fuecoco</strong> (6,300 HP Tank) or <strong>Scorbunny</strong> (196-speed Assassin), and <strong>Mudkip</strong> (6,150 HP Tank + Mega Swampert).</p>
 </header>
+
+{action_strip([
+    ('/pokeversus/team-builder/?preset=starter-trio', 'Load Starter Trio in Team Builder →'),
+    ('/pokeversus/tier-list/', 'v5.3 Tier List'),
+    ('/pokeversus/held-items/', 'Best Held Items'),
+    ('/pokeversus/builds/mewtwo/', 'Mewtwo Build'),
+    ('/pokeversus/builds/rayquaza/', 'Rayquaza & Raid'),
+])}
 
 <section class="pv-answer-box" id="best-trio">
   <ol>
@@ -308,19 +339,26 @@ def build_tier_list(d):
             f'{escape(m["final_name"])} <small>{escape(m["role"])}</small></a>'
         )
 
+    build_links = {
+        'mewtwo': '/pokeversus/builds/mewtwo/',
+        'rayquaza': '/pokeversus/builds/rayquaza/',
+        'darkrai': '/pokeversus/builds/darkrai/',
+    }
     # Full 30-entry ranked breakdown table (Top 6 per role across all 5 roles)
     ranked_rows = []
     for tier_lbl, tier_cls, grp in [('S', 'pv-pill-s', s_picks), ('A', 'pv-pill-a', a_picks), ('B', 'pv-pill-b', b_picks)]:
         for m in grp:
             mega_txt = ', '.join(m['megas']) if m['megas'] else 'None'
             unlock_lbl = f'{m["unlock_points"]:,} pts' if m.get('unlock_points') else 'Gacha / Capture'
+            mon_href = build_links.get(m['slug'], f'/pokeversus/pokemon/?pokemon={escape(m["slug"])}')
+            build_badge = ' · <a href="' + build_links[m['slug']] + '">Build guide</a>' if m['slug'] in build_links else ''
             ranked_rows.append(
                 f'<tr id="rank-{escape(m["slug"])}" data-row data-slug="{escape(m["slug"])}" '
                 f'data-tier="{tier_lbl.lower()}" data-role="{escape(m["role"].lower())}" '
                 f'data-rarity="{escape(m["rarity"].lower())}" data-name="{escape(m["final_name"])}" '
                 f'data-bst="{m["bst"]}" data-hp="{m["hp"]}" data-speed="{m["speed"]}" data-range="{m["range"]}">'
                 f'<td><span class="pv-pill {tier_cls}">{tier_lbl}</span></td>'
-                f'<td><strong><a href="/pokeversus/pokemon/?pokemon={escape(m["slug"])}">{escape(m["final_name"])}</a></strong><br><small>Line: {escape(m["name"])}</small></td>'
+                f'<td><strong><a href="{mon_href}">{escape(m["final_name"])}</a></strong><br><small>Line: {escape(m["name"])}{build_badge}</small></td>'
                 f'<td>{escape(m["role"])}</td>'
                 f'<td>{escape(m["rarity_label"])} ({unlock_lbl})</td>'
                 f'<td>{m["hp"]} / {m["speed"]} / {m["range"]}</td>'
@@ -339,12 +377,12 @@ def build_tier_list(d):
 
     faq_items = [
         (
-            'How is this PokéVersus v3.6 tier list ranked?',
-            f'Rankings use a transparent stat-and-kit model built directly from the v{ver} client roster ({c["families"]} families): role-weighted HP, movement speed, basic attack range, reload cadence, final-stage BST, v3.5 abilities and Mega Evolution access.',
+            f'How is this PokéVersus v{ver} tier list ranked?',
+            f'Rankings use a transparent stat-and-kit model built directly from the v{ver} client roster ({c["families"]} families): role-weighted HP, movement speed, basic attack range, reload cadence, final-stage BST, v3.5 abilities, v4.2 Darkrai rework and Mega Evolution access.',
         ),
         (
-            'Which role is easiest to climb Ranked with in v3.6?',
-            'Tanks (Volcanion, Dragonite, Metagross, Swampert) and long-range Snipers (Darkrai, Blacephalon, Sceptile, Blastoise) give the most consistent 3v3 Ranked impact because they control objectives without getting burst down.',
+            f'Which role is easiest to climb Ranked with in v{ver}?',
+            'Tanks (Volcanion, Dragonite, Metagross, Swampert) and long-range Snipers (Darkrai, Blacephalon, Sceptile, Blastoise) give the most consistent 3v3 and 5v5 Ranked impact because they control objectives without getting burst down.',
         ),
         (
             'Are Legendary Pokémon always better than Epic or Rare picks?',
@@ -352,12 +390,19 @@ def build_tier_list(d):
         ),
     ]
 
+    tier_media = ''.join([
+        media_card('/assets/pokeversus/v53-mewtwo-info', 'S-Tier Fighter: Mewtwo', '4,050 HP piercing Psycho Cut carry with Mega-Mewtwo X and Y. Read the full Mewtwo Build guide.', 'PokéVersus v5.3 Mewtwo Info screen showing S-tier Fighter stats and dual Mega Evolutions'),
+        media_card('/assets/pokeversus/v53-rayquaza-info', 'S-Tier Assassin: Rayquaza', '186 speed and 0.97s reload lead Toxic Fog Solo, Duo and v5.2 Trios. Featured in the 2027-01-02 Mega Raid.', 'PokéVersus v5.3 Rayquaza Info screen displaying S-tier Assassin stats and Mega-Rayquaza'),
+        media_card('/assets/pokeversus/v53-darkrai-attacks', 'S-Tier Sniper: Reworked Darkrai', 'v4.2 added Nightmare Realm (8s 1v1 Super/Mega lockout) and 30% sleep-empowered Dream Eater healing.', 'PokéVersus v5.3 Darkrai Attacks panel showing reworked Dream Eater and Nightmare super'),
+        media_card('/assets/pokeversus/v53-rotom-forms', 'v5.3 Spotlight: 5 Rotom Forms', 'All five appliance forms (Heat, Wash, Frost, Fan, Mow) unlock free for Rotom owners with dedicated exclusive moves.', 'PokéVersus v5.3 Rotom panel displaying the 6-form appliance selector and Sniper stats'),
+    ])
+
     body = f'''<article class="pv-guide-article" id="guide">
-<header class="pv-guide-head">
+<header class="article-head pv-guide-head">
   <span class="tag">PokéVersus · Tier List · v{ver}</span>
   <h1>PokéVersus Tier List &amp; Best Pokémon (v{ver})</h1>
-  <p class="pv-byline">Megabonk.org · Updated {UPDATED_EN} · Patch v{ver} · Stat-Model &amp; Role Rankings (3v3 Ranked, Toxic Fog &amp; Mega Raids)</p>
-  <p class="pv-lead">Ranked across all {c["families"]} families in client v{ver} ({c["roles"]["Tank"]} Tanks, {c["roles"]["Fighter"]} Fighters, {c["roles"]["Assassin"]} Assassins, {c["roles"]["Sniper"]} Snipers and {c["roles"]["Thrower"]} Throwers), factoring in v3.5 abilities and {c["mega_forms_total"]} Mega forms. Click any chip below to jump straight to its stat breakdown.</p>
+  <p class="pv-byline">Megabonk.org · Updated {UPDATED_EN} · Patch v{ver} · Stat-Model &amp; Role Rankings (3v3 Ranked, 5v5, Toxic Fog &amp; Mega Raids)</p>
+  <p class="pv-lead">Ranked across all {c["families"]} families in client v{ver} ({c["roles"]["Tank"]} Tanks, {c["roles"]["Fighter"]} Fighters, {c["roles"]["Assassin"]} Assassins, {c["roles"]["Sniper"]} Snipers and {c["roles"]["Thrower"]} Throwers), factoring in v4.2 reworked Darkrai, v5.2 Ultra Necrozma, v5.3 Rotom forms and {c["mega_forms_total"]} Mega keys. Click any chip below to jump straight to its stat breakdown.</p>
 </header>
 
 <section class="pv-guide-section" id="tier-overview">
@@ -367,6 +412,13 @@ def build_tier_list(d):
     <div class="tier-row"><div class="tier-label tier-a">A</div><div class="tier-chips">{"".join(chip(m) for m in a_picks)}</div></div>
     <div class="tier-row"><div class="tier-label tier-b">B</div><div class="tier-chips">{"".join(chip(m) for m in b_picks)}</div></div>
   </div>
+  {action_strip([
+      ('/pokeversus/team-builder/?preset=mewtwo-ranked', 'Build a Ranked Team →'),
+      ('/pokeversus/builds/mewtwo/', 'Mewtwo Build Guide'),
+      ('/pokeversus/builds/rayquaza/', 'Rayquaza & Mega Raid'),
+      ('/pokeversus/builds/darkrai/', 'Darkrai Rework Build'),
+      ('/pokeversus/held-items/', 'All 16 Held Items'),
+  ])}
 </section>
 
 <nav class="pv-toc" aria-label="On this page">
@@ -393,7 +445,11 @@ def build_tier_list(d):
   </div>
 </section>
 
-{fig('/assets/pokeversus/v36-attacks', 'PokéVersus v3.6 Treecko Attacks tab displaying Energy Ball, Razor Leaf, Exclusive Leaf Blade, Giga Drain and Mega evolution progression')}
+<section class="pv-guide-section" id="top-builds">
+  <h2>S-tier spotlight &amp; single-entity build guides</h2>
+  <div class="pv-media-grid">{tier_media}</div>
+  <p>Jump straight into our deep single-entity guides for <a href="/pokeversus/builds/mewtwo/">Mewtwo</a>, <a href="/pokeversus/builds/rayquaza/">Rayquaza &amp; Mega-Rayquaza Raid</a> and <a href="/pokeversus/builds/darkrai/">reworked Darkrai</a>, or test 3-slot synergies in the <a href="/pokeversus/team-builder/">Team Builder</a>.</p>
+</section>
 
 <section class="pv-guide-section" id="ranked-table" data-pv-tool data-deep-param="pokemon" data-count-unit="ranked Pokémon">
   <h2>Top 30 role breakdown (v{ver})</h2>
@@ -469,12 +525,12 @@ def build_tier_list(d):
 </section>
 
 <section class="pv-guide-section" id="v36-meta">
-  <h2>What changed in v2.87 to v3.6</h2>
+  <h2>What changed from v3.6 to v{ver}</h2>
   <ul>
-    <li><strong>v3.5 Abilities (23 Dec 2026):</strong> {c["abilities"]} passive abilities now differentiate families with similar base stats, rewarding picks whose ability synergizes with their role.</li>
-    <li><strong>v2.98 Held Items expansion (22 Dec 2026):</strong> 8 new held items (Shell Bell, Muscle Band, Wide Lens, Heavy-Duty Boots, Iron Ball, Power Herb, Air Balloon, Weakness Policy) gave fragile Assassins and Snipers defensive survival options via Air Balloon and Focus Sash.</li>
-    <li><strong>v2.87 Mega wave (19 Dec 2026):</strong> 36 new Megas and 100+ moves pushed total Mega forms to {c["mega_forms_total"]} ({c["mega_forms_core"]} core Mega evolutions), lifting classic Epic and Starter lines like Metagross, Dragonite, Sceptile and Swampert.</li>
-    <li><strong>v2.96 Less homing (22 Dec 2026):</strong> Reduced projectile homing increased the value of movement speed and wide-cone or piercing shots over slow single-target projectiles.</li>
+    <li><strong>v5.3 Rotom 5 Appliance Forms (1 Jan 2027):</strong> Heat, Wash, Frost, Fan and Mow Rotom unlock free for Rotom owners with dedicated exclusive attacks and supers while sharing the same Sniper speed/HP profile.</li>
+    <li><strong>v5.2 5v5, Toxic Fog Trios &amp; Ultra Necrozma (1 Jan 2027):</strong> Ultra Necrozma joined as Necrozma's Mega with wall-ignoring Photon Geyser; Oricorio gained all 4 styles; Voltorb Ball, Territory and Knockout added 5v5 on 9 larger maps.</li>
+    <li><strong>v5.0 Focus Sash Rework (30 Dec 2026):</strong> Focus Sash now triggers once per life (40s CD) with +25%–45% speed for 2s, but cuts damage by 12% and HP by 8%—shifting carry Assassins and Snipers toward Air Balloon or Life Orb.</li>
+    <li><strong>v4.2 Darkrai Rework (28 Dec 2026):</strong> Reworked Dream Eater (30% heal vs sleeping foes) and Nightmare (8s 1v1 realm locking out enemy Supers &amp; Megas) cemented <a href="/pokeversus/builds/darkrai/">Darkrai</a> as the top Ranked Sniper.</li>
   </ul>
 </section>
 
@@ -502,6 +558,11 @@ def build_pokemon_db(d):
     def _clean_sp(name):
         return name.replace('♀', ' (F)').replace('♂', ' (M)')
 
+    build_links = {
+        'mewtwo': '/pokeversus/builds/mewtwo/',
+        'rayquaza': '/pokeversus/builds/rayquaza/',
+        'darkrai': '/pokeversus/builds/darkrai/',
+    }
     trs = []
     for m in fams:
         types_csv = ','.join(m['types'])
@@ -513,6 +574,7 @@ def build_pokemon_db(d):
         evo_str = ' → '.join(_clean_sp(x) for x in m['line_names']) if len(m['line_names']) > 1 else clean_name
         pts_sort = m['unlock_points'] if m.get('unlock_points') is not None else 9999
         pts_disp = f'{m["unlock_points"]:,} pts' if m.get('unlock_points') is not None else 'Gacha/Capture'
+        name_cell = f'<strong><a href="{build_links[m["slug"]]}">{escape(clean_name)}</a></strong>' if m['slug'] in build_links else f'<strong>{escape(clean_name)}</strong>'
         trs.append(
             f'<tr id="mon-{escape(m["slug"])}" data-row data-slug="{escape(m["slug"])}" '
             f'data-extra="{escape(clean_final.lower())} {escape(evo_str.lower())}" '
@@ -521,7 +583,7 @@ def build_pokemon_db(d):
             f'data-type="{escape(types_csv)}" data-mega="{has_mega}" data-gen="{m["gen"]}" '
             f'data-bst="{m["bst"]}" data-hp="{m["hp"]}" data-speed="{m["speed"]}" '
             f'data-range="{m["range"]}" data-cost="{pts_sort}">'
-            f'<td><strong>{escape(clean_name)}</strong><br><small>{escape(evo_str)}</small></td>'
+            f'<td>{name_cell}<br><small>{escape(evo_str)}</small></td>'
             f'<td>{_type_badges(m["types"])}</td>'
             f'<td>{escape(m["role"])}</td>'
             f'<td>{escape(m["rarity_label"])}<br><small>{pts_disp}</small></td>'
@@ -538,12 +600,12 @@ def build_pokemon_db(d):
     table_megas = sum(len(m['megas']) for m in fams)
     faq_items = [
         (
-            'How many Pokémon are playable in PokéVersus v3.6?',
-            f'Client v{ver} includes {c["families"]} playable families ({mainline_stages} mainline stages and {table_megas} Mega entries listed in the table, plus branched evolutions like Eevee across {c["species_dex"]} total Pokédex entries and {c["mega_forms_total"]} Mega keys including event variants) and {c["abilities"]} abilities.',
+            f'How many Pokémon are playable in PokéVersus v{ver}?',
+            f'Client v{ver} includes {c["families"]} playable families ({mainline_stages} mainline stages and {table_megas} Mega entries listed in the table, plus branched evolutions, v5.3 Rotom 5 appliance forms, v5.2 Oricorio 4 styles and Ultra Necrozma across {c["species_dex"]} total Pokédex entries and {c["forms_total"]} forms) and {c["abilities"]} abilities.',
         ),
         (
             'How many Pokémon Points does each rarity cost to unlock?',
-            'In client v3.6, direct roster unlocks spend Pokémon Points (purple stars): Common costs 1,000, Starter and Rare cost 2,000, and Epic costs 3,000. Legendary families cannot be purchased directly or traded with friends; obtain them from Gachas, Poké Ball chests, Daily Legendary Capture or Challenge Tower.',
+            f'In client v{ver}, direct roster unlocks spend Pokémon Points (purple stars): Common costs 1,000, Starter and Rare cost 2,000, and Epic costs 3,000. Legendary families cannot be purchased directly or traded with friends; obtain them from Gachas, Poké Ball chests, Daily Legendary Capture or Challenge Tower.',
         ),
         (
             'Why are individual pixel sprites not embedded in every table row?',
@@ -551,13 +613,26 @@ def build_pokemon_db(d):
         ),
     ]
 
+    db_media = ''.join([
+        media_card('/assets/pokeversus/v53-rotom-forms', 'v5.3 New: Rotom 5 appliance forms', 'Heat, Wash, Frost, Fan and Mow Rotom switch free from Rotom\'s Info sheet once you unlock the 1,000-point Common family.', 'PokéVersus v5.3 Rotom Info panel displaying all six appliance form buttons and Sniper stats'),
+        media_card('/assets/pokeversus/v53-mewtwo-info', 'Legendary & Mega evolution sheets', 'Check dual Megas like Mega-Mewtwo X/Y and v5.2 Ultra Necrozma before investing Coins into Level 10 upgrades.', 'PokéVersus v5.3 Mewtwo Info screen showing Legendary rarity, 4050 HP and Mega X or Y selector'),
+    ])
+
     body = f'''<article class="pv-guide-article" id="guide">
-<header class="pv-guide-head">
+<header class="article-head pv-guide-head">
   <span class="tag">PokéVersus · Database · v{ver}</span>
   <h1>PokéVersus Pokémon Database: All {c["families"]} Families</h1>
-  <p class="pv-byline">Megabonk.org · Updated {UPDATED_EN} · Data: English client v{ver} ({c["families"]} main lines, {mainline_stages} stages shown / {c["species_dex"]} total DEX entries, {c["abilities"]} abilities)</p>
-  <p class="pv-lead">Search, filter and sort all {c["families"]} playable Pokémon families in PokéVersus v{ver} (English client stats; main evolution line shown per family, with alternate branches such as Eevee's 8 evolutions available in-game). Need quick recommendations first? Check the <a href="/pokeversus/tier-list/">v{ver} Tier List</a> or <a href="/pokeversus/starters/">27 Starters guide</a>.</p>
+  <p class="pv-byline">Megabonk.org · Updated {UPDATED_EN} · Data: English client v{ver} ({c["families"]} main lines, {mainline_stages} stages shown / {c["species_dex"]} total DEX entries, {c["forms_total"]} forms, {c["abilities"]} abilities)</p>
+  <p class="pv-lead">Search, filter and sort all {c["families"]} playable Pokémon families in PokéVersus v{ver} (including v5.3 Rotom's 5 appliance forms, v5.2 Oricorio styles and Ultra Necrozma). Want pre-built squads? Open the <a href="/pokeversus/team-builder/">Team Builder</a> or <a href="/pokeversus/tier-list/">v{ver} Tier List</a>.</p>
 </header>
+
+{action_strip([
+    ('/pokeversus/team-builder/', 'Open 510-Family Team Builder →'),
+    ('/pokeversus/tier-list/', 'v5.3 Tier List'),
+    ('/pokeversus/builds/mewtwo/', 'Mewtwo Build'),
+    ('/pokeversus/builds/rayquaza/', 'Rayquaza & Raid'),
+    ('/pokeversus/builds/darkrai/', 'Darkrai Build'),
+])}
 
 <section class="pv-guide-section" id="roster-table" data-pv-tool data-deep-param="pokemon" data-count-unit="families">
   <h2>Filter all {c["families"]} Pokémon families</h2>
@@ -628,7 +703,12 @@ def build_pokemon_db(d):
   </div>
 </section>
 
-{fig('/assets/pokeversus/v36-roster', 'PokéVersus v3.6 Pokémon roster showing 510 families, role/type/gen/rarity filters and Pokémon Point unlock costs')}
+{fig('/assets/pokeversus/v36-roster', 'PokéVersus Pokémon roster screen showing 510 families, role, type, generation and rarity filters alongside unlock costs')}
+
+<section class="pv-guide-section" id="v53-forms">
+  <h2>v5.3 new forms &amp; character panels</h2>
+  <div class="pv-media-grid">{db_media}</div>
+</section>
 
 <section class="pv-guide-section" id="unlock-economy">
   <h2>Unlock costs and rarity distribution (v{ver})</h2>
@@ -676,7 +756,7 @@ def build_held_items(d):
         'helmet': ('Tank', 'Punishes melee Assassins diving onto your Tank or Snorlax defender.'),
         'sitrus': ('Fighter', 'Emergency burst heal below 50% HP; watch the +10% incoming damage while armed.'),
         'scarf': ('Assassin', '+8%–12% speed and +5% reload fuel Toxic Fog crate runs and aggressive flanks.'),
-        'sash': ('Assassin', 'Prevents one-shot knockouts once per match; top defensive safety net in Knockout.'),
+        'sash': ('Assassin', 'Reworked in v5.0: survives one lethal hit per life at 1 HP with +25%–45% speed for 2s (40s CD), at the cost of −12% damage and −8% HP.'),
         'orb': ('Sniper', 'Highest unconditional damage boost (+10% to +18%) for Raid DPS and Snipers.'),
         'bell': ('Fighter', 'Lifesteal rewards high-output Fighters and close-range sustained skirmishes.'),
         'band': ('Fighter', 'Strong close-range DPS spike within 210 range; ideal on melee Fighters and Tanks.'),
@@ -733,8 +813,8 @@ def build_held_items(d):
 
     faq_items = [
         (
-            'Which held items are free in PokéVersus v3.6?',
-            'Three held items start unlocked for free in v3.6: Assault Vest, Leftovers and Expert Belt. The other 13 items (7 Common at 700 Rainbow Coins and 6 Rare at 1,000 Rainbow Coins) unlock via the Shop or weekly Challenge Tower rewards.',
+            f'Which held items are free in PokéVersus v{ver}?',
+            f'Three held items start unlocked for free in v{ver}: Assault Vest, Leftovers and Expert Belt. The other 13 items (7 Common at 700 Rainbow Coins and 6 Rare at 1,000 Rainbow Coins) unlock via the Shop or weekly Challenge Tower rewards.',
         ),
         (
             'How much does it cost to max a held item to Level 5?',
@@ -746,12 +826,17 @@ def build_held_items(d):
         ),
     ]
 
+    hi_media = ''.join([
+        media_card('/assets/pokeversus/v53-mewtwo-attacks', 'Pair Life Orb with piercing carries', 'Mewtwo and Sceptile gain up to +18% raw output at Lv 5 Life Orb while staying outside close-range retaliation.', 'PokéVersus v5.3 Mewtwo Attacks screen showing high-output Psycho Cut and Psycho Boost setups for Life Orb'),
+        media_card('/assets/pokeversus/v53-rayquaza-attacks', 'Pair Choice Scarf with fast Assassins', 'Rayquaza\'s 186 speed and 0.97s reload snowball Rare Candy crates in Toxic Fog when boosted by Choice Scarf.', 'PokéVersus v5.3 Rayquaza Attacks screen showing twin Peck and Exclusive Air Slash options for Choice Scarf'),
+    ])
+
     body = f'''<article class="pv-guide-article" id="guide">
-<header class="pv-guide-head">
+<header class="article-head pv-guide-head">
   <span class="tag">PokéVersus · Held Items · v{ver}</span>
   <h1>PokéVersus Held Items Guide: All {len(items)} Items (Lv 1–5)</h1>
-  <p class="pv-byline">Megabonk.org · Updated {UPDATED_EN} · Data: client v{ver} (including 8 new v2.98 items)</p>
-  <p class="pv-lead">Every PokéVersus held item pairs a scaling Lv 1–5 bonus with a fixed drawback. Compare all {len(items)} items (3 Free, 7 Common, 6 Rare), exact Rainbow Coin and Coin totals, and the best pairings for each combat role.</p>
+  <p class="pv-byline">Megabonk.org · Updated {UPDATED_EN} · Data: client v{ver} (includes v5.0 Focus Sash rework)</p>
+  <p class="pv-lead">Every PokéVersus held item pairs a scaling Lv 1–5 bonus with a fixed drawback. Compare all {len(items)} items (3 Free, 7 Common, 6 Rare), exact Rainbow Coin and Coin totals, the v5.0 Focus Sash rework, and the best pairings for each combat role.</p>
 </header>
 
 <section class="pv-guide-section" id="items-table" data-pv-tool data-deep-param="item" data-count-unit="held items">
@@ -798,9 +883,21 @@ def build_held_items(d):
       <tbody>{"".join(trs)}{empty_tr}</tbody>
     </table>
   </div>
+  {action_strip([
+      ('/pokeversus/team-builder/', 'Equip Items in Team Builder →'),
+      ('/pokeversus/builds/mewtwo/', 'Mewtwo Item Build'),
+      ('/pokeversus/builds/rayquaza/', 'Rayquaza Item Build'),
+      ('/pokeversus/builds/darkrai/', 'Darkrai Item Build'),
+      ('/pokeversus/tier-list/', 'v5.3 Tier List'),
+  ])}
 </section>
 
-{fig('/assets/pokeversus/v36-detail', 'PokéVersus v3.6 Pokémon character sheet showing stats, upgrade button and progression tabs')}
+{fig('/assets/pokeversus/v36-detail', 'PokéVersus character sheet displaying stat bars, level upgrade track and progression tabs')}
+
+<section class="pv-guide-section" id="item-pairings-visual">
+  <h2>Real v{ver} item pairings in action</h2>
+  <div class="pv-media-grid">{hi_media}</div>
+</section>
 
 <section class="pv-guide-section" id="upgrade-costs">
   <h2>Held item upgrade costs (Lv 1 to Lv 5)</h2>
@@ -875,13 +972,18 @@ def build_modes(d):
         f'<tr><td><strong>{escape(rk["legend_name"])}</strong></td><td>Top {rk["legend_top"]} Champions</td><td>Leaderboard cutoff</td><td>+14 LP</td><td>−18 LP</td></tr>'
     )
 
-    # Full 34-boss raid schedule
+    # Full 34-boss raid schedule (linking Mewtwo & Rayquaza directly to deep guides)
+    raid_links = {
+        'mewtwo': '/pokeversus/builds/mewtwo/',
+        'rayquaza': '/pokeversus/builds/rayquaza/#mega-raid',
+    }
     raid_rows = []
     for b in rd['bosses']:
         wk = b['week'] if b['week'] else f'Rotation slot #{b["index"]}'
         ev = b['event'].title() if b['event'] else 'Standard'
+        b_name = f'<a href="{raid_links[b["id"]]}">{escape(b["name"])}</a>' if b['id'] in raid_links else escape(b['name'])
         raid_rows.append(
-            f'<tr><td>{b["index"]}</td><td><strong>{escape(b["name"])}</strong></td><td>{escape(wk)}</td><td>{escape(ev)}</td><td>{escape(b["title"] or b["title_es"])}</td></tr>'
+            f'<tr><td>{b["index"]}</td><td><strong>{b_name}</strong></td><td>{escape(wk)}</td><td>{escape(ev)}</td><td>{escape(b["title"] or b["title_es"])}</td></tr>'
         )
 
     # 10-level Raid HP progression (base 70,000, +19.5% per level above 1)
@@ -895,16 +997,16 @@ def build_modes(d):
 
     faq_items = [
         (
-            'How do you unlock Ranked mode in PokéVersus v3.6?',
+            f'How do you unlock Ranked mode in PokéVersus v{ver}?',
             f'Ranked unlocks at {rk["unlock_trophies"]} total trophies with a signed-in account. Bans apply across every rank, a 3-win streak adds +{rk["streak_bonus_lp"]} bonus LP, and promoting grants a {rk["demotion_shield_losses"]}-loss demotion shield.',
         ),
         (
             'Why is Catch the Balls or Hoops missing from the mode list?',
-            'Client v3.6 places four modes (Catch the Balls, Hoops, Snowball Fight and Save Christmas) in its OFF_MODES rotation list while keeping core 3v3 modes, Toxic Fog, Knockout, Sleigh Rush, Ranked and Weekend Mega Raids active.',
+            f'Client v{ver} places four modes (Catch the Balls, Hoops, Snowball Fight and Save Christmas) in its OFF_MODES rotation list while keeping 19 active modes including 5v5 Voltorb Ball/Territory/Knockout, Toxic Fog Trios, Sleigh Rush, Ranked and Weekend Mega Raids.',
         ),
         (
             'When do Weekend Mega Raids open and who is next?',
-            'Mega / Gigantamax Raids open on weekends (Madrid timezone). In the v3.6 calendar, Mega-Mewtwo Y is scheduled for 2026-12-26 and Mega-Rayquaza for 2027-01-02, followed by Mega-Abomasnow on 2027-01-09.',
+            f'Mega / Gigantamax Raids open on weekends (Madrid timezone). In the v{ver} calendar, Mega-Rayquaza is scheduled for 2027-01-02 (see our full Mega-Rayquaza Raid Boss guide), followed by Mega-Abomasnow on 2027-01-09.',
         ),
         (
             'What are the rules for trading Pokémon with friends?',
@@ -912,13 +1014,26 @@ def build_modes(d):
         ),
     ]
 
+    modes_media = ''.join([
+        media_card('/assets/pokeversus/v53-modes', 'v5.2–v5.3 Live Modes & Toxic Fog Trios', 'Toxic Fog now offers Solo, Duo and 4×3 Trios alongside 5v5 Voltorb Ball, 5v5 Territory, 5v5 Knockout and Weekend Gigantamax Raids.', 'PokéVersus v5.3 Game Modes screen featuring Ranked, Gigantamax Raid, Sleigh Rush, Toxic Fog Solo Duo Trios and Wake Up Snorlax'),
+        media_card('/assets/pokeversus/v53-lobby', 'Ranked Season 0, Shop & Find a Team', 'Queue Ranked while browsing menus (v5.0), use Find a Team across any mode (v4.2) and open daily Claw Machine pulls via Gachas.', 'PokéVersus v5.3 lobby showing Ranked Season 0, Season Pass, Pokémon, Gachas and Shop buttons'),
+    ])
+
     body = f'''<article class="pv-guide-article" id="guide">
-<header class="pv-guide-head">
+<header class="article-head pv-guide-head">
   <span class="tag">PokéVersus · Modes &amp; Ranked · v{ver}</span>
-  <h1>PokéVersus Modes, Ranked, Trading &amp; Mega Raids (v{ver})</h1>
+  <h1>PokéVersus Modes, 5v5, Ranked &amp; Mega Raids (v{ver})</h1>
   <p class="pv-byline">Megabonk.org · Updated {UPDATED_EN} · Data: client v{ver}</p>
-  <p class="pv-lead">Complete v{ver} rules for all {d["counts"]["modes_total"]} modes ({d["counts"]["modes_active"]} active, {d["counts"]["modes_rotated_out"]} rotated out), the {rk["unlock_trophies"]}-trophy Ranked ladder, {rd["bosses"].__len__()} weekend Mega Raid bosses, Daily Capture Poké Ball rates, Friend Trading and Gacha pity counters.</p>
+  <p class="pv-lead">Complete v{ver} rules for all {d["counts"]["modes_total"]} modes ({d["counts"]["modes_active"]} active including v5.2 5v5 and Toxic Fog Trios, {d["counts"]["modes_rotated_out"]} rotated out), the {rk["unlock_trophies"]}-trophy Ranked ladder, {len(rd["bosses"])} weekend Mega Raid bosses (Mega-Rayquaza on 2027-01-02), v5.0 Claw Machine, Daily Capture Poké Ball rates and Friend Trading.</p>
 </header>
+
+{action_strip([
+    ('/pokeversus/builds/rayquaza/#mega-raid', 'Mega-Rayquaza Raid Guide (Jan 2) →'),
+    ('/pokeversus/team-builder/?preset=mega-rayquaza-raid', 'Build a Raid Counter Squad'),
+    ('/pokeversus/tier-list/', 'v5.3 Tier List'),
+    ('/pokeversus/builds/mewtwo/', 'Mewtwo Ranked Build'),
+    ('/pokeversus/builds/darkrai/', 'Darkrai Rework Build'),
+])}
 
 <nav class="pv-toc" aria-label="On this page">
   <a href="#mode-status">All {len(modes)} modes</a>
@@ -939,7 +1054,11 @@ def build_modes(d):
   </div>
 </section>
 
-{fig('/assets/pokeversus/v36-modes', 'PokéVersus v3.6 Game Modes screen featuring Ranked, Random, Event Ninjas, Gigantamax Raid, Sleigh Rush, Voltorb Ball, Territory and Knockout')}
+<section class="pv-guide-section" id="modes-visual">
+  <h2>v{ver} Mode selector, 5v5 &amp; lobby overview</h2>
+  <div class="pv-media-grid">{modes_media}</div>
+</section>
+{fig('/assets/pokeversus/v36-modes', 'PokéVersus expanded mode cards including Voltorb Ball, Territory, Knockout and Weekend Raid slots')}
 
 <section class="pv-guide-section" id="ranked">
   <h2>Ranked mode rules, tiers and LP math</h2>
@@ -982,6 +1101,8 @@ def build_modes(d):
   <ul>
     <li><strong>Friend Trading:</strong> server-transactional swaps between friends; matching <strong>non-Legendary</strong> rarity only (Legendaries are blocked from trading), target must not own the species yet, received Pokémon keeps the level of the one you give, max <strong>{trd["max_per_day"]} trades/day</strong>, offers expire after <strong>{trd["offer_ttl_hours"]} hours</strong>.</li>
     <li><strong>Regional &amp; Chest Gacha pity:</strong> <strong>{gac["region_epic_pity"]} pulls</strong> without an Epic or Legendary guarantees an Epic; <strong>{gac["chest_new_pokemon_pity"]} Poké Ball chests</strong> in a row without a new Pokémon guarantees a new unlock.</li>
+    <li><strong>v5.0 Claw Machine ({gac["claw_window"]}):</strong> <strong>{gac["claw_balls"]} closed balls</strong> with zero repeats (every ball taken is permanently removed from the pool). Costs <strong>{gac["claw_cost_credits"]} Credits</strong> per pull (earned from matches) plus <strong>{gac["claw_free_daily"]} free daily pull</strong>; top prize Plush Stufful/Bewear is guaranteed by the final ball.</li>
+    <li><strong>v5.2 Clan War (starts Jan 8, 2027):</strong> head-to-head duel against a rival clan where each clan's top 15 members score, with +25% bonus in clan parties and +50% in the mode of the day.</li>
     <li><strong>Skin &amp; seasonal Gachas:</strong> direct Shiny skin unlock costs {gac["shiny_direct_cost_rainbow"]} Rainbow Coins; Lucky Shiny pull costs {gac["lucky_shiny_cost"]} Rainbow ({gac["lucky_shiny_chance_pct"]}% base, {gac["lucky_shiny_pity"]}-pull pity); Lucky Region pull costs {gac["lucky_region_cost"]} Rainbow ({gac["lucky_region_chance_pct"]}% base, {gac["lucky_region_pity"]}-pull pity). Christmas Gift ({gac["xmas_event_window"]}) costs {gac["xmas_cost_1"]} Rainbow per pull ({gac["xmas_cost_10"]} for ×10) with {gac["xmas_skin_chance_pct"]}% event skin rate ({gac["xmas_skin_pity"]}-pull pity).</li>
   </ul>
 </section>
@@ -1021,12 +1142,20 @@ def build_mobile_platforms(d):
     ]
 
     body = f'''<article class="pv-guide-article" id="guide">
-<header class="pv-guide-head">
+<header class="article-head pv-guide-head">
   <span class="tag">PokéVersus · Platforms &amp; Safety · v{ver}</span>
   <h1>PokéVersus on Mobile (Android, iOS), PC &amp; PS4 Guide</h1>
   <p class="pv-byline">Megabonk.org · Updated {UPDATED_EN} · Client v{ver}</p>
-  <p class="pv-lead">PokéVersus runs free in modern PC and mobile web browsers with zero downloads. There is <strong>no official Android APK, App Store app, Steam client or PS4 console port</strong> — use Add to Home Screen on Android or iPhone for full-screen landscape play.</p>
+  <p class="pv-lead">PokéVersus runs free in modern PC and mobile web browsers with zero downloads (v5.2 automatically optimizes heavy skin effects on lower-end phones). There is <strong>no official Android APK, App Store app, Steam client or PS4 console port</strong> — use Add to Home Screen on Android or iPhone for full-screen landscape play.</p>
 </header>
+
+{action_strip([
+    ('/pokeversus/#play', 'Play PokéVersus in Browser →'),
+    ('/pokeversus/starters/', 'Best 27 Starters'),
+    ('/pokeversus/team-builder/', 'Team Builder Tool'),
+    ('/pokeversus/tier-list/', 'v5.3 Tier List'),
+    ('/pokeversus/es/', 'Guía en Español'),
+])}
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="PokéVersus platform availability matrix">
   <table>
@@ -1085,6 +1214,8 @@ def build_mobile_platforms(d):
   </div>
 </section>
 
+{fig('/assets/pokeversus/v53-lobby', 'PokéVersus v5.3 desktop browser lobby running smoothly with winter theme, Ranked, Shop and Play button')}
+
 {faq_block(faq_items)}
 </article>'''
     return (
@@ -1113,7 +1244,7 @@ def build_es_page(d):
         ),
         (
             '¿Cuáles son los mejores Pokémon iniciales para empezar?',
-            'Puedes elegir 3 iniciales (uno de Planta, uno de Fuego y uno de Agua) entre 27 opciones. Un trío equilibrado en v3.6 es Treecko (Tirador con Mega-Sceptile), Fuecoco (Tanque de 6.300 PS) o Scorbunny (Asesino veloz), y Mudkip (Tanque con Mega-Swampert).',
+            f'Puedes elegir 3 iniciales (uno de Planta, uno de Fuego y uno de Agua) entre 27 opciones. Un trío equilibrado en v{ver} es Treecko (Tirador con Mega-Sceptile), Fuecoco (Tanque de 6.300 PS) o Scorbunny (Asesino veloz), y Mudkip (Tanque con Mega-Swampert).',
         ),
         (
             '¿Cómo jugar a PokéVersus en el celular (Android o iPhone)?',
@@ -1125,13 +1256,26 @@ def build_es_page(d):
         ),
     ]
 
+    es_media = ''.join([
+        media_card('/assets/pokeversus/v53-modes', 'Nuevos modos v5.2: 5v5 y Niebla Tóxica Tríos', 'Juega Voltorb Ball, Territorio y Eliminación en 5 contra 5 (9 mapas nuevos) o Niebla Tóxica en Tríos con reaparición a los 15 s.', 'Pantalla de modos de juego de PokéVersus v5.3 con Clasificatoria, Incursión Gigamax y Niebla Tóxica Solo Dúo Tríos'),
+        media_card('/assets/pokeversus/v53-rotom-forms', 'Novedad v5.3: las 5 formas de Rotom', 'Rotom Calor, Lavado, Frío, Ventilador y Corte se desbloquean gratis en su ficha si ya tienes a Rotom.', 'Ficha de Rotom en PokéVersus v5.3 mostrando el selector de 6 formas y sus estadísticas de Tirador'),
+    ])
+
     body = f'''<article class="pv-guide-article" id="guide">
-<header class="pv-guide-head">
+<header class="article-head pv-guide-head">
   <span class="tag">PokéVersus · Guía en Español · v{ver}</span>
-  <h1>PokéVersus en Español: Jugar Online y Guía v{ver}</h1>
+  <h1>PokéVersus Online Gratis (v{ver}): Jugar, Tier List y 5v5</h1>
   <p class="pv-byline">Megabonk.org · Actualizado el {UPDATED_ES} · Cliente original v{ver} · <a href="/pokeversus/">English version</a></p>
-  <p class="pv-lead">Juega gratis a <strong>PokéVersus</strong>, el brawler 3 contra 3 de Pokémon en navegador por Fl3xix con {c["families"]} familias jugables, {c["abilities"]} habilidades, {c["held_items"]} objetos equipados, Clasificatoria y Niebla Tóxica para 10 jugadores.</p>
+  <p class="pv-lead">Juega gratis a <strong>PokéVersus v{ver}</strong> en PC o celular sin descargar APK: {c["families"]} familias jugables, nuevos combates <strong>5v5</strong>, <strong>Niebla Tóxica Tríos</strong>, las 5 formas de Rotom, Máquina de Garra y Clasificatoria.</p>
 </header>
+
+{action_strip([
+    ('#play', 'Jugar ahora en ventana →'),
+    ('/pokeversus/tier-list/', 'Tier List v5.3 (Mejores Pokémon)'),
+    ('/pokeversus/team-builder/', 'Creador de Equipos 3v3 / 5v5'),
+    ('/pokeversus/builds/mewtwo/', 'Build de Mewtwo'),
+    ('/pokeversus/builds/rayquaza/', 'Build de Rayquaza y Raid'),
+])}
 
 <section class="game-panel" id="game-panel" aria-label="Ventana de juego de PokéVersus" data-mode="normal">
   <div class="game-screen" id="play">
@@ -1178,7 +1322,12 @@ def build_es_page(d):
   </ol>
 </section>
 
-{fig('/assets/pokeversus/v36-login-es', 'Pantalla de acceso en español de PokéVersus v3.6 con opciones de Google, correo e invitado')}
+{fig('/assets/pokeversus/v36-login-es', 'Pantalla de acceso en español de PokéVersus con opciones de Google, correo e invitado')}
+
+<section class="pv-guide-section" id="novedades-v53-es">
+  <h2>Novedades de PokéVersus v{ver} en español</h2>
+  <div class="pv-media-grid">{es_media}</div>
+</section>
 
 <section class="pv-guide-section" id="modos-es">
   <h2>Modos activos, Clasificatoria e Incursiones en v{ver}</h2>
@@ -1225,8 +1374,8 @@ def build_es_page(d):
 {faq_block(faq_items, heading='Preguntas frecuentes')}
 </article>'''
     return (
-        f'PokéVersus en Español: Jugar Online y Guía (v{ver})',
-        f'Juega gratis a PokéVersus v{ver} en español en navegador o celular: mejores iniciales, modos, Clasificatoria, objetos, sin APK y FAQ.',
+        f'PokéVersus Online Gratis (v{ver}): Jugar, Tier List y 5v5',
+        f'Juega gratis a PokéVersus v{ver} en español desde navegador o celular sin APK: mejores Pokémon, 5v5, Niebla Tóxica Tríos, 5 formas de Rotom, Clasificatoria y FAQ.',
         body,
         faq_items,
     )
