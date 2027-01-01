@@ -44,7 +44,7 @@ def faq_block(items):
     return f'<section id="faq"><h2>Quick answers</h2><div class="vh-faq">{rows}</div></section>'
 
 
-def entity_shell(route, fmt, eyebrow, title, desc, h1, answer, lead_block, parts, faq_items, og_img, with_tools=False):
+def entity_shell(route, fmt, eyebrow, title, desc, h1, answer, lead_block, parts, faq_items, og_img, with_tools=False, updated_label='30 December 2026'):
     nav = navigation(route)
     toc_links = ''.join(f'<a href="#{i}">{escape(h)}</a>' for i, h, _ in parts)
     if faq_items:
@@ -80,7 +80,7 @@ def entity_shell(route, fmt, eyebrow, title, desc, h1, answer, lead_block, parts
         f'<p class="eyebrow">{escape(eyebrow)}</p>'
         f'<h1>{escape(h1)}</h1>'
         f'<div class="answer">{answer}</div>'
-        f'<p class="byline">Megabonk.org · Updated 30 December 2026 · Patch 1.17.127</p>'
+        f'<p class="byline">Megabonk.org · Updated {escape(updated_label)} · Patch 1.17.127</p>'
         f'</header>'
         f'{lead_block}'
         f'<div class="article-layout">'
