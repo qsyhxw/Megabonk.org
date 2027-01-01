@@ -384,7 +384,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         ),
         (
             "What is the rarest badge in MECHA on Roblox?",
-            f'No One Left Behind (carry a downed survivor onto a helicopter and escape together) is the rarest badge by total unlocks with {m["rarest_badge"]["awarded_total"]:,} earned overall (1.7% daily win rate). Welcome to MECHA is an automatic join badge, not a rare unlock.',
+            f'No One Left Behind (carry a downed survivor onto a helicopter and escape together) is the rarest badge by total unlocks with {m["rarest_badge"]["awarded_total"]:,} earned overall ({m["rarest_badge"]["win_rate_pct"]:.1f}% daily win rate). Welcome to MECHA is an automatic join badge, not a rare unlock.',
         ),
         (
             "How much is the MECHA VIP GamePass and what does it give?",
@@ -728,7 +728,7 @@ def render_mechs_maps(data: dict, m: dict) -> tuple:
     faqs = [
         (
             "Which MECHA is quieter on Roblox?",
-            "The official Roblox description confirms that most mechs shake the ground with every step while one of them is much quieter, though it does not name that chassis in writing. Prowler is the slim blade-armed melee mech confirmed in the Dec 23 patch notes—test all three audio profiles for free in Sandbox mode.",
+            "Earlier official Roblox description notes confirmed that most mechs shake the ground with every step while one of them is much quieter (the January 1, 2027 store description was shortened to a brief overview), though Unbound Archives has not named that chassis in writing. Prowler is the slim blade-armed melee mech confirmed in the Dec 23 patch notes—test all three audio profiles for free in Sandbox mode.",
         ),
         (
             "Which MECHA is best for destroying rescue helicopters?",
