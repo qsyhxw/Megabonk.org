@@ -594,18 +594,29 @@ def biomes():
         '</div>'
     )
     actions = [
-        ('/pokerogue/classic-guide/', 'Classic 1–200 Schedule', 'When Map picks happen every 10 waves'),
-        ('/pokerogue/kyogre-build/', 'Kyogre Carry Build', 'Sea & Seabed route targets for Water carries'),
-        ('/pokerogue/rayquaza-rival/', 'Wave 195 Mega Rayquaza', 'Farm Fairy Cave & Ice Cave before Wave 191'),
-        ('/pokerogue/eternatus/', 'Wave 200 Eternatus', 'Classic forces transition to End on Wave 191'),
-        ('/pokerogue/mystery-encounters/?wave=80', 'Wave 80+ Encounters', 'Check Mystery Events along your route'),
+        ('/pokerogue/biomes/badlands/', 'Badlands Biome Guide', 'Groudon, Landorus & Wasteland loop'),
+        ('/pokerogue/biomes/meadow/', 'Meadow & Jungle vs Meadow', 'Shaymin, Blissey & 100% Fairy Cave'),
+        ('/pokerogue/biomes/wasteland/', 'Wasteland Dragon Guide', 'Dialga, Regidrago & pseudo-legendaries'),
+        ('/pokerogue/biomes/abyss/', 'Abyss Permanent Night', 'Palkia, Yveltal & 50% Space/Wasteland'),
+        ('/pokerogue/biomes/slum/', 'Slum Biome Guide', 'Guzzlord, Weavile, Piers & Swamp pivot'),
     ]
+    biome_deep_links = {
+        'badlands': '/pokerogue/biomes/badlands/',
+        'meadow': '/pokerogue/biomes/meadow/',
+        'wasteland': '/pokerogue/biomes/wasteland/',
+        'abyss': '/pokerogue/biomes/abyss/',
+        'slum': '/pokerogue/biomes/slum/',
+    }
     rows = []
     rattrs = []
     for b in blist:
         ex_str = ', '.join(b['exits']) if b['exits'] else 'End of Classic (Waves 191–200 forced)'
         boss_str = ', '.join(b.get('notable_bosses', [])) or '—'
-        rows.append((f'<strong>{escape(b["biome"])}</strong>', escape(ex_str), escape(boss_str)))
+        if b['slug'] in biome_deep_links:
+            b_cell = f'<a href="{biome_deep_links[b["slug"]]}"><strong>{escape(b["biome"])}</strong> (full guide →)</a>'
+        else:
+            b_cell = f'<strong>{escape(b["biome"])}</strong>'
+        rows.append((b_cell, escape(ex_str), escape(boss_str)))
         rattrs.append({'data-slug': b['slug']})
     frames = media_grid([
         ('frames/endless-sea-wave-103.webp', 'Sea biome Wave 103 in PokeRogue showing biome indicator in upper right corner', ''),
@@ -632,6 +643,7 @@ def biomes():
          '<ul><li><strong>Map rarity:</strong> Great-tier shop reward in Classic (not available in Endless). Once picked, it stays active for the entire run.</li><li><strong>Optional exits:</strong> A 33.3% or 50% exit may not appear on the Map menu even when you hold the Map—plan a backup route back into the loop.</li><li><strong>Wave 191–200:</strong> Classic always forces the transition into <strong>End</strong> at Wave 191 regardless of your current biome, leading to <a href="/pokerogue/rayquaza-rival/">Wave 195 Rival</a> and <a href="/pokerogue/eternatus/">Wave 200 Eternatus</a>.</li><li>For full time-of-day wild spawn tables per biome, see the ' + link('https://wiki.pokerogue.net/biomes:biomes', 'PokéRogue Biomes wiki') + '.</li></ul>'),
     ]
     faqs = [
+        ('How do you get and use the Map item in PokeRogue?', 'The Map is a Great-tier shop reward in Classic and Challenge modes (never Endless). Once picked, it stays active for the whole run and lets you choose among rolled biome exits every 10 waves.'),
         ('How do you reach Space in PokeRogue?', 'Space has three optional entrances: Abyss (50%), Fairy Cave (50%) and Mountain (33.3%). With the Map, the shortest 6-transition path is Town → Plains → Lake → Swamp → Graveyard → Abyss → Space (first 5 exits are 100%, final Abyss → Space roll is 50%, with Cave 100% and Wasteland 50% as Abyss’s other exits).'),
         ('Can you get the Map item in Endless Mode?', 'No. The Map item is exclusive to Classic and Challenge runs; Endless switches biomes automatically every 1–4 waves.'),
         ('How do you reach Fairy Cave for Wave 200 counters?', 'Follow Town → Plains → Grass → Tall Grass → Forest → Meadow → Fairy Cave—every step in that chain is a 100% guaranteed Map exit.'),
@@ -641,9 +653,9 @@ def biomes():
         'PokeRogue Biome Map: All 35 Connections & Transition Odds',
         'Complete PokeRogue biome map for v1.12.2.8: all 35 biome exits, exact transition percentages, Map item rules and best loops for hunting types.',
         'PokeRogue Biome Map: all 35 connections',
-        '<strong>Pick the Map item early to choose your next biome every 10 waves in Classic.</strong> Use the route finder below to compute the shortest v1.12.3.1 Map path between any two biomes or filter all 35 exact exit tables.',
+        '<strong>Pick the Map item early to choose your next biome every 10 waves in Classic.</strong> Use the route finder below to compute the shortest v1.12.3.1 Map path between any two biomes, filter all 35 exact exit tables, or open dedicated spawn guides for Badlands, Meadow, Wasteland, Abyss and Slum.',
         parts, 'space_bg.png', 'Space biome arena background in PokeRogue', '',
-        data_format='database', above_fold=tool_html, actions=actions, faqs=faqs, extra_head=tools_script_tag(),
+        checked='2 January 2027', data_format='database', above_fold=tool_html, actions=actions, faqs=faqs, extra_head=tools_script_tag(),
     )
 
 
@@ -666,11 +678,11 @@ def mystery_encounters():
         '</div>'
     )
     actions = [
+        ('/pokerogue/delibirdy/', 'Delibirdy Guide (Zero Battle)', 'Waves 10–180: Amulet Coin, Candy Jar, Berry Pouch & Healing Charm'),
         ('/pokerogue/clowning-around/', 'Clowning Around Guide', 'Waves 80–180: Boss Mr. Mime + Blacephalon & 13 abilities'),
         ('/pokerogue/dark-deal/', 'Dark Deal Guide', 'Waves 30–180: Random sacrifice vs 5 Rogue Balls'),
         ('/pokerogue/trash-to-treasure/', 'Trash to Treasure Guide', 'Waves 100–180: 2.5× shop penalty vs G-Max Garbodor'),
         ('/pokerogue/classic-guide/', 'Classic 1–200 Schedule', 'Encounters never replace fixed trainer/boss waves'),
-        ('/pokerogue/biomes/', 'Biome Route Finder', 'Check biome transitions alongside event windows'),
     ]
     rows = []
     rattrs = []
@@ -678,6 +690,7 @@ def mystery_encounters():
         'dark-deal': '/pokerogue/dark-deal/',
         'trash-to-treasure': '/pokerogue/trash-to-treasure/',
         'clowning-around': '/pokerogue/clowning-around/',
+        'delibirdy': '/pokerogue/delibirdy/',
     }
     for m in encs:
         slug = m['slug']
@@ -703,11 +716,12 @@ def mystery_encounters():
              ('dark_deal_scientist.png', 'Dark Deal (Waves 30–180)', 'Rogue tier · random party loss risk'),
              ('harlequin.png', 'Clowning Around (Waves 80–180)', 'Ultra tier · 13-ability swap or item/type shuffle'),
              ('569-gigantamax.png', 'Trash to Treasure (100–180)', 'Ultra tier · 2.5× shop penalty vs Garbodor'),
-             ('delibirdy.png', 'Delibirdy (Waves 10–180)', 'Great tier · safe economy & item boost'),
+             ('delibirdy.png', 'Delibirdy (Waves 10–180)', 'Great tier · zero-battle item trade (up to 4×/run)'),
          ])
          + table(['Mystery Encounter', 'Exact waves', 'Tier', 'Requirements', 'Quick decision'], rows, 'All 31 PokeRogue Mystery Encounters', table_id='pr-enc-table', row_attrs=rattrs, empty_row=('pr-enc-empty', 'No Mystery Encounters matched your filter. Click Reset to view all 31 events.'))),
         ('high-stakes', 'High-stakes encounters to watch out for',
          table(['Encounter', 'Exact window &amp; main trap', 'Safe default decision'], [
+             ('<a href="/pokerogue/delibirdy/">Delibirdy</a>', 'Waves 10–180 (Great, any biome, up to 4×/run): Pure trade (no battle). Money → Amulet Coin, Berry → Candy Jar, Reviver Seed → Berry Pouch, Held Item → Healing Charm.', 'Give Money early for Amulet Coins or spare Berries for Candy Jars; never trade your only Reviver Seed before Wave 195.'),
              ('<a href="/pokerogue/clowning-around/">Clowning Around</a>', 'Waves 80–180 (Ultra): Double Boss Mr. Mime + Blacephalon opens with Taunt; Option 2 rerolls Lucky Eggs/Soothe Bells.', 'Fight Option 1 if leads have strong attacks and the announced ability upgrades a teammate.'),
              ('<a href="/pokerogue/dark-deal/">Dark Deal</a>', 'Waves 30–180 (Rogue, Party ≥ 2): Removes a random party member before giving 5 Rogue Balls and a boss fight.', 'Refuse if losing your carry or wave 200 counter breaks the run.'),
              ('<a href="/pokerogue/trash-to-treasure/">Trash to Treasure</a>', 'Waves 100–180 (Ultra, Party ≥ 3): Digging applies a permanent 2.5× shop price penalty for the rest of the run.', 'Fight Gigantamax Garbodor if your team can survive Toxic + Stockpile.'),
@@ -730,7 +744,7 @@ def mystery_encounters():
         'PokeRogue Mystery Encounters: all 31 events',
         '<strong>Mystery Encounters trigger between waves 10 and 180 in Classic and Challenge runs.</strong> Filter all 31 events below by your exact current wave, tier or name before committing to irreversible traps like Clowning Around, Dark Deal or Trash to Treasure.',
         parts, 'delibirdy.png', 'Delibird sprite from PokeRogue', '',
-        data_format='database', above_fold=tool_html, actions=actions, faqs=faqs, extra_head=tools_script_tag(),
+        checked='2 January 2027', data_format='database', above_fold=tool_html, actions=actions, faqs=faqs, extra_head=tools_script_tag(),
     )
 
 
@@ -1242,7 +1256,7 @@ def homepage():
     hero = h.hero(
         kicker='Turn-based Pokémon roguelite · Interactive tools & guides', title='PokeRogue ', sub='play online &amp; encounter guides',
         deck='Build a team, plan 35-biome routes, test DNA Splicer fusions with shareable preset links, and clear Wave 195 Mega Rayquaza and Wave 200 Eternatus.',
-        status=['Browser game · Account required', 'Release v1.12.3.1 verified', 'Updated 31 Dec 2026', '4 interactive tools · 16 guides'],
+        status=['Browser game · Account required', 'Release v1.12.3.1 verified', 'Updated 2 Jan 2027', f'4 interactive tools · {len(ALL_GUIDE_SLUGS)} guides'],
         actions=[('Play on pokerogue.net ↓', '#play', False), ('Open Fusion Calculator', '/pokerogue/dna-splicers/', True)], bg_attr=bg)
     # Inject 4 signature entity pills inside hero (Calamity benchmark)
     pills = [
@@ -1304,6 +1318,17 @@ def ads(html):
     return html.replace('</head>', AD + '</head>', 1)
 
 
+from pokerogue_biomes import EXTRA_BUILDERS
+
+BIOME_CTX = {
+    'loadout_card': loadout_card,
+    'entity_strip': entity_strip,
+    'media_grid': media_grid,
+    'table': table,
+    'render': render,
+    'ref_data': ref_data,
+}
+
 GUIDE_BUILDERS = [
     ('mobile', mobile),
     ('dark-deal', dark),
@@ -1321,7 +1346,9 @@ GUIDE_BUILDERS = [
     ('rayquaza-rival', rayquaza_rival),
     ('kyogre-build', kyogre_build),
     ('clowning-around', clowning_around),
-]
+] + [(slug, (lambda f=fn: f(BIOME_CTX))) for slug, fn in EXTRA_BUILDERS]
+
+ALL_GUIDE_SLUGS = [slug for slug, _ in GUIDE_BUILDERS]
 
 
 def build():
@@ -1385,12 +1412,7 @@ def register_seo(questions):
     pl_raw = pl.read_bytes()
     pl_eol = '\r\n' if b'\r\n' in pl_raw else '\n'
     text = pl_raw.decode('utf8')
-    all_slugs = (
-        'about', 'contact', 'eternatus', 'gimmighoul', 'form-items',
-        'classic-guide', 'endless-guide', 'biomes', 'mystery-encounters',
-        'shiny-luck-eggs', 'dna-splicers', 'candy-passives',
-        'rayquaza-rival', 'kyogre-build', 'clowning-around',
-    )
+    all_slugs = ('about', 'contact') + tuple(ALL_GUIDE_SLUGS)
     add = ''.join(f'https://megabonk.org{BASE}{s}/{pl_eol}' for s in all_slugs if f'{BASE}{s}/' not in text)
     if add:
         if text and not text.endswith(('\n', '\r\n')):
