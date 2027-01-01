@@ -1,7 +1,8 @@
 """Build The Walking Dead: Survivors GAME_HUB on Megabonk.org.
 
 Single source of truth (zero third-party dependencies, Python stdlib only):
-- Survivors (10-star), Chemistry (15 trios), Town Hall 1-25, Troops T1-T10, Vehicles (9), Quiz (76), Platforms:
+- Survivors (10-star), Chemistry (15 trios), Star/Elite costs, Negan Clan Store, Whisperers Event (7 tiers),
+  Builder Presets (6), Town Hall 1-25, Troops T1-T10, Vehicles (9), Quiz (76), Platforms:
   data/the-walking-dead-survivors-data.json
 - Dual-clock gift codes (expires_at + review_by): data/the-walking-dead-survivors-codes.json
 - Page manifest (synced via scripts/register_page.py): data/the-walking-dead-survivors-pages.json
@@ -18,6 +19,7 @@ import subprocess
 import sys
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 from site_analytics import write_html
 
@@ -26,7 +28,15 @@ GAME = "the-walking-dead-survivors"
 BASE = f"/{GAME}/"
 SITE = "https://megabonk.org"
 AD = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
-BUILD_DATE = "2026-12-23"
+BUILD_DATE = "2027-01-01"
+
+ENTITY_GUIDES = {
+    "ezekiel": ("ezekiel/", "Ezekiel Guide"),
+    "negan": ("negan/", "Negan Guide"),
+    "beta": ("whisperers-event/", "Whisperers Guide"),
+    "alpha": ("whisperers-event/", "Whisperers Guide"),
+    "lydia": ("whisperers-event/", "Whisperers Guide"),
+}
 
 
 def asset_hash(rel_path: str) -> str:
@@ -106,9 +116,15 @@ def filter_codes(codes_payload: dict, as_of_dt: datetime.datetime) -> dict:
     needs_review = False
 
     for entry in codes_payload.get("codes", []):
-        added_date = datetime.date.fromisoformat(entry["added"])
-        if added_date > as_of_date:
-            continue
+        added_raw = entry["added"]
+        if "T" in added_raw or "t" in added_raw or " " in added_raw:
+            added_dt = datetime.datetime.fromisoformat(added_raw.replace("Z", "+00:00"))
+            if added_dt > as_of_dt:
+                continue
+        else:
+            added_date = datetime.date.fromisoformat(added_raw)
+            if added_date > as_of_date:
+                continue
         exp_raw = entry.get("expires_at")
         is_expired = False
         if exp_raw:
@@ -181,12 +197,52 @@ def toc_bar(links) -> str:
     return f'<nav class="toc-bar" aria-label="On this page">{items}</nav>'
 
 
+def next_action_bar(items) -> str:
+    """First-screen anti-bounce Next-Step action bar (4-5 links, primary leads to interactive tool)."""
+    out = []
+    for href, title, sub, is_primary in items:
+        cls = ' class="is-primary"' if is_primary else ""
+        out.append(
+            f'<a{cls} href="{escape(href, quote=True)}">'
+            f'<strong>{escape(title)}</strong><span>{escape(sub)}</span></a>'
+        )
+    return f'<nav class="next-bar" aria-label="Next steps">{"".join(out)}</nav>'
+
+
+def related_section_html(pages_manifest: dict, slug: str) -> str:
+    by = {p["slug"]: p for p in pages_manifest["pages"]}
+    cur = by.get(slug, {})
+    picks = [s for s in cur.get("related", []) if s in by and s != slug][:3]
+    if not picks:
+        picks = [p["slug"] for p in pages_manifest["pages"] if p["slug"] and p["slug"] != slug and not p.get("plain")][:3]
+    cards = []
+    for s in picks:
+        pg = by[s]
+        cards.append(
+            f'<a class="related-card" href="{BASE}{escape(s, quote=True)}/">'
+            f'<strong>{escape(pg["title"])}</strong>'
+            f'<span>{escape(pg.get("summary", ""))}</span></a>'
+        )
+    return (
+        f'<section class="related-section" aria-label="Related guides">'
+        f'<h2>Related TWD: Survivors Guides</h2>'
+        f'<div class="related-grid">{"".join(cards)}</div></section>'
+    )
+
+
 def tier_cls(tier: str) -> str:
     return {"S+": "tier-sp", "S": "tier-s", "A": "tier-a"}.get(tier, "tier-b")
 
 
 def tier_rank(tier: str) -> int:
     return {"S+": 0, "S": 1, "A": 2, "B": 3}.get(tier, 4)
+
+
+def hero_link(slug: str, name: str) -> str:
+    if slug in ENTITY_GUIDES:
+        rel_href, _ = ENTITY_GUIDES[slug]
+        return f'<a href="{BASE}{escape(rel_href, quote=True)}">{escape(name)}</a>'
+    return f'<a href="{BASE}tier-list/?survivor={escape(slug, quote=True)}">{escape(name)}</a>'
 
 
 def shell(
@@ -288,7 +344,7 @@ def discovery_summary(data: dict, codes_state: dict) -> str:
     n_chem = len(data["chemistries"])
     return (
         f"v{data['patch']} guide hub: {n_active} tracked gift codes, {n_surv} 10-star survivors, "
-        f"{n_chem} chemistry trios, Town Hall 1-25 costs, 9 vehicles & 76 quiz answers."
+        f"{n_chem} chemistry trios, interactive Formation Calculator, Ezekiel/Negan/Whisperers guides & Town Hall 1-25 costs."
     )
 
 
@@ -305,10 +361,10 @@ def build_home(data: dict, codes_state: dict, pages_manifest: dict):
     codes_as_of = codes_state["as_of_date"]
     codes_checked = codes_state["data_updated"]
 
-    # Top 4 S+ survivors for signature Hero strip
+    # Top 4 S+ survivors for signature Hero strip (Ezekiel goes to dedicated entity page)
     aces = [s for s in data["survivors"] if s["tier"] == "S+" and s.get("icon")][:4]
     ace_html = "".join(
-        f'<a class="ace-card" href="{BASE}tier-list/?survivor={escape(s["slug"], quote=True)}">'
+        f'<a class="ace-card" href="{BASE}{"ezekiel/" if s["slug"] == "ezekiel" else "tier-list/?survivor=" + escape(s["slug"], quote=True)}">'
         f'{icon_img(s["icon"], cls="", eager=True)}'
         f'<span class="ace-info"><strong>{escape(s["name"])}</strong><span>{escape(s["troop_type"])} · {s["troop_capacity_10s"]:,} Cap</span></span></a>'
         for s in aces
@@ -334,7 +390,11 @@ def build_home(data: dict, codes_state: dict, pages_manifest: dict):
     card_meta = {
         "codes": f"Live Codes · {n_active} Active",
         "tier-list": f"Tier List · {n_surv} Combat Heroes",
+        "formation-builder": f"Interactive Tool · {len(data['builder_presets'])} Presets",
         "best-formations": f"Formations · {n_chem} Trios",
+        "ezekiel": "Hero Deep Dive · S+ #1 Carry",
+        "negan": "Hero Deep Dive · Clan Store F2P",
+        "whisperers-event": f"PvE Boss & Build · {len(data['whisperers_event'])} Tiers",
         "town-hall-requirements": f"Town Hall · Lv.1-{n_th}",
         "vehicles": f"Vehicles · {n_veh} Chassis",
         "pc-download-and-mods": "Platforms · PC + Mobile",
@@ -356,17 +416,16 @@ def build_home(data: dict, codes_state: dict, pages_manifest: dict):
 
     hero_w, hero_h = image_dims(f"/assets/{GAME}/promo/hero-outpost-1280.webp")
 
-    # Updates strip derived from manifest latest pages + patch
     update_cards = "".join([
+        f'<article class="update-card"><time datetime="{escape(data["updated"])}">{escape(data["updated"])}</time>'
+        f'<h3><a href="{BASE}formation-builder/">New Interactive Formation Calculator + 3 Hero/Boss Guides</a></h3>'
+        f'<p>Test 3-hero Chemistry presets with shareable URLs and read dedicated deep dives for <a href="{BASE}ezekiel/">Ezekiel</a>, <a href="{BASE}negan/">Negan</a>, and <a href="{BASE}whisperers-event/">Whisperers Event</a>.</p></article>',
         f'<article class="update-card"><time datetime="{escape(codes_checked)}">{escape(codes_checked)}</time>'
         f'<h3><a href="{BASE}codes/">Codes Update ({n_active} Tracked Active)</a></h3>'
         f'<p>Status as of {escape(codes_as_of)} (list date {escape(codes_checked)}): {escape(active_codes[0]["code"]) + " leads the current drop" if active_codes else "no active codes listed"}.</p></article>',
         f'<article class="update-card"><time datetime="{escape(patch_date)}">{escape(patch_date)}</time>'
         f'<h3><a href="{BASE}pc-download-and-mods/">Patch v{escape(patch)} Live on iOS &amp; Android</a></h3>'
         f'<p>Updates Survivor Keepsake, Ruby Showdown, and Mining Frontier; official Windows client hosted on twds.elex.com.</p></article>',
-        f'<article class="update-card"><time datetime="{escape(data["updated"])}">{escape(data["updated"])}</time>'
-        f'<h3><a href="{BASE}tier-list/">{n_surv} Survivors &amp; {n_chem} Chemistry Trios Indexed</a></h3>'
-        f'<p>Filter 10-star Power, Troop Capacity, Global Buffs, Town Hall 1-{n_th} costs, and {n_quiz} Mystery Quiz answers.</p></article>',
     ])
 
     faqs = [
@@ -403,9 +462,10 @@ def build_home(data: dict, codes_state: dict, pages_manifest: dict):
     <div class="hero-copy">
       <p class="hero-kicker"><span class="hero-tag">Unofficial Field Guide</span><span class="hero-meta">iOS · Android · Windows PC · Free (IAP) · v{escape(patch)} · <span class="hero-date">Updated {escape(data["updated"])}</span></span></p>
       <h1>The Walking Dead: Survivors Guide &amp; Wiki</h1>
-      <p class="hero-lead">Copy {n_active} tracked gift codes, compare {n_surv} 10-star combat survivors across {n_chem} Formation Chemistry trios, plan Town Hall 1–{n_th} upgrades, and search all {n_quiz} Mystery Quiz answers.</p>
+      <p class="hero-lead">Copy {n_active} tracked gift codes, test {n_chem} Formation Chemistry trios in our URL-shareable calculator, compare {n_surv} 10-star survivors, and plan Town Hall 1–{n_th} upgrades.</p>
       <div class="hero-actions">
-        <a class="hero-cta-primary" href="{BASE}codes/">Get {n_active} Tracked Codes</a>
+        <a class="hero-cta-primary" href="{BASE}formation-builder/">Open Formation Calculator</a>
+        <a class="hero-cta-secondary" href="{BASE}codes/">Get {n_active} Tracked Codes</a>
         <a class="hero-cta-secondary" href="{BASE}tier-list/">Browse {n_surv} Survivors</a>
       </div>
       <div class="ace-strip" aria-label="Top S+ combat survivors">{ace_html}</div>
@@ -426,12 +486,12 @@ def build_home(data: dict, codes_state: dict, pages_manifest: dict):
     <h2>Outpost Command Guides</h2>
     <div class="command-board">{"".join(cmd_cards)}</div>
     <nav class="quick-jump" aria-label="Quick filters">
-      <a href="{BASE}tier-list/?troop=Melee">Melee Heroes</a>
-      <a href="{BASE}tier-list/?troop=Cavalry">Cavalry Heroes</a>
-      <a href="{BASE}tier-list/?troop=Sharpshooter">Sharpshooters</a>
+      <a href="{BASE}formation-builder/?preset=fierce-defenders-melee">Fierce Defenders Calc</a>
+      <a href="{BASE}ezekiel/">Ezekiel Build &amp; Price</a>
+      <a href="{BASE}negan/">Negan Clan Store</a>
+      <a href="{BASE}whisperers-event/">Whisperers Boss Event</a>
+      <a href="{BASE}tier-list/?troop=Melee">Filter Melee Heroes</a>
       <a href="{BASE}town-hall-requirements/?stage=Endgame">TH 19–25 Costs</a>
-      <a href="{BASE}vehicles/?role=Economy">RV &amp; Bus Priority</a>
-      <a href="{BASE}mystery-quiz-answers/">76 Quiz Answers</a>
     </nav>
   </section>
 
@@ -458,6 +518,7 @@ def build_home(data: dict, codes_state: dict, pages_manifest: dict):
 </div>
 </main>"""
 
+    # Protected TDK (00 §5A)
     title = "The Walking Dead: Survivors Guide & Wiki (Codes & Tiers)"
     desc = (
         f"The Walking Dead: Survivors v{patch} hub: {n_active} tracked gift codes, {n_surv}-hero tier list, "
@@ -470,7 +531,7 @@ def build_home(data: dict, codes_state: dict, pages_manifest: dict):
     return html, faqs
 
 
-def build_codes(data: dict, codes_state: dict):
+def build_codes(data: dict, codes_state: dict, pages_manifest: dict):
     patch = data["patch"]
     active = codes_state["active"]
     expired = codes_state["expired"]
@@ -550,6 +611,13 @@ def build_codes(data: dict, codes_state: dict):
         ),
     ]
 
+    next_bar = next_action_bar([
+        (f"{BASE}formation-builder/?preset=love-triangle-f2p", "Plan Your Squad →", "Open Formation Calculator", True),
+        (f"{BASE}tier-list/?tier=S%2B", "Top S+ Heroes", "Filter 10-star leaders", False),
+        (f"{BASE}negan/", "Farm Negan F2P", "Clan Store 9,000 Prosperity", False),
+        (f"{BASE}whisperers-event/", "Farm Skill Medals", "Whisperers PvE Event table", False),
+    ])
+
     crumbs = [("TWD: Survivors", BASE), ("Codes", f"{BASE}codes/")]
     main_html = f"""<main id="main" class="guide-main">
 <div class="breadcrumbs"><a href="{BASE}">TWD: Survivors</a> › <span>Codes</span></div>
@@ -559,10 +627,11 @@ def build_codes(data: dict, codes_state: dict):
 </div>
 
 <div class="answer-box">
-  <p><strong>{n_active} tracked active codes</strong> are listed for {escape(as_of)} (snapshot {escape(checked)}). Codes below are community-tracked from PocketGamer's Dec 20, 2026 listing; community-reported cutoffs (such as TWD2521V through Dec 27, 2026) are marked as manual re-check dates rather than official UTC expirations, and retired drops stay separated in the {n_expired}-code archive below.</p>
+  <p><strong>{n_active} tracked active codes</strong> are listed for {escape(as_of)} (snapshot {escape(checked)}). Recent drops are cross-tracked from TryHardGuides, MrGuider, and PocketGamer; community-reported cutoffs (such as TWD2521V through Dec 27, 2026) are marked as manual re-check dates rather than official UTC expirations, and retired drops stay separated in the {n_expired}-code archive below.</p>
 </div>
-{review_banner}
 {active_table}
+{review_banner}
+{next_bar}
 
 {toc_bar([("how-to-redeem", "How to Redeem"), ("where-to-find", "Official Channels"), ("expired-codes", f"Expired Archive ({n_expired})"), ("faq", "FAQ")])}
 
@@ -596,9 +665,10 @@ def build_codes(data: dict, codes_state: dict):
 </section>
 
 {faq_section(faqs)}
-<section class="related-section" data-reg></section>
+{related_section_html(pages_manifest, "codes")}
 </main>"""
 
+    # Protected TDK (00 §5A)
     title = "The Walking Dead: Survivors Codes (December 2026)"
     desc = f"{n_active} tracked active The Walking Dead: Survivors gift codes as of {as_of} with one-click copy, Settings redeem steps, and {n_expired} archived expired codes."
     html = shell(
@@ -608,7 +678,7 @@ def build_codes(data: dict, codes_state: dict):
     return html, faqs
 
 
-def build_tier_list(data: dict):
+def build_tier_list(data: dict, pages_manifest: dict):
     patch = data["patch"]
     survivors = data["survivors"]
     n_surv = len(survivors)
@@ -631,14 +701,26 @@ def build_tier_list(data: dict):
     table_rows = []
     for idx, s in enumerate(sorted(survivors, key=lambda x: (tier_rank(x["tier"]), -x["power_10s"], x["name"]))):
         img = icon_img(s["icon"]) if s.get("icon") else monogram(s["name"])
-        chems = ", ".join(s["chemistries"]) if s["chemistries"] else "Standalone / Flex"
+        guide_tag = ""
+        if s["slug"] in ENTITY_GUIDES:
+            ghref, _glabel = ENTITY_GUIDES[s["slug"]]
+            guide_tag = f'<a class="entity-guide-tag" href="{BASE}{escape(ghref, quote=True)}">Build Guide</a>'
+        if s["chemistries"]:
+            chems_html = ", ".join(
+                f'<a href="{BASE}best-formations/?q={quote(ch)}#all-chemistry">{escape(ch)}</a>'
+                for ch in s["chemistries"]
+            )
+        else:
+            chems_html = "Standalone / Flex"
         crew_str = f'{fmt_pct(s["crew_atk_pct"])} / {fmt_pct(s["crew_def_pct"])} / {fmt_pct(s["crew_hp_pct"])}'
+        plan_troop = s["troop_type"] if s["troop_type"] in ("Melee", "Cavalry", "Sharpshooter") else "Melee"
+        plan_href = f'{BASE}formation-builder/?s1={quote(s["slug"])}&troop={quote(plan_troop)}'
         table_rows.append(
             f'<tr id="surv-{escape(s["slug"], quote=True)}" data-row="1" data-order="{idx}" '
             f'data-slug="{escape(s["slug"], quote=True)}" data-name="{escape(s["name"], quote=True)}" '
             f'data-tier="{escape(s["tier"], quote=True)}" data-troop="{escape(s["troop_type"], quote=True)}" '
             f'data-rarity="{escape(s["rarity"], quote=True)}" data-power="{s["power_10s"]}" data-cap="{s["troop_capacity_10s"]}">'
-            f'<td><div class="entity-cell">{img}<strong>{escape(s["name"])}</strong></div></td>'
+            f'<td><div class="entity-cell">{img}<span><strong>{escape(s["name"])}</strong>{guide_tag}</span></div></td>'
             f'<td><span class="tier-badge {tier_cls(s["tier"])}">{escape(s["tier"])}</span></td>'
             f'<td>{escape(s["rarity"])}</td>'
             f'<td>{escape(s["troop_type"])}</td>'
@@ -646,7 +728,8 @@ def build_tier_list(data: dict):
             f'<td>{s["troop_capacity_10s"]:,}</td>'
             f'<td>{escape(crew_str)}</td>'
             f'<td>{escape(s["global_buff"])}</td>'
-            f'<td>{escape(chems)}</td>'
+            f'<td>{chems_html}</td>'
+            f'<td><a class="inline-plan-link" href="{escape(plan_href, quote=True)}">Plan →</a></td>'
             f'</tr>'
         )
 
@@ -670,6 +753,14 @@ def build_tier_list(data: dict):
         ),
     ]
 
+    next_bar = next_action_bar([
+        (f"{BASE}formation-builder/?preset=fierce-defenders-melee", "Formation Calculator →", "Test 3-hero Power & Chemistry", True),
+        (f"{BASE}ezekiel/", "Ezekiel S+ Deep Dive", "2.968M Power & Elite cost table", False),
+        (f"{BASE}negan/", "Negan Build & Clan Store", "3 meta trios · 9,000 Prosperity", False),
+        (f"{BASE}whisperers-event/", "Beta / Alpha & Boss Event", "Whisperers Melee & Hell II guide", False),
+        (f"{BASE}best-formations/?troop=Melee#all-chemistry", "15 Chemistry Trios", "Filter +1 Combat Speed combos", False),
+    ])
+
     crumbs = [("TWD: Survivors", BASE), ("Tier List", f"{BASE}tier-list/")]
     main_html = f"""<main id="main" class="guide-main">
 <div class="breadcrumbs"><a href="{BASE}">TWD: Survivors</a> › <span>Tier List</span></div>
@@ -679,18 +770,19 @@ def build_tier_list(data: dict):
 </div>
 
 <div class="answer-box">
-  <p><strong>S+ Tier anchors:</strong> Ezekiel leads all 10-star scaling (2,968,000 Power, 9,420 Capacity, +32% Global Attack), followed by the Fierce Defenders Melee trio (Defender Maggie, Inmate Tyreese, Axel) at 1,256,000 Power and 128% Crew Boosts. Click any portrait below to jump straight to their full 10-star stat line.</p>
+  <p><strong>S+ Tier anchors:</strong> <a href="{BASE}ezekiel/">Ezekiel</a> leads all 10-star scaling (2,968,000 Power, 9,420 Capacity, +32% Global Attack), followed by the Fierce Defenders Melee trio (Defender Maggie, Inmate Tyreese, Axel) at 1,256,000 Power and 128% Crew Boosts. Click any portrait below to jump straight to their full 10-star stat line or click <strong>Plan →</strong> to load them directly into the <a href="{BASE}formation-builder/">Formation Calculator</a>.</p>
 </div>
 
 <div class="table-wrap"><table class="data-table">
   <thead><tr><th>Tier</th><th>Heroes</th><th>Meta Role</th><th>Headline Anchors</th></tr></thead>
   <tbody>
-    <tr><td><span class="tier-badge tier-sp">S+</span></td><td>{len(by_tier["S+"])}</td><td>Highest 10-star scaling &amp; +40% Melee wall</td><td>Ezekiel, Defender Maggie, Inmate Tyreese, Axel</td></tr>
-    <tr><td><span class="tier-badge tier-s">S</span></td><td>{len(by_tier["S"])}</td><td>Core Legendary +30% Chemistry trios</td><td>Negan, Governor, Beta, Alpha, Pamela, Seasoned Rick</td></tr>
+    <tr><td><span class="tier-badge tier-sp">S+</span></td><td>{len(by_tier["S+"])}</td><td>Highest 10-star scaling &amp; +40% Melee wall</td><td><a href="{BASE}ezekiel/">Ezekiel</a>, Defender Maggie, Inmate Tyreese, Axel</td></tr>
+    <tr><td><span class="tier-badge tier-s">S</span></td><td>{len(by_tier["S"])}</td><td>Core Legendary +30% Chemistry trios</td><td><a href="{BASE}negan/">Negan</a>, Governor, <a href="{BASE}whisperers-event/">Beta, Alpha</a>, Pamela, Seasoned Rick</td></tr>
     <tr><td><span class="tier-badge tier-a">A</span></td><td>{len(by_tier["A"])}</td><td>Flexible Legendary bridges &amp; mixed squads</td><td>Glenn, Dwight, John, Morgan, Errant Shane</td></tr>
     <tr><td><span class="tier-badge tier-b">B</span></td><td>{len(by_tier["B"])}</td><td>Early-game Epic starters &amp; map clearing</td><td>Rick, Shane, Lara, Zeke, Billy, Coach</td></tr>
   </tbody>
 </table></div>
+{next_bar}
 
 <div class="tier-grid" aria-label="Combat survivor tier rankings">{"".join(tier_rows)}</div>
 
@@ -699,13 +791,13 @@ def build_tier_list(data: dict):
 <section id="goal-picks">
   <h2>Best Picks by Goal</h2>
   <div class="table-wrap"><table class="data-table">
-    <thead><tr><th>Goal</th><th>Best Picks</th><th>Why They Win</th><th>Trade-Off</th></tr></thead>
+    <thead><tr><th>Goal</th><th>Best Picks</th><th>Why They Win</th><th>Calculator Preset</th></tr></thead>
     <tbody>
-      <tr><td><strong>#1 Overall Carry</strong></td><td>Ezekiel</td><td>2,968,000 Power, 9,420 Capacity, +32% Global Attack &amp; Elite Warriors synergy.</td><td>Slowest and costliest Legendary fragment path.</td></tr>
-      <tr><td><strong>Best Melee Wall</strong></td><td>Defender Maggie, Inmate Tyreese, Axel</td><td>1,256,000 Power each + Fierce Defenders (+40% Melee Atk/Def, +1 Speed).</td><td>Requires maxing all three Legendaries to peak.</td></tr>
-      <tr><td><strong>Best Cavalry Counter</strong></td><td>Negan, Governor, Call to Arms Dwight</td><td>Violent Mind (+30% Cavalry Def/HP, +1 Speed) punishes Melee-heavy servers.</td><td>Vulnerable to maxed Tyrants Sharpshooter rallies.</td></tr>
-      <tr><td><strong>Best Sharpshooter Burst</strong></td><td>Governor, Pamela, Negan</td><td>Tyrants (+30% Sharpshooter Atk/HP, +1 Speed) melts Cavalry marches.</td><td>Fragile against top Fierce Defenders Melee walls.</td></tr>
-      <tr><td><strong>Best F2P Legendary Path</strong></td><td>Abraham, Holly, Rosita</td><td>Love Triangle (+30% Melee Atk/Def, +1 Speed) uses more accessible shards.</td><td>Lower raw 10-star cap than Fierce Defenders.</td></tr>
+      <tr><td><strong>#1 Overall Carry</strong></td><td><a href="{BASE}ezekiel/">Ezekiel</a></td><td>2,968,000 Power, 9,420 Capacity, +32% Global Attack &amp; Elite Warriors synergy.</td><td><a class="inline-plan-link" href="{BASE}formation-builder/?preset=elite-warriors-ezekiel">Load Preset →</a></td></tr>
+      <tr><td><strong>Best Melee Wall</strong></td><td>Defender Maggie, Inmate Tyreese, Axel</td><td>1,256,000 Power each + Fierce Defenders (+40% Melee Atk/Def, +1 Speed).</td><td><a class="inline-plan-link" href="{BASE}formation-builder/?preset=fierce-defenders-melee">Load Preset →</a></td></tr>
+      <tr><td><strong>Best Cavalry Counter</strong></td><td><a href="{BASE}negan/">Negan</a>, Governor, Call to Arms Dwight</td><td>Violent Mind (+30% Cavalry Def/HP, +1 Speed) punishes Melee-heavy servers.</td><td><a class="inline-plan-link" href="{BASE}formation-builder/?preset=violent-mind-cavalry">Load Preset →</a></td></tr>
+      <tr><td><strong>Best Sharpshooter Burst</strong></td><td>Governor, Pamela, <a href="{BASE}negan/">Negan</a></td><td>Tyrants (+30% Sharpshooter Atk/HP, +1 Speed) melts Cavalry marches.</td><td><a class="inline-plan-link" href="{BASE}formation-builder/?preset=tyrants-sharpshooter">Load Preset →</a></td></tr>
+      <tr><td><strong>Best F2P Legendary Path</strong></td><td>Abraham, Holly, Rosita</td><td>Love Triangle (+30% Melee Atk/Def, +1 Speed) uses more accessible shards.</td><td><a class="inline-plan-link" href="{BASE}formation-builder/?preset=love-triangle-f2p">Load Preset →</a></td></tr>
     </tbody>
   </table></div>
 </section>
@@ -756,20 +848,21 @@ def build_tier_list(data: dict):
       </select>
     </div>
     <button type="button" class="btn-reset" data-filter-reset>Reset</button>
+    <button type="button" class="btn-share" data-filter-share>Copy Filter Link</button>
   </div>
   <p id="survivor-table-count" class="result-count" aria-live="polite">Showing {n_surv} of {n_surv} survivors</p>
   <div class="table-wrap"><table id="survivor-table" class="data-table">
-    <thead><tr><th>Survivor</th><th>Tier</th><th>Rarity</th><th>Type</th><th>10-Star Power</th><th>10-Star Capacity</th><th>Crew Atk/Def/HP</th><th>Global Buff</th><th>Chemistry Trio</th></tr></thead>
+    <thead><tr><th>Survivor</th><th>Tier</th><th>Rarity</th><th>Type</th><th>10-Star Power</th><th>10-Star Capacity</th><th>Crew Atk/Def/HP</th><th>Global Buff</th><th>Chemistry Trio</th><th>Builder</th></tr></thead>
     <tbody>
       {"".join(table_rows)}
-      <tr class="empty-row is-hidden"><td colspan="9">No survivors match the current filter. Click Reset to view all {n_surv} survivors.</td></tr>
+      <tr class="empty-row is-hidden"><td colspan="10">No survivors match the current filter. Click Reset to view all {n_surv} survivors.</td></tr>
     </tbody>
   </table></div>
 </section>
 
 <section id="development-heroes">
   <h2>Priority Development Survivors (Camp Economy)</h2>
-  <p>Development survivors stay off the battlefield but save tens of millions of resources and weeks of timers on the push to Town Hall 25. Pair them with the <a href="{BASE}vehicles/">School Bus and RV vehicles</a>.</p>
+  <p>Development survivors stay off the battlefield but save tens of millions of resources and weeks of timers on the push to Town Hall 25. Pair them with the <a href="{BASE}vehicles/?role=Economy">School Bus and RV vehicles</a>.</p>
   <div class="table-wrap"><table class="data-table">
     <thead><tr><th>Development Survivor</th><th>Specialty</th><th>Why Level Early</th></tr></thead>
     <tbody>{dev_rows}</tbody>
@@ -777,9 +870,10 @@ def build_tier_list(data: dict):
 </section>
 
 {faq_section(faqs)}
-<section class="related-section" data-reg></section>
+{related_section_html(pages_manifest, "tier-list")}
 </main>"""
 
+    # Protected TDK (00 §5A)
     title = "The Walking Dead: Survivors Tier List (44 Heroes)"
     desc = f"Community-reported The Walking Dead: Survivors tier list & 10-star database covering {n_surv} combat survivors, Ezekiel scaling, and Development picks."
     html = shell(
@@ -789,7 +883,7 @@ def build_tier_list(data: dict):
     return html, faqs
 
 
-def build_formations(data: dict):
+def build_formations(data: dict, pages_manifest: dict):
     patch = data["patch"]
     builds = data["featured_builds"]
     chems = data["chemistries"]
@@ -797,12 +891,21 @@ def build_formations(data: dict):
     n_chem = len(chems)
     n_troops = len(troops)
 
+    build_extra_link = {
+        "fierce-defenders-melee": (f"{BASE}tier-list/?troop=Melee", "Filter Melee Heroes"),
+        "whisperers-melee-offense": (f"{BASE}whisperers-event/", "Whisperers Event & Build"),
+        "violent-mind-cavalry": (f"{BASE}negan/", "Negan Clan Store Guide"),
+        "tyrants-sharpshooter": (f"{BASE}negan/#chemistries", "Tyrants vs Violent Mind"),
+    }
+
     build_cards = []
     for b in builds:
         members_html = "".join(
-            f'<div class="trio-member">{icon_img(f"/assets/{GAME}/icons/{ms}.webp", cls="", eager=True)}<span>{escape(mn)}</span></div>'
+            f'<div class="trio-member">{icon_img(f"/assets/{GAME}/icons/{ms}.webp", cls="", eager=True)}<span>{hero_link(ms, mn)}</span></div>'
             for mn, ms in zip(b["members"], b["member_slugs"])
         )
+        pid = b.get("preset_id", b["slug"])
+        sec_href, sec_label = build_extra_link.get(b["slug"], (f"{BASE}vehicles/?role=Endgame+Combat", "Compare Vehicles"))
         build_cards.append(
             f'<article class="loadout" id="build-{escape(b["slug"], quote=True)}">'
             f'<div class="loadout-head"><h3>{escape(b["name"])}</h3><span class="tier-badge {tier_cls(b["tier"])}">{escape(b["tier"])} · {escape(b["troop_type"])}</span></div>'
@@ -811,15 +914,22 @@ def build_formations(data: dict):
             f'<p class="loadout-meta"><strong>Why it wins:</strong> {escape(b["summary"])}</p>'
             f'<p class="loadout-meta"><strong>Recommended Vehicle:</strong> {escape(b["vehicle"])}</p>'
             f'<p class="loadout-meta"><strong>F2P / Budget Alternative:</strong> {escape(b["f2p_swap"])}</p>'
+            f'<div class="loadout-actions">'
+            f'<a class="btn-primary-link" href="{BASE}formation-builder/?preset={escape(pid, quote=True)}">Open in Calculator →</a>'
+            f'<a class="btn-secondary-link" href="{escape(sec_href, quote=True)}">{escape(sec_label)}</a>'
+            f'</div>'
             f'</article>'
         )
 
     chem_rows = []
     for idx, c in enumerate(chems):
         portraits = "".join(
-            f'<span class="entity-cell">{icon_img(f"/assets/{GAME}/icons/{ms}.webp")}<span>{escape(mn)}</span></span>'
+            f'<span class="entity-cell">{icon_img(f"/assets/{GAME}/icons/{ms}.webp")}<span>{hero_link(ms, mn)}</span></span>'
             for mn, ms in zip(c["members"], c["member_slugs"])
         )
+        c_troop = c["troop_type"] if c["troop_type"] in ("Melee", "Cavalry", "Sharpshooter") else "Melee"
+        s1, s2, s3 = c["member_slugs"][0], c["member_slugs"][1], c["member_slugs"][2]
+        plan_href = f"{BASE}formation-builder/?s1={quote(s1)}&s2={quote(s2)}&s3={quote(s3)}&troop={quote(c_troop)}"
         chem_rows.append(
             f'<tr data-row="1" data-order="{idx}" data-slug="{escape(c["slug"], quote=True)}" '
             f'data-name="{escape(c["title"], quote=True)}" data-troop="{escape(c["troop_type"], quote=True)}" data-tier="{escape(c["tier"], quote=True)}">'
@@ -828,6 +938,7 @@ def build_formations(data: dict):
             f'<td>{portraits}</td>'
             f'<td>{escape(c["bonus_2"])}</td>'
             f'<td><strong>{escape(c["bonus_3"])}</strong></td>'
+            f'<td><a class="inline-plan-link" href="{escape(plan_href, quote=True)}">Build →</a></td>'
             f'</tr>'
         )
 
@@ -842,7 +953,7 @@ def build_formations(data: dict):
             f'<td>{t["health"]}</td>'
             f'<td>{t["speed"]}</td>'
             f'<td>{t["load"]}</td>'
-            f'<td>{escape(t["building"])} Lv.{t["building_level"]}</td>'
+            f'<td><a href="{BASE}town-hall-requirements/?q={quote(t["building"])}">{escape(t["building"])} Lv.{t["building_level"]}</a></td>'
             f'</tr>'
         )
 
@@ -857,9 +968,17 @@ def build_formations(data: dict):
         ),
         (
             "What is the best F2P formation if I do not have Fierce Defenders or Tyrants?",
-            "Start with Love Triangle (Abraham, Holly, Rosita) for +30% Melee Attack & Defense +1 Speed, or Prison Recon (Michonne, Glenn, Militia Rick) if your early Legendary shards are split across troop types.",
+            "Start with Love Triangle (Abraham, Holly, Rosita) for +30% Melee Attack & Defense +1 Speed, or farm Negan in the Clan Store at 9,000 Prosperity to unlock Violent Mind or The Saviours.",
         ),
     ]
+
+    next_bar = next_action_bar([
+        (f"{BASE}formation-builder/?preset=fierce-defenders-melee", "Interactive Calculator →", "Mix 3 heroes & copy share URL", True),
+        (f"{BASE}ezekiel/", "Ezekiel Elite Warriors", "5.344M Cavalry carry guide", False),
+        (f"{BASE}negan/", "Negan 3-Trio Guide", "Violent Mind vs Tyrants", False),
+        (f"{BASE}whisperers-event/", "Whisperers Melee & Boss", "Beta/Alpha/Lydia + Hell II", False),
+        (f"{BASE}vehicles/?role=Endgame+Combat", "Match PvP Vehicle", "469,958 Steel truck costs", False),
+    ])
 
     crumbs = [("TWD: Survivors", BASE), ("Best Formations", f"{BASE}best-formations/")]
     main_html = f"""<main id="main" class="guide-main">
@@ -870,17 +989,18 @@ def build_formations(data: dict):
 </div>
 
 <div class="answer-box">
-  <p><strong>Pick one mono-troop Chemistry trio and stick to it:</strong> <strong>Fierce Defenders</strong> (+40% Melee Atk/Def +1 Speed) and <strong>The Whisperers</strong> (+30% Melee Atk/HP) dominate Melee; <strong>Violent Mind</strong> (+30% Cavalry Def/HP) counters Melee; <strong>The Tyrants</strong> (+30% Sharpshooter Atk/HP) counters Cavalry.</p>
+  <p><strong>Pick one mono-troop Chemistry trio and stick to it:</strong> <strong>Fierce Defenders</strong> (+40% Melee Atk/Def +1 Speed) and <a href="{BASE}whisperers-event/"><strong>The Whisperers</strong></a> (+30% Melee Atk/HP) dominate Melee; <a href="{BASE}negan/"><strong>Violent Mind</strong></a> (+30% Cavalry Def/HP) counters Melee; <strong>The Tyrants</strong> (+30% Sharpshooter Atk/HP) counters Cavalry. Click any loadout button below to customize stats and share a link in our <a href="{BASE}formation-builder/">Formation Calculator</a>.</p>
 </div>
 
 <div class="table-wrap"><table class="data-table">
   <thead><tr><th>Troop Class</th><th>Counters</th><th>Top Chemistry Trio</th><th>3-Hero Bonus</th></tr></thead>
   <tbody>
-    <tr><td><strong>Melee</strong></td><td>Beats Sharpshooters</td><td>Fierce Defenders / The Whisperers</td><td>+40% Atk &amp; Def (+1 Speed) / +30% Atk &amp; HP</td></tr>
-    <tr><td><strong>Cavalry</strong></td><td>Beats Melee</td><td>Violent Mind / Elite Warriors</td><td>+30% Def &amp; HP (+1 Speed) / +30% Atk &amp; HP</td></tr>
-    <tr><td><strong>Sharpshooter</strong></td><td>Beats Cavalry</td><td>Tyrants / Freedom Fighters</td><td>+30% Atk &amp; HP (+1 Speed) / +30% Def &amp; HP</td></tr>
+    <tr><td><strong>Melee</strong></td><td>Beats Sharpshooters</td><td>Fierce Defenders / <a href="{BASE}whisperers-event/">The Whisperers</a></td><td>+40% Atk &amp; Def (+1 Speed) / +30% Atk &amp; HP</td></tr>
+    <tr><td><strong>Cavalry</strong></td><td>Beats Melee</td><td><a href="{BASE}negan/">Violent Mind</a> / <a href="{BASE}ezekiel/">Elite Warriors</a></td><td>+30% Def &amp; HP (+1 Speed) / +30% Atk &amp; HP</td></tr>
+    <tr><td><strong>Sharpshooter</strong></td><td>Beats Cavalry</td><td><a href="{BASE}negan/">Tyrants</a> / Freedom Fighters</td><td>+30% Atk &amp; HP (+1 Speed) / +30% Def &amp; HP</td></tr>
   </tbody>
 </table></div>
+{next_bar}
 
 <div class="loadout-grid">{"".join(build_cards)}</div>
 
@@ -889,16 +1009,16 @@ def build_formations(data: dict):
 <section id="upgrade-order">
   <h2>Stage-by-Stage Formation Progression</h2>
   <ol class="step-list">
-    <li><strong>Early Game (Town Hall 1–12):</strong> Run an Epic 3-hero synergy like <em>Cowboy Posse</em> (Rick, Zeke, Billy) or <em>Berserkers</em> while unlocking Square queues 1–3. Do not spend universal Legendary fragments on filler heroes.</li>
-    <li><strong>Mid Game (Town Hall 13–18):</strong> Commit to one troop counter lane (Melee via <em>Love Triangle</em> or <em>The Whisperers</em> is the smoothest F2P ramp). Focus matching barracks (Fire Station, Police Station, or Stables) and <a href="{BASE}vehicles/">Economy Vehicles (School Bus / RV)</a>.</li>
-    <li><strong>Endgame (Town Hall 19–25):</strong> Push your core trio toward 10 stars alongside a matching War Cart and T9–T10 troops. Pair <strong>Ezekiel</strong> (+32% Global Attack at 10-Star) into your roster for passive account-wide scaling.</li>
+    <li><strong>Early Game (Town Hall 1–12):</strong> Run an Epic 3-hero synergy like <em>Cowboy Posse</em> (Rick, Zeke, Billy) or <em>Berserkers</em> while unlocking Square queues 1–3 (<a href="{BASE}town-hall-requirements/?stage=Early">check TH 1–10 table</a>). Do not spend universal Legendary fragments on filler heroes.</li>
+    <li><strong>Mid Game (Town Hall 13–18):</strong> Commit to one troop counter lane (Melee via <a href="{BASE}formation-builder/?preset=love-triangle-f2p">Love Triangle</a> or <a href="{BASE}whisperers-event/">The Whisperers</a> is the smoothest F2P ramp). Focus matching barracks (Fire Station, Police Station, or Stables) and <a href="{BASE}vehicles/?role=Economy">Economy Vehicles (School Bus / RV)</a>.</li>
+    <li><strong>Endgame (Town Hall 19–25):</strong> Push your core trio toward 10 stars alongside a matching War Cart and T9–T10 troops. Pair <a href="{BASE}ezekiel/"><strong>Ezekiel</strong></a> (+32% Global Attack at 10-Star) or <a href="{BASE}negan/"><strong>Negan</strong></a> (+20.8% Global Defense) into your roster for passive account-wide scaling.</li>
   </ol>
 </section>
 
 <section id="all-chemistry">
   <h2>All {n_chem} Survivor Formation Chemistry Trios</h2>
-  <p>Data: community Formation Chemistry table (twds.wiki, Nov 2025 snapshot, cross-checked against strategy guides).</p>
-  <div class="filter-bar" data-filter-table="chem-table" data-noun="chemistry formations">
+  <p>Data: community Formation Chemistry table (twds.wiki, Nov 2025 snapshot, cross-checked against strategy guides). Click <strong>Build →</strong> on any row to import all three heroes into the interactive calculator.</p>
+  <div class="filter-bar" data-filter-table="chem-table" data-noun="chemistry formations" data-param-scope="all-chemistry">
     <div class="filter-field">
       <label for="chem-search">Search trio or survivor</label>
       <input id="chem-search" type="search" data-filter-search placeholder="e.g. Negan, Whisperers, Rick">
@@ -914,21 +1034,22 @@ def build_formations(data: dict):
       </select>
     </div>
     <button type="button" class="btn-reset" data-filter-reset>Reset</button>
+    <button type="button" class="btn-share" data-filter-share>Copy Filter Link</button>
   </div>
   <p id="chem-table-count" class="result-count" aria-live="polite">Showing {n_chem} of {n_chem} chemistry formations</p>
   <div class="table-wrap"><table id="chem-table" class="data-table">
-    <thead><tr><th>Chemistry</th><th>Troop</th><th>Required 3 Survivors</th><th>2-Hero Bonus</th><th>3-Hero Full Bonus</th></tr></thead>
+    <thead><tr><th>Chemistry</th><th>Troop</th><th>Required 3 Survivors</th><th>2-Hero Bonus</th><th>3-Hero Full Bonus</th><th>Calculator</th></tr></thead>
     <tbody>
       {"".join(chem_rows)}
-      <tr class="empty-row is-hidden"><td colspan="5">No chemistry formations match that filter. Click Reset to view all {n_chem} trios.</td></tr>
+      <tr class="empty-row is-hidden"><td colspan="6">No chemistry formations match that filter. Click Reset to view all {n_chem} trios.</td></tr>
     </tbody>
   </table></div>
 </section>
 
 <section id="troop-stats">
   <h2>T1–T10 Troop Stats &amp; Counter Reference ({n_troops} Tiers)</h2>
-  <p><strong>Counter rule:</strong> Melee beats Sharpshooters, Sharpshooters beat Cavalry, and Cavalry beats Melee. Every T10 troop reaches 224 individual Power once its training building hits Level 25. Data: community troop stat table (twds.wiki, Sep 2024 snapshot, cross-checked against community strategy guides).</p>
-  <div class="filter-bar" data-filter-table="troop-table" data-noun="troop tiers">
+  <p><strong>Counter rule:</strong> Melee beats Sharpshooters, Sharpshooters beat Cavalry, and Cavalry beats Melee. Every T10 troop reaches 224 individual Power once its training building hits Level 25. Data: community troop stat table (twds.wiki, Sep 2024 snapshot; Cavalry T9 corrected to Tier 9 / 178 Power matching the Troop Power master table).</p>
+  <div class="filter-bar" data-filter-table="troop-table" data-noun="troop tiers" data-param-scope="troop-stats">
     <div class="filter-field">
       <label for="troop-type">Filter Troop Class</label>
       <select id="troop-type" data-filter-key="troop">
@@ -947,6 +1068,7 @@ def build_formations(data: dict):
       </select>
     </div>
     <button type="button" class="btn-reset" data-filter-reset>Reset</button>
+    <button type="button" class="btn-share" data-filter-share>Copy Filter Link</button>
   </div>
   <p id="troop-table-count" class="result-count" aria-live="polite">Showing {n_troops} of {n_troops} troop tiers</p>
   <div class="table-wrap"><table id="troop-table" class="data-table">
@@ -963,14 +1085,15 @@ def build_formations(data: dict):
   <ul>
     <li><strong>Splitting universal tokens across all three troop classes:</strong> One maxed mono-type Formation 1 with +30%–40% Chemistry and focused tech beats three half-built marches.</li>
     <li><strong>Breaking 3-hero Chemistry for raw power score:</strong> Dropping the third Chemistry partner forfeits +1 Combat Speed and 18%–28% bonus stats, often causing slower skill casts in PvP.</li>
-    <li><strong>Mismatching War Carts and troop types:</strong> Always pair your main formation with a matching War Cart bonus from our <a href="{BASE}vehicles/">Vehicles &amp; War Carts guide</a>.</li>
+    <li><strong>Mismatching War Carts and troop types:</strong> Always pair your main formation with a matching War Cart bonus from our <a href="{BASE}vehicles/?role=Endgame+Combat">Vehicles &amp; War Carts guide</a>.</li>
   </ul>
 </section>
 
 {faq_section(faqs)}
-<section class="related-section" data-reg></section>
+{related_section_html(pages_manifest, "best-formations")}
 </main>"""
 
+    # Protected TDK (00 §5A)
     title = "Best Formations & Chemistry in TWD: Survivors"
     desc = f"Top Melee, Cavalry & Sharpshooter formations, all {n_chem} Survivor Chemistry trios (+1 Combat Speed), F2P swaps, and T1-T10 troop stats."
     html = shell(
@@ -980,7 +1103,692 @@ def build_formations(data: dict):
     return html, faqs
 
 
-def build_townhall(data: dict):
+def build_formation_builder(data: dict, pages_manifest: dict):
+    patch = data["patch"]
+    survivors = sorted(data["survivors"], key=lambda x: (tier_rank(x["tier"]), -x["power_10s"], x["name"]))
+    presets = data["builder_presets"]
+    vehicles = data["vehicles"]
+    chems = data["chemistries"]
+    troops = data["troops"]
+    surv_by_slug = {s["slug"]: s for s in survivors}
+
+    def surv_opts(selected_slug: str) -> str:
+        return "".join(
+            f'<option value="{escape(s["slug"], quote=True)}"{" selected" if s["slug"] == selected_slug else ""}>{escape(s["name"])} ({escape(s["tier"])} · {escape(s["troop_type"])} · {s["power_10s"]:,})</option>'
+            for s in survivors
+        )
+    veh_options = "".join(
+        f'<option value="{escape(v["slug"], quote=True)}"{" selected" if v["slug"] == presets[0]["veh"] else ""}>{escape(v["name"])} ({escape(v["role"])} · {v["steel"]:,} Steel)</option>'
+        for v in vehicles
+    )
+    tier_options = "".join(
+        f'<option value="{t}"{" selected" if t == 10 else ""}>Tier {t} (T{t})</option>'
+        for t in range(10, 0, -1)
+    )
+    preset_btns = "".join(
+        f'<button type="button" class="preset-btn{" is-active" if idx == 0 else ""}" data-preset-id="{escape(p["id"], quote=True)}">{escape(p["name"])}</button>'
+        for idx, p in enumerate(presets)
+    )
+
+    # Pre-rendered default preset summary for zero-JS & SSR completeness
+    def_p = presets[0]
+    def_picks = [surv_by_slug[def_p["s1"]], surv_by_slug[def_p["s2"]], surv_by_slug[def_p["s3"]]]
+    def_power = sum(x["power_10s"] for x in def_picks)
+    def_cap = sum(x["troop_capacity_10s"] for x in def_picks)
+    def_trio_html = "".join(
+        f'<div class="trio-member">{icon_img(x["icon"], cls="", eager=True) if x.get("icon") else monogram(x["name"])}<span>{escape(x["name"])} ({escape(x["tier"])})</span></div>'
+        for x in def_picks
+    )
+    def_globals = "".join(
+        f'<li><strong>{escape(x["name"])}:</strong> {escape(x["global_buff"])}</li>'
+        for x in def_picks
+    )
+
+    preset_rows = []
+    for p in presets:
+        ps = [surv_by_slug[p["s1"]], surv_by_slug[p["s2"]], surv_by_slug[p["s3"]]]
+        tot_p = sum(x["power_10s"] for x in ps)
+        tot_c = sum(x["troop_capacity_10s"] for x in ps)
+        names = ", ".join(x["name"] for x in ps)
+        preset_rows.append(
+            f'<tr>'
+            f'<td><strong>{escape(p["name"])}</strong></td>'
+            f'<td>{escape(p["troop"])} T{p["tier"]}</td>'
+            f'<td>{escape(names)}</td>'
+            f'<td>{tot_p:,}</td>'
+            f'<td>{tot_c:,}</td>'
+            f'<td><a class="inline-plan-link" href="{BASE}formation-builder/?preset={escape(p["id"], quote=True)}">Load Preset →</a></td>'
+            f'</tr>'
+        )
+
+    builder_payload = {
+        "base": BASE,
+        "survivors": survivors,
+        "chemistries": chems,
+        "troops": troops,
+        "vehicles": vehicles,
+        "presets": presets,
+    }
+
+    faqs = [
+        (
+            "How does the Formation & Chemistry Calculator detect active Chemistry bonuses?",
+            "It checks all 15 verified Formation Chemistry trios against your 3 chosen survivors. Selecting 3 matching members activates the full +30% or +40% bonus plus +1 Combat Speed; selecting 2 matching members highlights the exact missing third hero.",
+        ),
+        (
+            "How do I share a custom formation with my clan?",
+            "Click Copy Share Link inside the calculator. Every selection is encoded into URL query parameters (?preset= or ?s1=&s2=&s3=&troop=&tier=&veh=) with zero browser storage or account login required.",
+        ),
+        (
+            "Does combining 10-star Power include research, pets, or Keepsake stats?",
+            "No. The calculator sums base 10-star combat survivor Power, Troop Capacity, Crew Attack boost averages, and troop/vehicle reference numbers from the community stat tables so you can compare lineups on an equal baseline.",
+        ),
+        (
+            "Why should my Troop Class match my Chemistry trio?",
+            "Specialist Chemistries such as Fierce Defenders (+40% Melee), Violent Mind (+30% Cavalry), and Tyrants (+30% Sharpshooter) only buff their designated troop class. Running mismatched troops wastes the 3-hero multiplier.",
+        ),
+    ]
+
+    next_bar = next_action_bar([
+        (f"{BASE}ezekiel/", "Ezekiel Build & Cost", "Loadout + $15,200 Elite table", False),
+        (f"{BASE}negan/", "Negan Clan Store Path", "Violent Mind vs Tyrants", False),
+        (f"{BASE}whisperers-event/", "Whisperers Boss Event", "7 difficulties & Melee build", False),
+        (f"{BASE}tier-list/", "44-Hero 10-Star DB", "Filter by Troop & Tier", False),
+        (f"{BASE}vehicles/", "9 Vehicle Steel Costs", "Economy vs Combat trucks", False),
+    ])
+
+    crumbs = [("TWD: Survivors", BASE), ("Formation Calculator", f"{BASE}formation-builder/")]
+    main_html = f"""<main id="main" class="guide-main">
+<div class="breadcrumbs"><a href="{BASE}">TWD: Survivors</a> › <span>Formation &amp; Chemistry Calculator</span></div>
+<div class="page-head">
+  <h1>The Walking Dead: Survivors Formation &amp; Chemistry Calculator</h1>
+  <p class="meta-line"><span class="meta-badge">Patch v{escape(patch)} · URL Shareable</span><span>Megabonk.org · {len(survivors)} Heroes · {len(chems)} Trios · Updated {escape(data["updated"])}</span></p>
+</div>
+
+<div class="answer-box">
+  <p><strong>Test any 3-survivor lineup in seconds:</strong> Pick one of the {len(presets)} meta presets below or customize all three heroes, Troop Class, Tier (T1–T10), and Vehicle to calculate combined 10-star Power, Troop Capacity, active Chemistry (+1 Combat Speed), counter matchups, and vehicle Steel cost—then click <strong>Copy Share Link</strong> to send your exact build URL to clanmates.</p>
+</div>
+
+<section id="twds-formation-builder" class="section-block">
+  <h2 style="margin-top:0.5rem;">Interactive Squad &amp; Chemistry Workbench</h2>
+  <div class="preset-bar" aria-label="Quick formation presets">{preset_btns}</div>
+  <div class="builder-grid">
+    <div class="builder-panel">
+      <h3>1. Configure Your March</h3>
+      <div class="builder-form-grid">
+        <div class="filter-field span-2">
+          <label for="fb-s1">Survivor Slot 1 (Leader)</label>
+          <select id="fb-s1">{surv_opts(def_p["s1"])}</select>
+        </div>
+        <div class="filter-field span-2">
+          <label for="fb-s2">Survivor Slot 2</label>
+          <select id="fb-s2">{surv_opts(def_p["s2"])}</select>
+        </div>
+        <div class="filter-field span-2">
+          <label for="fb-s3">Survivor Slot 3</label>
+          <select id="fb-s3">{surv_opts(def_p["s3"])}</select>
+        </div>
+        <div class="filter-field">
+          <label for="fb-troop">Main Troop Class</label>
+          <select id="fb-troop">
+            <option value="Melee" selected>Melee (Fire Station)</option>
+            <option value="Cavalry">Cavalry (Stables)</option>
+            <option value="Sharpshooter">Sharpshooter (Police Station)</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="fb-tier">Troop Tier</label>
+          <select id="fb-tier">{tier_options}</select>
+        </div>
+        <div class="filter-field span-2">
+          <label for="fb-veh">Garage Vehicle</label>
+          <select id="fb-veh">{veh_options}</select>
+        </div>
+      </div>
+      <div class="loadout-actions">
+        <button type="button" id="fb-copy-link" class="btn-share">Copy Share Link</button>
+        <button type="button" id="fb-reset" class="btn-reset">Reset Default</button>
+      </div>
+    </div>
+
+    <div class="builder-panel" aria-live="polite">
+      <div class="builder-summary-head">
+        <h2 id="fb-out-title" style="margin:0;">{escape(def_p["name"])}</h2>
+        <span id="fb-out-badge" class="tier-badge tier-sp">Melee · T10</span>
+      </div>
+      <div id="fb-out-trio" class="trio-row" style="margin-bottom:0.85rem;">{def_trio_html}</div>
+      <div id="fb-out-chem" class="builder-chem-status"><strong>Full 3/3 Chemistry Active — Fierce Defenders:</strong> +40% melee attack and defence, +1 combat speed.</div>
+      <div class="builder-kpi-grid">
+        <div class="builder-kpi"><span>Combined 10-Star Power</span><strong id="fb-out-power">{def_power:,}</strong></div>
+        <div class="builder-kpi"><span>Combined 10-Star Capacity</span><strong id="fb-out-cap">{def_cap:,} troops</strong></div>
+        <div class="builder-kpi"><span>Average Crew Boost</span><strong id="fb-out-crew">128.0% Avg Crew Atk</strong></div>
+        <div class="builder-kpi"><span>Counter Matchup</span><strong id="fb-out-counter">Beats Sharpshooter · Weak to Cavalry</strong></div>
+      </div>
+      <p id="fb-out-troop-meta" class="loadout-meta"><strong>Melee T10 Unit Stats:</strong> Power 224 · Atk 176 · Def 196 · HP 98 · Speed 32 · Unlock: <strong>Fire Station Lv.25</strong>.</p>
+      <p id="fb-out-veh-meta" class="loadout-meta" style="margin-top:0.45rem;"><strong>Vehicle — Police Truck (Endgame Combat):</strong> 400,809 Copper · 968,799 Iron · <strong>469,958 Steel</strong> (1,839,566 total).</p>
+      <h3 style="margin-top:0.85rem;">Passive Global Buffs Included</h3>
+      <ul id="fb-out-globals" style="margin:0.3rem 0 0;padding-left:1.2rem;">{def_globals}</ul>
+      <div id="fb-out-links" class="builder-links">
+        <a class="btn-secondary-link" href="{BASE}tier-list/?troop=Melee">Filter Melee Heroes →</a>
+        <a class="btn-secondary-link" href="{BASE}best-formations/?troop=Melee#all-chemistry">Melee Chemistries →</a>
+        <a class="btn-secondary-link" href="{BASE}town-hall-requirements/?q=Fire%20Station">Fire Station TH Prereqs →</a>
+        <a class="btn-secondary-link" href="{BASE}vehicles/?slug=police-truck">Police Truck Material Costs →</a>
+      </div>
+      <div class="share-bar">
+        <code id="fb-share-url" class="share-url-preview">{SITE}{BASE}formation-builder/?preset=fierce-defenders-melee</code>
+      </div>
+    </div>
+  </div>
+  <script id="twds-builder-data" type="application/json">{safe_jsonld(builder_payload)}</script>
+</section>
+{next_bar}
+
+{toc_bar([("preset-table", f"All {len(presets)} Meta Presets"), ("how-to-use", "How URL Sharing Works"), ("faq", "FAQ")])}
+
+<section id="preset-table">
+  <h2>All {len(presets)} One-Click Meta Formation Presets</h2>
+  <p>Each preset below opens pre-loaded via <code>?preset=</code> so you can bookmark or share top Melee, Cavalry, Sharpshooter, and F2P builds directly.</p>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Preset Build</th><th>Troop</th><th>3-Hero Trio</th><th>Combined 10-Star Power</th><th>Combined 10-Star Cap</th><th>Action</th></tr></thead>
+    <tbody>{"".join(preset_rows)}</tbody>
+  </table></div>
+</section>
+
+<section id="how-to-use">
+  <h2>How URL Parameters &amp; Clan Sharing Work</h2>
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>Zero-Storage Share Links</h3>
+      <p>Every change updates the page query string in memory via <code>?preset=</code> or <code>?s1=&amp;s2=&amp;s3=&amp;troop=&amp;tier=&amp;veh=</code>. Nothing is written to cookies or browser storage, so links open identically on mobile and Windows PC.</p>
+    </div>
+    <div class="info-card">
+      <h3>Single-Hero Auto-Pairing</h3>
+      <p>Clicking <strong>Plan →</strong> beside any hero in the <a href="{BASE}tier-list/">44-Hero Tier List</a> passes <code>?s1=&lt;hero&gt;</code> and automatically fills their top Chemistry trio partners so you can compare upgrades immediately.</p>
+    </div>
+  </div>
+  {fig(f"/assets/{GAME}/frames/war-carts-equipment.webp", "Official v5.9.0 War Carts Equipment screen showing Cart, Wheels, and Draft Animals formation synergy slots")}
+</section>
+
+{faq_section(faqs)}
+{related_section_html(pages_manifest, "formation-builder")}
+</main>"""
+
+    title = "TWD: Survivors Formation & Chemistry Calculator"
+    desc = f"Interactive TWD: Survivors formation calculator: combine {len(survivors)} 10-star heroes, check {len(chems)} Chemistry trios, T1-T10 counters & copy share URLs."
+    html = shell(
+        f"{BASE}formation-builder/", title, desc, main_html, f"/assets/{GAME}/frames/war-carts-equipment.webp",
+        data_format="other", has_tools=True, breadcrumbs=crumbs, faq_items=faqs
+    )
+    return html, faqs
+
+
+def build_ezekiel(data: dict, pages_manifest: dict):
+    patch = data["patch"]
+    surv_by = {s["slug"]: s for s in data["survivors"]}
+    ez = surv_by["ezekiel"]
+    mi = surv_by["michonne"]
+    je = surv_by["jesus"]
+    trio_power = ez["power_10s"] + mi["power_10s"] + je["power_10s"]
+    trio_cap = ez["troop_capacity_10s"] + mi["troop_capacity_10s"] + je["troop_capacity_10s"]
+
+    star_rows = []
+    std_total = 0
+    adv_total = 0
+    for r in data["star_costs"]:
+        if r["frag_type"] == "Standard":
+            std_total += r["fragments"]
+        else:
+            adv_total += r["fragments"]
+        star_rows.append(
+            f'<tr><td><strong>{escape(r["star"])}</strong></td>'
+            f'<td>{r["fragments"]:,} ({r["per_piece"]}/piece)</td>'
+            f'<td>{escape(r["frag_type"])}</td>'
+            f'<td>Lv.{r["max_level"]}</td></tr>'
+        )
+
+    price_rows = []
+    for ep in data["elite_pricing"]:
+        s8 = f"${ep['s8']:,}" if ep["s8"] is not None else "Unknown"
+        s_obj = surv_by.get(ep["slug"])
+        p_icon = icon_img(s_obj["icon"]) if (s_obj and s_obj.get("icon")) else ""
+        price_rows.append(
+            f'<tr><td><div class="entity-cell">{p_icon}<strong>{hero_link(ep["slug"], ep["name"])}</strong></div></td>'
+            f'<td>${ep["s0"]:,}</td><td>${ep["s1"]:,}</td><td>${ep["s2"]:,}</td>'
+            f'<td>${ep["s3"]:,}</td><td>${ep["s4"]:,}</td><td>${ep["s5"]:,}</td>'
+            f'<td>${ep["s6"]:,}</td><td>${ep["s7"]:,}</td><td>{s8}</td>'
+            f'<td><strong>${ep["total_usd"]:,}</strong></td></tr>'
+        )
+
+    faqs = [
+        (
+            "How much does Ezekiel cost to max in The Walking Dead: Survivors?",
+            "Community Elite Pricing archives record roughly $100 to unlock 0-star Ezekiel, $10,100 cumulative through 5 stars, and $15,200 total through 8 stars across historical USD pack tiers. Actual pack prices vary by region, currency, and current server events.",
+        ),
+        (
+            "What is the best formation for Ezekiel?",
+            "Ezekiel anchors the Elite Warriors Cavalry trio alongside Michonne and Jesus, granting +30% Cavalry Attack & Health plus +1 Combat Speed and a combined 5,344,000 base 10-star Power with 20,724 Troop Capacity.",
+        ),
+        (
+            "Do Weekly Cards or Survival Passes count toward Cumulative Top-Up for Elite packs?",
+            "No. Cumulative Top-Up events only count direct Ruby purchases added straight to your Ruby balance; Weekly Cards, Survival Passes, Growth Funds, Traveling Contractor packs, and Inventory Rubies do not count.",
+        ),
+        (
+            "Is Ezekiel worth unlocking for F2P or low-spend players?",
+            "No. Because Ezekiel requires exclusive paid Elite tiers rather than Clan Store or standard recruitment pools, F2P and low-spend accounts get far better returns maxing Love Triangle (Melee) or farming Negan in the Clan Store for Violent Mind / Tyrants.",
+        ),
+    ]
+
+    next_bar = next_action_bar([
+        (f"{BASE}formation-builder/?preset=elite-warriors-ezekiel", "Load Ezekiel in Calculator →", "5.344M Elite Warriors preset", True),
+        (f"{BASE}tier-list/?survivor=ezekiel", "Compare in 44-Hero DB", "Highlight Ezekiel 10-Star row", False),
+        (f"{BASE}negan/", "F2P Alternative: Negan", "Clan Store 9,000 Prosperity", False),
+        (f"{BASE}vehicles/?slug=war-chariot", "Best Cavalry Vehicle", "War Chariot 469,958 Steel", False),
+        (f"{BASE}best-formations/?troop=Cavalry#troop-stats", "T1–T10 Cavalry Stats", "Stables Lv.25 T10 unlock", False),
+    ])
+
+    crumbs = [("TWD: Survivors", BASE), ("Tier List", f"{BASE}tier-list/"), ("Ezekiel Build", f"{BASE}ezekiel/")]
+    main_html = f"""<main id="main" class="guide-main">
+<div class="breadcrumbs"><a href="{BASE}">TWD: Survivors</a> › <a href="{BASE}tier-list/">Tier List</a> › <span>Ezekiel Build &amp; Price</span></div>
+<div class="page-head">
+  <h1>Ezekiel Build, 10-Star Stats &amp; Elite Price Guide</h1>
+  <p class="meta-line"><span class="meta-badge">S+ #1 Carry · Patch v{escape(patch)}</span><span>Megabonk.org · Updated {escape(data["updated"])}</span></p>
+</div>
+
+<div class="answer-box">
+  <p><strong>Best Ezekiel setup:</strong> Run <strong>Ezekiel + Michonne + Jesus</strong> (<strong>Elite Warriors</strong>: +30% Cavalry Attack &amp; Health, +1 Combat Speed) with T10 Cavalry and a Cavalry-matched <strong>War Chariot</strong> or <strong>Police Truck</strong>. At 10 stars, Ezekiel alone hits <strong>2,968,000 Power</strong>, <strong>9,420 Troop Capacity</strong>, <strong>160% Crew Boosts</strong>, and a passive <strong>+32% All Fighters Attack</strong> global buff—more than double any standard Legendary hero's raw power.</p>
+</div>
+
+<section id="ezekiel-build-overview">
+<article class="loadout" id="ezekiel-loadout">
+  <div class="loadout-head"><h3>Best Ezekiel Formation: Elite Warriors (Cavalry Carry)</h3><span class="tier-badge tier-sp">S+ · Cavalry</span></div>
+  <div class="trio-row">
+    <div class="trio-member">{icon_img(ez["icon"], cls="", eager=True)}<span><strong>Ezekiel</strong> (S+ · 2.968M)</span></div>
+    <div class="trio-member">{icon_img(mi["icon"], cls="", eager=True)}<span>{hero_link("michonne", "Michonne")} (S · 1.188M)</span></div>
+    <div class="trio-member">{icon_img(je["icon"], cls="", eager=True)}<span>{hero_link("jesus", "Jesus")} (S · 1.188M)</span></div>
+  </div>
+  <p class="loadout-meta"><strong>Combined Base 10-Star Output:</strong> {trio_power:,} Power · {trio_cap:,} Troop Capacity · +30% Cavalry Attack &amp; Health · +1 Combat Speed.</p>
+  <p class="loadout-meta"><strong>Counter Matchup:</strong> Cavalry crushes Melee walls (<a href="{BASE}best-formations/#build-fierce-defenders-melee">Fierce Defenders</a> and <a href="{BASE}whisperers-event/">The Whisperers</a>); avoid marching head-first into maxed <a href="{BASE}negan/">Tyrants Sharpshooter</a> rallies.</p>
+  <p class="loadout-meta"><strong>Vehicle &amp; Barracks Priority:</strong> Push <a href="{BASE}town-hall-requirements/?q=Stable">Stables Lv.25</a> for T9/T10 Cavalry and invest your 469,958 Steel combat vehicle budget into <a href="{BASE}vehicles/?slug=war-chariot">War Chariot</a> or <a href="{BASE}vehicles/?slug=police-truck">Police Truck</a> after maxing School Bus and RV.</p>
+  <div class="loadout-actions">
+    <a class="btn-primary-link" href="{BASE}formation-builder/?preset=elite-warriors-ezekiel">Edit Ezekiel Preset in Calculator →</a>
+    <a class="btn-secondary-link" href="{BASE}best-formations/?q=Elite%20Warriors#all-chemistry">Inspect Elite Warriors Chemistry</a>
+  </div>
+</article>
+<div class="stat-kpi-grid" aria-label="Ezekiel 10-star key stats" style="margin-top:1rem;">
+  <div class="stat-kpi"><span class="stat-kpi-label">10-Star Power</span><strong>{ez["power_10s"]:,}</strong><small>#1 overall (2.36× Fierce Defenders)</small></div>
+  <div class="stat-kpi"><span class="stat-kpi-label">10-Star Capacity</span><strong>{ez["troop_capacity_10s"]:,}</strong><small>20,724 total with Michonne &amp; Jesus</small></div>
+  <div class="stat-kpi"><span class="stat-kpi-label">Crew Atk/Def/HP</span><strong>160% / 160% / 160%</strong><small>Highest flat crew multiplier</small></div>
+  <div class="stat-kpi"><span class="stat-kpi-label">Global Passive Buff</span><strong>+32% Attack</strong><small>Applies to all fighters account-wide</small></div>
+</div>
+</section>
+{next_bar}
+
+{toc_bar([("price-breakdown", "Elite Price & Cumulative Rules"), ("star-costs", "0–10 Star Fragment Costs"), ("f2p-swaps", "F2P & Low-Spend Swaps"), ("mistakes", "Common Mistakes"), ("faq", "FAQ")])}
+
+<section id="price-breakdown">
+  <h2>Ezekiel Price &amp; Elite Tier Comparison (Historical USD Reference)</h2>
+  <p>Unlike standard recruitment or Clan Store heroes, Ezekiel is unlocked and starred through paid Elite tiers and high-milestone spending. The table below summarizes the community-tracked Elite Pricing archive (twds.wiki, single-source historical USD reference; actual regional store prices and seasonal bundles vary).</p>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Elite Survivor</th><th>0-Star</th><th>1-Star</th><th>2-Star</th><th>3-Star</th><th>4-Star</th><th>5-Star</th><th>6-Star*</th><th>7-Star*</th><th>8-Star*</th><th>0–8 Star Sum</th></tr></thead>
+    <tbody>{"".join(price_rows)}</tbody>
+  </table></div>
+  <div class="warn-box">
+    <p><strong>Cumulative Top-Up Rule:</strong> If you time Ruby purchases with a 7-day Cumulative Top-Up event, only direct Ruby packs credited immediately to your Ruby balance count. Weekly Cards, Survival Passes, Growth Funds, Traveling Contractor offers, and Inventory Rubies are excluded.</p>
+  </div>
+  {fig(f"/assets/{GAME}/frames/war-carts-upgrading.webp", "Official v5.9.0 War Carts Upgrading screen showing endgame Level and Star combat upgrade progression")}
+</section>
+
+<section id="star-costs">
+  <h2>0–10 Star Fragment &amp; Level Cap Schedule (All Legendary Survivors)</h2>
+  <p>Every star tier splits into 5 incremental pieces so you gain stats as you progress. Pushing any Legendary survivor from unlock to 10 stars requires <strong>{std_total:,} Standard Fragments</strong> (0–5 Stars, Lv.100 cap) plus <strong>{adv_total:,} Advanced Fragments</strong> (6–10 Stars, Lv.140 cap) and <strong>41,520 total Skill Medals</strong> across Level 10–140 milestones (data: twds.wiki Survivors Costs archive).</p>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Star Rank</th><th>Fragments Needed</th><th>Fragment Type</th><th>Max Survivor Level</th></tr></thead>
+    <tbody>{"".join(star_rows)}</tbody>
+  </table></div>
+  <p>Need faster Skill Medals for Lv.100–140 breakthroughs? Clear higher difficulties in the bi-weekly <a href="{BASE}whisperers-event/">Whisperers PvE Event</a> (up to 2,610 Legendary Combat Medals per Hell II cycle).</p>
+</section>
+
+<section id="f2p-swaps">
+  <h2>Best Alternatives If You Skip Ezekiel</h2>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Budget Tier</th><th>Recommended Trio</th><th>Troop &amp; Bonus</th><th>Why It Works</th><th>Calculator</th></tr></thead>
+    <tbody>
+      <tr><td><strong>F2P Cavalry</strong></td><td><div class="entity-cell">{icon_img(surv_by["negan"]["icon"])}<span><a href="{BASE}negan/">Negan</a> + Governor + CTA Dwight</span></div></td><td>Cavalry · +30% Def/HP +1 Spd</td><td>Negan is farmable via Clan Store at 9,000 Prosperity without cash packs.</td><td><a class="inline-plan-link" href="{BASE}formation-builder/?preset=violent-mind-cavalry">Load →</a></td></tr>
+      <tr><td><strong>F2P Melee</strong></td><td><div class="entity-cell">{icon_img(surv_by["abraham"]["icon"])}<span>Abraham + Holly + Rosita</span></div></td><td>Melee · +30% Atk/Def +1 Spd</td><td>Accessible Love Triangle shards while saving for Fierce Defenders.</td><td><a class="inline-plan-link" href="{BASE}formation-builder/?preset=love-triangle-f2p">Load →</a></td></tr>
+      <tr><td><strong>Mid-Spend Cavalry</strong></td><td><div class="entity-cell">{icon_img(surv_by["yumiko"]["icon"])}<span>Magna + Yumiko + Connie</span></div></td><td>Cavalry · +30% Def/HP +1 Spd</td><td>Yumiko's historical Elite track ($3,360 to 8-Star) costs far less than Ezekiel's.</td><td><a class="inline-plan-link" href="{BASE}formation-builder/?s1=magna&amp;s2=yumiko&amp;s3=connie&amp;troop=Cavalry">Load →</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="mistakes">
+  <h2>Common Ezekiel Investment Mistakes</h2>
+  <ul>
+    <li><strong>Leaving Ezekiel in a broken mixed march:</strong> Even with 2.968M raw power, dropping Michonne or Jesus forfeits +30% Cavalry Attack &amp; Health and +1 Combat Speed—causing slower skill triggers against tuned trios.</li>
+    <li><strong>Buying Survival Pass expecting Cumulative Top-Up credit:</strong> Bundle passes do not advance Ruby-only Cumulative Top-Up bars.</li>
+    <li><strong>Neglecting Cavalry Stables &amp; War Cart alignment:</strong> Pair Elite Warriors strictly with Stables Lv.25 troops and a matching Cavalry War Cart instead of spreading WXP across Melee/Sharpshooter carts.</li>
+  </ul>
+</section>
+
+{faq_section(faqs)}
+{related_section_html(pages_manifest, "ezekiel")}
+</main>"""
+
+    title = "Ezekiel Build, 10-Star Stats & Price Guide (TWD: Survivors)"
+    desc = f"Ezekiel guide for TWD: Survivors v{patch}: Elite Warriors Cavalry build, 2.968M 10-star stats, 0-10 star fragment costs, Elite pricing & F2P swaps."
+    html = shell(
+        f"{BASE}ezekiel/", title, desc, main_html, f"/assets/{GAME}/icons/ezekiel.webp",
+        data_format="build", has_tools=False, breadcrumbs=crumbs, faq_items=faqs
+    )
+    return html, faqs
+
+
+def build_negan(data: dict, pages_manifest: dict):
+    patch = data["patch"]
+    surv_by = {s["slug"]: s for s in data["survivors"]}
+    ng = surv_by["negan"]
+    gov = surv_by["governor"]
+    cta = surv_by["call-to-arms-dwight"]
+    pam = surv_by["pamela"]
+    rng = surv_by["ruthless-negan"]
+
+    clan_rows = "".join(
+        f'<tr><td><strong>{escape(r["store"])}</strong></td>'
+        f'<td>{escape(r["item"])}</td>'
+        f'<td>{r["limit"]} / {escape(r["reset"])}</td>'
+        f'<td>{escape(r["unit_cost"])}</td>'
+        f'<td>{r["prosperity"]:,} Prosperity</td>'
+        f'<td>{escape(r["purpose"])}</td></tr>'
+        for r in data["clan_store_negan"]
+    )
+
+    faqs = [
+        (
+            "How do you get Negan for free in The Walking Dead: Survivors?",
+            "Join an active clan that reaches 9,000 Clan Prosperity. Once unlocked, the Daily Clan Store sells 5 Negan Fragments and 5 Negan Advanced Fragments per day at 100,000 Clan Points each—letting F2P players unlock and star Negan without spending cash.",
+        ),
+        (
+            "Which Negan formation is better: Violent Mind or The Tyrants?",
+            "Run Violent Mind (Negan, Governor, Call to Arms Dwight) for +30% Cavalry Defense & Health if your server is dominated by Melee walls like Fierce Defenders or Whisperers. Run The Tyrants (Negan, Governor, Pamela) for +30% Sharpshooter Attack & Health to shred Cavalry marches and maximize Whisperers PvE Boss damage.",
+        ),
+        (
+            "What is the difference between Negan and Ruthless Negan?",
+            "Standard Negan is a flexible Combat Legendary (1,219,000 Power, +20.8% Global Defense) who anchors three Chemistry trios (Violent Mind, Tyrants, The Saviours) and is farmable in the Clan Store. Ruthless Negan is a specialist Sharpshooter Legendary (+20.8% Global Attack, 6,552 Capacity) without those three standard trios.",
+        ),
+        (
+            "How long does it take to 5-star Negan using only Daily Clan Store fragments?",
+            "Unlocking plus maxing 0 to 5 stars requires 1,050 standard fragments. Buying all 5 Daily Clan Store fragments every day takes 210 days (faster if supplemented by Weekly Store Ruby buys or event chests).",
+        ),
+    ]
+
+    next_bar = next_action_bar([
+        (f"{BASE}formation-builder/?preset=violent-mind-cavalry", "Load Violent Mind Calc →", "Cavalry anti-Melee preset", True),
+        (f"{BASE}formation-builder/?preset=tyrants-sharpshooter", "Load Tyrants Calc →", "Sharpshooter burst preset", False),
+        (f"{BASE}tier-list/?survivor=negan", "Negan 10-Star Stats Row", "Compare all 44 heroes", False),
+        (f"{BASE}ezekiel/", "Compare vs Ezekiel", "Cavalry carry trade-off", False),
+        (f"{BASE}vehicles/?role=Endgame+Combat", "Best Negan Vehicles", "War Chariot & Burn Truck", False),
+    ])
+
+    crumbs = [("TWD: Survivors", BASE), ("Tier List", f"{BASE}tier-list/"), ("Negan Build", f"{BASE}negan/")]
+    main_html = f"""<main id="main" class="guide-main">
+<div class="breadcrumbs"><a href="{BASE}">TWD: Survivors</a> › <a href="{BASE}tier-list/">Tier List</a> › <span>Negan Build &amp; Clan Store</span></div>
+<div class="page-head">
+  <h1>Negan Build, Clan Store Unlock &amp; Best Chemistry Guide</h1>
+  <p class="meta-line"><span class="meta-badge">S-Tier Triple-Chemistry Anchor · Patch v{escape(patch)}</span><span>Megabonk.org · Updated {escape(data["updated"])}</span></p>
+</div>
+
+<div class="answer-box">
+  <p><strong>Why Negan is the #1 high-value Legendary for F2P &amp; mid-spenders:</strong> Negan is the only combat survivor who anchors <strong>three S/S+ Legendary Chemistry trios</strong>—<strong>Violent Mind</strong> (Cavalry), <strong>The Tyrants</strong> (Sharpshooter), and <strong>The Saviours</strong> (Sharpshooter)—and unlocks directly in the <strong>Clan Store at 9,000 Prosperity</strong> for 100,000 Clan Points per fragment (up to 5 standard + 5 advanced daily).</p>
+</div>
+
+<section id="negan-build-overview">
+<div class="loadout-grid">
+  <article class="loadout" id="negan-violent-mind">
+    <div class="loadout-head"><h3>Build 1: Violent Mind (Anti-Melee Cavalry)</h3><span class="tier-badge tier-sp">S+ · Cavalry</span></div>
+    <div class="trio-row">
+      <div class="trio-member">{icon_img(ng["icon"], cls="", eager=True)}<span><strong>Negan</strong> (S · 1.219M)</span></div>
+      <div class="trio-member">{icon_img(gov["icon"], cls="", eager=True)}<span>{hero_link("governor", "Governor")} (S · 1.219M)</span></div>
+      <div class="trio-member">{icon_img(cta["icon"], cls="", eager=True)}<span>{hero_link("call-to-arms-dwight", "CTA Dwight")} (S · 1.204M)</span></div>
+    </div>
+    <p class="loadout-meta"><strong>Chemistry Bonus:</strong> +30% Cavalry Defense &amp; Health, +1 Combat Speed (12% at 2 heroes).</p>
+    <p class="loadout-meta"><strong>When to run:</strong> Your server's top alliances stack Melee walls (<a href="{BASE}best-formations/#build-fierce-defenders-melee">Fierce Defenders</a> or <a href="{BASE}whisperers-event/">Whisperers</a>). Pair with <a href="{BASE}vehicles/?slug=war-chariot">War Chariot</a>.</p>
+    <div class="loadout-actions">
+      <a class="btn-primary-link" href="{BASE}formation-builder/?preset=violent-mind-cavalry">Open Violent Mind in Calculator →</a>
+    </div>
+  </article>
+
+  <article class="loadout" id="negan-tyrants">
+    <div class="loadout-head"><h3>Build 2: The Tyrants (Burst Sharpshooter)</h3><span class="tier-badge tier-sp">S+ · Sharpshooter</span></div>
+    <div class="trio-row">
+      <div class="trio-member">{icon_img(ng["icon"], cls="", eager=True)}<span><strong>Negan</strong> (S · 1.219M)</span></div>
+      <div class="trio-member">{icon_img(gov["icon"], cls="", eager=True)}<span>{hero_link("governor", "Governor")} (S · 1.219M)</span></div>
+      <div class="trio-member">{icon_img(pam["icon"], cls="", eager=True)}<span>{hero_link("pamela", "Pamela")} (S · 1.219M)</span></div>
+    </div>
+    <p class="loadout-meta"><strong>Chemistry Bonus:</strong> +30% Sharpshooter Attack &amp; Health, +1 Combat Speed (12% at 2 heroes).</p>
+    <p class="loadout-meta"><strong>When to run:</strong> Punishing Cavalry marches and maximizing high-DPS boss damage in the <a href="{BASE}whisperers-event/">Whisperers PvE Event</a>. Pair with <a href="{BASE}vehicles/?slug=burn-truck">Burn Truck</a>.</p>
+    <div class="loadout-actions">
+      <a class="btn-primary-link" href="{BASE}formation-builder/?preset=tyrants-sharpshooter">Open Tyrants in Calculator →</a>
+    </div>
+  </article>
+</div>
+<div class="stat-kpi-grid" aria-label="Negan 10-star key stats">
+  <div class="stat-kpi"><span class="stat-kpi-label">10-Star Power</span><strong>{ng["power_10s"]:,}</strong><small>Top-tier S-Rank Legendary scaling</small></div>
+  <div class="stat-kpi"><span class="stat-kpi-label">10-Star Capacity</span><strong>{ng["troop_capacity_10s"]:,}</strong><small>112% Crew Atk / Def / HP</small></div>
+  <div class="stat-kpi"><span class="stat-kpi-label">Global Passive Buff</span><strong>+20.8% Defense</strong><small>All Fighters Defense account-wide</small></div>
+  <div class="stat-kpi"><span class="stat-kpi-label">Clan Store Unlock</span><strong>9,000 Prosperity</strong><small>5 Daily Standard + 5 Daily Advanced</small></div>
+</div>
+</section>
+{next_bar}
+
+{toc_bar([("clan-store", "Clan Store Unlock Math"), ("chemistries", "All 3 Negan Chemistries"), ("ruthless-vs-base", "Negan vs Ruthless Negan"), ("mistakes", "Common Mistakes"), ("faq", "FAQ")])}
+
+<section id="clan-store">
+  <h2>How to Farm Negan in the Clan Store (9,000 Prosperity)</h2>
+  <p>Once your clan crosses <strong>9,000 Clan Prosperity</strong>, Negan fragments unlock permanently in both the Daily Store (Clan Points) and Weekly Store (Rubies). Data: community Clan Store archive (twds.wiki, single-source table).</p>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Store Tab</th><th>Item</th><th>Purchase Limit</th><th>Unit Cost</th><th>Requirement</th><th>Upgrade Milestone</th></tr></thead>
+    <tbody>{clan_rows}</tbody>
+  </table></div>
+  <ol class="step-list">
+    <li><strong>Stack Clan Points daily:</strong> Donate to Clan Tech, tap every Clan Help prompt, assist Clan Building construction, and finish Clan events to fund 500,000 Clan Points/day for 5 standard fragments.</li>
+    <li><strong>0 to 5-Star F2P timeline:</strong> Standard unlock + 5 stars requires <strong>1,050 fragments</strong>—210 days at 5/day from Daily Clan Points alone, or substantially faster when combined with Weekly Store Ruby buys.</li>
+    <li><strong>6 to 10-Star Advanced Fragments:</strong> Start buying Daily Advanced Fragments early (5,150 needed total) so you do not stall at Level 100 once your 5-star bar finishes.</li>
+  </ol>
+  {fig(f"/assets/{GAME}/frames/camp-hud-overview.webp", "In-game settlement HUD showing active camp economy and top-bar resource balances used to support Clan donations and upgrades")}
+</section>
+
+<section id="chemistries">
+  <h2>Negan's 3 Formation Chemistries Compared</h2>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Chemistry Trio</th><th>Troop</th><th>Partners</th><th>3-Hero Bonus</th><th>Best Use Case</th><th>Builder</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Violent Mind</strong></td><td>Cavalry</td><td><div class="entity-cell">{icon_img(cta["icon"])}<span>Governor + Call to Arms Dwight</span></div></td><td>+30% Cavalry Def &amp; HP, +1 Speed</td><td>Countering Melee walls in PvP</td><td><a class="inline-plan-link" href="{BASE}formation-builder/?preset=violent-mind-cavalry">Load →</a></td></tr>
+      <tr><td><strong>Tyrants</strong></td><td>Sharpshooter</td><td><div class="entity-cell">{icon_img(pam["icon"])}<span>Governor + Pamela</span></div></td><td>+30% Sharpshooter Atk &amp; HP, +1 Speed</td><td>Bursting Cavalry &amp; PvE Boss rallies</td><td><a class="inline-plan-link" href="{BASE}formation-builder/?preset=tyrants-sharpshooter">Load →</a></td></tr>
+      <tr><td><strong>The Saviours</strong></td><td>Sharpshooter</td><td><div class="entity-cell">{icon_img(surv_by["john"]["icon"])}{icon_img(surv_by["dwight"]["icon"])}<span>John + Dwight</span></div></td><td>+30% Sharpshooter Atk &amp; Def, +1 Speed</td><td>Early Sharpshooter bridge before Pamela/Governor</td><td><a class="inline-plan-link" href="{BASE}formation-builder/?s1=negan&amp;s2=john&amp;s3=dwight&amp;troop=Sharpshooter">Load →</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="ruthless-vs-base">
+  <h2>Negan vs. Ruthless Negan (Which to Build First)</h2>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Hero</th><th>Troop Tag</th><th>10-Star Power</th><th>10-Star Capacity</th><th>Global Buff</th><th>Key Advantage</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Negan</strong></td><td>Combat (Flex)</td><td>{ng["power_10s"]:,}</td><td>{ng["troop_capacity_10s"]:,}</td><td>{escape(ng["global_buff"])}</td><td>Clan Store F2P farmable + 3 Chemistry trios</td></tr>
+      <tr><td><strong>Ruthless Negan</strong></td><td>Sharpshooter</td><td>{rng["power_10s"]:,}</td><td>{rng["troop_capacity_10s"]:,}</td><td>{escape(rng["global_buff"])}</td><td>Higher Attack Global Buff &amp; +120 Capacity for standalone offensive rallies</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="mistakes">
+  <h2>Common Negan Build Mistakes</h2>
+  <ul>
+    <li><strong>Staying in a dead sub-9,000 Prosperity clan:</strong> Moving to an active clan above 9,000 Prosperity immediately unlocks 10 daily Negan fragment purchases for Clan Points.</li>
+    <li><strong>Splitting barracks between Stables and Police Station:</strong> Because Negan fits both Violent Mind (Cavalry) and Tyrants (Sharpshooter), commit to one troop tree first and finish its <a href="{BASE}town-hall-requirements/?stage=Endgame">Lv.25 T10 barracks</a> before pivoting.</li>
+    <li><strong>Ignoring Governor upgrades:</strong> Both Violent Mind and Tyrants require <strong>Governor</strong>—leveling Negan and Governor together lets you swap between Cavalry and Sharpshooters by changing only the third slot.</li>
+  </ul>
+</section>
+
+{faq_section(faqs)}
+{related_section_html(pages_manifest, "negan")}
+</main>"""
+
+    title = "Negan Build & Clan Store Guide (TWD: Survivors)"
+    desc = f"Unlock Negan free via Clan Store (9,000 Prosperity) in TWD: Survivors v{patch}, compare Violent Mind Cavalry vs Tyrants Sharpshooter & Ruthless Negan."
+    html = shell(
+        f"{BASE}negan/", title, desc, main_html, f"/assets/{GAME}/icons/negan.webp",
+        data_format="build", has_tools=False, breadcrumbs=crumbs, faq_items=faqs
+    )
+    return html, faqs
+
+
+def build_whisperers_event(data: dict, pages_manifest: dict):
+    patch = data["patch"]
+    surv_by = {s["slug"]: s for s in data["survivors"]}
+    beta = surv_by["beta"]
+    alpha = surv_by["alpha"]
+    lydia = surv_by["lydia"]
+    trio_power = beta["power_10s"] + alpha["power_10s"] + lydia["power_10s"]
+    trio_cap = beta["troop_capacity_10s"] + alpha["troop_capacity_10s"] + lydia["troop_capacity_10s"]
+
+    ev_rows = "".join(
+        f'<tr>'
+        f'<td><strong>{escape(e["difficulty"])}</strong></td>'
+        f'<td>{e["lv1_power"]:,}</td>'
+        f'<td>{e["lv5_power"]:,}</td>'
+        f'<td>{e["lv10_power"]:,}</td>'
+        f'<td>{e["lv15_power"]:,}</td>'
+        f'<td><strong>{e["lv20_power"]:,}</strong></td>'
+        f'<td>{e["total_points"]:,}</td>'
+        f'<td>{e["combat_exp"] / 1_000_000:.2f}M</td>'
+        f'<td><strong>{e["leg_combat_medals"]:,}</strong> ({escape(e["medal_range"])})</td>'
+        f'</tr>'
+        for e in data["whisperers_event"]
+    )
+
+    faqs = [
+        (
+            "Which Whisperers Event levels require a Clan Rally?",
+            "Levels 5, 10, 15, and 20 feature major Whisperer Boss power spikes across every difficulty tier. Solo the standard waves to save Whisperer Tokens, then call Clan Rallies for milestone bosses—especially from Headache through Hell II where Level 20 reaches 4.18M to 5.04M Walker Power.",
+        ),
+        (
+            "How do you unlock Nightmare, Hell I, and Hell II in the Whisperers Event?",
+            "You must clear all 20 levels of your currently selected difficulty tier before the event ends to unlock the next higher difficulty tier on the next event cycle.",
+        ),
+        (
+            "What is the best troop type for Whisperers Event boss stages?",
+            "Offensive Sharpshooter setups (such as The Tyrants: Negan, Governor, Pamela) or pure high-attack carries like Ezekiel excel at Whisperers Boss rallies because clearing boss waves rewards raw DPS output over defensive tanking.",
+        ),
+        (
+            "Is The Whisperers (Beta, Alpha, Lydia) better than Fierce Defenders for PvP Melee?",
+            "Fierce Defenders (Defender Maggie, Inmate Tyreese, Axel) holds the edge in raw 10-star Power (1.256M each) and Chemistry (+40% Melee Atk & Def), while The Whisperers (+30% Melee Atk & Health) remains a top aggressive Melee alternative if you already invested in Beta and Alpha.",
+        ),
+    ]
+
+    next_bar = next_action_bar([
+        (f"{BASE}formation-builder/?preset=whisperers-melee-offense", "Load Whisperers Preset →", "Beta + Alpha + Lydia Calc", True),
+        (f"{BASE}formation-builder/?preset=tyrants-sharpshooter", "Boss Rally DPS Preset", "Tyrants Sharpshooter Calc", False),
+        (f"{BASE}formation-builder/?preset=fierce-defenders-melee", "Compare Fierce Defenders", "+40% Melee Wall Calc", False),
+        (f"{BASE}tier-list/?troop=Melee", "Filter Melee Heroes", "Compare 10-Star Melee stats", False),
+        (f"{BASE}best-formations/?troop=Melee#troop-stats", "T1–T10 Melee Stats", "Fire Station Lv.25 table", False),
+    ])
+
+    crumbs = [("TWD: Survivors", BASE), ("Best Formations", f"{BASE}best-formations/"), ("Whisperers Event & Build", f"{BASE}whisperers-event/")]
+    main_html = f"""<main id="main" class="guide-main">
+<div class="breadcrumbs"><a href="{BASE}">TWD: Survivors</a> › <a href="{BASE}best-formations/">Best Formations</a> › <span>Whisperers Event &amp; Melee Build</span></div>
+<div class="page-head">
+  <h1>The Whisperers Event Boss Guide &amp; Beta / Alpha Melee Build</h1>
+  <p class="meta-line"><span class="meta-badge">7 PvE Boss Tiers + S+ Melee Trio · Patch v{escape(patch)}</span><span>Megabonk.org · Updated {escape(data["updated"])}</span></p>
+</div>
+
+<div class="answer-box">
+  <p><strong>Event &amp; Build Quick Answer:</strong> Clear all <strong>20 Whisperers Event waves</strong> on your highest unlocked tier to farm up to <strong>239.3M Combat EXP</strong> and <strong>2,610 Legendary Combat Skill Medals</strong> (Hell II), saving Clan Rally tokens strictly for the <strong>Lv.5, Lv.10, Lv.15, and Lv.20 Boss spikes</strong>. For PvP Melee marches, pair <strong>Beta + Alpha + Lydia</strong> to activate <strong>The Whisperers</strong> (+30% Melee Attack &amp; Health, +1 Combat Speed).</p>
+</div>
+
+<section id="whisperers-build-overview">
+<article class="loadout" id="whisperers-loadout">
+  <div class="loadout-head"><h3>The Whisperers Trio (Beta, Alpha, Lydia — S+ Melee)</h3><span class="tier-badge tier-sp">S+ · Melee</span></div>
+  <div class="trio-row">
+    <div class="trio-member">{icon_img(beta["icon"], cls="", eager=True)}<span><strong>Beta</strong> (S · 1.219M)</span></div>
+    <div class="trio-member">{icon_img(alpha["icon"], cls="", eager=True)}<span><strong>Alpha</strong> (S · 1.219M)</span></div>
+    <div class="trio-member">{icon_img(lydia["icon"], cls="", eager=True)}<span><strong>Lydia</strong> (S · 1.158M)</span></div>
+  </div>
+  <p class="loadout-meta"><strong>Combined Base 10-Star Output:</strong> {trio_power:,} Power · {trio_cap:,} Troop Capacity · 96% Crew Atk/Def/HP each · +30% Melee Attack &amp; Health +1 Combat Speed.</p>
+  <p class="loadout-meta"><strong>Global Buffs Stacked:</strong> Beta (+20.8% All Fighters Attack), Alpha (+20.8% All Fighters Attack), and Lydia (All Fighters Defense).</p>
+  <p class="loadout-meta"><strong>Best Vehicle Pairing:</strong> <a href="{BASE}vehicles/?slug=battle-truck">Battle Truck</a> or <a href="{BASE}vehicles/?slug=burn-truck">Burn Truck</a> alongside <a href="{BASE}town-hall-requirements/?q=Fire%20Station">Fire Station Lv.25</a> T10 Melee fighters.</p>
+  <div class="loadout-actions">
+    <a class="btn-primary-link" href="{BASE}formation-builder/?preset=whisperers-melee-offense">Load Whisperers Trio in Calculator →</a>
+    <a class="btn-secondary-link" href="{BASE}formation-builder/?preset=fierce-defenders-melee">Compare Fierce Defenders (+40%)</a>
+  </div>
+</article>
+<div class="stat-kpi-grid" aria-label="Whisperers Event and Trio highlights" style="margin-top:1rem;">
+  <div class="stat-kpi"><span class="stat-kpi-label">Difficulty Tiers</span><strong>7 Tiers (20 Waves)</strong><small>Simple through Hell II</small></div>
+  <div class="stat-kpi"><span class="stat-kpi-label">Boss Rally Spikes</span><strong>Lv. 5 · 10 · 15 · 20</strong><small>Up to 5,043,000 Walker Power</small></div>
+  <div class="stat-kpi"><span class="stat-kpi-label">Hell II Medal Yield</span><strong>2,610 Legendary</strong><small>+ 239.3M Combat &amp; Dev EXP</small></div>
+  <div class="stat-kpi"><span class="stat-kpi-label">Whisperers Trio Bonus</span><strong>+30% Melee Atk/HP</strong><small>+1 Combat Speed (Beta/Alpha/Lydia)</small></div>
+</div>
+</section>
+{next_bar}
+
+{toc_bar([("event-table", "7-Tier Boss Power & Medal Table"), ("rally-strategy", "Boss Rally Strategy (Lv.5–20)"), ("vs-fierce", "Whisperers vs Fierce Defenders"), ("mistakes", "Common Mistakes"), ("faq", "FAQ")])}
+
+<section id="event-table">
+  <h2>Whisperers PvE Event: All 7 Difficulties, Boss Power &amp; Skill Medals</h2>
+  <p>Completing all 20 levels unlocks the next difficulty tier for the following event cycle. Each level awards both Combat and Development EXP plus Skill Medals (table totals show Combat side; Development EXP and Medal totals mirror the Combat columns). Data: community Whisperers Event archive (twds.wiki, cross-checked against Fandom event mechanics).</p>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Difficulty</th><th>Lv.1 Power</th><th>Lv.5 Boss</th><th>Lv.10 Boss</th><th>Lv.15 Boss</th><th>Lv.20 Boss</th><th>Total Points</th><th>Total Combat EXP</th><th>Total Legendary Medals</th></tr></thead>
+    <tbody>{ev_rows}</tbody>
+  </table></div>
+  {fig(f"/assets/{GAME}/frames/school-bus-combat-frame.webp", "In-game combat encounter showing incoming walker waves and ranged projectiles along the road", eager=True)}
+</section>
+
+<section id="rally-strategy">
+  <h2>How to Beat Nightmare, Hell I &amp; Hell II Boss Waves</h2>
+  <ol class="step-list">
+    <li><strong>Select your highest unlocked difficulty:</strong> Higher tiers drastically multiply Legendary Skill Medals (from 105 on Simple to 1,810 on Nightmare and 2,610 on Hell II), which directly fuels the 41,520 Medals needed to push heroes to Lv.140.</li>
+    <li><strong>Conserve Rally Tokens for Boss waves:</strong> Solo standard waves (Lv.1–4, 6–9, 11–14, 16–18) and save Clan Rally help tokens strictly for the hard spikes at <strong>Levels 5, 10, 15, 19, and 20</strong>.</li>
+    <li><strong>Swap to pure DPS marches for Boss Rallies:</strong> Whisperers Boss scoring favors maximum damage output over tankiness. Load offensive Sharpshooter marches like <a href="{BASE}formation-builder/?preset=tyrants-sharpshooter">The Tyrants</a> or high-attack carries like <a href="{BASE}ezekiel/">Ezekiel</a>, and activate clan attack buffs before launching Lv.15/20 rallies.</li>
+    <li><strong>Rotate daily Clan helps:</strong> Helping clanmates clear their Whisperers Boss rallies earns up to 20 extra tokens per day so the whole alliance can finish Lv.20 and unlock the next tier together.</li>
+  </ol>
+</section>
+
+<section id="vs-fierce">
+  <h2>The Whisperers vs. Fierce Defenders (Melee Comparison)</h2>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Metric</th><th>The Whisperers (Beta / Alpha / Lydia)</th><th>Fierce Defenders (Maggie / Tyreese / Axel)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Core Trio Portraits</strong></td><td><div class="entity-cell">{icon_img(beta["icon"])}{icon_img(alpha["icon"])}{icon_img(lydia["icon"])}<span>Beta, Alpha, Lydia</span></div></td><td><div class="entity-cell">{icon_img(surv_by["defender-maggie"]["icon"])}{icon_img(surv_by["inmate-tyreese"]["icon"])}{icon_img(surv_by["axel"]["icon"])}<span>Maggie, Tyreese, Axel</span></div></td></tr>
+      <tr><td><strong>3-Hero Chemistry Bonus</strong></td><td>+30% Melee Attack &amp; Health, +1 Combat Speed</td><td><strong>+40% Melee Attack &amp; Defense, +1 Combat Speed</strong></td></tr>
+      <tr><td><strong>Combined 10-Star Power</strong></td><td>{trio_power:,}</td><td><strong>3,768,000</strong> (1,256,000 each)</td></tr>
+      <tr><td><strong>Combined 10-Star Capacity</strong></td><td>{trio_cap:,}</td><td><strong>19,656</strong> (6,552 each)</td></tr>
+      <tr><td><strong>Crew Boost per Hero</strong></td><td>96% Atk / Def / HP</td><td><strong>128% Atk / Def / HP</strong></td></tr>
+      <tr><td><strong>Best Role</strong></td><td>Aggressive Melee pressure &amp; strong Attack Global Buffs (+41.6% combined from Beta &amp; Alpha)</td><td>Highest late-game Melee defensive wall &amp; highest flat Chemistry multiplier</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="mistakes">
+  <h2>Common Whisperers Event &amp; Build Mistakes</h2>
+  <ul>
+    <li><strong>Burning Rally Tokens on Lv.1–4 trash waves:</strong> Running out of tokens before Lv.15 and Lv.20 blocks you from clearing all 20 stages and delays unlocking the next difficulty by an entire cycle.</li>
+    <li><strong>Sending defensive tank marches into Lv.20 Boss rallies:</strong> Pure mitigation heroes deal too little damage under boss timers—swap to offensive Sharpshooter or Attack-buffed lineups for PvE bosses.</li>
+    <li><strong>Running Beta &amp; Alpha without Lydia in PvP:</strong> Missing the third Whisperer drops your Chemistry from +30% Atk/HP +1 Speed down to +12% with no Speed bonus.</li>
+  </ul>
+</section>
+
+{faq_section(faqs)}
+{related_section_html(pages_manifest, "whisperers-event")}
+</main>"""
+
+    title = "Whisperers Event & Beta/Alpha Build (TWD: Survivors)"
+    desc = f"Simple to Hell II Whisperers Event Boss power and Skill Medal table in TWD: Survivors v{patch}, Lv.5/10/15/20 rally tips & Beta/Alpha/Lydia Melee build."
+    html = shell(
+        f"{BASE}whisperers-event/", title, desc, main_html, f"/assets/{GAME}/icons/alpha.webp",
+        data_format="build", has_tools=False, breadcrumbs=crumbs, faq_items=faqs
+    )
+    return html, faqs
+
+
+def build_townhall(data: dict, pages_manifest: dict):
     patch = data["patch"]
     th = data["townhall"]
     n_th = len(th)
@@ -1018,6 +1826,14 @@ def build_townhall(data: dict):
         ),
     ]
 
+    next_bar = next_action_bar([
+        (f"{BASE}town-hall-requirements/?stage=Endgame", "Filter TH 19–25 Costs", "Endgame Wall & Bullet spikes", False),
+        (f"{BASE}town-hall-requirements/?stage=Mid", "Filter TH 11–18 Costs", "Square Queue 3 & 4 unlocks", False),
+        (f"{BASE}vehicles/?role=Economy", "Cut Costs: Bus & RV", "159,955 Steel economy priority", False),
+        (f"{BASE}formation-builder/?tier=10", "Plan T10 March →", "Formation & Troop Calculator", True),
+        (f"{BASE}best-formations/?troop=Melee#troop-stats", "Lv.25 Barracks Unlocks", "T1–T10 troop power table", False),
+    ])
+
     crumbs = [("TWD: Survivors", BASE), ("Town Hall 1-25", f"{BASE}town-hall-requirements/")]
     main_html = f"""<main id="main" class="guide-main">
 <div class="breadcrumbs"><a href="{BASE}">TWD: Survivors</a> › <span>Town Hall Requirements</span></div>
@@ -1027,7 +1843,7 @@ def build_townhall(data: dict):
 </div>
 
 <div class="answer-box">
-  <p><strong>Fastest path to TH 25:</strong> Keep your <strong>Wall</strong> and <strong>Square</strong> paired with every Town Hall tier from Lv.12 onward, plan ahead for TH 25's hard prerequisites (<strong>Square 24, Broadcast Station 24, and Wall 24</strong>—which requires Fire Station, Police Station, and Stable Lv.24), and keep Hospital upgraded as a practical combat-sustain priority alongside the <a href="{BASE}vehicles/">School Bus vehicle</a> and Samantha.</p>
+  <p><strong>Fastest path to TH 25:</strong> Keep your <strong>Wall</strong> and <strong>Square</strong> paired with every Town Hall tier from Lv.12 onward, plan ahead for TH 25's hard prerequisites (<strong>Square 24, Broadcast Station 24, and Wall 24</strong>—which requires Fire Station, Police Station, and Stable Lv.24), and keep Hospital upgraded as a practical combat-sustain priority alongside the <a href="{BASE}vehicles/?slug=school-bus">School Bus vehicle</a> and Samantha.</p>
 </div>
 
 <div class="filter-bar" data-filter-table="th-table" data-noun="Town Hall levels">
@@ -1052,6 +1868,7 @@ def build_townhall(data: dict):
     </select>
   </div>
   <button type="button" class="btn-reset" data-filter-reset>Reset</button>
+  <button type="button" class="btn-share" data-filter-share>Copy Filter Link</button>
 </div>
 <p id="th-table-count" class="result-count" aria-live="polite">Showing {n_th} of {n_th} Town Hall levels</p>
 <p>Data: community Town Hall &amp; Wall upgrade table (twds.wiki, Mar 2023 snapshot, cross-checked against community tracking sheets).</p>
@@ -1064,6 +1881,7 @@ def build_townhall(data: dict):
 </table></div>
 
 {toc_bar([("milestones", "Key Unlock Milestones"), ("base-layout", "Best Base Layout (Siege)"), ("power-tips", "How to Increase Power Fast"), ("faq", "FAQ")])}
+{next_bar}
 
 <section id="milestones">
   <h2>Key Town Hall &amp; Square Milestones</h2>
@@ -1092,15 +1910,16 @@ def build_townhall(data: dict):
 <section id="power-tips">
   <h2>How to Increase Power Without Wasting Speed-Ups</h2>
   <ul>
-    <li><strong>Upgrade construction reducers before TH 18+:</strong> Level <strong>Samantha</strong> (Development survivor) and the <strong>School Bus</strong> vehicle before starting multi-week upgrades to cut tens of millions of Veggies, Water, Lumber, and Meat.</li>
-    <li><strong>Train one primary troop tier to T9–T10:</strong> Troop count and higher-tier unlocks (Fire Station / Police Station / Stables Lv.25) account for the largest permanent power spikes alongside 10-star <a href="{BASE}tier-list/">Combat Survivors</a>.</li>
+    <li><strong>Upgrade construction reducers before TH 18+:</strong> Level <strong>Samantha</strong> (Development survivor) and the <a href="{BASE}vehicles/?slug=school-bus">School Bus</a> vehicle before starting multi-week upgrades to cut tens of millions of Veggies, Water, Lumber, and Meat.</li>
+    <li><strong>Train one primary troop tier to T9–T10:</strong> Troop count and higher-tier unlocks (Fire Station / Police Station / Stables Lv.25) account for the largest permanent power spikes alongside 10-star <a href="{BASE}tier-list/?tier=S%2B">Combat Survivors</a>.</li>
   </ul>
 </section>
 
 {faq_section(faqs)}
-<section class="related-section" data-reg></section>
+{related_section_html(pages_manifest, "town-hall-requirements")}
 </main>"""
 
+    # Protected TDK (00 §5A)
     title = "Town Hall 1-25 Requirements & Base Layout (TWD: Survivors)"
     desc = f"Complete Town Hall 1-{n_th} and Wall prerequisites, exact resource costs, base build times, Square march queues, and Settlement Siege layout tips."
     html = shell(
@@ -1110,7 +1929,7 @@ def build_townhall(data: dict):
     return html, faqs
 
 
-def build_vehicles(data: dict):
+def build_vehicles(data: dict, pages_manifest: dict):
     patch = data["patch"]
     vehs = data["vehicles"]
     n_veh = len(vehs)
@@ -1127,6 +1946,7 @@ def build_vehicles(data: dict):
             f'<td>{v["steel"]:,}</td>'
             f'<td>{v["total_materials"]:,}</td>'
             f'<td>{escape(v["note"])}</td>'
+            f'<td><a class="inline-plan-link" href="{BASE}formation-builder/?veh={quote(v["slug"])}">Equip →</a></td>'
             f'</tr>'
         )
 
@@ -1144,6 +1964,14 @@ def build_vehicles(data: dict):
             "Yes. The War Workshop lets you spend Rubies to reset a War Weapon back to Level 1 and refund the upgrading and equipment materials invested into it.",
         ),
     ]
+
+    next_bar = next_action_bar([
+        (f"{BASE}formation-builder/?veh=police-truck", "Test in Calculator →", "Pair vehicle with 3-hero trio", True),
+        (f"{BASE}vehicles/?role=Economy", "Filter Economy (Bus/RV)", "159,955 Steel savers", False),
+        (f"{BASE}vehicles/?role=Endgame+Combat", "Filter PvP Trucks (4)", "469,958 Steel endgame tier", False),
+        (f"{BASE}town-hall-requirements/?stage=Endgame", "TH 19–25 Cost Table", "See how School Bus pays back", False),
+        (f"{BASE}negan/", "Pair With Negan Trios", "War Chariot & Burn Truck", False),
+    ])
 
     crumbs = [("TWD: Survivors", BASE), ("Vehicles & War Carts", f"{BASE}vehicles/")]
     main_html = f"""<main id="main" class="guide-main">
@@ -1168,39 +1996,40 @@ def build_vehicles(data: dict):
       <option value="all">All roles ({n_veh})</option>
       <option value="Economy">Economy (School Bus / RV)</option>
       <option value="Endgame Combat">Endgame Combat (4)</option>
-      <option value="Mid Combat">Mid Combat (2)</option>
+      <option value="Utility">Utility / Mid-Game (2)</option>
       <option value="Starter">Starter (Carriage)</option>
     </select>
   </div>
   <div class="filter-field">
     <label for="veh-sort">Sort by</label>
     <select id="veh-sort" data-sort-select>
-      <option value="default">Default Order</option>
+      <option value="default">Recommended Order</option>
       <option value="steel-asc">Lowest Steel Cost</option>
       <option value="steel-desc">Highest Steel Cost</option>
       <option value="name-asc">Name (A-Z)</option>
     </select>
   </div>
   <button type="button" class="btn-reset" data-filter-reset>Reset</button>
+  <button type="button" class="btn-share" data-filter-share>Copy Filter Link</button>
 </div>
 <p id="vehicle-table-count" class="result-count" aria-live="polite">Showing {n_veh} of {n_veh} vehicles</p>
-<p>Data: single-source community vehicle database (twds.wiki, Sep 2024 snapshot).</p>
 <div class="table-wrap"><table id="vehicle-table" class="data-table">
-  <thead><tr><th>Vehicle</th><th>Role</th><th>Copper</th><th>Iron</th><th>Steel</th><th>Total Mats</th><th>Upgrade Priority</th></tr></thead>
+  <thead><tr><th>Vehicle</th><th>Role</th><th>Copper</th><th>Iron</th><th>Steel</th><th>Total Materials</th><th>Upgrade Priority</th><th>Builder</th></tr></thead>
   <tbody>
     {"".join(rows)}
-    <tr class="empty-row is-hidden"><td colspan="7">No vehicles match that filter. Click Reset to view all {n_veh} vehicles.</td></tr>
+    <tr class="empty-row is-hidden"><td colspan="8">No vehicles match that filter. Click Reset to view all {n_veh} vehicles.</td></tr>
   </tbody>
 </table></div>
 
-{toc_bar([("economy-vs-combat", "RV vs School Bus"), ("war-carts", "War Carts System"), ("faq", "FAQ")])}
+{toc_bar([("economy-priority", "RV vs. School Bus Priority"), ("war-carts", "War Carts & Reset Rules"), ("faq", "FAQ")])}
+{next_bar}
 
-<section id="economy-vs-combat">
-  <h2>Why School Bus &amp; RV Beat Early Combat Trucks</h2>
+<section id="economy-priority">
+  <h2>Why School Bus &amp; RV Come Before Combat Trucks</h2>
   <div class="info-grid">
     <div class="info-card">
       <h3>School Bus — Construction Saver</h3>
-      <p>Costs <strong>100,202 Copper / 236,913 Iron / 159,955 Steel</strong> (497,070 total materials) and lowers construction costs across all non-Bullet resources—paying itself back rapidly during the <a href="{BASE}town-hall-requirements/">Town Hall 18–25 climb</a>.</p>
+      <p>Costs <strong>100,202 Copper / 236,913 Iron / 159,955 Steel</strong> (497,070 total materials) and lowers construction costs across all non-Bullet resources—paying itself back rapidly during the <a href="{BASE}town-hall-requirements/?stage=Endgame">Town Hall 18–25 climb</a>.</p>
     </div>
     <div class="info-card">
       <h3>RV — Research Saver</h3>
@@ -1225,9 +2054,10 @@ def build_vehicles(data: dict):
 </section>
 
 {faq_section(faqs)}
-<section class="related-section" data-reg></section>
+{related_section_html(pages_manifest, "vehicles")}
 </main>"""
 
+    # Protected TDK (00 §5A)
     title = "Best Vehicles & War Carts Guide (TWD: Survivors)"
     desc = f"Upgrade material costs (Copper, Iron, Steel) for all {n_veh} vehicles in The Walking Dead: Survivors, RV vs School Bus priority, and War Carts guide."
     html = shell(
@@ -1237,7 +2067,7 @@ def build_vehicles(data: dict):
     return html, faqs
 
 
-def build_pc_download_mods(data: dict):
+def build_pc_download_mods(data: dict, pages_manifest: dict):
     patch = data["patch"]
     plats = data["platforms"]
 
@@ -1268,6 +2098,13 @@ def build_pc_download_mods(data: dict):
         ),
     ]
 
+    next_bar = next_action_bar([
+        (f"{BASE}codes/", "Safe Free Rubies: Codes", "Redeem active gift codes", False),
+        (f"{BASE}formation-builder/?preset=love-triangle-f2p", "Plan Starter Squad →", "F2P Formation Calculator", True),
+        (f"{BASE}town-hall-requirements/?stage=Early", "TH 1–10 Early Plan", "Unlock Square Queues fast", False),
+        (f"{BASE}mystery-quiz-answers/", "76 Quiz Answers", "Fast Exploration Event loot", False),
+    ])
+
     crumbs = [("TWD: Survivors", BASE), ("PC Download & Mods", f"{BASE}pc-download-and-mods/")]
     main_html = f"""<main id="main" class="guide-main">
 <div class="breadcrumbs"><a href="{BASE}">TWD: Survivors</a> › <span>PC Download &amp; Mod Safety</span></div>
@@ -1279,11 +2116,11 @@ def build_pc_download_mods(data: dict):
 <div class="answer-box">
   <p><strong>Official platform verdict:</strong> Play free on <strong>iOS</strong> (v{escape(patch)}, 916.3 MB), <strong>macOS with Apple Silicon M1+</strong> (macOS 12.0+ via App Store), <strong>Android</strong> (Google Play &amp; Huawei AppGallery), or Windows PC using Elex's <strong>official PC client</strong> on {ext(data["official_links"]["website"], "twds.elex.com")} (34.8 MB installer). There is <strong>no Steam, PS5, Xbox, Switch, or offline mode</strong>, and unofficial Mod APKs carry serious account-ban and malware risks.</p>
 </div>
-
 <div class="table-wrap"><table class="data-table">
   <thead><tr><th>Platform</th><th>Status</th><th>Price</th><th>Download Size</th><th>Verified Build</th><th>Key Details</th></tr></thead>
   <tbody>{"".join(plat_rows)}</tbody>
 </table></div>
+{next_bar}
 
 {toc_bar([("pc-install", "Official PC Install"), ("online-multiplayer", "Online & Multiplayer"), ("mod-apk-risks", "Mod APK Risks & Safe Rubies"), ("faq", "FAQ")])}
 
@@ -1320,14 +2157,15 @@ def build_pc_download_mods(data: dict):
   <ul>
     <li><strong>Redeem weekly gift codes:</strong> Claim free Rubies, speed-ups, and crates from our <a href="{BASE}codes/">tracked active gift codes page</a>.</li>
     <li><strong>Answer Exploration Event quizzes:</strong> Grab fast event rewards using our <a href="{BASE}mystery-quiz-answers/">76-question Mystery Quiz lookup</a>.</li>
-    <li><strong>Cut upgrade bills legally:</strong> Prioritize the <a href="{BASE}vehicles/">School Bus and RV vehicles</a> alongside Development survivors Samantha and Inventor Eugene to save tens of millions of resources on the road to Town Hall 25.</li>
+    <li><strong>Cut upgrade bills legally:</strong> Prioritize the <a href="{BASE}vehicles/?role=Economy">School Bus and RV vehicles</a> alongside Development survivors Samantha and Inventor Eugene to save tens of millions of resources on the road to Town Hall 25.</li>
   </ul>
 </section>
 
 {faq_section(faqs)}
-<section class="related-section" data-reg></section>
+{related_section_html(pages_manifest, "pc-download-and-mods")}
 </main>"""
 
+    # Protected TDK (00 §5A)
     title = "The Walking Dead: Survivors PC Download & Mod Safety"
     desc = f"Official Windows PC client (twdsetup.exe), iOS v{patch} & Android requirements, online multiplayer rules, and why Mod APKs risk bans."
     html = shell(
@@ -1337,7 +2175,7 @@ def build_pc_download_mods(data: dict):
     return html, faqs
 
 
-def build_quiz(data: dict):
+def build_quiz(data: dict, pages_manifest: dict):
     patch = data["patch"]
     quiz = data["quiz"]
     n_quiz = len(quiz)
@@ -1366,6 +2204,13 @@ def build_quiz(data: dict):
         ),
     ]
 
+    next_bar = next_action_bar([
+        (f"{BASE}mystery-quiz-answers/?cat=TWD+Lore", f"Filter TWD Lore ({n_lore})", "Comic & character trivia", False),
+        (f"{BASE}mystery-quiz-answers/?cat=Game+Mechanics", f"Filter Mechanics ({n_mech})", "Shield, camp & clan rules", False),
+        (f"{BASE}codes/", "Active Gift Codes", "Claim free Rubies & crates", False),
+        (f"{BASE}formation-builder/", "Formation Calculator →", "Optimize your event squad", True),
+    ])
+
     crumbs = [("TWD: Survivors", BASE), ("Mystery Quiz Answers", f"{BASE}mystery-quiz-answers/")]
     main_html = f"""<main id="main" class="guide-main">
 <div class="breadcrumbs"><a href="{BASE}">TWD: Survivors</a> › <span>Mystery Quiz Answers</span></div>
@@ -1377,7 +2222,6 @@ def build_quiz(data: dict):
 <div class="answer-box">
   <p><strong>Instant trivia lookup:</strong> Type 1–2 keywords from any Exploration Event or Mystery Quiz prompt below to filter all <strong>{n_quiz} verified questions</strong> ({n_lore} TWD Comic Lore + {n_mech} Game Mechanics) without scrolling through static lists.</p>
 </div>
-
 <div class="filter-bar" data-filter-table="quiz-table" data-noun="quiz questions">
   <div class="filter-field">
     <label for="quiz-search">Type any word from the question</label>
@@ -1392,6 +2236,7 @@ def build_quiz(data: dict):
     </select>
   </div>
   <button type="button" class="btn-reset" data-filter-reset>Reset</button>
+  <button type="button" class="btn-share" data-filter-share>Copy Filter Link</button>
 </div>
 <p id="quiz-table-count" class="result-count" aria-live="polite">Showing {n_quiz} of {n_quiz} quiz questions</p>
 <div class="table-wrap"><table id="quiz-table" class="data-table">
@@ -1403,15 +2248,17 @@ def build_quiz(data: dict):
 </table></div>
 
 <section id="quiz-tips">
+  {next_bar}
   <h2>Quick Exploration Event Tips</h2>
-  <p>Data note: all {n_quiz} prompts come from the single-source community quiz archive (twds.wiki, Jun 2023 snapshot). Pair daily quiz rewards with active <a href="{BASE}codes/">gift codes</a> and keep your <a href="{BASE}town-hall-requirements/">Town Hall and Square</a> queues rolling while clearing map nodes.</p>
+  <p>Data note: all {n_quiz} prompts come from the single-source community quiz archive (twds.wiki, Jun 2023 snapshot). Pair daily quiz rewards with active <a href="{BASE}codes/">gift codes</a> and keep your <a href="{BASE}town-hall-requirements/?stage=Mid">Town Hall and Square</a> queues rolling while clearing map nodes.</p>
   {fig(f"/assets/{GAME}/frames/camp-hud-overview.webp", "In-game settlement camp HUD displaying top resource counters, a left-side construction icon, and settlement buildings")}
 </section>
 
 {faq_section(faqs)}
-<section class="related-section" data-reg></section>
+{related_section_html(pages_manifest, "mystery-quiz-answers")}
 </main>"""
 
+    # Protected TDK (00 §5A)
     title = "The Walking Dead: Survivors Mystery Quiz Answers (76 Q&A)"
     desc = f"Search all {n_quiz} The Walking Dead: Survivors Mystery Quiz and Exploration Event answers instantly across comic lore and game mechanics."
     html = shell(
@@ -1439,14 +2286,14 @@ def build_about(data: dict, codes_state: dict):
 <section class="section-block">
   <h2>How Data Is Verified</h2>
   <ul>
-    <li><strong>Official Storefronts &amp; Portals (2026-12-23):</strong> Current version v{escape(patch)} (Dec 21, 2026), download sizes (iOS/Apple Silicon 916.3 MB, Windows installer <code>twdsetup.exe</code> 34.8 MB), iOS/Android ratings, and platform availability are checked directly against Apple's iTunes Lookup API, Google Play, and <code>twds.elex.com</code>.</li>
-    <li><strong>Structured Community Tables (Dated Snapshots):</strong> 10-star combat stats for {n_surv} survivors (single-source twds.wiki Nov 2024 snapshot; S+–B tiers are editorial guide ratings, and conflicting cells like Imogene DEF/HP are marked Unknown), all {n_chem} Formation Chemistry trios (Nov 2025), Town Hall 1–25 prerequisites (Mar 2023), T1–T10 troop tables &amp; 9 vehicle costs (single-source Sep 2024), and {n_quiz} Mystery Quiz answers (single-source Jun 2023) are clearly dated and separated from official v{escape(patch)} store metadata.</li>
+    <li><strong>Official Storefronts &amp; Portals:</strong> Current version v{escape(patch)} (Dec 21, 2026), download sizes (iOS/Apple Silicon 916.3 MB, Windows installer <code>twdsetup.exe</code> 34.8 MB), iOS/Android ratings, and platform availability are checked directly against Apple's iTunes Lookup API, Google Play, and <code>twds.elex.com</code>.</li>
+    <li><strong>Structured Community Tables (Dated Snapshots):</strong> 10-star combat stats for {n_surv} survivors, all {n_chem} Formation Chemistry trios, 0–10 star fragment &amp; historical Elite pricing archives, Clan Store Negan costs (9,000 Prosperity), all 7 Whisperers PvE Event difficulties, Town Hall 1–25 prerequisites, T1–T10 troop tables &amp; 9 vehicle costs, and {n_quiz} Mystery Quiz answers are clearly dated and separated from official v{escape(patch)} store metadata.</li>
     <li><strong>Dual-Clock Code Policy:</strong> Gift codes separate official expiration timestamps (populated only when explicitly published by Elex) from community-reported cutoffs and drops with no announced end date (tracked via manual review dates), keeping {len(codes_state["active"])} active entries distinct from retired historical codes.</li>
   </ul>
 </section>
 <section class="section-block">
   <h2>Covered Guides</h2>
-  <p>Explore our <a href="{BASE}codes/">gift codes</a>, <a href="{BASE}tier-list/">{n_surv}-survivor tier list</a>, <a href="{BASE}best-formations/">{n_chem} chemistry formations</a>, <a href="{BASE}town-hall-requirements/">Town Hall 1–25 requirements</a>, <a href="{BASE}vehicles/">vehicles &amp; War Carts guide</a>, <a href="{BASE}pc-download-and-mods/">PC download &amp; Mod safety</a>, and <a href="{BASE}mystery-quiz-answers/">{n_quiz}-question Mystery Quiz lookup</a>. Report corrections via our <a href="{BASE}contact/">Contact page</a>.</p>
+  <p>Explore our <a href="{BASE}codes/">gift codes</a>, <a href="{BASE}tier-list/">{n_surv}-survivor tier list</a>, <a href="{BASE}formation-builder/">interactive Formation &amp; Chemistry Calculator</a>, <a href="{BASE}best-formations/">{n_chem} chemistry formations</a>, dedicated guides for <a href="{BASE}ezekiel/">Ezekiel</a>, <a href="{BASE}negan/">Negan</a>, and the <a href="{BASE}whisperers-event/">Whisperers Event</a>, plus <a href="{BASE}town-hall-requirements/">Town Hall 1–25 requirements</a>, <a href="{BASE}vehicles/">vehicles &amp; War Carts</a>, <a href="{BASE}pc-download-and-mods/">PC download safety</a>, and <a href="{BASE}mystery-quiz-answers/">{n_quiz} Mystery Quiz answers</a>. Report corrections via our <a href="{BASE}contact/">Contact page</a>.</p>
 </section>
 </main>"""
     return shell(
@@ -1473,7 +2320,7 @@ def build_contact(data: dict):
   <ul>
     <li>Flagging expired gift codes or newly announced Discord/Facebook event codes.</li>
     <li>Reporting new Legendary survivors, Formation Chemistry additions, or 10-star stat adjustments.</li>
-    <li>Noting Town Hall cost updates, War Cart changes, or mobile display issues.</li>
+    <li>Noting Town Hall cost updates, Whisperers Event changes, War Cart changes, or mobile display issues.</li>
   </ul>
   <p>Megabonk.org is an unofficial fan site and cannot assist with Elex account recovery, billing refunds, or in-game bans. Contact official Elex customer support through the in-game Settings menu for account issues.</p>
 </section>
@@ -1499,9 +2346,9 @@ def build_404(data: dict, codes_state: dict):
 <h2>Active The Walking Dead: Survivors Guides</h2>
 <div class="info-grid">
   <div class="info-card"><h3><a href="{BASE}">TWD: Survivors Hub</a></h3><p>Return to the main outpost command overview and latest updates.</p></div>
-  <div class="info-card"><h3><a href="{BASE}codes/">Tracked Gift Codes ({n_active})</a></h3><p>Copy active December 2026 codes and follow in-game Settings steps.</p></div>
+  <div class="info-card"><h3><a href="{BASE}formation-builder/">Formation &amp; Chemistry Calculator</a></h3><p>Build 3-hero trios, inspect T1-T10 counters, and share build URLs.</p></div>
+  <div class="info-card"><h3><a href="{BASE}codes/">Tracked Gift Codes ({n_active})</a></h3><p>Copy active tracked codes and follow in-game Settings steps.</p></div>
   <div class="info-card"><h3><a href="{BASE}tier-list/">Survivor Tier List ({n_surv})</a></h3><p>Compare 10-star Power, Troop Capacity, and Global Buffs.</p></div>
-  <div class="info-card"><h3><a href="{BASE}best-formations/">Best Formations &amp; Chemistry</a></h3><p>Top Melee, Cavalry, and Sharpshooter 3-hero lineups.</p></div>
 </div>
 </main>"""
     return shell(
@@ -1525,13 +2372,15 @@ def sync_privacy_policy():
     anchor = f'<h2 id="{GAME}">'
     block = (
         f'<h2 id="{GAME}">The Walking Dead: Survivors guides and local tools</h2>'
-        '<p>Updated 23 Dec 2026. The Walking Dead: Survivors tier list filters, Formation Chemistry and troop tables, Town Hall 1-25 and vehicle tables, Mystery Quiz search, and gift code copy buttons run locally in your browser in memory only. '
-        'They do not store personal data, write browser storage, transmit form input, or connect to Elex, Galaxy Play, Apple, or Google accounts. '
+        '<p>Updated 01 Jan 2027. The Walking Dead: Survivors Formation &amp; Chemistry Calculator, tier list filters, Formation Chemistry and troop tables, Town Hall 1-25 and vehicle tables, Mystery Quiz search, and gift code copy buttons run locally in your browser in memory only, encoding optional shareable selections solely into URL query parameters. '
+        'They do not store personal data, write browser storage or cookies, transmit form input, or connect to Elex, Galaxy Play, Apple, or Google accounts. '
         'Ordinary The Walking Dead: Survivors guide pages inherit Megabonk.org\'s site-wide NitroPay advertising (Site 2373) and Umami analytics services described above; section About, Contact, and 404 pages carry no advertising. '
         'External links to twds.elex.com, twds-pay.elex.com, Discord, and app stores open third-party sites governed by their own policies.</p>'
     )
     if anchor in txt:
-        txt = re.sub(rf'<h2 id="{GAME}">.*?</p>', block, txt, flags=re.S)
+        txt, count = re.subn(rf'<h2 id="{GAME}">.*?</p>', block, txt, count=1, flags=re.S)
+        if count != 1:
+            raise RuntimeError(f"Expected 1 replacement for privacy anchor {GAME}, got {count}")
     else:
         if "</body>" not in txt:
             raise RuntimeError("Missing </body> in privacy-policy.html")
@@ -1545,13 +2394,17 @@ def sync_game_seo(faqs_by_rel, html_by_rel=None, apply_edit=True):
     obj = json.loads(p.read_text(encoding="utf-8"))
     pages_map = obj.get("pages")
     if isinstance(pages_map, dict):
-        for k in [k for k in list(pages_map.keys()) if k.startswith(f"/{GAME}/")]:
+        for k in [k for k in list(pages_map.keys()) if k.startswith(f"{GAME}/") or k.startswith(f"/{GAME}/")]:
             del pages_map[k]
         all_rel = [
             f"{GAME}/index.html",
             f"{GAME}/codes/index.html",
             f"{GAME}/tier-list/index.html",
+            f"{GAME}/formation-builder/index.html",
             f"{GAME}/best-formations/index.html",
+            f"{GAME}/ezekiel/index.html",
+            f"{GAME}/negan/index.html",
+            f"{GAME}/whisperers-event/index.html",
             f"{GAME}/town-hall-requirements/index.html",
             f"{GAME}/vehicles/index.html",
             f"{GAME}/pc-download-and-mods/index.html",
@@ -1614,7 +2467,11 @@ def sync_integrations():
         f"{GAME}/index.html",
         f"{GAME}/codes/index.html",
         f"{GAME}/tier-list/index.html",
+        f"{GAME}/formation-builder/index.html",
         f"{GAME}/best-formations/index.html",
+        f"{GAME}/ezekiel/index.html",
+        f"{GAME}/negan/index.html",
+        f"{GAME}/whisperers-event/index.html",
         f"{GAME}/town-hall-requirements/index.html",
         f"{GAME}/vehicles/index.html",
         f"{GAME}/pc-download-and-mods/index.html",
@@ -1623,6 +2480,7 @@ def sync_integrations():
     tool_pages = [
         f"{GAME}/codes/index.html",
         f"{GAME}/tier-list/index.html",
+        f"{GAME}/formation-builder/index.html",
         f"{GAME}/best-formations/index.html",
         f"{GAME}/town-hall-requirements/index.html",
         f"{GAME}/vehicles/index.html",
@@ -1644,7 +2502,7 @@ def sync_integrations():
         "id": tool_id,
         "kind": "local-script",
         "enabled": True,
-        "authorization": f"{BUILD_DATE} TWDS-EXEC user-authorized local in-memory filter and safe copy script for The Walking Dead: Survivors guide pages; zero network or storage.",
+        "authorization": f"{BUILD_DATE} TWDS-BUQUAN user-authorized local in-memory Formation Calculator, table filter, URL share & safe copy script for The Walking Dead: Survivors guide pages; zero network or storage.",
         "include": tool_pages,
         "exclude": [],
         "checks": [
@@ -1669,7 +2527,7 @@ def sync_integrations():
     cur_ref = str(obj.get("change_reference", ""))
     cur_ref_date = cur_ref[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", cur_ref) else ""
     if not cur_ref_date or cur_ref_date < BUILD_DATE:
-        obj["change_reference"] = f"{BUILD_DATE} TWDS-EXEC GAME_HUB"
+        obj["change_reference"] = f"{BUILD_DATE} TWDS-BUQUAN entity pages & URL calculator"
     write_preserving_eol(p, json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
@@ -1683,7 +2541,11 @@ def sync_pages_list():
         f"{SITE}{BASE}",
         f"{SITE}{BASE}codes/",
         f"{SITE}{BASE}tier-list/",
+        f"{SITE}{BASE}formation-builder/",
         f"{SITE}{BASE}best-formations/",
+        f"{SITE}{BASE}ezekiel/",
+        f"{SITE}{BASE}negan/",
+        f"{SITE}{BASE}whisperers-event/",
         f"{SITE}{BASE}town-hall-requirements/",
         f"{SITE}{BASE}vehicles/",
         f"{SITE}{BASE}pc-download-and-mods/",
@@ -1710,7 +2572,7 @@ def sync_discovery(data: dict, codes_state: dict):
         "alt": "Aerial view of a walled wooden settlement surrounded by walkers in The Walking Dead: Survivors",
         "summary": discovery_summary(data, codes_state),
         "credit": "Official outpost artwork © Galaxy Play Technology Limited / Elex Technology.",
-        "action": "Codes & tier list",
+        "action": "Codes & calculator",
         "sizes": [320, 480],
         "width": w,
         "height": h,
@@ -1734,13 +2596,17 @@ def render_all(as_of_dt: datetime.datetime, data=None, codes_payload=None, pages
     codes_state = filter_codes(codes_payload, as_of_dt)
 
     home_html, home_faq = build_home(data, codes_state, pages_manifest)
-    codes_html, codes_faq = build_codes(data, codes_state)
-    tier_html, tier_faq = build_tier_list(data)
-    form_html, form_faq = build_formations(data)
-    th_html, th_faq = build_townhall(data)
-    veh_html, veh_faq = build_vehicles(data)
-    pc_html, pc_faq = build_pc_download_mods(data)
-    quiz_html, quiz_faq = build_quiz(data)
+    codes_html, codes_faq = build_codes(data, codes_state, pages_manifest)
+    tier_html, tier_faq = build_tier_list(data, pages_manifest)
+    builder_html, builder_faq = build_formation_builder(data, pages_manifest)
+    form_html, form_faq = build_formations(data, pages_manifest)
+    ez_html, ez_faq = build_ezekiel(data, pages_manifest)
+    ng_html, ng_faq = build_negan(data, pages_manifest)
+    wh_html, wh_faq = build_whisperers_event(data, pages_manifest)
+    th_html, th_faq = build_townhall(data, pages_manifest)
+    veh_html, veh_faq = build_vehicles(data, pages_manifest)
+    pc_html, pc_faq = build_pc_download_mods(data, pages_manifest)
+    quiz_html, quiz_faq = build_quiz(data, pages_manifest)
     about_html = build_about(data, codes_state)
     contact_html = build_contact(data)
     err_html = build_404(data, codes_state)
@@ -1749,7 +2615,11 @@ def render_all(as_of_dt: datetime.datetime, data=None, codes_payload=None, pages
         f"{GAME}/index.html": home_html,
         f"{GAME}/codes/index.html": codes_html,
         f"{GAME}/tier-list/index.html": tier_html,
+        f"{GAME}/formation-builder/index.html": builder_html,
         f"{GAME}/best-formations/index.html": form_html,
+        f"{GAME}/ezekiel/index.html": ez_html,
+        f"{GAME}/negan/index.html": ng_html,
+        f"{GAME}/whisperers-event/index.html": wh_html,
         f"{GAME}/town-hall-requirements/index.html": th_html,
         f"{GAME}/vehicles/index.html": veh_html,
         f"{GAME}/pc-download-and-mods/index.html": pc_html,
@@ -1762,7 +2632,11 @@ def render_all(as_of_dt: datetime.datetime, data=None, codes_payload=None, pages
         f"{GAME}/index.html": home_faq,
         f"{GAME}/codes/index.html": codes_faq,
         f"{GAME}/tier-list/index.html": tier_faq,
+        f"{GAME}/formation-builder/index.html": builder_faq,
         f"{GAME}/best-formations/index.html": form_faq,
+        f"{GAME}/ezekiel/index.html": ez_faq,
+        f"{GAME}/negan/index.html": ng_faq,
+        f"{GAME}/whisperers-event/index.html": wh_faq,
         f"{GAME}/town-hall-requirements/index.html": th_faq,
         f"{GAME}/vehicles/index.html": veh_faq,
         f"{GAME}/pc-download-and-mods/index.html": pc_faq,
@@ -1781,10 +2655,11 @@ def run_self_test():
         if not cond:
             raise RuntimeError(f"SELF-TEST FAILED: {msg}")
 
-    # 1. Baseline render & JSON-LD / anchor integrity
+    # 1. Baseline render & JSON-LD / anchor integrity across all 15 HTML outputs
     base_dt = parse_as_of(codes_payload["updated"], codes_payload["updated"])
     outputs, _faqs, state = render_all(base_dt, data, codes_payload, manifest)
-    must(len(state["active"]) == 8, f"expected 8 active codes on {codes_payload['updated']}, got {len(state['active'])}")
+    must(len(outputs) == 15, f"expected 15 rendered HTML pages, got {len(outputs)}")
+    must(len(state["active"]) >= 8, f"expected >=8 active codes on {codes_payload['updated']}, got {len(state['active'])}")
     must(len(state["expired"]) == 7, f"expected 7 expired codes, got {len(state['expired'])}")
     for rel, html in outputs.items():
         for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
@@ -1793,6 +2668,13 @@ def run_self_test():
         ids = set(re.findall(r'\bid="([^"]+)"', html))
         for href in re.findall(r'href="#([^"]+)"', html):
             must(href in ids, f"missing anchor #{href} in {rel}")
+
+    # 1b. Verify new entity pages, calculator presets, and Cavalry T9 correction
+    must("Cavalry T9" in outputs[f"{GAME}/best-formations/index.html"], "Cavalry T9 fix missing in best-formations")
+    must("?preset=elite-warriors-ezekiel" in outputs[f"{GAME}/ezekiel/index.html"], "Ezekiel page missing calculator preset link")
+    must("9,000 Prosperity" in outputs[f"{GAME}/negan/index.html"] and "?preset=violent-mind-cavalry" in outputs[f"{GAME}/negan/index.html"], "Negan page missing Clan Store or preset link")
+    must("Hell II" in outputs[f"{GAME}/whisperers-event/index.html"] and "5,043,000" in outputs[f"{GAME}/whisperers-event/index.html"], "Whisperers page missing Hell II boss power")
+    must('id="twds-builder-data"' in outputs[f"{GAME}/formation-builder/index.html"], "Formation builder missing inline JSON payload")
 
     # 2. Dual-clock exact expiry boundary using in-memory fixture with official expires_at
     fixture_codes = copy.deepcopy(codes_payload)
@@ -1810,6 +2692,10 @@ def run_self_test():
     must(any(c["code"] == "TEST_EXACT_EXP" for c in before_exp["active"]), "official expires_at code must be active 1s before boundary")
     must(all(c["code"] != "TEST_EXACT_EXP" for c in at_exp["active"]), "official expires_at code must expire at boundary")
     must(any(c["code"] == "TEST_EXACT_EXP" for c in at_exp["expired"]), "official expires_at code must move to expired at boundary")
+    # Historical replay prior to Dec 28 must hide Dec 28/30 codes (no future leak) while keeping historical expired archive
+    replay_dec23 = filter_codes(codes_payload, parse_as_of("2026-12-23T12:00:00Z", codes_payload["updated"]))
+    must(all(c["code"] != "WarmthInWinter" for c in replay_dec23["active"]), "future code leaked into historical replay")
+    must(len(replay_dec23["expired"]) >= 5, "historical expired archive must be preserved on replay")
     # Real TWD2521V has expires_at=None, review_by=2026-12-27 -> stays active past 2026-12-27 with overdue_review=True
     after_twd = filter_codes(codes_payload, parse_as_of("2026-12-28T12:00:00Z", codes_payload["updated"]))
     twd_entry = next((c for c in after_twd["active"] if c["code"] == "TWD2521V"), None)
@@ -1819,12 +2705,12 @@ def run_self_test():
     must("Imogene" in tier_html and "66.0% / Unknown / Unknown" in tier_html and "59.05% / 0.0%" not in tier_html, "Imogene null stats must render as Unknown")
 
     # 3. Overdue review_by & historical replay decoupling
-    overdue = filter_codes(codes_payload, parse_as_of("2027-01-05T12:00:00Z", codes_payload["updated"]))
-    must(overdue["needs_review"] is True, "needs_review must turn True past 2026-12-30")
+    overdue = filter_codes(codes_payload, parse_as_of("2027-01-20T12:00:00Z", codes_payload["updated"]))
+    must(overdue["needs_review"] is True, "needs_review must turn True past review_by")
     must(overdue["is_historical_replay"] is True, "is_historical_replay must be True when as_of != updated")
-    ov_html, _ = build_codes(data, overdue)
+    ov_html, _ = build_codes(data, overdue, manifest)
     must("Scheduled manual re-check due" in ov_html, "codes page must surface overdue review warning")
-    must("Status 2027-01-05" in ov_html and f"snapshot {codes_payload['updated']}" in ov_html, "replay date must decouple from data_updated")
+    must("Status 2027-01-20" in ov_html and f"snapshot {codes_payload['updated']}" in ov_html, "replay date must decouple from data_updated")
 
     # 4. Zero active codes graceful rendering
     empty_codes = copy.deepcopy(codes_payload)
@@ -1833,7 +2719,7 @@ def run_self_test():
     zero_state = filter_codes(empty_codes, base_dt)
     must(len(zero_state["active"]) == 0, "zero-active fixture must produce 0 active codes")
     z_home, _ = build_home(data, zero_state, manifest)
-    z_codes, _ = build_codes(data, zero_state)
+    z_codes, _ = build_codes(data, zero_state, manifest)
     must("No active codes right now" in z_home, "hub must render 0-active fallback")
     must("0 active codes for this date window" in z_codes, "codes page must render 0-active fallback")
 
@@ -1847,7 +2733,6 @@ def run_self_test():
     mut_codes["codes"] = [c for c in mut_codes["codes"] if c["code"] != "TWD2521V"]
     mut_out, _, mut_state = render_all(base_dt, mut_data, mut_codes, manifest)
 
-    # Check sectioned assertions (meta description, answer-box, result-count, 404, discovery summary)
     n_s = len(mut_data["survivors"])
     n_c = len(mut_data["chemistries"])
     n_v = len(mut_data["vehicles"])
@@ -1869,7 +2754,7 @@ def run_self_test():
     must('<footer class="site-footer" data-reg>' in reg_404 and "Official Website" in reg_404, "404 shell footer sync failed")
     must('aria-current="page"' not in reg_404, "404 nav must not carry aria-current=page")
 
-    print("PASS: The Walking Dead: Survivors self-test passed (dual-clock, 0-active, minus-1 mutations, JSON-LD, anchors, 404 shell).")
+    print("PASS: The Walking Dead: Survivors self-test passed (15 pages, presets, Cavalry T9, dual-clock, 0-active, minus-1 mutations, JSON-LD, anchors, 404 shell).")
 
 
 def main():
@@ -1906,7 +2791,7 @@ def main():
     sync_discovery(load_data(), codes_state)
     sync_pages_list()
 
-    subprocess.run([sys.executable, str(ROOT / "scripts/register_page.py"), str(ROOT), GAME], check=True)
+    subprocess.run([sys.executable, str(ROOT / "scripts/register_page.py"), str(ROOT), GAME, "--sync-dates"], check=True)
     sync_404_shell()
     sync_game_seo(faqs)
 

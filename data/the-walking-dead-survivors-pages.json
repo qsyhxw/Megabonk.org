@@ -1,5 +1,5 @@
 {
-  "_note": "The Walking Dead: Survivors game-section page manifest (SOP v3.24-v3.78). Nav, breadcrumbs, related guides, footer, and registries are synced by scripts/register_page.py.",
+  "_note": "The Walking Dead: Survivors game-section page manifest (SOP v3.24-v3.144). Nav, breadcrumbs, related guides, footer, and registries are synced by scripts/register_page.py.",
   "game": "the-walking-dead-survivors",
   "name": "The Walking Dead: Survivors",
   "base": "/the-walking-dead-survivors/",
@@ -9,6 +9,8 @@
     {"id": "codes", "label": "Codes"},
     {"id": "tier-list", "label": "Tier List"},
     {"id": "best-formations", "label": "Formations"},
+    {"id": "formation-builder", "label": "Calculator"},
+    {"id": "heroes", "label": "Hero Builds"},
     {"id": "town-hall", "label": "Town Hall"},
     {"id": "vehicles", "label": "Vehicles"},
     {"id": "tools", "label": "Platforms & Quiz"},
@@ -18,6 +20,7 @@
     "codes",
     "tier-list",
     "best-formations",
+    "formation-builder",
     "town-hall-requirements",
     "vehicles"
   ],
@@ -25,24 +28,27 @@
     "all": []
   },
   "footer": {
-    "tagline": "Independent field database for Patch v8.16.0 gift codes, 10-star combat survivors, 15 Formation Chemistry trios, Town Hall 1-25 costs, 9 vehicles, PC client access, and 76 Mystery Quiz answers.",
+    "tagline": "Independent field database for Patch v8.16.0 gift codes, 44 combat survivors, 15 Chemistry trios, interactive Formation Calculator, Ezekiel/Negan/Whisperers deep guides, Town Hall 1-25 costs, and 9 vehicles.",
     "disclaimer": "Unofficial fan guide by Megabonk.org. Not affiliated with or endorsed by Galaxy Play Technology Limited, Elex Technology, or Skybound Entertainment.",
-    "version": "Updated 23 Dec 2026 · Version 8.16.0",
+    "version": "Updated 01 Jan 2027 · Version 8.16.0",
     "columns": [
       {
-        "label": "Combat & Codes",
+        "label": "Combat & Hero Builds",
         "sections": [],
         "links": [
-          {"label": "Tracked Gift Codes (Dec 2026)", "href": "/the-walking-dead-survivors/codes/"},
+          {"label": "Tracked Gift Codes (Jan 2027)", "href": "/the-walking-dead-survivors/codes/"},
           {"label": "Survivor Tier List (44 Heroes)", "href": "/the-walking-dead-survivors/tier-list/"},
           {"label": "Best Formations & 15 Chemistries", "href": "/the-walking-dead-survivors/best-formations/"},
-          {"label": "T1-T10 Troop Stats & Counters", "href": "/the-walking-dead-survivors/best-formations/#troop-stats"}
+          {"label": "Formation & Chemistry Calculator", "href": "/the-walking-dead-survivors/formation-builder/"},
+          {"label": "Ezekiel Build & Elite Price Guide", "href": "/the-walking-dead-survivors/ezekiel/"},
+          {"label": "Negan Build & Clan Store Guide", "href": "/the-walking-dead-survivors/negan/"}
         ]
       },
       {
-        "label": "Camp, Vehicles & Tools",
+        "label": "Events, Camp & Tools",
         "sections": [],
         "links": [
+          {"label": "Whisperers Event & Melee Build", "href": "/the-walking-dead-survivors/whisperers-event/"},
           {"label": "Town Hall 1-25 Requirements", "href": "/the-walking-dead-survivors/town-hall-requirements/"},
           {"label": "Best Vehicles & War Carts", "href": "/the-walking-dead-survivors/vehicles/"},
           {"label": "Official PC Download & Mod Safety", "href": "/the-walking-dead-survivors/pc-download-and-mods/"},
@@ -68,9 +74,9 @@
       "title": "The Walking Dead: Survivors Guide & Wiki",
       "section": "home",
       "card": 0,
-      "updated": "2026-12-23",
+      "updated": "2027-01-01",
       "thumb": "/assets/the-walking-dead-survivors/promo/hero-outpost-800.webp",
-      "summary": "Overview hub for v8.16.0 gift codes, 44-survivor tier list, 15 chemistry formations, Town Hall 1-25 costs, vehicles, PC client, and 76 quiz answers."
+      "summary": "Overview hub for v8.16.0 gift codes, 44-survivor tier list, interactive Formation Calculator, Ezekiel/Negan/Whisperers guides, Town Hall 1-25 costs, and 76 quiz answers."
     },
     {
       "slug": "codes",
@@ -79,10 +85,10 @@
       "section": "codes",
       "card": 1,
       "footer": true,
-      "updated": "2026-12-23",
+      "updated": "2027-01-01",
       "thumb": "/assets/the-walking-dead-survivors/icons/ezekiel.webp",
-      "summary": "Active & tracked December 2026 gift codes with one-click copy, in-game Settings redemption steps, and archived expired codes.",
-      "related": ["tier-list", "best-formations", "pc-download-and-mods", "mystery-quiz-answers"]
+      "summary": "Active & tracked gift codes with one-click copy, in-game Settings redemption steps, and archived expired codes.",
+      "related": ["formation-builder", "tier-list", "ezekiel", "negan"]
     },
     {
       "slug": "tier-list",
@@ -91,70 +97,118 @@
       "section": "tier-list",
       "card": 2,
       "footer": true,
-      "updated": "2026-12-23",
+      "updated": "2027-01-01",
       "thumb": "/assets/the-walking-dead-survivors/icons/defender-maggie.webp",
       "summary": "S+ to B combat rankings and filterable 10-star Power, Troop Capacity, Global Buff, and Crew Boost database for 44 survivors.",
-      "related": ["best-formations", "codes", "town-hall-requirements", "vehicles"]
+      "related": ["formation-builder", "best-formations", "ezekiel", "negan"]
+    },
+    {
+      "slug": "formation-builder",
+      "title": "Formation & Chemistry Calculator (URL Shareable)",
+      "nav_label": "Calculator",
+      "section": "formation-builder",
+      "card": 3,
+      "footer": true,
+      "updated": "2027-01-01",
+      "thumb": "/assets/the-walking-dead-survivors/icons/governor.webp",
+      "summary": "Interactive 3-hero Chemistry calculator with 10-star Power, Troop Capacity, T1-T10 counters, vehicle steel costs, and zero-storage share URLs.",
+      "related": ["best-formations", "ezekiel", "negan", "whisperers-event"]
     },
     {
       "slug": "best-formations",
       "title": "Best Formations & Survivor Chemistry (15 Trios)",
       "nav_label": "Formations",
       "section": "best-formations",
-      "card": 3,
+      "card": 4,
       "footer": true,
-      "updated": "2026-12-23",
+      "updated": "2027-01-01",
       "thumb": "/assets/the-walking-dead-survivors/icons/beta.webp",
       "summary": "Top Melee, Cavalry, and Sharpshooter lineups, all 15 Formation Chemistry trios with +1 Combat Speed bonuses, and T1-T10 troop stats.",
-      "related": ["tier-list", "vehicles", "town-hall-requirements", "codes"]
+      "related": ["formation-builder", "whisperers-event", "negan", "tier-list"]
+    },
+    {
+      "slug": "ezekiel",
+      "title": "Ezekiel Build, 10-Star Stats & Elite Price Guide",
+      "nav_label": "Ezekiel",
+      "section": "heroes",
+      "card": 5,
+      "footer": true,
+      "updated": "2027-01-01",
+      "thumb": "/assets/the-walking-dead-survivors/icons/ezekiel.webp",
+      "summary": "Ezekiel Elite Warriors Cavalry build, 2.968M 10-star scaling, 0-10 star fragment costs, historical Elite pricing breakdown, and F2P alternatives.",
+      "related": ["formation-builder", "negan", "tier-list", "best-formations"]
+    },
+    {
+      "slug": "negan",
+      "title": "Negan Build, Clan Store Unlock & Chemistry Guide",
+      "nav_label": "Negan",
+      "section": "heroes",
+      "card": 6,
+      "footer": true,
+      "updated": "2027-01-01",
+      "thumb": "/assets/the-walking-dead-survivors/icons/negan.webp",
+      "summary": "How to farm Negan via Clan Store (9,000 Prosperity), Violent Mind Cavalry vs Tyrants Sharpshooter loadouts, and Ruthless Negan comparison.",
+      "related": ["formation-builder", "ezekiel", "best-formations", "vehicles"]
+    },
+    {
+      "slug": "whisperers-event",
+      "title": "Whisperers Event & Beta / Alpha Melee Build",
+      "nav_label": "Whisperers",
+      "section": "heroes",
+      "card": 7,
+      "footer": true,
+      "updated": "2027-01-01",
+      "thumb": "/assets/the-walking-dead-survivors/icons/alpha.webp",
+      "summary": "Complete Simple to Hell II Whisperers PvE Boss power table, Lv.5/10/15/20 rally tips, Skill Medal totals, and Beta/Alpha/Lydia Melee build.",
+      "related": ["formation-builder", "best-formations", "tier-list", "negan"]
     },
     {
       "slug": "town-hall-requirements",
       "title": "Town Hall 1-25 Requirements & Base Layout",
       "nav_label": "Town Hall",
       "section": "town-hall",
-      "card": 4,
+      "card": 8,
       "footer": true,
-      "updated": "2026-12-23",
+      "updated": "2027-01-01",
       "thumb": "/assets/the-walking-dead-survivors/icons/seasoned-rick.webp",
       "summary": "Every Town Hall and Wall prerequisite from Level 1 to 25 with exact resource costs, build times, Square march queues, and Siege ring layout.",
-      "related": ["vehicles", "best-formations", "tier-list", "codes"]
+      "related": ["vehicles", "formation-builder", "best-formations", "tier-list"]
     },
     {
       "slug": "vehicles",
       "title": "Best Vehicles & War Carts Guide (9 Chassis)",
       "nav_label": "Vehicles",
       "section": "vehicles",
-      "card": 5,
+      "card": 9,
       "footer": true,
-      "updated": "2026-12-23",
-      "thumb": "/assets/the-walking-dead-survivors/icons/negan.webp",
+      "updated": "2027-01-01",
+      "thumb": "/assets/the-walking-dead-survivors/icons/call-to-arms-dwight.webp",
       "summary": "Copper, Iron, and Steel upgrade costs for all 9 vehicles, RV vs. School Bus economy priority, and War Cart combat pairing.",
-      "related": ["town-hall-requirements", "best-formations", "tier-list", "codes"]
+      "related": ["formation-builder", "town-hall-requirements", "negan", "best-formations"]
     },
     {
       "slug": "pc-download-and-mods",
       "title": "PC Download, Platforms & Mod APK Safety",
       "nav_label": "PC & Mods",
       "section": "tools",
-      "card": 6,
+      "card": 10,
       "footer": true,
-      "updated": "2026-12-23",
+      "updated": "2027-01-01",
       "thumb": "/assets/the-walking-dead-survivors/icons/michonne.webp",
       "summary": "Official Windows PC installer (twdsetup.exe), iOS v8.16.0 & Android specs, online-only rules, and why Mod APKs risk bans and malware.",
-      "related": ["codes", "town-hall-requirements", "mystery-quiz-answers", "tier-list"]
+      "related": ["codes", "town-hall-requirements", "formation-builder", "mystery-quiz-answers"]
     },
     {
       "slug": "mystery-quiz-answers",
       "title": "Mystery Quiz Answers (76 Questions)",
       "nav_label": "Mystery Quiz",
       "section": "tools",
-      "card": 7,
+      "card": 11,
       "footer": true,
-      "updated": "2026-12-23",
+      "updated": "2027-01-01",
       "thumb": "/assets/the-walking-dead-survivors/icons/glenn.webp",
       "summary": "Instant search lookup for all 76 Exploration Event and Mystery Quiz questions covering TWD lore and camp mechanics.",
-      "related": ["codes", "town-hall-requirements", "tier-list", "pc-download-and-mods"]
+      "related": ["codes", "whisperers-event", "tier-list", "formation-builder"]
     },
     {
       "slug": "about",
@@ -162,7 +216,7 @@
       "section": "about",
       "card": 0,
       "plain": true,
-      "updated": "2026-12-23"
+      "updated": "2027-01-01"
     },
     {
       "slug": "contact",
@@ -170,7 +224,7 @@
       "section": "about",
       "card": 0,
       "plain": true,
-      "updated": "2026-12-23"
+      "updated": "2027-01-01"
     }
   ]
 }
