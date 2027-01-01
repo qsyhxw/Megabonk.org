@@ -1,5 +1,5 @@
 {
- "_note": "PokéVersus page manifest (SOP v3.24-3.107, 02 §2.6 / §5.1-5.2). Playable hub + 7 v3.6 data/task guides + zone About/Contact. Nav, breadcrumbs, related links, footer and registries are synced by register_page.py as the last step of scripts/build_pokeversus.py.",
+ "_note": "PokéVersus page manifest (SOP v3.24-3.142, 02 §2.6 / §5.1-5.2). Playable hub + 7 core guides + 3 single-entity v5.3 Build/Boss guides + zero-storage Team Builder + zone About/Contact. Nav, breadcrumbs, related links, footer and registries are synced by register_page.py as the last step of scripts/build_pokeversus.py.",
  "game": "pokeversus",
  "name": "PokéVersus",
  "base": "/pokeversus/",
@@ -8,6 +8,14 @@
   {
    "id": "play",
    "label": "Play"
+  },
+  {
+   "id": "tools",
+   "label": "Team Builder"
+  },
+  {
+   "id": "builds",
+   "label": "Builds"
   },
   {
    "id": "tier",
@@ -43,6 +51,7 @@
   }
  ],
  "nav": [
+  "team-builder",
   "tier-list",
   "starters",
   "pokemon",
@@ -64,7 +73,7 @@
  },
  "footer": {
   "name": "PokéVersus guide",
-  "tagline": "Play the 3v3 Pokémon browser brawler, compare all 510 families, 27 starters, 16 held items, Ranked rules and 34-week Mega Raids.",
+  "tagline": "Play the 3v3 & 5v5 Pokémon browser brawler, build shareable teams across 510 families, 16 held items, Ranked rules and 34-week Mega Raids.",
   "disclaimer": "Unofficial fan guide. Not affiliated with Fl3xix / Chacoon Studio, Nintendo, Creatures Inc., GAME FREAK or The Pokémon Company.",
   "version_from": {
    "file": "data/pokeversus-v36.json",
@@ -76,17 +85,21 @@
   },
   "columns": [
    {
-    "label": "Guides",
+    "label": "Guides & Tools",
     "sections": [
-     "starters",
+     "tools",
      "tier",
+     "starters",
      "roster",
      "items",
      "modes"
     ]
    },
    {
-    "label": "Play & access",
+    "label": "Builds & Access",
+    "sections": [
+     "builds"
+    ],
     "links": [
      {
       "label": "Play in a game window",
@@ -99,10 +112,6 @@
      {
       "label": "Guía en Español",
       "href": "/pokeversus/es/"
-     },
-     {
-      "label": "Quick answers",
-      "href": "/pokeversus/#faq"
      }
     ]
    }
@@ -137,7 +146,59 @@
    "slug": "",
    "title": "PokéVersus guide",
    "section": "play",
-   "updated": "2026-12-25"
+   "updated": "2027-01-01"
+  },
+  {
+   "slug": "team-builder",
+   "title": "Team & Loadout Builder",
+   "section": "tools",
+   "footer": true,
+   "related": [
+    "builds/mewtwo",
+    "builds/rayquaza",
+    "builds/darkrai",
+    "tier-list"
+   ],
+   "updated": "2027-01-01"
+  },
+  {
+   "slug": "builds/mewtwo",
+   "title": "Mewtwo Build Guide",
+   "section": "builds",
+   "footer": true,
+   "related": [
+    "builds/rayquaza",
+    "builds/darkrai",
+    "team-builder",
+    "tier-list"
+   ],
+   "updated": "2027-01-01"
+  },
+  {
+   "slug": "builds/rayquaza",
+   "title": "Rayquaza & Mega Raid Guide",
+   "section": "builds",
+   "footer": true,
+   "related": [
+    "builds/mewtwo",
+    "builds/darkrai",
+    "team-builder",
+    "modes"
+   ],
+   "updated": "2027-01-01"
+  },
+  {
+   "slug": "builds/darkrai",
+   "title": "Darkrai Rework Build Guide",
+   "section": "builds",
+   "footer": true,
+   "related": [
+    "builds/mewtwo",
+    "builds/rayquaza",
+    "team-builder",
+    "tier-list"
+   ],
+   "updated": "2027-01-01"
   },
   {
    "slug": "starters",
@@ -145,12 +206,12 @@
    "section": "starters",
    "footer": true,
    "related": [
+    "team-builder",
     "tier-list",
     "held-items",
-    "pokemon",
-    "modes"
+    "pokemon"
    ],
-   "updated": "2026-12-25"
+   "updated": "2027-01-01"
   },
   {
    "slug": "tier-list",
@@ -158,12 +219,12 @@
    "section": "tier",
    "footer": true,
    "related": [
-    "pokemon",
-    "held-items",
-    "starters",
-    "modes"
+    "builds/mewtwo",
+    "builds/rayquaza",
+    "builds/darkrai",
+    "team-builder"
    ],
-   "updated": "2026-12-25"
+   "updated": "2027-01-01"
   },
   {
    "slug": "pokemon",
@@ -171,12 +232,12 @@
    "section": "roster",
    "footer": true,
    "related": [
+    "team-builder",
     "tier-list",
     "held-items",
-    "starters",
-    "modes"
+    "builds/mewtwo"
    ],
-   "updated": "2026-12-25"
+   "updated": "2027-01-01"
   },
   {
    "slug": "held-items",
@@ -184,25 +245,25 @@
    "section": "items",
    "footer": true,
    "related": [
-    "tier-list",
-    "starters",
-    "pokemon",
-    "modes"
+    "team-builder",
+    "builds/mewtwo",
+    "builds/darkrai",
+    "tier-list"
    ],
-   "updated": "2026-12-25"
+   "updated": "2027-01-01"
   },
   {
    "slug": "modes",
-   "title": "Modes, Ranked & Mega Raids",
+   "title": "Modes, 5v5, Ranked & Mega Raids",
    "section": "modes",
    "footer": true,
    "related": [
+    "builds/rayquaza",
+    "team-builder",
     "tier-list",
-    "held-items",
-    "starters",
     "mobile-and-platforms"
    ],
-   "updated": "2026-12-25"
+   "updated": "2027-01-01"
   },
   {
    "slug": "mobile-and-platforms",
@@ -212,30 +273,30 @@
     "starters",
     "modes",
     "es",
-    "tier-list"
+    "team-builder"
    ],
-   "updated": "2026-12-25"
+   "updated": "2027-01-01"
   },
   {
    "slug": "es",
    "title": "Guía de PokéVersus en Español",
    "section": "es",
    "plain": true,
-   "updated": "2026-12-25"
+   "updated": "2027-01-01"
   },
   {
    "slug": "about",
    "title": "About the PokéVersus guide",
    "section": "about",
    "plain": true,
-   "updated": "2026-12-25"
+   "updated": "2027-01-01"
   },
   {
    "slug": "contact",
    "title": "Contact the PokéVersus guide editors",
    "section": "about",
    "plain": true,
-   "updated": "2026-12-25"
+   "updated": "2027-01-01"
   }
  ],
  "cards": [
@@ -243,71 +304,71 @@
    "label": "Play now",
    "href": "#play",
    "thumb": "play",
-   "blurb": "Load the original v3.6 client in a click-loaded window."
+   "blurb": "Load the original v5.3 client in a click-loaded window."
   },
   {
-   "label": "Best starters",
-   "href": "/pokeversus/starters/",
-   "thumb": "first-session",
-   "blurb": "Compare all 27 Grass, Fire and Water picks with roles and Megas."
+   "label": "Team Builder",
+   "href": "/pokeversus/team-builder/",
+   "thumb": "which-game",
+   "blurb": "Plan 3v3/5v5 teams, check type coverage and copy shareable URLs."
   },
   {
    "label": "Tier list",
    "href": "/pokeversus/tier-list/",
    "thumb": "modes",
-   "blurb": "v3.6 role rankings for 3v3 Ranked, Toxic Fog and Mega Raids."
+   "blurb": "v5.3 role rankings with Darkrai rework, Ultra Necrozma & Rotom."
   },
   {
-   "label": "Pokémon database",
-   "href": "/pokeversus/pokemon/",
-   "thumb": "which-game",
-   "blurb": "Search all 510 families, 271 abilities, 118 Mega forms and costs."
+   "label": "Mewtwo build",
+   "href": "/pokeversus/builds/mewtwo/",
+   "thumb": "first-session",
+   "blurb": "Psycho Cut vs Psychic Sphere, Life Orb & Mega X/Y Ranked setup."
+  },
+  {
+   "label": "Rayquaza & Raid",
+   "href": "/pokeversus/builds/rayquaza/",
+   "thumb": "modes",
+   "blurb": "Air Slash/Dragon Ascent build + Jan 2 Mega-Rayquaza Raid phases."
+  },
+  {
+   "label": "Darkrai build",
+   "href": "/pokeversus/builds/darkrai/",
+   "thumb": "saves",
+   "blurb": "v4.2 reworked Nightmare 1v1 Realm & 30% Dream Eater healing."
   },
   {
    "label": "Held items",
    "href": "/pokeversus/held-items/",
    "thumb": "saves",
-   "blurb": "All 16 items from Lv 1 to Lv 5 with drawbacks and upgrade costs."
+   "blurb": "All 16 items Lv 1–5 with the v5.0 Focus Sash rework & costs."
   },
   {
-   "label": "Modes & Ranked",
+   "label": "Modes & 5v5",
    "href": "/pokeversus/modes/",
-   "thumb": "modes",
-   "blurb": "Active vs rotated modes, Ranked LP, Trading and 34-week Raids."
-  },
-  {
-   "label": "Mobile & PS4",
-   "href": "/pokeversus/mobile-and-platforms/",
    "thumb": "play",
-   "blurb": "Android/iOS PWA setup, gamepad, no PS4 or APK and .space safety."
-  },
-  {
-   "label": "Guía en Español",
-   "href": "/pokeversus/es/",
-   "thumb": "first-session",
-   "blurb": "Juega online en español con guía rápida v3.6, modos y FAQ."
+   "blurb": "All 23 modes (5v5, Toxic Fog Trios), Claw Machine & 34-week Raids."
   }
  ],
  "updates": [
   {
-   "slug": "",
-   "date": "2026-12-25",
-   "text": "Synced with client v3.6 (23 Dec 2026): added 510-family Pokémon database, v3.6 Tier List, 27 Starters comparison, 16 Held Items, Ranked & 34-week Mega Raid guide, Mobile/PS4 safety guide and Spanish hub.",
-   "label": "Pokémon database",
-   "href": "/pokeversus/pokemon/"
+   "slug": "builds/rayquaza",
+   "date": "2027-01-01",
+   "text": "Synced to client v5.3 (1 Jan 2027): added single-entity Mewtwo, Rayquaza (+ Jan 2 Mega-Rayquaza Raid Boss phases) and reworked Darkrai build guides.",
+   "label": "Rayquaza & Mega Raid",
+   "href": "/pokeversus/builds/rayquaza/"
   },
   {
-   "slug": "held-items",
-   "date": "2026-12-25",
-   "text": "Added all 8 new held items from v2.98 (16 total) with Lv 1–5 scaling and Common vs Rare upgrade totals.",
-   "label": "Held items",
-   "href": "/pokeversus/held-items/"
+   "slug": "team-builder",
+   "date": "2027-01-01",
+   "text": "Launched the zero-storage PokéVersus Team & Loadout Builder across all 510 families and 16 held items with ?preset= links and Copy Share Link.",
+   "label": "Team Builder",
+   "href": "/pokeversus/team-builder/"
   },
   {
    "slug": "modes",
-   "date": "2026-12-25",
-   "text": "Updated active vs rotated modes (Catch the Balls, Hoops, Snowball Fight and Save Christmas rotated out in v3.6), Ranked tiers and the 34-week Mega Raid calendar.",
-   "label": "Modes & Ranked",
+   "date": "2027-01-01",
+   "text": "Updated Modes & Held Items for v5.0–v5.3: 5v5 modes (9 new maps), Toxic Fog Trios, Claw Machine (30 no-repeat balls), Rotom's 5 forms and reworked Focus Sash.",
+   "label": "Modes & 5v5",
    "href": "/pokeversus/modes/"
   }
  ],
@@ -319,7 +380,7 @@
   },
   {
    "q": "Does PokéVersus have promo codes or gift codes?",
-   "a": "No. Client v3.6 has no coupon or promo code redemption box. In-game codes are only Friend Codes (for adding friends and tracking voluntary donor skins) and Party Room Codes for private lobbies.",
+   "a": "No. Client v5.3 has no coupon or promo code redemption box. In-game codes are only Friend Codes (for adding friends and tracking voluntary donor skins) and Party Room Codes for private lobbies.",
    "href": "#account"
   },
   {
@@ -329,12 +390,12 @@
   },
   {
    "q": "Which starter Pokémon should I pick in PokéVersus?",
-   "a": "Pick one Grass, one Fire and one Water starter out of 27 total. A balanced v3.6 opening trio is Treecko (Sniper with Mega Sceptile), Fuecoco (high-HP Tank) or Scorbunny (fast Assassin), and Mudkip (Tank with Mega Swampert).",
+   "a": "Pick one Grass, one Fire and one Water starter out of 27 total. A balanced v5.3 opening trio is Treecko (Sniper with Mega Sceptile), Fuecoco (high-HP Tank) or Scorbunny (fast Assassin), and Mudkip (Tank with Mega Swampert).",
    "href": "/pokeversus/starters/"
   },
   {
-   "q": "What is Toxic Fog in PokéVersus?",
-   "a": "Toxic Fog is a 10-player battle royale available in Solo or Duo (5 teams of 2). Break crates for Rare Candies to scale stats while the fog closes in; the last player or duo standing wins.",
+   "q": "What is new in PokéVersus v5.2 and v5.3?",
+   "a": "Patches v5.2 and v5.3 (1 January 2027) added 5v5 Voltorb Ball, Territory and Knockout on 9 larger maps, Toxic Fog Trios (4 teams of 3), Ultra Necrozma, all 4 Oricorio styles and Rotom's 5 free appliance forms.",
    "href": "/pokeversus/modes/"
   },
   {
