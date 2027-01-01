@@ -490,6 +490,16 @@ jobs:
           python scripts/register_page.py . baseball-duels --check
           python scripts/content_gate.py --theme . baseball-duels
           python scripts/content_gate.py . baseball-duels/index.html baseball-duels/codes/index.html baseball-duels/abilities-and-spins/index.html baseball-duels/beginners-guide/index.html baseball-duels/cases-and-shop/index.html
+      - name: Rebuild Turkish (/tr/) guides
+        id: s29_tr
+        if: always()
+        run: |
+          python scripts/build_tr.py --self-test
+          python scripts/build_tr.py --check
+          python scripts/build_tr.py
+          python -m unittest tests.test_tr_buquan tests.test_turkish_fox_localization
+          git diff --ignore-cr-at-eol --exit-code -- tr/ data/tr-builds-data.json data/content-dates.json pages_list.txt sitemap.xml config/integrations.json
+          python scripts/content_gate.py . tr/guides/builds/fox-best-build/index.html tr/guides/builds/cl4nk-best-build/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()

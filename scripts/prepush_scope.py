@@ -96,6 +96,7 @@ GAMES = {
     'meme-defense': {'dirs': ['meme-defense/', 'assets/meme-defense/'], 'files': ['data/meme-defense-', 'tests/test_meme_defense_codes.py'], 'scripts': ['build_meme_defense.py']},
     'mecha': {'dirs': ['mecha/', 'assets/mecha/'], 'files': ['data/mecha-', 'tests/test_mecha_codes.py'], 'scripts': ['build_mecha.py']},
     'baseball-duels': {'dirs': ['baseball-duels/', 'assets/baseball-duels/'], 'files': ['data/baseball-duels-', 'tests/test_baseball_duels_codes.py'], 'scripts': ['build_baseball_duels.py']},
+    'tr': {'dirs': ['tr/', 'assets/tr/'], 'files': ['data/tr-', 'tests/test_tr_buquan.py'], 'scripts': ['build_tr.py']},
 }
 
 _SCRIPT_RE = re.compile(r'scripts/([A-Za-z0-9_]+\.py)')
