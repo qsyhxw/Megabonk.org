@@ -109,7 +109,9 @@ def delibirdy(ctx):
          '<p><strong>Delibirdy (shown in-game as “Delibir-dy”) never forces a battle.</strong> All three options complete a direct trade and exit cleanly (verified in <code>delibirdy-encounter.ts</code>). It is a <strong>Great-tier Mystery Encounter</strong> eligible in <strong>any biome</strong> between <strong>Waves 10 and 180</strong> in Classic and Challenge runs, and can trigger up to <strong>4 times per run</strong>.</p>'
          + entity_strip([
              ('amulet_coin.png', 'Amulet Coin (Max 5)', 'Option 1 · Give Money (+20% cash each)'),
+             ('sitrus_berry.png', 'Trade Any Berry', 'Option 2 cost → yields Candy Jar'),
              ('candy_jar.png', 'Candy Jar (Max 99)', 'Option 2 · Give Berry (+1 Lv per Rare Candy)'),
+             ('reviver_seed.png', 'Trade Reviver Seed', 'Option 2 cost → yields Berry Pouch'),
              ('berry_pouch.png', 'Berry Pouch (Max 3)', 'Option 2 · Give Reviver Seed (30% keep chance)'),
              ('healing_charm.png', 'Healing Charm (Max 5)', 'Option 3 · Give Held Item (+10% healing each)'),
              ('shell_bell.png', 'Shell Bell Fallback', 'Awarded to Slot 1 if the target reward is maxed'),
