@@ -11,6 +11,7 @@ import vampire_buquan_20261228 as mod28
 import vampire_buquan_20261222 as mod22
 import vampire_progression as mod_prog
 import vampire_entities_20261230 as mod30
+import vampire_entities_20270101 as mod01
 
 
 def _table(head, rows):
@@ -116,11 +117,13 @@ def verify_rendered(data):
     if f'Showing {ev_total} of {ev_total} entries' not in cnt_ev:
         raise RuntimeError(f'evolutions toolbar count mismatch: {cnt_ev}')
 
-    # 8. Single-entity guides (Sammy & Queen Sigma) smoke assertions
-    ent_pages = dict(mod30.pages(None, _ext, _table))
+    # 8. Single-entity guides (Sammy, Queen Sigma, Yellow Sign & Crimson Shroud) smoke assertions
+    ent_pages = dict(mod30.pages(None, _ext, _table) + mod01.pages(None, _ext, _table))
     for route, marker in [
         ('/vampire-survivors/sammy/', 'happybirthday'),
         ('/vampire-survivors/queen-sigma/', 'Sole Solution'),
+        ('/vampire-survivors/yellow-sign/', 'iwanttoseeitagain'),
+        ('/vampire-survivors/crimson-shroud/', 'Divine Bloodline'),
     ]:
         html = ent_pages[route]
         if marker not in html or 'class="vs-quick-bar"' not in html:
@@ -151,7 +154,7 @@ def self_test():
         mod28.load_data = orig_load_28
         mod22.load_buquan_data = orig_load_22
         mod_prog.load_buquan_data = orig_load_prog
-    print('SELF_TEST_PASS: live + 1-item-removed mutation assertions verified across all 8 dynamic pages + 2 entity guides.')
+    print('SELF_TEST_PASS: live + 1-item-removed mutation assertions verified across all 8 dynamic pages + 4 entity guides.')
 
 
 def main():

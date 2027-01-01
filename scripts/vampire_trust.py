@@ -11,7 +11,7 @@ from site_analytics import write_html
 
 ROOT = Path(__file__).resolve().parents[1]
 P = '/vampire-survivors/'
-CHECKED = '30 December 2026'
+CHECKED = '1 January 2027'
 STEAM = 'https://store.steampowered.com/app/1794680/Vampire_Survivors/'
 DEMO = 'https://poncle.itch.io/vampire-survivors'
 FAQ = 'https://poncle.games/vs-online-faq'
@@ -30,7 +30,7 @@ def about():
     return f'''<article class="legal"><header class="article-head" id="guide"><p class="eyebrow">Vampire Survivors · About</p><h1>About the Vampire Survivors guide</h1>
 <p class="byline">Megabonk.org editors · Facts reviewed {CHECKED}</p></header>
 <section id="who"><h2>Who runs this section</h2><p>This is an unofficial fan guide published by the editors of Megabonk.org, an independent site for survivors-style games. We are not poncle, who makes Vampire Survivors, and the guides are not endorsed by the developer or by any platform that sells the game.</p></section>
-<section id="covers"><h2>What it covers</h2><p>Weapon <a href="{P}evolutions/">evolution recipes</a>, <a href="{P}unlocks/">unlock routes</a>, <a href="{P}codes/">spell codes</a>, <a href="{P}arcanas/">Arcanas &amp; Darkanas</a>, <a href="{P}powerups/">PowerUps</a>, <a href="{P}relics/">relic locations</a>, <a href="{P}stages/">stage modifiers</a>, <a href="{P}sammy/">Sammy Gold farming</a>, <a href="{P}queen-sigma/">Queen Sigma &amp; Victory Sword</a>, <a href="{P}biggus-discus/">Update 1.17 Biggus Discus</a>, <a href="{P}ode-to-castlevania/">Ode to Castlevania DLC</a>, <a href="{P}co-op/">co-op compatibility</a> and the <a href="{P}">original browser demo</a>. Each page answers one job a player has during a run or before buying, and the DLC and recipe pages say plainly where coverage stops.</p></section>
+<section id="covers"><h2>What it covers</h2><p>Weapon <a href="{P}evolutions/">evolution recipes</a>, <a href="{P}unlocks/">unlock routes</a>, <a href="{P}codes/">spell codes</a>, <a href="{P}arcanas/">Arcanas &amp; Darkanas</a>, <a href="{P}powerups/">PowerUps</a>, <a href="{P}relics/">relic locations</a>, <a href="{P}stages/">stage modifiers</a>, <a href="{P}yellow-sign/">Yellow Sign &amp; Holy Forbidden</a>, <a href="{P}crimson-shroud/">Crimson Shroud build</a>, <a href="{P}sammy/">Sammy Gold farming</a>, <a href="{P}queen-sigma/">Queen Sigma &amp; Victory Sword</a>, <a href="{P}biggus-discus/">Update 1.17 Biggus Discus</a>, <a href="{P}ode-to-castlevania/">Ode to Castlevania DLC</a>, <a href="{P}co-op/">co-op compatibility</a> and the <a href="{P}">original browser demo</a>. Each page answers one job a player has during a run or before buying, and the DLC and recipe pages say plainly where coverage stops.</p></section>
 <section id="sources"><h2>Where the answers come from</h2><ul>
 <li><strong>The developer's own pages:</strong> the {ext(DEMO, 'itch.io demo page')} and its FAQ describe the browser demo and its save; the {ext(FAQ, 'online co-op FAQ')} and the {ext(STEAM, 'Steam store page')} supply supported modes, editions and DLC listings.</li>
 <li><strong>The community wiki:</strong> recipe levels, passive conditions and unlock requirements are checked against the {ext(WIKI, 'Vampire Survivors Wiki')}, and each guide links the entry behind its claim.</li>

@@ -402,6 +402,7 @@ def build():
     from vampire_otc_20261226 import pages as otc_pages
     from vampire_buquan_20261228 import pages as buquan28_pages
     from vampire_entities_20261230 import pages as entity30_pages
+    from vampire_entities_20270101 import pages as entity01_pages
 
     tasks = (
         [
@@ -415,6 +416,7 @@ def build():
         + otc_pages(shell, ext, table)
         + buquan28_pages(shell, ext, table)
         + entity30_pages(shell, ext, table)
+        + entity01_pages(shell, ext, table)
     )
     for route, html in tasks:
         f = ROOT / route.strip('/') / 'index.html'

@@ -637,7 +637,7 @@ def relics_page(data, table):
         [
             ('/vampire-survivors/relics/?group=Base+Game+(1.0)#all-relics', 'Filter 13 Base 1.0 Relics →', 'Grimoire, Map, Randomazzo & Yellow Sign'),
             ('/vampire-survivors/relics/?patch=1.17#all-relics', 'Filter 4 Patch 1.17 Relics →', 'Biggus Discus & Chaos Jet'),
-            ('/vampire-survivors/infinite-corridor/#yellow-sign', 'Yellow Sign Route →', 'Moongolow -> Holy Forbidden'),
+            ('/vampire-survivors/yellow-sign/', 'Yellow Sign Guide →', 'Moongolow -> Holy Forbidden & code'),
             ('/vampire-survivors/ode-to-castlevania-map/#gates-relics', '11 Castlevania Relics →', 'Dracula\'s Castle Gate Keys'),
             ('/vampire-survivors/stages/', 'All 35 Stages →', 'Find where each relic spawns'),
         ],

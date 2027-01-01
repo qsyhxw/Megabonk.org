@@ -210,7 +210,7 @@ def pages(shell, ext, table):
                     ('See floor items & coffins on map', 'Collect Milky Way Map (south in Dairy Plant)', '<a href="/vampire-survivors/relics/?q=Milky+Way+Map#all-relics">Filter Relic →</a>'),
                     ('Use Arcanas (22 cards)', 'Collect Randomazzo (north in Gallo Tower)', '<a href="/vampire-survivors/arcanas/?deck=Arcana#all-cards">All 22 Arcanas →</a>'),
                     ('Use Darkanas (15 cards incl. 1.17)', 'Cast forbiddenbox → clear 1,665 foes in Room 1665', '<a href="/vampire-survivors/arcanas/?deck=Darkana#all-cards">All 15 Darkanas →</a>'),
-                    ('Reveal rings & Metaglios for Red Death', '4 Hyper stages → Moongolow 14:00 → Holy Forbidden', '<a href="/vampire-survivors/infinite-corridor/">Yellow Sign Route →</a>'),
+                    ('Reveal rings & Metaglios for Red Death', '4 Hyper stages → Moongolow 14:00 → Holy Forbidden', '<a href="/vampire-survivors/yellow-sign/">Yellow Sign Guide →</a>'),
                     ('Open Secrets & Cast Spell permanently', 'Defeat Sketamari south in The Bone Zone', '<a href="/vampire-survivors/codes/">248 Spell Codes →</a>'),
                     ('Unlock Update 1.17 Biggus Discus', 'Collect 40 lifetime Gilded Clovers from torches', '<a href="/vampire-survivors/biggus-discus/">12 EXTRA Unlocks →</a>'),
                     ('Unlock Queen Sigma & Victory Sword', 'Complete Collection 1.0 → 100,000 kills in 1 run', '<a href="/vampire-survivors/queen-sigma/">Queen Sigma Guide →</a>'),
@@ -262,11 +262,11 @@ def pages(shell, ext, table):
     death_qbar = quick_bar(
         'Direct tool jumps for beating Red Death',
         [
+            ('/vampire-survivors/crimson-shroud/', 'Crimson Shroud 7/9/9 →', 'Laurel + Metaglio Left/Right build'),
             ('/vampire-survivors/infinite-corridor/', 'Infinite Corridor 7/9/9 →', 'Clock Lancet + Silver & Gold Ring'),
-            ('/vampire-survivors/evolutions/?type=Reaper+%2F+Max-Passive#chart', 'Filter Both Reaper Evos →', 'Infinite Corridor & Crimson Shroud'),
+            ('/vampire-survivors/yellow-sign/', 'Yellow Sign Prerequisite →', 'Moongolow -> Holy Forbidden guide'),
             ('/vampire-survivors/arcanas/?q=Mad+Groove#all-cards', 'VIII — Mad Groove →', 'Pull all 4 stage items to spawn'),
-            ('/vampire-survivors/relics/?q=Yellow+Sign#all-relics', 'Yellow Sign Prerequisite →', 'Moongolow -> Holy Forbidden route'),
-            ('/vampire-survivors/powerups/?q=Revival#all-powerups', 'Revival & Armor PowerUps →', 'Check survival stats before 30:00'),
+            ('/vampire-survivors/evolutions/?type=Reaper+%2F+Max-Passive#chart', 'Filter Both Reaper Evos →', 'Infinite Corridor & Crimson Shroud'),
         ],
     )
     death_parts = [
@@ -280,7 +280,7 @@ def pages(shell, ext, table):
                     ('Crimson Shroud', 'Laurel (Lv 7)', 'Metaglio Left (Lv 9) + Metaglio Right (Lv 9)', 'Caps every incoming hit at 10 damage and fires retaliatory blasts scaled by Armor & Curse.'),
                 ],
             )
-            + '<p>Both Clock Lancet and Laurel stop at <strong>Level 7</strong> (not Level 8), while all four Yellow Sign passives must reach <strong>Level 9</strong> before an evolution chest will upgrade them. Start with our <a href="/vampire-survivors/infinite-corridor/">Infinite Corridor &amp; Yellow Sign guide</a> if the rings and Metaglios are not on your map yet.</p>'
+            + '<p>Both Clock Lancet and Laurel stop at <strong>Level 7</strong> (not Level 8), while all four Yellow Sign passives must reach <strong>Level 9</strong> before an evolution chest will upgrade them. Follow our <a href="/vampire-survivors/yellow-sign/">Yellow Sign guide</a> if the rings and Metaglios are not on your map yet, or dive into full scaling formulas in our <a href="/vampire-survivors/crimson-shroud/">Crimson Shroud build guide</a> and <a href="/vampire-survivors/infinite-corridor/">Infinite Corridor route</a>.</p>'
             + fig(
                 '/assets/vampire-survivors/frames/red-death-kill-corridor.webp',
                 'Inlaid Library run highlighting Laurel and Metaglio Left components needed to evolve Crimson Shroud for the 30-minute Reaper',
@@ -305,7 +305,11 @@ def pages(shell, ext, table):
         (
             'result',
             'Unlocking Mask of the Red Death & the White Hand ending',
-            '<p>Defeating Red Death drops <strong>5 Golden Eggs</strong> and permanently unlocks <strong>Mask of the Red Death</strong> in Character Selection. Immediately afterward, the <strong>White Hand</strong> descends with bells and a camera zoom to end the run. White Hand cannot be killed or outrun—dying to White Hand is scripted and does <em>not</em> cancel your Red Death unlock or Golden Eggs.</p>',
+            '<p>Defeating Red Death drops <strong>5 Golden Eggs</strong> and permanently unlocks <strong>Mask of the Red Death</strong> in Character Selection. Immediately afterward, the <strong>White Hand</strong> descends with bells and a camera zoom to end the run. White Hand cannot be killed or outrun—dying to White Hand is scripted and does <em>not</em> cancel your Red Death unlock or Golden Eggs.</p>'
+            + fig(
+                '/assets/vampire-survivors/frames/crimson-shroud-chest.webp',
+                'Evolution chest awarding Crimson Shroud, confirming its 10-damage cap and retaliation trigger against Red Death',
+            ),
         ),
         (
             'checks',
@@ -340,6 +344,7 @@ def pages(shell, ext, table):
             parts=death_parts,
             faq_items=death_faqs,
             og_img='/assets/vampire-survivors/frames/red-death-kill-corridor.webp',
+            updated_label='1 January 2027',
         ),
     ))
 

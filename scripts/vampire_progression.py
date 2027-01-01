@@ -141,7 +141,7 @@ def pages(shell, ext, table):
                 '/assets/vampire-survivors/frames/biggus-discus-weapons-cannon.webp',
                 'Patch 1.17 Biggus Discus combat showcasing Garneton and Mart-Hello weapon upgrades in action',
             )
-            + '<p>Continue to dedicated deep-dives: <a href="/vampire-survivors/infinite-corridor/">Infinite Corridor route</a> · <a href="/vampire-survivors/how-to-beat-death/">Red Death &amp; Crimson Shroud</a> · <a href="/vampire-survivors/queen-sigma/">Queen Sigma &amp; Sole Solution</a> · <a href="/vampire-survivors/cherry-bomb-evolution/">Cherry Bomb Cavallo morph</a> · <a href="/vampire-survivors/ode-to-castlevania-evolutions/">all 60 Castlevania DLC evolutions</a>.</p>',
+            + '<p>Continue to dedicated deep-dives: <a href="/vampire-survivors/crimson-shroud/">Crimson Shroud build &amp; 7/9/9 evolution</a> · <a href="/vampire-survivors/infinite-corridor/">Infinite Corridor route</a> · <a href="/vampire-survivors/yellow-sign/">Yellow Sign &amp; Holy Forbidden</a> · <a href="/vampire-survivors/how-to-beat-death/">Red Death 30:00 guide</a> · <a href="/vampire-survivors/queen-sigma/">Queen Sigma &amp; Sole Solution</a> · <a href="/vampire-survivors/cherry-bomb-evolution/">Cherry Bomb Cavallo morph</a> · <a href="/vampire-survivors/ode-to-castlevania-evolutions/">all 60 Castlevania DLC evolutions</a>.</p>',
         ),
     ]
 
@@ -182,9 +182,9 @@ def pages(shell, ext, table):
     corridor_qbar = quick_bar(
         'Direct tool jumps for Infinite Corridor',
         [
-            ('/vampire-survivors/how-to-beat-death/', 'Pair with Crimson Shroud →', 'Beat 30:00 Red Death build'),
-            ('/vampire-survivors/relics/?q=Yellow+Sign#all-relics', 'Yellow Sign Relic Route →', 'Filter Moongolow & Holy Forbidden'),
-            ('/vampire-survivors/stages/?q=Moongolow#all-stages', 'Unlock Moongolow →', '4 Hyper normal stages requirement'),
+            ('/vampire-survivors/crimson-shroud/', 'Pair: Crimson Shroud →', 'Laurel Lv7 + both Metaglios Lv9'),
+            ('/vampire-survivors/yellow-sign/', 'Yellow Sign Route →', 'Moongolow -> Holy Forbidden guide'),
+            ('/vampire-survivors/how-to-beat-death/', 'Beat 30:00 Red Death →', 'Full Reaper build & White Hand'),
             ('/vampire-survivors/evolutions/?q=Infinite+Corridor#chart', 'Check 7/9/9 Recipe →', 'Filter Clock Lancet & Crimson Shroud'),
             ('/vampire-survivors/arcanas/?q=Mad+Groove#all-cards', 'VIII — Mad Groove →', 'Pull both rings straight to you'),
         ],
@@ -216,9 +216,13 @@ def pages(shell, ext, table):
             '<ol>'
             '<li><strong>Unlock Hyper Mode on 4 normal stages</strong> (defeat the 25:00 boss on Mad Forest, Inlaid Library, Dairy Plant, and Gallo Tower) to unlock <a href="/vampire-survivors/stages/?q=Moongolow#all-stages">Moongolow</a>.</li>'
             '<li><strong>Enter Moongolow with a standard non-secret character</strong> (look for the glowing blood-moon indicator on Stage Selection) and survive the 14:00 eclipse event to enter <strong>Holy Forbidden</strong>.</li>'
-            '<li><strong>Run straight east through Holy Forbidden</strong> past the apparent wall to collect Yellow Sign permanently.</li>'
+            '<li><strong>Run straight east through Holy Forbidden</strong> past the false wall to collect Yellow Sign permanently (see our full <a href="/vampire-survivors/yellow-sign/">Yellow Sign &amp; Holy Forbidden walkthrough</a> for the 20 eligible characters and 78-character spell).</li>'
             '<li><strong>Use VIII — Mad Groove to skip the walk.</strong> Once Yellow Sign is unlocked, starting with <a href="/vampire-survivors/arcanas/?q=Mad+Groove#all-cards">Arcana VIII — Mad Groove</a> pulls both rings and both Metaglios directly to your feet at 00:00 and every 2 minutes afterward.</li>'
-            '</ol>',
+            '</ol>'
+            + fig(
+                '/assets/vampire-survivors/frames/yellow-sign-moongolow-eclipse.webp',
+                'Moongolow 14-minute Lunar Eclipse distortion before teleporting into Holy Forbidden for Yellow Sign',
+            ),
         ),
         (
             'run',
@@ -228,13 +232,11 @@ def pages(shell, ext, table):
             '<li><strong>Fill your 6 normal passive slots first</strong> if you want extra passives, then walk to Silver Ring and Gold Ring (or pull them with Mad Groove) so the rings exceed your 6-slot passive cap.</li>'
             '<li><strong>Defeat the Atlantean ring guardians carefully.</strong> Each ring spawns a tough cloaked guardian; keep moving in circles while your main weapons melt them.</li>'
             '<li><strong>Max Clock Lancet to 7, Silver Ring to 9, and Gold Ring to 9.</strong> Double-check all three icons on the pause screen.</li>'
-            '<li><strong>Open an evolution-capable chest.</strong> Infinite Corridor halves the HP of every enemy on screen every pulse—combining it with <a href="/vampire-survivors/how-to-beat-death/">Crimson Shroud</a> lets you defeat Red Death at 30:00.</li>'
+            '<li><strong>Open an evolution-capable chest.</strong> Infinite Corridor halves the HP of every enemy on screen every pulse—combining it with <a href="/vampire-survivors/crimson-shroud/">Crimson Shroud</a> lets you defeat <a href="/vampire-survivors/how-to-beat-death/">Red Death at 30:00</a>.</li>'
             '</ol>'
             + fig(
-                '/assets/vampire-survivors/collection-1280.webp',
-                'Vampire Survivors Collection grid showing Clock Lancet, Infinite Corridor, Silver Ring, and Gold Ring entries',
-                width=1280,
-                height=800,
+                '/assets/vampire-survivors/frames/crimson-shroud-atlantean.webp',
+                'Engaging a hooded Atlantean ring guardian with directional arrows pointing toward Silver Ring, Gold Ring, and both Metaglios',
             ),
         ),
         (
@@ -284,6 +286,7 @@ def pages(shell, ext, table):
         parts=corridor_parts,
         faq_items=corridor_faqs,
         og_img='/assets/vampire-survivors/frames/corridor-rings-evolution.webp',
+        updated_label='1 January 2027',
     )
 
     collection_qbar = quick_bar(
