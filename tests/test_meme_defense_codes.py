@@ -62,7 +62,7 @@ class TestMemeDefenseCodes(unittest.TestCase):
 
     def test_unit_builds_and_endgame_modes_integrity(self):
         builds = self.data.get("unit_builds", [])
-        self.assertGreaterEqual(len(builds), 3)
+        self.assertGreaterEqual(len(builds), 5)
         slugs = [b["slug"] for b in builds]
         self.assertEqual(len(slugs), len(set(slugs)))
         unit_slugs = {u["slug"] for u in self.data["units"]}
@@ -79,6 +79,25 @@ class TestMemeDefenseCodes(unittest.TestCase):
         self.assertGreaterEqual(len(modes), 6)
         for m in modes:
             self.assertTrue((ROOT / m["icon"].lstrip("/")).is_file())
+
+    def test_traits_stat_grades_and_summon_integrity(self):
+        traits = self.data.get("traits", [])
+        self.assertGreaterEqual(len(traits), 14)
+        mythicals = [t for t in traits if t["rarity"] == "Mythical"]
+        self.assertEqual(len(mythicals), 8)
+        for t in traits:
+            self.assertTrue((ROOT / t["icon"].lstrip("/")).is_file())
+        grades = self.data.get("stat_grades", [])
+        self.assertEqual(len(grades), 8)
+        self.assertAlmostEqual(sum(g["chance_num"] for g in grades), 16.0, places=2)
+        for g in grades:
+            self.assertTrue((ROOT / g["icon"].lstrip("/")).is_file())
+        rates = self.data.get("summon_rates", [])
+        self.assertEqual(len(rates), 6)
+        for r in rates:
+            self.assertTrue((ROOT / r["icon"].lstrip("/")).is_file())
+        teams = self.data.get("team_templates", [])
+        self.assertGreaterEqual(len(teams), 5)
 
 
 if __name__ == "__main__":

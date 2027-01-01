@@ -1347,6 +1347,32 @@ a.preset-link:focus-visible {
   color: #ffffff;
 }
 
+/* Base dark-theme link contrast guard across main, headers, and related-tasks */
+:where(body.meme-defense-theme main a) {
+  color: var(--accent);
+}
+
+:where(body.meme-defense-theme main a:hover),
+:where(body.meme-defense-theme main a:focus-visible) {
+  color: #ffffff;
+}
+
+.guide-head a,
+.related-tasks a,
+.related-guides a,
+.info-card h3 a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.guide-head a:hover,
+.related-tasks a:hover,
+.related-guides a:hover,
+.info-card h3 a:hover {
+  color: #ffffff;
+}
+
 /* Mobile-First Responsive Rules */
 @media (max-width: 900px) {
   .desktop-nav {

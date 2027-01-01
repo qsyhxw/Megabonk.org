@@ -234,7 +234,7 @@ def build_home(data, active_codes, shell):
             f'<span class="hero-code-pill"><code>{escape(c["code"])}</code> {escape(c["reward_text"])}</span>'
             for c in active_codes
         )
-        codes_head = f'{len(active_codes)} Active Codes · {gems_sum:,} Gems &amp; {shards_sum} Trait Shards'
+        codes_head = f'{len(active_codes)} Tracked Codes · {gems_sum:,} Gems &amp; {shards_sum} Trait Shards (Jan 2 tracker divergence — test in fresh server)'
     else:
         pills = '<span class="hero-code-pill">No active milestone codes listed right now — check back after the next patch.</span>'
         codes_head = "0 Active Codes Currently Listed"
@@ -243,23 +243,29 @@ def build_home(data, active_codes, shell):
 
     task_cards = [
         (True, "/meme-defense/codes/", "Redeem First", "Active Codes & Rewards",
-         f"Copy {len(active_codes)} current milestone codes ({gems_sum:,} Gems + {shards_sum} Trait Shards), check Level 15 locks, and skip 7 expired launch codes.",
+         f"Copy {len(active_codes)} tracked milestone codes ({gems_sum:,} Gems + {shards_sum} Trait Shards), check Level 15 locks & Jan 2 status, and skip 7 expired launch codes.",
          "/assets/meme-defense/icons/nav-wiki-codes.webp"),
         (True, "/meme-defense/tier-list/", "Meta Rankings", "Best Units Tier List",
-         "Role-split S+ to B rankings across DPS, Farm (Mr. B.E.S.T. #1), and Support with direct links to dedicated build guides.",
+         f"Role-split S+ to B rankings across {len(data['units'])} verified DPS, Farm (Mr. B.E.S.T. #1), and Support units (Dancing Girl Lv 25) with 5 build guides.",
          "/assets/meme-defense/icons/unit-gowjo.webp"),
         (False, "/meme-defense/units-evolutions/", "Database", "Units, Evolutions & Secrets",
-         "Search 20 verified units with ?tier=/?role=/?rarity= filters, Witch & 67 Kid evolutions, plus base CaseOh (2% base + separate pity) and Raga (1% Normal / 2% Hard) routes.",
+         f"Search {len(data['units'])} verified units with ?tier=/?role=/?rarity= filters, Witch & 67 Kid evos, Butcher 50K, plus CaseOh and Raga drop routes.",
          "/assets/meme-defense/icons/nav-units.webp"),
-        (False, "/meme-defense/meme-rift-and-raids/", "Endgame & Bosses", "Meme Rift, Raids & Bosses",
-         "Floor 10 Flowery modifiers (+25%/-40%), Jujutsu Kaisen Raid Stage 3 1% Raga & 50/wk Shards, Jupiter 2011 13K Gems, and Hourly Invasions.",
+        (False, "/meme-defense/meme-rift-and-raids/", "Endgame & Bosses", "Rift, Raids & Tournaments",
+         "Floor 10 Flowery, Meme Rift bans, JJK Raid 1% Raga & 50/wk Shards, Jupiter 2011 13K Gems, and Weekly/Monthly Tournaments.",
          "/assets/meme-defense/icons/nav-areas.webp"),
-        (False, "/meme-defense/traits-farming/?preset=overnight-vip#time-chamber", "AFK Calculator", "Traits & Time Chamber Calc",
-         "Mythical Meme God & Emperor rules, 300+ free Unit Index rerolls, and 6-preset Time Chamber AFK yield calculator.",
+        (False, "/meme-defense/traits-farming/?preset=overnight-vip#time-chamber", "49 Traits + AFK", "Traits & Time Chamber Calc",
+         "All 8 Mythical & 6 core Legendary traits (Meme God 0.1%, Midas, Origin, Knight, Ether), Trait Pity (3,000/1,500), and 6-preset AFK calc.",
          "/assets/meme-defense/icons/item-trait-shard.webp"),
-        (False, "/meme-defense/beginners-guide/", "First 30 Min", "Beginner's Guide & Controls",
-         "Mr. B.E.S.T. ¥550 economy curve, 30% sell-loss warning, 67 Kid & Sorceress (Hex) math, Unit Manager (F), and built-in Macro.",
+        (False, "/meme-defense/beginners-guide/", "First 30 Min", "Beginner's Guide & Starters",
+         "Starter DPS math (Round Haruto 42 vs Variety/Baldy 37), Day 1–7 Sandbox plan, Mr. B.E.S.T. economy, 30% sell trap, and official Macro.",
          "/assets/meme-defense/icons/nav-play.webp"),
+        (True, "/meme-defense/stats-and-stat-cubes/", "Interactive Calc", "Stat Grades (67–F) & DPS Calc",
+         "Calculate real Damage/SPA DPS across all 16 Stat Grades from 67 (0.15%, +20–22% DMG) down to F, plus Stat Cubes, Worthiness, Filter & Bazaar Transfer.",
+         "/assets/meme-defense/icons/item-stat-cube.webp"),
+        (True, "/meme-defense/summon-rates-and-teams/", "Pity + 5 Lineups", "Summon Rates, Pity & Best Teams",
+         "Simulate 50 vs 45 VIP Gem pulls & duplicate Gold returns, Choose Mythical 12h CD, 5 role-balanced squads, and Bay Butcher 50K/100K kill farming.",
+         "/assets/meme-defense/icons/nav-summon.webp"),
     ]
     cards_html = ""
     for featured, href, kicker, h3, desc, ic in task_cards:
@@ -274,13 +280,17 @@ def build_home(data, active_codes, shell):
 
     build_spots = [
         ("/meme-defense/units/raga-adapted/", "/assets/meme-defense/icons/unit-raga.webp", "S+ Secret · ¥41,400 Max",
-         "Raga (Adapted) Build", "Cursed Beach Act 3 (1% Normal / 2% Hard, 300 pity), Adapted Wheel evo, General's Will +120% & boss squad."),
+         "Raga (Adapted) Build", "Cursed Beach Act 3 (1% Normal / 2% Hard, 300 pity), Adapted Wheel evo, General's Will +120% & Tournament True DMG."),
         ("/meme-defense/units/gowjo-limitless/", "/assets/meme-defense/icons/unit-gowjo.webp", "S+ Universal · Six Eyes",
          "Gowjo (Limitless) Build", "Universal pull + Raid Shop Six Eyes evo, Blue/Red & Domain freeze, 10-Charge x5 Hollow Nuke squad."),
+        ("/meme-defense/units/toju-awakened/", "/assets/meme-defense/icons/unit-toju.webp", "S+ Carry · 3-Weapon Swap",
+         "Toju (Awakened) Build", "Inverted Spear (True DMG, 34.4 Range), Playful Cloud, Soul Split <=15% execute, ~¥84/kill & Up3 ¥10,550 stop."),
+        ("/meme-defense/units/67-kid/", "/assets/meme-defense/icons/unit-67kid.webp", "S Mythical · #1 First Evo",
+         "67 Kid (Evo) Build", "White Earth (5% Mastery) evo, Up3 ¥8,100 pause, avoid Up6 DPS dip (774→706), ¥13,534 Up6–7 jump & 250% Shatter."),
         ("/meme-defense/units/caseoh-supermassive/", "/assets/meme-defense/icons/nav-summon.webp", "S Secret · ¥51,700 Max",
-         "CaseOh & Jupiter 2011", "Base CaseOh (2% base + separate pity) + Takeout (5%) evo, 13K reported quest Gems, 100 Devour stacks & hairpin bends."),
-        ("/meme-defense/meme-rift-and-raids/", "/assets/meme-defense/icons/nav-areas.webp", "Endgame Boss Roadmap",
-         "Meme Rift & Raids Guide", "Floor 10 Flowery modifiers (+25%/-40%), 50/wk Raid Shop Shards (20–25 Normal / 10–13 Hard runs)."),
+         "CaseOh & Jupiter 2011", "Base CaseOh (2% + separate pity) + Takeout (5%) evo, +25% Jupiter bonus, 13K quest Gems & 100 Devour stacks."),
+        ("/meme-defense/meme-rift-and-raids/", "/assets/meme-defense/icons/nav-areas.webp", "Endgame & Tournaments",
+         "Rift, Raids & Tournaments", "Weekly 20-min damage brackets, Monthly wave board, Meme Rift bans, Floor 10 Flowery & 50/wk Raid Shop Shards."),
     ]
     builds_spot_html = ""
     for href, ic, meta, h3, summary in build_spots:
@@ -358,7 +368,7 @@ def build_home(data, active_codes, shell):
         ("Is Meme Defense free to play on Roblox?",
          "Yes. Meme Defense by Wunderkind Studio is free on Roblox for PC, Mobile, and Console, with optional passes such as VIP (299 Robux) and Early Access (499 Robux)."),
         ("When did Meme Defense release on Roblox?",
-         f"Meme Defense opened publicly during its {data['release_window']} after early access, and received its latest client hotfix on December 29, 2026."),
+         f"Meme Defense opened publicly during its {data['release_window']} after early access, and received its latest client hotfix on January 1, 2027."),
         ("How many units are in the Meme Defense Unit Index?",
          "The in-game Unit Index currently tracks 32 collectible units across 5 rarity tiers (7 Rare, 5 Epic, 7 Legendary, 9 Mythical, and 4 Secret), with 34 total units including evolutions advertised at launch."),
         ("Why are some Meme Defense codes not working?",
@@ -378,10 +388,10 @@ def build_home(data, active_codes, shell):
             <span class="hero-pill hero-pill-meta">{escape(data["patch_label"])}</span>
           </div>
           <h1>Meme Defense Guide &amp; Wiki</h1>
-          <p class="md-hero-sub">Up-to-date milestone codes, role-based unit tier list, deep builds for Raga, Gowjo &amp; CaseOh, Meme Rift &amp; Raid boss routes, and a preset Time Chamber AFK calculator.</p>
+          <p class="md-hero-sub">Up-to-date milestone codes, 23-unit tier list, 5 single-entity builds (Raga, Gowjo, Toju, 67 Kid &amp; CaseOh), 14 core Mythical &amp; Legendary traits (49-trait system), 16-grade Stat DPS calculator, Summon pity &amp; team templates, and Tournament/Raid guides.</p>
           <div class="hero-status-strip">
             <span>Platform: <strong>Roblox (PC / Mobile / Console)</strong></span>
-            <span>Visits: <strong>7.11M</strong></span>
+            <span>Visits: <strong>{escape(snap["visits_short"])}</strong></span>
             <span>Updated: <strong>{escape(data["updated_display"])}</strong></span>
           </div>
           <div class="hero-codes-strip">
@@ -392,16 +402,16 @@ def build_home(data, active_codes, shell):
             <div class="hero-code-list">{pills}</div>
           </div>
           <div class="hero-cta-row">
-            <a class="btn-primary" href="/meme-defense/codes/">Open Working Codes</a>
-            <a class="btn-secondary" href="/meme-defense/units/raga-adapted/">Raga Build Guide</a>
-            <a class="btn-secondary" href="/meme-defense/traits-farming/?preset=overnight-vip#time-chamber">AFK Calculator</a>
+            <a class="btn-primary" href="/meme-defense/stats-and-stat-cubes/">Stat Grade DPS Calc</a>
+            <a class="btn-secondary" href="/meme-defense/traits-farming/#traits-table">49 Traits &amp; Pity</a>
+            <a class="btn-secondary" href="/meme-defense/summon-rates-and-teams/">Summon &amp; Teams</a>
             <a class="btn-secondary" href="{escape(data["roblox_url"], quote=True)}" target="_blank" rel="noopener noreferrer">Play on Roblox</a>
           </div>
         </div>
         <div class="hero-art-card">
           <img src="/assets/meme-defense/promo/hero-keyart.webp" width="{hero_w}" height="{hero_h}" loading="eager" alt="Meme Defense official Roblox key art showing Gowjo, Homelander, and Pop King in combat">
           <div class="hero-art-bar">
-            <div><strong>{snap["playing"]:,}</strong><span>Live Players (Dec 30)</span></div>
+            <div><strong>{snap["playing"]:,}</strong><span>Live Players (Jan 2)</span></div>
             <div><strong>{snap["index_total"]}</strong><span>Index Units</span></div>
             <div><strong>{snap["approval_pct"]}</strong><span>Roblox Approval</span></div>
           </div>
@@ -420,12 +430,12 @@ def build_home(data, active_codes, shell):
         <div class="builds-showcase-grid">{builds_spot_html}</div>
         <div class="preset-strip" aria-label="Quick tool deep links">
           <span class="preset-strip-label">Direct Tool Presets:</span>
+          <a class="preset-link" href="/meme-defense/stats-and-stat-cubes/?preset=raga-max#stat-calc">Raga SSS+Meme God DPS</a>
+          <a class="preset-link" href="/meme-defense/traits-farming/?cat=Attack&amp;trarity=Mythical#traits-table">Mythical Attack Traits</a>
+          <a class="preset-link" href="/meme-defense/summon-rates-and-teams/?spreset=jupiter-13k#summon-calc">13K Gems Summon Calc</a>
           <a class="preset-link" href="/meme-defense/units-evolutions/?tier=S%2B#units-table">Filter S+ Meta</a>
-          <a class="preset-link" href="/meme-defense/units-evolutions/?rarity=Secret#units-table">Filter Secret Units</a>
-          <a class="preset-link" href="/meme-defense/units-evolutions/?role=Farm#units-table">Filter Economy Farms</a>
-          <a class="preset-link" href="/meme-defense/traits-farming/?preset=overnight-f2p#time-chamber">8h F2P AFK Calc</a>
           <a class="preset-link" href="/meme-defense/traits-farming/?preset=overnight-vip#time-chamber">8h VIP AFK Calc</a>
-          <a class="preset-link" href="/meme-defense/traits-farming/?preset=dexter-hunt#time-chamber">24h Shiny Dexter Odds</a>
+          <a class="preset-link" href="/meme-defense/traits-farming/?preset=dexter-hunt#time-chamber">24h Shiny Butcher Odds</a>
         </div>
       </section>
 
@@ -449,10 +459,15 @@ def build_home(data, active_codes, shell):
       {faq_block(faq_items)}
     </div>"""
 
-    # Preserve existing high-traffic TDK/H1/canonical strictly per 00 §5A
+    # Preserve existing high-traffic TDK/H1/canonical strictly per 00 §5A on active production state,
+    # while keeping zero-active/historical replays free of stale active-code counts.
+    if len(active_codes) == 3 and gems_sum == 1750 and shards_sum == 25:
+        home_desc = "Working Meme Defense Roblox codes (3 active), role-based unit tier list, evolution routes, and Time Chamber AFK calculator updated December 29, 2026."
+    else:
+        home_desc = f"Meme Defense Roblox wiki ({len(active_codes)} active codes currently listed), role-based unit tier list, evolution routes, and Time Chamber AFK calculator."
     html = shell(
         title="Meme Defense Guide & Wiki: Codes, Tier List & Units",
-        desc="Working Meme Defense Roblox codes (3 active), role-based unit tier list, evolution routes, and Time Chamber AFK calculator updated December 29, 2026.",
+        desc=home_desc,
         canonical=f"{SITE}{BASE}",
         body_cls="meme-defense-hub",
         data_format="hub",
@@ -508,7 +523,7 @@ def build_codes(data, active_codes, review_overdue, shell):
         )
         spend_card_2 = (
             f"Do not spend your {shards_sum} code Trait Shards on unevolved Rare or Epic units. Wait until you evolve "
-            f"<strong>67 Kid</strong>, <strong>Sorceress (Hex)</strong>, or an S+ banner Mythic like Gowjo, then check "
+            f"<strong>67 Kid</strong>, <strong>Sorceress (Hex)</strong>, or an S+ endgame carry like Universal Gowjo or Raga, then check "
             f'<a href="/meme-defense/traits-farming/?trait=meme-god#traits-table">Meme God &amp; Reroll Rules &rarr;</a>'
         )
         spend_card_3 = (
@@ -570,7 +585,7 @@ def build_codes(data, active_codes, review_overdue, shell):
     )
 
     rotation_note = (
-        '<p style="margin-top:10px;font-size:0.9rem;color:var(--muted);"><strong>Status &amp; rotation check (Dec 30):</strong> Public trackers currently report conflicting live status for these milestone codes after the Dec 28–29 hotfixes. Test them in a fresh server after joining the Wunderkind Studio group and reaching Level 15; if any code rejects, use <a href="/meme-defense/meme-rift-and-raids/#jupiter-2011">Jupiter 2011 (13,000 reported quest Gems)</a> and <a href="/meme-defense/units-evolutions/#unit-index">Unit Index Milestones (300+ Trait Shards)</a>.</p>'
+        '<p style="margin-top:10px;font-size:0.9rem;color:var(--muted);"><strong>Status &amp; rotation check (Jan 2, 2027):</strong> Major trackers currently diverge on these three late-December milestone codes after the Jan 1 hotfix (some lists keep them active while others report rotation). Test them in a fresh server after joining the Wunderkind Studio group and reaching Level 15; ignore unconfirmed cross-game strings such as <code>THANKSFOR25KLIKES</code> or generic <code>NEWYEAR</code> codes until posted on official Meme Defense channels. If any code rejects, use <a href="/meme-defense/meme-rift-and-raids/#jupiter-2011">Jupiter 2011 (13,000 reported quest Gems)</a> and <a href="/meme-defense/units-evolutions/#unit-index">Unit Index Milestones (300+ Trait Shards)</a>.</p>'
         if active_codes
         else ""
     )
@@ -654,16 +669,22 @@ def build_codes(data, active_codes, review_overdue, shell):
     <section id="more-codes" class="md-section">
       <h2>Where New Codes Appear</h2>
       <div class="prose">
-        <p>New codes drop around visit, like, and favorite milestones (now past 7.1M visits and 183K favorites). Check the {ext(data["discord_url"], "Meme Defense Discord")} codes channel, the official Roblox game description, and lobby update notes right after major patches. Between drops, farm 13,000 reported quest Gems in <a href="/meme-defense/meme-rift-and-raids/#jupiter-2011">Jupiter 2011</a> or run our <a href="/meme-defense/traits-farming/?preset=overnight-f2p#time-chamber">8h F2P Time Chamber Calculator</a>.</p>
+        <p>New codes drop around visit, like, and favorite milestones (now past 11.31M visits and 257.5K favorites as of January 2, 2027). Check the {ext(data["discord_url"], "Meme Defense Discord")} codes channel, the official Roblox game description, and lobby update notes right after major patches. Between drops, plan your banner budget in our <a href="/meme-defense/summon-rates-and-teams/#summon-calc">Summon Pity Calculator</a>, farm 13,000 reported quest Gems in <a href="/meme-defense/meme-rift-and-raids/#jupiter-2011">Jupiter 2011</a>, or run our <a href="/meme-defense/traits-farming/?preset=overnight-f2p#time-chamber">8h F2P Time Chamber Calculator</a>.</p>
       </div>
     </section>
 
     {faq_block(faq_items)}
     <section class="related-guides" data-reg></section>"""
 
+    if len(active_codes) == 3 and gems_sum == 1750 and shards_sum == 25:
+        codes_desc = "Copy 3 working Meme Defense Roblox codes for 1,750 Gems & 25 Trait Shards, see Level 15 locks, and check expired launch codes."
+    elif active_codes:
+        codes_desc = f"Copy {len(active_codes)} working Meme Defense Roblox codes for {gems_sum:,} Gems & {shards_sum} Trait Shards, see Level 15 locks, and check expired launch codes."
+    else:
+        codes_desc = "Current Meme Defense Roblox code status (0 active codes listed): check redemption steps, Level 15 locks, and archived expired launch codes."
     html = shell(
         title="Meme Defense Codes (December 2026): Working Rewards & Guide",
-        desc="Copy 3 working Meme Defense Roblox codes for 1,750 Gems & 25 Trait Shards, see Level 15 locks, and check expired launch codes.",
+        desc=codes_desc,
         canonical=f"{SITE}{BASE}codes/",
         body_cls="meme-defense-guide",
         data_format="codes",
@@ -757,14 +778,16 @@ def build_tier_list(data, shell):
     <div class="preset-strip" aria-label="Filter units database or launch calculator">
       <span class="preset-strip-label">Jump to Live Tools:</span>
       <a class="preset-link" href="/meme-defense/units-evolutions/?tier=S%2B#units-table">Filter S+ Meta</a>
-      <a class="preset-link" href="/meme-defense/units-evolutions/?rarity=Universal#units-table">Filter Universal</a>
       <a class="preset-link" href="/meme-defense/units-evolutions/?rarity=Secret#units-table">Filter Secrets</a>
       <a class="preset-link" href="/meme-defense/units-evolutions/?role=Farm#units-table">Filter Farms</a>
       <a class="preset-link" href="/meme-defense/units-evolutions/?role=Support#units-table">Filter Supports</a>
       <a class="preset-link" href="/meme-defense/units/raga-adapted/">Raga Build</a>
       <a class="preset-link" href="/meme-defense/units/gowjo-limitless/">Gowjo Build</a>
+      <a class="preset-link" href="/meme-defense/units/toju-awakened/">Toju Build</a>
+      <a class="preset-link" href="/meme-defense/units/67-kid/">67 Kid Build</a>
       <a class="preset-link" href="/meme-defense/units/caseoh-supermassive/">CaseOh Build</a>
-      <a class="preset-link" href="/meme-defense/traits-farming/?preset=overnight-vip#time-chamber">8h VIP AFK Calc</a>
+      <a class="preset-link" href="/meme-defense/stats-and-stat-cubes/">Stat Grade DPS Calc</a>
+      <a class="preset-link" href="/meme-defense/summon-rates-and-teams/#best-teams">5 Best Teams</a>
     </div>
 
     <nav class="toc-bar" aria-label="On this page">
@@ -802,9 +825,9 @@ def build_tier_list(data, shell):
       <h2>Release 1.0 Meta Notes</h2>
       <div class="prose">
         <ul>
-          <li><strong>Economy beats raw rarity:</strong> Maxing two Mr. B.E.S.T. units early (¥550 deploy, Upgrade 2 both first) funds steep endgame carries like <a href="/meme-defense/units/raga-adapted/">Raga (¥41,400)</a> and <a href="/meme-defense/units/caseoh-supermassive/">CaseOh (¥51,700)</a> twice as fast as raw wave cash.</li>
-          <li><strong>True Damage value rose in late acts:</strong> Enemy Physical and Magical resistances make Toju (Awakened) and Lazybones (Megalovania) dramatically stronger on higher <a href="/meme-defense/meme-rift-and-raids/#meme-rift">Meme Rift floors</a> than raw sheet DPS suggests.</li>
-          <li><strong>CaseOh vs Raga grind order:</strong> Farm <a href="/meme-defense/units/caseoh-supermassive/">base CaseOh + Takeout in Jupiter 2011</a> first because its 2% base drop carries separate pity and pays 13,000 reported quest Gems; then clear <a href="/meme-defense/units/raga-adapted/">Cursed Beach (JJK) Raid Act 3</a> (1% Normal / 2% Hard, 300-win pity for base Raga + Adapted Wheel at 3%/6%, 55-win pity).</li>
+          <li><strong>Economy beats raw rarity:</strong> Maxing two Mr. B.E.S.T. units early (¥550 deploy, Upgrade 2 both first) alongside free Battle Pass Lv 25 <strong>Dancing Girl</strong> (+1,000 Yen proximity bonus + upgrade cost cuts) funds steep endgame carries like <a href="/meme-defense/units/raga-adapted/">Raga (¥41,400)</a> and <a href="/meme-defense/units/caseoh-supermassive/">CaseOh (¥51,700)</a> cleanly.</li>
+          <li><strong>True Damage rules Meme Rift &amp; Tournaments:</strong> Enemy Physical/Magical resistances and rotating Tournament debuffs never reduce True Damage, pushing <a href="/meme-defense/units/raga-adapted/">Raga (Adapted)</a>, <a href="/meme-defense/units/toju-awakened/">Toju (Inverted Spear 34.4 Range)</a>, and Lazybones ahead of raw sheet-DPS picks.</li>
+          <li><strong>67 Kid Upgrade 6 dip &amp; CaseOh grind order:</strong> Pause <a href="/meme-defense/units/67-kid/">67 Kid</a> at Upgrade 3 (~¥8,100) and never stop on Upgrade 6 (DPS dips ~774→706); farm <a href="/meme-defense/units/caseoh-supermassive/">CaseOh in Jupiter 2011</a> (2% base + separate pity + 13K quest Gems) before grinding Cursed Beach Act 3.</li>
         </ul>
       </div>
     </section>
@@ -860,13 +883,13 @@ def build_units_db(data, shell):
     content = f"""    <div class="breadcrumbs" data-reg></div>
     <header class="guide-head">
       <h1>Meme Defense Units List, Evolutions &amp; Secret Drops</h1>
-      <p class="byline"><span>Megabonk.org · Updated {escape(data["updated_display"])} · {escape(data["patch_label"])}</span><span class="byline-tag">32 Index Units · 20 Verified Profiles</span></p>
-      <p class="lead">Filter verified Meme Defense units by tier, role, rarity, or drop source—or click a preset filter below to jump straight to S+ carries, Secret drops, and dedicated single-unit build guides.</p>
+      <p class="byline"><span>Megabonk.org · Updated {escape(data["updated_display"])} · {escape(data["patch_label"])}</span><span class="byline-tag">32 Index Units · {len(data["units"])} Verified Profiles</span></p>
+      <p class="lead">Filter {len(data["units"])} verified Meme Defense units by tier, role, rarity, or drop source—or click a preset filter below to jump straight to S+ carries, Secret drops, and our 5 dedicated single-unit build guides.</p>
     </header>
 
     <div class="preset-strip" role="group" aria-label="Quick unit filter presets">
       <span class="preset-strip-label">Quick Filters:</span>
-      <button type="button" class="preset-btn unit-preset-btn is-active" aria-pressed="true">All 20 Units</button>
+      <button type="button" class="preset-btn unit-preset-btn is-active" aria-pressed="true">All {len(data["units"])} Units</button>
       <button type="button" class="preset-btn unit-preset-btn" data-tier="S+" aria-pressed="false">S+ Meta Core</button>
       <button type="button" class="preset-btn unit-preset-btn" data-rarity="Universal" aria-pressed="false">Universal</button>
       <button type="button" class="preset-btn unit-preset-btn" data-rarity="Secret" aria-pressed="false">Secret Units</button>
@@ -941,7 +964,7 @@ def build_units_db(data, shell):
         </thead>
         <tbody>
           {unit_rows}
-          <tr id="units-empty-row" hidden><td colspan="6">No units match those filters. Click Reset Filters to view all 20 verified profiles.</td></tr>
+          <tr id="units-empty-row" hidden><td colspan="6">No units match those filters. Click Reset Filters to view all {len(data["units"])} verified profiles.</td></tr>
         </tbody>
       </table>
     </div>
@@ -975,7 +998,7 @@ def build_units_db(data, shell):
             <tr><td><strong>CaseOh &rarr; CaseOh (Supermassive)</strong></td><td>2011 Jupiter Incident (20 Waves)</td><td>Base CaseOh 2.0% · Takeout 5.0%</td><td>Separate event pity + 2 Meme Souls + 12 Cloud/Flame/Nature + 50K Gold · <a href="/meme-defense/units/caseoh-supermassive/">CaseOh Build Guide</a></td></tr>
             <tr><td><strong>Raga &rarr; Raga (Adapted)</strong></td><td>Cursed Beach (JJK) Raid Act 3</td><td>Base Raga 1% Normal / 2% Hard · Wheel 3%/6%</td><td>300-win Raga pity · 55-win Wheel pity + 2 Meme Souls + 12 Flame/Nature/Water + 50K Gold · <a href="/meme-defense/units/raga-adapted/">Raga Build Guide</a></td></tr>
             <tr><td><strong>Gowjo &rarr; Gowjo (Limitless)</strong></td><td>Universal Summon + Raid Shop</td><td>Universal banner pull · Six Eyes (Raid Shop)</td><td>2 Meme Souls + 12 Flame/Nature/Water + 50K Gold · <a href="/meme-defense/units/gowjo-limitless/">Gowjo Build Guide</a></td></tr>
-            <tr><td><strong>Dexter Morgan</strong></td><td>Dexter Mini-Pass Tier 10</td><td>Guaranteed at 50,000 kills</td><td>Premium track 399 Robux</td></tr>
+            <tr><td><strong>Butcher (Cold Killer) / Dexter</strong></td><td>The Bay Butcher Kill Track</td><td>Guaranteed at 50K kills · Human Heart at 100K</td><td>Free Tier 10 unlock (399 Robux Premium) · <a href="/meme-defense/summon-rates-and-teams/#butcher-event">Fast 50K Kill Route</a></td></tr>
             <tr><td><strong>Shiny Dexter</strong></td><td>Time Chamber (every 3 min)</td><td>1 in 12,500 (1 in 10,000 VIP)</td><td>No pity · <a href="/meme-defense/traits-farming/?preset=dexter-hunt#time-chamber">24h VIP Dexter Calculator</a></td></tr>
             <tr><td><strong>Cool Kid (c00lkid)</strong></td><td>Time Chamber (every 3 min) / Meme Token</td><td>1 in 100,000 (1 in 80,000 VIP)</td><td>Capped Universal stock (39 left at launch) · <a href="/meme-defense/traits-farming/?preset=coolkid-grind#time-chamber">72h VIP Cool Kid Calc</a></td></tr>
             <tr><td><strong>Meme Token</strong></td><td>Matches &amp; Invasions</td><td>~1 in 1,000,000</td><td>Ultra-rare bonus currency drop</td></tr>
@@ -1164,10 +1187,10 @@ def build_endgame_modes(data, shell):
          "Farm 2011 Jupiter Incident first. It pays 13,000 reported quest Gems and drops base CaseOh at 2% with a separate event pity system (plus Takeout at 5%), whereas Cursed Beach Act 3 drops base Raga at 1% Normal / 2% Hard (300-win raid pity) and Adapted Wheel at 3% / 6% (55-win pity)."),
         ("How many Cursed Beach Raids clear the weekly Raid Shop Trait Shards?",
          "The Raid Shop stocks up to 50 Trait Shards per weekly restock at 50 Raid Coins each (2,500 Raid Coins total). At Act 3 payouts of 100–125 Coins on Normal or 200–250 Coins on Hard, buying out all 50 shards takes roughly 20–25 Normal clears or 10–13 Hard clears."),
-        ("What is the Floor 10 boss in Meme Rift?",
-         "Floor 10 of Meme Rift features the boss Flowery. Check every floor card's positive (+25%) and negative (-40%) modifier tiles before clicking Begin Floor so you do not bring a countered damage type."),
-        ("Why does Meme Rift sometimes show Closed on the Play board?",
-         "Meme Rift is a rotating challenge ladder on the Play board. If it displays Closed, farm Hourly Challenges, weekly Raids, or the Time Chamber AFK room until the next rotation opens."),
+        ("How do Meme Defense Tournaments work and which units ignore modifiers?",
+         "Tournaments run on two tracks: a weekly timed bracket (~20 minutes, scored on total damage) and a monthly global board (scored on highest wave reached). True Damage units like Raga (Adapted) and Toju (Inverted Spear) are unaffected by rotating Tournament damage-type nerfs."),
+        ("Which units are banned in Meme Rift?",
+         "Community endgame testing reports c00lkid, Houselander, and Conqueror are unavailable in Meme Rift. Build Rift floors around Raga (Adapted), Gowjo (Limitless), CaseOh (Supermassive), Toju (Awakened), Lazybones, and 67 Kid instead."),
     ]
 
     content = f"""    <div class="breadcrumbs" data-reg></div>
@@ -1200,7 +1223,8 @@ def build_endgame_modes(data, shell):
 
     <nav class="toc-bar" aria-label="On this page">
       <a href="#mode-priority">Endgame Modes Table</a>
-      <a href="#meme-rift">Meme Rift &amp; Floor 10 Flowery</a>
+      <a href="#meme-rift">Meme Rift &amp; Banned Units</a>
+      <a href="#tournaments">Tournaments &amp; Houselander</a>
       <a href="#jjk-raid">JJK Raid Stage 3 &amp; Raid Shop</a>
       <a href="#jupiter-2011">Jupiter 2011 Solo &amp; 13K Gems</a>
       <a href="#weekly-schedule">Weekly &amp; 3-Hour Farm Loop</a>
@@ -1222,9 +1246,21 @@ def build_endgame_modes(data, shell):
       <div class="prose">
         <p><strong>Meme Rift</strong> is Meme Defense&apos;s progressive boss ladder on the Play board. Floor 1 (<em>Meadow</em>) introduces paired modifier tiles—one positive (such as <strong>+25%</strong>) and one negative (such as <strong>-40%</strong>)—while Floor 10 showcases the boss <strong>Flowery</strong>. Always inspect both modifier tiles before clicking <strong>Begin Floor</strong>.</p>
         <ul>
-          <li><strong>Counter negative damage modifiers with mixed teams:</strong> Bring Magical (<a href="/meme-defense/units/gowjo-limitless/">Gowjo</a> / Sorceress Hex), Physical (<a href="/meme-defense/units/raga-adapted/">Raga</a>), and True Damage (<a href="/meme-defense/units-evolutions/?q=True#units-table">Toju / Lazybones</a>) so a -40% floor debuff never bricks your clear.</li>
+          <li><strong>Counter negative damage modifiers with mixed teams:</strong> Bring Magical (<a href="/meme-defense/units/gowjo-limitless/">Gowjo</a> / Sorceress Hex), True Damage (<a href="/meme-defense/units/raga-adapted/">Raga</a> / <a href="/meme-defense/units/toju-awakened/">Toju Inverted Spear</a> / Lazybones), and AoE wave control so a -40% floor debuff never bricks your clear.</li>
+          <li><strong>Meme Rift Banned Units:</strong> Community floor runs confirm <strong>c00lkid</strong>, <strong>Houselander</strong>, and <strong>Conqueror</strong> are banned inside Meme Rift—build your Rift slots around Raga, Gowjo, CaseOh, Toju, 67 Kid, and Lazybones instead.</li>
           <li><strong>Conqueror Rankings (Top 500 / Top 50 / Top 1–3):</strong> Push early in the rotation and form a 4-player party inside 20-player servers to share slow/stun coverage and clear higher boss floors faster.</li>
-          <li><strong>Use My Floor wisely:</strong> If a floor&apos;s negative modifier hard-counters your current carries, replay a cleared lower floor or upgrade traits via <a href="/meme-defense/traits-farming/#farming-routes">Raid Shop &amp; Unit Index routes</a> before retrying.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tournaments" class="md-section">
+      <h2>Weekly &amp; Monthly Tournaments (Damage Brackets &amp; Houselander)</h2>
+      <div class="prose">
+        <p><strong>Tournaments</strong> opened on December 27, 2026 with two competitive tracks: a <strong>Weekly Bracket</strong> (~20-minute timed run against a bracket field scored on total damage dealt, with top solo Tournament #2 runs exceeding 375M–450M damage) and a <strong>Monthly Global Board</strong> scored on the highest wave survived. Strong placements are community-linked to unlocking <strong>Houselander (Evo)</strong> (¥1,450 place, ¥20,300 max, 2-unit cap)—an exit-lane Physical/Earth boss finisher that ignores half of enemy resistances and scales up to <strong>+200% damage</strong> as bosses drop below 50% and 25% HP.</p>
+        <ul>
+          <li><strong>True Damage bypasses Tournament nerfs:</strong> Rotating element/damage modifiers boost some types and nerf others each cycle, but <strong>True Damage</strong> is never reduced—making <a href="/meme-defense/units/raga-adapted/">Raga (Adapted)</a> and <a href="/meme-defense/units/toju-awakened/">Toju (Inverted Spear)</a> the safest tournament cores every week.</li>
+          <li><strong>Weekly Bracket vs Global Wave strategy:</strong> For the 20-minute damage bracket, concentrate upgrades into one boosted carry + buffers (Dancing Girl with Origin/Regent, Ultra Knight, Electro Wizard) and use speed-ups; for the monthly wave board, add survival, slows (Chad / Sorceress Hex), and Doom suppression against Explosive/NUKE enemies.</li>
+          <li><strong>Solo entries work:</strong> Top public bracket scores are posted solo, so you can optimize placement timing and macro loops without waiting for a 4-player lobby. See our <a href="/meme-defense/summon-rates-and-teams/#best-teams">5 Best Team Lineups</a> for ready-to-run Raid and Tournament squads.</li>
         </ul>
       </div>
     </section>
@@ -1245,7 +1281,7 @@ def build_endgame_modes(data, shell):
     <section id="jupiter-2011" class="md-section">
       <h2>2011 Jupiter Incident Event: 13,000 Reported Gems, Base CaseOh &amp; Takeout</h2>
       <div class="prose">
-        <p>The 20-wave <strong>2011 Jupiter Incident</strong> event is the best mid-to-endgame bridge in Release 1.0: community quest logs report <strong>13,000 total Gems</strong> across its event quests while dropping base <strong>CaseOh</strong> at a 2% base rate (with a separate pity counter) and <strong>Takeout</strong> at 5% to craft <strong>CaseOh (Supermassive)</strong>. Players routinely solo or run Meme Defense&apos;s official in-game Macro (gear icon beside Auto Play + Unit Manager <code>F</code> Auto Upgrade) using two Mr. B.E.S.T. farms plus evolved 67 Kid and Sorceress (Hex). Read the full hairpin placement and ¥51,700 economy breakdown in our <a href="/meme-defense/units/caseoh-supermassive/">CaseOh Build &amp; Jupiter 2011 Solo Guide</a>.</p>
+        <p>The 20-wave <strong>2011 Jupiter Incident</strong> event is the best mid-to-endgame bridge in Release 1.0: community quest logs report <strong>13,000 total Gems</strong> across its event quests while dropping base <strong>CaseOh</strong> at a 2% base rate (with a separate pity counter) and <strong>Takeout</strong> at 5% to craft <strong>CaseOh (Supermassive)</strong>. Note two critical stage rules: <strong>Key enemies are immune to Physical damage</strong> (so lead with Magical/True carries like <a href="/meme-defense/units/67-kid/">67 Kid</a> and Sorceress Hex and spread placements slightly), and once unlocked, <strong>CaseOh gains +25% bonus damage and faster attacks inside Jupiter 2011</strong>. Read the full hairpin placement and ¥51,700 economy breakdown in our <a href="/meme-defense/units/caseoh-supermassive/">CaseOh Build &amp; Jupiter 2011 Solo Guide</a>.</p>
       </div>
       {fig("/assets/meme-defense/frames/challenges-portal.webp", "Meme Defense Challenges and event portal entrance in the lobby used for Evolution Essences, Gems, and hourly shards")}
     </section>
@@ -1292,20 +1328,14 @@ def build_traits_farming(data, active_codes, shell):
         if active_codes
         else "0 active codes currently listed"
     )
-    trait_icons = {
-        "Meme God": "/assets/meme-defense/icons/item-trait-shard.webp",
-        "Emperor": "/assets/meme-defense/icons/unit-raga.webp",
-        "Midas": "/assets/meme-defense/icons/unit-mrbest.webp",
-        "Guardian": "/assets/meme-defense/icons/unit-gowjo.webp",
-        "Void": "/assets/meme-defense/icons/unit-witch-evo.webp",
-        "Ether / Phantom": "/assets/meme-defense/icons/item-stat-cube.webp",
-    }
     trait_rows = "".join(
-        f'<tr id="trait-{escape(t["slug"])}" data-trait="{escape(t["slug"])}">'
-        f'<td><div style="display:flex;align-items:center;gap:9px;">{icon_img(trait_icons[t["name"]])}<strong>{escape(t["name"])}</strong></div></td>'
+        f'<tr id="trait-{escape(t["slug"])}" data-trait="{escape(t["slug"])}" '
+        f'data-cat="{escape(t["category"])}" data-trarity="{escape(t["rarity"])}">'
+        f'<td><div style="display:flex;align-items:center;gap:9px;">{icon_img(t["icon"])}'
+        f'<div><strong>{escape(t["name"])}</strong><br><small style="color:var(--muted);">{escape(t["category"])} · Cap {escape(t["cap"])}</small></div></div></td>'
         f'<td><span class="badge {t["tier_class"]}">{escape(t["tier"])}</span></td>'
-        f'<td><span class="badge {t["rarity_class"]}">{escape(t["rarity"])}</span></td>'
-        f'<td>{escape(t["rate"])}</td>'
+        f'<td><span class="badge {t["rarity_class"]}">{escape(t["rarity"])}</span><br><small>{escape(t["rate"])} · Pity {escape(t["pity"])}</small></td>'
+        f'<td>{escape(t["effect"])}</td>'
         f'<td>{escape(t["best_for"])}</td>'
         f'<td>{escape(t["notes"])}</td>'
         f'</tr>'
@@ -1328,25 +1358,29 @@ def build_traits_farming(data, active_codes, shell):
     }
 
     faq_items = [
+        ("How many traits are in Meme Defense and how does Trait Pity work?",
+         "Meme Defense features 49 total traits (8 Mythical, 13 Legendary, 7 Epic, and 21 Rare) split across three Trait Index tabs: 17 Attack, 16 Farm, and 16 Buff. Every trait has its own pity bar inside Trait Index—top thresholds include 3,000 rolls for Meme God and 1,500 rolls each for Midas and Origin."),
+        ("Should you keep Force III or Adaptation on a DPS carry?",
+         "Pick based on match length. Force III (7.0% chance) gives +20% damage from wave 1, making it stronger on short Story Acts and Hourly Challenges. Adaptation (1.5% chance) grants +50% EXP and stacks +3% DMG, +3% Range, and -1% SPA per wave up to 10 stacks (+30% DMG / +30% Range / -10% SPA), passing Force III at stack 7 (+21% DMG) on Raids and Infinite runs."),
+        ("How do Wealth, Financier, Stakeholder, and Midas compare for farms?",
+         "Over equal-payout waves, Financier (1.1%, +100% every 5th wave) averages +20% extra Yen per wave, whereas Wealth (4.0%) pays a steady +25% every wave and rolls nearly four times more often. Stakeholder (0.5%) banks 20% and pays out with a +55% bonus every 3 waves, while Midas (0.1%) dominates all three with +35% Yen, 8% wave-end spending refunds, and -7% upgrade costs."),
+        ("Is Guardian worth keeping in Slot 1 on a DPS unit?",
+         "No. Guardian (Legendary, 3.0%) only grants +1 base health on placement and does not stack or renew. Lock Force III (+20% DMG), Adaptation, Knight, or Ether in Slot 1 for DPS carries, and reserve Slot 2 for safely chasing Meme God or Emperor."),
         ("What is the fastest free way to farm Trait Shards in Meme Defense?",
-         "Claim active codes first, then collect Unit Index milestones (over 300 total rerolls), buy all 50 weekly Trait Shards from the Raid Shop (2,500 Raid Coins: roughly 20–25 Normal or 10–13 Hard Act 3 clears), and craft all Possibility Fragments from daily/weekly quests into Trait Shards."),
-        ("How does the second trait slot work in Trait Wishes?",
-         "Trait Wishes displays Slot 1 as your active trait and Slot 2 as an empty swap slot. Once Slot 1 lands a strong keeper like Guardian or Void, switch to Slot 2 before rolling again so you never overwrite a good trait."),
-        ("Can you transfer traits and stats between units?",
-         "Yes. Visit the Stat Transfer NPC next to the Bazaar Merchant in the lobby. Good DMG/SPA/RNG stat rolls can transfer onto any unit you use, while Trait Transfers are restricted to duplicates of the exact same unit."),
+         "Claim Unit Index milestones (300+ total rerolls), buy all 50 weekly Trait Shards from the Raid Shop (2,500 Raid Coins: roughly 20–25 Normal or 10–13 Hard Act 3 clears), finish the 30-Day Calendar (50 Trait Shards on the final day), craft Daily/Weekly Possibility Fragments, and park overnight in the Time Chamber."),
     ]
 
     content = f"""    <div class="breadcrumbs" data-reg></div>
     <header class="guide-head">
       <h1>Meme Defense Traits, Trait Shards &amp; Time Chamber Calculator</h1>
-      <p class="byline"><span>Megabonk.org · Updated {escape(data["updated_display"])} · {escape(data["patch_label"])}</span><span class="byline-tag">Traits + AFK Tool</span></p>
-      <p class="lead">Keep Meme God, Emperor, or Midas on the right units, farm 300+ free Trait Shards from Index and Raid Shop routes, and calculate exact Time Chamber AFK yields with shareable presets below.</p>
+      <p class="byline"><span>Megabonk.org · Updated {escape(data["updated_display"])} · {escape(data["patch_label"])}</span><span class="byline-tag">49 Traits + AFK Calc</span></p>
+      <p class="lead">Filter all 8 Mythical and 6 core Legendary traits across Attack, Farm, and Buff categories (exact roll odds, placement caps &amp; 3,000/1,500 Trait Pity), farm 300+ free Trait Shards, and calculate Time Chamber AFK yields below. Looking for 16-tier Stat Grades (67 down to F)? Open our <a href="/meme-defense/stats-and-stat-cubes/">Stat Grades &amp; DPS Calculator &rarr;</a></p>
     </header>
 
     <section id="time-chamber" class="answer-box" aria-labelledby="tc-calc-heading">
       <span class="answer-kicker">Interactive Tool · Exact 3-Minute Drop Math</span>
       <h2 id="tc-calc-heading" style="margin-top:6px;">Time Chamber AFK Drop &amp; Luck Calculator</h2>
-      <p>Pick a quick preset or enter any AFK length (3 to 43,200 minutes) and VIP pass status (+25% luck). Outputs separate <strong>guaranteed Gems</strong> (100% per 3-minute drop), <strong>expected average quantities</strong> (Stat Cubes &amp; Trait Shards), and <strong>cumulative independent-roll odds</strong> for Shiny Dexter and Cool Kid (assuming fixed Dec 23 launch-week rates and remaining Cool Kid stock).</p>
+      <p>Pick a quick preset or enter any AFK length (3 to 43,200 minutes) and VIP pass status (+25% luck). Outputs separate <strong>guaranteed Gems</strong> (100% per 3-minute drop), <strong>expected average quantities</strong> (Stat Cubes &amp; Trait Shards), and <strong>cumulative independent-roll odds</strong> for Shiny Dexter/Butcher and Cool Kid (assuming fixed Dec 23 launch-week rates and remaining Cool Kid stock).</p>
       <div class="preset-strip" role="group" aria-label="Time Chamber quick presets">
         <span class="preset-strip-label">Quick Presets:</span>
         <button type="button" class="preset-btn tc-preset-btn" data-preset="1h-f2p" aria-pressed="false">1h F2P</button>
@@ -1387,27 +1421,84 @@ def build_traits_farming(data, active_codes, shell):
     </section>
 
     <nav class="toc-bar" aria-label="On this page">
-      <a href="#traits-table">Confirmed Traits Tier List</a>
-      <a href="#farming-routes">Best Trait Shards &amp; Gem Routes</a>
-      <a href="#curses-transfer">Cursed Fingers &amp; Transfers</a>
+      <a href="#traits-table">All 8 Mythical &amp; 6 Legendary Traits</a>
+      <a href="#trait-pity">Filter, Slot 2 &amp; Pity Rules</a>
+      <a href="#farming-routes">Free Trait Shards &amp; 30-Day Calendar</a>
+      <a href="#curses-transfer">Cursed Fingers, Stat Grades &amp; Transfers</a>
       <a href="#tc-rates">Time Chamber Drop Table</a>
       <a href="#faq">FAQ</a>
     </nav>
 
     <section id="traits-table" class="md-section">
-      <h2>Confirmed Traits Tier List &amp; Reroll Rules</h2>
+      <h2>Mythical &amp; Core Legendary Traits Database (49-Trait System)</h2>
+      <div class="prose">
+        <p>The in-game <strong>Trait Index</strong> organizes <strong>49 total traits</strong> across four rarities (<strong>8 Mythical, 13 Legendary, 7 Epic, 21 Rare</strong>) and three role tabs (<strong>17 Attack, 16 Farm, 16 Buff</strong>). Together, the top four Mythical Attack traits (Meme God, Emperor, Ether, Knight) add up to a <strong>2.0%</strong> combined roll rate; Midas + Stakeholder combine for <strong>0.6%</strong> on farms.</p>
+      </div>
+      <div class="preset-strip" role="group" aria-label="Quick trait filter presets">
+        <span class="preset-strip-label">Filter Traits:</span>
+        <button type="button" class="preset-btn trait-preset-btn is-active" aria-pressed="true">All {len(data["traits"])} Core</button>
+        <button type="button" class="preset-btn trait-preset-btn" data-trarity="Mythical" aria-pressed="false">All 8 Mythicals</button>
+        <button type="button" class="preset-btn trait-preset-btn" data-cat="Attack" aria-pressed="false">Attack / DPS</button>
+        <button type="button" class="preset-btn trait-preset-btn" data-cat="Farm" aria-pressed="false">Farm / Yen</button>
+        <button type="button" class="preset-btn trait-preset-btn" data-cat="Buff" aria-pressed="false">Buff / Support</button>
+      </div>
+      <div class="filter-bar" role="search" aria-label="Filter Meme Defense traits">
+        <div class="filter-field">
+          <label for="trait-search">Search Trait, Effect or Unit</label>
+          <input id="trait-search" type="search" placeholder="Meme God, Midas, Origin, Knight, DoT...">
+        </div>
+        <div class="filter-field">
+          <label for="trait-cat">Trait Index Tab</label>
+          <select id="trait-cat">
+            <option value="all">All Categories</option>
+            <option value="Attack">Attack (17 in Index)</option>
+            <option value="Farm">Farm (16 in Index)</option>
+            <option value="Buff">Buff (16 in Index)</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="trait-rarity">Rarity</label>
+          <select id="trait-rarity">
+            <option value="all">All Rarities</option>
+            <option value="Mythical">Mythical (8 Total)</option>
+            <option value="Legendary">Legendary (Core 6)</option>
+          </select>
+        </div>
+      </div>
+      <div class="filter-meta">
+        <span id="trait-count" aria-live="polite">Showing {len(data["traits"])} of {len(data["traits"])} core Mythical &amp; Legendary traits</span>
+        <div class="share-url-controls">
+          <input id="trait-share-url" class="share-url-input" type="text" readonly value="{SITE}{BASE}traits-farming/#traits-table" aria-label="Shareable trait filter URL">
+          <button type="button" id="trait-copy-link" class="btn-secondary">Copy Trait Filter Link</button>
+          <button type="button" id="trait-reset" class="btn-secondary">Reset</button>
+        </div>
+      </div>
       <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>Trait</th><th>Tier</th><th>Rarity</th><th>Rate</th><th>Best Units</th><th>When to Keep</th></tr></thead>
-          <tbody>{trait_rows}</tbody>
+        <table id="traits-data-table" class="data-table">
+          <thead><tr><th>Trait &amp; Tab</th><th>Tier</th><th>Rarity, Odds &amp; Pity</th><th>Exact Effect (Community-Reported)</th><th>Best Units</th><th>Positioning &amp; Keep Verdict</th></tr></thead>
+          <tbody>
+            {trait_rows}
+            <tr id="traits-empty-row" hidden><td colspan="6">No traits match those filters. Click Reset to view all {len(data["traits"])} core Mythical and Legendary traits.</td></tr>
+          </tbody>
         </table>
       </div>
-      <div class="prose">
-        <ul>
-          <li><strong>Evolve before spending shards:</strong> Never burn Trait Shards on a base Legendary or Mythic that has an evolved form waiting.</li>
-          <li><strong>Use Slot 2 once Slot 1 is solid:</strong> Lock in Guardian, Void, or Midas in Slot 1, then swap to Slot 2 to chase Meme God (0.1%) or Emperor safely on <a href="/meme-defense/units/raga-adapted/">Raga (Adapted)</a>, <a href="/meme-defense/units/gowjo-limitless/">Gowjo (Limitless)</a>, or <a href="/meme-defense/units/caseoh-supermassive/">CaseOh</a>.</li>
-          <li><strong>Match trait to role:</strong> Roll economy traits like Midas on <a href="/meme-defense/units-evolutions/?role=Farm#units-table">Mr. B.E.S.T. &amp; Farm units</a>; reserve Mythical attack multipliers for evolved S+/S carries.</li>
-        </ul>
+    </section>
+
+    <section id="trait-pity" class="md-section">
+      <h2>Trait Wishes Filter, Slot 2 Protection &amp; Pity Thresholds</h2>
+      <div class="card-grid">
+        <div class="info-card">
+          <h3>Lock Targets in Filter First</h3>
+          <p>Before spending shards on Trait Wishes, open <strong>Filter</strong> and lock every keeper trait (Meme God, Emperor, Knight, Ether, Midas, Origin, or Regent). Locked traits automatically halt rerolling so you never roll past a 0.1% hit.</p>
+        </div>
+        <div class="info-card">
+          <h3>Per-Trait Pity Bars</h3>
+          <p>Every trait tracks its own pity counter inside <strong>Trait Index</strong>: <strong>Meme God guarantees at 3,000</strong> rolls, while <strong>Midas and Origin guarantee at 1,500</strong> rolls each. Always evolve your unit before burning pity progress.</p>
+        </div>
+        <div class="info-card">
+          <h3>Role-Exact Spacing Rules</h3>
+          <p><strong>Emperor</strong> needs fewer than 4 allies in range for its +75% DMG passive (best on exit-lane Houselander, bad on clustered <a href="/meme-defense/units/67-kid/">67 Kid</a>). <strong>Knight</strong> stacks +5% Range per nearby Knight unit (up to 2 stacks). <strong>Origin</strong> &amp; <strong>Regent</strong> belong on Battle Pass Lv 25 <strong>Dancing Girl</strong>.</p>
+        </div>
       </div>
     </section>
 
@@ -1419,9 +1510,10 @@ def build_traits_farming(data, active_codes, shell):
           <tbody>
             <tr><td><strong>Wiki Unit Index Milestones</strong></td><td>300+ Trait Shards + 6,750+ Gems</td><td>One-time (resets on major updates)</td><td>Collect and evolve cheap Rare/Epic/Legendary units to unlock 10/20/30/32 collection tiers.</td></tr>
             <tr><td><strong>Raid Shop Weekly Stock</strong></td><td>50 Trait Shards + 15 Cursed Fingers</td><td>Weekly restock</td><td>50 Raid Coins/shard (2,500 Coins = ~20–25 Normal or ~10–13 Hard Act 3 runs). See <a href="/meme-defense/meme-rift-and-raids/#jjk-raid">Cursed Beach Raid Guide</a>.</td></tr>
+            <tr><td><strong>30-Day Login Calendar</strong></td><td>50 Trait Shards on Final Day + Daily Rewards</td><td>Daily login</td><td>Log in daily even on short sessions; Day 30 alone matches a full week of Raid Shop Trait Shards.</td></tr>
             <tr><td><strong>Possibility Fragments Crafting</strong></td><td>Steady Trait Shards</td><td>Daily &amp; Weekly quests</td><td>Do every Daily and Weekly quest, then craft all Possibility Fragments into Trait Shards inside Summon.</td></tr>
             <tr><td><strong>Jupiter 2011 Event Quests</strong></td><td>13,000 reported Gems + base CaseOh (2% base + separate pity)</td><td>Event duration</td><td>Clear the full <a href="/meme-defense/units/caseoh-supermassive/">Jupiter 2011 quest line</a> and farm Takeout (5%) for CaseOh (Supermassive).</td></tr>
-            <tr><td><strong>Weekly &amp; Hourly Challenges</strong></td><td>5,000–7,500 Gems / clear + 1–2 Shards/hr</td><td>Per clear (Dec 25–27 patches)</td><td>Run Hourly Challenges for Essence and shards, then immediately check the Bazaar Gold Shop for restocked shards.</td></tr>
+            <tr><td><strong>Weekly &amp; Hourly Challenges</strong></td><td>5,000–7,500 Gems / clear + 1–2 Shards/hr</td><td>Per clear</td><td>Run Hourly Challenges for Essence and shards, then immediately check the Bazaar Gold Shop for restocked shards.</td></tr>
             <tr><td><strong>Hourly Invasion &amp; Level Milestones</strong></td><td>1 Shard / 3 hrs + Gems every 5 lvls</td><td>Every 3 hours / Level up</td><td>Join Hourly Invasions for fast free shards and claim Level Milestones at the lobby NPC.</td></tr>
             <tr><td><strong>Active Promo Codes</strong></td><td>{escape(codes_payout_cell)}</td><td>Per milestone drop</td><td>Check current code status on our <a href="/meme-defense/codes/">Meme Defense Codes</a> page.</td></tr>
           </tbody>
@@ -1432,9 +1524,9 @@ def build_traits_farming(data, active_codes, shell):
     </section>
 
     <section id="curses-transfer" class="md-section">
-      <h2>Cursed Fingers, Bazaar Gold Shop &amp; Stat Transfers</h2>
+      <h2>Cursed Fingers, 16 Stat Grades &amp; Bazaar Transfers</h2>
       <div class="prose">
-        <p>Beyond Traits and levels, late-game power comes from <strong>Cursed Fingers</strong> and <strong>Stat Rolls</strong>. Buy Cursed Fingers from the Raid Shop to spin Curses (strong damage or attack-speed buffs with potential trade-offs) on your top carry. After every hourly challenge, speak with the <strong>Bazaar Merchant</strong> for discounted Gold Shop Trait Shards and Possibility Fragments, then use the adjacent <strong>Stat Transfer</strong> NPC to move high DMG/SPA/RNG grades from spare summons onto your main lineup (Trait Transfer works only between copies of the same unit).</p>
+        <p>Beyond Traits, endgame DPS multiplies through <strong>16 Stat Grades</strong> (from <strong>67</strong> at 0.15% [+20–22% DMG, -10–12% SPA] down to <strong>F</strong>) and <strong>Cursed Fingers</strong>. Use our interactive <a href="/meme-defense/stats-and-stat-cubes/">Stat Grades (67–F) &amp; DPS Calculator</a> to compare how S, SSS, and 67 grades stack with Meme God or Knight, then visit the <strong>Stat Transfer</strong> NPC beside the <strong>Bazaar Merchant</strong> to move top DMG/SPA/RNG grades onto your main carries (Trait Transfer works only between copies of the exact same unit).</p>
       </div>
       {fig("/assets/meme-defense/frames/bazaar-merchant-stat-transfer.webp", "Meme Defense lobby Bazaar Gold Shop Merchant dialog standing right beside the Stat Transfer NPC")}
     </section>
@@ -1463,6 +1555,376 @@ def build_traits_farming(data, active_codes, shell):
         data_format="database",
         content=content,
         og_image="/assets/meme-defense/frames/raid-shop.webp",
+        include_tools=True,
+        include_ads=True,
+        extra_ld=[calc_ld],
+    )
+    return html, [q for q, _ in faq_items]
+
+
+def build_stats_and_cubes(data, shell):
+    grade_rows = "".join(
+        f'<tr>'
+        f'<td><div style="display:flex;align-items:center;gap:9px;">{icon_img(g["icon"])}<span class="badge {g["tier_class"]}">{escape(g["grade"])}</span></div></td>'
+        f'<td><strong>{escape(g["dmg_bonus"])}</strong></td>'
+        f'<td>{escape(g["spa_bonus"])}</td>'
+        f'<td>{escape(g["rng_bonus"])}</td>'
+        f'<td>{escape(g["chance"])} <small style="color:var(--muted);">({escape(g["cum_pct"])} cum.)</small></td>'
+        f'<td>{escape(g["verdict"])}</td>'
+        f'</tr>'
+        for g in data["stat_grades"]
+    )
+
+    starter_rows = "".join(
+        f'<tr><td><strong>{escape(s["unit"])}</strong></td><td>{escape(s["dmg"])}</td><td>{escape(s["spa"])}</td><td>{escape(s["range"])}</td><td><strong>{escape(s["dps"])}</strong></td><td>{escape(s["verdict"])}</td></tr>'
+        for s in data["starter_units_dps"]
+    )
+
+    calc_ld = {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Meme Defense Stat Grade & DPS Boost Calculator",
+        "url": f"{SITE}{BASE}stats-and-stat-cubes/#stat-calc",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    }
+
+    faq_items = [
+        ("Is Stat Grade 67 better than SSS in Meme Defense?",
+         "Yes. Stat Grade 67 sits above SSS at #1 on the 16-grade ladder (67 > SSS > SS > S+ > S > S- > A+ > A > A- > B+ > B > B- > C+ > C > C- > F). On Damage, 67 lands at 0.15% (+20% to +22% DMG, plus -10% to -12% SPA and +10% to +12% Range), making it over five times rarer than SSS (0.80%, +19.2% to +19.9% DMG)."),
+        ("What percentage of Stat Cube rolls land A grade or higher?",
+         "Grades A through 67 combine for exactly 16.0% of all Damage rolls (A 4%, A+ 3.5%, S- 3%, S 2%, S+ 1.5%, SS 1.05%, SSS 0.8%, and 67 0.15%). The remaining 84% fall between A- and F, which is why stopping at A or S while progressing saves huge stacks of Stat Cubes."),
+        ("How does Worthiness and the Stat Potential Filter work?",
+         "Worthiness boosts your next Stat Cube roll toward higher grades on the Stat Potential screen. Before running multiple rolls, lock any strong DMG, SPA, or Range grade inside the Stat Potential Filter so big rerolls skip and protect your good lines automatically."),
+        ("Why does a slower SPA upgrade still increase DPS in Meme Defense?",
+         "DPS equals Damage divided by SPA (Seconds Per Attack). For example, base Gowjo jumps from 4.23K DMG at 5.00s SPA (846 DPS) to 22.5K DMG at 7.30s SPA at Upgrade 7—even though SPA gets slower, his DPS surges to roughly 3,082 (a 3.6x gain) while Range climbs from 20 to 26."),
+    ]
+
+    content = f"""    <div class="breadcrumbs" data-reg></div>
+    <header class="guide-head">
+      <h1>Meme Defense Stat Grades (67–F), Stat Cubes &amp; DPS Calculator</h1>
+      <p class="byline"><span>Megabonk.org · Updated {escape(data["updated_display"])} · {escape(data["patch_label"])}</span><span class="byline-tag">16 Stat Grades + DPS Tool</span></p>
+      <p class="lead">Simulate exact Damage/SPA DPS across all 16 Stat Grades—from top-tier <strong>67</strong> (0.15%, +20–22% DMG) down to <strong>F</strong>—stack Attack traits, check Stat Cube odds (top 16% vs lower 84%), and protect rolls with Worthiness, Filter, and Bazaar Stat Transfers.</p>
+    </header>
+
+    <section id="stat-calc" class="answer-box" aria-labelledby="stat-calc-heading">
+      <span class="answer-kicker">Interactive Tool · Zero-Storage URL-Shareable Calculator</span>
+      <h2 id="stat-calc-heading" style="margin-top:6px;">Stat Grade &amp; DPS Boost Calculator</h2>
+      <p>Pick a verified unit preset or type any unit&apos;s Damage and SPA (Seconds Per Attack), choose a Stat Potential grade (67 down to F) and Attack Trait, and inspect your real DPS gain and average Stat Cubes required.</p>
+      <div class="preset-strip" role="group" aria-label="Unit DPS presets">
+        <span class="preset-strip-label">Unit Presets:</span>
+        <button type="button" class="preset-btn stat-preset-btn is-active" data-preset="gowjo-up7" aria-pressed="true">Gowjo Up7 (S)</button>
+        <button type="button" class="preset-btn stat-preset-btn" data-preset="raga-max" aria-pressed="false">Raga Max + Meme God (SSS)</button>
+        <button type="button" class="preset-btn stat-preset-btn" data-preset="67kid-up3" aria-pressed="false">67 Kid Up3 + Force III</button>
+        <button type="button" class="preset-btn stat-preset-btn" data-preset="67-target" aria-pressed="false">67 Ceiling + Knight</button>
+        <button type="button" class="preset-btn stat-preset-btn" data-preset="haruto-start" aria-pressed="false">Round Haruto Starter</button>
+      </div>
+      <form id="stat-calc-form" class="filter-bar" action="#stat-calc">
+        <div class="filter-field">
+          <label for="stat-dmg">Base Unit Damage</label>
+          <input id="stat-dmg" type="number" min="1" max="10000000" step="1" value="22500">
+        </div>
+        <div class="filter-field">
+          <label for="stat-spa">Base SPA (Seconds)</label>
+          <input id="stat-spa" type="number" min="0.2" max="60" step="0.05" value="7.3">
+        </div>
+        <div class="filter-field">
+          <label for="stat-grade">Damage Grade (All 16 Tiers)</label>
+          <select id="stat-grade">
+            <option value="67">67 (0.15% · +20.0–22.0% DMG)</option>
+            <option value="SSS">SSS (0.80% · +19.2–19.9% DMG)</option>
+            <option value="SS">SS (1.05% · +18.5–19.1% DMG)</option>
+            <option value="S+">S+ (1.50% · +17.8–18.4% DMG)</option>
+            <option value="S" selected>S (2.00% · +17.0–17.7% DMG)</option>
+            <option value="S-">S- (3.00% · +15.8–16.9% DMG)</option>
+            <option value="A+">A+ (3.50% · +14.8–15.9% DMG)</option>
+            <option value="A">A (4.00% · +12.5–14.7% DMG)</option>
+            <option value="A-">A- (Lower 84% · 0% modeled)</option>
+            <option value="B+">B+ (Lower 84% · 0% modeled)</option>
+            <option value="B">B (Lower 84% · 0% modeled)</option>
+            <option value="B-">B- (Lower 84% · 0% modeled)</option>
+            <option value="C+">C+ (Lower 84% · 0% modeled)</option>
+            <option value="C">C (Lower 84% · 0% modeled)</option>
+            <option value="C-">C- (Lower 84% · 0% modeled)</option>
+            <option value="F">F (Lowest · 0% baseline)</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="stat-spagrade">SPA Grade (Independent Roll)</label>
+          <select id="stat-spagrade">
+            <option value="none" selected>Base / Unverified Band (0%)</option>
+            <option value="SSS">SSS SPA (-9.6% to -9.9% SPA)</option>
+            <option value="67">67 SPA (-10.0% to -12.0% SPA)</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="stat-tmod">Optional Attack Trait</label>
+          <select id="stat-tmod">
+            <option value="none" selected>No Attack Trait</option>
+            <option value="force3">Force III (+20% DMG)</option>
+            <option value="adaptation">Adaptation Max (+30% DMG, -10% SPA)</option>
+            <option value="knight">Knight (+135% DMG, -10% SPA)</option>
+            <option value="emperor">Emperor Spaced (+225% DMG, -20% SPA)</option>
+            <option value="meme-god">Meme God (+300% DMG, -5% SPA)</option>
+          </select>
+        </div>
+      </form>
+      <div class="tool-share-row">
+        <p id="stat-out-note" aria-live="polite" style="font-size:0.88rem;color:var(--muted);margin:0;flex:1;min-width:220px;">Formula: DPS = Damage / SPA using DMG Grade S (+17.0–17.7% DMG) + Base / Unverified SPA Grade (0%) + No Attack Trait. Damage and SPA roll independently.</p>
+        <div class="share-url-controls">
+          <input id="stat-share-url" class="share-url-input" type="text" readonly value="{SITE}{BASE}stats-and-stat-cubes/?preset=gowjo-up7#stat-calc" aria-label="Shareable Stat Grade DPS calculator URL">
+          <button type="button" id="stat-copy-link" class="btn-secondary">Copy Calc Link</button>
+        </div>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-card"><p class="calc-label">Base DPS</p><p id="stat-out-basedps" class="calc-val">3,082</p><p class="calc-sub">Damage &divide; SPA before rolls</p></div>
+        <div class="calc-card"><p class="calc-label">Boosted Hit DMG</p><p id="stat-out-dmg" class="calc-val">26,404</p><p class="calc-sub">Midpoint DMG grade + trait</p></div>
+        <div class="calc-card"><p class="calc-label">Effective SPA</p><p id="stat-out-spa" class="calc-val">7.30s</p><p class="calc-sub">Verified SPA grade + trait</p></div>
+        <div class="calc-card"><p class="calc-label">Final Boosted DPS</p><p id="stat-out-dps" class="calc-val">3,617</p><p class="calc-sub">Boosted DMG &divide; Effective SPA</p></div>
+        <div class="calc-card"><p class="calc-label">Net DPS Gain</p><p id="stat-out-gain" class="calc-val">+17.4%</p><p class="calc-sub">Combined stat + trait lift</p></div>
+        <div class="calc-card"><p class="calc-label">Grade Odds (or Better)</p><p id="stat-out-odds" class="calc-val">5.50% (~18 cubes avg)</p><p class="calc-sub">Damage Stat Potential chance</p></div>
+      </div>
+    </section>
+
+    <nav class="toc-bar" aria-label="On this page">
+      <a href="#stat-grades-table">16-Grade Ladder &amp; Exact Odds</a>
+      <a href="#dps-examples">Real DPS Examples (Starters &amp; Gowjo)</a>
+      <a href="#stat-cubes">Stat Cubes, Worthiness &amp; Transfer</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <section id="stat-grades-table" class="md-section">
+      <h2>All 16 Stat Grades Ladder &amp; Top-8 Exact Chances</h2>
+      <div class="prose">
+        <p>Every individual copy of a unit rolls independent letter grades for <strong>Damage</strong>, <strong>SPA</strong>, and <strong>Range</strong> inside the <strong>Stat Potential</strong> menu. From best to worst, the 16-grade ladder runs: <strong>67 &gt; SSS &gt; SS &gt; S+ &gt; S &gt; S- &gt; A+ &gt; A &gt; A- &gt; B+ &gt; B &gt; B- &gt; C+ &gt; C &gt; C- &gt; F</strong>. Grades <strong>A through 67 represent 16.0%</strong> of Damage rolls; the remaining <strong>84.0%</strong> land between A- and F.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Grade</th><th>Damage Bonus</th><th>SPA Reduction</th><th>Range Bonus</th><th>Roll Chance (Cum.)</th><th>Keep / Reroll Verdict</th></tr></thead>
+          <tbody>{grade_rows}</tbody>
+        </table>
+      </div>
+      {fig("/assets/meme-defense/frames/unit-upgrade-panel.webp", "Meme Defense in-match unit panel showing individual DMG, SPA, and RNG stat grades alongside upgrade controls", eager=True)}
+    </section>
+
+    <section id="dps-examples" class="md-section">
+      <h2>How Damage, SPA &amp; Range Translate Into Real DPS</h2>
+      <div class="prose">
+        <p>Never judge a unit by raw hit size or attack speed alone—always compute <strong>DPS = Damage &divide; SPA</strong>. Below are the exact launch numbers for all three starter units (10 Range each) and base Gowjo from Base to Upgrade 7:</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Starter Unit</th><th>Damage</th><th>SPA</th><th>Range</th><th>Approx. DPS</th><th>Starter Pick Verdict</th></tr></thead>
+          <tbody>{starter_rows}</tbody>
+        </table>
+      </div>
+      <div class="table-wrap" style="margin-top:14px;">
+        <table class="data-table">
+          <thead><tr><th>Gowjo (Base) Stage</th><th>Upgrade Cost</th><th>Damage</th><th>SPA</th><th>Range</th><th>Approx. DPS</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Base Placement</strong></td><td>¥1,450</td><td>4,230 (4.23K)</td><td>5.00s</td><td>20.0</td><td><strong>~846 DPS</strong></td></tr>
+            <tr><td><strong>Upgrade 7</strong></td><td>¥5,550</td><td>22,500 (22.5K)</td><td>7.30s</td><td>26.0</td><td><strong>~3,082 DPS (+264% vs Base)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      {fig("/assets/meme-defense/frames/summon-stats-hall.webp", "Meme Defense Summon and Stat Potential hall where players spend Stat Cubes and inspect DMG, SPA, and Range grades")}
+    </section>
+
+    <section id="stat-cubes" class="md-section">
+      <h2>Stat Cubes, Worthiness, Filter Locking &amp; Bazaar Stat Transfers</h2>
+      <div class="card-grid">
+        <div class="info-card">
+          <h3>1. Lock Good Grades in Filter First</h3>
+          <p>Inside <strong>Stat Potential</strong>, open the Filter and mark any S, SS, SSS, or 67 line before running multiple Stat Cubes so big rerolls automatically skip protected stats.</p>
+        </div>
+        <div class="info-card">
+          <h3>2. Spend Cubes Only on Permanent Copies</h3>
+          <p>Each duplicate copy holds its own stat grades. Wait until you evolve <a href="/meme-defense/units/67-kid/">67 Kid</a>, <a href="/meme-defense/units/raga-adapted/">Raga</a>, <a href="/meme-defense/units/gowjo-limitless/">Gowjo</a>, or <a href="/meme-defense/units/toju-awakened/">Toju</a>, and use <strong>Worthiness</strong> to bias rolls toward upper tiers.</p>
+        </div>
+        <div class="info-card">
+          <h3>3. Transfer Spare S/SSS Rolls via Bazaar NPC</h3>
+          <p>Pulled an SSS or 67 stat on a spare Epic or Rare? Walk to the <strong>Stat Transfer NPC</strong> beside the Bazaar Merchant to move top DMG/SPA/RNG grades onto your endgame carry (unlike Trait Transfer, Stat Transfer works across different units).</p>
+        </div>
+      </div>
+      <div class="preset-strip" aria-label="Related calculator and trait links">
+        <span class="preset-strip-label">Next Upgrade Tools:</span>
+        <a class="preset-link" href="/meme-defense/traits-farming/?preset=overnight-vip#time-chamber">Farm Stat Cubes (5% / 6.25% VIP)</a>
+        <a class="preset-link" href="/meme-defense/traits-farming/?cat=Attack&amp;trarity=Mythical#traits-table">Compare Mythical Attack Traits</a>
+        <a class="preset-link" href="/meme-defense/units/raga-adapted/">Raga (Adapted) Build</a>
+        <a class="preset-link" href="/meme-defense/units/gowjo-limitless/">Gowjo (Limitless) Build</a>
+      </div>
+      {fig("/assets/meme-defense/frames/bazaar-merchant-stat-transfer.webp", "Meme Defense Bazaar Merchant standing right beside the Stat Transfer NPC used to move SSS and 67 grades onto main carries")}
+    </section>
+
+    {faq_block(faq_items)}
+    <section class="related-guides" data-reg></section>"""
+
+    html = shell(
+        title="Meme Defense Stat Grades (67–F), Cubes & DPS Calculator",
+        desc="Meme Defense Stat Grades guide & DPS calculator: 16 grades from 67 (0.15%, +20-22% DMG) to F, Stat Cubes, Worthiness, Filter locking, and Bazaar transfers.",
+        canonical=f"{SITE}{BASE}stats-and-stat-cubes/",
+        body_cls="meme-defense-guide",
+        data_format="database",
+        content=content,
+        og_image="/assets/meme-defense/frames/summon-stats-hall.webp",
+        include_tools=True,
+        include_ads=True,
+        extra_ld=[calc_ld],
+    )
+    return html, [q for q, _ in faq_items]
+
+
+def build_summon_teams(data, active_codes, shell):
+    rate_rows = "".join(
+        f'<tr>'
+        f'<td><div style="display:flex;align-items:center;gap:9px;">{icon_img(r["icon"])}<span class="badge {r["rarity_class"]}">{escape(r["rarity"])}</span></div></td>'
+        f'<td><strong>{escape(r["rate"])}</strong></td>'
+        f'<td>{escape(r["pity"])}</td>'
+        f'<td>{escape(r["dup_gold"])}</td>'
+        f'<td>{escape(r["notes"])}</td>'
+        f'</tr>'
+        for r in data["summon_rates"]
+    )
+
+    team_cards = "".join(
+        f'<article class="info-card">'
+        f'<div class="task-kicker">{escape(tm["stage"])}</div>'
+        f'<h3>{escape(tm["name"])}</h3>'
+        f'<p><strong>Lineup:</strong> {escape(tm["core"])}</p>'
+        f'<p style="margin-top:6px;">{escape(tm["why"])}</p>'
+        f'<p style="margin-top:8px;"><a href="{escape(tm["link"], quote=True)}">Open core build &rarr;</a></p>'
+        f'</article>'
+        for tm in data["team_templates"]
+    )
+
+    calc_ld = {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Meme Defense Summon Pity & Gem Budget Calculator",
+        "url": f"{SITE}{BASE}summon-rates-and-teams/#summon-calc",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    }
+
+    faq_items = [
+        ("How much does a 50-pull summon cost in Meme Defense?",
+         "The Standard Banner costs 50 Gems per single summon (2,500 Gems for a 50-pull), or 45 Gems per summon with the VIP Pass (2,250 Gems for a 50-pull). Summon Tickets count as 50 Gems each and can be bought in the Bazaar for 2,500 Gold."),
+        ("How does Choose Mythical work on the Summon Banner?",
+         "Press Choose Mythical on the banner before pulling so any Mythical drop goes directly to your selected unit (such as 67 Kid or Lazybones). Switching your target triggers a 12-hour cooldown, so lock your pick before starting a Gem session."),
+        ("How do you unlock Dancing Girl in Meme Defense?",
+         "Dancing Girl is unlocked for free at Battle Pass Level 25 (with a Shiny variant on the Premium Pass). She reduces upgrade costs, buffs allies, boosts Mr. B.E.S.T. by +1,000 Yen within 10 studs, and is the #1 carrier for Origin or Regent traits."),
+        ("How do you get Butcher (Cold Killer / formerly Dexter Morgan) fast?",
+         "Reach 50,000 kills on The Bay Butcher event pass for the free Tier 10 unlock (100,000 kills for the Human Heart Cold Killer evolution; the 399-Robux Dexter Mini-Pass only adds a Premium reward row). Farm Happy Home Act 1 on Auto Play with AoE carries like 67 Kid, Pop King, or Jogu (~7 hours focused) and verify the live event end timer."),
+    ]
+
+    content = f"""    <div class="breadcrumbs" data-reg></div>
+    <header class="guide-head">
+      <h1>Meme Defense Summon Rates, Pity Calculator &amp; Best Teams</h1>
+      <p class="byline"><span>Megabonk.org · Updated {escape(data["updated_display"])} · {escape(data["patch_label"])}</span><span class="byline-tag">Summon Math + 5 Lineups</span></p>
+      <p class="lead">Calculate exact pulls, Legendary/Mythical pity progress, and duplicate Gold refunds from your Gems and Summon Tickets (50 vs 45 VIP), lock in <strong>Choose Mythical</strong> before pulling, and copy 5 role-balanced team lineups plus the 50K-kill <strong>Bay Butcher</strong> route.</p>
+    </header>
+
+    <section id="summon-calc" class="answer-box" aria-labelledby="summon-calc-heading">
+      <span class="answer-kicker">Interactive Tool · Zero-Storage Gem Budget Planner</span>
+      <h2 id="summon-calc-heading" style="margin-top:6px;">Summon Pulls, Pity &amp; Duplicate Gold Calculator</h2>
+      <p>Enter your current Gems, Summon Tickets (2,500 Gold in Bazaar), and VIP Pass status (45 vs 50 Gems/pull). Estimates use community-reported Standard Banner rates (~1/100 Legendary, ~1/400 Mythical) and duplicate sell prices (50 Gold Rare / 200 Gold Epic).</p>
+      <div class="preset-strip" role="group" aria-label="Summon budget presets">
+        <span class="preset-strip-label">Quick Budgets:</span>
+        <button type="button" class="preset-btn summon-preset-btn is-active" data-spreset="50pull-f2p" aria-pressed="true">50-Pull F2P (2.5K)</button>
+        <button type="button" class="preset-btn summon-preset-btn" data-spreset="50pull-vip" aria-pressed="false">50-Pull VIP (2.25K)</button>
+        <button type="button" class="preset-btn summon-preset-btn" data-spreset="jupiter-13k" aria-pressed="false">Jupiter 13K + 5 Tickets</button>
+        <button type="button" class="preset-btn summon-preset-btn" data-spreset="mythic-pity" aria-pressed="false">500-Pull Mythic Pity</button>
+      </div>
+      <form id="summon-calc-form" class="filter-bar" action="#summon-calc">
+        <div class="filter-field">
+          <label for="sum-gems">Gems to Spend</label>
+          <input id="sum-gems" type="number" min="0" max="5000000" step="50" value="2500">
+        </div>
+        <div class="filter-field">
+          <label for="sum-tickets">Summon Tickets (1 = 1 Pull)</label>
+          <input id="sum-tickets" type="number" min="0" max="10000" step="1" value="0">
+        </div>
+        <div class="filter-field">
+          <label for="sum-vip">VIP Banner Discount</label>
+          <select id="sum-vip">
+            <option value="standard" selected>Standard F2P (50 Gems/pull)</option>
+            <option value="vip">VIP Pass (45 Gems/pull)</option>
+          </select>
+        </div>
+      </form>
+      <div class="tool-share-row">
+        <p id="sum-out-note" aria-live="polite" style="font-size:0.88rem;color:var(--muted);margin:0;flex:1;min-width:220px;">Calculated at 50 Gems/pull (Standard F2P) + 0 Summon Tickets. Verify live banner counters in-game before pulling.</p>
+        <div class="share-url-controls">
+          <input id="summon-share-url" class="share-url-input" type="text" readonly value="{SITE}{BASE}summon-rates-and-teams/?spreset=50pull-f2p#summon-calc" aria-label="Shareable Summon budget URL">
+          <button type="button" id="summon-copy-link" class="btn-secondary">Copy Budget Link</button>
+        </div>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-card"><p class="calc-label">Total Pulls</p><p id="sum-out-pulls" class="calc-val">50</p><p class="calc-sub">Gem pulls + Tickets</p></div>
+        <div class="calc-card"><p class="calc-label">Leftover Gems</p><p id="sum-out-left" class="calc-val">0 Gems</p><p class="calc-sub">Remainder after pulls</p></div>
+        <div class="calc-card"><p class="calc-label">Legendary Pity (~50)</p><p id="sum-out-leg" class="calc-val">1x (50/50)</p><p class="calc-sub">Community-reported 50 pity</p></div>
+        <div class="calc-card"><p class="calc-label">Mythical Pity (~500)</p><p id="sum-out-myth" class="calc-val">10.0% (50/500)</p><p class="calc-sub">Community-reported 500 pity</p></div>
+        <div class="calc-card"><p class="calc-label">Raw Mythical Odds (&ge;1)</p><p id="sum-out-mythodds" class="calc-val">11.8%</p><p class="calc-sub">Before pity (~1/400 base)</p></div>
+        <div class="calc-card"><p class="calc-label">Est. Duplicate Gold</p><p id="sum-out-gold" class="calc-val">~4,868 Gold</p><p class="calc-sub">66.7% Rare (50G) + 32.0% Epic (200G) = ~97.35G/pull</p></div>
+      </div>
+    </section>
+
+    <nav class="toc-bar" aria-label="On this page">
+      <a href="#summon-rates-table">Banner Rates, Pity &amp; Luck Potions</a>
+      <a href="#best-teams">5 Best Team Templates</a>
+      <a href="#butcher-event">Bay Butcher 50K / 100K Kill Route</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <section id="summon-rates-table" class="md-section">
+      <h2>Summon Banner Rates, Pity Counters &amp; Luck Potions</h2>
+      <div class="prose">
+        <p>Featured units rotate every hour inside the lobby <strong>Summon</strong> area. Always press <strong>Choose Mythical</strong> before spending Gems (switching locks for <strong>12 hours</strong>), drink standard <strong>Luck Potions (x1.2)</strong> right after an hourly refresh (or <strong>Ultra Luck Potions x1.35</strong> for 30-minute 50-pull bursts), and buy <strong>Summon Tickets</strong> from the Bazaar for 2,500 Gold to stretch evolution budgets. Shiny pulls (~1–3% base, boosted by Shiny Hunter) are cosmetic collector variants with no confirmed extra damage.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Rarity</th><th>Approx. Rate</th><th>Community-Reported Pity</th><th>Duplicate Value</th><th>Banner Notes</th></tr></thead>
+          <tbody>{rate_rows}</tbody>
+        </table>
+      </div>
+      {fig("/assets/meme-defense/frames/summon-stats-hall.webp", "Meme Defense lobby Summon hall where players lock Choose Mythical, spend 50/45 Gems per pull, and convert Tickets", eager=True)}
+    </section>
+
+    <section id="best-teams" class="md-section">
+      <h2>5 Best Meme Defense Team Lineups (4-Job Rule)</h2>
+      <div class="prose">
+        <p>Winning squads never stack five pure DPS units—every strong team fills four jobs: <strong>1) Farm</strong> (Mr. B.E.S.T. or Hakuro), <strong>2) Main Carry</strong> (<a href="/meme-defense/units/67-kid/">67 Kid</a>, <a href="/meme-defense/units/raga-adapted/">Raga</a>, <a href="/meme-defense/units/gowjo-limitless/">Gowjo</a>, <a href="/meme-defense/units/toju-awakened/">Toju</a>, or <a href="/meme-defense/units/caseoh-supermassive/">CaseOh</a>), <strong>3) Control / Buffer</strong> (Battle Pass Lv 25 <strong>Dancing Girl</strong>, Sorceress Hex, Chad, Ultra Knight, or Electro Wizard), and <strong>4) Boss / Anti-Resistance Answer</strong> (True Damage or Houselander).</p>
+      </div>
+      <div class="card-grid">{team_cards}</div>
+      {fig("/assets/meme-defense/frames/lobby-hud.webp", "Meme Defense lobby HUD showing Units 6-slot loadout panel, Shop, Summon, and Daily Rewards")}
+    </section>
+
+    <section id="butcher-event" class="md-section">
+      <h2>The Bay Butcher (Dexter Morgan): 50,000 Kills &amp; 100,000 Human Heart Route</h2>
+      <div class="prose">
+        <p>The unit previously shown as <strong>Dexter Morgan</strong> is now named <strong>Butcher</strong> inside <strong>The Bay Butcher</strong> kill pass (the 399-Robux Roblox pass keeps the legacy <em>Dexter Mini-Pass</em> name and only adds a Premium reward row—Butcher himself is on the <strong>free track</strong>). Check the live in-game countdown timer (expected to close around January 11, 2027) before committing a long grind:</p>
+        <ul>
+          <li><strong>Key Kill Milestones:</strong> Tier 6 (5,000) &rarr; Tier 7 (8,000) &rarr; Tier 8 (15,000) &rarr; Tier 9 (25,000) &rarr; <strong>Tier 10 = 50,000 kills (Free Butcher unlock)</strong> &rarr; <strong>100,000 kills = Human Heart</strong> (evolves into <strong>Butcher Cold Killer</strong>, applying Rupture to boost all Physical allies).</li>
+          <li><strong>Fastest Farming Map (Happy Home Act 1):</strong> Run short, high-kill-per-minute clears on Auto Play / Macro with full-AoE clearers (<a href="/meme-defense/units/67-kid/">67 Kid</a>, Pop King, Jogu, or CaseOh) rather than high-difficulty boss acts; 4-player parties in 20-player servers share wave clears faster (~7 hours focused for 50K kills).</li>
+          <li><strong>Stack Timed Modes:</strong> Hourly Invasions, Daily Challenges, and Weekly Challenges spawn dense enemy waves that count toward Butcher kills while simultaneously paying Gems and Trait Shards.</li>
+        </ul>
+      </div>
+      {fig("/assets/meme-defense/frames/challenges-portal.webp", "Meme Defense lobby Challenges and Event portal used to farm Happy Home kills, Hourly Invasions, and weekly Gems")}
+    </section>
+
+    {faq_block(faq_items)}
+    <section class="related-guides" data-reg></section>"""
+
+    html = shell(
+        title="Meme Defense Summon Rates, Pity Calc & Best Teams",
+        desc="Meme Defense summon rates & gem budget calculator (50 vs 45 VIP), Choose Mythical 12h CD, 5 best team lineups with Dancing Girl, and Bay Butcher 50K route.",
+        canonical=f"{SITE}{BASE}summon-rates-and-teams/",
+        body_cls="meme-defense-guide",
+        data_format="database",
+        content=content,
+        og_image="/assets/meme-defense/frames/summon-stats-hall.webp",
         include_tools=True,
         include_ads=True,
         extra_ld=[calc_ld],
@@ -1525,8 +1987,10 @@ def build_beginners(data, active_codes, shell):
       </ol>
       <div class="preset-strip" aria-label="Beginner tool shortcuts">
         <span class="preset-strip-label">Beginner Tool Shortcuts:</span>
+        <a class="preset-link" href="/meme-defense/stats-and-stat-cubes/?preset=haruto-start#stat-calc">Starter Stat DPS Calc</a>
+        <a class="preset-link" href="/meme-defense/summon-rates-and-teams/?spreset=50pull-f2p#summon-calc">50-Pull Gem Planner</a>
+        <a class="preset-link" href="/meme-defense/units/67-kid/">67 Kid Evo Build</a>
         <a class="preset-link" href="/meme-defense/units-evolutions/?role=Farm#units-table">Filter Farm Units</a>
-        <a class="preset-link" href="/meme-defense/units-evolutions/?source=Evolution#units-table">Filter Evolutions</a>
         <a class="preset-link" href="/meme-defense/traits-farming/?preset=1h-f2p#time-chamber">1h F2P AFK Calc</a>
         <a class="preset-link" href="/meme-defense/meme-rift-and-raids/">Endgame Boss Roadmap</a>
       </div>
@@ -1534,10 +1998,11 @@ def build_beginners(data, active_codes, shell):
 
     <nav class="toc-bar" aria-label="On this page">
       <a href="#combat-rules">Damage Types &amp; Core Loop</a>
-      <a href="#starter-math">Starter Trio Exact Math</a>
+      <a href="#starter-trio">Starter Trio DPS &amp; Day 1–7 Plan</a>
+      <a href="#starter-math">Early Core Upgrade Math</a>
       <a href="#autoplay">Controls, Unit Manager &amp; Official Macro</a>
       <a href="#early-picks">Early Must-Haves vs Mistakes</a>
-      <a href="#midgame-modes">Meme Rift, Raids &amp; Jupiter 2011</a>
+      <a href="#midgame-modes">Meme Rift, Raids &amp; Tournaments</a>
       <a href="#faq">FAQ</a>
     </nav>
 
@@ -1551,14 +2016,41 @@ def build_beginners(data, active_codes, shell):
       {fig("/assets/meme-defense/frames/summon-stats-hall.webp", "Meme Defense lobby hub connecting the Summon hall and Stats area with quick-access left-side HUD buttons")}
     </section>
 
+    <section id="starter-trio" class="md-section">
+      <h2>Starter Unit DPS Pick &amp; First-Week Roadmap (Days 1–7)</h2>
+      <div class="prose">
+        <p>All three starter units share <strong>10 Range</strong>, but dividing Damage by SPA shows <strong>Round Haruto (~42 DPS)</strong> outperforms Variety (~37 DPS) and Baldy (~37 DPS) despite attacking slowest. Before burning Gems, like and favorite the Roblox game page for free community rewards, and lock <strong>Choose Mythical</strong> on the Standard Banner (12-hour cooldown before changing targets).</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Starter Unit</th><th>Damage</th><th>SPA</th><th>Range</th><th>Approx. DPS</th><th>Opening Verdict</th></tr></thead>
+          <tbody>{"".join(f'<tr><td><strong>{escape(s["unit"])}</strong></td><td>{escape(s["dmg"])}</td><td>{escape(s["spa"])}</td><td>{escape(s["range"])}</td><td><strong>{escape(s["dps"])}</strong></td><td>{escape(s["verdict"])}</td></tr>' for s in data["starter_units_dps"])}</tbody>
+        </table>
+      </div>
+      <div class="card-grid" style="margin-top:14px;">
+        <div class="info-card">
+          <h3>Days 1–2: Story Acts &amp; Sandbox</h3>
+          <p>Clear early Story maps to hit Account Level 15, test unit ranges and upgrade curves inside <strong>Sandbox</strong> mode risk-free, and never spread upgrades thin across four unevolved fillers—max one carry at a time.</p>
+        </div>
+        <div class="info-card">
+          <h3>Days 3–4: First Evolution Spike</h3>
+          <p>Commit to evolving <a href="/meme-defense/units/67-kid/">67 Kid (White Earth 5%)</a> or Legendary Witch into <strong>Sorceress (Hex)</strong>, push Battle Pass Level 25 for free <strong>Dancing Girl</strong>, and keep A or S <a href="/meme-defense/stats-and-stat-cubes/">Stat Grades</a> before burning Stat Cubes.</p>
+        </div>
+        <div class="info-card">
+          <h3>Days 5–7: 4-Player Parties &amp; Raids</h3>
+          <p>Join full 20-player servers and form 4-player parties for Hourly Challenges, Jupiter 2011 (13,000 reported quest Gems), and Cursed Beach Raid Act 3. Copy proven 4-job setups from our <a href="/meme-defense/summon-rates-and-teams/#best-teams">5 Best Teams Guide</a>.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="starter-math" class="md-section">
-      <h2>Starter Core Upgrade Math (Community-Reported Values)</h2>
+      <h2>Early Core Upgrade Math (Community-Reported Values)</h2>
       <div class="table-wrap">
         <table class="data-table">
           <thead><tr><th>Starter Core Unit</th><th>Key Cost Benchmark</th><th>Core Scaling Mechanic</th><th>Where It Carries You</th></tr></thead>
           <tbody>
             <tr><td><strong>Mr. B.E.S.T.</strong></td><td>¥550 place · ¥4,500 final upgrade (+750/wave, 6-wave payback)</td><td>Deploy 2 copies to Upgrade 2 first (3,500/wave each = 7,000/wave combined maxed); click <code>!</code> quest every 3 waves; +1,000 Yen within 10 studs of Dancing Girl.</td><td>Funds every Story Act, Jupiter 2011 (¥51,700 CaseOh), and Cursed Beach Raid (¥41,400 Raga).</td></tr>
-            <tr><td><strong>67 Kid (Evo)</strong></td><td>¥13,534 combined upgrades 6 &amp; 7</td><td>Nearby animated allies add +6.7% DMG and -0.67% SPA each; 6th/7th hits add 67% True DMG; 67 Shatter deals 250% damage to all enemies in range.</td><td>Fastest Mythic carry to clear Story, Hourly Challenges, and Jupiter 2011 solo/macro.</td></tr>
+            <tr><td><strong><a href="/meme-defense/units/67-kid/">67 Kid (Evo)</a></strong></td><td>Up3 ¥8,100 (~717 DPS) · Up6–7 ¥13,534 (~¥30,834 max)</td><td>Pause at Upgrade 3 and skip lingering on Upgrade 6 (temporary DPS dip ~774&rarr;706); nearby allies add +6.7% DMG / -0.67% SPA; 67 Shatter deals 250% range burst.</td><td>Fastest Mythic carry to clear Story, Hourly Challenges, Happy Home 50K kills, and Jupiter 2011.</td></tr>
             <tr><td><strong>Sorceress (Hex)</strong></td><td>¥12,800 total place + max</td><td>25% chance on nearby kill to summon up to 5 skeletons (+30% DMG &amp; -12.5% SPA at 5); every 5th hit slows 4s + +10% Physical vuln.</td><td>Early wave clear plus endgame support paired with <a href="/meme-defense/units/raga-adapted/">Raga</a> or <a href="/meme-defense/units/gowjo-limitless/">Gowjo</a>.</td></tr>
           </tbody>
         </table>
@@ -1589,8 +2081,8 @@ def build_beginners(data, active_codes, shell):
           <p>Base Witch looks modest until evolved into <strong>Sorceress (Hex)</strong>, which summons 5 skeletons and slows full waves for 4 seconds. Review the <a href="/meme-defense/units-evolutions/?source=Evolution#units-table">Units &amp; Evolutions</a> table before clearing inventory space.</p>
         </div>
         <div class="info-card">
-          <h3>Stop Over-Spending Trait Shards Early</h3>
-          <p>Trait Shards are precious once Index milestones run out. Save your shards for evolved carries and use <a href="/meme-defense/traits-farming/?trait=guardian#traits-table">Slot 2 swapping</a> so you never wipe a Guardian or Midas roll.</p>
+          <h3>Stop Over-Spending Trait Shards &amp; Stat Cubes Early</h3>
+          <p>Save Trait Shards and Stat Cubes for evolved carries. Lock <strong>Force III</strong> (+20% DMG) or <strong>Adaptation</strong> in Slot 1 on carries (skip Guardian&apos;s +1 base HP), lock <strong>Wealth</strong> or <strong>Midas</strong> on farms, and use <a href="/meme-defense/traits-farming/#trait-pity">Filter + Slot 2 swapping</a> so you never wipe a good roll.</p>
         </div>
         <div class="info-card">
           <h3>Reach Account Level 15 Immediately</h3>
@@ -1645,14 +2137,15 @@ def build_trust_and_404(data, email, active_codes, shell):
     <section class="md-section">
       <h2>How Guides &amp; Data Are Compiled</h2>
       <div class="prose">
-        <p>Game metadata (Place ID {data["place_id"]}, Universe ID {data["universe_id"]}, live availability, and update timestamps) is checked against the public Roblox Games API. Active codes ({len(active_codes)} listed as of {escape(data["updated_display"])}), unit costs and passives, evolution steps, Raid/Meme Rift boss routes, and Trait Shard farming routes are cross-checked across multiple public trackers and in-game footage captures from Release 1.0 (Dec 23–30, 2026). Community rankings and drop rates are clearly labeled and refreshed as patches roll out.</p>
+        <p>Game metadata (Place ID {data["place_id"]}, Universe ID {data["universe_id"]}, live availability, and update timestamps) is checked against the public Roblox Games API. Active codes ({len(active_codes)} listed as of {escape(data["updated_display"])}), 23 verified unit profiles, 49-trait odds &amp; pity thresholds, 16 Stat Grades, Summon pity math, Raid/Tournament boss routes, and Time Chamber AFK rates are cross-checked across multiple public trackers and in-game footage captures from Release 1.0 (Dec 23, 2026 – Jan 2, 2027). Community rankings and drop rates are clearly labeled and refreshed as patches roll out.</p>
       </div>
     </section>
     <section class="md-section">
       <h2>Section Coverage &amp; Corrections</h2>
       <div class="prose">
-        <p>This section covers <a href="/meme-defense/codes/">Codes</a>, <a href="/meme-defense/tier-list/">Unit Tier Lists</a>, <a href="/meme-defense/units-evolutions/">Units &amp; Evolutions</a>, dedicated builds for <a href="/meme-defense/units/raga-adapted/">Raga (Adapted)</a>, <a href="/meme-defense/units/gowjo-limitless/">Gowjo (Limitless)</a>, and <a href="/meme-defense/units/caseoh-supermassive/">CaseOh (Supermassive)</a>, our <a href="/meme-defense/meme-rift-and-raids/">Meme Rift &amp; Raids Boss Guide</a>, <a href="/meme-defense/traits-farming/">Traits &amp; Time Chamber Calculator</a>, and our <a href="/meme-defense/beginners-guide/">Beginner&apos;s Guide</a>. Report expired codes, new milestones, or stat changes on our <a href="/meme-defense/contact/">Contact page</a>.</p>
+        <p>This 16-page section covers <a href="/meme-defense/codes/">Codes</a>, <a href="/meme-defense/tier-list/">Unit Tier Lists</a>, <a href="/meme-defense/units-evolutions/">Units &amp; Evolutions</a>, 5 dedicated single-entity builds (<a href="/meme-defense/units/raga-adapted/">Raga</a>, <a href="/meme-defense/units/gowjo-limitless/">Gowjo</a>, <a href="/meme-defense/units/toju-awakened/">Toju</a>, <a href="/meme-defense/units/67-kid/">67 Kid</a>, and <a href="/meme-defense/units/caseoh-supermassive/">CaseOh</a>), our <a href="/meme-defense/meme-rift-and-raids/">Meme Rift, Raids &amp; Tournaments Guide</a>, <a href="/meme-defense/traits-farming/">Traits &amp; Time Chamber Calculator</a>, <a href="/meme-defense/stats-and-stat-cubes/">Stat Grades (67–F) &amp; DPS Calculator</a>, <a href="/meme-defense/summon-rates-and-teams/">Summon Rates &amp; Best Teams</a>, and our <a href="/meme-defense/beginners-guide/">Beginner&apos;s Guide</a>. Report expired codes, new milestones, or stat changes on our <a href="/meme-defense/contact/">Contact page</a>.</p>
       </div>
+      {fig("/assets/meme-defense/frames/wiki-npc-lobby.webp", "Meme Defense lobby Wiki NPC and milestone station used to verify unit indexes and patch updates")}
     </section>"""
 
     contact_content = f"""    <header class="guide-head">
@@ -1677,6 +2170,7 @@ def build_trust_and_404(data, email, active_codes, shell):
         </ul>
         <p>For Roblox account bans, missing Robux passes, or in-game bugs, please reach out directly to Wunderkind Studio via their official Roblox group or the Roblox experience page.</p>
       </div>
+      {fig("/assets/meme-defense/frames/codes-redeem-box.webp", "Meme Defense in-game Codes input box referenced when verifying player code reports")}
     </section>"""
 
     e404_content = f"""    <header class="guide-head">
@@ -1688,9 +2182,9 @@ def build_trust_and_404(data, email, active_codes, shell):
       <h2>Popular Meme Defense Pages</h2>
       <div class="card-grid">
         <div class="info-card"><h3><a href="/meme-defense/">Meme Defense Hub</a></h3><p>Overview, live codes strip, S+ meta anchors, and build spotlights.</p></div>
-        <div class="info-card"><h3><a href="/meme-defense/codes/">Active Codes</a></h3><p>Copy current milestone codes and check expired rewards.</p></div>
-        <div class="info-card"><h3><a href="/meme-defense/units/raga-adapted/">Raga (Adapted) Build</a></h3><p>1% JJK Raid Stage 3 route, ¥41,400 max cost, and +120% scaling.</p></div>
-        <div class="info-card"><h3><a href="/meme-defense/meme-rift-and-raids/">Meme Rift &amp; Raids</a></h3><p>Floor 10 Flowery, Jupiter 2011 13K Gems, and weekly 50 Shards.</p></div>
+        <div class="info-card"><h3><a href="/meme-defense/stats-and-stat-cubes/">Stat Grades &amp; DPS Calc</a></h3><p>16 Stat Grades from 67 (0.15%) to F, Stat Cubes, and live DPS math.</p></div>
+        <div class="info-card"><h3><a href="/meme-defense/traits-farming/">49 Traits &amp; AFK Calc</a></h3><p>All 8 Mythical traits, Trait Pity (3,000/1,500), and Time Chamber tool.</p></div>
+        <div class="info-card"><h3><a href="/meme-defense/summon-rates-and-teams/">Summon &amp; Best Teams</a></h3><p>Gem pity calculator, 5 best squads, and Bay Butcher 50K kill route.</p></div>
       </div>
     </section>"""
 
@@ -1783,18 +2277,20 @@ def verify_code_clocks(data, shell):
     if "FIXTURE-ONE" in exp_html or "FIXTURE-TWO" not in exp_html:
         raise RuntimeError("Single expires_at rendering leak")
 
-    # 4. Zero-active state leaks zero active codes or active reward totals ANYWHERE in home, codes, traits, or beginners HTML
+    # 4. Zero-active state leaks zero active codes or active reward totals ANYWHERE in home, codes, traits, summon, or beginners HTML
     for name, html_out in [
         ("home", build_home(data, [], shell)[0]),
         ("codes", build_codes(data, [], False, shell)[0]),
         ("traits", build_traits_farming(data, [], shell)[0]),
+        ("summon", build_summon_teams(data, [], shell)[0]),
         ("beginners", build_beginners(data, [], shell)[0]),
     ]:
         for c in real_codes:
             if c["code"] in html_out:
                 raise RuntimeError(f"Zero-active full-page leak of {c['code']} in {name}")
-        if name == "traits" and "1,750 Gems + 25 Trait Shards" in html_out:
-            raise RuntimeError("Zero-active reward total leaked in traits farming table")
+        for stale_tok in ("3 working", "3 active", "1,750 Gems", "25 Trait Shards"):
+            if stale_tok in html_out:
+                raise RuntimeError(f"Zero-active stale reward token '{stale_tok}' leaked in {name}")
 
     # 5. Production single-expired check: expiring any active code removes it from home/codes/beginners
     ref_dt = parse_iso_dt(data["updated"])
@@ -1822,9 +2318,10 @@ def patch_privacy(data):
     block = (
         '<h2 id="meme-defense">Meme Defense Guides (/meme-defense/)</h2>'
         '<p>Meme Defense guide pages on Megabonk.org inherit the site NitroPay advertising integration (Site 2373) on content pages only; '
-        'section About, Contact, and 404 pages carry no advertising. Interactive copy buttons, URL-parameter unit table filters, and the preset '
-        'Time Chamber calculator run locally in your browser without external requests or persistent storage. External links to Roblox, the '
-        'Wunderkind Studio group, and the Meme Defense Discord connect you to those third-party services when opened.</p>'
+        'section About, Contact, and 404 pages carry no advertising. Interactive copy buttons, URL-parameter unit and trait filters, the preset '
+        'Time Chamber calculator, the Stat Grade DPS calculator, and the Summon pity budget calculator run locally in your browser without '
+        'external requests or persistent storage. External links to Roblox, the Wunderkind Studio group, and the Meme Defense Discord connect '
+        'you to those third-party services when opened.</p>'
     )
     pattern = r'<h2 id="meme-defense">.*?</h2><p>.*?</p>'
     if re.search(pattern, s, flags=re.S):
@@ -1846,12 +2343,14 @@ def sync_tools_integration(tools_hash):
         "id": "md-tools",
         "kind": "functional",
         "enabled": True,
-        "authorization": "2026-12-30 Meme Defense /buquan local code copy buttons, tier chip highlight, ?param= 20-unit filter presets, and preset Time Chamber AFK calculator; no network or storage.",
+        "authorization": "2027-01-02 Meme Defense /buquan local code copy buttons, tier chip highlight, ?param= 23-unit & 14-trait filter presets, Time Chamber AFK calculator, Stat Grade DPS calculator, and Summon pity calculator; no network or storage.",
         "include": [
             "meme-defense/codes/index.html",
             "meme-defense/tier-list/index.html",
             "meme-defense/units-evolutions/index.html",
             "meme-defense/traits-farming/index.html",
+            "meme-defense/stats-and-stat-cubes/index.html",
+            "meme-defense/summon-rates-and-teams/index.html",
         ],
         "exclude": [],
         "checks": [
@@ -1894,8 +2393,8 @@ def sync_game_seo_json(outputs):
         seo["pages"][rel] = {
             "questions": qs,
             "faq_review": (
-                "Visible FAQ and FAQPage JSON-LD share one source in build_meme_defense.py (2026-12-30)."
-                if qs else "No FAQPage schema applied on this page (2026-12-30)."
+                "Visible FAQ and FAQPage JSON-LD share one source in build_meme_defense.py (2027-01-02)."
+                if qs else "No FAQPage schema applied on this page (2027-01-02)."
             ),
             "language_review": "English-only initial launch; no localized sibling pages mapped yet.",
             "reviewed_candidates": cands,
@@ -1934,6 +2433,8 @@ def register_seo_and_pages_list(data, outputs):
         f"{SITE}{BASE}units-evolutions/",
         f"{SITE}{BASE}meme-rift-and-raids/",
         f"{SITE}{BASE}traits-farming/",
+        f"{SITE}{BASE}stats-and-stat-cubes/",
+        f"{SITE}{BASE}summon-rates-and-teams/",
         f"{SITE}{BASE}beginners-guide/",
         f"{SITE}{BASE}about/",
         f"{SITE}{BASE}contact/",
@@ -1971,6 +2472,8 @@ def build(as_of=None, anchor_updated=False):
     units_html, units_qs = build_units_db(data, shell)
     endgame_html, endgame_qs = build_endgame_modes(data, shell)
     traits_html, traits_qs = build_traits_farming(data, active_codes, shell)
+    stats_html, stats_qs = build_stats_and_cubes(data, shell)
+    summon_html, summon_qs = build_summon_teams(data, active_codes, shell)
     beg_html, beg_qs = build_beginners(data, active_codes, shell)
     about_html, contact_html, e404_html = build_trust_and_404(data, email, active_codes, shell)
 
@@ -1981,6 +2484,8 @@ def build(as_of=None, anchor_updated=False):
         ("meme-defense/units-evolutions/index.html", units_html, units_qs),
         ("meme-defense/meme-rift-and-raids/index.html", endgame_html, endgame_qs),
         ("meme-defense/traits-farming/index.html", traits_html, traits_qs),
+        ("meme-defense/stats-and-stat-cubes/index.html", stats_html, stats_qs),
+        ("meme-defense/summon-rates-and-teams/index.html", summon_html, summon_qs),
         ("meme-defense/beginners-guide/index.html", beg_html, beg_qs),
         ("meme-defense/about/index.html", about_html, []),
         ("meme-defense/contact/index.html", contact_html, []),
