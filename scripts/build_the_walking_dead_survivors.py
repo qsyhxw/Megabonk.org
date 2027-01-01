@@ -1583,7 +1583,7 @@ def build_negan(data: dict, pages_manifest: dict):
 
 <section id="clan-store">
   <h2>How to Farm Negan in the Clan Store (9,000 Prosperity)</h2>
-  <p>Once your clan crosses <strong>9,000 Clan Prosperity</strong>, Negan fragments unlock permanently in both the Daily Store (Clan Points) and Weekly Store (Rubies). Data: community Clan Store archive (twds.wiki, single-source table).</p>
+  <p>Once your clan crosses <strong>9,000 Clan Prosperity</strong>, Negan fragments unlock permanently in both the Daily Store (Clan Points) and Weekly Store (Rubies). Data: community Clan Store table (twds.wiki snapshot).</p>
   <div class="table-wrap"><table class="data-table">
     <thead><tr><th>Store Tab</th><th>Item</th><th>Purchase Limit</th><th>Unit Cost</th><th>Requirement</th><th>Upgrade Milestone</th></tr></thead>
     <tbody>{clan_rows}</tbody>
@@ -1733,7 +1733,7 @@ def build_whisperers_event(data: dict, pages_manifest: dict):
 
 <section id="event-table">
   <h2>Whisperers PvE Event: All 7 Difficulties, Boss Power &amp; Skill Medals</h2>
-  <p>Completing all 20 levels unlocks the next difficulty tier for the following event cycle. Each level awards both Combat and Development EXP plus Skill Medals (table totals show Combat side; Development EXP and Medal totals mirror the Combat columns). Data: community Whisperers Event archive (twds.wiki, cross-checked against Fandom event mechanics).</p>
+  <p>Completing all 20 levels unlocks the next difficulty tier for the following event cycle. Each level awards both Combat and Development EXP plus Skill Medals: Development EXP mirrors Combat EXP across all 7 tiers, and Development Legendary Medals match Combat from Normal through Hell II (on Simple, Development awards 210 Legendary Medals across Lv.1–20 while Combat Legendary Medals start at Lv.15 for 105 total). Data: community Whisperers Event table (twds.wiki snapshot).</p>
   <div class="table-wrap"><table class="data-table">
     <thead><tr><th>Difficulty</th><th>Lv.1 Power</th><th>Lv.5 Boss</th><th>Lv.10 Boss</th><th>Lv.15 Boss</th><th>Lv.20 Boss</th><th>Total Points</th><th>Total Combat EXP</th><th>Total Legendary Medals</th></tr></thead>
     <tbody>{ev_rows}</tbody>
@@ -1745,7 +1745,7 @@ def build_whisperers_event(data: dict, pages_manifest: dict):
   <h2>How to Beat Nightmare, Hell I &amp; Hell II Boss Waves</h2>
   <ol class="step-list">
     <li><strong>Select your highest unlocked difficulty:</strong> Higher tiers drastically multiply Legendary Skill Medals (from 105 on Simple to 1,810 on Nightmare and 2,610 on Hell II), which directly fuels the 41,520 Medals needed to push heroes to Lv.140.</li>
-    <li><strong>Conserve Rally Tokens for Boss waves:</strong> Solo standard waves (Lv.1–4, 6–9, 11–14, 16–18) and save Clan Rally help tokens strictly for the hard spikes at <strong>Levels 5, 10, 15, 19, and 20</strong>.</li>
+    <li><strong>Conserve Rally Tokens for Boss waves:</strong> Solo standard waves (Lv.1–4, 6–9, 11–14, 16–19) and save Clan Rally help tokens strictly for the hard Boss spikes at <strong>Levels 5, 10, 15, and 20</strong> (on Nightmare and Hell I–II, rally Lv.19 as well if your solo march falls short of its ~4.7M–4.9M power threshold).</li>
     <li><strong>Swap to pure DPS marches for Boss Rallies:</strong> Whisperers Boss scoring favors maximum damage output over tankiness. Load offensive Sharpshooter marches like <a href="{BASE}formation-builder/?preset=tyrants-sharpshooter">The Tyrants</a> or high-attack carries like <a href="{BASE}ezekiel/">Ezekiel</a>, and activate clan attack buffs before launching Lv.15/20 rallies.</li>
     <li><strong>Rotate daily Clan helps:</strong> Helping clanmates clear their Whisperers Boss rallies earns up to 20 extra tokens per day so the whole alliance can finish Lv.20 and unlock the next tier together.</li>
   </ol>
@@ -2394,8 +2394,6 @@ def sync_game_seo(faqs_by_rel, html_by_rel=None, apply_edit=True):
     obj = json.loads(p.read_text(encoding="utf-8"))
     pages_map = obj.get("pages")
     if isinstance(pages_map, dict):
-        for k in [k for k in list(pages_map.keys()) if k.startswith(f"{GAME}/") or k.startswith(f"/{GAME}/")]:
-            del pages_map[k]
         all_rel = [
             f"{GAME}/index.html",
             f"{GAME}/codes/index.html",
@@ -2413,11 +2411,12 @@ def sync_game_seo(faqs_by_rel, html_by_rel=None, apply_edit=True):
             f"{GAME}/contact/index.html",
             f"{GAME}/404.html",
         ]
+        new_block = {}
         for rel in all_rel:
             html = html_by_rel[rel] if (html_by_rel and rel in html_by_rel) else (ROOT / rel).read_text(encoding="utf-8")
             qs = [q for q, _ in faqs_by_rel.get(rel, [])]
             cands = list(candidates(html))
-            pages_map[rel] = {
+            new_block[rel] = {
                 "questions": qs,
                 "reviewed_candidates": cands,
                 "faq_review": (
@@ -2426,6 +2425,18 @@ def sync_game_seo(faqs_by_rel, html_by_rel=None, apply_edit=True):
                 ),
                 "language_review": "No equivalent translated page.",
             }
+        rebuilt = {}
+        inserted = False
+        for k, v in pages_map.items():
+            if k.startswith(f"{GAME}/") or k.startswith(f"/{GAME}/"):
+                if not inserted:
+                    rebuilt.update(new_block)
+                    inserted = True
+                continue
+            rebuilt[k] = v
+        if not inserted:
+            rebuilt.update(new_block)
+        obj["pages"] = rebuilt
     write_preserving_eol(p, json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
     if apply_edit:
         for rel in [k for k in obj.get("pages", {}) if k.startswith(f"{GAME}/")]:

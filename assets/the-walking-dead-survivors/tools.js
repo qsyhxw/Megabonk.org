@@ -423,11 +423,16 @@
     }
 
     function currentPresetMatch() {
-      var keys = [s1El.value, s2El.value, s3El.value].slice().sort().join(",");
       for (var i = 0; i < (payload.presets || []).length; i++) {
         var p = payload.presets[i];
-        var pk = [p.s1, p.s2, p.s3].slice().sort().join(",");
-        if (pk === keys && p.troop === troopEl.value && String(p.tier) === String(tierEl.value) && p.veh === vehEl.value) {
+        if (
+          p.s1 === s1El.value &&
+          p.s2 === s2El.value &&
+          p.s3 === s3El.value &&
+          p.troop === troopEl.value &&
+          String(p.tier) === String(tierEl.value) &&
+          p.veh === vehEl.value
+        ) {
           return p;
         }
       }
@@ -646,7 +651,7 @@
           if (ps3 && survBySlug[ps3]) s3El.value = ps3;
         }
         if (ptroop && countersMap[ptroop]) troopEl.value = ptroop;
-        if (ptier && Number(ptier) >= 1 && Number(ptier) <= 10) tierEl.value = String(Number(ptier));
+        if (ptier && /^(?:10|[1-9])$/.test(ptier.trim())) tierEl.value = ptier.trim();
         if (pveh && vehBySlug[pveh]) vehEl.value = pveh;
         render(false);
       }
