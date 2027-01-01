@@ -5,14 +5,14 @@ from html import escape as e
 from urllib.parse import quote
 import json, re
 from ball_x_pit_data import SOURCES, BALLS, ITEMS, CHARACTERS
-from ball_x_pit_content import pages, table, paras, items, action_strip, evo_url, passive_url, new_evo_url, char_url
+from ball_x_pit_content import pages, table, paras, items, action_strip, evo_url, passive_url, new_evo_url, char_url, combo_url, layout_url
 from guide_images import decorate
 
 ROOT = Path(__file__).resolve().parents[1]
 P = '/ball-x-pit/'
 BASE = 'https://megabonk.org'
-DATE = '2026-12-30'
-HOME_DATE = '30 December 2026'
+DATE = '2027-01-02'
+HOME_DATE = '2 January 2027'
 ADS = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
 NAV = [('Start here', 'beginners-guide/'), ('Evolutions', 'evolutions/'), ('Builds', 'builds/'), ('Progress', 'trophy-guide/')]
 
@@ -28,6 +28,7 @@ def shell(path, title, desc, body, ordinary=False, tool=False, error=False, og_i
     hub = path == P
     FORMATS = {
         '': 'hub',
+        'best-character-combinations/': 'build',
         'cohabitants-build/': 'build',
         'sisyphus-empty-nester-build/': 'build',
         'bosses/': 'location',
@@ -125,27 +126,38 @@ def build_filter_cards():
          ['Dual-Hero Guide', '4x AoE', 'Fast 9 / NG+'],
          'Zero baby balls, 4x AoE & status scaling, and rapid special-ball bursts. Open with Magma, scale into Nuclear Bomb + Sun, or pivot into Mudslide/Tsunami in Risen Ballbylon.',
          [(f'{P}sisyphus-empty-nester-build/', 'Full Sisyphus + Empty Nester guide →'), (evo_url('Nuclear Bomb', carried=['Burn', 'Earthquake']), 'Plan Nuclear Bomb →')]),
+        ('The Sentinel + The Shade (Risen Backstab Crit)', f'{P}best-character-combinations/?hero=sentinel',
+         'aoe,dlc', 'sentinel,the-sentinel,shade,the-shade',
+         ['Risen DLC', '360° Aim', 'Backstab Crit'],
+         'Sentinel aims 360 degrees to strike behind shields while Shade supplies rear critical hits. Evolve Misfortune (Force + Dark), Assassin, and Sniper for sky bosses.',
+         [(evo_url('Misfortune', set_name='Risen Ballbylon'), 'Plan Misfortune →'), (f'{P}best-character-combinations/', 'All 10 duos →')]),
+        ('The Ballbearer + Spendthrift / Embedded (Double-Slot Volley)', combo_url(hero='ballbearer', anchor='ballbearer-partners'),
+         'farming,aoe', 'ballbearer,the-ballbearer,ball-bearer,spendthrift,the-spendthrift,embedded,sisyphus',
+         ['Double Ball Slots', 'No Passives', 'Naturalist'],
+         'Ballbearer doubles ball slots with zero passives. Pair with Spendthrift to fire every evolution in one volley, Embedded for universal pierce, or Sisyphus for 4x AoE; bring Vampire Lord or Nosferatu for healing.',
+         [(combo_url(hero='ballbearer', anchor='ballbearer-partners'), 'Best Ballbearer partners →'), (evo_url('Nosferatu'), 'Plan Nosferatu →')]),
         ('The Embedded + The Shade (Piercing Crit)', f'{P}builds/#pairs',
          'aoe,early', 'embedded,the-embedded,shade,the-shade',
          ['Piercing', 'High Crit', 'Base Game'],
          'Embedded pierces every enemy with Poison starter while Shade boosts crit rate. Evolve Noxious (Poison + Dark) + Radiation Beam and equip Silver Bullet + Ghostly Corset.',
          [(evo_url('Noxious', carried=['Poison']), 'Plan Noxious →'), (char_url(character='the-embedded'), 'Embedded unlock →')]),
+        ('The Physicist + The Repentant (Easy Bounce Clear)', f'{P}best-character-combinations/?hero=physicist',
+         'early,aoe', 'physicist,the-physicist,repentant,the-repentant',
+         ['Beginner Friendly', 'Bounce Scaling', 'Low RNG'],
+         'Combines high bounce speed with Repentant’s compounding wall-bounce damage bonus for steady clears across every base stage without chasing long evolution chains.',
+         [(f'{P}best-character-combinations/', 'Compare all duos →'), (evo_url('Magma'), 'Plan Magma →')]),
         ('The Hoary Hoarder + Flagellant (8-Passive Army)', f'{P}builds/#pairs',
          'farming,sustain', 'hoary-hoarder,the-hoary-hoarder,flagellant',
          ['8 Passives', 'Encyclopedia', 'Naturalist'],
-         'Only 2 ball slots, so lock in Maggot or Inferno/Storm and turn all 8 passive slots into stacked evolutions (Cornucopia, Soul Reaver, Ardent Tire, Inglorious Hammer).',
+         'Only 2 ball slots, so lock in Maggot or Inferno/Storm and turn all 8 passive slots into stacked evolutions (Cornucopia, Soul Reaver, Ardent Tire, Inglorious Hammer). Never pair with Ballbearer.',
          [(passive_url('Cornucopia'), 'Plan Cornucopia →'), (char_url(character='the-hoary-hoarder'), 'Hoary Hoarder unlock →')]),
-        ('The Ballbearer + Sisyphus (Deep Ball Chains)', f'{P}builds/#pairs',
-         'farming,aoe', 'ballbearer,the-ballbearer,ball-bearer,sisyphus',
-         ['Extra Ball Slots', 'No Passives', 'Naturalist'],
-         'Ballbearer disables passives for oversized ball capacity—ideal for completing 3-evolution Nosferatu, Satan, or 4-input Elemental while Sisyphus boosts AoE payoffs.',
-         [(evo_url('Nosferatu'), 'Plan Nosferatu →'), (evo_url('Satan'), 'Plan Satan →')]),
         ('Early Clear Starter (Warrior · Bomb / Magma)', f'{P}beginners-guide/',
          'early', 'warrior,the-warrior,itchy-finger',
          ['Beginner Friendly', 'Short Recipe'],
          'Finish Bomb (Burn + Iron) or Magma (Burn + Earthquake) before Skeleton King, then extend Bomb + Poison into Nuclear Bomb once you have spare rerolls.',
          [(evo_url('Bomb'), 'Plan Bomb →'), (evo_url('Magma'), 'Plan Magma →')]),
     ]
+    total = len(CARDS)
     card_html = []
     for title, href, roles, heroes, pills, desc, links in CARDS:
         pill_html = ''.join(f'<span class="pill">{e(x)}</span>' for x in pills)
@@ -158,22 +170,168 @@ def build_filter_cards():
         )
     return (
         '<div class="filter-bar" data-build-filter>'
-        '<div class="filter-field"><label for="build-search">Filter by hero, ball, or goal</label><input id="build-search" type="search" placeholder="e.g. Hoary Hoarder, Embedded, Maggot"></div>'
-        '<div class="filter-field"><label for="build-role">Build role</label><select id="build-role"><option value="all">All builds (6)</option><option value="early">Early clear &amp; starter</option><option value="aoe">AoE &amp; boss clear</option><option value="sustain">Sustain &amp; swarm</option><option value="farming">Recipe / encyclopedia hunting</option><option value="dlc">Risen Ballbylon &amp; Fast 9</option></select></div>'
+        '<div class="filter-field"><label for="build-search">Filter by hero, ball, or goal</label><input id="build-search" type="search" placeholder="e.g. Ballbearer, Sentinel, Maggot"></div>'
+        f'<div class="filter-field"><label for="build-role">Build role</label><select id="build-role"><option value="all">All builds ({total})</option><option value="early">Early clear &amp; starter</option><option value="aoe">AoE &amp; boss clear</option><option value="sustain">Sustain &amp; swarm</option><option value="farming">Recipe / encyclopedia hunting</option><option value="dlc">Risen Ballbylon &amp; Fast 9</option></select></div>'
         '<button type="button" id="build-share">Copy filter link</button>'
         '<button type="button" id="build-reset">Reset</button>'
         '</div>'
-        '<div class="filter-meta"><strong id="build-count" role="status" aria-live="polite">Showing 6 of 6 featured builds.</strong><span id="build-share-status" class="share-status" role="status" aria-live="polite"></span></div>'
+        f'<div class="filter-meta"><strong id="build-count" role="status" aria-live="polite">Showing {total} of {total} featured builds.</strong><span id="build-share-status" class="share-status" role="status" aria-live="polite"></span></div>'
         '<div class="build-cards">' + ''.join(card_html) + '</div>'
-        '<p id="build-empty" class="meta" hidden>No featured builds match that filter. Click Reset to view all 6 setups.</p>'
+        f'<p id="build-empty" class="meta" hidden>No featured builds match that filter. Click Reset to view all {total} setups.</p>'
+    )
+
+def duo_finder_cards():
+    DUOS = [
+        ('Makeshift Sisyphus + The Empty Nester', f'{P}sisyphus-empty-nester-build/',
+         'fast9,aoe,dlc', 'sisyphus,makeshift-sisyphus,the-makeshift-sisyphus,empty-nester,the-empty-nester',
+         ['S-Tier', 'Fast 9 & NG+', '4x AoE'],
+         'Zero baby-ball clutter plus 4x AoE and status multipliers. Open with Magma, scale into Nuclear Bomb + Sun, and pivot into Mudslide or Tsunami in Risen Ballbylon.',
+         [(f'{P}sisyphus-empty-nester-build/', 'Full duo guide →'), (evo_url('Nuclear Bomb', carried=['Burn', 'Earthquake']), 'Plan Nuclear Bomb →')]),
+        ('The Cohabitants + The Flagellant', f'{P}cohabitants-build/',
+         'swarm,sustain,fast9', 'cohabitants,the-cohabitants,flagellant,the-flagellant',
+         ['S-Tier', 'Swarm', 'Sustain'],
+         'Mirrored twin volleys double hit volume while Flagellant extends bounce loops. Build Maggot + Soul Sucker + Hemorrhage and reserve two passive slots for Cornucopia.',
+         [(f'{P}cohabitants-build/', 'Full Cohabitants guide →'), (evo_url('Maggot', carried=['Brood Mother']), 'Plan Maggot →')]),
+        ('The Sentinel + The Shade', '#combo-table',
+         'crit,dlc', 'sentinel,the-sentinel,shade,the-shade',
+         ['A-Tier', 'Risen DLC', 'Backstab Crit'],
+         'Sentinel’s 360-degree aim lets you fire from behind frontal shields while Shade amplifies rear critical hits. Prioritize Misfortune (Force + Dark), Assassin, and Sniper.',
+         [(evo_url('Misfortune', set_name='Risen Ballbylon'), 'Plan Misfortune →'), (char_url(character='the-sentinel'), 'Sentinel unlock →')]),
+        ('The Ballbearer + The Spendthrift', '#ballbearer-partners',
+         'ballbearer,aoe', 'ballbearer,the-ballbearer,ball-bearer,spendthrift,the-spendthrift',
+         ['A-Tier', 'Ballbearer #1', 'Full Volley'],
+         'Spendthrift launches Ballbearer’s entire doubled ball arsenal in one simultaneous volley. Add Vampire Lord or Nosferatu early since Ballbearer has zero passive slots.',
+         [(evo_url('Nosferatu'), 'Plan Nosferatu →'), (evo_url('Satan'), 'Plan Satan →')]),
+        ('The Ballbearer + The Embedded', '#ballbearer-partners',
+         'ballbearer,crit', 'ballbearer,the-ballbearer,ball-bearer,embedded,the-embedded',
+         ['A-Tier', 'Ballbearer #2', 'Full Pierce'],
+         'Embedded’s universal enemy piercing compensates for losing Ghostly Corset on Ballbearer, keeping crowded lanes open while Noxious and Soul Sucker sustain your run.',
+         [(evo_url('Noxious', carried=['Poison']), 'Plan Noxious →'), (evo_url('Soul Sucker'), 'Plan Soul Sucker →')]),
+        ('The Embedded + The Shade', '#combo-table',
+         'crit,easy', 'embedded,the-embedded,shade,the-shade',
+         ['A-Tier', 'Piercing Crit', 'Base Game'],
+         'Embedded prevents Shade’s rear shots from snagging on front-line enemies. Evolve Noxious + Radiation Beam and stack Silver Bullet + Ghostly Corset.',
+         [(evo_url('Noxious', carried=['Poison']), 'Plan Noxious →'), (evo_url('Radiation Beam'), 'Plan Radiation Beam →')]),
+        ('The Physicist + The Repentant', '#combo-table',
+         'easy', 'physicist,the-physicist,repentant,the-repentant',
+         ['A-Tier', 'Easy Clear', 'Low RNG'],
+         'High-velocity rebounds continuously stack Repentant’s wall-bounce damage bonus, giving smooth clears across all 8 base stages even with short two-ball evolutions.',
+         [(evo_url('Magma'), 'Plan Magma →'), (evo_url('Bomb'), 'Plan Bomb →')]),
+        ('The Itchy Finger + The Shieldbearer', '#combo-table',
+         'swarm,easy', 'itchy-finger,the-itchy-finger,shieldbearer,the-shieldbearer',
+         ['A-Tier', 'Rapid Bounce', 'High Fire Rate'],
+         'Itchy Finger floods the pit with fast volleys that Shieldbearer rebounds and amplifies, turning narrow corridors into rapid Bleed and Hemorrhage grinders.',
+         [(evo_url('Hemorrhage'), 'Plan Hemorrhage →'), (evo_url('Storm'), 'Plan Storm →')]),
+        ('Makeshift Sisyphus + The Juggler', '#combo-table',
+         'aoe,easy', 'sisyphus,makeshift-sisyphus,juggler,the-juggler',
+         ['A-Tier', '4x AoE Alt', 'Earthquake + Lightning'],
+         'The best 4x AoE pairing before unlocking Empty Nester: Earthquake and Lightning starters transition smoothly into Overgrowth, Flash, and Magma.',
+         [(evo_url('Overgrowth', carried=['Earthquake']), 'Plan Overgrowth →'), (evo_url('Flash'), 'Plan Flash →')]),
+        ('The Shieldbearer + The Tunneler', '#combo-table',
+         'sustain,fast9', 'shieldbearer,the-shieldbearer,tunneler,the-tunneler',
+         ['A-Tier', 'Endless Safe', 'High HP'],
+         'Combines Shieldbearer’s durability, magnet pickup, and catch-amplified damage with Tunneler’s sustained multi-hit pressure for forgiving Endless farming.',
+         [(evo_url('Nuclear Bomb'), 'Plan Nuclear Bomb →'), (evo_url('Nosferatu'), 'Plan Nosferatu →')]),
+    ]
+    total = len(DUOS)
+    card_html = []
+    for title, href, goals, heroes, pills, desc, links in DUOS:
+        pill_html = ''.join(f'<span class="pill">{e(x)}</span>' for x in pills)
+        link_html = ''.join(f'<a href="{e(u, quote=True)}">{e(lbl)}</a>' for u, lbl in links)
+        card_html.append(
+            f'<div class="build-card" data-duo-goals="{goals}" data-heroes="{heroes}">'
+            f'<div class="card-tags">{pill_html}</div>'
+            f'<h3><a href="{e(href, quote=True)}">{e(title)}</a></h3>'
+            f'<p>{e(desc)}</p><div class="card-links">{link_html}</div></div>'
+        )
+    chips = (
+        '<div class="chip-row" aria-label="Quick duo presets">'
+        '<button type="button" class="chip-btn" data-duo-chip data-duo-hero="ballbearer" aria-pressed="false">Ballbearer Partners</button>'
+        '<button type="button" class="chip-btn" data-duo-chip data-duo-goal="fast9" aria-pressed="false">Fast 9 &amp; NG+</button>'
+        '<button type="button" class="chip-btn" data-duo-chip data-duo-goal="dlc" aria-pressed="false">Risen Ballbylon DLC</button>'
+        '<button type="button" class="chip-btn" data-duo-chip data-duo-goal="easy" aria-pressed="false">Easy Base Clears</button>'
+        '</div>'
+    )
+    return (
+        chips
+        + '<div class="filter-bar" data-duo-filter>'
+        '<div class="filter-field"><label for="duo-search">Search hero or evolution</label><input id="duo-search" type="search" placeholder="e.g. Ballbearer, Sentinel, Spendthrift"></div>'
+        f'<div class="filter-field"><label for="duo-goal">Playstyle / goal</label><select id="duo-goal"><option value="all">All combinations ({total})</option><option value="fast9">Fast 9 &amp; NG+ clears</option><option value="swarm">Swarm &amp; rapid fire</option><option value="sustain">Sustain &amp; Endless</option><option value="crit">Crit &amp; backstab</option><option value="ballbearer">Ballbearer best partners</option><option value="easy">Easy / forgiving clears</option><option value="dlc">Risen Ballbylon DLC</option></select></div>'
+        '<button type="button" id="duo-share">Copy filter link</button>'
+        '<button type="button" id="duo-reset">Reset</button>'
+        '</div>'
+        f'<div class="filter-meta"><strong id="duo-count" role="status" aria-live="polite">Showing {total} of {total} character combinations.</strong><span id="duo-share-status" class="share-status" role="status" aria-live="polite"></span></div>'
+        '<div class="build-cards">' + ''.join(card_html) + '</div>'
+        f'<p id="duo-empty" class="meta" hidden>No character combinations match that filter. Click Reset to see all {total} pairings.</p>'
+    )
+
+def risen_ball_table():
+    risen = [r for r in BALLS if r['version'] == 'Risen Ballbylon']
+    def family_of(r):
+        for fam in ('Beast', 'Force', 'Water', 'Wood'):
+            if fam in r['inputs']:
+                return fam
+        return 'Risen'
+    rows = []
+    for r in risen:
+        name_cell = f'<strong>{e(r["name"])}</strong> <button type="button" class="pick-btn" data-pick-target="{e(r["name"], quote=True)}" data-pick-set="Risen Ballbylon">Plan</button>'
+        ing = e(' + '.join(r['inputs'])) + (' <small>Also: ' + e(' or '.join(' + '.join(a) for a in r['alternatives'])) + '</small>' if r['alternatives'] else '')
+        rows.append([e(family_of(r)), name_cell, ing])
+    return table(['Base line', f'Risen Ballbylon evolution ({len(risen)})', 'Ingredients'], rows)
+
+def layout_switcher():
+    PRESETS = [
+        ('gold', 'Gold Mine Horseshoe', 'Best for rapid Gold bursts & Market swaps',
+         'Place 3 Gold Mines left, 3 right, and 1 across the back directly in front of the lift exit to trap Harvest ricochets in a tight U-pocket.',
+         [('Lift Exit Pocket', '7 Gold Mines in a 3-3-1 inverted U directly outside the lift; zero empty tiles inside.'),
+          ('Worker Assignment', 'Temporarily pull workers off Stone/Wood and stack them into Gold Mines before launching Harvest.'),
+          ('Cost Reset Loop', 'When extra Harvest fees spike, enter any pit stage and die immediately to reset costs back to base.')]),
+        ('endgame', 'Endgame Zero-Waste Grid', 'Best for maxed town + Capitolium / Grand Museum scaling',
+         'Eliminate dead air across the entire grid by pairing a central Veteran’s Hut XP ring with infinite-builder stat clusters and outer production walls.',
+         [('Center: XP Housing Ring', 'Center Veteran’s Hut so every character house gets the +30% XP aura; leave an edge gap for DLC houses.'),
+          ('Core: Infinite Builders', 'Group Capitolium, Grand Museum, Hospital, Wagon Factory, and Guilds beside Iron Fortress & Captain’s Quarters.'),
+          ('Outer Walls: Harvesters', 'Line outer cliffs with Stone Quarries, Lumbermills, and Wheat Farms in tight mazes so workers never waste bounces.')]),
+        ('crystal', 'Risen Crystal District', 'Best for automated Risen Ballbylon Crystal farming',
+         'Stop Crystal Monoliths from shattering while harvesting automatically every 10 minutes and multiplying total Crystal yield.',
+         [('4-Tile Safe Core', 'Place every Crystal Monolith within 4 tiles of Sentinel’s Guard House so harvesting never breaks them.'),
+          ('Auto-Harvest & Regrow', 'Cluster Chiseled Dwelling (auto-harvest every 10 min) + Unwalled Garden (+45% regrowth) next to the monoliths.'),
+          ('Yield Multiplier', 'Keep Disheveled Studio (+10% global Crystals) active and funnel bounce lanes through Crystal Caverns (50% chance/bounce).')]),
+        ('early', 'Early-Game Lift Funnel', 'Best for Stages 1–4 & fast house construction',
+         'Prioritize finishing blueprints and solving the early Stone bottleneck instead of building decorative layouts.',
+         [('Construction Funnel', 'Drop every unfinished character house directly outside the lift so Harvest bounces fill the build meter fast.'),
+          ('Stone & Wheat Maze', 'Weave Wheat Fields into a tight Stone Quarry aisle right behind the funnel to avoid mid-game Stone stalls.'),
+          ('Upgrade Signal', 'Focus Workers Guild capacity first; blue outlines mean affordable upgrades, red means short on materials.')]),
+    ]
+    btns = ''.join(
+        f'<button type="button" class="chip-btn" data-layout-preset="{pid}" aria-pressed="{"true" if idx == 0 else "false"}">{e(label)}</button>'
+        for idx, (pid, label, _, _, _) in enumerate(PRESETS)
+    )
+    panels = []
+    for idx, (pid, label, sub, summary, zones) in enumerate(PRESETS):
+        zhtml = ''.join(f'<div class="zone-box"><strong>{e(zk)}</strong><p>{e(zv)}</p></div>' for zk, zv in zones)
+        hid = '' if idx == 0 else ' hidden'
+        panels.append(
+            f'<div class="layout-panel" data-layout-panel="{pid}"{hid}>'
+            f'<p class="eyebrow">{e(sub)}</p><h3>{e(label)}</h3><p>{e(summary)}</p>'
+            f'<div class="layout-zones">{zhtml}</div></div>'
+        )
+    return (
+        '<div class="tool" data-layout-switcher>'
+        '<p class="eyebrow">Optimal base layout presets · URL shareable</p>'
+        f'<div class="chip-row" role="group" aria-label="Base layout presets">{btns}</div>'
+        '<div class="tool-actions"><button type="button" id="layout-share">Copy layout link</button>'
+        '<span id="layout-share-status" class="share-status" role="status" aria-live="polite"></span></div>'
+        + ''.join(panels)
+        + '<p class="meta">Share links encode the selected layout preset in the URL with zero storage or account access.</p>'
+        '<noscript>JavaScript is optional: all four layout setups are detailed in the sections and tables below.</noscript></div>'
     )
 
 def matrix():
     stages = ['BONExYARD', 'SNOWYxSHORES', 'LIMINALxDESERT', 'GORYxGRASSLANDS', 'FUNGALxFOREST', 'SMOLDERINGxDEPTHS', 'HEAVENLYxGATES', 'VASTxVOID']
     return '<div class="tool" data-checklist><p id="clear-progress" role="status" aria-live="polite">Manual clear record: loading saved ticks…</p><button type="button" id="reset-clears">Reset checklist</button><p class="meta">Saved on this device only. No game-save access. Reset clears only these ticks.</p>' + table(['Original roster'] + stages, [[e(n)] + [f'<label class="tick"><input type="checkbox" data-clear="{i}-{j}" aria-label="{e(n)} — {s}"><span class="sr-only">{e(n)} — {s}</span></label>' for j, s in enumerate(stages)] for i, (n, _, _) in enumerate(CHARACTERS[:16])]) + '</div>'
 
-def article(x):
-    tool = x['slug'] in ['evolutions', 'passive-evolutions', 'new-evolutions', 'trophy-guide', 'characters', 'builds']
+def article(x, page_dates=None):
+    tool = x['slug'] in ['evolutions', 'passive-evolutions', 'new-evolutions', 'trophy-guide', 'characters', 'builds', 'best-character-combinations', 'base-layout']
     blocks = []
     for ident, title, body in x['parts']:
         replacements = {
@@ -186,18 +344,23 @@ def article(x):
             '@new-passive-table': lambda: recipe_table([r for r in ITEMS if r['version'] != 'Base'], False),
             '@character-table': char_filter_table,
             '@build-filter': build_filter_cards,
+            '@duo-finder': duo_finder_cards,
+            '@layout-switcher': layout_switcher,
             '@trophy-tool': matrix,
         }
         if body in replacements:
             body = replacements[body]()
+        elif '@risen-ball-table' in body:
+            body = body.replace('@risen-ball-table', risen_ball_table())
         blocks.append(f'<section id="{ident}"><h2>{title}</h2>{body}</section>')
     toc = '<aside class="toc" aria-label="On this page"><strong>On this page</strong>' + ''.join(f'<a href="#{i}">{t}</a>' for i, t, _ in x['parts']) + '</aside>'
     act_html = action_strip(x['actions']) if x['actions'] else ''
+    page_date = (page_dates or {}).get(x['slug'], DATE)
     head_block = (
         f'<header class="article-head" id="guide"><span class="tag">Ball x Pit guide</span>'
         f'<h1>{e(x["h1"])}</h1>'
         f'<p class="answer">{x["answer"]}</p>{act_html}'
-        f'<p class="meta">Megabonk.org · Updated {DATE} · Base game, free updates &amp; Risen Ballbylon</p></header>'
+        f'<p class="meta">Megabonk.org · Updated {page_date} · Base game, free updates &amp; Risen Ballbylon</p></header>'
     )
     lead = x.get('lead_html', '')
     og_img = f'/assets/ball-x-pit/frames/{x["og_frame"]}.webp' if x.get('og_frame') else None
@@ -213,6 +376,7 @@ def home():
         'ghostly-shield': 'Ghostly Shield', 'passive-evolutions': 'Passive evolutions', 'beginners-guide': "Beginner's guide",
         'character-tier-list': 'Character tier list', 'characters': 'Characters',
         'risen-ballbylon': 'Risen Ballbylon DLC', 'base-layout': 'Base layout', 'new-game-plus': 'New Game Plus & Fast Mode',
+        'best-character-combinations': 'Best Character Combinations',
         'cohabitants-build': 'The Cohabitants Build', 'sisyphus-empty-nester-build': 'Sisyphus + Empty Nester Build',
         'bosses': 'All 12 Bosses Guide',
     }
@@ -248,10 +412,10 @@ def home():
     hero = f'''<header class="hero" id="top"><div><span class="eyebrow">Unofficial guide notebook</span><h1>Ball x Pit Guide</h1><p class="subtitle">Evolutions, builds, bosses &amp; unlocks</p><p class="lead">Plan all 89 ball evolutions with shareable route URLs, run single-hero Fast 9 builds, beat all 12 base and Risen Ballbylon bosses, or optimize Crystal Monolith bases.</p><div class="actions"><a class="button" href="{P}evolutions/">Find an evolution →</a><a class="button secondary" href="{P}bosses/">All 12 Bosses</a></div><nav class="quick" aria-label="Most opened guides"><span>Most opened</span><a href="{P}builds/">Builds</a><a href="{P}cohabitants-build/">Cohabitants</a><a href="{P}sisyphus-empty-nester-build/">Sisyphus + EN</a><a href="{P}base-layout/">Base layout</a><a href="{P}trophy-guide/">Trophy guide</a></nav><ul class="status" aria-label="Game status"><li>Platforms<b>PC · Console · Mobile</b></li><li>Price<b>$14.99 on Steam</b></li><li>Latest expansion<b>Risen Ballbylon · $6.99</b></li><li>Roster<b>30 heroes · 89 balls · 12 bosses</b></li><li>Updated<b>{HOME_DATE}</b></li><li class="unofficial">Status<b>Unofficial fan guide</b></li></ul></div><figure class="hero-art"><img src="/assets/ball-x-pit/images/ball-2-1280.webp" srcset="/assets/ball-x-pit/images/ball-2-800.webp 800w, /assets/ball-x-pit/images/ball-2-1280.webp 1280w" sizes="(max-width: 900px) calc(100vw - 32px), 560px" width="1280" height="720" alt="Ball x Pit combat: several balls in flight and the carried loadout at the left edge" fetchpriority="high"></figure></header>'''
     tasks = f'<section class="section" id="guides"><div class="section-head"><h2>Pick your task</h2><p>Every card opens a complete guide, ordered by what players need most.</p></div><ul class="task-grid">{task_cards}</ul></section>'
     updates = [
+        ('2 Jan 2027', 'Added Best Character Combinations & Ballbearer partner finder, Risen Ballbylon 20-ball recipe breakdown, and interactive Optimal Base Layout presets.', f'{P}best-character-combinations/', 'Best character combinations'),
         ('30 Dec 2026', 'Added 3 deep single-entity guides (All 12 Bosses, Cohabitants Build, Sisyphus + Empty Nester) plus shareable ?target= recipe URLs.', f'{P}bosses/', 'All 12 Bosses guide'),
         ('12 Nov 2026', 'Risen Ballbylon DLC launched ($6.99): 4 sky battlefields, 4 bosses, 8 characters, 20 ball evolutions, 45 passives, Crystals, and 19 achievements.', f'{P}risen-ballbylon/', 'Risen Ballbylon guide'),
         ('6 Aug 2026', 'Naturalist free update: 10 new ball evolutions, 4 passives, Ballbearer and Hoary Hoarder.', new_evo_url(set_name='Naturalist'), 'Naturalist recipes'),
-        ('27 Apr 2026', 'Shadow free update: Tunneler, Tiptoer, Time evolutions and the Guildhall.', char_url(release='Shadow'), 'Shadow characters'),
     ]
     upd = ''.join(f'<li><time>{d}</time><span>{e(t)} <a href="{u}">{e(l)} →</a></span></li>' for d, t, u, l in updates)
     duo = f'<section class="section" id="updates"><div class="duo"><div class="panel"><h2>Quick recipe check</h2><p>Click any target below to open its full ingredient tree pre-loaded in the shareable finder.</p><table class="recipes"><tbody>{recipes}</tbody></table><a class="more" href="{P}evolutions/">Open all 89 recipes in finder →</a></div><div class="panel"><h2>What changed</h2><ul class="updates">{upd}</ul></div></div></section>'
@@ -265,8 +429,9 @@ def home():
             ('passive-evolutions', 'Passive evolutions', 'Item recipes, slots & Risen passives'),
             ('new-evolutions', 'New evolutions', 'Regal, Shadow, Naturalist & Risen'),
         ]),
-        ('Single-hero builds & roster', 'Deep single-entity loadouts and filterable 30-hero unlock table.', [
+        ('Single-hero builds & roster', 'Deep single-entity loadouts, Matchmaker duos, and filterable 30-hero unlock table.', [
             ('builds', 'Builds hub', 'Filterable combos, Embedded, Hoary Hoarder & Ballbearer'),
+            ('best-character-combinations', 'Best character combinations', '10 Matchmaker duos, Ballbearer partners & anti-synergies'),
             ('cohabitants-build', 'The Cohabitants Build', 'Mirrored Brood Mother → Maggot & Flagellant swarm'),
             ('sisyphus-empty-nester-build', 'Sisyphus + Empty Nester Build', '4x AoE zero-baby-ball nuke for Fast 9 & NG+'),
             ('character-tier-list', 'Character tier list', 'Picks by job and control style'),
@@ -302,14 +467,16 @@ def home():
     return shell(P, 'Ball x Pit Guides: Evolutions, Builds & Unlocks', 'Plan Ball x Pit evolutions, choose builds for your roster and check character unlocks. Independent guides, recipe tools and a base-game trophy checklist.', body, True, og_image='/assets/ball-x-pit/images/ball-2-1280.webp')
 
 def build():
+    manifest = json.loads((ROOT / 'data/ball-x-pit-pages.json').read_text(encoding='utf-8'))
+    page_dates = {p['slug']: p.get('updated', DATE) for p in manifest.get('pages', [])}
     all_pages = pages()
-    result = [(P, home())] + [(P + x['slug'] + '/', article(x)) for x in all_pages]
+    result = [(P, home())] + [(P + x['slug'] + '/', article(x, page_dates)) for x in all_pages]
     for s, title, body in [
         ('about/', 'About the Ball x Pit guides', paras(
             'This is an unofficial guide section for players of Ball x Pit, written by the Megabonk.org editors. It is not made by Kenny Sun and Friends or Devolver Digital, and it is not game support.',
             'Sources: the Steam store pages and developer announcements (base game and Risen Ballbylon), the official site, gameplay reference footage, and cross-checked community recipe charts and guides. Every guide shows its updated date.',
-            'Updated 30 Dec 2026 to cover the base game, Regal, Shadow, Naturalist, the Risen Ballbylon expansion (4 sky stages, 4 sky bosses, 8 new characters, 20 new ball evolutions, Crystals, and 19 achievements), plus dedicated single-hero and boss guides.',
-            'Covered here: evolutions and passive evolutions, post-launch recipes, Risen Ballbylon DLC, all 12 bosses, Cohabitants and Sisyphus + Empty Nester builds, base layout and Crystal Monolith farming, New Game Plus and Fast Mode, all 30 characters, Ghostly Shield, the trophy checklist, and a beginner guide. To suggest a correction, send the page URL and a public source through the <a href="/ball-x-pit/contact/">contact page</a>. Game names belong to their owners.'
+            'Updated 2 Jan 2027 to cover the base game, Regal, Shadow, Naturalist, the Risen Ballbylon expansion (4 sky stages, 4 sky bosses, 8 new characters, 20 new ball evolutions, Crystals, and 19 achievements), Matchmaker character combinations, Ballbearer partner picks, and optimal base layouts.',
+            'Covered here: evolutions and passive evolutions, post-launch and Risen Ballbylon recipes, Risen Ballbylon DLC, all 12 bosses, best character combinations and Ballbearer partners, Cohabitants and Sisyphus + Empty Nester builds, optimal base layout and Crystal Monolith farming, New Game Plus and Fast Mode, all 30 characters, Ghostly Shield, the trophy checklist, and a beginner guide. To suggest a correction, send the page URL and a public source through the <a href="/ball-x-pit/contact/">contact page</a>. Game names belong to their owners.'
         )),
         ('contact/', 'Contact the Ball x Pit guide editors', paras(
             'Found a wrong recipe, an outdated update note or a broken tool? Email <a href="mailto:contact@megabonk.org?subject=%5BMegabonk.org%5D%20Website%20feedback">contact@megabonk.org</a> with the page URL, your platform and game version, and a public source or a short description of what you saw.',

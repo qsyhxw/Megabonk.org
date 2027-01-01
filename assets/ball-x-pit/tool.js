@@ -415,6 +415,146 @@
     applyBuildFilter(false);
   }
 
+  // Matchmaker duo combination filter (/best-character-combinations/)
+  const duoFilter = document.querySelector('[data-duo-filter]');
+  if (duoFilter) {
+    const searchEl = duoFilter.querySelector('#duo-search');
+    const goalEl = duoFilter.querySelector('#duo-goal');
+    const resetEl = duoFilter.querySelector('#duo-reset');
+    const shareEl = duoFilter.querySelector('#duo-share');
+    const countEl = document.querySelector('#duo-count');
+    const shareStatus = document.querySelector('#duo-share-status');
+    const chips = [...document.querySelectorAll('[data-duo-chip]')];
+    const cards = [...document.querySelectorAll('.build-card[data-duo-goals]')];
+    const emptyMsg = document.querySelector('#duo-empty');
+    let exactHero = '';
+
+    const syncChips = () => {
+      chips.forEach(btn => {
+        const wantHero = btn.dataset.duoHero || '';
+        const wantGoal = btn.dataset.duoGoal || '';
+        const active = (wantHero && exactHero === wantHero) || (wantGoal && !exactHero && goalEl.value === wantGoal);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    };
+
+    const applyDuoFilter = (updateUrl = false) => {
+      const q = (searchEl.value || '').trim().toLowerCase();
+      const goal = goalEl.value || 'all';
+      let shown = 0;
+      cards.forEach(c => {
+        const goals = (c.dataset.duoGoals || '').split(',');
+        const heroes = (c.dataset.heroes || '').split(',');
+        const okGoal = goal === 'all' || goals.includes(goal);
+        const okHero = !exactHero || heroes.includes(exactHero);
+        const okQ = !q || c.textContent.toLowerCase().includes(q);
+        const vis = okGoal && okHero && okQ;
+        c.hidden = !vis;
+        if (vis) shown++;
+      });
+      if (emptyMsg) emptyMsg.hidden = shown > 0;
+      if (countEl) {
+        countEl.textContent = 'Showing ' + shown + ' of ' + cards.length + ' character combinations' + (exactHero ? ' (hero filter active)' : '') + '.';
+      }
+      syncChips();
+      if (updateUrl && window.history && typeof window.history.replaceState === 'function') {
+        const sp = new URLSearchParams();
+        if (goal !== 'all') sp.set('goal', goal);
+        if (exactHero) sp.set('hero', exactHero);
+        else if (q) sp.set('q', searchEl.value.trim());
+        const qs = sp.toString();
+        try { window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash); } catch { /* ignore */ }
+      }
+    };
+
+    searchEl.addEventListener('input', () => { exactHero = ''; applyDuoFilter(true); });
+    goalEl.addEventListener('change', () => { exactHero = ''; applyDuoFilter(true); });
+    chips.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const wantHero = btn.dataset.duoHero || '';
+        const wantGoal = btn.dataset.duoGoal || '';
+        if (wantHero) {
+          exactHero = (exactHero === wantHero) ? '' : wantHero;
+          goalEl.value = 'all';
+          searchEl.value = '';
+        } else if (wantGoal) {
+          exactHero = '';
+          goalEl.value = (goalEl.value === wantGoal) ? 'all' : wantGoal;
+          searchEl.value = '';
+        }
+        applyDuoFilter(true);
+      });
+    });
+    if (resetEl) {
+      resetEl.addEventListener('click', () => {
+        exactHero = '';
+        searchEl.value = '';
+        goalEl.value = 'all';
+        if (shareStatus) shareStatus.textContent = '';
+        applyDuoFilter(true);
+        searchEl.focus();
+      });
+    }
+    if (shareEl) {
+      shareEl.addEventListener('click', () => {
+        applyDuoFilter(true);
+        writeClipboard(window.location.href, shareStatus, 'Shareable combination filter URL copied.');
+      });
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const pGoal = params.get('goal') || params.get('role');
+    const pHero = params.get('hero') || params.get('character');
+    const pQ = params.get('q');
+    if (pGoal) {
+      const mGoal = matchOption(goalEl, pGoal);
+      if (mGoal) goalEl.value = mGoal;
+    }
+    if (pHero) {
+      const slugH = norm(pHero);
+      if (cards.some(c => (c.dataset.heroes || '').split(',').includes(slugH))) exactHero = slugH;
+      else searchEl.value = pHero;
+    } else if (pQ) {
+      searchEl.value = pQ;
+    }
+    applyDuoFilter(false);
+  }
+
+  // Optimal base layout blueprint switcher (/base-layout/)
+  const layoutSwitcher = document.querySelector('[data-layout-switcher]');
+  if (layoutSwitcher) {
+    const btns = [...layoutSwitcher.querySelectorAll('[data-layout-preset]')];
+    const panels = [...layoutSwitcher.querySelectorAll('[data-layout-panel]')];
+    const shareBtn = layoutSwitcher.querySelector('#layout-share');
+    const shareStatus = layoutSwitcher.querySelector('#layout-share-status');
+    const valid = new Set(btns.map(b => b.dataset.layoutPreset));
+    let current = btns[0] ? btns[0].dataset.layoutPreset : 'gold';
+
+    const selectPreset = (preset, updateUrl = false) => {
+      const next = valid.has(preset) ? preset : (btns[0] ? btns[0].dataset.layoutPreset : 'gold');
+      current = next;
+      btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.layoutPreset === next ? 'true' : 'false'));
+      panels.forEach(p => { p.hidden = p.dataset.layoutPanel !== next; });
+      if (updateUrl && window.history && typeof window.history.replaceState === 'function') {
+        const sp = new URLSearchParams();
+        sp.set('preset', next);
+        try { window.history.replaceState(null, '', window.location.pathname + '?' + sp.toString() + window.location.hash); } catch { /* ignore */ }
+      }
+    };
+
+    btns.forEach(b => b.addEventListener('click', () => selectPreset(b.dataset.layoutPreset, true)));
+    if (shareBtn) {
+      shareBtn.addEventListener('click', () => {
+        selectPreset(current, true);
+        writeClipboard(window.location.href, shareStatus, 'Shareable base layout preset URL copied.');
+      });
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const pPreset = norm(params.get('preset') || '');
+    selectPreset(valid.has(pPreset) ? pPreset : current, false);
+  }
+
   // Trophy clear checklist (/trophy-guide/)
   const checklist = document.querySelector('[data-checklist]');
   if (checklist) {

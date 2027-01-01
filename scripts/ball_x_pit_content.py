@@ -45,6 +45,17 @@ def build_url(role=None, hero=None):
         parts.append(f'hero={quote(hero)}')
     return f'{P}builds/' + ('?' + '&'.join(parts) if parts else '')
 
+def combo_url(goal=None, hero=None, anchor=''):
+    parts = []
+    if goal:
+        parts.append(f'goal={quote(goal)}')
+    if hero:
+        parts.append(f'hero={quote(hero)}')
+    return f'{P}best-character-combinations/' + ('?' + '&'.join(parts) if parts else '') + (f'#{anchor}' if anchor else '')
+
+def layout_url(preset=None):
+    return f'{P}base-layout/' + (f'?preset={quote(preset)}' if preset else '')
+
 def paras(*texts):
     return ''.join('<p>' + s + '</p>' for s in texts)
 
@@ -149,7 +160,147 @@ def pages():
          'Own the Risen Ballbylon expansion and complete the base-game campaign through Vast x Void first; the town lift then ascends into The Flooded x Sewers, Shadowed x Alleys, Castle x Ramparts, and Outstretched x Spire.')
     ]
 
+    combo_faq = [
+        ('What is the best character combination in Ball x Pit?',
+         'For Fast 9 and NG+ clears, Makeshift Sisyphus + Empty Nester is the strongest 4x AoE nuke pair, while The Cohabitants + The Flagellant dominates mirrored baby-ball swarm and sustain runs. For Risen Ballbylon sky stages, pair The Sentinel + The Shade for 360-degree backstab crits.'),
+        ('Who is the best partner for The Ballbearer in Ball x Pit?',
+         'The Spendthrift is the strongest Matchmaker partner for The Ballbearer because it fires your entire doubled ball lineup in one burst. The Embedded is the safest alternative for universal piercing, while Makeshift Sisyphus scales AoE damage without needing passives.'),
+        ('How do you play two characters at once in Ball x Pit?',
+         'Unlock and finish constructing the Matchmaker building in town via Harvest. Once built, character select lets you pair any two unlocked heroes, combining their starting balls and passive perks while crediting stage clears to both characters.'),
+        ('What is the easiest character combination for consistent clears?',
+         'The Physicist + The Repentant is the most forgiving all-round combination: high bounce velocity feeds compounding wall-bounce damage without requiring rare multi-step evolutions.'),
+        ('Which character combinations should you avoid?',
+         'Never pair The Ballbearer with The Hoary Hoarder (Ballbearer removes all passive slots, wasting Hoarder’s 8-passive kit) and avoid pairing The Cohabitants with The Empty Nester if you plan to scale Brood Mother and Maggot baby balls.')
+    ]
+
+    new_evo_faq = [
+        ('How many new evolutions are in the Risen Ballbylon DLC?',
+         'Risen Ballbylon adds 20 new ball evolutions built around four new base balls—Beast, Force, Water, and Wood—bringing the game to 89 ball evolutions total, plus 2 new passive evolutions (Mystic Dipper and Eyeless Spyglass).'),
+        ('How do you make Mudslide in Risen Ballbylon?',
+         'Combine Level 3 Landslide (Stone + Earthquake) with Level 3 Water at a fusion core, or use the alternate route Sandstorm (Earthquake + Wind) plus Water.'),
+        ('Why are some Risen Ballbylon passives not appearing in my runs?',
+         'Several expansion passives, including components for Eyeless Spyglass and Mystic Dipper, only enter the level-up pool when running specific characters. Rotate active heroes and avoid The Ballbearer, who disables passive slots completely.'),
+        ('How many ball evolutions did the free updates add before Risen Ballbylon?',
+         'The three free content updates added 27 ball evolutions in total: Regal added 7 (Stone lines), Shadow added 10 (Time and multi-step chains like Reaper and X Ray), and Naturalist added 10 (Flesh lines and four-input Elemental).')
+    ]
+
+    base_layout_faq = [
+        ('What is the optimal base layout in Ball x Pit?',
+         'Cluster 7 Gold Mines in a 3-3-1 inverted U directly outside the lift for Harvest gold bursts, center Veteran’s Hut inside a compact character-house ring for the +30% XP aura, group infinite buildings like Capitolium and Grand Museum beside stat buffers, and line outer cliffs with tight production mazes instead of open space.'),
+        ('How do you reset Harvest gold-farming costs in Ball x Pit?',
+         'When extra Harvest fees climb too high, enter any pit stage and let your character die immediately. Returning to town resets Harvest timing and base costs so you can repeat the Gold Mine horseshoe loop without overpaying.'),
+        ('Where should I place Veteran’s Hut in my town layout?',
+         'Place Veteran’s Hut at the center of your residential district so every character house fits inside its +30% XP aura radius, leaving a nearby gap if you still need to slot in the 8 Risen Ballbylon DLC houses.'),
+        ('How do you stop Crystal Monoliths from breaking in Risen Ballbylon?',
+         'Place every Crystal Monolith within 4 tiles of Sentinel’s Guard House so harvesting never shatters them, then add Unwalled Garden (+45% regrowth) and Chiseled Dwelling (auto-harvest every 10 minutes) in the same block.')
+    ]
+
     return [
+        # --- NEW SINGLE-ENTITY PAGE 4: BEST CHARACTER COMBINATIONS & BALLBEARER PARTNERS (F2/F4) ---
+        spec(
+            'best-character-combinations',
+            'Ball x Pit Best Character Combinations & Matchmaker Duos',
+            'Best Ball x Pit character combinations for Matchmaker runs: top base & Risen Ballbylon duos, best Ballbearer partners, anti-synergies, and filter.',
+            'Best Character Combinations in Ball x Pit',
+            'After building the Matchmaker in town, the strongest Ball x Pit character combinations align two complementary rules: Makeshift Sisyphus + Empty Nester for 4x AoE Fast 9 clears, The Cohabitants + The Flagellant for mirrored baby-ball swarms, The Sentinel + The Shade for Risen Ballbylon backstab crits, and The Ballbearer + The Spendthrift (or Embedded) to unload doubled ball slots without passive items.',
+            [
+                ('duo-finder', 'Filter all 10 top Matchmaker character combinations', '@duo-finder'),
+                ('combo-table', 'All 10 best character combinations by goal',
+                 media_grid([
+                     ('sisyphus-en-roster', 'The Empty Nester and Makeshift Sisyphus paired together in the level-up HUD in Ball x Pit',
+                      'S-Tier Fast 9: Sisyphus + Empty Nester', f'Strips baby balls to cycle 4x AoE Nuclear Bomb and Magma volleys—see the <a href="{P}sisyphus-empty-nester-build/">full Sisyphus + Empty Nester build →</a>.'),
+                     ('cohabitants-mirror', 'The Cohabitants and Flagellant firing twin mirrored volleys down the desert stage',
+                      'S-Tier Swarm: Cohabitants + Flagellant', f'Doubles hit count via horizontal mirroring and endless bounces—see the <a href="{P}cohabitants-build/">full Cohabitants build →</a>.'),
+                     ('boss-shield-knight', 'Shield Knight sky boss arena in The Castle x Ramparts during a Risen Ballbylon run',
+                      'DLC Backstab: Sentinel + Shade', f'360-degree Sentinel aim plus Shade rear crits bypass frontal shields with <a href="{evo_url("Misfortune", set_name="Risen Ballbylon")}">Misfortune →</a>.'),
+                     ('fusion-core-action', 'Fusion Core evolution interface combining three Level 3 balls in Ball x Pit',
+                      'Ballbearer + Spendthrift Volley', 'Doubled ball slots turn Spendthrift’s full-arsenal volley into an instant multi-evolution screen wipe.')
+                 ]) + table(['Tier & Goal', 'Character combination', 'Core evolutions (click to plan)', 'Why the pairing works'], [
+                     ['S-Tier · Fast 9 & NG+', f'<a href="{P}sisyphus-empty-nester-build/"><strong>Makeshift Sisyphus + Empty Nester</strong></a>',
+                      f'<a href="{evo_url("Magma", carried=["Earthquake"])}">Magma</a>, <a href="{evo_url("Nuclear Bomb")}">Nuclear Bomb</a>, <a href="{evo_url("Mudslide", set_name="Risen Ballbylon")}">Mudslide</a>',
+                      'Removes baby balls and funnels multi-copy special volleys into 4x AoE and status scaling'],
+                     ['S-Tier · Swarm & Sustain', f'<a href="{P}cohabitants-build/"><strong>The Cohabitants + The Flagellant</strong></a>',
+                      f'<a href="{evo_url("Maggot", carried=["Brood Mother"])}">Maggot</a>, <a href="{evo_url("Soul Sucker")}">Soul Sucker</a>, <a href="{evo_url("Hemorrhage")}">Hemorrhage</a>',
+                      'Mirrored twin volleys plus extended bounce loops flood the arena with baby-ball and Bleed procs'],
+                     ['A-Tier · Risen DLC Crit', '<strong>The Sentinel + The Shade</strong>',
+                      f'<a href="{evo_url("Misfortune", set_name="Risen Ballbylon")}">Misfortune</a>, <a href="{evo_url("Assassin")}">Assassin</a>, <a href="{evo_url("Sniper", set_name="Shadow")}">Sniper</a>',
+                      'Sentinel aims 360° while Shade triggers rear critical hits, bypassing frontal guards on sky bosses'],
+                     ['A-Tier · Ballbearer #1', '<a href="#ballbearer-partners"><strong>The Ballbearer + The Spendthrift</strong></a>',
+                      f'<a href="{evo_url("Vampire Lord")}">Vampire Lord</a>, <a href="{evo_url("Nosferatu")}">Nosferatu</a>, <a href="{evo_url("Satan")}">Satan</a>',
+                      'Spendthrift fires Ballbearer’s doubled ball arsenal in one massive simultaneous screen-clearing volley'],
+                     ['A-Tier · Ballbearer #2', '<a href="#ballbearer-partners"><strong>The Ballbearer + The Embedded</strong></a>',
+                      f'<a href="{evo_url("Noxious", carried=["Poison"])}">Noxious</a>, <a href="{evo_url("Soul Sucker")}">Soul Sucker</a>, <a href="{evo_url("Radiation Beam")}">Radiation Beam</a>',
+                      'Built-in enemy piercing fixes crowd bottlenecks when Ballbearer cannot equip Ghostly Corset'],
+                     ['A-Tier · Piercing Crit', '<strong>The Embedded + The Shade</strong>',
+                      f'<a href="{evo_url("Noxious", carried=["Poison"])}">Noxious</a>, <a href="{evo_url("Radiation Beam")}">Radiation Beam</a>',
+                      'Embedded pierces straight through front lines so Shade’s critical hits land across the full pit'],
+                     ['A-Tier · Easy Clear', '<strong>The Physicist + The Repentant</strong>',
+                      f'<a href="{evo_url("Bomb")}">Bomb</a>, <a href="{evo_url("Magma")}">Magma</a>, <a href="{evo_url("Glacier")}">Glacier</a>',
+                      'High bounce frequency compounds Repentant’s wall-bounce damage bonus for reliable low-RNG clears'],
+                     ['A-Tier · Rapid Bounce', '<strong>The Itchy Finger + The Shieldbearer</strong>',
+                      f'<a href="{evo_url("Hemorrhage")}">Hemorrhage</a>, <a href="{evo_url("Storm")}">Storm</a>',
+                      'Maximum fire rate feeds Shieldbearer’s bounce-catch amplification for aggressive board control'],
+                     ['A-Tier · Early 4x AoE', '<strong>Makeshift Sisyphus + The Juggler</strong>',
+                      f'<a href="{evo_url("Overgrowth", carried=["Earthquake"])}">Overgrowth</a>, <a href="{evo_url("Flash")}">Flash</a>, <a href="{evo_url("Magma")}">Magma</a>',
+                      'Earthquake + Lightning starters scale immediately off 4x AoE before you unlock Single Family Home'],
+                     ['A-Tier · Endless Safe', '<strong>The Shieldbearer + The Tunneler</strong>',
+                      f'<a href="{evo_url("Nuclear Bomb")}">Nuclear Bomb</a>, <a href="{evo_url("Nosferatu")}">Nosferatu</a>',
+                      'High HP pool, built-in magnet pickup, and steady bounce scaling hold up in long Endless loops']
+                 ])),
+                ('ballbearer-partners', 'Best Ballbearer partners (twice as many balls, zero passives)',
+                 paras(
+                     f'Unlocked via Ball House from the Naturalist update, <strong>The Ballbearer</strong> carries a strict trade-off: <strong>twice as many ball slots, but zero passive slots</strong>. You cannot equip passive healing (Everflowing Goblet, Soul Reaver), passive piercing (Ghostly Corset), or passive crit buffs—so your Matchmaker partner must supply firing throughput, piercing, or innate damage scaling directly.'
+                 ) + table(['Rank', 'Best Ballbearer partner', 'How it solves Ballbearer’s 0-passive limit', 'Priority evolutions to fill extra slots'], [
+                     ['1st (Highest burst)', '<strong>The Spendthrift</strong>',
+                      'Unleashes your entire doubled ball roster in a single synchronized volley instead of waiting on slow sequential cycles',
+                      f'<a href="{evo_url("Vampire Lord")}">Vampire Lord</a> + <a href="{evo_url("Nosferatu")}">Nosferatu</a> + <a href="{evo_url("Satan")}">Satan</a> + <a href="{evo_url("Nuclear Bomb")}">Nuclear Bomb</a>'],
+                     ['2nd (Safest utility)', '<strong>The Embedded</strong>',
+                      'Grants built-in piercing to every ball in your oversized inventory, replacing the missing Ghostly Corset passive',
+                      f'<a href="{evo_url("Noxious", carried=["Poison"])}">Noxious</a> + <a href="{evo_url("Soul Sucker")}">Soul Sucker</a> + <a href="{evo_url("Radiation Beam")}">Radiation Beam</a>'],
+                     ['3rd (Raw AoE scaling)', '<strong>The Makeshift Sisyphus</strong>',
+                      'Replaces missing passive damage multipliers with 4x AoE and status scaling across every explosion and DoT cloud',
+                      f'<a href="{evo_url("Magma", carried=["Earthquake"])}">Magma</a> + <a href="{evo_url("Nuclear Bomb")}">Nuclear Bomb</a> + <a href="{evo_url("Sun")}">Sun</a> + <a href="{evo_url("Mudslide", set_name="Risen Ballbylon")}">Mudslide</a>'],
+                     ['4th (Backline crit)', '<strong>The Shade</strong>',
+                      'Adds built-in critical chance from the rear to make up for having zero crit passives on long multi-chain runs',
+                      f'<a href="{evo_url("Assassin")}">Assassin</a> + <a href="{evo_url("Soul Sucker")}">Soul Sucker</a> + <a href="{evo_url("Hemorrhage")}">Hemorrhage</a>']
+                 ]) + bullets(
+                     f'<strong>Mandatory ball sustain:</strong> With zero passive slots, always build at least one healing ball early—<a href="{evo_url("Vampire Lord")}">Vampire Lord</a>, <a href="{evo_url("Soul Sucker")}">Soul Sucker</a>, or the 3-evolution <a href="{evo_url("Nosferatu")}">Nosferatu</a>.',
+                     f'<strong>Fill extra slots with autonomous engines:</strong> Multi-step evolutions like <a href="{evo_url("Satan")}">Satan</a>, <a href="{evo_url("Elemental", set_name="Naturalist")}">Elemental</a>, and <a href="{evo_url("Nosferatu")}">Nosferatu</a> shine on Ballbearer because you have spare capacity to hold intermediate components without stalling.',
+                     '<strong>Never pair with The Hoary Hoarder:</strong> Ballbearer strips all passive slots, completely nullifying Hoary Hoarder’s 8-passive kit.'
+                 )),
+                ('anti-synergies', 'Character combinations to avoid (anti-synergies)',
+                 table(['Combination to avoid', 'Why the rules conflict', 'Better partner swap'], [
+                     ['<strong>The Ballbearer + The Hoary Hoarder</strong>', 'Ballbearer disables passive slots entirely while Hoary Hoarder relies on 8 passive slots and only 2 ball slots', 'Pair Ballbearer with Spendthrift or Embedded; pair Hoary Hoarder with Flagellant'],
+                     ['<strong>The Cohabitants + The Empty Nester</strong>', 'Empty Nester disables default baby-ball generation, directly undercutting Cohabitants’ Brood Mother and Maggot swarm engine', 'Pair Cohabitants with Flagellant or Repentant; pair Empty Nester with Sisyphus'],
+                     ['<strong>Makeshift Sisyphus + raw direct-hit builds</strong>', 'Sisyphus deals zero direct impact damage, so physical single-target lines barely scratch bosses', 'Commit strictly to Burn, Earthquake, Poison, Radiation, and AoE explosions'],
+                     ['<strong>The Ballbearer during Ghostly Shield / passive hunts</strong>', 'Zero passive slots lock out Effigy prerequisites and all passive evolutions', f'Switch to <a href="{build_url(hero="hoary-hoarder")}">Hoary Hoarder</a> when hunting <a href="{P}ghostly-shield/">Ghostly Shield</a> or <a href="{P}passive-evolutions/">Passive Evolutions</a>']
+                 ])),
+                ('faq', 'Frequently asked questions', faq_block(combo_faq))
+            ],
+            ['builds', 'cohabitants-build', 'sisyphus-empty-nester-build'],
+            actions=[
+                ('#duo-finder', 'Filter 10 Top Duos'),
+                (combo_url(hero='ballbearer', anchor='ballbearer-partners'), 'Best Ballbearer Partners'),
+                ('#anti-synergies', 'Anti-Synergies to Avoid'),
+                (f'{P}sisyphus-empty-nester-build/', 'Sisyphus + Empty Nester'),
+                (f'{P}cohabitants-build/', 'Cohabitants Build'),
+                (f'{P}builds/', 'Builds Hub')
+            ],
+            lead_html=loadout_card(
+                'Top Matchmaker Character Combinations (Base + Risen Ballbylon)',
+                'F2/F4 Duo Matrix · 30-Hero Roster',
+                [
+                    ('sisyphus-aoe-wipe', 'Fast 9 / NG+ Best', 'Sisyphus + Empty Nester', 'Zero baby balls · 4x AoE Nuclear Bomb & Mudslide'),
+                    ('cohabitants-mirror', 'Swarm & Sustain', 'Cohabitants + Flagellant', 'Horizontal mirror · Maggot + Cornucopia loop'),
+                    ('boss-shield-knight', 'Risen DLC Backstab', 'Sentinel + Shade', '360° aim + rear crits · Misfortune & Assassin'),
+                    ('fusion-core-action', 'Ballbearer Best Duo', 'Ballbearer + Spendthrift', 'Double ball slots fired in one full volley')
+                ],
+                f'Build the <strong>Matchmaker</strong> in town to combine two heroes and credit both for stage trophies and NG+ gears. Need a specific hero’s best match? Use the shareable <a class="loadout-cta" href="#duo-finder">Matchmaker Duo Finder below →</a>'
+            ),
+            og_frame='sisyphus-en-roster',
+            faq_items=combo_faq
+        ),
+
         # --- NEW SINGLE-ENTITY PAGE 1: THE COHABITANTS BUILD (F2) ---
         spec(
             'cohabitants-build',
@@ -539,25 +690,28 @@ def pages():
                   table(['Pair', 'Best use case', 'Constraint to check'], [
                       [f'<a href="{P}sisyphus-empty-nester-build/">Sisyphus + Empty Nester</a>', '4x AoE special-ball nuke clears (Fast 9 & NG+)', 'Removes baby balls; skip Maggot/Brood Mother plans'],
                       [f'<a href="{P}cohabitants-build/">Flagellant + Cohabitants</a>', 'Mirrored baby-ball swarm and status uptime', 'Avoid Empty Nester; keep passive slots open for Cornucopia'],
+                      [f'<a href="{combo_url(hero="sentinel")}">Sentinel + Shade</a>', 'Risen Ballbylon 360° backstab & Misfortune crit DPS', 'Best on sky stages and frontal-shield bosses like Shield Knight'],
+                      [f'<a href="{combo_url(hero="ballbearer", anchor="ballbearer-partners")}">Ballbearer + Spendthrift / Embedded</a>', 'Doubled ball slots fired in one full volley (Spendthrift) or full pierce (Embedded)', 'Ballbearer disables passives completely; rely on Vampire Lord / Soul Sucker / Nosferatu for healing'],
                       ['Embedded + Shade', 'Piercing Poison/Noxious critical burst', 'Build Silver Bullet and Ghostly Corset for piercing ticks'],
-                      ['Hoary Hoarder + Flagellant', '8-passive-slot army (Cornucopia + Ardent Tire + sustain)', 'Only 2 ball slots; commit to Maggot or Inferno/Storm early'],
-                      ['Ballbearer + Makeshift Sisyphus', 'Oversized multi-chain ball runs (Steel / Satan / Nuclear Bomb)', 'Ballbearer disables passives completely; rely on ball sustain'],
-                      ['Juggler + Falconer', 'Precision boss targeting and launch synergy', 'Strong mid-roster duo without needing endgame unlocks'],
+                      ['Physicist + Repentant', 'Forgiving bounce-scaling clears across base stages', 'Steady wall-bounce scaling without rare multi-step evolution luck'],
+                      ['Itchy Finger + Shieldbearer', 'High fire-rate bounce-catch board control', 'Keep aggressive movement to catch amplified volleys'],
+                      ['Hoary Hoarder + Flagellant', '8-passive-slot army (Cornucopia + Ardent Tire + sustain)', 'Only 2 ball slots; commit to Maggot or Inferno/Storm early; never pair with Ballbearer'],
+                      ['Sisyphus + Juggler', 'Early 4x AoE alternative (Earthquake + Lightning)', 'Strong substitute before unlocking Empty Nester’s Single Family Home'],
                       ['Spendthrift + Shade / Falconer', 'Economy-backed rapid level-up chaos', 'Requires steady gold income; pair with fast wave clear rather than slow stall']
-                  ]) + paras('Unlock the Matchmaker in town first to run two characters together; dual-character clears also credit both heroes for stage trophies and NG+ gears.')),
+                  ]) + paras(f'Unlock the Matchmaker in town first to run two characters together; dual-character clears also credit both heroes for stage trophies and NG+ gears. For the full filterable 10-duo ranking, Ballbearer partner breakdown, and anti-synergies, open <a href="{P}best-character-combinations/">Best Character Combinations →</a>.')),
                  ('baby-balls', 'Baby-ball and late-run synergies', paras(
                      f'Combine <a href="{evo_url("Maggot")}">Maggot</a> (Brood Mother + Cell) with heavy AoE or status-spreading evolutions so spawned hits multiply across the screen. In Shadow and later runs, <a href="{evo_url("Reaper")}">Reaper</a> (Soul Sucker + Heart Swallower) pairs well with multi-hit setups once you have enough slots to survive the buildup.',
                      'For Risen Ballbylon sky stages, boss weak points, and NG+ Fast 9 clears, see ' + link('bosses', 'All 12 Bosses guide') + ', ' + link('new-game-plus', 'New Game Plus & Fast Mode') + ', and ' + link('risen-ballbylon', 'Risen Ballbylon DLC guide') + '.'
                  ))
              ],
-             ['cohabitants-build', 'sisyphus-empty-nester-build', 'evolutions'],
+             ['best-character-combinations', 'cohabitants-build', 'sisyphus-empty-nester-build'],
              actions=[
+                 (f'{P}best-character-combinations/', 'Best Character Combinations'),
+                 (combo_url(hero='ballbearer', anchor='ballbearer-partners'), 'Best Ballbearer Partners'),
                  (f'{P}cohabitants-build/', 'Cohabitants Deep Build'),
                  (f'{P}sisyphus-empty-nester-build/', 'Sisyphus + Empty Nester'),
                  (f'{P}bosses/', 'All 12 Boss Counters'),
-                 (evo_url('Nuclear Bomb'), 'Plan Nuclear Bomb'),
-                 (evo_url('Nosferatu'), 'Plan Nosferatu'),
-                 (char_url(), 'Filter All 30 Heroes')
+                 (evo_url('Nuclear Bomb'), 'Plan Nuclear Bomb')
              ]),
 
         spec('character-tier-list', 'Ball x Pit Character Tier List: Conditional Picks',
@@ -580,7 +734,7 @@ def pages():
                      'Pick for your current goal—first clear, boss kill, Fast 9 totem farming, encyclopedia completion, or a 30-character Dominated achievement—rather than forcing one hero into every task.'
                  )),
                  ('partners', 'When you can bring two characters', paras(
-                     'Build the Matchmaker in town to run two characters simultaneously. Never pair a character whose rule breaks your build: Ballbearer blocks all passive recipes, and Empty Nester disables baby-ball synergies. See ' + link('builds', 'dual-character builds') + ' for tested pairings.'
+                     'Build the Matchmaker in town to run two characters simultaneously. Never pair a character whose rule breaks your build: Ballbearer blocks all passive recipes (pair with Spendthrift or Embedded instead of Hoary Hoarder), and Empty Nester disables baby-ball synergies. See ' + link('best-character-combinations', 'Best Character Combinations') + ' and ' + link('builds', 'dual-character builds') + ' for tested pairings.'
                  )),
                  ('unlock', 'If a recommended character is missing', paras(
                      'Check the ' + link('characters', '30-character filterable table') + ' to see which blueprint and building unlocks them, verify that construction is finished via Harvest in town, and—for the eight Risen Ballbylon heroes—confirm you have completed the base game and gathered enough Crystals.'
@@ -592,13 +746,13 @@ def pages():
                       'The Sentinel (360-degree aiming plus indestructible nearby Crystal Monoliths), The Stonewaller (wall-warping balls), and The Right Hand Man (2x right-wall damage and an extra revive) stand out across the four sky stages.')
                  ]))
              ],
-             ['builds', 'cohabitants-build', 'characters'],
+             ['best-character-combinations', 'builds', 'characters'],
              actions=[
+                 (f'{P}best-character-combinations/', 'Best Character Combinations'),
                  (f'{P}cohabitants-build/', 'Cohabitants Build'),
                  (f'{P}sisyphus-empty-nester-build/', 'Sisyphus + Empty Nester'),
                  (char_url(), 'Filter All 30 Characters'),
-                 (char_url(release='Risen Ballbylon'), '8 Risen DLC Heroes'),
-                 (f'{P}builds/', 'All Character Combos')
+                 (char_url(release='Risen Ballbylon'), '8 Risen DLC Heroes')
              ]),
 
         spec('beginners-guide', 'Ball x Pit Beginner Guide: First Runs & Upgrades',
@@ -684,25 +838,26 @@ def pages():
                  (f'{P}trophy-guide/', 'Encyclopedia & Trophies')
              ]),
 
-        spec('new-evolutions', 'Ball x Pit New Evolutions: Free-Update Recipe Index',
-             'Find Ball x Pit recipes added by Regal, Shadow and Naturalist, with update filters and links to ingredient routes. Risen Ballbylon is marked separately.',
-             'New Ball x Pit evolutions: find what your old chart misses',
-             'Filter below by Regal, Shadow, Naturalist, or Risen Ballbylon—or use the quick set buttons—to see all 47 post-launch ball evolutions and 11 post-launch passive evolutions with instant ingredient trees and shareable URLs.',
+        spec('new-evolutions', 'Ball x Pit New Evolutions: Risen Ballbylon & Updates',
+             'All 47 post-launch Ball x Pit evolutions, including all 20 Risen Ballbylon DLC recipes (Beast, Force, Water, Wood), passives, and shareable routes.',
+             'Risen Ballbylon & New Evolutions',
+             'Risen Ballbylon adds 20 ball evolutions (Beast, Force, Water, Wood) plus Mystic Dipper and Eyeless Spyglass. Filter all 47 post-launch recipes below and copy shareable route URLs.',
              [
-                 ('lookup', 'Look up an added recipe', '@new-tool'),
-                 ('risen', 'Risen Ballbylon: 20 new ball evolutions (Beast, Force, Water, Wood)',
+                 ('lookup', 'Look up a Risen Ballbylon or update recipe', '@new-tool'),
+                 ('risen', 'All 20 Risen Ballbylon evolutions (Beast, Force, Water, Wood)',
                   media_grid([
                       ('evolution-result-card', 'Risen Ballbylon evolved ball stat card showing damage scaling and secondary explosion effect',
                        'Risen Ballbylon 20 new balls', f'Beast, Force, Water, and Wood expand the chart to 89 evolutions—jump straight to <a href="{evo_url("Kaiju", set_name="Risen Ballbylon")}">Kaiju</a>, <a href="{evo_url("Mudslide", set_name="Risen Ballbylon")}">Mudslide</a>, or <a href="{evo_url("Tsunami", set_name="Risen Ballbylon")}">Tsunami</a>.'),
                       ('fusion-core-action', 'Fusion Core evolution interface combining three leveled components in Ball x Pit',
-                       'Multi-step post-launch chains', f'Shadow and Naturalist chains like <a href="{evo_url("Reaper")}">Reaper</a>, <a href="{evo_url("X Ray")}">X Ray</a>, and 4-input <a href="{evo_url("Elemental")}">Elemental</a> are easiest to plan with carried slots checked.')
+                       'Multi-step post-launch chains', f'Plan <a href="{evo_url("Mudslide", set_name="Risen Ballbylon")}">Mudslide</a> (Landslide + Water), <a href="{evo_url("Reaper")}">Reaper</a>, <a href="{evo_url("X Ray")}">X Ray</a>, and 4-input <a href="{evo_url("Elemental")}">Elemental</a> with carried slots checked.')
                   ]) + paras(
-                      f'The Risen Ballbylon paid expansion ($6.99, launched 12 November 2026) adds four new base ball types—Beast, Force, Water, and Wood—and 20 new ball evolutions. Highlights include <a href="{evo_url("Kaiju", set_name="Risen Ballbylon")}">Kaiju</a> (Beast + Earthquake), <a href="{evo_url("Hedgehog", set_name="Risen Ballbylon")}">Hedgehog</a> (Beast + Bleed), <a href="{evo_url("Misfortune", set_name="Risen Ballbylon")}">Misfortune</a> (Force + Dark), <a href="{evo_url("Stalagmite", set_name="Risen Ballbylon")}">Stalagmite</a> (Force + Earthquake), <a href="{evo_url("Waterfall", set_name="Risen Ballbylon")}">Waterfall</a> (Force + Water), <a href="{evo_url("Tsunami", set_name="Risen Ballbylon")}">Tsunami</a> (Water + Earthquake), and <a href="{evo_url("Mudslide", set_name="Risen Ballbylon")}">Mudslide</a> (Landslide + Water).',
-                      'Open the full ' + link('risen-ballbylon', 'Risen Ballbylon DLC guide') + ' for all 4 sky stages, Crystals, 4 sky bosses, and 8 new heroes.'
+                      f'The Risen Ballbylon expansion ($6.99, launched 12 November 2026) adds 24 new balls—4 base types (<strong>Beast</strong>, <strong>Force</strong>, <strong>Water</strong>, <strong>Wood</strong>) plus the 20 evolutions below—and 2 passive evolutions (<a href="{passive_url("Mystic Dipper")}">Mystic Dipper</a> and <a href="{passive_url("Eyeless Spyglass")}">Eyeless Spyglass</a>). Level both ingredients to Level 3 in-run, then select Evolution at a Fusion Core. Click any <strong>Plan</strong> button below to load its full chain into the workbench above.'
+                  ) + '@risen-ball-table' + paras(
+                      'For all 4 sky stages, 4 sky bosses, 8 new characters, and Crystal Monolith buildings, open the ' + link('risen-ballbylon', 'Risen Ballbylon DLC guide') + '.'
                   )),
                  ('naturalist', 'Naturalist: Flesh and four-input Elemental', paras(
                      f'The 6 August 2026 free update added Flesh-based routes plus the four-ingredient <a href="{evo_url("Elemental", set_name="Naturalist")}">Elemental</a> (Burn + Freeze + Earthquake + Wind). Check your ball capacity before chasing Elemental. In English charts, Flesh + Cell is named Offspring (sometimes called Embryo) and Flesh + Stone is named Petrify (sometimes called Medusa).',
-                     '<span id="elemental"></span>Naturalist also added The Ballbearer (extra ball slots, no passives) and The Hoary Hoarder (8 passive slots, two ball slots), making it easier to dedicate a run to either ball or item recipes.'
+                     f'<span id="elemental"></span>Naturalist also added <a href="{combo_url(hero="ballbearer", anchor="ballbearer-partners")}">The Ballbearer</a> (double ball slots, no passives) and The Hoary Hoarder (8 passive slots, two ball slots), making it easier to dedicate a run to either ball or item recipes.'
                  )),
                  ('shadow', 'Shadow: Time and longer chains', paras(
                      f'The 27 April 2026 free update introduced Time-based evolutions, <a href="{evo_url("Reaper", set_name="Shadow")}">Reaper</a> (Soul Sucker + Heart Swallower), and <a href="{evo_url("X Ray", set_name="Shadow")}">X Ray</a> (Holy Laser + Laser Beam). Expand Reaper or X Ray in the workbench above before committing so you see every base ingredient needed.'
@@ -710,18 +865,20 @@ def pages():
                  ('regal', 'Regal: start with Stone', paras(
                      f'The 26 January 2026 free update added Stone-based recipes. Iron + Stone makes <a href="{evo_url("Steel", set_name="Regal")}">Steel</a>, and Steel + a base Horizontal or Vertical Laser makes <a href="{evo_url("Laser Cutter", set_name="Regal")}">Laser Cutter</a> (Laser Beam does not substitute for the base laser).'
                  )),
-                 ('added-passives', 'Added passive recipes', '@new-passive-table'),
-                 ('chart', 'All post-launch ball recipes', '@new-ball-table')
+                 ('added-passives', 'Added passive recipes (11 post-launch passives)', '@new-passive-table'),
+                 ('chart', 'All 47 post-launch ball recipes', '@new-ball-table'),
+                 ('faq', 'Frequently asked questions', faq_block(new_evo_faq))
              ],
              ['risen-ballbylon', 'evolutions', 'passive-evolutions'],
              actions=[
-                 (new_evo_url(set_name='Risen Ballbylon'), 'Filter Risen Ballbylon (20)'),
+                 ('#risen', 'All 20 Risen Ballbylon Recipes'),
+                 (new_evo_url(set_name='Risen Ballbylon'), 'Filter Risen in Workbench'),
                  (new_evo_url(set_name='Naturalist'), 'Filter Naturalist (10)'),
                  (new_evo_url(set_name='Shadow'), 'Filter Shadow (10)'),
                  (new_evo_url(set_name='Regal'), 'Filter Regal (7)'),
-                 (f'{P}evolutions/', 'All 89 Evolutions'),
                  (f'{P}risen-ballbylon/', 'Risen Ballbylon DLC')
-             ]),
+             ],
+             faq_items=new_evo_faq),
 
         spec('characters', 'Ball x Pit Characters: Houses & Blueprint Unlock Checks',
              'Find the house associated with each Ball x Pit character and check blueprint discovery, materials and construction before expecting a roster unlock.',
@@ -911,20 +1068,30 @@ def pages():
         spec('base-layout', 'Ball x Pit Base Layout Guide: Gold Farm, Harvest & Buildings',
              'Optimize your Ball x Pit base layout for fast Harvest gold farming, stone balance, character stat auras, and Risen Ballbylon Crystal Monoliths.',
              'Ball x Pit base layout: gold farm, harvest & crystal zones',
-             'Cluster Gold Mines in a tight inverted “U” outside the lift so Harvest bounces stay trapped inside. For Risen Ballbylon Crystal Monoliths, place every monolith within 4 tiles of Guard House (indestructible), Unwalled Garden (+45% regrowth), and Chiseled Dwelling (auto-harvest).',
+             'The optimal Ball x Pit base layout eliminates empty bounce tiles across four zones: a 3-3-1 inverted-U Gold Mine pocket right outside the lift (reset Harvest fees via quick pit deaths), Veteran’s Hut centered inside your character-house ring (+30% XP), infinite-growth buildings (Capitolium, Grand Museum) beside stat buffers, and Risen Ballbylon Crystal Monoliths within 4 tiles of Guard House, Unwalled Garden, and Chiseled Dwelling.',
              [
-                 ('gold-farm', 'The Gold Mine horseshoe setup (highest payoff)',
+                 ('layout-planner', 'Optimal base layout blueprints (switch by stage)', '@layout-switcher'),
+                 ('gold-farm', 'The Gold Mine horseshoe & Harvest reset loop',
                   media_grid([
                       ('base-horseshoe-gold', 'Compact New Ballbylon town base layout with clustered buildings, mines, and 71,716 gold in Ball x Pit',
                        'Tight compact blocks beat sprawl', 'Use mines, guilds, and character houses as your own walls so Harvest ricochets stay trapped inside high-value resource pockets.'),
                       ('upgrade-loadout-ui', 'Town and run resource summary showing Wood, Stone, Gold, and upgrade choices in Ball x Pit',
-                       'Convert excess gold via Market', 'Run dedicated Gold Mine Harvest bursts, then swap excess Gold through the Market whenever Stone or Wood stalls construction.')
+                       'Convert excess gold via Market', 'Run dedicated Gold Mine Harvest bursts, reset costs in a quick run, and swap excess Gold or Wheat through the Market whenever Stone or Wood stalls construction.')
                   ]) + items(
                       'Place 3 Gold Mines on the left, 3 on the right, and 1 across the back directly in front of the lift exit, leaving a narrow central bounce pocket.',
                       'Before a dedicated gold-farming Harvest, temporarily unassign workers from non-essential nodes and stack them into your clustered Gold Mines.',
-                      'Launch Harvest straight into the pocket so characters bounce repeatedly inside the enclosed box, then buy extra harvests while costs remain low.',
-                      'Reassign workers back to Stone, Wood, and Wheat once your gold target is met, and use the Market to convert excess Gold into other materials.'
-                  ) + paras('Never scatter Gold Mines across the map—empty space wastes bounce time and cuts gold per Harvest dramatically.')),
+                      'Launch Harvest straight into the pocket so characters ping-pong inside the enclosed box, buying extra harvests while fees stay low.',
+                      '<strong>Harvest fee reset loop:</strong> Once extra Harvest costs spike, start any pit run and let your character die immediately to reset Harvest time and fees back to base values, then repeat.',
+                      'Reassign workers back to Stone, Wood, and Wheat once your gold target is met, and use the Market to convert surplus Wheat or Gold into bottleneck materials.'
+                  ) + paras('Never scatter Gold Mines across the map—empty space wastes bounce momentum and cuts gold per Harvest dramatically.')),
+                 ('endgame-grid', 'Endgame zero-waste district layout (Veteran’s Hut & infinite buildings)',
+                  table(['Town zone', 'Core buildings to place', 'Exact spatial rule & payoff'], [
+                      ['Center: XP Housing Ring', '<strong>Veteran’s Hut</strong> surrounded by all character houses', 'Keeps every resident inside Veteran’s Hut’s +30% XP aura; leave an expansion edge for the 8 Risen Ballbylon houses'],
+                      ['Output Core: Infinite Builders', '<strong>Capitolium</strong>, <strong>Grand Museum</strong>, Hospital, Wagon Factory, Warrior’s/Marksman’s Guilds', 'Cluster infinite-growth resource sinks beside stat buffers (Iron Fortress, Captain’s Quarters, Abbey) and match production node ratios to their ongoing costs'],
+                      ['Outer Perimeter: Bounce Walls', '<strong>Stone Quarries</strong>, Lumbermills, Wheat Farms & passive houses', 'Line the outer cliffs with functional production rows and narrow Harvester aisles instead of empty gaps so workers never waste air time']
+                  ]) + paras(
+                      'Passive resource structures that produce without assigned workers belong inside your main Harvest sweep zone, while active workers rotate onto whichever material bottlenecks your next Capitolium or house upgrade.'
+                  )),
                  ('crystal-setup', 'Risen Ballbylon Crystal Monolith layout rules',
                   table(['Crystal Monolith strategy', 'Buildings to group together', 'Exact effect & best use'], [
                       ['Indestructible passive farm (Recommended)', '<strong>Guard House</strong> (Sentinel) + <strong>Chiseled Dwelling</strong> (Scrupulous Scoundrel) + <strong>Unwalled Garden</strong> (Wallbreaker)', 'Monoliths within 4 tiles of Guard House never break; Chiseled Dwelling auto-harvests every 10 min; Unwalled Garden speeds regrowth +45%'],
@@ -937,24 +1104,27 @@ def pages():
                   table(['Stage', 'Priority layout goal', 'Key buildings to group'], [
                       ['Early game', 'Narrow funnel directly outside the lift', 'Active construction sites, Wheat Farms, Lumberyards, and first Gold Mines'],
                       ['Mid game', 'Solve the Stone bottleneck', 'Tight Stone Quarry maze with Wheat Fields woven into aisles + Workers Guild upgrades'],
-                      ['Late game', 'Compact aura and stat districts', 'Cluster character houses inside Abbey/XP and stat-booster radii (Veteran’s Hut, Captain’s Quarters, Alchemist)'],
+                      ['Late game', 'Zero-waste aura and infinite-builder grid', 'Veteran’s Hut housing ring + Capitolium/Grand Museum core + Iron Fortress/Captain’s Quarters buffers'],
                       ['Risen Ballbylon', 'Automated Crystal Monolith district', 'Crystal Monoliths + Guard House + Unwalled Garden + Chiseled Dwelling']
                   ]) + paras('Use functional buildings (mines, guilds, market stalls) as physical perimeter walls rather than leaving gaps against the outer cliffs.')),
                  ('tips', 'Quick Harvest and upgrade checklist',
                   items(
                       'Watch building highlight colors: blue means you can afford the upgrade now; red means you are short on resources.',
-                      'Reposition unfinished character houses directly in front of the lift until their construction meter fills, then move them into your stat-aura cluster.',
+                      'Reposition unfinished character houses directly in front of the lift until their construction meter fills, then move them into your Veteran’s Hut XP ring.',
                       'Upgrade economy and Workers Guild capacity before building empty cosmetic sprawl.'
-                  ) + paras('Still missing a character’s house blueprint? Filter the ' + link('characters', '30-character unlock database') + ' or start with the ' + link('beginners-guide', 'Beginner’s guide') + '.'))
+                  ) + paras('Still missing a character’s house blueprint? Filter the ' + link('characters', '30-character unlock database') + ', pick top pairings in ' + link('best-character-combinations', 'Best Character Combinations') + ', or start with the ' + link('beginners-guide', 'Beginner’s guide') + '.')),
+                 ('faq', 'Frequently asked questions', faq_block(base_layout_faq))
              ],
              ['risen-ballbylon', 'characters', 'beginners-guide'],
              actions=[
-                 ('#crystal-setup', 'Crystal Monolith Setup'),
-                 ('#gold-farm', 'Gold Mine Horseshoe'),
+                 ('#layout-planner', 'Switch 4 Layout Blueprints'),
+                 ('#gold-farm', 'Gold Mine U-Shape & Reset'),
+                 ('#endgame-grid', 'Endgame Zero-Waste Grid'),
+                 ('#crystal-setup', 'Crystal Monolith 4-Tile Rule'),
                  (char_url(release='Risen Ballbylon'), '8 Crystal Hero Houses'),
-                 (f'{P}risen-ballbylon/', 'Risen Ballbylon DLC'),
-                 (f'{P}beginners-guide/', 'Beginner Loop')
-             ]),
+                 (f'{P}risen-ballbylon/', 'Risen Ballbylon DLC')
+             ],
+             faq_items=base_layout_faq),
 
         spec('new-game-plus', 'Ball x Pit New Game Plus & Fast Mode Guide: Unlock & Gears',
              'How to unlock New Game Plus (NG+) in Ball x Pit, how Fast Mode auto-credits lower tiers, and how to earn NG+ gears without getting stuck.',
