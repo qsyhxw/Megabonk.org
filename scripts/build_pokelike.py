@@ -121,6 +121,18 @@ def format_date_es(iso_date: str) -> str:
     return f"{d} de {MONTHS_ES[mo]} de {y}"
 
 
+def format_mega_tier(t_val) -> str:
+    if isinstance(t_val, int) or (isinstance(t_val, str) and t_val.isdigit()):
+        return f"Tier {t_val}"
+    return str(t_val)
+
+
+def mega_tier_sort_key(t_val):
+    if isinstance(t_val, int) or (isinstance(t_val, str) and t_val.isdigit()):
+        return (0, int(t_val), "")
+    return (1, 0, str(t_val))
+
+
 def compute_metrics(data: dict) -> dict:
     traits = data["traits"]
     megas = data["megas"]
@@ -132,8 +144,9 @@ def compute_metrics(data: dict) -> dict:
     max_trait_tiers = max((len(t.get("all_tiers") or []) for t in traits), default=12)
     mega_tier_counts = {}
     for mg in megas:
-        t_val = int(mg["tier"])
-        mega_tier_counts[t_val] = mega_tier_counts.get(t_val, 0) + 1
+        raw_t = mg["tier"]
+        t_key = int(raw_t) if (isinstance(raw_t, int) or (isinstance(raw_t, str) and raw_t.isdigit())) else str(raw_t)
+        mega_tier_counts[t_key] = mega_tier_counts.get(t_key, 0) + 1
     starter_megas_count = sum(1 for mg in megas if mg.get("starter"))
     checked_date = data["meta"].get("checked_date", BUILD_DATE)
     return {
@@ -149,11 +162,15 @@ def compute_metrics(data: dict) -> dict:
         "spiremon_route_rule_es": data["meta"]["spiremon_route_rule_es"],
         "spiremon_l5_fallback_en": data["meta"]["spiremon_l5_fallback_en"],
         "spiremon_l5_fallback_es": data["meta"]["spiremon_l5_fallback_es"],
+        "charx_event_en": data["meta"].get("charx_event_en", ""),
+        "charx_event_es": data["meta"].get("charx_event_es", ""),
+        "og_spiremon_en": data["meta"].get("og_spiremon_en", ""),
+        "og_spiremon_es": data["meta"].get("og_spiremon_es", ""),
         "patch_title": data["meta"]["patch_title"],
         "traits_count": len(traits),
         "max_trait_tiers": max_trait_tiers,
         "megas_count": len(megas),
-        "mega_tier_counts": dict(sorted(mega_tier_counts.items())),
+        "mega_tier_counts": dict(sorted(mega_tier_counts.items(), key=lambda kv: mega_tier_sort_key(kv[0]))),
         "starter_megas_count": starter_megas_count,
         "relics_count": len(relics),
         "retired_relics_count": int(data["meta"]["retired_relics_count"]),
@@ -301,7 +318,7 @@ def build_home(data: dict, m: dict, email: str) -> tuple:
         (f"How many Mega Evolutions are in Pokelike v{ver}?", f"Pokelike v{ver} includes {m['megas_count']} Mega Evolutions with dedicated Mega Stones, 6-stat profiles, and unique Mega Abilities such as Verdant Heart, Double Barrel, and Solar Flare."),
         ("What is the difference between Classic and Nuzlocke Story mode?", "In Classic mode you can revive and keep fainted teammates. In Nuzlocke mode any fainted Pokémon is lost permanently—with one official exception: Rival (Silver) battles do not permanently faint your team if you win."),
         ("How many Relics and Items exist in Pokelike?", f"Pokelike v{ver} contains {m['active_items_total']} active items in the in-game Item Guide: {m['relics_count']} active Relics (passives), {m['held_count']} Held Items, and {m['usable_count']} Usable Items, plus {m['sig_items_count']} signature items."),
-        ("What do you unlock by beating Battle Tower Hardcore?", f"Clearing Battle Tower Hardcore stages 1 through {m['tower_stages_count']} awards escalating milestones including 2,000–10,000 Pokédollars, Shards, a Mega Token at Stage 6, 3 Aurora Eggs at Stage 7, and 10 Ultra Tickets at Stage 8."),
+        ("What do you unlock by beating Battle Tower Hardcore?", f"Clearing Battle Tower Hardcore stages 1 through {m['tower_stages_count']} awards escalating milestones including 2,000–10,000 Pokédollars, Shards, a Mega Token at Stage 6, 3 Aurora Eggs at Stage 7, 10 Ultra Tickets at Stage 8, and an Aurora Charmander starter (or Aurora Egg if owned) in the Stage 9 Mega Charizard X event until January 15."),
         ("Is there a Spanish guide for Pokelike?", f"Yes. Open our dedicated Spanish guide at /pokelike/es/ for v{ver} beginner tips, Battle Tower Traits, 8 featured Mega Evolution priorities with official Spanish ability names, and links to the full English databases."),
     ]
 
@@ -313,7 +330,7 @@ def build_home(data: dict, m: dict, email: str) -> tuple:
         f'<a class="pk-deck-card m-items" href="{BASE}items-relics/"><img class="pk-icon" src="/assets/pokelike/icons/items.webp" width="{iw}" height="{ih}" alt="" loading="eager"><div class="pk-deck-body"><strong>{m["active_items_total"]} Items &amp; Relics</strong><span>Search all {m["relics_count"]} Relics, {m["held_count"]} Held Items &amp; {m["usable_count"]} Usables.</span></div></a>'
         f'<a class="pk-deck-card m-story" href="{BASE}regions-battle-tower/"><img class="pk-icon" src="/assets/pokelike/icons/story.webp" width="{iw}" height="{ih}" alt="" loading="eager"><div class="pk-deck-body"><strong>{m["regions_count"]} Regions &amp; Battle Tower</strong><span>Kanto–Kalos Story stats, Nuzlocke rules &amp; {m["tower_stages_count"]} Hardcore rewards.</span></div></a>'
         f'<a class="pk-deck-card m-es" href="{BASE}es/"><img class="pk-icon" src="/assets/pokelike/icons/ranked.webp" width="{iw}" height="{ih}" alt="" loading="eager"><div class="pk-deck-body"><strong>Guía en Español (ES)</strong><span>Consejos, Traits, Torre Batalla y 8 Megas en español oficial.</span></div></a>'
-        f'<a class="pk-deck-card m-patch" href="{BASE}regions-battle-tower/#updates"><img class="pk-icon" src="/assets/pokelike/icons/pokesort.webp" width="{iw}" height="{ih}" alt="" loading="eager"><div class="pk-deck-body"><strong>v{esc(ver)} Patch &amp; Pokésort</strong><span>SpireMon Gen 2, weekly Out With The Old &amp; daily Pokésort.</span></div></a>'
+        f'<a class="pk-deck-card m-patch" href="{BASE}regions-battle-tower/#updates"><img class="pk-icon" src="/assets/pokelike/icons/pokesort.webp" width="{iw}" height="{ih}" alt="" loading="eager"><div class="pk-deck-body"><strong>v{esc(ver)} Patch &amp; Pokésort</strong><span>OG SpireMon Gen 2, Mega Charizard X &amp; offline play.</span></div></a>'
         "</div>"
         '<div class="pk-quick-grid">'
         f'<a href="{BASE}dragon-trait-build/">Dragon Trait Build</a>'
@@ -361,12 +378,12 @@ def build_home(data: dict, m: dict, email: str) -> tuple:
         '<li><strong>Build a tight 4–6 Pokémon core early.</strong> Keep Fire, Water, Grass, or Ground coverage ready before adding late-game sweepers, and avoid diluting your Battle Tower upgrade pool with weak catches.</li>'
         f'<li><strong>Stack type synergies once you enter Battle Tower.</strong> Every type contributes toward {m["traits_count"]} passive Traits up to Tier {max_t}—start with high-impact offensive lines like Fire, Flying, Dragon, or Electric from our <a href="/pokelike/traits/">Pokelike Traits database</a>.</li>'
         f'<li><strong>Target high-value Relics, Held Items, and Mega Stones.</strong> Choice Band (+40% physical damage, −20% DEF), Choice Specs (+30% special damage), Leftovers, and Eviolite carry deep runs—filter all {m["active_items_total"]} entries in <a href="/pokelike/items-relics/">Items &amp; Relics</a> and all {m["megas_count"]} stones in <a href="/pokelike/mega-evolutions/">Mega Evolutions</a>.</li>'
-        f'<li><strong>Claim daily Pokésort and seasonal rewards.</strong> Daily Pokésort awards 500 Pokédollars per puzzle, while v{esc(ver)} adds SpireMon Gen 2 (Challenge mode) and the weekly Out With The Old rotation.</li>'
+        f'<li><strong>Claim daily Pokésort and seasonal rewards.</strong> Daily Pokésort awards 500 Pokédollars per puzzle, while v{esc(ver)} adds OG SpireMon Gen 2 (69 Johto cards), the Mega Charizard X Kalos Tower event (until January 15), and offline play from the menu.</li>'
         "</ol></section>"
         f'<section id="updates"><h2>Recent Pokelike updates (v{esc(ver)})</h2>'
         f"<p>Pokelike ships weekly updates—{m['patch_notes_total']} recorded patches from v1.1 (March 11, 2026) through <strong>v{esc(ver)} ({esc(m['patch_date'])})</strong>. Recent releases:</p>"
         f"<ul>{patch_list}</ul>"
-        f'<p>Check the <a href="/pokelike/regions-battle-tower/#updates">full v{esc(ver)} patch notes breakdown</a> for SpireMon Gen 2 rules ({esc(m["spiremon_route_rule_en"])}; shiny Ultra Beast at Level 5—{esc(m["spiremon_l5_fallback_en"])}—and shiny Celebi at Level 10) and Farewell / Clean Sweep weekly rules.</p>'
+        f'<p>Check the <a href="/pokelike/regions-battle-tower/#updates">full v{esc(ver)} patch notes breakdown</a> for {esc(m["og_spiremon_en"])}, the {esc(m["charx_event_en"])}, and ongoing SpireMon Gen 2 rules ({esc(m["spiremon_route_rule_en"])}; Level 5 shiny Ultra Beast—{esc(m["spiremon_l5_fallback_en"])}—and Level 10 shiny Celebi).</p>'
         "</section>"
         '<section id="identity"><h2>Pokelike vs Pokelite, Pokelike2 &amp; PokéLit</h2>'
         "<p><strong>Pokelike</strong> (hosted at <strong>pokelike.xyz</strong>, developed by Beezy and team) is a turn-based/route-drafting Pokémon roguelike. Do not confuse it with similarly named fan games:</p>"
@@ -527,7 +544,7 @@ def build_megas(data: dict, m: dict) -> tuple:
             f'<tr id="mega-{sl}" data-filter-item data-slug="{sl}" data-name="{esc(mg["mega_name"])}" '
             f'data-type="{esc(t_attr)}" data-tier="{mg["tier"]}" data-starter="{st_flag}" '
             f'data-bst="{mg["bst"]}" data-spe="{st["spe"]}" data-atk="{max(st["atk"], st["spa"])}" data-search="{esc(search)}">'
-            f'<td><strong>{esc(mg["mega_name"])}</strong><span class="sub-meta">{esc(mg["stone_name"])} · Tier {mg["tier"]}{" · Starter" if mg.get("starter") else ""}{name_extra}</span></td>'
+            f'<td><strong>{esc(mg["mega_name"])}</strong><span class="sub-meta">{esc(mg["stone_name"])} · {esc(format_mega_tier(mg["tier"]))}{" · Starter" if mg.get("starter") else ""}{name_extra}</span></td>'
             f'<td>{type_pills(mg["types"])}</td>'
             f'<td><strong>{mg["bst"]}</strong><span class="sub-meta">HP {st["hp"]} / Atk {st["atk"]} / Def {st["def"]} / SpA {st["spa"]} / SpD {st["spd"]} / Spe {st["spe"]}</span></td>'
             f'<td><strong>{esc(mg["ability_name_en"])}:</strong> {esc(mg["ability_desc_en"])}</td></tr>'
@@ -535,8 +552,8 @@ def build_megas(data: dict, m: dict) -> tuple:
 
     faqs = [
         (f"How many Mega Evolutions are in Pokelike v{ver}?", f"Pokelike v{ver} contains {m['megas_count']} Mega Stones and {m['megas_count']} corresponding Mega Evolutions, each with updated 6-stat profiles and a dedicated Mega Ability."),
-        ("How do you earn Mega Tokens and Mega Stones?", f"Clearing Stage 6 of Battle Tower Hardcore awards 1 Mega Token, and Mega Weekend or seasonal events grant additional stone opportunities. Check our Regions & Battle Tower page for the complete {m['tower_stages_count']}-stage Hardcore reward table."),
-        ("Which Mega Evolutions are strongest for Battle Tower?", "Community clears favor Mega Blaziken (Attack scaling on ally KOs), Mega Charizard Y (Solar Flare burst), Mega Blastoise (Double Barrel triggers on-hit effects twice), and Mega Kangaskhan (multi-hit synergy with Relics)."),
+        ("How do you earn Mega Tokens and Mega Stones?", f"Clearing Stage 6 of Battle Tower Hardcore awards 1 Mega Token for standard Challenge MVP stones, while Charizardite X unlocks permanently by beating the Kalos Battle Tower Mega Charizard X event on Normal (until January 15, 2027). Check our Regions & Battle Tower page for the complete {m['tower_stages_count']}-stage Hardcore reward table."),
+        ("Which Mega Evolutions are strongest for Battle Tower?", "Community clears favor Mega Blaziken (Attack scaling on ally KOs), Mega Charizard Y (Solar Flare burst), Mega Charizard X (Blue Flames Fire/Dragon +30% damage), Mega Blastoise (Double Barrel triggers on-hit effects twice), and Mega Kangaskhan (multi-hit synergy with Relics)."),
     ]
 
     top_bst = megas[0]
@@ -549,7 +566,7 @@ def build_megas(data: dict, m: dict) -> tuple:
 
     type_opts = "".join(f'<option value="{t}">{t}</option>' for t in ALL_TYPES)
     tier_opts = "".join(
-        f'<option value="{tv}">Tier {tv} ({cnt})</option>'
+        f'<option value="{esc(tv)}">{esc(format_mega_tier(tv))} ({cnt})</option>'
         for tv, cnt in m["mega_tier_counts"].items()
     )
     filter_ui = (
@@ -585,7 +602,7 @@ def build_megas(data: dict, m: dict) -> tuple:
             '<div class="pk-card-grid">'
             f'<div class="pk-card"><h3>Mega Rayquaza (Earth\'s Protector)</h3><p>Leads raw BST at 780 while canceling weaknesses/resistances and boosting Flying moves by +30%—fueling both <a href="{BASE}traits/?trait=dragon">Dragon</a> and <a href="{BASE}traits/?trait=flying">Flying</a> S-tier Traits. <a href="{BASE}mega-rayquaza-build/">Read Mega Rayquaza Build →</a></p></div>'
             f'<div class="pk-card"><h3>Mega Blastoise (Double Barrel)</h3><p>On-hit effects trigger twice—turning <a href="{BASE}traits/?trait=water">Water Trait</a> debuffs, Poison stacks, and proc-based Relics into double value every turn. <a href="{BASE}items-relics/?type=Water">Water Relics →</a></p></div>'
-            f'<div class="pk-card"><h3>Mega Charizard Y &amp; Mega Blaziken</h3><p>High-BST Fire sweepers that pair naturally with <a href="{BASE}fire-trait-build/">Fire</a> and Flying S-tier Traits to sweep Steel and Dragon walls before taking return damage.</p></div>'
+            f'<div class="pk-card"><h3>Mega Charizard X, Charizard Y &amp; Mega Blaziken</h3><p>High-BST Fire sweepers that pair naturally with <a href="{BASE}fire-trait-build/">Fire</a>, <a href="{BASE}dragon-trait-build/">Dragon</a>, and Flying S-tier Traits—Mega Charizard X (v{esc(ver)} Kalos event) adds Blue Flames (+30% Fire/Dragon adaptive hits), and owning both X and Y lets you choose at run start.</p></div>'
             "</div>"
             + img_fig("/assets/pokelike/frames/patch-notes-800.webp", f"Pokelike v{ver} Patch Notes screen detailing SpireMon Gen 2 and seasonal events")
             + img_fig("/assets/pokelike/frames/item-guide-800.webp", "Pokelike Item Guide listing Relics that pair with Mega Evolutions and type Traits")
@@ -596,7 +613,7 @@ def build_megas(data: dict, m: dict) -> tuple:
     main_html = render_guide_main(
         eyebrow=f"POKELIKE · PATCH v{ver} MEGA DATABASE",
         h1=f"Pokelike Mega Evolutions: All {m['megas_count']} Stones & Abilities",
-        byline=f"Megabonk.org · Updated {UPDATED_EN} · Patch v{ver}",
+        byline=f"Megabonk.org · Updated {m['checked_date_en']} · Patch v{ver}",
         answer_html=answer,
         sections=sections,
     )
@@ -734,12 +751,12 @@ def build_regions(data: dict, m: dict) -> tuple:
     faqs = [
         (f"How many Story regions are playable in Pokelike v{ver}?", f"Story mode includes {m['regions_count']} playable regions—Kanto, Johto, Hoenn, Sinnoh, Unova, and Kalos—totaling {m['story_dex_total']} regional Pokédex entries and {m['story_ach_total']} regional achievements."),
         ("How do you unlock Johto, Hoenn, Sinnoh, Unova, and Kalos?", "Regions unlock sequentially: clear Kanto first to open Johto, then progress through each generation in order across Story and Main Battle Towers."),
-        (f"What is new in Pokelike v{ver} {m['patch_title']}?", f"Released {m['patch_date_en']}, v{ver} brings back SpireMon Gen 2 (a 10-level card-battler Challenge where {m['spiremon_route_rule_en']}, awarding a random shiny Ultra Beast at Level 5—{m['spiremon_l5_fallback_en']}—and a shiny Celebi at Level 10) plus the weekly Out With The Old challenge (Farewell removes 1 teammate after every boss and passes its types to the replacement; beating Farewell unlocks Clean Sweep, where 2 leave after every third boss)."),
+        (f"What is new in Pokelike v{ver} {m['patch_title']}?", f"Released {m['patch_date_en']}, v{ver} adds {m['og_spiremon_en']}, the {m['charx_event_en']} (with Mega ability Blue Flames: Fire or Dragon whichever hits harder, +30% damage), offline play from the menu, a dedicated Whole-Team Achievements section, and Alola Tower Poipole catches. In SpireMon Gen 2, {m['spiremon_route_rule_en']} and Level 5 {m['spiremon_l5_fallback_en']}."),
     ]
 
     answer = (
         f'<p>Pokelike v{esc(ver)} features <strong>{m["regions_count"]} Story regions</strong> (Kanto through Kalos, {m["story_dex_total"]} regional Pokédex slots and {m["story_ach_total"]} achievements) playable in Classic or Nuzlocke, '
-        f'plus <strong>{m["tower_stages_count"]} Battle Tower Hardcore reward stages</strong> culminating in 1 Mega Token (Stage 6), 3 Aurora Eggs + 10,000 PD (Stage 7), and 10 Ultra Tickets (Stage 8).</p>'
+        f'plus <strong>{m["tower_stages_count"]} Battle Tower Hardcore reward stages</strong> culminating in 1 Mega Token (Stage 6), 3 Aurora Eggs + 10,000 PD (Stage 7), 10 Ultra Tickets (Stage 8), and the Mega Charizard X Event Aurora Charmander starter (Stage 9, until Jan 15).</p>'
         f'<div class="answer-actions">{external_btn(data["meta"]["official_site"], "Play Pokelike (pokelike.xyz)")}'
         f'<a class="pk-btn-sec" href="{BASE}traits/">Battle Tower Traits Guide</a></div>'
     )
@@ -772,8 +789,8 @@ def build_regions(data: dict, m: dict) -> tuple:
             + f'<table><thead><tr><th>Hardcore Stage</th><th>Milestone Reward (v{esc(ver)})</th></tr></thead><tbody>{hc_rows}</tbody></table></div>'
         )),
         ("updates", f"Patch v{ver} {m['patch_title']} & Recent History", (
-            img_fig("/assets/pokelike/frames/patch-notes-800.webp", f"Pokelike v{ver} Patch Notes modal highlighting SpireMon Gen 2 and Out With The Old weekly")
-            + f"<p>Pokelike v{esc(ver)} ({esc(m['patch_date'])}) introduces <strong>SpireMon Gen 2</strong> (10-level card battle challenge where {esc(m['spiremon_route_rule_en'])}, with a shiny Ultra Beast at Level 5—{esc(m['spiremon_l5_fallback_en'])}—and shiny Celebi at Level 10) and the weekly <strong>Out With The Old</strong> challenge: on the first difficulty (<strong>Farewell</strong>), one teammate leaves after every boss and passes all of its types onto the replacement; clearing Farewell unlocks <strong>Clean Sweep</strong>, where two teammates leave after every third boss.</p>"
+            img_fig("/assets/pokelike/frames/patch-notes-800.webp", f"Pokelike v{ver} Patch Notes modal highlighting OG SpireMon Gen 2 and Mega Charizard X")
+            + f"<p>Pokelike v{esc(ver)} ({esc(m['patch_date'])}) introduces two major additions: <strong>OG SpireMon Gen 2</strong> ({esc(m['og_spiremon_en'])}) and the <strong>{esc(m['charx_event_en'])}</strong>, featuring new Mega ability <strong>Blue Flames</strong> (each attack is Fire or Dragon, whichever hits harder, for +30% damage). v{esc(ver)} also adds <strong>Offline play</strong> (download from the menu and sync progress back online), a dedicated whole-team Achievements section with in-run eligibility hints, and Alola Tower Poipole catches. Ongoing SpireMon Gen 2 runs keep the hotfix rule where {esc(m['spiremon_route_rule_en'])} and Level 5 {esc(m['spiremon_l5_fallback_en'])}.</p>"
             + '<div class="table-wrap" tabindex="0" role="region" aria-label="Recent Pokelike patch notes">'
             + f'<table><thead><tr><th>Version</th><th>Date</th><th>Release Title</th></tr></thead><tbody>{patch_rows}</tbody></table></div>'
         )),
@@ -790,7 +807,7 @@ def build_regions(data: dict, m: dict) -> tuple:
     html_out = render_shell(
         rel_url=f"{BASE}regions-battle-tower/",
         title=f"Pokelike Regions, Battle Tower & Hardcore Rewards (v{ver})",
-        desc=f"All {m['regions_count']} Pokelike Story regions (Kanto–Kalos), Nuzlocke rules, {m['tower_stages_count']} Battle Tower Hardcore rewards, and v{ver} SpireMon Gen 2 notes.",
+        desc=f"All {m['regions_count']} Pokelike Story regions (Kanto–Kalos), Nuzlocke rules, {m['tower_stages_count']} Battle Tower Hardcore rewards, and v{ver} OG SpireMon Gen 2 & Mega Charizard X notes.",
         body_html=main_html,
         version=ver,
         format_name="database",
@@ -819,7 +836,7 @@ def build_es(data: dict, m: dict, email: str) -> tuple:
         ("¿Hace falta descargar APK para jugar a Pokelike en el móvil?", "No. Puedes jugar gratis directamente desde el navegador en pokelike.xyz en PC o móvil y añadirlo a la pantalla de inicio como PWA sin instalar APKs externos."),
         ("¿Cuáles son los mejores Traits en la Torre Batalla de Pokelike?", "Según las valoraciones comunitarias, Fuego (+1 a +12 etapas de Ataque y At. Esp. al inicio), Volador (+1 a +12 de Velocidad al equipo) y Dragón (+1 a +12 por KO) lideran los pisos altos; Acero (hasta 90% reducción de daño) y Fantasma (ejecución hasta 50% PS) destacan en Hardcore."),
         (f"¿Cuántas Megaevoluciones y Reliquias tiene Pokelike v{ver}?", f"La versión v{ver} incluye {m['megas_count']} Megaevoluciones con habilidades exclusivas y {m['active_items_total']} objetos activos ({m['relics_count']} Reliquias pasivas, {m['held_count']} objetos equipables y {m['usable_count']} consumibles)."),
-        ("¿Qué recompensas da la Torre Batalla en modo Hardcore?", f"Superar las {m['tower_stages_count']} fases Hardcore otorga hasta 10.000 Pokédólares, Shards, 1 Mega Token en la fase 6, 3 Aurora Eggs en la fase 7 y 10 Ultra Tickets en la fase 8."),
+        ("¿Qué recompensas da la Torre Batalla en modo Hardcore?", f"Superar las {m['tower_stages_count']} fases Hardcore otorga hasta 10.000 Pokédólares, Shards, 1 Mega Token en la fase 6, 3 Aurora Eggs en la fase 7, 10 Ultra Tickets en la fase 8 y un Charmander Aurora inicial (o Huevo Aurora) en la fase 9 del evento Mega-Charizard X hasta el 15 de enero."),
         ("¿Qué diferencia hay entre Pokelike y Pokelite?", f"Pokelike (pokelike.xyz) es el roguelike por turnos desarrollado por Beezy y equipo con Historia de {m['regions_count']} regiones, Torre Batalla de {m['traits_count']} Traits y Pokésort; pokelite.app es un dominio independiente externo a pokelike.xyz."),
     ]
 
@@ -829,7 +846,7 @@ def build_es(data: dict, m: dict, email: str) -> tuple:
         "<ol>"
         "<li><strong>Empieza en Historia (Kanto)</strong> y combate a todos los entrenadores para mantener el nivel sobre los gimnasios.</li>"
         f'<li><strong>Aplica los {m["traits_count"]} Traits en Torre Batalla</strong> usando Pokémon de doble tipo (Charizard, Gyarados, Dragonite) para doblar sinergias.</li>'
-        f'<li><strong>Reclama recompensas diarias y semanales</strong>: Pokésort diario (500 PD) y el evento SpireMon Gen 2 (v{esc(ver)}).</li>'
+        f'<li><strong>Reclama recompensas diarias y eventos v{esc(ver)}</strong>: Pokésort diario (500 PD), OG SpireMon Gen 2 (69 cartas de Johto) y el evento Torre Batalla de Mega-Charizard X hasta el 15 de enero.</li>'
         "</ol>"
         f'<div class="answer-actions">{external_btn(data["meta"]["official_site"], "Jugar a Pokelike (pokelike.xyz)")}'
         f'<a class="pk-btn-sec" href="{BASE}traits/">Tabla completa de {m["traits_count"]} Traits (EN)</a></div>'
@@ -843,7 +860,7 @@ def build_es(data: dict, m: dict, email: str) -> tuple:
             "<li><strong>Equilibra tu equipo desde el principio (4–6 Pokémon).</strong> Cubre Fuego, Agua y Planta/Tierra antes de perseguir sweepers tardíos; en Torre Batalla mejora solo entre 3 y 6 pilares para no diluir tus Pokéballs.</li>"
             f'<li><strong>Aprovecha los {m["traits_count"]} Traits en Torre Batalla.</strong> Los Pokémon de doble tipo (como Charizard, Gyarados o Dragonite) suman puntos a ambos tipos a la vez. Consulta la <a href="{BASE}traits/">base de datos completa de Traits (EN)</a>.</li>'
             f'<li><strong>Combina Reliquias y objetos equipables clave.</strong> Choice Band (+40% daño físico, −20% DEF), Choice Specs (+30% especial), Lucky Egg y Leftovers marcan la diferencia en pisos altos — filtra los {m["active_items_total"]} objetos en <a href="{BASE}items-relics/">Items &amp; Relics (EN)</a>.</li>'
-            f'<li><strong>Completa el Pokésort diario y el reto SpireMon Gen 2 (v{esc(ver)}).</strong> Pokésort otorga 500 Pokédólares al día; en SpireMon Gen 2 {esc(m["spiremon_route_rule_es"])}, el nivel 5 premia con un Ultraente variocolor ({esc(m["spiremon_l5_fallback_es"])}) y el nivel 10 con Celebi variocolor.</li>'
+            f'<li><strong>Completa el Pokésort diario y las novedades de v{esc(ver)}.</strong> Pokésort otorga 500 Pokédólares al día; {esc(m["og_spiremon_es"])}. Además, en el {esc(m["charx_event_es"])}, y el menú ya permite jugar sin conexión. En SpireMon Gen 2 {esc(m["spiremon_route_rule_es"])} y el nivel 5 {esc(m["spiremon_l5_fallback_es"])}.</li>'
             "</ol>"
         )),
         ("traits-es", "Mejores Traits para Torre Batalla (Tier Comunitario S y A)", (
@@ -861,7 +878,7 @@ def build_es(data: dict, m: dict, email: str) -> tuple:
         ("regiones-es", f"Las {m['regions_count']} regiones de Historia y recompensas Hardcore", (
             img_fig("/assets/pokelike/frames/story-regions-800.webp", f"Selector de las {m['regions_count']} regiones de Historia en Pokelike de Kanto a Kalos")
             + f"<p>El modo Historia abarca <strong>Kanto, Johto, Hoenn, Sinnoh, Unova y Kalos</strong> ({m['story_dex_total']} entradas de Pokédex y {m['story_ach_total']} logros). "
-            f'En modo Nuzlocke cualquier Pokémon debilitado se pierde para siempre, excepto en combates contra el Rival (Silver) si ganas la batalla. Consulta la tabla completa de recompensas Hardcore (hasta Mega Token en fase 6 y 10 Ultra Tickets en fase 8) en <a href="{BASE}regions-battle-tower/">Regions &amp; Battle Tower (EN)</a>.</p>'
+            f'En modo Nuzlocke cualquier Pokémon debilitado se pierde para siempre, excepto en combates contra el Rival (Silver) si ganas la batalla. Consulta la tabla completa de recompensas Hardcore (hasta Mega Token en fase 6, 10 Ultra Tickets en fase 8 y Charmander Aurora en la fase 9 del evento Mega-Charizard X) en <a href="{BASE}regions-battle-tower/">Regions &amp; Battle Tower (EN)</a>.</p>'
         )),
         ("faq", "Preguntas frecuentes", (
             faq_html(faqs)
@@ -1001,7 +1018,7 @@ def build_trait_build_page(data: dict, m: dict, trait_name: str, slug: str, pair
         for idx, val in enumerate(tiers, 1)
     )
     mega_rows = "".join(
-        f'<tr><td><strong>{esc(mg["mega_name"])}</strong><span class="sub-meta">{esc(mg["stone_name"])} · Tier {mg["tier"]}'
+        f'<tr><td><strong>{esc(mg["mega_name"])}</strong><span class="sub-meta">{esc(mg["stone_name"])} · {esc(format_mega_tier(mg["tier"]))}'
         + (f' · <a href="{BASE}mega-rayquaza-build/">Full Guide</a>' if slugify(mg["mega_name"]) == "mega-rayquaza" else f' · <a href="{BASE}mega-evolutions/?mega={slugify(mg["mega_name"])}">Inspect in DB</a>')
         + f'</span></td><td>{type_pills(mg["types"])}</td>'
         + f'<td><strong>{mg["bst"]}</strong><span class="sub-meta">HP {mg["stats"]["hp"]} / Atk {mg["stats"]["atk"]} / SpA {mg["stats"]["spa"]} / Spe {mg["stats"]["spe"]}</span></td>'
@@ -1124,7 +1141,7 @@ def build_mega_rayquaza_page(data: dict, m: dict) -> tuple:
         for r in relics_both[:16]
     )
     peer_rows = "".join(
-        f'<tr><td><strong>{esc(mg["mega_name"])}</strong><span class="sub-meta">{esc(mg["stone_name"])} · Tier {mg["tier"]}</span></td>'
+        f'<tr><td><strong>{esc(mg["mega_name"])}</strong><span class="sub-meta">{esc(mg["stone_name"])} · {esc(format_mega_tier(mg["tier"]))}</span></td>'
         f'<td>{type_pills(mg["types"])}</td><td><strong>{mg["bst"]}</strong> (Atk {mg["stats"]["atk"]} / SpA {mg["stats"]["spa"]} / Spe {mg["stats"]["spe"]})</td>'
         f'<td><strong>{esc(mg["ability_name_en"])}:</strong> {esc(mg["ability_desc_en"])}</td></tr>'
         for mg in peers
@@ -1269,7 +1286,7 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
         "pages": [
             {"slug": "", "title": f"Pokelike Guide & Wiki (v{ver})", "section": "home", "nav_label": "Overview", "updated": m["checked_date"]},
             {"slug": "traits", "title": f"All {m['traits_count']} Battle Tower Traits", "section": "traits", "nav_label": "Traits", "updated": BUILD_DATE, "related": ["mega-evolutions", "items-relics", "regions-battle-tower", "es"]},
-            {"slug": "mega-evolutions", "title": f"All {m['megas_count']} Mega Evolutions", "section": "megas", "nav_label": "Megas", "updated": BUILD_DATE, "related": ["traits", "items-relics", "regions-battle-tower", "es"]},
+            {"slug": "mega-evolutions", "title": f"All {m['megas_count']} Mega Evolutions", "section": "megas", "nav_label": "Megas", "updated": m["checked_date"], "related": ["traits", "items-relics", "regions-battle-tower", "es"]},
             {"slug": "items-relics", "title": f"{m['active_items_total']} Items & Relics", "section": "items", "nav_label": "Items & Relics", "updated": BUILD_DATE, "related": ["traits", "mega-evolutions", "regions-battle-tower", "es"]},
             {"slug": "regions-battle-tower", "title": f"{m['regions_count']} Regions & Battle Tower", "section": "regions", "nav_label": "Regions & Tower", "updated": m["checked_date"], "related": ["traits", "mega-evolutions", "items-relics", "es"]},
             {"slug": "dragon-trait-build", "title": f"Dragon Trait Build Guide (v{ver})", "section": "traits", "nav_label": "Dragon Build", "updated": m["checked_date"], "related": ["traits", "mega-rayquaza-build", "fire-trait-build", "mega-evolutions", "items-relics"]},
@@ -1673,7 +1690,7 @@ def self_test() -> None:
     must(mm["active_items_total"] == m0["active_items_total"] - 1, "active_items_total mutation mismatch")
     for rel_m, h_m in out_m.items():
         must("v9.99" in h_m, f"mutated version missing in header/body of {rel_m}")
-        must("v3.12" not in h_m, f"stale literal v3.12 leaked in {rel_m}")
+        must(f"v{m0['version']}" not in h_m, f"stale literal v{m0['version']} leaked in {rel_m}")
     must("<h1>Pokelike Guide &amp; Wiki (v9.99)</h1>" in out_m[f"{GAME}/index.html"], "hub H1 version not derived")
     must(f"Starter Megas ({mm['starter_megas_count']})" in out_m[f"{GAME}/index.html"], "hub starter megas count not derived")
     must(f"All {mm['traits_count']} Synergies" in out_m[f"{GAME}/traits/index.html"], "traits title count not derived")

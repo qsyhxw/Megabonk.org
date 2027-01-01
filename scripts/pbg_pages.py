@@ -20,7 +20,7 @@ USAGE_URL = "https://pbranked.com/usage"
 ADS = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
 UPDATED = "2027-01-01"
 UPDATED_LABEL = "1 January 2027"
-MOBILE_UPDATED_LABEL = "30 December 2026"
+MOBILE_UPDATED_LABEL = "2 January 2027"
 TIER_UPDATED_LABEL = "1 January 2027"
 
 BUILD_GUIDES = {
@@ -529,6 +529,8 @@ def build_mobile():
         ["<strong>Graphics</strong>", "Light (smoother on weak phones)", "Cuts visual load on older Android/iPhone devices; reload applies it from your next battle."],
         ["<strong>Battle view</strong>", "2D", "Keep 2D on mid-range or older phones instead of 3D (beta) for steadier frame timing."],
         ["<strong>Full screen battles</strong>", "On (Android / Desktop)", "Requests full screen and attempts landscape orientation lock when a match begins (behavior depends on browser support)."],
+        ["<strong>Battle layout</strong>", "Auto (or Vertical / Landscape)", "Choose Auto (fits the screen), force Vertical (phone upright) or lock Landscape; saved locally and applied from your next battle."],
+        ["<strong>Phone buttons</strong>", "Move and resize", "Shown on touchscreens under Trainer → Settings (open from the main menu outside a battle) to drag and resize the stick, Dodge, Guard, Moves, Team and Mega controls; saved locally per orientation and Auto/Manual mode."],
         ["<strong>Calm camera</strong>", "On", "Removes screen shake and battle zoom-ins; helps keep touch targets steady on smaller screens."],
         ["<strong>Auto attacks for me</strong>", "Off (hybrid touch)", "Lets Auto handle movement and dodging while you tap moves 1–4 yourself—easiest mobile control mode."],
         ["<strong>Start every battle in Manual</strong>", "Off at first", "Enable only after you are comfortable using the landscape left-side stick or arena drag."],
@@ -592,6 +594,7 @@ def build_mobile():
 <ul class="pbg-prose">
   <li><strong>Landscape fixed stick (Manual):</strong> When you rotate your phone sideways and switch to Manual, PB Ranked displays a fixed movement stick in the space to the left of the arena so your thumb does not block your Pokémon.</li>
   <li><strong>Arena drag (Manual):</strong> You can also steer by dragging directly on the battle arena and tapping the <strong>Dodge</strong> (1.5 s cooldown) and <strong>Guard</strong> (0.5 s brace, 65% damage cut) buttons.</li>
+  <li><strong>Custom button layout &amp; orientation (touchscreens):</strong> Under Trainer → Settings you can switch <strong>Battle layout</strong> between <em>Auto</em>, <em>Vertical (phone upright)</em> and <em>Landscape</em>, or tap <strong>Phone buttons → Move and resize</strong> from the main menu (outside a battle) to drag and resize the stick, Dodge, Guard, Moves, Team and Mega controls; changes save locally on that phone per orientation and Auto/Manual mode.</li>
   <li><strong>Hybrid touch mode (recommended for phones):</strong> Leave Auto on, then open Trainer Settings and uncheck <strong>Auto attacks for me</strong>. Your fighter automatically dodges and repositions while you focus on calling moves 1–4, bench switches and Mega Evolution.</li>
   <li><strong>Bluetooth controllers:</strong> Pair an Xbox, PlayStation or Switch Pro controller to your phone or PC and press any button in-game to switch prompts automatically. See every default button in our <a href="/pokemon-battlegrounds/ranks/#controls-table">Full Controls &amp; Rules Guide</a>, load a phone-friendly squad in our <a href="/pokemon-battlegrounds/team-builder/?preset=beginner-auto-3v3">3v3 Team Builder</a>, and check live win rates on the <a href="/pokemon-battlegrounds/tier-list/?mode=all_3v3#all-fighters">Pokémon Battlegrounds Tier List</a>.</li>
 </ul>
