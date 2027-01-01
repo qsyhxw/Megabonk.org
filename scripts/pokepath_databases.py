@@ -563,7 +563,10 @@ def render_bosses_page(doc, tools_v, shell_fn, ads_fn, strip_fn):
 
     route_detail_links = {
         '1-1': '/pokepath/route-1-1/',
+        '1-2': '/pokepath/bosses/celebi/',
         '1-3': '/pokepath/route-1-3/',
+        '1-4': '/pokepath/bosses/zapdos/',
+        '2-1': '/pokepath/bosses/moltres/',
         '3-3': '/pokepath/route-3-3/',
         '5-1': '/pokepath/route-5-1/',
     }

@@ -26,6 +26,12 @@ from pokepath_databases import (
     render_secrets_page,
     secret_counts,
 )
+from pokepath_entities import (
+    render_boss_entity_page,
+    render_gold_farming_page,
+    render_legacy_loadout_box,
+    render_team_builder_page,
+)
 from pokepath_pages import PAGES
 from site_analytics import write_html
 
@@ -34,6 +40,9 @@ BASE = '/pokepath/'
 A = '/assets/pokepath/'
 MEDIA = {
     'route-1-1': ('/assets/pokepath/route-1-1.png', 480, 416, 'Route 1-1 terrain and enemy path', ''),
+    'route-1-2': ('/assets/pokepath/route-1-2.webp', 480, 416, 'Route 1-2 forest terrain with 6 Mountain tiles and twin paths', ''),
+    'route-1-4': ('/assets/pokepath/route-1-4.webp', 480, 416, 'Route 1-4 winding path with eastern Mountain ridge for Zapdos', ''),
+    'route-2-1': ('/assets/pokepath/route-2-1.webp', 480, 416, 'Route 2-1 desert dual-path terrain for Moltres', ''),
     'route-3-3': ('/assets/pokepath/route-3-3.png', 480, 416, 'Route 3-3 terrain and enemy path', ''),
     'route-5-1': ('/assets/pokepath/route-5-1.png', 480, 416, 'Route 5-1 terrain and enemy path', ''),
     'start': ('/assets/pokepath/start-800.webp', 1280, 720,
@@ -56,6 +65,10 @@ MEDIA = {
                  'PokéPath TD Mega Evolutions and Primal Reversions grid', ''),
     'card-challenges': ('/assets/pokepath/card-challenges-480.webp', 480, 270,
                         'PokéPath TD Challenge Mode route reward Pokémon and Mega Stones', ''),
+    'card-builder': ('/assets/pokepath/card-builder-480.webp', 480, 270,
+                     'PokéPath TD 6-slot Team Builder and Lv100 DPS units grid', ''),
+    'card-gold': ('/assets/pokepath/card-gold-480.webp', 480, 270,
+                  'PokéPath TD Persian, Ditto, Thievul and Amulet Coin gold farming grid', ''),
 }
 PAGES.extend(json.loads((ROOT / 'data/pokepath-guides.json').read_text(encoding='utf8')))
 HOME_PAGE = PAGES[0]
@@ -83,6 +96,9 @@ def load_datasets():
         'sec': load_json('data/pokepath-secrets.json'),
         'boss': load_json('data/pokepath-bosses.json'),
         'top': load_json('data/pokepath-top-units.json'),
+        'builder': load_json('data/pokepath-builder.json'),
+        'gold': load_json('data/pokepath-gold.json'),
+        'boss_guides': load_json('data/pokepath-boss-guides.json'),
     }
 
 
@@ -105,10 +121,17 @@ def sync_manifest_counts(m, ds):
     n_routes, n_chal_mega, _w16, _w712 = chal_counts(ds['chal'])
     n_sec_tot, n_sec_maps, n_sec_hid, n_sec_par, n_sec_hit, n_sec_iun = secret_counts(ds['sec'])
     n_boss_tot, n_boss_main, n_boss_sec, _b1, _b2, _b3 = boss_counts(ds['boss'])
+    n_tb_units = len(ds['builder']['units'])
+    n_tb_presets = len(ds['builder']['presets'])
+    n_gold_worlds = len(ds['gold']['challenge_treasures'])
 
     for card in m.get('cards', []):
         href = card.get('href')
-        if href == 'games-like-pokepath/':
+        if href == 'team-builder/':
+            card['blurb'] = f'Build 6-slot teams across {n_tb_units} Lv100 units with Sunflora/Comfey aura math, {n_tb_presets} presets and URL sharing.'
+        elif href == 'gold-farming-build/':
+            card['blurb'] = f'Slot-1 Persian + Ditto Greed, Amulet Coin scaling, {n_gold_worlds}-World 1-Ribbon treasures and Bicycle setup.'
+        elif href == 'games-like-pokepath/':
             card['blurb'] = f'Filter {n_all} live Pokémon fan games across TD, roguelite, idle and survivors—plus {n_caution} warnings.'
         elif href == 'items/':
             card['label'] = f'All {n_items} Items & Mega Stones'
@@ -168,7 +191,9 @@ def sync_manifest_counts(m, ds):
 
     for p in m.get('pages', []):
         sl = p.get('slug')
-        if sl == 'games-like-pokepath':
+        if sl == 'team-builder':
+            p['title'] = f'PokéPath TD Team Builder & Lv100 DPS Calculator ({n_tb_units} Units)'
+        elif sl == 'games-like-pokepath':
             p['title'] = f'{n_all} Pokémon Fan Games Like PokéPath TD (2026 Live List)'
         elif sl == 'items':
             p['title'] = f'PokéPath TD Items List — All {n_items} Items & Mega Stones'
@@ -210,9 +235,9 @@ def homepage(ds=None):
     bg = ''
     hero = h.hero(
         kicker='Independent player guides · Route tower defense', title='PokéPath TD ', sub='game &amp; player guides',
-        deck='Filter Build 1.8.2 items, Mega Evolutions, Challenge Mode rewards, Worlds 1–12 bosses, 45 hidden unlocks and active reward codes.',
-        status=['Browser · Free', 'Play page 1.8.2', 'Updated 25 Dec 2026', 'Unofficial fan guide'],
-        actions=[('Pick a guide ↓', '#guides', False), ('Open the game', '#play', True)], bg_attr=bg)
+        deck='Build 1.8.2 Team Builder (72 Lv100 units), Gold Farming, 207 items, Mega Evolutions, Challenge rewards, Worlds 1–12 bosses and 45 hidden unlocks.',
+        status=['Browser · Free', 'Play page 1.8.2', 'Updated 2 Jan 2027', 'Unofficial fan guide'],
+        actions=[('Open Team Builder →', '/pokepath/team-builder/', False), ('Pick a guide ↓', '#guides', True)], bg_attr=bg)
     cards = h.cards(heading='Pick the job you have right now', bg_attr=bg).replace(
         '<section class="pp-tasks" id="guides"', '<section class="pp-tasks" id="guides" data-hub-entries', 1
     )
@@ -248,7 +273,7 @@ def shell(route, page, body_cls, extra_css, main, og_type='article', extra_js=''
 <link rel="stylesheet" href="{A}theme.css?v={theme_v}">{extra_css}{extra_js}
 </head><body class="guide-layout pp-theme {body_cls}"{fmt_attr}>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><a class="brand" href="{BASE}" aria-label="PokéPath TD guide home"><span>Poké<b>Path</b> TD<small>Guides &amp; route help</small></span></a>
+<header class="top"><div class="wrap"><a class="brand" href="{BASE}" aria-label="PokéPath TD guide home"><img src="{A}logo.svg" width="36" height="36" alt=""><span>Poké<b>Path</b> TD<small>Guides &amp; route help</small></span></a>
 <nav class="desktop-nav" aria-label="PokéPath navigation"></nav>
 <details class="mobile-nav"><summary>Menu</summary><nav class="mobile-links" aria-label="PokéPath mobile navigation"></nav></details></div></header>
 {main}
@@ -263,6 +288,8 @@ def ads(html):
 
 
 def format_byline(updated):
+    if updated == '2027-01-02':
+        return 'Megabonk.org editors · Build 1.8.2 · Updated 2 January 2027'
     if updated == '2026-12-25':
         return 'Megabonk.org editors · Build 1.8.2 · Updated 25 December 2026'
     if updated == '2026-12-23':
@@ -276,8 +303,9 @@ def format_byline(updated):
     return 'Megabonk.org editors · Build 1.7.3 · Updated 25 November 2026'
 
 
-def task_main(page, m, top_doc=None):
+def task_main(page, m, top_doc=None, legacy_upgrades=None):
     role_table, dps_block = render_best_pokemon_tables(top_doc) if (page['slug'] == 'best-pokemon' and top_doc) else ('', '')
+    strip_html, card_html = render_legacy_loadout_box((legacy_upgrades or {}).get(page['slug']))
     sections = []
     for position, (identifier, heading, body) in enumerate(page['sections']):
         if body == '__ROLE_TABLE__':
@@ -289,12 +317,13 @@ def task_main(page, m, top_doc=None):
         elif body == '__DPS_BLOCK__':
             body = dps_block
         media = figure(page['image']) if position == 0 else ''
-        sections.append(f'<section id="{identifier}"><h2>{heading}</h2>{body}{media}</section>')
+        lead_card = card_html if position == 0 else ''
+        sections.append(f'<section id="{identifier}"><h2>{heading}</h2>{lead_card}{body}{media}</section>')
     toc = ''.join(f'<a href="#{identifier}">{heading}</a>' for identifier, heading, _ in page['sections'])
     byline = format_byline(m['by'].get(page['slug'], {}).get('updated', '2026-11-25'))
     return (f'<main class="wrap" id="main"><header class="article-head" id="guide"><p class="eyebrow">PokéPath TD · Route tower defense</p>'
             f'<h1>{page["heading"]}</h1><div class="answer"><p>{page["answer"]}</p></div>'
-            f'<p class="byline">{byline}</p></header>'
+            f'<p class="byline">{byline}</p>{strip_html}</header>'
             f'<div class="article-layout"><nav class="toc" aria-label="On this page">{toc}</nav><article class="prose">{"".join(sections)}'
             f'<p><a href="#guide">Back to top ↑</a></p></article></div></main>')
 
@@ -537,6 +566,11 @@ def sync_integrations(tools_v):
         'pokepath/items/index.html',
         'pokepath/evolutions/index.html',
         'pokepath/challenges/index.html',
+        'pokepath/team-builder/index.html',
+        'pokepath/gold-farming-build/index.html',
+        'pokepath/bosses/moltres/index.html',
+        'pokepath/bosses/celebi/index.html',
+        'pokepath/bosses/zapdos/index.html',
     ]
     tool_pages = [
         'pokepath/games-like-pokepath/index.html',
@@ -545,13 +579,14 @@ def sync_integrations(tools_v):
         'pokepath/challenges/index.html',
         'pokepath/secret-pokemon/index.html',
         'pokepath/route-bosses/index.html',
+        'pokepath/team-builder/index.html',
     ]
     tools_src = f'/assets/pokepath/tools.js?v={tools_v}'
     tools_entry = {
         'id': 'pokepath-tools',
         'kind': 'functional',
         'enabled': True,
-        'authorization': '2026-12-25 PokéPath TD (/buquan): local in-memory filter/sort script for 6 PokéPath database pages (games-like-pokepath, items, evolutions, challenges, secret-pokemon, route-bosses); zero network or storage.',
+        'authorization': '2027-01-02 PokéPath TD (/buquan): local in-memory filter/sort & zero-storage URL-shareable Team Builder script for 7 PokéPath tool/database pages; zero network or browser storage.',
         'include': tool_pages,
         'exclude': [],
         'checks': [
@@ -588,8 +623,8 @@ def sync_integrations(tools_v):
         changed = True
 
     cur_ref = str(cfg.get('change_reference', ''))
-    if changed and (not cur_ref or cur_ref[:10] < '2026-12-25'):
-        cfg['change_reference'] = '2026-12-25 PokéPath TD (/buquan): add items/evolutions/challenges to NitroPay Site 2373 & expand local tools.js to 6 database pages.'
+    if changed and (not cur_ref or cur_ref[:10] < '2027-01-02'):
+        cfg['change_reference'] = '2027-01-02 PokéPath TD (/buquan): add team-builder, gold-farming-build & 3 boss guides to NitroPay Site 2373 and expand zero-storage tools.js to 7 pages.'
 
     new_text = json.dumps(cfg, ensure_ascii=False, indent=2) + '\n'
     new_bytes = new_text.replace('\n', eol).encode('utf-8')
@@ -616,7 +651,7 @@ def build():
             html = shell(route, page, 'pp-hub', f'<link rel="stylesheet" href="{A}hub.css">', main, 'website', data_format='hub')
         else:
             fmt_by_slug = {'codes': 'codes', 'mobile': 'platform', 'best-pokemon': 'other'}
-            html = shell(route, page, 'pp-guide', '', task_main(page, m, ds['top']), data_format=fmt_by_slug.get(page['slug'], ''))
+            html = shell(route, page, 'pp-guide', '', task_main(page, m, ds['top'], ds['boss_guides'].get('legacy_upgrades')), data_format=fmt_by_slug.get(page['slug'], 'build' if page['slug'].startswith('route-') else ''))
         html = strip_source_links(ads(html))
         target = ROOT / route.strip('/') / 'index.html'
         outputs.append((target, html))
@@ -628,7 +663,16 @@ def build():
         ('challenges', render_challenges_page(ds['chal'], tools_v, shell, ads, strip_source_links), 'data/pokepath-challenges.json (2026-12-25)'),
         ('secret-pokemon', render_secrets_page(ds['sec'], tools_v, shell, ads, strip_source_links, figure), 'data/pokepath-secrets.json (2026-12-25)'),
         ('route-bosses', render_bosses_page(ds['boss'], tools_v, shell, ads, strip_source_links), 'data/pokepath-bosses.json (2026-12-25)'),
+        ('team-builder', render_team_builder_page(ds['builder'], tools_v, shell, ads, strip_source_links), 'data/pokepath-builder.json (2027-01-02)'),
+        ('gold-farming-build', render_gold_farming_page(ds['gold'], shell, ads, strip_source_links), 'data/pokepath-gold.json (2027-01-02)'),
     ]
+    bg_doc = ds['boss_guides']
+    for bp in bg_doc['boss_pages']:
+        db_renders.append((
+            bp['slug'],
+            render_boss_entity_page(bp, bg_doc['version'], bg_doc['updated_display'], shell, ads, strip_source_links, figure),
+            'data/pokepath-boss-guides.json (2027-01-02)',
+        ))
     for slug, (html, qs), src_note in db_renders:
         target = ROOT / 'pokepath' / slug / 'index.html'
         outputs.append((target, html))
@@ -713,8 +757,8 @@ def privacy():
     s = raw.decode('utf-8')
     section = (
         '<h2 id="pokepath">PokéPath TD guides</h2>'
-        '<p>Reviewed 25 December 2026. These pages host no game client, account or save and embed no third-party game window. '
-        'The local filter and sort tools on the PokéPath TD database pages (Items, Mega Evolutions, Challenge Rewards, Secrets, Route Bosses, and Games Like PokéPath TD) run entirely in your browser in memory only, without sending input or storing personal data. '
+        '<p>Reviewed 2 January 2027. These pages host no game client, account or save and embed no third-party game window. '
+        'The local filter, sort, and 6-slot Team Builder tools on the PokéPath TD pages (Team Builder, Items, Mega Evolutions, Challenge Rewards, Secrets, Route Bosses, and Games Like PokéPath TD) run locally in your browser with no cookies or localStorage; Team Builder sharing encodes slot selections into URL query parameters (?team=/&amp;terrain=), which may appear in standard page-view URLs logged by the site analytics and hosting services described above. '
         'Links to pokepath.gg, itch.io, its wiki and community threads open the destination site in a new tab only when you click them, and that site then applies its own privacy practices. '
         'Ordinary PokéPath TD guide pages inherit Megabonk.org’s site-wide NitroPay advertising (Site 2373) and Umami/GA4 analytics services described above; About and Contact carry no advertising. '
         'Cloudflare hosting and possible performance measurement are described above.</p>'
@@ -825,10 +869,24 @@ def self_test():
     mut_home, _ = homepage(mut)
     _require(f'All {n_it1} Items' in mut_home and f'All {n_sc1} Secrets' in mut_home and f'all {n_ch1} Worlds' in mut_home, 'homepage cards failed to mutate')
 
+    # Check team-builder, gold-farming-build & 3 single-entity boss pages
+    n_tb0 = len(ds['builder']['units'])
+    mut['builder']['units'] = mut['builder']['units'][:-1]
+    n_tb1 = len(mut['builder']['units'])
+    tb_html, tb_qs = render_team_builder_page(mut['builder'], tools_v, shell, ads, strip_source_links)
+    _require(f'({n_tb1} Units)' in re.search(r'<title>(.*?)</title>', tb_html, re.S).group(1), 'team-builder title failed to mutate')
+    _require(len(tb_qs) == len(mut['builder']['faqs']), 'team-builder FAQ count mismatch')
+    gf_html, gf_qs = render_gold_farming_page(ds['gold'], shell, ads, strip_source_links)
+    _require('Worlds 1–12' in gf_html and len(gf_qs) == len(ds['gold']['faqs']), 'gold-farming-build check failed')
+    for bp in ds['boss_guides']['boss_pages']:
+        bp_html, bp_qs = render_boss_entity_page(bp, ds['boss_guides']['version'], ds['boss_guides']['updated_display'], shell, ads, strip_source_links, figure)
+        _require(bp['boss_name'] in bp_html and f'?preset={bp["preset_id"]}' in bp_html and len(bp_qs) == len(bp['faqs']), f'boss page {bp["slug"]} check failed')
+
     print(
-        f'SELF-TEST PASS: all 6 datasets mutated cleanly '
+        f'SELF-TEST PASS: all datasets mutated cleanly '
         f'(items {n_it0}->{n_it1}, evo {n_ev0}->{n_ev1}, chal {n_ch0}->{n_ch1}, '
-        f'sec {n_sc0}->{n_sc1}, boss {n_bs0}->{n_bs1}, sim {n_sim0}->{n_sim1}/{c_sim0}->{c_sim1})'
+        f'sec {n_sc0}->{n_sc1}, boss {n_bs0}->{n_bs1}, sim {n_sim0}->{n_sim1}/{c_sim0}->{c_sim1}, '
+        f'builder {n_tb0}->{n_tb1}, boss_pages={len(ds["boss_guides"]["boss_pages"])})'
     )
 
 

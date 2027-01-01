@@ -1,5 +1,5 @@
 {
- "_note": "PokéPath TD page manifest (SOP v3.24-3.102, 02 §2.6, §5.1-5.2). Nav, breadcrumbs, related guides, footer, hub cards, updates, groups, FAQ, sitemap and registries come from here; scripts/build_pokepath.py renders the pages and runs scripts/register_page.py last.",
+ "_note": "PokéPath TD page manifest (SOP v3.24-3.142, 02 §2.6, §5.1-5.2). Nav, breadcrumbs, related guides, footer, hub cards, updates, groups, FAQ, sitemap and registries come from here; scripts/build_pokepath.py renders the pages and runs scripts/register_page.py last.",
  "game": "pokepath",
  "name": "PokéPath TD",
  "base": "/pokepath/",
@@ -37,6 +37,11 @@
  ],
  "nav_extra": [
   {
+   "label": "Team Builder",
+   "href": "/pokepath/team-builder/",
+   "slug": "team-builder"
+  },
+  {
    "label": "More games",
    "href": "/#more-games"
   }
@@ -50,9 +55,9 @@
  },
  "footer": {
   "name": "PokéPath TD guides",
-  "tagline": "Filter Build 1.8.2 items, Mega Evolutions, Challenge rewards, Worlds 1–12 bosses and 45 hidden unlocks in Khydra’s Pokémon tower defense game.",
+  "tagline": "Build 1.8.2 Team Builder, Gold Farming, 207 items, Mega Evolutions, Challenge rewards, Worlds 1–12 bosses and 45 hidden unlocks in Khydra’s Pokémon tower defense game.",
   "disclaimer": "Unofficial fan guide. Not affiliated with Khydra, Nox or Nintendo; Pokémon names and artwork belong to their rights holders.",
-  "version": "Play page 1.8.2 · checked 25 Dec 2026",
+  "version": "Play page 1.8.2 · checked 2 Jan 2027",
   "columns": [
    {
     "label": "Start",
@@ -67,8 +72,8 @@
       "href": "/pokepath/#start"
      },
      {
-      "label": "Match a guide to your build",
-      "href": "/pokepath/#version"
+      "label": "Gold & Money Farm Build",
+      "href": "/pokepath/gold-farming-build/"
      }
     ]
    },
@@ -129,10 +134,28 @@
  },
  "cards": [
   {
+   "label": "Team Builder & Lv100 DPS",
+   "href": "team-builder/",
+   "thumb": "card-builder",
+   "blurb": "Build 6-slot teams across 72 Lv100 units with Sunflora/Comfey aura math, 8 presets and URL sharing."
+  },
+  {
+   "label": "Gold & Money Farm Build",
+   "href": "gold-farming-build/",
+   "thumb": "card-gold",
+   "blurb": "Slot-1 Persian + Ditto Greed, Amulet Coin scaling, 12-World 1-Ribbon treasures and Bicycle setup."
+  },
+  {
+   "label": "Best Pokémon & Lv100 DPS",
+   "href": "best-pokemon/",
+   "thumb": "card-team",
+   "blurb": "Role picks, top Build 1.8.2 Lv100 DPS units, gold farming and 1.8.1 balance shifts."
+  },
+  {
    "label": "All 207 Items & Mega Stones",
    "href": "items/",
    "thumb": "card-items",
-   "blurb": "Filter 207 Build 1.8.2 items across Shop, Challenge rewards, 44 Mega Stones and 2 hidden stones."
+   "blurb": "Filter 207 Build 1.8.2 items across Shop, Challenge rewards, 42 Mega Stones, 2 Primal Orbs and 2 hidden stones."
   },
   {
    "label": "Mega Evolutions & Forms",
@@ -144,7 +167,7 @@
    "label": "Challenge Mode Rewards",
    "href": "challenges/",
    "thumb": "card-challenges",
-   "blurb": "Unlock prerequisites plus all 48 Worlds 1–12 route Pokémon and Mega Stone ribbon rewards."
+   "blurb": "Unlock prerequisites plus all 48 Worlds 1–12 route Pokémon and 39 Mega Stone ribbon routes."
   },
   {
    "label": "All 45 Secrets & Puzzles",
@@ -156,34 +179,22 @@
    "label": "Worlds 1–12 Route Bosses",
    "href": "route-bosses/",
    "thumb": "card-route",
-   "blurb": "Filter all 48 main-route and 8 secret map bosses with HP, immunities and recruitment rules."
-  },
-  {
-   "label": "Best Pokémon & Lv100 DPS",
-   "href": "best-pokemon/",
-   "thumb": "card-team",
-   "blurb": "Role picks, top Build 1.8.2 Lv100 DPS units, gold farming and 1.8.1 balance shifts."
+   "blurb": "Filter all 48 main-route and 8 secret map bosses plus 7 dedicated Wave-100 boss guides."
   },
   {
    "label": "Codes & Rewards",
    "href": "codes/",
    "thumb": "card-codes",
    "blurb": "WELCOME_GIFT_25, CHRISTMAS_2026, BOOPKABOO, HALLOWEEN_2026 and MissingNo. terminal steps."
-  },
-  {
-   "label": "Games Like PokéPath TD",
-   "href": "games-like-pokepath/",
-   "thumb": "card-similar",
-   "blurb": "Filter 18 live Pokémon fan games across TD, roguelite, idle and survivors—plus 4 warnings."
   }
  ],
  "preview": {
   "title": "Pick by the job your team is missing",
-  "intro": "From the Build 1.8.2 official Pokédex (checked 25 December 2026). The <a href=\"/pokepath/best-pokemon/#roles\">team &amp; Lv100 DPS guide</a> adds top damage cores.",
+  "intro": "From the Build 1.8.2 official Pokédex (checked 2 January 2027). Test 6-slot combinations live in the <a href=\"/pokepath/team-builder/\">Team Builder &amp; Lv100 DPS calculator</a> or read the <a href=\"/pokepath/best-pokemon/#roles\">team role guide</a>.",
   "rows": [
    [
     "Armored enemies survive",
-    "<strong>Excadrill</strong>: Armor Break doubles damage to armored enemies on field and mountain tiles."
+    "<strong>Excadrill / Machamp / Hawlucha</strong>: Armor Break doubles damage to armored enemies (Hawlucha reaches 235px)."
    ],
    [
     "Groups move through together",
@@ -191,15 +202,22 @@
    ],
    [
     "Invisible enemies pass your damage",
-    "<strong>Xatu</strong> (or <a href=\"/pokepath/items/?item=silph-scope\">Silph Scope</a>): hits invisible enemies; mountain tiles add 100% range."
+    "<strong>Xatu / Grumpig</strong> (or <a href=\"/pokepath/items/?item=silph-scope\">Silph Scope</a>): hits invisible enemies; Mountain Xatu adds +100% range."
    ],
    [
     "Need gold for late upgrades &amp; Bicycle",
-    "<strong>Persian</strong> + <a href=\"/pokepath/items/?item=amulet-coin\">Amulet Coin</a>: Greed earns 10% of target gold per hit on repeatable waves."
+    "<strong>Slot-1 Persian + Ditto</strong> + <a href=\"/pokepath/items/?item=amulet-coin\">Amulet Coin</a> (plus <a href=\"/pokepath/gold-farming-build/#treasures\">World 8 Crown $1B treasure</a>)."
    ]
   ]
  },
  "updates": [
+  {
+   "slug": "team-builder",
+   "date": "2027-01-02",
+   "text": "Launched the zero-storage 6-slot Team Builder & Lv100 DPS Calculator (72 Build 1.8.2 units, 8 boss/farming presets & URL sharing), Gold Farming Build (Worlds 1–12 1-Ribbon treasures) and dedicated Route 2-1 Moltres, Route 1-2 Celebi & Route 1-4 Zapdos boss guides.",
+   "label": "Team Builder & Bosses",
+   "href": "team-builder/"
+  },
   {
    "slug": "items",
    "date": "2026-12-25",
@@ -227,29 +245,22 @@
    "text": "Synced patch 1.8.1: Mimikyu, Zacian, Zamazenta, Suicune, Entei, Manectric and Eelektross buffs; Latios, Mega Latias, Blacephalon and Yveltal nerfs; tower range and Christmas map fixes.",
    "label": "Patch 1.8.1",
    "href": "best-pokemon/#tiers"
-  },
-  {
-   "slug": "codes",
-   "date": "2026-12-08",
-   "text": "Synced patch 1.8.0: Christmas 2026 map code, Routes 11–12, all bosses obtainable and item/filter fixes.",
-   "label": "Patch 1.8.0",
-   "href": "codes/"
   }
  ],
  "groups": [
   {
-   "label": "Start & saves",
-   "text": "Open the game, transfer saves, or try live alternatives.",
+   "label": "Start, tools & saves",
+   "text": "Open the game, build teams live, transfer saves, or try live alternatives.",
    "items": [
     [
-     "#play",
-     "Open the original game",
-     "pokepath.gg/play/"
+     "team-builder/",
+     "Team Builder & Lv100 DPS Calculator",
+     "72 units, 8 presets & URL sharing"
     ],
     [
-     "#start",
-     "First session checklist",
-     "Starter and placement"
+     "gold-farming-build/",
+     "Gold & Money Farm Build",
+     "Persian + Ditto, Amulet Coin & 1-Ribbon cash"
     ],
     [
      "mobile/",
@@ -280,13 +291,18 @@
     [
      "evolutions/",
      "Mega Evolutions & Special Forms",
-     "42 Megas, 2 Primals, Inkay & forms"
+     "42 Megas, 2 Primals & 20 forms"
+    ],
+    [
+     "challenges/",
+     "Challenge Mode Rewards",
+     "48 route Pokémon & 39 Mega Stone routes"
     ]
    ]
   },
   {
-   "label": "Routes, bosses & challenges",
-   "text": "Clear Worlds 1–12 bosses and claim every Challenge Ribbon reward.",
+   "label": "Routes & single-boss guides",
+   "text": "Clear Worlds 1–12 bosses and meet every Wave-100 recruitment rule.",
    "items": [
     [
      "route-bosses/",
@@ -294,9 +310,19 @@
      "48 main + 8 secret bosses & recruitment"
     ],
     [
-     "challenges/",
-     "Challenge Mode Rewards",
-     "48 route Pokémon & 39 Mega Stone routes"
+     "bosses/moltres/",
+     "Route 2-1: how to beat Moltres",
+     "Flame Body & ≥88% fiery-ring recruit"
+    ],
+    [
+     "bosses/celebi/",
+     "Route 1-2: how to beat Celebi",
+     "Time Travel & 7.5s Mountain burst"
+    ],
+    [
+     "bosses/zapdos/",
+     "Route 1-4: how to beat Zapdos",
+     "80k Armor & ≤3 paralysis sniper setup"
     ],
     [
      "route-1-1/",
@@ -349,6 +375,16 @@
    "href": "codes/#listed"
   },
   {
+   "q": "What is the fastest way to farm gold and buy Segmental’s Bicycle in Build 1.8.2?",
+   "a": "Put Persian in Slot 1 so Ditto copies Greed (10% target gold per hit), add Amulet Coin (0.05% damage-to-gold per star) and Comfey, and claim 1-Ribbon Challenge cash treasures in Worlds 5–8 (a single World 8 Crown grants $1,000,000,000 outright). Patch 1.8.0 dropped enemy Spectrier’s gold to 0.",
+   "href": "gold-farming-build/"
+  },
+  {
+   "q": "How do I recruit Moltres, Celebi, and Zapdos in Build 1.8.2?",
+   "a": "Moltres is on Route 2-1 (deal ≥88% of its max HP as direct damage inside its fiery ring), Celebi is on Route 1-2 (defeat within 7.5 seconds after the first waypoint), and Zapdos is on Route 1-4 (defeat while suffering at most 3 Static paralysis effects).",
+   "href": "bosses/moltres/"
+  },
+  {
    "q": "How do I unlock Challenge Mode and earn route Mega Stones?",
    "a": "Challenge Mode requires 540 total stars, at least 30 Pokémon in your box, and a wave-100 clear on the target route. Earn 3 Ribbons for the route's Pokémon reward across all 48 routes and 5 Ribbons for Mega Stones or Primal Orbs.",
    "href": "challenges/"
@@ -364,11 +400,6 @@
    "href": "items/#hidden-stones"
   },
   {
-   "q": "Why is the Wave Manager missing after buying the Bicycle?",
-   "a": "Defeat the wave-100 boss on that map first. On a cleared map, look at the lower left beside your team for the Wave Manager and R repeat toggle.",
-   "href": "route-1-1/#bike"
-  },
-  {
    "q": "How do I move my PokéPath TD save to another device?",
    "a": "Open Settings → Data → Export data → Download on the device that has the progress, then use Import data → Upload .txt → Load save on the new one. Keep the source device until the team and route progress are visible.",
    "href": "mobile/#transfer"
@@ -377,11 +408,6 @@
    "q": "Why does dying in Auto Mode send me back to Wave 1?",
    "a": "Make sure you reached a checkpoint (25, 50, 75, or 100), then open Settings and set Auto Reset to Retry instead of Restart.",
    "href": "mobile/#problems"
-  },
-  {
-   "q": "What are the best Pokémon fan games like PokéPath TD right now?",
-   "a": "PokéDefense and PokeTD are the closest live browser tower defense games, Khydra's own PokéPlunder and PokéRogue cover turn-based roguelites, and PokéClicker or Pokémon Survivors fit AFK and mobile play. Our filterable directory compares 18 live titles and flags 4 suspended or lookalike games.",
-   "href": "games-like-pokepath/"
   }
  ],
  "pages": [
@@ -389,19 +415,45 @@
    "slug": "",
    "title": "PokéPath TD Guide — Original Game, Teams & Route Help",
    "section": "start",
-   "updated": "2026-12-25"
+   "updated": "2027-01-02"
+  },
+  {
+   "slug": "team-builder",
+   "title": "PokéPath TD Team Builder & Lv100 DPS Calculator (72 Units)",
+   "section": "teams",
+   "updated": "2027-01-02",
+   "footer": true,
+   "related": [
+    "best-pokemon",
+    "gold-farming-build",
+    "bosses/moltres",
+    "items"
+   ]
+  },
+  {
+   "slug": "gold-farming-build",
+   "title": "PokéPath TD Gold & Money Farm Build — Persian, Ditto & Bicycle",
+   "section": "teams",
+   "updated": "2027-01-02",
+   "footer": false,
+   "related": [
+    "team-builder",
+    "challenges",
+    "items",
+    "route-1-1"
+   ]
   },
   {
    "slug": "best-pokemon",
    "title": "PokéPath TD Best Pokémon — Team Roles & Upgrade Choices",
    "section": "teams",
-   "updated": "2026-12-25",
+   "updated": "2027-01-02",
    "footer": true,
    "related": [
+    "team-builder",
+    "gold-farming-build",
     "items",
-    "evolutions",
-    "route-bosses",
-    "challenges"
+    "evolutions"
    ]
   },
   {
@@ -413,8 +465,8 @@
    "related": [
     "evolutions",
     "challenges",
-    "best-pokemon",
-    "secret-pokemon"
+    "team-builder",
+    "gold-farming-build"
    ]
   },
   {
@@ -424,10 +476,10 @@
    "updated": "2026-12-25",
    "footer": true,
    "related": [
+    "team-builder",
     "items",
     "best-pokemon",
-    "challenges",
-    "secret-pokemon"
+    "challenges"
    ]
   },
   {
@@ -437,39 +489,47 @@
    "updated": "2026-12-25",
    "footer": true,
    "related": [
+    "gold-farming-build",
     "route-bosses",
     "items",
-    "evolutions",
-    "route-1-3"
+    "bosses/moltres"
    ]
   },
   {
    "slug": "mobile",
    "title": "PokéPath TD Mobile — Android, iPhone & Save Transfer",
    "section": "saves",
-   "updated": "2026-12-25",
+   "updated": "2027-01-02",
    "footer": true,
    "related": [
+    "gold-farming-build",
     "games-like-pokepath",
-    "best-pokemon",
-    "codes"
+    "codes",
+    "team-builder"
    ]
   },
   {
    "slug": "route-1-3",
    "title": "PokéPath TD Route 1-3 — Lunala, Shields & Team Checks",
    "section": "route",
-   "updated": "2026-12-08",
-   "footer": true
+   "updated": "2027-01-02",
+   "footer": false,
+   "related": [
+    "team-builder",
+    "bosses/zapdos",
+    "route-bosses",
+    "items"
+   ]
   },
   {
    "slug": "codes",
    "title": "PokéPath TD Codes — Redemption, Player Codes & Rewards",
    "section": "codes",
-   "updated": "2026-12-25",
+   "updated": "2027-01-02",
    "footer": true,
    "related": [
     "secret-pokemon",
+    "gold-farming-build",
     "items",
     "mobile"
    ]
@@ -478,36 +538,93 @@
    "slug": "about",
    "title": "About the PokéPath TD guide",
    "section": "about",
-   "updated": "2026-12-25",
+   "updated": "2027-01-02",
    "plain": true
   },
   {
    "slug": "contact",
    "title": "Contact the PokéPath TD guide editors",
    "section": "about",
-   "updated": "2026-11-22",
+   "updated": "2027-01-02",
    "plain": true
   },
   {
    "slug": "route-1-1",
    "title": "PokéPath TD Route 1-1 Guide — Shaymin at Wave 100",
    "section": "route",
-   "updated": "2026-11-25",
-   "footer": false
+   "updated": "2027-01-02",
+   "footer": false,
+   "related": [
+    "bosses/celebi",
+    "gold-farming-build",
+    "team-builder",
+    "route-bosses"
+   ]
   },
   {
    "slug": "route-3-3",
    "title": "PokéPath TD Route 3-3 Guide — Regigigas at Wave 100",
    "section": "route",
-   "updated": "2026-11-25",
-   "footer": false
+   "updated": "2027-01-02",
+   "footer": false,
+   "related": [
+    "team-builder",
+    "route-bosses",
+    "bosses/moltres",
+    "evolutions"
+   ]
   },
   {
    "slug": "route-5-1",
    "title": "PokéPath TD Route 5-1 Guide — Tapu Koko at Wave 100",
    "section": "route",
-   "updated": "2026-11-25",
-   "footer": false
+   "updated": "2027-01-02",
+   "footer": false,
+   "related": [
+    "team-builder",
+    "route-bosses",
+    "bosses/moltres",
+    "challenges"
+   ]
+  },
+  {
+   "slug": "bosses/moltres",
+   "title": "PokéPath TD Route 2-1 & Moltres Boss Guide (Build 1.8.2)",
+   "section": "route",
+   "updated": "2027-01-02",
+   "footer": false,
+   "related": [
+    "team-builder",
+    "bosses/zapdos",
+    "bosses/celebi",
+    "route-bosses"
+   ]
+  },
+  {
+   "slug": "bosses/celebi",
+   "title": "PokéPath TD Route 1-2 & Celebi Boss Guide (7.5s Recruit)",
+   "section": "route",
+   "updated": "2027-01-02",
+   "footer": false,
+   "related": [
+    "team-builder",
+    "route-1-1",
+    "bosses/zapdos",
+    "route-bosses"
+   ]
+  },
+  {
+   "slug": "bosses/zapdos",
+   "title": "PokéPath TD Route 1-4 & Zapdos Boss Guide (<=3 Paralysis)",
+   "section": "route",
+   "updated": "2027-01-02",
+   "footer": false,
+   "related": [
+    "team-builder",
+    "bosses/moltres",
+    "route-1-3",
+    "route-bosses"
+   ]
   },
   {
    "slug": "secret-pokemon",
@@ -526,13 +643,13 @@
    "slug": "route-bosses",
    "title": "PokéPath TD Route Bosses — Clear and Recruitment Conditions",
    "section": "route",
-   "updated": "2026-12-25",
+   "updated": "2027-01-02",
    "footer": true,
    "related": [
-    "challenges",
-    "route-1-1",
-    "route-1-3",
-    "best-pokemon"
+    "bosses/moltres",
+    "bosses/celebi",
+    "bosses/zapdos",
+    "team-builder"
    ]
   },
   {
@@ -542,10 +659,10 @@
    "updated": "2026-12-23",
    "footer": false,
    "related": [
+    "team-builder",
     "best-pokemon",
     "mobile",
-    "items",
-    "route-bosses"
+    "items"
    ]
   }
  ]
