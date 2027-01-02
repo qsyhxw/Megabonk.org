@@ -50,7 +50,7 @@ TEAM_PRESETS = {
         "team": ["armarouge", "zapdosRG", "magearna"],
         "gimmick": "magearna",
         "items": {"armarouge": "Sitrus Berry"},
-        "summary": "Pairs the #1 Master 3v3 usage ranged core (Armarouge) and gimmick-free 580-BST pivot (Zapdos) with solo S-tier Mega Magearna (62.6% WR). Armarouge holds the team's single 3v3 item while Mega Magearna takes the gimmick slot.",
+        "summary": "Pairs #1 All-Player / #2 Master 3v3 ranged core (Armarouge) and gimmick-free 580-BST pivot (Zapdos) with S-tier Mega Magearna (100% Master Mega rate). Armarouge holds the team's single 3v3 item while Mega Magearna takes the gimmick slot.",
     },
     "zapdos-garchomp-golisopod": {
         "name": "Mega Golisopod Physical Blitz 3v3",
@@ -58,7 +58,7 @@ TEAM_PRESETS = {
         "team": ["zapdosRG", "garchomp", "golisopodJJ"],
         "gimmick": "golisopodJJ",
         "items": {"zapdosRG": "Sitrus Berry"},
-        "summary": "Uses Zapdos (580 BST, gimmick-free) and non-Mega Garchomp (600 BST non-legendary) to leave the Mega slot wide open for Mega Golisopod (80.6% Mega rate in Master Ball+ 3v3).",
+        "summary": "Uses Zapdos (580 BST, gimmick-free) and non-Mega Garchomp (600 BST non-legendary) to leave the Mega slot wide open for #1 early-January Master 3v3 pick Mega Golisopod (92.3% Mega rate, 31.5% usage).",
     },
     "armarouge-golisopod-ursaluna": {
         "name": "Armarouge + Golisopod Bruiser 3v3",
@@ -66,7 +66,7 @@ TEAM_PRESETS = {
         "team": ["armarouge", "golisopodJJ", "ursaluna"],
         "gimmick": "golisopodJJ",
         "items": {"armarouge": "Expert Belt"},
-        "summary": "Matches Armarouge's #2 and #3 most frequent Master 3v3 partners (Golisopod 18%, Ursaluna 16%) for heavy mixed burst and bulky frontline pressure.",
+        "summary": "Matches Armarouge's #1 and #2 most frequent Master 3v3 partners (Golisopod 34%, Ursaluna 26%) for heavy mixed burst and bulky frontline pressure.",
     },
     "beginner-auto-3v3": {
         "name": "Beginner / Mobile Auto-Friendly 3v3",
@@ -82,7 +82,7 @@ TEAM_PRESETS = {
         "team": ["zapdosRG", "armarouge", "garchomp", "kingambitJJ", "golisopodJJ", "magearna"],
         "gimmick": "magearna",
         "items": {"armarouge": "Expert Belt", "zapdosRG": "Sitrus Berry"},
-        "summary": "Top-6 synergy core in Master Ball+ 6v6: #1 Zapdos (44.4% usage) and #2 Armarouge (38.7%) carry the 2 allowed 6v6 held items while Mega Magearna anchors the single gimmick slot.",
+        "summary": "Top-6 synergy core in Master Ball+ 6v6: #1 Zapdos (65.4% Master / 27.5% All usage) and #2 Armarouge (42.3% Master / 24.7% All) carry the 2 allowed 6v6 held items while Mega Magearna anchors the single gimmick slot.",
     },
     "anti-trap-3v3": {
         "name": "Master-Viable Mega Charizard 3v3",
@@ -91,14 +91,14 @@ TEAM_PRESETS = {
         "gimmick": "charizard",
         "gimmick_kind": "mega",
         "items": {"zapdosRG": "Sitrus Berry"},
-        "summary": "Turns Charizard (92.1% Mega rate in Master Ball+ 3v3; 76.1% across All Players 3v3) into a Master-viable squad by pairing it with its #1 and #2 Master Ball+ teammates (Zapdos 19%, Armarouge 18%).",
+        "summary": "Turns S-tier Mega Charizard (98.7% Mega rate in Master Ball+ 3v3; 77.2% across All Players 3v3) into a balanced ladder squad backed by Zapdos and Armarouge.",
     },
 }
 
 TEAM_BUILDER_QA = [
     (
         "What is the best 3v3 team in Pokémon Battlegrounds (PB Ranked)?",
-        "In 14-day Master Ball+ 3v3 data, Armarouge + Zapdos + Mega Magearna is a top-paired meta core: Armarouge leads usage at 35.4%, Zapdos brings 580-BST coverage without using the gimmick slot, and Magearna holds solo S-tier at a 62.6% win rate (pairing with Armarouge on 33% of Magearna teams). If you prefer a physical Mega without a 600-BST legendary, swap Magearna for Mega Golisopod + Garchomp."
+        "In 14-day early-January Master Ball+ 3v3 data, Armarouge + Zapdos + Mega Magearna remains a premier special-pressure core: Armarouge ranks #1 in All-Player 3v3 (17.5%) and #2 in Master Ball+ (20.5%), Zapdos adds 580-BST coverage without using the gimmick slot (76.1% early Master WR), and Magearna sits in S-tier at 100% Mega rate (75.0% early Master WR). For a physical Mega core without a 600-BST legendary, swap Magearna for #1 Master 3v3 pick Mega Golisopod (31.5% usage) + Garchomp."
     ),
     (
         "How do PB Ranked team codes work, and are there gift codes?",
@@ -106,7 +106,7 @@ TEAM_BUILDER_QA = [
     ),
     (
         "Why can't I pair Mega Charizard or Mega Golisopod with Magearna?",
-        "Each team gets exactly one gimmick slot per battle. Any legendary or mythical Pokémon with 600+ BST (such as Magearna, Marshadow or Mewtwo) automatically occupies that slot—except Regigigas—so it cannot share a team with a Mega Evolution, Gigantamax or a second 600+ BST legendary."
+        "Each team gets exactly one gimmick slot per battle. Any legendary or mythical Pokémon with 600+ BST (such as Magearna, Marshadow, Mewtwo, Deoxys or Zeraora) automatically occupies that slot—except Regigigas—so it cannot share a team with a Mega Evolution, Gigantamax or a second 600+ BST legendary."
     ),
     (
         "How many held items can a team use in 3v3 vs 6v6?",
@@ -140,7 +140,7 @@ MAGEARNA_QA = [
     ),
     (
         "Why is Magearna the only S-Tier fighter in Master Ball+ 3v3?",
-        "Magearna clears both S-tier bars simultaneously in 14-day Master Ball+ 3v3 data: OU usage (6.1%) and a 62.6% win rate (67.9% across All Players 3v3 and 68.1% in All Players 6v6), driven by Steel/Fairy defensive typing, Soul-Heart snowballing and Calm Mind + Flash Cannon / Fleur Cannon scaling."
+        "Magearna consistently holds S-tier in Master Ball+ 3v3 (14.2% usage and 75.0% WR in the early-January snapshot; 68.2% across All Players 3v3 and 65.8% in All Players 6v6), driven by Steel/Fairy defensive typing, Soul-Heart snowballing and Calm Mind + Flash Cannon / Fleur Cannon scaling."
     ),
 ]
 
@@ -327,7 +327,7 @@ def build_team_builder():
     ("Mega Magearna Build", f"{BASE}builds/magearna/"),
     ("Zapdos 580-BST Build", f"{BASE}builds/zapdos/"),
     ("Filter Gimmick-Free Legends", f"{BASE}tier-list/?filter=free-legend&sort=usage#all-fighters"),
-    ("Full 324-Fighter Tier List", f"{BASE}tier-list/?mode=master_3v3&sort=winrate#all-fighters"),
+    (f"Full {len(compact_fighters)}-Fighter Tier List", f"{BASE}tier-list/?mode=master_3v3&sort=winrate#all-fighters"),
     ("Ranks &amp; Gimmick Rules", f"{BASE}ranks/#gimmicks"),
 ], "Team builder quick routes")}
 
@@ -526,9 +526,9 @@ def build_armarouge():
         "loadout_title": "Ranged Burst Core · Armarouge (525 BST)",
         "pill": lambda r3, r6: f"#{r3['rank']} Master 3v3 ({r3['usage']:.1f}%) · Gimmick-Free",
         "deck": lambda r3, r6, a3: (
-            f"<strong>Armarouge is the #1 most-used fighter in PB Ranked 3v3</strong> across both Master Ball+ "
-            f"({r3['usage']:.1f}% usage, {r3['uses']:,} teams, {r3['win_rate']:.1f}% WR) and All Players "
-            f"({a3['usage']:.1f}% usage, {a3['win_rate']:.1f}% WR), plus #{r6['rank']} in Master Ball+ 6v6 ({r6['usage']:.1f}%). "
+            f"<strong>Armarouge is the #1 most-used fighter in PB Ranked All-Player 3v3 ({a3['usage']:.1f}% usage, {a3['win_rate']:.1f}% WR)</strong> "
+            f"and #{r3['rank']} in Master Ball+ 3v3 ({r3['usage']:.1f}% usage, {r3['uses']:,} teams, {r3['win_rate']:.1f}% early-January WR), "
+            f"plus #{r6['rank']} in Master Ball+ 6v6 ({r6['usage']:.1f}%). "
             f"At 525 BST with no Mega form, it delivers high-burst ranged pressure while leaving your team's Gimmick slot completely open."
         ),
         "slots": lambda r3, r6, a3: [
@@ -601,12 +601,12 @@ def build_magearna():
         "description": "Solo S-Tier Magearna build in PB Ranked (62.6% WR): why 99.1% run Mega Magearna with no item, Flash Cannon + Calm Mind moveset and best partners.",
         "h1": "Best Magearna Build in Pokémon Battlegrounds (S-Tier Mega)",
         "og_image": "/assets/pokemon-battlegrounds/images/usage-magearna-1020.webp",
-        "loadout_title": "Solo S-Tier Finisher · Mega Magearna (600 BST)",
-        "pill": lambda r3, r6: f"Solo S-Tier · {r3['win_rate']:.1f}% Master WR · 99.1% Mega",
+        "loadout_title": "S-Tier Finisher · Mega Magearna (600 BST)",
+        "pill": lambda r3, r6: f"S-Tier · {r3['win_rate']:.1f}% Master WR · {r3['mega_rate']:.0f}% Mega",
         "deck": lambda r3, r6, a3: (
-            f"<strong>Magearna is the sole S-Tier fighter in Master Ball+ 3v3</strong>, combining OU usage ({r3['usage']:.1f}%, {r3['uses']:,} teams) "
-            f"with a massive <strong>{r3['win_rate']:.1f}% win rate</strong> ({a3['win_rate']:.1f}% in All Players 3v3 and 68.1% in All Players 6v6). "
-            f"Because its 600 BST already fills your team's single Gimmick slot, <strong>99.1% of Master Ball+ players Mega Evolve Magearna</strong> and put their held item on Armarouge or Garchomp."
+            f"<strong>Magearna anchors S-Tier in Master Ball+ 3v3</strong>, combining OU usage ({r3['usage']:.1f}%, {r3['uses']:,} teams) "
+            f"with a <strong>{r3['win_rate']:.1f}% early-January Master win rate</strong> ({a3['win_rate']:.1f}% in All Players 3v3 and 65.8% in All Players 6v6). "
+            f"Because its 600 BST already fills your team's single Gimmick slot, <strong>{r3['mega_rate']:.0f}% of Master Ball+ players Mega Evolve Magearna</strong> and put their held item on Armarouge or Garchomp."
         ),
         "slots": lambda r3, r6, a3: [
             {"icon": r3["icon"], "k": "Fighter & Gimmick", "v": "Mega Magearna · Steel / Fairy", "n": "99.1% Mega rate; 600 BST occupies team Gimmick slot"},
@@ -681,7 +681,7 @@ def build_zapdos():
         "loadout_title": "Gimmick-Free Legend Pivot · Zapdos (580 BST)",
         "pill": lambda r3, r6: f"#{r6['rank']} Master 6v6 ({r6['usage']:.1f}%) · #{r3['rank']} 3v3 · Gimmick-Free",
         "deck": lambda r3, r6, a3: (
-            f"<strong>Zapdos is the #1 fighter in Master Ball+ 6v6 ({r6['usage']:.1f}% usage) and #2 in Master Ball+ 3v3 ({r3['usage']:.1f}%, {r3['win_rate']:.1f}% WR; {a3['win_rate']:.1f}% All-Player WR).</strong> "
+            f"<strong>Zapdos is the #1 fighter in Master Ball+ 6v6 ({r6['usage']:.1f}% usage) and an S-tier staple in Master Ball+ 3v3 (#{r3['rank']} at {r3['usage']:.1f}%, {r3['win_rate']:.1f}% early-January WR; #2 All-Player 3v3 at {a3['usage']:.1f}%, {a3['win_rate']:.1f}% WR).</strong> "
             f"Its secret weapon is PB Ranked's 600-BST gimmick threshold: at exactly <strong>580 BST</strong>, Zapdos delivers legendary stats while leaving your team's Mega Evolution or Gigantamax slot completely open."
         ),
         "slots": lambda r3, r6, a3: [

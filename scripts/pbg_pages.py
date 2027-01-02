@@ -1,7 +1,7 @@
 """Pokémon Battlegrounds inner guide pages: Tier List (F3), Mobile & Download (F7), Ranks & Rules (F4/Entry).
 
 Single source of truth:
-- Ladder usage, 324 fighters, 15 held items & 10 G-Max data: data/pokemon-battlegrounds-tier-data.json
+- Ladder usage, 474 main fighters (886 playable with pre-evos), 15 held items & 9 playable G-Max data: data/pokemon-battlegrounds-tier-data.json
 - Pure Python stdlib only (CI zero third-party deps, SOP v3.46).
 """
 from html import escape
@@ -18,10 +18,10 @@ BASE = "/pokemon-battlegrounds/"
 GAME = "https://pbranked.com/"
 USAGE_URL = "https://pbranked.com/usage"
 ADS = '<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script><script data-cfasync="false" async src="https://s.nitropay.com/ads-2373.js"></script><script defer src="/assets/nitropay-units.js?v=20261223"></script>'
-UPDATED = "2027-01-01"
-UPDATED_LABEL = "1 January 2027"
-MOBILE_UPDATED_LABEL = "2 January 2027"
-TIER_UPDATED_LABEL = "1 January 2027"
+UPDATED = "2027-01-03"
+UPDATED_LABEL = "3 January 2027"
+MOBILE_UPDATED_LABEL = "3 January 2027"
+TIER_UPDATED_LABEL = "3 January 2027"
 
 BUILD_GUIDES = {
     "armarouge": ("/pokemon-battlegrounds/builds/armarouge/", "armarouge-zapdos-magearna"),
@@ -112,11 +112,11 @@ def faq_block(qa_pairs):
 TIER_QA = [
     (
         "How are the Pokémon Battlegrounds tiers calculated?",
-        "Tiers combine 14-day official Master Ball+ 3v3 ladder usage (86,660 teams) with win rates from pbranked.com/usage. S-tier requires OU usage (4.5% or higher) and at least a 60.0% win rate; A-tier covers remaining OU picks plus UU fighters winning 61.5% or more; B-tier covers 54.0%–61.4% UU picks; C-tier highlights lower-win-rate UU staples and high-win-rate RU specialists."
+        "Tiers combine 14-day official Master Ball+ 3v3 ladder usage (15,641 teams from 28 early-January climbers after the monthly reset) with win rates from pbranked.com/usage. Because early-season Master win rates run elevated (~71% average), S-tier requires high-usage OU (10.0% or higher) and at least a 74.0% win rate; A-tier covers remaining OU picks plus proven UU standouts (100+ teams, 76.0%+ WR); B-tier covers remaining UU picks at 62.0%+ WR; C-tier covers lower-WR UU picks and high-WR RU specialists."
     ),
     (
         "Why is Zapdos #1 in Master Ball+ 3v3?",
-        "Zapdos has a base stat total of 580, which stays below PB Ranked's 600-BST gimmick threshold. That lets a team pair Zapdos with a Mega Evolution, Gigantamax or Battle Bond without losing its gimmick slot, keeping Zapdos at 22.3% Master Ball+ 3v3 usage (57.3% WR) and #1 in Master Ball+ 6v6 (43.7% usage) alongside 3v3 usage leader Armarouge (35.5% usage, 54.1% WR), Golisopod (16.6%, 58.0% WR), Garchomp (10.5%, 59.4% WR) and solo S-tier leader Magearna (5.9%, 62.6% WR)."
+        "Zapdos sits at 580 base stat total—just below PB Ranked's 600-BST gimmick threshold—so a team can pair Zapdos with a Mega Evolution, Gigantamax or Battle Bond without losing its gimmick slot. In the early-January 14-day snapshot, Zapdos holds #1 in Master Ball+ 6v6 (65.4% usage, 75.4% WR), #2 in All Players 3v3 (13.8% usage, 66.1% WR) and S-tier in Master Ball+ 3v3 (#4 at 15.1% usage, 76.1% WR) alongside Golisopod, Alolan Ninetales, Magearna, Raging Bolt and Charizard."
     ),
     (
         "How many held items can a team bring in PB Ranked?",
@@ -232,34 +232,34 @@ def build_tier_list():
     # Top picks by goal table
     goal_rows = [
         [
-            "<strong>Master Ball+ 3v3 Core</strong>",
-            "Magearna, Armarouge, Zapdos, Golisopod, Garchomp",
-            "Armarouge (35.5% usage, 54.1% WR), Zapdos (22.3%, 57.3% WR; 580 BST so it leaves your Mega/Gimmick slot open), Golisopod (16.6%, 58.0% WR) and Garchomp (10.5%, 59.4% WR) lead usage; solo S-tier leader Magearna (5.9%, 62.6% WR) tops the OU win-rate chart.",
-            "Magearna (600 BST) takes your team's single gimmick slot, locking out Mega Evolution."
+            "<strong>Master Ball+ 3v3 S-Tier Core</strong>",
+            "Golisopod, Alolan Ninetales, Zapdos, Magearna, Raging Bolt, Charizard",
+            "Early-January Master Ball+ climbers favor Mega Golisopod (31.5% usage, 74.8% WR), Aurora Veil Alolan Ninetales (20.2%, 74.2% WR), 580-BST Zapdos (15.1%, 76.1% WR), Mega Magearna (14.2%, 75.0% WR), Raging Bolt (13.5%, 75.3% WR) and Mega Charizard (10.9%, 74.6% WR), with Armarouge #2 in Master usage (20.5%) and #1 across All Players 3v3 (17.5%).",
+            "Magearna (600 BST) occupies your team's single gimmick slot, locking out a second Mega or 600+ BST legendary."
         ],
         [
             "<strong>Best Beginner / Auto-Friendly</strong>",
-            "Zapdos, Garchomp, Gardevoir, Ursaluna",
-            "High bulk or reliable AoE/ranged moves keep win rates strong even while learning Manual dodging and Guard timing.",
+            "Armarouge, Zapdos, Garchomp, Gardevoir, Ursaluna",
+            "Reliable ranged pressure (Armarouge 66.0% All-Player 3v3 WR), Roost sustain (Zapdos 66.1% WR) and bulky brawlers (Garchomp 65.4% WR) stay consistent while learning Manual dodging and Guard timing.",
             "Ursaluna and Gardevoir still need team coverage against fast burst leads; practice switching on its 10 s cooldown."
         ],
         [
             "<strong>6v6 Ladder Staples</strong>",
-            "Zapdos, Armarouge, Garchomp, Kingambit, Golisopod",
-            "6v6 allows 2 held items per team and 7-minute clocks, rewarding hazard/sustain balance and late-game Kingambit sweeps.",
+            "Zapdos, Armarouge, Garchomp, Ursaluna, Kingambit",
+            "6v6 allows 2 held items per team and 7-minute clocks—Zapdos (#1 at 65.4% Master / 27.5% All 6v6 usage) and Armarouge (#2 at 42.3% Master / 24.7% All) anchor almost half of all ladder teams.",
             "Longer matches mean healing moves (2 uses per fighter) must be saved for key matchups."
         ],
         [
             "<strong>High-Win-Rate Specialists (UU / RU)</strong>",
-            "Gyarados, Fezandipiti, Mawile, Golurk, Dracovish",
-            "Gyarados (67.1% WR in Master Ball+ 3v3 UU) clears the 61.5% A-tier UU bar by a wide margin, while Fezandipiti (67.6% WR in RU) and Mawile (63.6% WR in RU) lead low-pick-rate specialists ahead of B-tier UU standouts Golurk (58.1% WR) and Dracovish (57.8% WR).",
-            "Smaller sample sizes and stricter matchup positioning than plug-and-play OU picks."
+            "Gyarados, Ninetales, Crobat, Great Tusk, Golurk",
+            "Proven Master Ball+ 3v3 UU standouts Gyarados (82.5% WR, 885 teams), Ninetales (81.2% WR), Crobat (77.5% WR) and Great Tusk (77.3% WR) clear the A-tier UU bar, while RU sleeper Golurk hits 78.0% WR.",
+            "Smaller early-season sample sizes and stricter matchup positioning than plug-and-play OU picks."
         ],
         [
             "<strong>Popularity Traps to Build Around</strong>",
-            "Charizard, Greninja, Gengar, Dragonite",
-            "Top-picked across All Players (Charizard 14.9% usage, Greninja 8.4%), yet All-Player win rates stay modest (Charizard 57.3%, Gengar 59.6%, Greninja 54.7%, Dragonite 53.5%) and drop sharply in Master Ball+ for Greninja (43.1%), Dragonite (43.6%) and Gengar (47.9%).",
-            "Still viable in Master Ball+ with proper moves/Mega slots (Charizard holds 53.4% WR in Master Ball+ OU), but weak if played carelessly."
+            "Greninja, Dragonite, Charizard (unbuilt)",
+            "Popular across All Players 3v3 (Charizard 13.7% usage / 56.8% WR, Greninja 7.8% / 54.3% WR, Dragonite 4.8% / 53.4% WR), yet Greninja drops to 37.8% WR in Master Ball+ 3v3 when teams fail to support its frail defensive profile.",
+            "Mega Charizard thrives in Master Ball+ (74.6% WR) when paired with proper support and Swords Dance / Dragon Rush sets, but casual all-special kits underperform."
         ],
     ]
 
@@ -400,12 +400,12 @@ def build_tier_list():
 <p class="eyebrow">Pokémon Battlegrounds · Meta &amp; Usage</p>
 <h1>Pokémon Battlegrounds Tier List (PB Ranked Meta)</h1>
 <p class="byline">Megabonk.org · Updated {TIER_UPDATED_LABEL} · 14-day Official Ladder Data (3v3: Master Ball+ {m3["teams"]:,} / All {a3["teams"]:,} teams · 6v6: Master Ball+ {m6["teams"]:,} / All {a6["teams"]:,} teams)</p>
-<p class="article-deck"><strong>Magearna holds solo S-tier in Master Ball+ 3v3</strong> (5.6% usage / 61.0% WR, just ahead of top-usage OU staples Armarouge at 35.0% usage / 53.5% WR, Zapdos at 21.6% / 56.4% WR, Golisopod at 17.3% / 56.8% WR and Garchomp at 10.4% / 57.0% WR in A-tier). Rankings below combine official 14-day PB Ranked usage tiers (OU ≥4.5%, UU ≥1.5%, RU ≥0.5%) with win rates across all {len(all_keys)} fighters (317 standard + 7 earned legendaries, including new Ground/Water additions Sandslash, Quagsire and Hippowdon). Click any fighter chip to jump straight to its full stats row.</p>
+<p class="article-deck"><strong>Golisopod, Alolan Ninetales, Zapdos, Magearna, Raging Bolt and Charizard lead S-tier in the early-January Master Ball+ 3v3 snapshot</strong> (with Armarouge #1 across All Players 3v3 at 17.5% usage and #2 in Master Ball+ 3v3 at 20.5%). Following PB Ranked's massive 2 January 2027 roster expansion (+562 forms), the table below tracks all <strong>{len(all_keys)} main-roster fighters</strong> (467 standard + 7 earned Star Road legendaries—including new headline additions Deoxys, Zeraora, Silvally, Smeargle, Baxcalibur and 5 new Megas—while 412 additional pre-evolution stages are selectable inside pbranked.com via each card's <strong>⇄</strong> switcher for 886 playable forms total). Click any fighter chip to jump straight to its full stats row.</p>
 </header>
 <nav class="pbg-toc filter-bar" aria-label="On this page"><a href="#by-goal">Best Picks by Goal</a><a href="#s-tier">S-Tier</a><a href="#a-tier">A-Tier</a><a href="#all-fighters">All {len(all_keys)} Fighters</a><a href="#held-items">Held Items (15)</a><a href="#faq">FAQ</a></nav>
 <section class="pbg-tier-hero" id="tier-grid" aria-label="3v3 Master Ball+ Tier List">
 <div class="tier-grid">{"".join(tier_rows_html)}</div>
-<p class="byline">Tier rules (Master Ball+ 3v3): <strong>S</strong> = OU (≥4.5% usage) + ≥60.0% WR · <strong>A</strong> = remaining OU or UU with ≥61.5% WR · <strong>B</strong> = UU with 54.0%–61.4% WR · <strong>C</strong> = lower-WR UU &amp; high-WR RU specialists. Live stats source: {ext(USAGE_URL, "pbranked.com/usage")}.</p>
+<p class="byline">Early-January reset note: PB Ranked resets ladders monthly, so the current Master Ball+ 3v3 pool reflects 28 early climbers ({m3["teams"]:,} teams) with elevated win rates; compare with the All-Players 3v3 tab ({a3["players"]:,} players, {a3["teams"]:,} teams) for broad-ladder baselines. Tier rules: <strong>S</strong> = OU (≥10.0% usage) + ≥74.0% WR · <strong>A</strong> = remaining OU or proven UU (≥100 teams, ≥76.0% WR) · <strong>B</strong> = remaining UU ≥62.0% WR · <strong>C</strong> = lower-WR UU &amp; high-WR RU specialists. Live stats source: {ext(USAGE_URL, "pbranked.com/usage")}.</p>
 <nav class="pbg-action-bar" aria-label="Quick filters and team tools">
   <a href="/pokemon-battlegrounds/team-builder/?preset=armarouge-zapdos-magearna">Build Best 3v3 Team →</a>
   <a href="/pokemon-battlegrounds/tier-list/?mode=master_3v3&amp;sort=winrate#all-fighters">Sort 3v3 by Win Rate</a>
@@ -418,26 +418,26 @@ def build_tier_list():
 
 <section class="pbg-section" id="by-goal">
 <h2>Best Picks by Goal</h2>
-<p class="pbg-prose">Usage alone can mislead new trainers: popular starters like Charizard (14.9% All-Player usage) and Greninja (8.4%) dip below 55% win rate in Master Ball+ (with Greninja at 43.1%), while balanced real-time bruisers and ranged pressure picks climb past 60%. Pick your core based on your ladder goal, or test combinations live in the <a href="/pokemon-battlegrounds/team-builder/">3v3 &amp; 6v6 Team Builder</a>:</p>
+<p class="pbg-prose">Usage alone can mislead new trainers: popular All-Player 3v3 picks like Greninja (7.8% usage, 54.3% WR) drop to 37.8% WR in Master Ball+, while disciplined ranged cores and Mega/Aurora Veil builds dominate high-Elo lobbies. Pick your core based on your ladder goal, or test combinations live in the <a href="/pokemon-battlegrounds/team-builder/">3v3 &amp; 6v6 Team Builder</a>:</p>
 {table("PB Ranked best picks by goal", ["Goal", "Best Picks", "Why They Win", "Trade-Off"], goal_rows)}
 {shot("/assets/pokemon-battlegrounds/images/battle-hud-800.webp", "PB Ranked real-time 3v3 battle HUD showing active moves 1 to 4, Z/X/C bench slots, Mega Evolve toggle and 4-minute match timer", "/assets/pokemon-battlegrounds/images/battle-hud-960.webp")}
 </section>
 
 <section class="pbg-section" id="s-tier">
 <h2>S-Tier Breakdown (Master Ball+ 3v3)</h2>
-<p class="pbg-prose">Every S-tier fighter holds OU usage (≥4.5%) and at least a 60.0% win rate in Master Ball+ 3v3 matches. <strong>Magearna</strong> (600 BST) is the sole fighter clearing both bars in the current 14-day snapshot—note that it fills your team's single gimmick slot on its own (see <a href="/pokemon-battlegrounds/ranks/#gimmicks">Gimmick &amp; Mega rules</a>).</p>
+<p class="pbg-prose">In the early-January Master Ball+ 3v3 snapshot ({m3["players"]} early climbers, {m3["teams"]:,} teams), six high-usage OU cores clear both S-tier marks (≥10.0% usage and ≥74.0% win rate): <strong>Golisopod</strong>, <strong>Alolan Ninetales</strong>, <strong>Zapdos</strong>, <strong>Magearna</strong>, <strong>Raging Bolt</strong> and <strong>Charizard</strong>. Remember that 600-BST Magearna fills your team's single gimmick slot automatically, while 580-BST Zapdos leaves it free (see <a href="/pokemon-battlegrounds/ranks/#gimmicks">Gimmick &amp; Mega rules</a>).</p>
 {detail_cards(data["tiers_3v3_master"]["S"], "S")}
 </section>
 
 <section class="pbg-section" id="a-tier">
 <h2>A-Tier Breakdown (Core Threats &amp; High-Win UU)</h2>
-<p class="pbg-prose">A-tier covers the remaining 14 high-usage OU staples (Armarouge, Zapdos, Golisopod, Ursaluna, Kingambit, Garchomp, Charizard, Marshadow, Blaziken, Lucario, Swampert, Gardevoir, Alolan Ninetales and newly promoted OU Clefable) plus one UU standout clearing the 61.5% win-rate mark in Master Ball+: Gyarados (67.1% WR).</p>
+<p class="pbg-prose">A-tier covers the remaining 12 Master Ball+ 3v3 OU staples (Armarouge, Ursaluna, Garchomp, Clefable, Gengar, Kingambit, Swampert, Pikachu, Slowbro, Dracovish, Marshadow and Rhyperior) plus four proven UU standouts with 100+ teams and ≥76.0% early-season win rate: Gyarados (82.5% WR), Ninetales (81.2% WR), Crobat (77.5% WR) and Great Tusk (77.3% WR).</p>
 {detail_cards(data["tiers_3v3_master"]["A"], "A")}
 </section>
 
 <section class="pbg-section" id="all-fighters" data-pbg-tier-tool>
 <h2>All {len(all_keys)} Fighters: Interactive 3v3 &amp; 6v6 Data Table</h2>
-<p class="pbg-prose">Switch between <strong>Master Ball+</strong> and <strong>All Players</strong> across <strong>3v3</strong> and <strong>6v6</strong>. Official usage tiers update automatically for each mode (OU ≥4.5%, UU ≥1.5%, RU ≥0.5%, NU below 0.5%). Filter by gimmick-free legendaries to find high-stat picks that still leave room for a Mega Evolution.</p>
+<p class="pbg-prose">Switch between <strong>Master Ball+</strong> and <strong>All Players</strong> across <strong>3v3</strong> and <strong>6v6</strong> across all {len(all_keys)} main-roster fighters (467 standard + 7 earned Star Road legendaries; 412 pre-evolution stages are also selectable in-client via each fighter card's <strong>⇄</strong> switcher for 886 playable forms total). Official usage tiers update automatically for each mode (OU ≥4.5%, UU ≥1.5%, RU ≥0.5%, NU below 0.5%). Filter by gimmick-free legendaries to find high-stat picks—including newly added 570-BST <strong>Silvally</strong>—that still leave room for a Mega Evolution.</p>
 <div class="pbg-mode-tabs" role="group" aria-label="Ladder format and rank">
   <button type="button" class="pbg-mode-tab is-active" data-mode="master_3v3" aria-pressed="true" data-sample="3v3 · Master Ball+: {m3['players']:,} players, {m3['teams']:,} teams (last 14 days)">3v3 · Master Ball+</button>
   <button type="button" class="pbg-mode-tab" data-mode="all_3v3" aria-pressed="false" data-sample="3v3 · All Players: {a3['players']:,} players, {a3['teams']:,} teams (last 14 days)">3v3 · All Players</button>
@@ -531,6 +531,7 @@ def build_mobile():
         ["<strong>Full screen battles</strong>", "On (Android / Desktop)", "Requests full screen and attempts landscape orientation lock when a match begins (behavior depends on browser support)."],
         ["<strong>Battle layout</strong>", "Auto (or Vertical / Landscape)", "Choose Auto (fits the screen), force Vertical (phone upright) or lock Landscape; saved locally and applied from your next battle."],
         ["<strong>Phone buttons</strong>", "Move and resize", "Shown on touchscreens under Trainer → Settings (open from the main menu outside a battle) to drag and resize the stick, Dodge, Guard, Moves, Team and Mega controls; saved locally per orientation and Auto/Manual mode."],
+        ["<strong>Language</strong>", "English / 中文（简体）", "Switches client UI text between English and Simplified Chinese (auto-detects Chinese browsers or saves your manual choice locally and reloads)."],
         ["<strong>Calm camera</strong>", "On", "Removes screen shake and battle zoom-ins; helps keep touch targets steady on smaller screens."],
         ["<strong>Auto attacks for me</strong>", "Off (hybrid touch)", "Lets Auto handle movement and dodging while you tap moves 1–4 yourself—easiest mobile control mode."],
         ["<strong>Start every battle in Manual</strong>", "Off at first", "Enable only after you are comfortable using the landscape left-side stick or arena drag."],
@@ -672,6 +673,8 @@ def build_ranks():
         ["Toggle Auto / Manual", "T", "View / Share / −"],
         ["Switch to Bench Fighter 1–6", "Z, X, C, V, B, N", "LB/RB cycle bench · LT/L2/ZL confirm switch"],
         ["Mega Evolve / Battle Bond", "M", "Menu / Options / +"],
+        ["Deoxys: Attack / Defense / Speed Forme", "I, O, P (or M cycles)", "Remappable under Controls"],
+        ["Hollen: Throw Poké Ball (wild)", "F", "Remappable under Controls"],
         ["Doubles: Switch Active Control", "Q", "R3"],
         ["Doubles / Tag: Change Target", "E", "Remappable under Controls"],
     ]
@@ -689,7 +692,7 @@ def build_ranks():
 
 <nav class="pbg-action-bar" aria-label="PB Ranked quick tools">
   <a href="/pokemon-battlegrounds/team-builder/?preset=armarouge-zapdos-magearna">Validate 3v3 / 6v6 Team →</a>
-  <a href="/pokemon-battlegrounds/tier-list/?mode=master_3v3&amp;sort=winrate#all-fighters">Master Ball+ Tier List (324 Fighters)</a>
+  <a href="/pokemon-battlegrounds/tier-list/?mode=master_3v3&amp;sort=winrate#all-fighters">Master Ball+ Tier List ({data["roster_total"]} Fighters)</a>
   <a href="/pokemon-battlegrounds/tier-list/?filter=free-legend&amp;sort=usage#all-fighters">Filter Gimmick-Free Legends</a>
   <a href="/pokemon-battlegrounds/tier-list/?filter=mega&amp;sort=winrate#all-fighters">Filter All Mega Fighters</a>
   <a href="/pokemon-battlegrounds/tier-list/?filter=gmax#all-fighters">Filter All G-Max Fighters</a>
@@ -718,7 +721,8 @@ def build_ranks():
 
 <section class="pbg-section" id="gimmicks">
 <h2>Mega Evolution, Gigantamax &amp; 600-BST Gimmick Rules</h2>
-<div class="pbg-callout"><strong>One Gimmick per team:</strong> Pick your Mega Evolution, Gigantamax or Greninja Battle Bond in the team builder (activate once per battle with <kbd>M</kbd> while that fighter is active). Any legendary or mythical Pokémon with <strong>600+ BST</strong> automatically occupies your team's gimmick slot—meaning you cannot bring two 600+ BST legendaries or pair one with a Mega. <strong>Regigigas</strong> is the sole 600+ BST legendary exempt from the gimmick slot, while sub-600 legendaries like <strong>Zapdos (580 BST)</strong> also leave the Mega slot free.</div>
+<div class="pbg-callout"><strong>One Gimmick per team:</strong> Pick your Mega Evolution, Gigantamax or Greninja Battle Bond in the team builder (activate once per battle with <kbd>M</kbd> while that fighter is active). Any legendary or mythical Pokémon with <strong>600+ BST</strong> automatically occupies your team's gimmick slot—including newly added <strong>Deoxys</strong> and <strong>Zeraora</strong> (Mega-capable)—meaning you cannot bring two 600+ BST legendaries or pair one with a Mega. <strong>Regigigas</strong> is the sole 600+ BST legendary exempt from the gimmick slot, while sub-600 legendaries like <strong>Zapdos (580 BST)</strong> and newly added <strong>Silvally (570 BST)</strong> also leave the Mega slot free.</div>
+<p class="pbg-prose"><strong>Special fighter mechanics &amp; new Megas:</strong> <strong>Deoxys</strong> changes forme mid-battle (<kbd>I</kbd> Attack for 6 s, <kbd>O</kbd> Defense for 8 s with <strong>80% Guard reduction</strong>, <kbd>P</kbd> Speed for 8 s with <strong>+25% walk speed</strong> and <strong>20% faster move cooldowns</strong>; 18 s cooldown per forme, 14 s for Speed). <strong>Smeargle</strong> learns moves permanently in <strong>Smeargle’s sketchbook</strong> by using Sketch in real or bot battles (stores up to 8 moves, equip up to 4 in the team builder). The 2 January 2027 expansion also added 5 Mega Evolutions (<strong>Kangaskhan, Chimecho, Dragalge, Drampa, Zeraora</strong>) and 412 pre-evolution forms via the in-client <strong>⇄</strong> card switcher.</p>
 <p class="pbg-prose"><strong>{len(data["gmax_fighters"])} playable fighters</strong> currently have <strong>Gigantamax</strong> forms in the active roster (3 G-Max attacks per trigger; a tenth, Centiskorch with G-Max Centiferno, is defined in client files but not yet in the active roster). A Pokémon set to Mega Evolve cannot hold an item, and you can share or copy builds across formats using the <strong>Team code</strong> copy/paste tools directly under Your team. Test gimmick conflicts live in the <a href="/pokemon-battlegrounds/team-builder/?preset=armarouge-zapdos-magearna">3v3 &amp; 6v6 Team Builder</a>, browse <a href="/pokemon-battlegrounds/tier-list/?filter=free-legend#all-fighters">all gimmick-free legendaries</a> or <a href="/pokemon-battlegrounds/tier-list/?filter=gmax#all-fighters">all Gigantamax fighters</a>, and read our <a href="/pokemon-battlegrounds/builds/magearna/">Mega Magearna</a> and <a href="/pokemon-battlegrounds/builds/zapdos/">Zapdos 580-BST</a> build guides.</p>
 {shot("/assets/pokemon-battlegrounds/images/mega-evolve-800.webp", "PB Ranked real-time Mega Evolution activation aura showing the MEGA EVOLVED status indicator and bench slots during a 3v3 match", "/assets/pokemon-battlegrounds/images/mega-evolve-960.webp")}
 {table("PB Ranked Gigantamax fighters and signature moves", ["Fighter", "G-Max Move"], gmax_rows)}
