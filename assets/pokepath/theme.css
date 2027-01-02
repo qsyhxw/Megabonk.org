@@ -255,9 +255,10 @@ body.pp-theme{margin:0;background:radial-gradient(900px 420px at 50% -140px,#3b1
 .pp-theme .pp-loadout-card h3{margin:3px 0 6px;font-size:1.12rem}
 .pp-theme .pp-loadout-rec{margin:0;font-size:14px;line-height:1.5;color:#e8e7e0}
 .pp-theme .pp-mini-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.pp-theme .pp-mini-pick{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--rim);border-radius:4px;padding:9px 10px;min-width:0}
-.pp-theme .pp-mini-pick strong{display:block;font-size:13px;line-height:1.25;color:#f7f6f1}
-.pp-theme .pp-mini-pick span{display:block;font-size:11.5px;line-height:1.3;color:var(--dim)}
+.pp-theme .pp-mini-pick{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--rim);border-radius:4px;padding:9px 10px;min-width:0;overflow:hidden}
+.pp-theme .pp-mini-pick>div{min-width:0;flex:1}
+.pp-theme .pp-mini-pick strong{display:block;font-size:13px;line-height:1.25;color:#f7f6f1;overflow-wrap:anywhere;word-break:break-word}
+.pp-theme .pp-mini-pick span{display:block;font-size:11.5px;line-height:1.3;color:var(--dim);overflow-wrap:anywhere}
 
 .pp-theme .pp-tb-presets{margin-bottom:14px}
 .pp-theme .pp-tb-label{display:block;font:700 12px/1.4 var(--body);color:var(--edge-hi);margin:0 0 8px}
@@ -290,13 +291,29 @@ body.pp-theme{margin:0;background:radial-gradient(900px 420px at 50% -140px,#3b1
  .pp-theme .pp-tb-summary{grid-template-columns:1fr}
  .pp-theme .pp-tb-grid{grid-template-columns:1fr}
 }
+.pp-theme .pp-loadout-pill{margin:10px 0 6px;padding:8px 12px;background:var(--panel);border:1px solid var(--rim);border-left:3px solid var(--red-hi);border-radius:4px;font-size:13.5px;line-height:1.45;color:#f4f4ef}
+.pp-theme .pp-loadout-pill strong{color:#ffffff}
+.pp-theme .pp-quick-wrap{margin:10px 0 6px;overflow-x:auto;border:1px solid var(--rim);border-radius:4px;background:var(--panel);max-width:100%}
+.pp-theme .pp-quick-table{width:100%;min-width:0;border-collapse:collapse;font-size:13px}
+.pp-theme .pp-quick-table th,.pp-theme .pp-quick-table td{padding:6px 10px;border-bottom:1px solid var(--rim);min-width:0}
+.pp-theme .pp-quick-table th{background:var(--panel-hi);color:#d6e0f7;font-size:11px}
+.pp-theme .pp-quick-table tr:last-child td{border-bottom:0}
+
 @media(max-width:600px){
- .pp-theme .pp-next-strip{margin:10px 0 2px}
- .pp-theme .pp-next-kicker{display:none}
- .pp-theme .pp-next-grid{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:thin}
- .pp-theme .pp-next-card{flex:0 0 auto;white-space:nowrap;padding:7px 11px;min-height:38px;justify-content:center}
+ .pp-theme .pp-loadout-pill{margin:7px 0 4px;padding:6px 10px;font-size:12.5px}
+ .pp-theme .pp-quick-wrap{margin:7px 0 4px}
+ .pp-theme .pp-quick-table{font-size:12px}
+ .pp-theme .pp-quick-table th,.pp-theme .pp-quick-table td{padding:5px 7px}
+ .pp-theme .pp-next-strip{margin:8px 0 2px;position:relative}
+ .pp-theme .pp-next-kicker{display:flex;align-items:center;justify-content:space-between;font-size:10px;line-height:1.2;margin:0 0 4px}
+ .pp-theme .pp-next-kicker::after{content:"Swipe →";color:#94ace0;letter-spacing:.08em}
+ .pp-theme .pp-next-grid{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:0 24px 4px 0;scrollbar-width:thin;scrollbar-color:#8fa6d8 #202125;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent)}
+ .pp-theme .pp-next-card{flex:0 0 auto;white-space:nowrap;padding:6px 11px;min-height:36px;justify-content:center}
  .pp-theme .pp-next-sub{display:none}
+ .pp-theme.guide-layout .article-layout>.toc{padding-right:24px;scrollbar-color:#8fa6d8 #202125;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 20px),transparent)}
  .pp-theme .pp-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .pp-theme .pp-mini-pick{gap:7px;padding:8px}
+ .pp-theme .pp-mini-pick strong{font-size:12px}
  .pp-theme .pp-loadout-card{padding:11px;margin:10px 0 12px}
  .pp-theme .pp-loadout-head{flex-direction:column;gap:8px}
 }

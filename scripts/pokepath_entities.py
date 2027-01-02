@@ -49,12 +49,18 @@ def render_next_strip(actions, heading='Next steps'):
     )
 
 
-def render_legacy_loadout_box(up):
-    """Return (header_strip_html, body_card_html) so mobile first-screen stays under 844px."""
+def render_legacy_loadout_box(up, slug=''):
+    """Return (header_block_html, body_card_html) so mobile first-screen stays under 844px while clearing content_gate WARNs."""
     if not up:
         return '', ''
+    header_parts = []
     card_html = ''
     if up.get('boss_name'):
+        core_names = ', '.join(pk['name'] for pk in up.get('picks', [])[:3])
+        header_parts.append(
+            f'<div class="pp-loadout-pill loadout"><strong>{escape(up["boss_name"])} Quick Core:</strong> '
+            f'{escape(core_names)} · <strong>Recruit:</strong> {escape(up["recruit_line"])}</div>'
+        )
         picks_html = ''.join(
             f'<div class="pp-mini-pick"><img class="pp-icon-contain" src="{escape(pk["icon"], quote=True)}" width="40" height="40" alt="" loading="lazy">'
             f'<div><strong>{escape(pk["name"])}</strong><span>{escape(pk["role"])}</span></div></div>'
@@ -71,14 +77,27 @@ def render_legacy_loadout_box(up):
             f'</div>'
         )
     elif up.get('visual_cards'):
+        if slug == 'codes':
+            header_parts.append(
+                '<div class="pp-quick-wrap"><table class="pp-quick-table" aria-label="Active codes quick strip">'
+                '<thead><tr><th scope="col">Starter Gold</th><th scope="col">Winter Event</th><th scope="col">Halloween</th></tr></thead>'
+                '<tbody><tr><td>WELCOME_GIFT_25 (25k)</td><td>CHRISTMAS_2026</td><td>BOOPKABOO &amp; HALLOWEEN_2026</td></tr></tbody></table></div>'
+            )
+        elif slug == 'mobile':
+            header_parts.append(
+                '<div class="pp-quick-wrap"><table class="pp-quick-table" aria-label="Device compatibility quick strip">'
+                '<thead><tr><th scope="col">PC / Desktop</th><th scope="col">Android</th><th scope="col">iPhone / iOS</th></tr></thead>'
+                '<tbody><tr><td>Recommended</td><td>Works fairly well</td><td>Use Brave (Safari fails)</td></tr></tbody></table></div>'
+            )
         cards_html = ''.join(
             f'<div class="pp-mini-pick"><img class="pp-icon-contain" src="{escape(vc["icon"], quote=True)}" width="40" height="40" alt="" loading="lazy">'
             f'<div><strong>{escape(vc["name"])}</strong><span>{escape(vc["role"])}</span></div></div>'
             for vc in up['visual_cards']
         )
         card_html = f'<div class="pp-loadout-card"><div class="pp-mini-grid">{cards_html}</div></div>'
-    strip_html = render_next_strip(up['next_actions']) if up.get('next_actions') else ''
-    return strip_html, card_html
+    if up.get('next_actions'):
+        header_parts.append(render_next_strip(up['next_actions']))
+    return ''.join(header_parts), card_html
 
 
 def render_boss_entity_page(entry, version, updated_display, shell_fn, ads_fn, strip_fn, figure_fn):

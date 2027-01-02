@@ -305,7 +305,7 @@ def format_byline(updated):
 
 def task_main(page, m, top_doc=None, legacy_upgrades=None):
     role_table, dps_block = render_best_pokemon_tables(top_doc) if (page['slug'] == 'best-pokemon' and top_doc) else ('', '')
-    strip_html, card_html = render_legacy_loadout_box((legacy_upgrades or {}).get(page['slug']))
+    strip_html, card_html = render_legacy_loadout_box((legacy_upgrades or {}).get(page['slug']), page['slug'])
     sections = []
     for position, (identifier, heading, body) in enumerate(page['sections']):
         if body == '__ROLE_TABLE__':
@@ -882,8 +882,50 @@ def self_test():
         bp_html, bp_qs = render_boss_entity_page(bp, ds['boss_guides']['version'], ds['boss_guides']['updated_display'], shell, ads, strip_source_links, figure)
         _require(bp['boss_name'] in bp_html and f'?preset={bp["preset_id"]}' in bp_html and len(bp_qs) == len(bp['faqs']), f'boss page {bp["slug"]} check failed')
 
+    # Regression guards (2027-01-02 post-audit):
+    # 1) Presets: no duplicate slugs, valid unit refs, and boss recruit presets never include the target boss itself
+    u_slugs = {u['slug'] for u in ds['builder']['units']}
+    boss_self_forbidden = {
+        'route-2-1-moltres': 'moltres',
+        'route-1-2-celebi': 'celebi',
+        'route-1-4-zapdos': 'zapdos',
+        'route-1-1-shaymin': 'shaymin',
+        'route-1-3-lunala': 'lunala',
+        'route-3-3-regigigas': 'regigigas',
+        'route-5-1-tapu-koko': 'tapukoko',
+    }
+    for pr in ds['builder']['presets']:
+        team = pr['team']
+        _require(len(team) == len(set(team)), f'duplicate unit in preset {pr["id"]}')
+        _require(all(s in u_slugs for s in team), f'unknown unit in preset {pr["id"]}')
+        forb = boss_self_forbidden.get(pr['id'])
+        if forb:
+            _require(forb not in team, f'recruit preset {pr["id"]} must not include target boss {forb}')
+    # 2) tools.js prototype safety, positional 6-slot share & explicit empty state markers
+    tools_src = (ROOT / 'assets/pokepath/tools.js').read_text(encoding='utf-8')
+    for tok in ('Object.create(null)', 'hasOwn(', '"empty"', 'return s || "-"'):
+        _require(tok in tools_src, f'tools.js missing regression guard token: {tok}')
+    # 3) All referenced icons exist on disk & all ?item= slugs exist in pokepath-items.json
+    item_slugs = {x['slug'] for x in ds['items']['items']}
+    def _scan_refs(obj, label):
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                if k in ('icon', 'boss_icon') and isinstance(v, str):
+                    _require((ROOT / v.lstrip('/')).is_file(), f'{label} missing icon {v}')
+                elif k == 'href' and isinstance(v, str) and '/pokepath/items/?item=' in v:
+                    isl = v.split('?item=', 1)[1].split('&', 1)[0].split('#', 1)[0]
+                    _require(isl in item_slugs, f'{label} unknown ?item= slug: {isl}')
+                else:
+                    _scan_refs(v, label)
+        elif isinstance(obj, list):
+            for x in obj:
+                _scan_refs(x, label)
+    _scan_refs(ds['boss_guides'], 'boss_guides')
+    _scan_refs(ds['gold'], 'gold')
+    _scan_refs(ds['builder'], 'builder')
+
     print(
-        f'SELF-TEST PASS: all datasets mutated cleanly '
+        f'SELF-TEST PASS: all datasets & regression guards passed '
         f'(items {n_it0}->{n_it1}, evo {n_ev0}->{n_ev1}, chal {n_ch0}->{n_ch1}, '
         f'sec {n_sc0}->{n_sc1}, boss {n_bs0}->{n_bs1}, sim {n_sim0}->{n_sim1}/{c_sim0}->{c_sim1}, '
         f'builder {n_tb0}->{n_tb1}, boss_pages={len(ds["boss_guides"]["boss_pages"])})'
