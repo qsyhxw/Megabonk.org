@@ -26,7 +26,7 @@ GAMES = {
                  'scripts': ['pokedive_theme.py']},
     'poke-survivor': {'dirs': ['poke-survivor/', 'assets/poke-survivor/'], 'files': ['data/poke-survivor-abilities.json', 'data/poke-survivor-codes.json', 'data/poke-survivor-items.json', 'data/poke-survivor-moves.json', 'data/poke-survivor-pages.json', 'data/poke-survivor-pokedex.json', 'data/poke-survivor-rules.json', 'data/poke-survivor-tier-list.json', 'scripts/poke_survivor_', 'scripts/sync_poke_survivor_rules.py', 'tests/test_poke_survivor_codes.py', 'tests/test_poke_survivor_rules.py', '.github/workflows/sync-poke-survivor.yml'],
                       'scripts': ['build_poke_survivor.py']},
-    'survivor-ace': {'dirs': ['survivor-ace/', 'assets/survivor-ace/'], 'files': ['data/survivor-ace-', 'scripts/survivor_ace_'],
+    'survivor-ace': {'dirs': ['survivor-ace/', 'survivor-ace-guides/', 'assets/survivor-ace/'], 'files': ['data/survivor-ace-', 'scripts/survivor_ace_'],
                      'scripts': ['build_survivor_ace.py']},
     'azeroth-survivors': {'dirs': ['azeroth-survivors/', 'assets/azeroth-survivors/'], 'files': ['data/azeroth-', 'scripts/azeroth_'],
                           'scripts': ['build_azeroth_survivors.py']},
