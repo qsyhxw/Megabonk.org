@@ -500,6 +500,18 @@ jobs:
           python -m unittest tests.test_tr_buquan tests.test_turkish_fox_localization
           git diff --ignore-cr-at-eol --exit-code -- tr/ data/tr-builds-data.json data/content-dates.json pages_list.txt sitemap.xml config/integrations.json
           python scripts/content_gate.py . tr/guides/builds/fox-best-build/index.html tr/guides/builds/cl4nk-best-build/index.html
+      - name: Rebuild Anime Pixel Survivors guides
+        id: s29_anime_pixel_survivors
+        if: always()
+        run: |
+          python -m unittest tests.test_anime_pixel_survivors_codes
+          python scripts/build_anime_pixel_survivors.py --self-test
+          python scripts/build_anime_pixel_survivors.py --as-of-updated
+          node tests/test_anime_pixel_survivors_tools.cjs
+          git diff --ignore-cr-at-eol --exit-code -- anime-pixel-survivors/ data/anime-pixel-survivors-data.json data/anime-pixel-survivors-codes.json data/anime-pixel-survivors-pages.json data/game-sections.json data/games-index-groups.json games/index.html data/game-seo.json data/content-dates.json pages_list.txt sitemap.xml privacy-policy.html config/integrations.json
+          python scripts/register_page.py . anime-pixel-survivors --check
+          python scripts/content_gate.py --theme . anime-pixel-survivors
+          python scripts/content_gate.py . anime-pixel-survivors/index.html anime-pixel-survivors/codes/index.html anime-pixel-survivors/beginner-guide/index.html anime-pixel-survivors/worlds-and-gamepasses/index.html
       - name: Build and verify game-scoped discovery
         id: s30
         if: always()
