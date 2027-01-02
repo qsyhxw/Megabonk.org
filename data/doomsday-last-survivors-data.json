@@ -77,7 +77,7 @@
       "talents": [
         "Infantry Squad",
         "Garrison",
-        "Defense"
+        "Skills"
       ],
       "f2p": false,
       "icon": "/assets/doomsday-last-survivors/icons/heroes/cassius.webp",
@@ -2472,13 +2472,13 @@
     {
       "rank": 2,
       "slug": "archipelago-raid",
-      "name": "Archipelago Raid (Island Raid)",
+      "name": "Archipelago Raid",
       "category": "Alliance War",
       "cadence": "Seasonal Multi-Day",
-      "troop_loss": "70-85% Dead Returned",
+      "troop_loss": "80% Dead Rescued (IGG buff from 70%)",
       "icon": "/assets/doomsday-last-survivors/icons/events/all-star-night.webp",
       "key_rewards": "Alliance & Individual War Chests, Speedups, Fragments",
-      "hoard_tip": "Stock heal speedups and teleports; kill Pirate/Scavenger Zombies for Cement, gather safely with T1 vehicles, and follow R4 tower pins."
+      "hoard_tip": "Stock heal speedups and teleports; kill Pirate/Scavenger Zombies for Cement, gather safely with T1 vehicles, and push hard knowing IGG raised Archipelago Raid death rescue from 70% to 80% (separate from Island Raid)."
     },
     {
       "rank": 3,
@@ -2489,7 +2489,7 @@
       "troop_loss": "Zero Permanent Deaths",
       "icon": "/assets/doomsday-last-survivors/icons/events/splendid-stele.webp",
       "key_rewards": "Pompeii Honor, Hero Shards, Speedups",
-      "hoard_tip": "Troops never permanently die, only drain heal speedups; prioritize Helipads, Capsules, and coordinated alliance rallies over solo wandering."
+      "hoard_tip": "Zero permanent troop deaths and kills/wounded/healing speedups do not count for Top Commander — save healing speedups for live wars and heal in 1,000-troop Alliance Help batches while holding Helipads and Capsules."
     },
     {
       "rank": 4,
@@ -2778,6 +2778,28 @@
       "cs": 3,
       "mode": "PvE",
       "note": "Zero-universal-Gold-shard Rider duo using Zombie Hunter stamina reduction for daily Hivemind rallies and fast commander EXP."
+    },
+    {
+      "id": "sakura-bodala",
+      "label": "Sakura + Bodala (Infantry Rally)",
+      "primary": "sakura",
+      "assistant": "bodala",
+      "lbeast": "gaia-deer",
+      "sbeast": "hammer-pangolin",
+      "cs": 5,
+      "mode": "Rally",
+      "note": "Premier S-tier Infantry rally and field core combining Sakura's 14,500 DF semicircle slash, Akatombo stacks, and Bodala's sustained melee pressure."
+    },
+    {
+      "id": "catherine-cynthia",
+      "label": "Catherine + Cynthia (Sister Rider)",
+      "primary": "catherine-calamity",
+      "assistant": "cynthia-calamity",
+      "lbeast": "pluto-jellyfish",
+      "sbeast": "blaze-sabretooth",
+      "cs": 5,
+      "mode": "Field",
+      "note": "Activates both hard-coded sister passives: Catherine's Doom Girl (+12% extra Rider ATK) and Cynthia's High Caliber (+15% extra healing)."
     }
   ],
   "hero_guides": {
@@ -2791,6 +2813,8 @@
       "rarity": "Legendary",
       "roles": "Open-Field PvP & Rider Rally",
       "preset_id": "felix-chasey",
+      "default_lbeast": "pluto-jellyfish",
+      "default_sbeast": "blaze-sabretooth",
       "icon": "/assets/doomsday-last-survivors/icons/heroes/felix.webp",
       "talent_split": [
         {
@@ -2934,6 +2958,8 @@
       "rarity": "Legendary",
       "roles": "Open-Field Ranged Carry & Skill-Spam DPS",
       "preset_id": "sophie-charon",
+      "default_lbeast": "blaze-sabretooth",
+      "default_sbeast": "kirin",
       "icon": "/assets/doomsday-last-survivors/icons/heroes/sophie.webp",
       "talent_split": [
         {
@@ -3066,6 +3092,304 @@
         "Ignoring the Skills (41/74) talent branch: Sophie's 900-Rage cost scales disproportionately well with Rage restoration talents.",
         "Mixing Grass or Water chips on a Fire Leader Beast: Fire Beasts only accept Fire-element Chips in matching body-part slots."
       ]
+    },
+    "sakura": {
+      "slug": "sakura",
+      "route": "/doomsday-last-survivors/sakura-build/",
+      "name": "Sakura",
+      "epithet": "Garden Caretaker",
+      "tier": "S",
+      "troop": "Infantry",
+      "rarity": "Legendary",
+      "roles": "Infantry Rally & Open-Field",
+      "preset_id": "sakura-bodala",
+      "default_lbeast": "gaia-deer",
+      "default_sbeast": "hurricane-draco",
+      "icon": "/assets/doomsday-last-survivors/icons/heroes/sakura.webp",
+      "doomsday_weapon": {
+        "name": "Akatombo",
+        "effect": "Each Rage Skill raises Infantry DMG by 1% / 1.5% / 2% / 3% for 15s (up to 10 stacks). When not garrisoned, each stack also adds 1.5% / 2.5% / 3.5% / 5% heavy-strike chance to First Form: Deadwood Slash."
+      },
+      "talent_split": [
+        {
+          "tree": "Infantry Squad (Red)",
+          "points": "33 / 74",
+          "icon": "/assets/doomsday-last-survivors/icons/ui/infantry-squad-talents.webp",
+          "focus": "Infantry HP, DEF, anti-Rider damage (No Riding), and basic-attack Rage nodes (Raging Heart) to anchor frontline trades."
+        },
+        {
+          "tree": "Skills (Blue)",
+          "points": "41 / 74",
+          "icon": "/assets/doomsday-last-survivors/icons/ui/skills-talents.webp",
+          "focus": "Core Rage engine (Raging Fire, Predator's Rage, Howl of Fury) so First Form: Deadwood Slash triggers heavy strikes and builds Akatombo stacks fast."
+        },
+        {
+          "tree": "Siege (Yellow)",
+          "points": "0 / 74",
+          "icon": "/assets/doomsday-last-survivors/icons/ui/leader-talents.webp",
+          "focus": "Skip Siege on open-field and standard rallies — putting 0 points in Yellow preserves full 33/41 Infantry-Skills scaling."
+        }
+      ],
+      "skills": [
+        {
+          "slot": "Skill 1 (Rage · 1,000)",
+          "name": "First Form: Deadwood Slash",
+          "unlock": "Base (1-Star)",
+          "max_effect": "Deals semicircle AoE DMG to up to 3 enemy Squads in front (Max Damage Factor: 14,500; each extra Squad takes 15% less). When not garrisoned, has a 50% chance to land a heavy strike (+25% DMG).",
+          "priority": "Max First (5/1/1/1)"
+        },
+        {
+          "slot": "Skill 2 (Passive)",
+          "name": "Second Form: Gale Thrust",
+          "unlock": "2-Star",
+          "max_effect": "During Rallies, increases Infantry Squad ATK by 40% and DMG dealt to Rider Squads by 8%.",
+          "priority": "Max Third for Field / Second for Rally"
+        },
+        {
+          "slot": "Skill 3 (Passive)",
+          "name": "Third Form: Sunflare Dance",
+          "unlock": "3-Star",
+          "max_effect": "Increases Infantry Squad HP by 30%. For every 15% of her Squad lost, basic attack DMG taken drops by 4%, stacking up to 6 times (max -24%).",
+          "priority": "Max Second for Field (5/5/5/1)"
+        },
+        {
+          "slot": "Skill 4 (Passive)",
+          "name": "Fourth Form: Mountain Shatter",
+          "unlock": "4-Star",
+          "max_effect": "When not garrisoned, increases Infantry Squad DEF by 40%. If the target is Flanked during Rallies, Rage Recovery speed increases by 8%.",
+          "priority": "Max Fourth (5/5/5/5)"
+        },
+        {
+          "slot": "Awakened Skill",
+          "name": "Final Form: Sakura",
+          "unlock": "All 4 Skills Maxed",
+          "max_effect": "Every 2 heavy strikes triggered by First Form: Deadwood Slash unleash an additional strike on the current target (Damage Factor: 9,000).",
+          "priority": "Massive Endgame DPS Spike"
+        }
+      ],
+      "pairs": [
+        {
+          "partner": "Bodala",
+          "slug": "bodala",
+          "icon": "/assets/doomsday-last-survivors/icons/heroes/bodala.webp",
+          "role": "Primary Sakura + Assistant Bodala (Infantry Rally & Field)",
+          "preset": "sakura-bodala",
+          "why": "Top community rally pairing replacing older Stella slots; layers durable Infantry frontline pressure under Sakura's 14,500 DF semicircle AoE."
+        },
+        {
+          "partner": "Isabella Vincens",
+          "slug": "isabella-vincens",
+          "icon": "/assets/doomsday-last-survivors/icons/heroes/isabella-vincens.webp",
+          "role": "Primary Sakura + Assistant Isabella Vincens (Open-Field PvP)",
+          "preset": "sakura-bodala",
+          "why": "Multiplies multi-target open-field AoE pressure in crowded alliance brawls where Deadwood Slash hits 3 enemy squads per cast."
+        },
+        {
+          "partner": "Claude Le Blanc",
+          "slug": "claude-le-blanc",
+          "icon": "/assets/doomsday-last-survivors/icons/heroes/claude-le-blanc.webp",
+          "role": "Primary Sakura + Assistant Claude Le Blanc (Anti-Garrison Rally)",
+          "preset": "sakura-bodala",
+          "why": "Brings heavy debuffs against fortified enemy walls while Sakura's Gale Thrust (+40% Rally ATK) and Mountain Shatter (+8% Flanked Rage) accelerate cycles."
+        },
+        {
+          "partner": "Boyd Warden",
+          "slug": "boyd-warden",
+          "primary_role": "partner",
+          "lbeast": "gaia-deer",
+          "sbeast": "hammer-pangolin",
+          "icon": "/assets/doomsday-last-survivors/icons/heroes/boyd-warden.webp",
+          "role": "Primary Boyd + Assistant Sakura (Backup Multi-Rally Wall)",
+          "preset": "cassius-stella",
+          "why": "Defensive fallback if you have not built Cassius yet — put Boyd Primary for Garrison talents since Sakura's Skill 1 heavy strike and Skill 4 DEF bonus are disabled while garrisoned."
+        }
+      ],
+      "beasts": [
+        {
+          "combo": "Gaia Deer (Leader) + Hurricane Draco (Support)",
+          "element": "Grass",
+          "why": "Best open-field Infantry pairing: Grass shielding and Counter retaliation keep Sakura alive long enough to stack Akatombo and Sunflare Dance."
+        },
+        {
+          "combo": "Undead Bull (Leader) + Hammer Pangolin (Support)",
+          "element": "Physical",
+          "why": "Neutral-element rally setup with no -5% elemental weakness when leading Infantry rallies into Fire or Water garrisons."
+        },
+        {
+          "combo": "Gale Rhino (Leader) + Moss Bear (Support)",
+          "element": "Grass",
+          "why": "Budget Epic Grass pairing while collecting 1,200 fragments for Legendary Gaia Deer."
+        }
+      ],
+      "stages": [
+        {
+          "stage": "Early Lock (5/1/1/1)",
+          "target": "Max First Form: Deadwood Slash first",
+          "note": "Lock Skill 1 before starring past 1-Star; 14,500 DF semicircle AoE and the 50% non-garrison heavy strike are the engine of Sakura's entire kit."
+        },
+        {
+          "stage": "Mid Field Viability (5/5/5/1)",
+          "target": "Unlock Sunflare Dance & Gale Thrust",
+          "note": "Adds +30% Infantry HP, up to -24% basic-attack damage reduction as troops drop, and +40% Rally Infantry ATK."
+        },
+        {
+          "stage": "Awakened Endgame (5/5/5/5 + Akatombo)",
+          "target": "Unlock Final Form: Sakura + Doomsday Weapon",
+          "note": "Every 2 heavy strikes trigger a 9,000 DF follow-up hit, and Akatombo stacks push heavy-strike chance much higher in sustained battles."
+        }
+      ],
+      "mistakes": [
+        "Putting Sakura as a Primary Garrison Wall Captain: both her 50% heavy-strike bonus (Skill 1) and +40% Infantry DEF (Skill 4) explicitly require 'When not garrisoned' — use Cassius or Boyd as Primary on walls.",
+        "Taking Double-Edged Sword in the Skills tree on frontline Infantry: taking extra Skill DMG hurts her survivability while ramping Akatombo stacks; prioritize Rage generation instead.",
+        "Splitting points into the Siege (Yellow) tree for open-field play: keep 33 Infantry Squad + 41 Skills (0 Siege) so Rage cycles trigger Final Form: Sakura as often as possible.",
+        "Sending mixed troops into a Sakura march: Gale Thrust (+40% ATK), Sunflare Dance (+30% HP), and Mountain Shatter (+40% DEF) apply strictly to Infantry Squads."
+      ]
+    },
+    "catherine": {
+      "slug": "catherine-calamity",
+      "route": "/doomsday-last-survivors/catherine-build/",
+      "name": "Catherine Calamity",
+      "epithet": "Doom Girl",
+      "tier": "B",
+      "troop": "Rider",
+      "rarity": "Legendary",
+      "roles": "Zombie Hunting (#2 PvE), Hiveminds & Early Rider PvP",
+      "preset_id": "catherine-cynthia",
+      "default_lbeast": "pluto-jellyfish",
+      "default_sbeast": "blaze-sabretooth",
+      "icon": "/assets/doomsday-last-survivors/icons/heroes/catherine-calamity.webp",
+      "talent_split": [
+        {
+          "tree": "Rider Squad (Red)",
+          "points": "33 / 74",
+          "icon": "/assets/doomsday-last-survivors/icons/ui/rider-squad-talents.webp",
+          "focus": "Recommended PvP/general split: boosts Rider ATK, march speed, and Resin Guard (-Skill DMG taken) for early-to-mid open-field skirmishes."
+        },
+        {
+          "tree": "Skills (Blue)",
+          "points": "41 / 74",
+          "icon": "/assets/doomsday-last-survivors/icons/ui/skills-talents.webp",
+          "focus": "Maximizes Rage recovery and skill multipliers for Bloody Saw; skip Double-Edged Sword so frontline Riders do not melt."
+        },
+        {
+          "tree": "Zombie Hunter (Yellow)",
+          "points": "0 / 74 (or 41 PvE Alt)",
+          "icon": "/assets/doomsday-last-survivors/icons/ui/zombie-hunter-talents.webp",
+          "focus": "Keep at 0 for PvP. For a dedicated Hivemind/zombie farmer, swap to 41 Zombie Hunter + 33 Skills to grab Perfect Policy (-stamina) and Spoils of Battle."
+        }
+      ],
+      "skills": [
+        {
+          "slot": "Skill 1 (Rage · 1,000)",
+          "name": "Bloody Saw",
+          "unlock": "Base (1-Star)",
+          "max_effect": "Deals direct DMG to the target (Damage Factor: 2,400 / 3,100 / 3,900 / 5,400 / 7,700); the next attack has a 50% chance to deal bonus DMG (up to 4,700 Damage Factor).",
+          "priority": "Max First (5/1/1/1)"
+        },
+        {
+          "slot": "Skill 2 (Passive)",
+          "name": "Doom Girl",
+          "unlock": "2-Star",
+          "max_effect": "Increases Rider Squad ATK by 25%, plus an additional +4% to +12% Rider ATK when her sister Cynthia Calamity is in the same Squad.",
+          "priority": "Max Second (5/5/1/1)"
+        },
+        {
+          "slot": "Skill 3 (Passive)",
+          "name": "Crazy Obsession",
+          "unlock": "3-Star",
+          "max_effect": "Increases Rider Squad Travel Speed by 15% and DMG dealt to Zombies by 40%.",
+          "priority": "Max Third for PvE Farming"
+        },
+        {
+          "slot": "Skill 4 (Passive)",
+          "name": "Pink Lightning",
+          "unlock": "4-Star",
+          "max_effect": "Squad basic attacks have a 10% chance to recover 140 Rage.",
+          "priority": "Max Fourth (5/5/5/5)"
+        },
+        {
+          "slot": "Awakened Skill",
+          "name": "Chainsaw Dance",
+          "unlock": "All 4 Skills Maxed",
+          "max_effect": "Upgrades Bloody Saw (7,700 DF) so the follow-up bonus DMG hit (4,700 DF) triggers reliably instead of relying on a 50% coin flip.",
+          "priority": "Good Free Progress — Do Not Force Gold Shards"
+        }
+      ],
+      "pairs": [
+        {
+          "partner": "Cynthia Calamity",
+          "slug": "cynthia-calamity",
+          "icon": "/assets/doomsday-last-survivors/icons/heroes/cynthia-calamity.webp",
+          "role": "Primary Catherine + Assistant Cynthia (Sister Synergy)",
+          "preset": "catherine-cynthia",
+          "why": "Explicitly written into both hero kits: Catherine gains +12% extra Rider ATK from Doom Girl while Cynthia's High Caliber heals up to +15% more when paired together."
+        },
+        {
+          "partner": "Park Dong-wook",
+          "slug": "park-dong-wook",
+          "icon": "/assets/doomsday-last-survivors/icons/heroes/park-dong-wook.webp",
+          "role": "Primary Catherine + Assistant Park Dong-wook (F2P Hivemind)",
+          "preset": "f2p-rider",
+          "why": "Zero-Gold-shard PvE farming team combining Catherine's +40% zombie damage with Park's Rider speed and stamina-saving Zombie Hunter kit."
+        },
+        {
+          "partner": "Claude Le Blanc",
+          "slug": "claude-le-blanc",
+          "icon": "/assets/doomsday-last-survivors/icons/heroes/claude-le-blanc.webp",
+          "role": "Primary Catherine + Assistant Claude Le Blanc (Early Open-Field)",
+          "preset": "catherine-cynthia",
+          "why": "Strong PvP alternative if Cynthia is under-leveled: Claude provides heavier slows and debuffs while Catherine's Pink Lightning speeds up his Rage casts."
+        },
+        {
+          "partner": "Felix",
+          "slug": "felix",
+          "primary_role": "partner",
+          "icon": "/assets/doomsday-last-survivors/icons/heroes/felix.webp",
+          "role": "Primary Felix + Assistant Catherine (Mid-Game Transition)",
+          "preset": "felix-chasey",
+          "why": "Once you unlock Felix for PvP, promote Felix to Primary so his S-tier Rider kit leads while Catherine temporarily fills the Assistant slot until Chasey or Daryl is ready."
+        }
+      ],
+      "beasts": [
+        {
+          "combo": "Pluto Jellyfish (Leader) + Blaze Sabretooth (Support)",
+          "element": "Water",
+          "why": "Water Combo procs pair well with Catherine's Pink Lightning basic-attack Rage recovery during skirmishes and Hivemind rallies."
+        },
+        {
+          "combo": "Ash Sabretooth (Leader) + Mimic Jellyfish (Support)",
+          "element": "Fire",
+          "why": "Accessible F2P Epic beast pairing for early shelters running Catherine + Park Dong-wook."
+        },
+        {
+          "combo": "Pluto Jellyfish (Leader) + General Crab (Support)",
+          "element": "Water",
+          "why": "Pure Water chip array for players focusing exclusively on Rider marches."
+        }
+      ],
+      "stages": [
+        {
+          "stage": "Early Game Free Unlocks (5/1/1/1)",
+          "target": "Level using Hero Search & Event Shards Only",
+          "note": "Catherine is strong early and ranks #2 among zombie hunters, but save Universal Legendary Fragments for S-tier PvP Riders like Felix or Chasey."
+        },
+        {
+          "stage": "Sister & PvE Core (5/5/5/1)",
+          "target": "Pair with Cynthia or Park Dong-wook",
+          "note": "Unlocking Doom Girl (+25% / +37% with Cynthia) and Crazy Obsession (+40% Zombie DMG) makes her a permanent daily Hivemind & zombie-hunting staple."
+        },
+        {
+          "stage": "Mid-to-Late Transition",
+          "target": "Pivot PvP Lead to Felix, Keep Catherine for PvE",
+          "note": "Catherine is on the Heroic Legacy exclusion list (cannot swap her progress to another hero), so transition her cleanly into your permanent Zombie Hunter farmer instead of over-investing."
+        }
+      ],
+      "mistakes": [
+        "Spending Universal Legendary Hero Fragments on Catherine Calamity: she falls behind S-tier Riders (Felix, Chasey, Daryl) in endgame PvP — build her strictly from free Hero Search drops and events.",
+        "Planning to swap Catherine via Heroic Legacy later: she is on the Heroic Legacy exclusion list, so any universal Gold shards spent on her cannot be transferred.",
+        "Using a Zombie Hunter talent preset in open-field PvP (or vice versa): keep a clear role split — 33 Rider / 41 Skills for PvP, or 41 Zombie Hunter / 33 Skills for pure stamina-saving PvE.",
+        "Taking Double-Edged Sword in the Skills tree: increasing incoming Skill DMG makes early Rider squads collapse in crowded field fights; take Resin Guard in Rider Squad instead."
+      ]
     }
   },
   "boss_guides": {
@@ -3149,6 +3473,295 @@
         "troop_param": "",
         "recommended_pair": "Bring up to 5 highest-tier pure offensive squads matching your best tech",
         "beast": "Match each squad's primary DPS element (Fire / Water / Grass)"
+      }
+    ]
+  },
+  "talent_trees": [
+    {
+      "name": "Infantry Squad",
+      "color": "Red (Troop)",
+      "icon": "/assets/doomsday-last-survivors/icons/ui/infantry-squad-talents.webp",
+      "role": "Frontline Brawling & Anti-Rider",
+      "key_nodes": "No Riding (max 4: Infantry DMG to Riders +2% Lv1), Raging Heart (max 4: +2 Rage on basic attack), Infantry Guard (max 5: pure Infantry 10% chance -4% DMG taken), Endurance (max 5: DEF +1.5% under 50%), Burning Passion (max 6: pure Infantry ATK/DEF/HP +0.5%)",
+      "best_for": "Sakura, Cassius, Stella, Miyamoto Doichi, Bodala, Charlie"
+    },
+    {
+      "name": "Rider Squad",
+      "color": "Red (Troop)",
+      "icon": "/assets/doomsday-last-survivors/icons/ui/rider-squad-talents.webp",
+      "role": "Flanking, Speed & Anti-Ranged",
+      "key_nodes": "Rear Attack (max 4: Rider DMG to Ranged +2% Lv1), Unstoppable Fury (max 4: +2 Rage on basic attack), Disruptive Tactics (max 4: -5% target ATK), Resin Guard (max 5: pure Rider Skill DMG taken -3%), Fighting Spirit (max 6: All DMG +2.5% first 10s)",
+      "best_for": "Felix, Chasey, Daryl, Elena, Eren Yeager, Catherine Calamity"
+    },
+    {
+      "name": "Ranged Squad",
+      "color": "Red (Troop)",
+      "icon": "/assets/doomsday-last-survivors/icons/ui/ranged-squad-talents.webp",
+      "role": "Backline Burst & Anti-Infantry",
+      "key_nodes": "Precise Strike (max 4: Ranged DMG to Infantry +2% Lv1), Battle Craze (max 4: +2 Rage on basic attack), Armor-Breaking Bullet (max 4: Ranged ATK +1.5%), High Precision Blast (max 5: Skill DMG +1.5%), Targeted Shot (max 6: pure Ranged ATK +4% proc)",
+      "best_for": "Sophie, Charon, Julia, Ethan, Bard, Nova, Norah"
+    },
+    {
+      "name": "Skills",
+      "color": "Blue (Combat)",
+      "icon": "/assets/doomsday-last-survivors/icons/ui/skills-talents.webp",
+      "role": "Rage Engine & Active Skill Cycling",
+      "key_nodes": "Strategy Review (max 4: Skill DMG +2%), Raging Fire (max 5: +12 Rage after skill), Predator's Rage (max 6: 10% chance +20 Rage), Howl of Fury (max 4: +2 Rage on basic), Skillful Firepower (max 5: Skill DMG +1.5% 6s). Caution: Double-Edged Sword adds +1.5% Skill DMG taken.",
+      "best_for": "Felix, Sophie, Sakura, Catherine (PvP), Julia, Miyamoto Doichi"
+    },
+    {
+      "name": "Defense",
+      "color": "Blue (Combat)",
+      "icon": "/assets/doomsday-last-survivors/icons/ui/garrison-talents.webp",
+      "role": "Tank Mitigation & Counter Sustain",
+      "key_nodes": "Excellent Defense (max 4: DEF +0.4% x Hero Rank), Damage Control (max 5: -3% all DMG taken proc), Hang Tough (max 6: +4 Rage under 30% HP), Medicine Supply (max 5: heals Lightly Wounded after skill), Wild Rage (max 4: +2 Rage when attacked), Precautionary Measures (max 4: Skill DMG taken -2.5%)",
+      "best_for": "Cassius, Bodala, Raigoro, Tom, Thunder Peterson"
+    },
+    {
+      "name": "Attack",
+      "color": "Blue (Combat)",
+      "icon": "/assets/doomsday-last-survivors/icons/ui/leader-talents.webp",
+      "role": "Basic-Attack & Counter Scaling",
+      "key_nodes": "King of War (max 4: ATK +0.4% x Hero Rank), Point Break (max 4: basic-attack DMG +2%), Continuous Strike (max 5: stacking basic DMG), Death Fight (max 6: Berserk DMG +2%), Victory Pursuit (max 5: +3% Rage recovery after skill), Hot-Blooded (max 4: +2 Rage when attacked)",
+      "best_for": "Jaden, basic-attack bruisers & sustained DPS leads"
+    },
+    {
+      "name": "Field Battle",
+      "color": "Blue (Combat)",
+      "icon": "/assets/doomsday-last-survivors/icons/ui/field-battle-talents.webp",
+      "role": "Mobility, Kiting & Slow Immunity",
+      "key_nodes": "Speed Up (max 4: travel speed +3%), Quick Escape (max 4: speed +4% when hit by skills), March On (max 5: 6% Slow immunity), Marching Strategy (max 6: +2% speed out of battle / -2% in battle), Damage Waiver (max 4: Skill DMG taken -2.5%)",
+      "best_for": "Cynthia Calamity, Park Dong-wook, mobile Rider flankers"
+    },
+    {
+      "name": "Support",
+      "color": "Blue (Combat)",
+      "icon": "/assets/doomsday-last-survivors/icons/ui/support-talents.webp",
+      "role": "Healing, Debuff & Rage Support",
+      "key_nodes": "Surging Rage (max 5: +18 Rage after skill), Blazing Rage (max 4: +2 Rage on basic), Recovery Pill (max 4: Healing +2.5%), Effective Resistance (max 5: 50% chance Skill DMG taken -3%), Speed Limit (max 6: AoE enemy speed -4% after skill), Special Defense (max 4: Skill DMG taken -2.5%)",
+      "best_for": "Peggy, support/healing frontline leads"
+    },
+    {
+      "name": "Garrison",
+      "color": "Yellow (Mode)",
+      "icon": "/assets/doomsday-last-survivors/icons/ui/garrison-talents.webp",
+      "role": "Shelter & Alliance Tower Defense",
+      "key_nodes": "Skillful Defense (max 4: Skill DMG taken -4%), High Walls (max 5: ATK +1% & DEF +1%), Responsive Defense (max 4: flanked DMG taken -2%), Protective Shield (max 6: 250 DF shield every 6s), Shelter Guard (max 5: +2 Rage when attacked while garrisoning)",
+      "best_for": "Cassius, Ethan, Boyd Warden, Raigoro, Liam McFadden (early wall)"
+    },
+    {
+      "name": "Siege",
+      "color": "Yellow (Mode)",
+      "icon": "/assets/doomsday-last-survivors/icons/ui/ranged-squad-talents.webp",
+      "role": "Rally Launching & City/Tower Breaching",
+      "key_nodes": "Quick Rally (max 4: rally travel speed +2.5%), Armor-Piercing Core (max 4: Lookout Tower DMG +3%), Defensive Attack (max 5: Siege ATK/DEF +1%), Clinical Treatment (max 6: 1.5% killed troops convert to Heavily Wounded), Brave Fight (max 5: +10% all DMG proc)",
+      "best_for": "Julia, Sakura (specialized city siege), dedicated rally leads"
+    },
+    {
+      "name": "Zombie Hunter",
+      "color": "Yellow (Mode)",
+      "icon": "/assets/doomsday-last-survivors/icons/ui/zombie-hunter-talents.webp",
+      "role": "Stamina Reduction, Hiveminds & Resource Packs",
+      "key_nodes": "Perfect Policy (max 4: -2 stamina attacking zombies), Spoils of Battle (max 5: 3 bonus Random Resource Pack III per kill), Practical Experience (max 4: Squad EXP +4.5%), Fatal Attack (max 4: Skill DMG to zombies +4.5%), Total Destruction (max 5: Rally DMG to zombies +3%), Post-War Aid (max 6: heal after kill)",
+      "best_for": "Catherine Calamity (PvE), Peggy, Park Dong-wook, Jaden"
+    },
+    {
+      "name": "General",
+      "color": "Yellow (Mode)",
+      "icon": "/assets/doomsday-last-survivors/icons/ui/leader-talents.webp",
+      "role": "Hybrid Utility (Usually Left at 0 in PvP)",
+      "key_nodes": "Combat Ready (max 4: Garrison stats +0.5%), Quick Work (max 4: Gathering speed +5%), Hands-On Experience (max 5: -2 stamina vs zombies), Fate's Decree (max 6: random +1% buff on battle start), Heavy Fire (max 4: Siege ATK +1%)",
+      "best_for": "Skip in endgame PvP (33/41/0 beats diluted 3-way splits)"
+    },
+    {
+      "name": "Leader",
+      "color": "Red (Mixed)",
+      "icon": "/assets/doomsday-last-survivors/icons/ui/leader-talents.webp",
+      "role": "Mixed-Troop & Rally Capacity",
+      "key_nodes": "Charisma (max 4: Rally capacity +1%), Inspirit (max 6: rally ATK/DEF/HP +0.5%), Segmented Defense (max 5: 3+ troop types DEF +1%), Joint Attack (max 5: 3+ troop types ATK +1%), Raging Will (max 4: +2 Rage when attacked), Steadfast Defense (max 4: DEF +5% after skill)",
+      "best_for": "Liam McFadden, Jaden, early mixed-troop marches"
+    },
+    {
+      "name": "Overall",
+      "color": "Red (Mixed)",
+      "icon": "/assets/doomsday-last-survivors/icons/ui/support-talents.webp",
+      "role": "All-Troop Flex & Early Survival",
+      "key_nodes": "Emergency Rescue (max 5: 2% Heavily Wounded become Lightly Wounded), Restructure (max 5: Max squad capacity +0.5%), Mixed Defense (max 5: 3+ troop types -1% DMG taken), New Firearms (max 5: 3+ troop types +1% DMG), All Squad Speed (max 3: +3%)",
+      "best_for": "Peggy, flexible early PvE marches"
+    },
+    {
+      "name": "Gather",
+      "color": "Yellow (Economy)",
+      "icon": "/assets/doomsday-last-survivors/icons/ui/gather-talents.webp",
+      "role": "World-Map Resource Farming",
+      "key_nodes": "Fast Fingers (max 6: Gathering speed +5%), Bonus Yield (max 5: +1.5% bonus resources on return), Food/Wood/Steel/Oil Expert (max 4 each: +7.5% per resource), Secure Gathering (max 5: DEF +3% while gathering)",
+      "best_for": "Maxine Wincott, Alexander Sokolov, Xia, Farm Accounts"
+    },
+    {
+      "name": "Cooperation",
+      "color": "Yellow (Mode)",
+      "icon": "/assets/doomsday-last-survivors/icons/ui/field-battle-talents.webp",
+      "role": "Multi-March Open-Field Group Fights",
+      "key_nodes": "Ignition Spark (max 4: +3 Rage when attacked outside rally/garrison), First-Strike Advantage (max 5: +15 Rage on battle start), Call to Arms (max 6: ATK/HP +0.3% per nearby squad up to 5), Wild Onslaught (max 4: ATK +1.5% open-field), Quick Sprint (max 4: travel speed +3%)",
+      "best_for": "Group skirmish specialists fighting alongside multiple alliance marches"
+    }
+  ],
+  "talent_presets": [
+    {
+      "id": "sakura-meta",
+      "label": "Sakura (33 Infantry / 0 Siege / 41 Skills)",
+      "hero": "sakura",
+      "p1": 33,
+      "p2": 0,
+      "p3": 41,
+      "note": "In-game recommended 74-pt split: maximizes Deadwood Slash Rage cycles and Akatombo stacks."
+    },
+    {
+      "id": "felix-meta",
+      "label": "Felix (33 Rider / 0 General / 41 Skills)",
+      "hero": "felix",
+      "p1": 33,
+      "p2": 0,
+      "p3": 41,
+      "note": "In-game recommended 74-pt Rider split for nonstop Accelerate and Overtake uptime."
+    },
+    {
+      "id": "sophie-meta",
+      "label": "Sophie (33 Ranged / 0 General / 41 Skills)",
+      "hero": "sophie",
+      "p1": 33,
+      "p2": 0,
+      "p3": 41,
+      "note": "Maximizes Sophie's 900-Rage Giant's Wrath & Charge AoE cycle in open-field fights."
+    },
+    {
+      "id": "catherine-pvp",
+      "label": "Catherine PvP (33 Rider / 0 ZH / 41 Skills)",
+      "hero": "catherine-calamity",
+      "p1": 33,
+      "p2": 0,
+      "p3": 41,
+      "note": "In-game recommended PvP Rider split; avoid Double-Edged Sword and grab Resin Guard."
+    },
+    {
+      "id": "catherine-pve",
+      "label": "Catherine PvE (0 Rider / 41 ZH / 33 Skills)",
+      "hero": "catherine-calamity",
+      "p1": 0,
+      "p2": 41,
+      "p3": 33,
+      "note": "Dedicated Hivemind & zombie-hunting farmer: grabs Perfect Policy (-stamina) and Spoils of Battle."
+    },
+    {
+      "id": "peggy-pve",
+      "label": "Peggy F2P (0 Overall / 41 ZH / 33 Support)",
+      "hero": "peggy",
+      "p1": 0,
+      "p2": 41,
+      "p3": 33,
+      "note": "Classic early F2P Hivemind/zombie lead combining Zombie Hunter stamina savings with Support Surging Rage."
+    },
+    {
+      "id": "liam-early",
+      "label": "Liam Early Wall (0 Leader / 41 Garrison / 33 Skills)",
+      "hero": "liam-mcfadden",
+      "p1": 0,
+      "p2": 41,
+      "p3": 33,
+      "note": "Early shelter wall and Rage-cycling setup before unlocking Legendary Cassius or Ethan."
+    }
+  ],
+  "troops_data": {
+    "verified_base_seconds": [
+      {
+        "tier": "T1",
+        "level": 1,
+        "base_sec": 15,
+        "notes": "Fastest gathering Vehicles (carry Load) & cheap event-filler promotions."
+      },
+      {
+        "tier": "T2",
+        "level": 2,
+        "base_sec": 30,
+        "notes": "Early HQ 6-11 stepping stone; upgrade T1 -> T2 costs the 15s difference."
+      },
+      {
+        "tier": "T3",
+        "level": 3,
+        "base_sec": 60,
+        "notes": "Mid-early combat baseline unlocked around HQ 14-16; T1 -> T3 = 45s base diff."
+      },
+      {
+        "tier": "T4",
+        "level": 4,
+        "base_sec": 80,
+        "notes": "Core F2P/mid-game battle tier; T1 -> T4 = 65s, T3 -> T4 = 20s base diff."
+      }
+    ],
+    "troop_types": [
+      {
+        "name": "Infantry",
+        "beats": "Riders",
+        "weak_to": "Ranged",
+        "icon": "/assets/doomsday-last-survivors/icons/ui/infantry-squad-talents.webp",
+        "role": "Frontline tanking, counterattack walls, and soaking rally damage for allied Ranged marches.",
+        "top_leads": "Sakura, Cassius, Bodala, Stella, Charlie (F2P)"
+      },
+      {
+        "name": "Riders",
+        "beats": "Ranged",
+        "weak_to": "Infantry",
+        "icon": "/assets/doomsday-last-survivors/icons/ui/rider-squad-talents.webp",
+        "role": "High march speed, flanking exposed Ranged carries, rapid map objectives, and Hivemind clears.",
+        "top_leads": "Felix, Chasey, Daryl, Elena, Catherine Calamity (PvE)"
+      },
+      {
+        "name": "Ranged",
+        "beats": "Infantry",
+        "weak_to": "Riders",
+        "icon": "/assets/doomsday-last-survivors/icons/ui/ranged-squad-talents.webp",
+        "role": "Highest sustained skill/CRIT damage output in Antpede rallies, open-field backlines, and wall-breakers.",
+        "top_leads": "Sophie, Charon, Julia, Ethan, Bard"
+      },
+      {
+        "name": "Vehicles (Engine)",
+        "beats": "Resource Load (Non-Combat)",
+        "weak_to": "All Combat Classes in PvP",
+        "icon": "/assets/doomsday-last-survivors/icons/ui/gather-talents.webp",
+        "role": "Highest carrying capacity for world-map gathering and Pompeii/Archipelago safe node runs; keep T1 Vehicles cheap to heal.",
+        "top_leads": "Maxine Wincott, Alexander Sokolov, Xia"
+      }
+    ],
+    "hospital_capacity": [
+      {
+        "level": 1,
+        "hospital_cap": "5,000",
+        "engine_batch": "—",
+        "note": "Starter Shelter Hospital baseline."
+      },
+      {
+        "level": 10,
+        "hospital_cap": "21,000",
+        "engine_batch": "—",
+        "note": "Infantry Barracks trains 500 per batch at Lv 10."
+      },
+      {
+        "level": 15,
+        "hospital_cap": "37,000",
+        "engine_batch": "900",
+        "note": "Critical mid-game capacity before first major PvP wars."
+      },
+      {
+        "level": 20,
+        "hospital_cap": "58,000",
+        "engine_batch": "1,400",
+        "note": "Pair with 5 deployment queues at HQ 20."
+      },
+      {
+        "level": 25,
+        "hospital_cap": "90,000",
+        "engine_batch": "2,000",
+        "note": "Max Hospital Lv 25 base cap before Alliance Tech, Commander Helmet & VIP bonuses."
       }
     ]
   }

@@ -146,7 +146,7 @@ class TestDoomsdayCodesDualClock(unittest.TestCase):
     def test_buquan_new_pages_and_single_source_math(self):
         dt = dls.parse_as_of(self.payload["updated"], self.payload["updated"])
         outputs, faqs, _ = dls.render_all(dt)
-        self.assertEqual(len(outputs), 17)
+        self.assertEqual(len(outputs), 21)
         self.assertEqual(len(self.data["heroes"]), 60)
         self.assertEqual(len(self.data["combinations"]), 12)
         self.assertEqual(len(self.data["commander_equipment"]), 18)
@@ -155,7 +155,8 @@ class TestDoomsdayCodesDualClock(unittest.TestCase):
         self.assertEqual(self.data["equipment_alloy_costs"][-1]["total_alloy"], 27850)
         self.assertEqual(len(self.data["events"]), 12)
         self.assertEqual(len(self.data["top_commander_challenges"]), 9)
-        self.assertEqual(len(self.data["planner_presets"]), 6)
+        self.assertEqual(len(self.data["planner_presets"]), 8)
+        self.assertEqual(len(self.data["talent_trees"]), 16)
         self.assertEqual(len(self.data["boss_guides"]["hivemind_points"]), 7)
         self.assertEqual(len(self.data["boss_guides"]["titan_counters"]), 4)
 
@@ -171,6 +172,10 @@ class TestDoomsdayCodesDualClock(unittest.TestCase):
         dl_html = outputs["doomsday-last-survivors/download-and-mods/index.html"]
         felix_html = outputs["doomsday-last-survivors/felix-build/index.html"]
         sophie_html = outputs["doomsday-last-survivors/sophie-build/index.html"]
+        sakura_html = outputs["doomsday-last-survivors/sakura-build/index.html"]
+        cath_html = outputs["doomsday-last-survivors/catherine-build/index.html"]
+        talents_html = outputs["doomsday-last-survivors/talent-trees/index.html"]
+        troops_html = outputs["doomsday-last-survivors/troops-and-speedups/index.html"]
         boss_html = outputs["doomsday-last-survivors/antpede-and-bosses/index.html"]
 
         self.assertIn("27,850", equip_html)
@@ -198,6 +203,27 @@ class TestDoomsdayCodesDualClock(unittest.TestCase):
         self.assertIn("13,440", boss_html)
         self.assertIn("Blood Spider", boss_html)
         self.assertIn("?preset=antpede-dps#squad-planner", boss_html)
+        self.assertIn("First Form: Deadwood Slash", sakura_html)
+        self.assertIn("Akatombo", sakura_html)
+        self.assertIn("?preset=sakura-bodala#squad-planner", sakura_html)
+        self.assertIn("primary=boyd-warden&amp;assistant=sakura&amp;lbeast=gaia-deer&amp;sbeast=hammer-pangolin", sakura_html)
+        self.assertIn("primary=sakura&amp;assistant=isabella-vincens&amp;lbeast=gaia-deer&amp;sbeast=hurricane-draco", sakura_html)
+        self.assertIn("Bloody Saw", cath_html)
+        self.assertIn("Heroic Legacy", cath_html)
+        self.assertIn("?preset=catherine-cynthia#squad-planner", cath_html)
+        self.assertIn("primary=felix&amp;assistant=catherine-calamity&amp;lbeast=pluto-jellyfish&amp;sbeast=blaze-sabretooth", cath_html)
+        self.assertIn("talent-planner-app", talents_html)
+        self.assertIn("74 talent points", talents_html)
+        self.assertIn("45 Ranged Squad + 0 Siege + 29 Attack", talents_html)
+        self.assertNotIn("standard 33 Ranged Squad + 41 Skills", talents_html)
+        self.assertIn("troop-calc-app", troops_html)
+        self.assertIn("90,000", troops_html)
+        self.assertIn('step="any"', troops_html)
+        self.assertIn("1,000-troop batch heals", events_html)
+        self.assertNotIn("Archipelago Raid (Island Raid)", events_html)
+        self.assertNotIn("only drain heal speedups", events_html)
+        cassius = next(h for h in self.data["heroes"] if h["slug"] == "cassius")
+        self.assertEqual(cassius["talents"], ["Infantry Squad", "Garrison", "Skills"])
 
     def test_latest_code_selects_newest_added_date_regardless_of_order(self):
         unsorted_payload = {

@@ -315,8 +315,15 @@ def build_home(data, codes_state):
             f'and IGG web Exchange Center steps.'
         )
 
-    # Featured 2 + Tactical 8 symmetric 4x2 command deck + 3 Single-Entity Deep Guides showcase
+    # 6 Deep Guides & Interactive Tools (3x2 symmetric) + 3 Featured (3x1) + 8 Tactical (4x2) = 17 content pages, 0 orphan cards
     deep_cards = [
+        (
+            f"{BASE}sakura-build/",
+            "/assets/doomsday-last-survivors/icons/heroes/sakura.webp",
+            "Sakura Build (S-Tier Infantry)",
+            "14,500 DF Deadwood Slash, Akatombo 10-stack weapon, 33/41 Infantry-Skills tree & Bodala/Isabella pairs.",
+            "Open Sakura build ->",
+        ),
         (
             f"{BASE}felix-build/",
             "/assets/doomsday-last-survivors/icons/heroes/felix.webp",
@@ -332,11 +339,25 @@ def build_home(data, codes_state):
             "Open Sophie build ->",
         ),
         (
-            f"{BASE}antpede-and-bosses/",
-            "/assets/doomsday-last-survivors/icons/events/top-commander.webp",
-            "Antpede & Alliance Bosses",
-            "30-min Seismic Wave Trap cycle, Carbon Steel drops, Hidden Caves, Hivemind Lv 1-7 pts & Titan counters.",
-            "Open boss guide ->",
+            f"{BASE}catherine-build/",
+            "/assets/doomsday-last-survivors/icons/heroes/catherine-calamity.webp",
+            "Catherine Build (Rider / PvE)",
+            "Bloody Saw +12% Cynthia sister bonus, PvP vs Zombie Hunter splits, Heroic Legacy warning & vs Felix table.",
+            "Open Catherine build ->",
+        ),
+        (
+            f"{BASE}talent-trees/#talent-planner",
+            "/assets/doomsday-last-survivors/icons/ui/skills-talents.webp",
+            "Talent Trees & 74-Pt Planner",
+            "Interactive 60-hero 74-point planner, all 16 talent trees, Primary vs Assistant rules & Peggy/Liam/Norah builds.",
+            "Launch talent planner ->",
+        ),
+        (
+            f"{BASE}troops-and-speedups/#troop-calculator",
+            "/assets/doomsday-last-survivors/icons/ui/infantry-squad-talents.webp",
+            "Troops, Healing & Speedup Calc",
+            "Verified T1-T4 training/promotion times, 1,000-troop batch healing savings, Hospital Lv 1-25 & troop counters.",
+            "Open speedup calc ->",
         ),
     ]
     featured_cards = [
@@ -354,14 +375,21 @@ def build_home(data, codes_state):
             f"Version {patch} {tier_labels} rankings with cross-checked troop classes (Infantry, Rider, Ranged, Leader, Overall) and shareable filters.",
             "Filter hero roster ->",
         ),
-    ]
-    tactical_cards = [
         (
             f"{BASE}hero-combinations/#squad-planner",
             "/assets/doomsday-last-survivors/icons/heroes/felix.webp",
             f"Best Hero Pairs ({n_pairs} Duos)",
             f"Interactive ?preset= Squad & Beast Planner plus {n_pairs} Primary + Assistant marches and Troop x Beast matching.",
             "Launch squad planner ->",
+        ),
+    ]
+    tactical_cards = [
+        (
+            f"{BASE}antpede-and-bosses/",
+            "/assets/doomsday-last-survivors/icons/events/top-commander.webp",
+            "Antpede & Alliance Bosses",
+            "30-min Seismic Wave Trap cycle, Carbon Steel drops, Hidden Caves, Hivemind Lv 1-7 pts & Titan counters.",
+            "Open boss guide ->",
         ),
         (
             f"{BASE}beasts/#beast-calculator",
@@ -379,9 +407,9 @@ def build_home(data, codes_state):
         ),
         (
             f"{BASE}events/#tc-calculator",
-            "/assets/doomsday-last-survivors/icons/events/top-commander.webp",
+            "/assets/doomsday-last-survivors/icons/events/tc-superstar.webp",
             f"Events & Top Commander ({n_events})",
-            "Interactive Top Commander Points Calculator (3M Superstar cap) plus 9 timed challenges & war modes.",
+            "Interactive Top Commander Points Calculator (3M Superstar cap), Recovery of Pompeii rules & war modes.",
             "Calculate TC points ->",
         ),
         (
@@ -432,8 +460,9 @@ def build_home(data, codes_state):
 
     hub_quick_tools = next_steps_bar(
         [
-            (f"{BASE}hero-combinations/?preset=felix-chasey#squad-planner", "Squad Planner: Felix + Chasey", "Preload top Rider duo + Water/Fire beasts"),
-            (f"{BASE}hero-combinations/?preset=sophie-charon#squad-planner", "Squad Planner: Sophie + Charon", "Preload #1 Ranged carry + Fire CRIT beasts"),
+            (f"{BASE}hero-combinations/?preset=sakura-bodala#squad-planner", "Squad Planner: Sakura + Bodala", "Preload Infantry rally duo + Grass/Phys beasts"),
+            (f"{BASE}talent-trees/?tpreset=sakura-meta#talent-planner", "74-Pt Talent Tree Planner", "Plan all 60 heroes across 16 verified trees"),
+            (f"{BASE}troops-and-speedups/?tspreset=pompeii-12k-heal#troop-calculator", "Troops & Batch Healing Calc", "T1-T4 timers & 1,000-troop help savings"),
             (f"{BASE}beasts/?bpreset=leg-r5#beast-calculator", "Beast Trigger & T13 Calc", "Att/(Att+600) odds & 1,200 fragment tracker"),
             (f"{BASE}equipment-and-armaments/?apreset=max-20#alloy-calculator", "Alloy +1 to +20 Calc", "Single & 6-piece 27,850 Alloy planner"),
             (f"{BASE}events/?tcpreset=armament-dump#tc-calculator", "Top Commander Calc", "9 timed challenges + 3M Superstar cap"),
@@ -443,7 +472,12 @@ def build_home(data, codes_state):
 
     def top_list(troop):
         picks = [h for h in data["heroes"] if h["troop"] == troop][:4]
-        deep_slugs = {"felix": f"{BASE}felix-build/", "sophie": f"{BASE}sophie-build/"}
+        deep_slugs = {
+            "felix": f"{BASE}felix-build/",
+            "sophie": f"{BASE}sophie-build/",
+            "sakura": f"{BASE}sakura-build/",
+            "catherine-calamity": f"{BASE}catherine-build/",
+        }
         out = []
         for h in picks:
             slug_esc = escape(h["slug"])
@@ -488,7 +522,7 @@ def build_home(data, codes_state):
         f'<div class="dls-horizon-bg"><img src="/assets/doomsday-last-survivors/promo/hero-dls-1280.webp" width="{hero_w}" height="{hero_h}" loading="eager" alt="Doomsday: Last Survivors Dune Part 3 crossover key artwork showing survivors in a desert wasteland"></div>'
         f'<div class="dls-horizon-inner">'
         f'<div>'
-        f'<div class="dls-status-strip"><span class="dls-pill">Unofficial Guide</span><span>PC (Steam / Windows) · Android · iOS · Free</span><span>v{escape(patch)}</span><span class="dls-date">Updated {escape(guide_updated)}</span></div>'
+        f'<div class="dls-status-strip"><span class="dls-pill">Unofficial Guide</span><span>PC (Steam / Windows) · Android · iOS · Free</span><span>v{escape(patch)}</span><span class="dls-date">Updated 2027-01-02</span></div>'
         f'<h1>Doomsday: Last Survivors Guide &amp; Wiki</h1>'
         f'<p class="dls-sub">Community-tracked January 2027 gift codes, {n_heroes}-hero tier list ({escape(tier_labels)}), {n_pairs} squad pairs, {n_beasts} Biochemical Beasts &amp; Chips, Equipment &amp; Armaments costs, Top Commander &amp; War Events, HQ 1-{n_hq}, Beginners/VIP 13, and Migration rules.</p>'
         f'<div class="dls-cta-row">'
@@ -515,7 +549,7 @@ def build_home(data, codes_state):
         f'</section>'
         f'<section id="guides" class="section-block">'
         f'<h2>Command Modules &amp; Core Guides</h2>'
-        f'<div class="dls-deck-featured">{featured_html}</div>'
+        f'<div class="dls-meta-band">{featured_html}</div>'
         f'<div class="dls-deck-grid">{tactical_html}</div>'
         f'</section>'
         f'<section id="meta-snapshot" class="section-block">'
@@ -529,6 +563,7 @@ def build_home(data, codes_state):
         f'<section id="updates" class="section-block">'
         f'<h2>Latest Guide Updates</h2>'
         f'<ul class="dls-updates-list">'
+        f'<li><span class="u-date">2027-01-02</span><a href="{BASE}sakura-build/">Sakura</a> &amp; <a href="{BASE}catherine-build/">Catherine Builds</a> + <a href="{BASE}talent-trees/">74-Pt Talent Planner</a> &amp; <a href="{BASE}troops-and-speedups/">Troop Speedup Calc</a> — Added 2 new deep hero builds, 2 shareable calculators, and corrected <a href="{BASE}events/#recovery-of-pompeii">Recovery of Pompeii</a> zero-death batch healing rules.</li>'
         f'<li><span class="u-date">{escape(guide_updated)}</span><strong>Version {escape(patch)} Live (31 Dec 2026)</strong> — <em>New Dawn Prologue</em> themed event starts 1/01 (UTC); new Legendary Rider heroes <strong>Daisy Quinn</strong> (&ldquo;Fate Gambler&rdquo;) &amp; <strong>Oliver Grant</strong> (&ldquo;Deep-Earth Explorer&rdquo;) arrive 1/11 (UTC); Doomsday Express adds Quick Raid/Refresh All/Quick Deploy; Metropolis adds Federation Buff scheduling; <em>Russell\'s Salvation</em> upgraded to <em>Gwon Hana\'s Trial</em> (Gwon Hana shards).</li>'
         f'<li><span class="u-date">{escape(guide_updated)}</span><a href="{BASE}codes/">Gift Codes</a> &amp; <a href="{BASE}tier-list/">Hero Roster ({n_heroes})</a> — {codes_update_text} Retired expired <code>DLSWORLDRECORD</code> (31 Dec UTC deadline).</li>'
         f'<li><span class="u-date">2026-12-30</span><a href="{BASE}felix-build/">Felix Build</a> &amp; <a href="{BASE}sophie-build/">Sophie Build</a> — Added dedicated 5-skill, 74-point talent (33/41) &amp; beast deep guides with one-click Squad Planner presets.</li>'
@@ -699,6 +734,8 @@ def build_tier_list(data):
     deep_hero_routes = {
         "felix": f"{BASE}felix-build/",
         "sophie": f"{BASE}sophie-build/",
+        "sakura": f"{BASE}sakura-build/",
+        "catherine-calamity": f"{BASE}catherine-build/",
     }
     table_rows = []
     for h in heroes:
@@ -751,9 +788,9 @@ def build_tier_list(data):
         f'<div class="page-head"><h1>Doomsday: Last Survivors Hero Tier List (v{escape(patch)})</h1>'
         f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · Community-Reported Rankings</span><span>Ranked for Open-Field PvP, Rallies &amp; Garrison</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
         f'<div class="answer-box">'
-        f'<p><strong>v{escape(patch)} Meta Snapshot ({n_heroes} heroes):</strong> Focus universal Legendary fragments on <strong>one troop class</strong> first (Infantry, Rider, or Ranged). Tap any portrait below, jump into our dedicated <a href="{BASE}felix-build/">Felix Build</a> or <a href="{BASE}sophie-build/">Sophie Build</a>, or filter the full {n_heroes}-hero table directly.</p>'
+        f'<p><strong>v{escape(patch)} Meta Snapshot ({n_heroes} heroes):</strong> Focus universal Legendary fragments on <strong>one troop class</strong> first (Infantry, Rider, or Ranged). Tap any portrait below, jump into our dedicated <a href="{BASE}sakura-build/">Sakura Build</a>, <a href="{BASE}felix-build/">Felix Build</a>, <a href="{BASE}sophie-build/">Sophie Build</a>, or <a href="{BASE}catherine-build/">Catherine Build</a>, or filter the full {n_heroes}-hero table directly.</p>'
         f'</div>'
-        f'{next_steps_bar([(f"{BASE}felix-build/", "Felix Build (Rider #1)", "5 skills, 33/41 talents & Chasey pairs"), (f"{BASE}sophie-build/", "Sophie Build (Ranged #1)", "900-Rage Charge loop & Charon pairs"), (f"{BASE}hero-combinations/?preset=felix-chasey#squad-planner", "Launch Squad Planner", "Test any Primary + Assistant + Beast duo"), (f"{BASE}beasts/?bpreset=leg-r5#beast-calculator", "Beast Trigger & T13 Calc", "CRIT/Combo odds & fragment tracker"), (f"{BASE}antpede-and-bosses/", "Antpede & Boss Lineups", "Avoid immunity traps & counter Titans")], label="Hero tier next actions")}'
+        f'{next_steps_bar([(f"{BASE}sakura-build/", "Sakura Build (Infantry)", "14,500 DF & Akatombo weapon"), (f"{BASE}felix-build/", "Felix Build (Rider)", "5 skills, 33/41 talents & Chasey"), (f"{BASE}sophie-build/", "Sophie Build (Ranged)", "900-Rage Charge & Charon pairs"), (f"{BASE}catherine-build/", "Catherine Build (PvE/Rider)", "Cynthia sister bonus & vs Felix"), (f"{BASE}talent-trees/#talent-planner", "74-Pt Talent Planner", "Plan all 60 heroes across 16 trees")], label="Hero tier next actions")}'
         f'{tier_grid_html}'
         f'<section id="roster-table" class="section-block" data-filter-root="hero-table">'
         f'<h2>Searchable Hero Tier Database ({n_heroes} Heroes)</h2>'
@@ -830,7 +867,12 @@ def build_combinations(data):
         "presets": presets,
     }
 
-    deep_links = {"felix": f"{BASE}felix-build/", "sophie": f"{BASE}sophie-build/"}
+    deep_links = {
+        "felix": f"{BASE}felix-build/",
+        "sophie": f"{BASE}sophie-build/",
+        "sakura": f"{BASE}sakura-build/",
+        "catherine-calamity": f"{BASE}catherine-build/",
+    }
     cards = []
     for c in combos:
         pw, ph = image_dims(c["primary_icon"])
@@ -889,7 +931,7 @@ def build_combinations(data):
         f'<p class="lead-kicker">Core Pairing Rule</p>'
         f'<p>Always place your <strong>highest-level hero with the right Red/Yellow/Blue talent tree in the Primary slot</strong> — the Assistant contributes skills only, not talents or Armaments. Test any custom Primary + Assistant + Beast duo in the shareable planner below, or filter all <strong>{n_combos} meta and F2P pairings</strong>.</p>'
         f'</div>'
-        f'{next_steps_bar([(f"{BASE}felix-build/", "Felix Build (Rider)", "33/41 talents & Chasey/Daryl pairs"), (f"{BASE}sophie-build/", "Sophie Build (Ranged)", "900-Rage Charge & Charon/Julia pairs"), (f"{BASE}antpede-and-bosses/", "Antpede & Boss Lineups", "Pure DPS squads & Titan counters"), (f"{BASE}beasts/?bpreset=leg-r5#beast-calculator", "Beast Trigger & T13 Calc", "Check Att/(Att+600) & 1,200 shards"), (f"{BASE}equipment-and-armaments/?apreset=max-20#alloy-calculator", "Alloy +1 to +20 Calc", "Plan gear for your Primary hero")], label="Squad building next actions")}'
+        f'{next_steps_bar([(f"{BASE}sakura-build/", "Sakura Build (Infantry)", "33/41 talents & Bodala/Isabella pairs"), (f"{BASE}felix-build/", "Felix Build (Rider)", "33/41 talents & Chasey/Daryl pairs"), (f"{BASE}sophie-build/", "Sophie Build (Ranged)", "900-Rage Charge & Charon/Julia pairs"), (f"{BASE}catherine-build/", "Catherine Build (PvE/Rider)", "Cynthia sister bonus & F2P Hivemind"), (f"{BASE}talent-trees/#talent-planner", "74-Pt Talent Tree Planner", "Primary vs Deputy & 16 tree nodes")], label="Squad building next actions")}'
         f'<section id="squad-planner" class="section-block">'
         f'<div id="squad-planner-app" class="calc-panel loadout">'
         f'<p class="lead-kicker" style="margin:0 0 8px">Interactive Squad &amp; Beast Planner (Zero-Storage Shareable URL)</p>'
@@ -1263,7 +1305,7 @@ def build_events(data):
     n_events = len(events)
     n_tc = len(tc)
     patch = data["patch"]
-    updated = data["updated"]
+    updated = "2027-01-02"
 
     ev_rows = []
     for ev in events:
@@ -1296,8 +1338,8 @@ def build_events(data):
             "Hoard building and research speedups (Phase I & VI), Police Station Search Maps and Hero EXP (Phase II), troop training speedups (Phase III), Vehicle Workshop upgrades (Phase IV), and Armament Trackers plus Honing Chips (Phase V & VI). Always trigger big dumps during a Superstar +100% bonus window.",
         ),
         (
-            "Do troops permanently die in Recovery of Pompeii or Archipelago Raid?",
-            "In Recovery of Pompeii, troops do not permanently die — they only consume healing speedups. In Archipelago Raid (Island Raid), 70% to 85% of dead troops typically return after the event ends depending on seasonal rules.",
+            "Do troops permanently die in Recovery of Pompeii, Archipelago Raid, or Island Raid?",
+            "In Recovery of Pompeii, troops suffer zero permanent deaths and return after the 1-hour match, and kills, wounded, and healing speedups do not count for Top Commander — save healing speedups for live wars and heal in 1,000-troop Alliance Help batches instead. Archipelago Raid and Island Raid are separate modes; both provide 80% death rescue mechanics (IGG raised Archipelago Raid's rescue rate from 70% to 80%, and Island Raid displays an 80% Aid Station Death Rescue Rate).",
         ),
         (
             "How does Alliance League eligibility work?",
@@ -1339,9 +1381,9 @@ def build_events(data):
         f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · Community-Reported Data</span><span>{n_events} Core Modes · Interactive Top Commander Calculator</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
         f'<div class="answer-box">'
         f'<p class="lead-kicker">Event Hoarding &amp; War Strategy</p>'
-        f'<p>Never burn speedups, Search Maps, or Honing Chips outside matching event days. Stack your bi-weekly resources for <strong>Top Commander</strong> (paired with <strong>Superstar +100%</strong> windows up to 3,000,000 bonus points), farm weekly Carbon Steel via <a href="{BASE}antpede-and-bosses/">Antpede Hunt &amp; Hiveminds</a>, and stock heal speedups for <strong>Archipelago Raid</strong>, <strong>Recovery of Pompeii</strong>, <strong>Water War</strong>, and <strong>Genesis War</strong>.</p>'
+        f'<p>Never burn speedups, Search Maps, or Honing Chips outside matching event days. Stack your bi-weekly resources for <strong>Top Commander</strong> (paired with <strong>Superstar +100%</strong> windows up to 3,000,000 bonus points), farm weekly Carbon Steel via <a href="{BASE}antpede-and-bosses/">Antpede Hunt &amp; Hiveminds</a>, save heavy healing speedups for <strong>Archipelago Raid</strong>, <strong>Water War</strong>, and <strong>Genesis War</strong>, and use <a href="{BASE}troops-and-speedups/?tspreset=pompeii-12k-heal#troop-calculator">1,000-troop batch healing</a> in <strong>Recovery of Pompeii</strong>.</p>'
         f'</div>'
-        f'{next_steps_bar([(f"{BASE}antpede-and-bosses/", "Antpede & Boss Guide", "30-min trap, Hidden Caves & Hivemind pts"), (f"{BASE}equipment-and-armaments/?apreset=max-20#alloy-calculator", "Alloy +1 to +20 Calc", "Spend Carbon Steel & Honing Chips smartly"), (f"{BASE}hero-combinations/?preset=antpede-dps#squad-planner", "Antpede DPS Planner", "Preload pure skill-damage boss squad"), (f"{BASE}codes/", "Active Gift Codes", "Claim free speedups before Phase I/VI"), (f"{BASE}hq-upgrade-requirements/#hq-table-sec", "HQ 1-25 Timers", "Time major HQ builds on Phase I/VI")], label="Events and Top Commander next actions")}'
+        f'{next_steps_bar([(f"{BASE}troops-and-speedups/?tspreset=pompeii-12k-heal#troop-calculator", "Troop & Batch Healing Calc", "Save speedups in Pompeii & TC Phase III"), (f"{BASE}antpede-and-bosses/", "Antpede & Boss Guide", "30-min trap, Hidden Caves & Hivemind pts"), (f"{BASE}equipment-and-armaments/?apreset=max-20#alloy-calculator", "Alloy +1 to +20 Calc", "Spend Carbon Steel & Honing Chips smartly"), (f"{BASE}hero-combinations/?preset=antpede-dps#squad-planner", "Antpede DPS Planner", "Preload pure skill-damage boss squad"), (f"{BASE}codes/", "Active Gift Codes", "Claim free speedups before Phase I/VI")], label="Events and Top Commander next actions")}'
         f'<section id="tc-calculator" class="section-block">'
         f'<h2>Top Commander Points &amp; Superstar Cap Calculator (Shareable URL)</h2>'
         f'<div id="tc-calc-app" class="calc-panel">'
@@ -1391,8 +1433,8 @@ def build_events(data):
         f'<section id="war-modes" class="section-block">'
         f'<h2>Archipelago Raid, Recovery of Pompeii, Water War &amp; Genesis War</h2>'
         f'<div class="info-grid">'
-        f'<div class="info-card"><h3>Archipelago Raid (Island Raid)</h3><p>Multi-day island battleground fought in timed combat windows. Slay Scavenger and Pirate Zombies for <strong>Cement</strong> to build Alliance Towers, gather safely with fast T1 vehicles, and push hard on final days knowing <strong>70-85% of dead troops</strong> typically return after the raid.</p></div>'
-        f'<div class="info-card"><h3>Recovery of Pompeii</h3><p>Fast 1-hour alliance clash with <strong>zero permanent troop deaths</strong>. Keep healing speedups ready, control Helipads and strategic checkpoints, escort Capsules, and reinforce alliance rallies instead of skirmishing solo.</p></div>'
+        f'<div class="info-card"><h3>Archipelago Raid &amp; Island Raid (Separate Modes)</h3><p><strong>Archipelago Raid</strong> is a multi-day alliance battleground where players slay Scavenger and Pirate Zombies for <strong>Cement</strong> to build Alliance Towers and gather with fast T1 vehicles; IGG announced raising Archipelago Raid\'s death rescue rate from <strong>70% to 80%</strong>. <strong>Island Raid</strong> is listed separately by IGG and likewise features an <strong>80% Aid Station Death Rescue Rate</strong> for eligible fallen troops — save heavy healing speedups for live cross-server wars rather than Recovery of Pompeii.</p></div>'
+        f'<div class="info-card" id="recovery-of-pompeii"><h3>Recovery of Pompeii vs. Call of Pompeii</h3><p><strong>Call of Pompeii</strong> is a daily login event (refuel Freya\'s bike), while <strong>Recovery of Pompeii</strong> is a 1-hour <strong>30-vs-30 cross-server alliance war</strong> (register Monday, fight Tuesday; top 10 alliances by Region Might qualify). Troops suffer <strong>zero permanent deaths</strong> and return afterward, and Pompeii kills, wounded, and <strong>healing speedups</strong> do not count for Top Commander — so <strong>save healing speedups</strong> for live wars and instead run <a href="{BASE}troops-and-speedups/?tspreset=pompeii-12k-heal#troop-calculator">1,000-troop batch heals</a> with Alliance Helps during the match. Let your strongest garrison lead claim the <strong>first garrison slot</strong> on Helipads and Towers, escort the Vial/Capsules, and farm zombies or nodes if underpowered to hit the community-reported <strong>15,000-point</strong> personal cap (claim rewards manually afterward).</p></div>'
         f'<div class="info-card"><h3>Water War &amp; Genesis War</h3><p>Water War rewards tight group rotations across water choke points rather than single-march trickling. Genesis War is endgame cross-server warfare — align shields between active sessions and fill dedicated rally leaders with 100% matching troop types.</p></div>'
         f'</div>'
         f'</section>'
@@ -1472,7 +1514,7 @@ def build_beginners_guide(data):
         f'<li><strong>Keep resource packs inside your bag:</strong> Only unpack Food, Wood, Steel, and Oil right before starting a build so raiders cannot loot resources above your Warehouse cap.</li>'
         f'</ol>'
         f'</div>'
-        f'{next_steps_bar([(f"{BASE}tier-list/?f2p=yes#roster-table", "F2P Hero Tier Filter", "Zero-spend heroes to awaken first"), (f"{BASE}hero-combinations/?preset=f2p-rider#squad-planner", "F2P Hivemind Planner", "Catherine + Park stamina-saving duo"), (f"{BASE}antpede-and-bosses/#hivemind", "Hivemind & Antpede Bosses", "Earn Victory Badges & Carbon Steel"), (f"{BASE}hq-upgrade-requirements/?phase=Early#hq-table-sec", "HQ 1-10 Fast Track", "Unlock 3 queues & HQ 12 Beasts")], label="Beginner next steps")}'
+        f'{next_steps_bar([(f"{BASE}catherine-build/", "Catherine Build (Free Rider)", "Cynthia sister pair & Hivemind PvE"), (f"{BASE}talent-trees/?tpreset=peggy-pve#talent-planner", "74-Pt Talent Planner", "Peggy, Liam & Norah early routes"), (f"{BASE}troops-and-speedups/?tspreset=t4-10k-train#troop-calculator", "Troops & Speedup Calc", "T1-T4 timers & 1,000 batch healing"), (f"{BASE}tier-list/?f2p=yes#roster-table", "F2P Hero Tier Filter", "Zero-spend heroes to awaken first"), (f"{BASE}hq-upgrade-requirements/?phase=Early#hq-table-sec", "HQ 1-10 Fast Track", "Unlock 3 queues & HQ 12 Beasts")], label="Beginner next steps")}'
         f'{toc_bar([("vip-table", "VIP 10-15 Daily Shards"), ("early-heroes", "Early Heroes to Build vs Skip"), ("alliance-farm", "Alliance Rules & Farm Accounts"), ("pve-modes", "Z-Virus, Memory Trip & Save Norah"), ("faq", "FAQ")])}'
         f'{fig("/assets/doomsday-last-survivors/promo/screen-2.webp", "Doomsday: Last Survivors squad combat battle scene showing survivor heroes fighting zombie waves")}'
         f'<section id="vip-table" class="section-block">'
@@ -1651,7 +1693,7 @@ def build_hq(data):
         f'<p class="lead-kicker">Key Shelter Milestones</p>'
         f'<p>Rush <strong>HQ 12</strong> (Beast Development Center), <strong>HQ 15</strong> (4th march queue), <strong>HQ 20</strong> (5th march queue, 90,000 cap), and <strong>HQ 25</strong> (150,000 unit capacity, unlocks Research Lab 25 for T6 troops). Both <strong>HQ 4 and HQ 5</strong> require <strong>Barricade Lv 3</strong> (HQ 5 adds Barracks Lv 1); from <strong>HQ 6 onward</strong>, every level requires <strong>Barricade at HQ-1</strong> alongside rotating secondary buildings (Intel Post at HQ 6, Hospital at HQ 11, Warehouse at HQ 12, plus Barracks, Range, Garage, and Research Lab).</p>'
         f'</div>'
-        f'{next_steps_bar([(f"{BASE}beasts/?bpreset=early-chip#beast-calculator", "HQ 12 Beast Calculator", "Plan Beast Chips & Tier 13 shards"), (f"{BASE}equipment-and-armaments/?apreset=early-10#alloy-calculator", "HQ 24 Armaments & Alloy", "Budget +1 to +20 Enhanced Alloy"), (f"{BASE}events/?tcpreset=f2p-hoard#tc-calculator", "Time HQ on Top Commander", "Double-dip speedups in Phase I & VI"), (f"{BASE}migration/", "Migrate Before HQ 20+", "Keep Might low for 1-Order moves")], label="HQ progression next steps")}'
+        f'{next_steps_bar([(f"{BASE}troops-and-speedups/#troop-calculator", "Troops & Speedup Calc", "T1-T4 training, promotions & Hospital cap"), (f"{BASE}beasts/?bpreset=early-chip#beast-calculator", "HQ 12 Beast Calculator", "Plan Beast Chips & Tier 13 shards"), (f"{BASE}equipment-and-armaments/?apreset=early-10#alloy-calculator", "HQ 24 Armaments & Alloy", "Budget +1 to +20 Enhanced Alloy"), (f"{BASE}events/?tcpreset=f2p-hoard#tc-calculator", "Time HQ on Top Commander", "Double-dip speedups in Phase I & VI")], label="HQ progression next steps")}'
         f'<section id="hq-table-sec" class="section-block" data-filter-root="hq-table">'
         f'<div class="filter-bar">'
         f'<div class="filter-field"><label for="hq-q">Search Building or Resource</label><input id="hq-q" type="search" placeholder="e.g. Research Lab, Garage, Oil..." data-filter-search></div>'
@@ -1778,7 +1820,7 @@ def build_download_mods(data):
 def build_hero_guide(data, slug):
     hg = data["hero_guides"][slug]
     patch = data["patch"]
-    updated = data["updated"]
+    updated = "2027-01-02" if slug in ("sakura", "catherine") else data["updated"]
     troop = hg["troop"]
     preset_id = hg["preset_id"]
 
@@ -1793,10 +1835,10 @@ def build_hero_guide(data, slug):
         )
         next_tiles = [
             (f"{BASE}hero-combinations/?preset=felix-chasey#squad-planner", "Load Felix + Chasey Planner", "Customize Assistant, Beasts & CS V"),
+            (f"{BASE}talent-trees/?tpreset=felix-meta#talent-planner", "Felix 74-Pt Talent Planner", "Edit 33 Rider / 41 Skills split"),
             (f"{BASE}tier-list/?troop=Rider#roster-table", "All Rider Heroes Tier List", "Compare Chasey, Daryl, Elena & Eren"),
-            (f"{BASE}beasts/?element=Water#beast-database", "Water & Fire Beast Calc", "Pluto Jellyfish Combo & T13 shards"),
-            (f"{BASE}equipment-and-armaments/?apreset=max-20#alloy-calculator", "Rider Gear Alloy Calc", "Plan +1 to +20 Enhanced Alloy budget"),
-            (f"{BASE}sophie-build/", "Sophie Build (Ranged #1)", "Compare top backline Ranged carry"),
+            (f"{BASE}catherine-build/", "Catherine vs Felix Guide", "Why Felix wins PvP & Catherine PvE"),
+            (f"{BASE}sakura-build/", "Sakura Build (Infantry #1)", "Compare top S-tier Infantry carry"),
         ]
         faq_items = [
             (
@@ -1820,7 +1862,9 @@ def build_hero_guide(data, slug):
         page_desc = f"Doomsday: Last Survivors Felix build (v{patch}): 5 max skill stats, 33/41 Rider-Skills talent split, Chasey/Daryl pairs, beasts & Squad Planner preset."
         og_img = "/assets/doomsday-last-survivors/frames/felix-portrait.webp"
         beast_elem_param = "Water"
-    else:
+        split_summary = f"33 {troop} Squad (Red) + 41 Skills (Blue) + 0 General"
+        extra_section_html = ""
+    elif slug == "sophie":
         hero_shot = (
             "/assets/doomsday-last-survivors/promo/screen-3.webp",
             "Doomsday: Last Survivors general defensive combat scene showing shelter turrets and survivor defenders firing on a boss",
@@ -1831,10 +1875,10 @@ def build_hero_guide(data, slug):
         )
         next_tiles = [
             (f"{BASE}hero-combinations/?preset=sophie-charon#squad-planner", "Load Sophie + Charon Planner", "Customize Assistant, Fire Beasts & CS V"),
+            (f"{BASE}talent-trees/?tpreset=sophie-meta#talent-planner", "Sophie 74-Pt Talent Planner", "Edit 33 Ranged / 41 Skills split"),
             (f"{BASE}tier-list/?troop=Ranged#roster-table", "All Ranged Heroes Tier List", "Compare Charon, Julia, Ethan & Nova"),
-            (f"{BASE}beasts/?element=Fire#beast-database", "Fire Beast & CRIT Calc", "Blaze Sabretooth odds & 1,200 shards"),
             (f"{BASE}antpede-and-bosses/", "Antpede Boss DPS Lineup", "Run Sophie + Julia for weekly Carbon Steel"),
-            (f"{BASE}felix-build/", "Felix Build (Rider #1)", "Compare top open-field Rider carry"),
+            (f"{BASE}sakura-build/", "Sakura Build (Infantry #1)", "Compare S-tier Infantry flagship"),
         ]
         faq_items = [
             (
@@ -1858,6 +1902,100 @@ def build_hero_guide(data, slug):
         page_desc = f"Doomsday: Last Survivors Sophie build (v{patch}): 900-Rage Giant's Wrath & Charge loop, 33/41 Ranged-Skills talents, Charon/Julia pairs & Fire beasts."
         og_img = "/assets/doomsday-last-survivors/promo/screen-3.webp"
         beast_elem_param = "Fire"
+        split_summary = f"33 {troop} Squad (Red) + 41 Skills (Blue) + 0 General"
+        extra_section_html = ""
+    elif slug == "sakura":
+        hero_shot = (
+            "/assets/doomsday-last-survivors/frames/sakura-portrait.webp",
+            "Sakura Garden Caretaker Infantry hero standing with her Akatombo blade under a crimson moon in Doomsday: Last Survivors",
+        )
+        secondary_shot = (
+            "/assets/doomsday-last-survivors/icons/beasts/biochemical-beast-type-advantage.webp",
+            "Biochemical Beast elemental advantage chart illustrating Grass beating Water and Physical remaining neutral for Infantry squads",
+        )
+        next_tiles = [
+            (f"{BASE}hero-combinations/?preset=sakura-bodala#squad-planner", "Sakura + Bodala Rally Preset", "Preload Gaia Deer + Hammer Pangolin rally pair"),
+            (f"{BASE}talent-trees/?tpreset=sakura-meta#talent-planner", "Sakura 74-Pt Talent Planner", "Edit 33 Infantry / 41 Skills split"),
+            (f"{BASE}tier-list/?troop=Infantry#roster-table", "All Infantry Heroes Tier List", "Compare Cassius, Bodala, Stella & Miyamoto"),
+            (f"{BASE}beasts/?element=Grass#beast-database", "Grass & Physical Beast Calc", "Gaia Deer Counter & 1,200 T13 shards"),
+            (f"{BASE}felix-build/", "Felix Build (Rider #1)", "Compare S-tier Rider open-field carry"),
+        ]
+        faq_items = [
+            (
+                "What is the best talent tree build for Sakura in Doomsday: Last Survivors?",
+                "Use the in-game recommended 74-point split: 33 points in Infantry Squad (Red), 41 points in Skills (Blue), and 0 points in Siege (Yellow). This maximizes Infantry HP/DEF while accelerating Deadwood Slash heavy strikes and Akatombo stacks.",
+            ),
+            (
+                "Should Sakura be used as a Garrison wall captain?",
+                "No. Both Sakura's 50% heavy-strike bonus on First Form: Deadwood Slash and her +40% Infantry DEF on Fourth Form: Mountain Shatter explicitly apply only when not garrisoned. Use Cassius or Boyd Warden as your Primary Garrison leader instead.",
+            ),
+            (
+                "What does Sakura's Akatombo Doomsday Weapon do?",
+                "Each Rage Skill cast grants a 15-second stack (up to 10 stacks) increasing Infantry DMG by 1% to 3% per stack; when not garrisoned, each stack also adds 1.5% to 5% heavy-strike chance to First Form: Deadwood Slash.",
+            ),
+            (
+                "Who are the best partners for Sakura in v1.64.5?",
+                "Bodala is Sakura's top Infantry rally partner, Isabella Vincens pairs well for multi-target open-field AoE, and Claude Le Blanc adds wall-breaking debuffs in secondary rallies.",
+            ),
+        ]
+        page_title = f"Sakura Build Guide: Skills, Akatombo & Pairs (DLS v{patch})"
+        page_desc = f"Doomsday: Last Survivors Sakura build (v{patch}): 14,500 DF Deadwood Slash, Akatombo 10-stack weapon, 33/41 Infantry-Skills talents & Bodala/Isabella pairs."
+        og_img = "/assets/doomsday-last-survivors/frames/sakura-portrait.webp"
+        beast_elem_param = "Grass"
+        split_summary = "33 Infantry Squad (Red) + 41 Skills (Blue) + 0 Siege"
+        dw = hg["doomsday_weapon"]
+        extra_section_html = (
+            f'<div class="info-card" style="margin-top:14px"><h3>Exclusive Doomsday Weapon: {escape(dw["name"])}</h3>'
+            f'<p>{escape(dw["effect"])}</p></div>'
+        )
+    else:
+        # catherine
+        hero_shot = (
+            "/assets/doomsday-last-survivors/frames/catherine-portrait.webp",
+            "Catherine Calamity Doom Girl holding her pink chainsaw in an in-game Doomsday: Last Survivors dialogue scene",
+        )
+        secondary_shot = (
+            "/assets/doomsday-last-survivors/icons/beasts/biochemical-beast-type-advantage.webp",
+            "Biochemical Beast elemental advantage chart for Water and Fire Rider pairings with Catherine Calamity",
+        )
+        next_tiles = [
+            (f"{BASE}hero-combinations/?preset=catherine-cynthia#squad-planner", "Load Catherine + Cynthia Planner", "Test sister +12% ATK & +15% heal combo"),
+            (f"{BASE}hero-combinations/?preset=f2p-rider#squad-planner", "F2P Hivemind Planner", "Catherine + Park Dong-wook PvE setup"),
+            (f"{BASE}talent-trees/?tpreset=catherine-pve#talent-planner", "Catherine Talent Splits", "Switch between 33/41 PvP & 41 ZH PvE"),
+            (f"{BASE}felix-build/", "Compare vs. Felix Build", "Why Felix leads endgame Rider PvP"),
+            (f"{BASE}beginners-guide/", "F2P & VIP 13 Roadmap", "Where to save universal Gold shards"),
+        ]
+        faq_items = [
+            (
+                "Is Catherine Calamity worth spending Universal Legendary Fragments on?",
+                "No. Catherine is a top early-to-mid zombie hunter (#2 of 10 in PvE) and solid early Rider, but she is outscaled by Felix and Chasey in endgame PvP and sits on the Heroic Legacy exclusion list (cannot swap her progress). Level her strictly via free Hero Search drops and events.",
+            ),
+            (
+                "Who is the best partner for Catherine Calamity?",
+                "Her sister Cynthia Calamity activates hard-coded skill synergies on both heroes (+12% extra Rider ATK on Doom Girl and +15% extra healing on High Caliber). For daily Hivemind and zombie farming, pair Catherine with Park Dong-wook.",
+            ),
+            (
+                "Should I build Catherine Calamity or Felix for Rider PvP?",
+                "Choose Felix for endgame open-field PvP and Rider rallies (S-tier, 44% counter mitigation, Rapid Duel awakening). Keep Catherine as your permanent PvE zombie-hunting and Hivemind lead alongside Cynthia or Park.",
+            ),
+            (
+                "What talent tree route should I pick for Catherine Calamity?",
+                "Run 33 Rider Squad + 41 Skills (0 Zombie Hunter) for early open-field PvP (skip Double-Edged Sword and grab Resin Guard). For pure Hivemind and zombie farming, switch to 41 Zombie Hunter + 33 Skills for Perfect Policy (-stamina) and Spoils of Battle.",
+            ),
+        ]
+        page_title = "Catherine Calamity Build: Skills, Cynthia & Talents"
+        page_desc = f"Doomsday: Last Survivors Catherine Calamity build (v{patch}): Bloody Saw & Cynthia +12% ATK bonus, PvP vs Zombie Hunter talents, Heroic Legacy rule & vs Felix."
+        og_img = "/assets/doomsday-last-survivors/frames/catherine-portrait.webp"
+        beast_elem_param = "Water"
+        split_summary = "33 Rider + 41 Skills (PvP) · or 41 Zombie Hunter + 33 Skills (PvE)"
+        extra_section_html = (
+            f'<div class="table-wrap" style="margin-top:16px"><table class="data-table"><thead><tr><th>Comparison Metric</th><th>Catherine Calamity (Doom Girl)</th><th>Felix (Black Hurricane)</th></tr></thead><tbody>'
+            f'<tr><td><strong>Meta Tier (v{escape(patch)})</strong></td><td>B-Tier endgame PvP (A-Tier early game) · #2 Zombie Hunter</td><td><strong>S-Tier</strong> Open-Field &amp; Rider Rally carry (<a href="{BASE}felix-build/">Felix Build</a>)</td></tr>'
+            f'<tr><td><strong>Signature Partner</strong></td><td>Cynthia Calamity (hard-coded +12% ATK / +15% heal) or Park Dong-wook</td><td>Chasey (Burst) or Daryl (Sustained brawls)</td></tr>'
+            f'<tr><td><strong>Universal Gold Shards</strong></td><td><strong>Save them</strong> — level from free Hero Search &amp; events only</td><td><strong>Priority investment</strong> for Rider mains</td></tr>'
+            f'<tr><td><strong>Heroic Legacy Swap</strong></td><td><strong>Excluded</strong> (cannot transfer progress to another hero)</td><td>Standard late-game investment target</td></tr>'
+            f'</tbody></table></div>'
+        )
 
     hw, hh = image_dims(hg["icon"])
     talent_cards = "".join(
@@ -1869,19 +2007,34 @@ def build_hero_guide(data, slug):
         for s in hg["skills"]
     )
     pair_cards = []
+    hero_slug = hg["slug"]
+    default_lb = hg.get("default_lbeast", "")
+    default_sb = hg.get("default_sbeast", "")
     for pr in hg["pairs"]:
         pw, ph = image_dims(pr["icon"])
-        planner_url = f'{BASE}hero-combinations/?primary={escape(slug, quote=True)}&amp;assistant={escape(pr["slug"], quote=True)}#squad-planner'
+        partner_leads = pr.get("primary_role") == "partner"
+        if partner_leads:
+            lead_name, lead_slug, lead_icon, lw, lh = pr["partner"], pr["slug"], pr["icon"], pw, ph
+            sub_name, sub_slug, sub_icon, sw, sh = hg["name"], hero_slug, hg["icon"], hw, hh
+            lead_tag = "Primary (Talents Active)"
+        else:
+            lead_name, lead_slug, lead_icon, lw, lh = hg["name"], hero_slug, hg["icon"], hw, hh
+            sub_name, sub_slug, sub_icon, sw, sh = pr["partner"], pr["slug"], pr["icon"], pw, ph
+            lead_tag = "Primary (33/41 Talents)"
+        lb = pr.get("lbeast", default_lb)
+        sb = pr.get("sbeast", default_sb)
+        beast_qs = f"&amp;lbeast={escape(lb, quote=True)}&amp;sbeast={escape(sb, quote=True)}" if lb and sb else ""
+        planner_url = f'{BASE}hero-combinations/?primary={escape(lead_slug, quote=True)}&amp;assistant={escape(sub_slug, quote=True)}{beast_qs}#squad-planner'
         pair_cards.append(
             f'<article class="loadout">'
-            f'<div class="loadout-head"><h3>{escape(hg["name"])} + {escape(pr["partner"])}</h3><span class="tag-chip">{escape(troop)}</span></div>'
+            f'<div class="loadout-head"><h3>{escape(lead_name)} + {escape(sub_name)}</h3><span class="tag-chip">{escape(troop)}</span></div>'
             f'<div class="pair-avatars">'
-            f'<div class="pair-unit"><img src="{escape(hg["icon"], quote=True)}" width="{hw}" height="{hh}" alt="" loading="lazy"><div><small>Primary (33/41 Talents)</small><strong>{escape(hg["name"])}</strong></div></div>'
+            f'<div class="pair-unit"><img src="{escape(lead_icon, quote=True)}" width="{lw}" height="{lh}" alt="" loading="lazy"><div><small>{lead_tag}</small><strong>{escape(lead_name)}</strong></div></div>'
             f'<span class="pair-plus" aria-hidden="true">+</span>'
-            f'<div class="pair-unit"><img src="{escape(pr["icon"], quote=True)}" width="{pw}" height="{ph}" alt="" loading="lazy"><div><small>Assistant (Skills Only)</small><strong>{escape(pr["partner"])}</strong></div></div>'
+            f'<div class="pair-unit"><img src="{escape(sub_icon, quote=True)}" width="{sw}" height="{sh}" alt="" loading="lazy"><div><small>Assistant (Skills Only)</small><strong>{escape(sub_name)}</strong></div></div>'
             f'</div>'
             f'<p><strong>{escape(pr["role"])}:</strong> {escape(pr["why"])}</p>'
-            f'<p style="margin:0;font-size:0.88rem"><a href="{planner_url}">Test {escape(hg["name"])} + {escape(pr["partner"])} in Squad Planner -&gt;</a></p>'
+            f'<p style="margin:0;font-size:0.88rem"><a href="{planner_url}">Test {escape(lead_name)} + {escape(sub_name)} in Squad Planner -&gt;</a></p>'
             f'</article>'
         )
     beast_rows = "".join(
@@ -1902,12 +2055,12 @@ def build_hero_guide(data, slug):
         f'<div class="build-spec-card">'
         f'<div class="build-spec-top">'
         f'<div class="build-spec-id"><img src="{escape(hg["icon"], quote=True)}" width="{hw}" height="{hh}" alt="" loading="eager"><div><p class="lead-kicker" style="margin:0 0 3px">Optimal v{escape(patch)} Loadout Snapshot</p><strong style="font-size:1.08rem">{escape(hg["name"])} ({escape(hg["epithet"])}) — {escape(hg["roles"])}</strong></div></div>'
-        f'<a class="build-spec-cta" href="{BASE}hero-combinations/?preset={escape(preset_id, quote=True)}#squad-planner">Edit in Squad Planner -&gt;</a>'
+        f'<a class="build-spec-cta" href="{BASE}hero-combinations/?preset={escape(preset_id, quote=True)}#squad-planner">{"Open Rally Preset in Planner ->" if slug == "sakura" else "Edit in Squad Planner ->"}</a>'
         f'</div>'
         f'<div class="loadout-meta">'
-        f'<div><strong>Recommended 74-Pt Talents</strong>33 {escape(troop)} Squad (Red) + 41 Skills (Blue) + 0 General</div>'
+        f'<div><strong>Recommended 74-Pt Talents</strong>{escape(split_summary)}</div>'
         f'<div><strong>Top Meta Partner</strong>{escape(hg["pairs"][0]["partner"])} (Alt: {escape(hg["pairs"][1]["partner"])}, {escape(hg["pairs"][2]["partner"])})</div>'
-        f'<div><strong>Best Beast Pair</strong>{escape(hg["beasts"][0]["combo"])}</div>'
+        f'<div><strong>Best Beast Pair</strong>{escape(hg["beasts"][0]["combo"]) + (" (Field) · Hammer Pangolin (Rally Preset)" if slug == "sakura" else "")}</div>'
         f'<div><strong>Skill Upgrade Order</strong>5/1/1/1 -&gt; 5/5/1/1 -&gt; 5/5/5/5 Awakening</div>'
         f'</div>'
         f'</div>'
@@ -1916,9 +2069,10 @@ def build_hero_guide(data, slug):
         f'{toc_bar([("skills", "All 5 Max Skills"), ("talents", "74-Pt Talent Split"), ("pairings", "Best Hero Pairs"), ("beasts", "Beasts & Chips"), ("progression", "Skill & Gear Order"), ("mistakes", "Common Mistakes"), ("faq", "FAQ")])}'
         f'<section id="skills" class="section-block">'
         f'<h2>{escape(hg["name"])} Skills &amp; Upgrade Priority (Max Level Stats)</h2>'
-        f'<p class="prose-narrow">Community-recorded maximum-level values (checked Dec 2026 against doomsday.quest and community references) for all four core skills plus {escape(hg["name"])}\'s Awakened skill. Never star up past 1-Star until Skill 1 reaches level 5:</p>'
+        f'<p class="prose-narrow">Community-recorded maximum-level values (cross-checked against doomsday.quest and community references) for all four core skills plus {escape(hg["name"])}\'s Awakened skill. Never star up past 1-Star until Skill 1 reaches level 5:</p>'
         f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Slot</th><th>Skill Name</th><th>Unlock</th><th>Max-Level Effect</th><th>Priority</th></tr></thead>'
         f'<tbody>{skill_rows}</tbody></table></div>'
+        f'{extra_section_html}'
         f'</section>'
         f'<section id="talents" class="section-block">'
         f'<h2>Recommended 74-Point Talent Tree Route (33 / 41 / 0)</h2>'
@@ -2050,6 +2204,274 @@ def build_antpede_bosses(data):
     return shell(f"{BASE}antpede-and-bosses/", f"Antpede Hunt, Hivemind & Bosses Guide (DLS v{patch})", desc, main_html, "/assets/doomsday-last-survivors/frames/antpede-hunt-map.webp", fmt="location", tools=False), faq_items
 
 
+def build_talent_trees(data):
+    trees = data["talent_trees"]
+    presets = data["talent_presets"]
+    heroes = data["heroes"]
+    n_trees = len(trees)
+    n_heroes = len(heroes)
+    patch = data["patch"]
+    updated = "2027-01-02"
+
+    hero_opts = "".join(
+        f'<option value="{escape(h["slug"], quote=True)}"{" selected" if h["slug"] == "sakura" else ""}>{escape(h["name"])} ({escape(h["tier"])} · {escape(h["troop"])})</option>'
+        for h in heroes
+    )
+    preset_btns = "".join(
+        f'<button type="button" class="preset-btn" data-tp-preset="{escape(p["id"], quote=True)}" aria-pressed="false">{escape(p["label"])}</button>'
+        for p in presets
+    )
+    planner_payload = {
+        "heroes": [
+            {"slug": h["slug"], "name": h["name"], "tier": h["tier"], "troop": h["troop"], "talents": h["talents"]}
+            for h in heroes
+        ],
+        "trees": [{"name": t["name"], "color": t["color"], "role": t["role"]} for t in trees],
+        "presets": presets,
+    }
+
+    tree_rows = []
+    for idx, t in enumerate(trees, 1):
+        cat = "Red" if t["color"].startswith("Red") else ("Blue" if t["color"].startswith("Blue") else "Yellow")
+        tree_rows.append(
+            f'<tr data-row data-rank="{idx}" data-name="{escape(t["name"].lower())}" data-color="{cat}">'
+            f'<td><span class="entity-cell">{icon_img(t["icon"], "elem-icon")}<strong>{escape(t["name"])}</strong></span></td>'
+            f'<td><span class="tag-chip">{escape(t["color"])}</span></td>'
+            f'<td><strong>{escape(t["role"])}</strong></td>'
+            f'<td>{escape(t["key_nodes"])}</td>'
+            f'<td>{escape(t["best_for"])}</td></tr>'
+        )
+    tree_rows.append(f'<tr data-empty-row hidden><td colspan="5">No talent trees match your current filter. Click Reset Filters to view all {n_trees} trees.</td></tr>')
+
+    faq_items = [
+        (
+            "How many total talent points does a Level 60 hero get in Doomsday: Last Survivors?",
+            "Every hero reaches a hard cap of 74 talent points at Level 60 (6 stars). Focus those 74 points into two trees (commonly 33 in the Red troop tree and 41 in Blue Skills/Defense) rather than diluting all three trees.",
+        ),
+        (
+            "Do the Assistant (Deputy) hero's talents work in battle?",
+            "No. Only your Primary (Leader) hero's talent tree and equipped Armaments apply to the march. The Assistant contributes only their unlocked active and passive skills.",
+        ),
+        (
+            "How do you reset hero talent points in Doomsday: Last Survivors?",
+            "Open the hero's Talent tab and tap the reset icon in the top-right corner to spend a Talent Reset Token (available from the Alliance Shop, Arena rewards, and events). Resetting refunds 100% of your invested talent points immediately.",
+        ),
+        (
+            "What talent build should beginners use for Peggy, Liam McFadden, and Norah?",
+            "For Peggy, allocate 41 Zombie Hunter + 33 Support for stamina-saving Hivemind and zombie farming; for early-game Liam McFadden wall duty, use 41 Garrison + 33 Skills (skip Double-Edged Sword); for Norah (whose three in-game trees are Ranged Squad / Siege / Attack, outside our 60-hero endgame planner dropdown), follow the in-game recommended 45 Ranged Squad + 0 Siege + 29 Attack split while saving universal Gold shards for S-tier Ranged leads like Sophie or Julia.",
+        ),
+    ]
+
+    main_html = (
+        f'<main id="main" class="guide-main">'
+        f'<div class="breadcrumbs"><a href="{BASE}">Doomsday: Last Survivors</a> › <span>Talent Trees &amp; 74-Pt Planner</span></div>'
+        f'<div class="page-head"><h1>Doomsday: Last Survivors Talent Trees &amp; 74-Pt Planner</h1>'
+        f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · All {n_trees} Verified Trees</span><span>{n_heroes}-Hero 74-Point Split Tool · Primary vs. Deputy Rules</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
+        f'<div class="answer-box">'
+        f'<p class="lead-kicker">Core Talent Rule (74 Points Max)</p>'
+        f'<p>Every Level 60 hero caps at <strong>74 talent points</strong>, and <strong>only your Primary (Leader) hero\'s talents activate in combat</strong> — Assistants contribute skills only. Commit to <strong>two trees (typically 33 Red + 41 Blue, 0 Yellow)</strong> to reach deep Rage and capstone nodes, and use the shareable planner below to map any of our {n_heroes} heroes.</p>'
+        f'</div>'
+        f'{next_steps_bar([(f"{BASE}sakura-build/", "Sakura 33/41 Infantry", "Infantry Squad + Skills + Akatombo"), (f"{BASE}felix-build/", "Felix 33/41 Rider", "Rider Squad + Skills open-field meta"), (f"{BASE}sophie-build/", "Sophie 33/41 Ranged", "900-Rage Charge + Skills engine"), (f"{BASE}catherine-build/", "Catherine PvP vs PvE", "33/41 Rider vs 41 Zombie Hunter")], label="Talent planning next actions")}'
+        f'<section id="talent-planner" class="section-block">'
+        f'<h2>Interactive 74-Point Hero Talent Split Planner (Zero-Storage URL)</h2>'
+        f'<div id="talent-planner-app" class="calc-panel">'
+        f'<div class="calc-presets" role="group" aria-label="74-point talent presets">{preset_btns}</div>'
+        f'<div class="calc-grid">'
+        f'<div class="calc-field"><label for="tp-hero">Select Primary Hero ({n_heroes} Roster)</label><select id="tp-hero">{hero_opts}</select></div>'
+        f'<div class="calc-field"><label id="tp-lbl1" for="tp-p1">Tree 1: Infantry Squad (0-74)</label><input id="tp-p1" type="number" min="0" max="74" value="33"></div>'
+        f'<div class="calc-field"><label id="tp-lbl2" for="tp-p2">Tree 2: Siege (0-74)</label><input id="tp-p2" type="number" min="0" max="74" value="0"></div>'
+        f'<div class="calc-field"><label id="tp-lbl3" for="tp-p3">Tree 3: Skills (0-74)</label><input id="tp-p3" type="number" min="0" max="74" value="41"></div>'
+        f'</div>'
+        f'<div class="calc-out-grid" aria-live="polite">'
+        f'<div><span>Allocated Talent Points</span><strong id="tp-out-total">74 / 74 pts</strong></div>'
+        f'<div><span>Remaining Budget</span><strong id="tp-out-rem">0 pts unspent</strong></div>'
+        f'<div><span>Active Tree Distribution</span><strong id="tp-out-split">Infantry Squad 33 · Siege 0 · Skills 41</strong></div>'
+        f'</div>'
+        f'<ul id="tp-alerts" class="calc-alerts" aria-live="polite"></ul>'
+        f'<p id="tp-note" class="calc-note"></p>'
+        f'<div class="calc-share-row"><label for="tp-share-url" class="skip">Shareable talent plan URL</label><input id="tp-share-url" type="text" readonly value="{SITE}{BASE}talent-trees/?tpreset=sakura-meta#talent-planner"><button type="button" id="tp-copy-link" class="btn-share">Copy Share Link</button></div>'
+        f'</div>'
+        f'{json_script("dls-talent-data", planner_payload)}'
+        f'</section>'
+        f'{toc_bar([("primary-vs-deputy", "Primary vs. Assistant Rules"), ("all-trees", "All 16 Talent Trees"), ("starter-routes", "Peggy, Liam & Norah Routes"), ("reset-tips", "Talent Reset & Traps"), ("faq", "FAQ")])}'
+        f'<section id="primary-vs-deputy" class="section-block">'
+        f'<h2>Primary (Leader) vs. Assistant (Deputy): What Actually Applies</h2>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Combat Component</th><th>Primary (Leader) Hero</th><th>Assistant (Deputy) Hero</th><th>Practical Takeaway</th></tr></thead><tbody>'
+        f'<tr><td><strong>74-Point Talent Tree</strong></td><td><strong>100% Active</strong></td><td>Inactive (0%)</td><td>Put your properly spec\'d Level 60 hero in Primary — never waste Reset Tokens on permanent Assistants.</td></tr>'
+        f'<tr><td><strong>Hero Armaments</strong></td><td><strong>100% Active</strong> (matching class)</td><td>Inactive (0%)</td><td>Equip your strongest honed <a href="{BASE}equipment-and-armaments/">Armament set</a> strictly on the Primary commander.</td></tr>'
+        f'<tr><td><strong>Active &amp; Passive Skills</strong></td><td><strong>100% Active</strong></td><td><strong>100% Active</strong></td><td>Assistants exist to layer Rage skills, debuffs, and passives onto the Primary march.</td></tr>'
+        f'<tr><td><strong>Hero Level (Troop Capacity)</strong></td><td><strong>Sets March Cap</strong></td><td>No Cap Increase</td><td>Always lead with the higher-level commander until both reach Level 60.</td></tr>'
+        f'</tbody></table></div>'
+        f'{fig("/assets/doomsday-last-survivors/frames/talent-tree-routes.webp", "In-game Doomsday: Last Survivors talent screen for Cassius showing Red Infantry Squad, Blue Skills, and Yellow Garrison branches with sample Garrison points allocated, Talent Points counter, and Recommended preset button", eager=True)}'
+        f'<p class="calc-note" style="text-align:center;margin-top:-10px"><em>In-game reference capture (Cassius): shows how a hero\'s three trees (Infantry Squad / Garrison / Skills) display active point allocations, including sample Garrison nodes and the Recommended preset button.</em></p>'
+        f'</section>'
+        f'<section id="all-trees" class="section-block" data-filter-root="trees-table">'
+        f'<h2>All {n_trees} Talent Trees &amp; Verified Key Nodes (Level 1 Base Values)</h2>'
+        f'<div class="filter-bar">'
+        f'<div class="filter-field"><label for="tt-q">Search Tree, Node or Hero</label><input id="tt-q" type="search" placeholder="e.g. Rage, Spoils, Peggy, Sakura, Garrison..." data-filter-search></div>'
+        f'<div class="filter-field"><label for="tt-col">Branch Color</label><select id="tt-col" data-filter-key="color"><option value="all">All {n_trees} Trees</option><option value="Red">Red (Troop &amp; Mixed)</option><option value="Blue">Blue (Combat &amp; Rage)</option><option value="Yellow">Yellow (Mode &amp; Economy)</option></select></div>'
+        f'<div class="filter-field"><label for="tt-sort">Sort Order</label><select id="tt-sort" data-filter-sort><option value="rank">Default Order</option><option value="name-asc">Tree Name (A-Z)</option><option value="name-desc">Tree Name (Z-A)</option></select></div>'
+        f'<div class="filter-field"><label>Controls</label><div class="filter-actions"><button type="button" class="btn-share" data-filter-share>Copy Filter Link</button><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div></div>'
+        f'</div>'
+        f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {n_trees} of {n_trees} entries</span></div>'
+        f'<div class="table-wrap"><table id="trees-table" class="data-table"><thead><tr><th>Talent Tree</th><th>Branch</th><th>Primary Role</th><th>Verified Key Nodes (Lv 1 Values &amp; Max Ranks)</th><th>Best Heroes</th></tr></thead>'
+        f'<tbody>{"".join(tree_rows)}</tbody></table></div>'
+        f'</section>'
+        f'<section id="starter-routes" class="section-block">'
+        f'<h2>Popular Early &amp; F2P Talent Builds (Peggy, Liam McFadden &amp; Norah)</h2>'
+        f'<div class="info-grid">'
+        f'<div class="info-card"><h3>{icon_img("/assets/doomsday-last-survivors/icons/heroes/peggy.webp", "elem-icon")} Peggy (PvE &amp; Hivemind)</h3><p>Run <strong>41 Zombie Hunter + 33 Support</strong> (0 Overall). Grab <em>Perfect Policy</em> (-stamina) and <em>Spoils of Battle</em> for daily resource packs, then finish <em>Surging Rage</em> and <em>Recovery Pill</em> in Support. <a href="{BASE}talent-trees/?tpreset=peggy-pve#talent-planner">Load Peggy preset -&gt;</a></p></div>'
+        f'<div class="info-card"><h3>{icon_img("/assets/doomsday-last-survivors/icons/heroes/liam-mcfadden.webp", "elem-icon")} Liam McFadden (Early Wall)</h3><p>Run <strong>41 Garrison + 33 Skills</strong> (0 Leader) during early shelter defense. Prioritize Rage regeneration in Skills while skipping <em>Double-Edged Sword</em>, then transition wall duty to Cassius or Ethan. <a href="{BASE}talent-trees/?tpreset=liam-early#talent-planner">Load Liam preset -&gt;</a></p></div>'
+        f'<div class="info-card"><h3>{icon_img("/assets/doomsday-last-survivors/icons/ui/ranged-squad-talents.webp", "elem-icon")} Norah (Early Ranged Story Bridge)</h3><p><strong>Norah</strong> uses the <strong>Ranged Squad / Siege / Attack</strong> trees (early-story hero outside our 60-hero endgame dropdown above). Follow the verified in-game recommended split of <strong>45 Ranged Squad + 0 Siege + 29 Attack</strong> while clearing campaign stages, and use <a href="{BASE}catherine-build/">Catherine Calamity</a> (<a href="{BASE}talent-trees/?tpreset=catherine-pve#talent-planner">41 Zombie Hunter + 33 Skills preset</a>) for daily Hiveminds without spending Gold shards.</p></div>'
+        f'</div>'
+        f'</section>'
+        f'<section id="reset-tips" class="section-block prose-narrow">'
+        f'<h2>Talent Reset Tokens &amp; Common Talent Traps</h2>'
+        f'<ul>'
+        f'<li><strong>100% Refund with Talent Reset Tokens:</strong> Tap the curved arrows icon next to <em>Talent Points</em> in any hero\'s Talent screen to refund all 74 points cleanly when swapping from PvE Zombie Hunter to PvP.</li>'
+        f'<li><strong>Skip Double-Edged Sword on Frontline Heroes:</strong> Increasing incoming Skill DMG (+1.5% at Lv 1 per rank) causes Infantry and frontline Rider squads like Sakura and Catherine to drop fast in multi-march fights.</li>'
+        f'<li><strong>Never Spread Across 3 Trees Evenly:</strong> Splitting 25/25/24 locks you out of top-tier Rage and capstone nodes. Almost every v{escape(patch)} meta hero runs a focused <strong>33 / 41 / 0</strong> split.</li>'
+        f'</ul>'
+        f'</section>'
+        f'{faq_section(faq_items)}'
+        f'<section class="related-guides"></section>'
+        f'</main>'
+    )
+    desc = f"Doomsday: Last Survivors talent tree guide (v{patch}): 60-hero 74-point planner, all {n_trees} verified trees, Primary vs Assistant rules & Peggy/Liam routes."
+    return shell(f"{BASE}talent-trees/", "Doomsday: Last Survivors Talent Trees & 74-Pt Planner", desc, main_html, "/assets/doomsday-last-survivors/frames/talent-tree-routes.webp", fmt="database", tools=True), faq_items
+
+
+def build_troops_speedups(data):
+    td = data["troops_data"]
+    tiers = td["verified_base_seconds"]
+    ttypes = td["troop_types"]
+    hosp = td["hospital_capacity"]
+    patch = data["patch"]
+    updated = "2027-01-02"
+
+    type_rows = []
+    for idx, tr in enumerate(ttypes, 1):
+        type_rows.append(
+            f'<tr data-row data-rank="{idx}" data-name="{escape(tr["name"].lower())}">'
+            f'<td><span class="entity-cell">{icon_img(tr["icon"], "elem-icon")}<strong>{escape(tr["name"])}</strong></span></td>'
+            f'<td><strong>{escape(tr["beats"])}</strong></td>'
+            f'<td>{escape(tr["weak_to"])}</td>'
+            f'<td>{escape(tr["role"])}</td>'
+            f'<td>{escape(tr["top_leads"])}</td></tr>'
+        )
+    type_rows.append('<tr data-empty-row hidden><td colspan="5">No troop classes match your search. Click Reset Filters to see all 4 troop types.</td></tr>')
+
+    tier_rows = "".join(
+        f'<tr><td><strong>{escape(r["tier"])}</strong></td><td><strong>{r["base_sec"]} sec</strong> (0% buff)</td><td>{r["base_sec"] - 15 if r["level"] > 1 else 0} sec (from T1)</td><td>{escape(r["notes"])}</td></tr>'
+        for r in tiers
+    )
+    hosp_rows = "".join(
+        f'<tr><td><strong>Level {h["level"]}</strong></td><td><strong>{escape(h["hospital_cap"])}</strong> wounded</td><td>{escape(h["engine_batch"])} / batch</td><td>{escape(h["note"])}</td></tr>'
+        for h in hosp
+    )
+
+    faq_items = [
+        (
+            "How does upgrading lower-tier troops compare to training higher-tier troops fresh?",
+            "Upgrading (promoting) an existing lower-tier troop takes the exact time difference between the two tiers' base durations — for example, promoting T1 (15s) to T4 (80s) takes 65s base, and T3 (60s) to T4 (80s) takes 20s base. Always promote lower-tier combat troops during Top Commander Phase III.",
+        ),
+        (
+            "Why should you heal 1,000 troops at a time instead of healing the full Hospital?",
+            "Each individual healing batch triggers a fresh round of Alliance Helps. Under a linear fixed-minute help model (excluding wait time between clicks), splitting a 12,000-wounded sample into twelve 1,000-troop batches lets active allies shave off hours of timers free — essential in Recovery of Pompeii (zero permanent deaths; healing speedups do not count for Top Commander).",
+        ),
+        (
+            "Why does the Training preset cover T1-T4 while T5/T6 uses Custom Minutes?",
+            "T1 through T4 base durations (15s / 30s / 60s / 80s) are verified from in-game training screens across troop classes, whereas verified T5 and T6 per-tier base resource/time tables are not published cleanly across buffs. Switch to Custom Rate & Batch Healing mode and type the exact 'minutes per 1,000' (supports decimal values such as 60.5) shown on your own Barracks or Hospital slider.",
+        ),
+        (
+            "Which troop type is best in Doomsday: Last Survivors?",
+            "Combat follows a strict counter triangle: Infantry beats Riders, Riders beat Ranged, and Ranged beats Infantry, while Vehicles exist for gathering Load. Pick one combat class matching your best S-tier heroes (e.g., Sakura for Infantry, Felix for Riders, or Sophie for Ranged) and push its T6 Military Tech first.",
+        ),
+    ]
+
+    main_html = (
+        f'<main id="main" class="guide-main">'
+        f'<div class="breadcrumbs"><a href="{BASE}">Doomsday: Last Survivors</a> › <span>Troops, Batch Healing &amp; Speedups</span></div>'
+        f'<div class="page-head"><h1>Doomsday: Last Survivors Troops, Healing &amp; Speedup Calc</h1>'
+        f'<p class="meta-line"><span class="meta-badge">Version {escape(patch)} · Verified T1-T4 &amp; Batch Model</span><span>Speedup Bag Math · Hospital Milestones (Lv 1/10/15/20/25) · Troop Triangle</span><span>Megabonk.org · Updated {escape(updated)}</span></p></div>'
+        f'<div class="answer-box">'
+        f'<p class="lead-kicker">Training &amp; Batch Healing Formula</p>'
+        f'<p>Base training times are identical across all four troop classes for <strong>T1–T4 (15s / 30s / 60s / 80s at 0% speed)</strong>, and promotions cost strictly the tier difference. For <strong>T5/T6 training or Hospital healing</strong>, switch to <strong>Custom Rate &amp; Batch Healing</strong> mode below to enter your screen\'s exact minutes per 1,000 (decimal precision supported) and estimate linear-model Alliance Help savings (excluding click wait time).</p>'
+        f'</div>'
+        f'{next_steps_bar([(f"{BASE}hq-upgrade-requirements/#t6-unlock", "T6 Troop Unlock Path", "HQ 25 + Research Lab 25 checklist"), (f"{BASE}events/#recovery-of-pompeii", "Pompeii Zero-Death Rules", "Why batch healing beats burning speedups"), (f"{BASE}events/?tcpreset=f2p-hoard#tc-calculator", "Top Commander Phase III", "Time troop promotions with Superstar"), (f"{BASE}talent-trees/#talent-planner", "74-Pt Talent Planner", "Match pure Infantry/Rider/Ranged leads")], label="Troop and speedup next actions")}'
+        f'<section id="troop-calculator" class="section-block">'
+        f'<h2>Troop Training, Batch Healing &amp; Speedup Calculator (Shareable URL)</h2>'
+        f'<div id="troop-calc-app" class="calc-panel">'
+        f'<div class="calc-presets" role="group" aria-label="Troop and healing calculator presets">'
+        f'<button type="button" class="preset-btn" data-ts-preset="t4-10k-train" aria-pressed="false">Train 10k T4 (+60% Speed)</button>'
+        f'<button type="button" class="preset-btn" data-ts-preset="t1-to-t4-promote" aria-pressed="false">Promote 10k T1 -&gt; T4 (+60%)</button>'
+        f'<button type="button" class="preset-btn" data-ts-preset="pompeii-12k-heal" aria-pressed="false">Sample: Pompeii 12k Heal (1k/batch)</button>'
+        f'<button type="button" class="preset-btn" data-ts-preset="t5-custom-batch" aria-pressed="false">Sample: Custom 20k T5/T6 Batch</button>'
+        f'</div>'
+        f'<div class="calc-grid">'
+        f'<div class="calc-field"><label for="ts-mode">Calculator Mode</label><select id="ts-mode"><option value="training" selected>T1-T4 Training / Promotion &amp; Speedup Bag</option><option value="healing">Custom Rate (T5/T6) &amp; Batch Healing Optimizer</option></select></div>'
+        f'<div class="calc-field"><label for="ts-count">Total Troops / Wounded</label><input id="ts-count" type="number" min="1" max="500000" value="10000"></div>'
+        f'<div class="calc-field" data-ts-group="training"><label for="ts-from">Start Tier (Fresh or Promote)</label><select id="ts-from"><option value="0" selected>Fresh Training (New Troops)</option><option value="1">Promote from T1 (15s)</option><option value="2">Promote from T2 (30s)</option><option value="3">Promote from T3 (60s)</option></select></div>'
+        f'<div class="calc-field" data-ts-group="training"><label for="ts-to">Target Tier (Verified T1-T4)</label><select id="ts-to"><option value="1">T1 (15s base)</option><option value="2">T2 (30s base)</option><option value="3">T3 (60s base)</option><option value="4" selected>T4 (80s base)</option></select></div>'
+        f'<div class="calc-field" data-ts-group="training"><label for="ts-speed">Your Training Speed Buff (%)</label><input id="ts-speed" type="number" min="0" max="500" value="60"></div>'
+        f'<div class="calc-field" data-ts-group="training"><label for="ts-sdays">Owned Speedups — Days</label><input id="ts-sdays" type="number" min="0" max="365" value="3"></div>'
+        f'<div class="calc-field" data-ts-group="training"><label for="ts-shours">Owned Speedups — Hours</label><input id="ts-shours" type="number" min="0" max="500" value="0"></div>'
+        f'<div class="calc-field" data-ts-group="training"><label for="ts-smins">Owned Speedups — Minutes</label><input id="ts-smins" type="number" min="0" max="5000" value="0"></div>'
+        f'<div class="calc-field" data-ts-group="healing" hidden><label for="ts-mpk">Minutes per 1,000 (From Your Screen)</label><input id="ts-mpk" type="number" min="0.1" max="2000" step="any" value="60"></div>'
+        f'<div class="calc-field" data-ts-group="healing" hidden><label for="ts-batch">Troops per Batch</label><input id="ts-batch" type="number" min="100" max="50000" value="1000"></div>'
+        f'<div class="calc-field" data-ts-group="healing" hidden><label for="ts-helps">Alliance Helps per Batch</label><input id="ts-helps" type="number" min="0" max="50" value="20"></div>'
+        f'<div class="calc-field" data-ts-group="healing" hidden><label for="ts-hmin">Minutes Removed per Help</label><input id="ts-hmin" type="number" min="0" max="15" step="any" value="1"></div>'
+        f'</div>'
+        f'<div class="calc-out-grid" aria-live="polite">'
+        f'<div><span id="ts-lbl-1">Base Time (T4 Fresh)</span><strong id="ts-out-1">80s/troop (50.0s at +60%)</strong></div>'
+        f'<div><span id="ts-lbl-2">Total Training Time (10,000 Troops)</span><strong id="ts-out-2">5d 18h 53m (8,333 min)</strong></div>'
+        f'<div><span id="ts-lbl-3">Your Speedup Bag Total</span><strong id="ts-out-3">3d 0h 0m (4,320 min)</strong></div>'
+        f'<div><span id="ts-lbl-4">Speedup Shortage</span><strong id="ts-out-4">Short 2d 18h 53m</strong></div>'
+        f'</div>'
+        f'<p id="ts-note" class="calc-note"></p>'
+        f'<div class="calc-share-row"><label for="ts-share-url" class="skip">Shareable troop calculator URL</label><input id="ts-share-url" type="text" readonly value="{SITE}{BASE}troops-and-speedups/?tspreset=t4-10k-train#troop-calculator"><button type="button" id="ts-copy-link" class="btn-share">Copy Share Link</button></div>'
+        f'</div>'
+        f'</section>'
+        f'{toc_bar([("troop-types", "Troop Counter Triangle"), ("verified-times", "T1-T4 Base Seconds"), ("hospital-cap", "Hospital Capacity & Batching"), ("tc-extension", "Top Commander Extension Trick"), ("faq", "FAQ")])}'
+        f'<section id="troop-types" class="section-block" data-filter-root="troop-table">'
+        f'<h2>All 4 Troop Types &amp; Combat Counter Triangle</h2>'
+        f'<div class="filter-bar">'
+        f'<div class="filter-field"><label for="tr-q">Search Troop, Counter or Hero</label><input id="tr-q" type="search" placeholder="e.g. Infantry, Rider, Vehicle, Sakura..." data-filter-search></div>'
+        f'<div class="filter-field"><label for="tr-sort">Sort Order</label><select id="tr-sort" data-filter-sort><option value="rank">Default Order</option><option value="name-asc">Class Name (A-Z)</option><option value="name-desc">Class Name (Z-A)</option></select></div>'
+        f'<div class="filter-field"><label>Controls</label><button type="button" class="btn-reset" data-filter-reset>Reset Filters</button></div>'
+        f'</div>'
+        f'<div class="filter-meta"><span data-filter-count aria-live="polite">Showing {len(ttypes)} of {len(ttypes)} entries</span></div>'
+        f'<div class="table-wrap"><table id="troop-table" class="data-table"><thead><tr><th>Troop Class</th><th>Strong Against</th><th>Weak Against</th><th>Battlefield Role</th><th>Top Leaders</th></tr></thead>'
+        f'<tbody>{"".join(type_rows)}</tbody></table></div>'
+        f'</section>'
+        f'<section id="verified-times" class="section-block">'
+        f'<h2>Verified T1–T4 Base Training Seconds &amp; Promotion Math</h2>'
+        f'<p class="prose-narrow">Actual time per troop equals <code>Base Seconds / (1 + Training Speed %)</code>. Because upgrading existing troops costs only the tier difference, training T1/T3 early and promoting to T4 during <a href="{BASE}events/">Top Commander Phase III</a> scores points efficiently without wasting extra total hours:</p>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Troop Tier</th><th>Fresh Base Time</th><th>Upgrade Diff from T1</th><th>Progression Notes</th></tr></thead><tbody>{tier_rows}</tbody></table></div>'
+        f'</section>'
+        f'<section id="hospital-cap" class="section-block">'
+        f'<h2>Hospital Capacity Milestones (Lv 1, 10, 15, 20, 25) &amp; Battlefield Rescue</h2>'
+        f'<p class="prose-narrow">Whenever wounded troops exceed your Hospital capacity in live PvP wars, overflow units die permanently (or route to event rescue pools such as the <strong>Island Raid Aid Station</strong> at an 80% Death Rescue Rate — separate from <strong>Archipelago Raid</strong>, where IGG also announced raising rescue from 70% to 80%). Keep your Hospital upgraded alongside <a href="{BASE}hq-upgrade-requirements/">HQ milestones</a> and heal in <strong>1,000-troop batches</strong> whenever alliance members are online:</p>'
+        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Building Level</th><th>Base Hospital Capacity</th><th>Engine Barracks Batch</th><th>Upgrade Priority</th></tr></thead><tbody>{hosp_rows}</tbody></table></div>'
+        f'{fig("/assets/doomsday-last-survivors/frames/aid-station-troops.webp", "In-game Doomsday: Last Survivors Island Raid Aid Station panel displaying 80 percent Death Rescue Rate and T6, T5, T3, and T1 Infantry, Rider, Ranged, and Vehicle troop recovery counts", eager=True)}'
+        f'<p class="calc-note" style="text-align:center;margin-top:-10px"><em>In-game capture: Island Raid Aid Station displaying the 80% Death Rescue Rate across T1–T6 troop tiers (separate from Archipelago Raid).</em></p>'
+        f'</section>'
+        f'<section id="tc-extension" class="section-block prose-narrow">'
+        f'<h2>Top Commander Training Extension Trick (Double-Dipping Speedups)</h2>'
+        f'<ol>'
+        f'<li><strong>Stack Training Speed Buffs First:</strong> Activate your Alliance Title, Territory buff, and VIP perks before tapping <em>Train</em> or <em>Upgrade</em> on a large batch of T4–T6 troops.</li>'
+        f'<li><strong>Spend Speedups During Speedup Phase:</strong> Start a long multi-day batch near the end of the Speedup phase so every minute of Training/Universal speedups counts toward Phase I/Speed Boost points — stop with a few minutes remaining.</li>'
+        f'<li><strong>Collect Troops in Phase III (Troop Training):</strong> Let the final minutes finish naturally after Phase III opens to claim full troop-training points from the exact same batch.</li>'
+        f'</ol>'
+        f'</section>'
+        f'{faq_section(faq_items)}'
+        f'<section class="related-guides"></section>'
+        f'</main>'
+    )
+    desc = f"Doomsday: Last Survivors troop & speedup calculator (v{patch}): verified T1-T4 training/promotion times, 1,000-troop batch healing & Hospital Lv 1-25."
+    return shell(f"{BASE}troops-and-speedups/", "Doomsday: Last Survivors Troops, Healing & Speedup Calc", desc, main_html, "/assets/doomsday-last-survivors/frames/aid-station-troops.webp", fmt="database", tools=True), faq_items
+
+
 def build_about(data):
     patch = data["patch"]
     updated = data["updated"]
@@ -2074,7 +2496,7 @@ def build_about(data):
         f'</section>'
         f'<section class="section-block">'
         f'<h2>Covered Guide Modules</h2>'
-        f'<p>This hub covers <a href="{BASE}codes/">community-tracked gift codes</a>, a <a href="{BASE}tier-list/">{n_heroes}-hero Tier List</a>, <a href="{BASE}hero-combinations/">{n_pairs} squad combinations &amp; interactive Squad Planner</a>, dedicated <a href="{BASE}felix-build/">Felix</a> and <a href="{BASE}sophie-build/">Sophie</a> build guides, <a href="{BASE}antpede-and-bosses/">Antpede &amp; Alliance Bosses</a>, <a href="{BASE}beasts/">Biochemical Beasts &amp; Chips Calculator</a>, <a href="{BASE}equipment-and-armaments/">Commander Equipment &amp; Alloy Calculator</a>, <a href="{BASE}events/">Events &amp; Top Commander Calculator</a>, <a href="{BASE}hq-upgrade-requirements/">HQ 1-25 &amp; T6 requirements</a>, <a href="{BASE}beginners-guide/">Beginners &amp; VIP 13 progression</a>, <a href="{BASE}migration/">Server Migration &amp; Immigration Orders</a>, and <a href="{BASE}download-and-mods/">official PC download, crash fixes &amp; Mod APK safety</a>. To report an expired code or patch change, visit our <a href="{BASE}contact/">Contact page</a>.</p>'
+        f'<p>This hub covers <a href="{BASE}codes/">community-tracked gift codes</a>, a <a href="{BASE}tier-list/">{n_heroes}-hero Tier List</a>, <a href="{BASE}hero-combinations/">{n_pairs} squad combinations &amp; interactive Squad Planner</a>, dedicated <a href="{BASE}sakura-build/">Sakura</a>, <a href="{BASE}felix-build/">Felix</a>, <a href="{BASE}sophie-build/">Sophie</a>, and <a href="{BASE}catherine-build/">Catherine Calamity</a> build guides, an interactive <a href="{BASE}talent-trees/">74-point Talent Tree Planner</a>, a <a href="{BASE}troops-and-speedups/">Troops, Batch Healing &amp; Speedup Calculator</a>, <a href="{BASE}antpede-and-bosses/">Antpede &amp; Alliance Bosses</a>, <a href="{BASE}beasts/">Biochemical Beasts &amp; Chips Calculator</a>, <a href="{BASE}equipment-and-armaments/">Commander Equipment &amp; Alloy Calculator</a>, <a href="{BASE}events/">Events, Pompeii &amp; Top Commander Calculator</a>, <a href="{BASE}hq-upgrade-requirements/">HQ 1-25 &amp; T6 requirements</a>, <a href="{BASE}beginners-guide/">Beginners &amp; VIP 13 progression</a>, <a href="{BASE}migration/">Server Migration &amp; Immigration Orders</a>, and <a href="{BASE}download-and-mods/">official PC download, crash fixes &amp; Mod APK safety</a>. To report an expired code or patch change, visit our <a href="{BASE}contact/">Contact page</a>.</p>'
         f'</section>'
         f'</main>'
     )
@@ -2139,9 +2561,9 @@ def sync_privacy_policy():
     anchor = '<h2 id="doomsday-last-survivors">'
     block = (
         '<h2 id="doomsday-last-survivors">Doomsday: Last Survivors guides and local tools</h2>'
-        '<p>Updated 30 Dec 2026. The Doomsday: Last Survivors Squad &amp; Beast Planner, Beast Trigger/Fragment Calculator, Enhanced Alloy Calculator, Top Commander Calculator, filterable tables, shareable URL query links, and gift code copy buttons run locally in your browser in memory only. '
-        'They do not store personal data, write browser storage or cookies, transmit form input, or connect to IGG, Steam, Google Play, or Apple accounts. '
-        'Ordinary Doomsday: Last Survivors guide pages inherit Megabonk.org\'s existing advertising and site-wide analytics services described above; section About, Contact, and 404 pages carry no advertising. '
+        '<p>Updated 2 Jan 2027. The Doomsday: Last Survivors Squad &amp; Beast Planner, 74-Point Hero Talent Split Planner, Troop Training &amp; Batch Healing Speedup Calculator, Beast Trigger/Fragment Calculator, Enhanced Alloy Calculator, Top Commander Calculator, filterable tables, shareable URL query links, and gift code copy buttons run locally in your browser in memory only. '
+        'The local tool script itself does not store personal data, write browser storage or cookies, submit form payloads to a backend, or connect to IGG, Steam, Google Play, or Apple accounts; optional shareable presets and filter selections are encoded in URL query parameters (such as <code>?preset=</code>, <code>?tpreset=</code>, or <code>?tmode=</code>), and when you open a shared URL, standard site-wide pageview analytics (Google Analytics 4 and Umami) or standard web server access logs may record the requested page URL and its query string. '
+        'Ordinary Doomsday: Last Survivors guide pages inherit Megabonk.org\'s existing NitroPay (Site 2373) advertising and site-wide analytics services described above; section About, Contact, and 404 pages carry no advertising. '
         'External links to dls.igg.com and Steam open third-party sites governed by their own policies.</p>'
     )
     if anchor in txt:
@@ -2166,6 +2588,10 @@ def sync_game_seo(faqs_by_rel, html_by_rel=None, apply_edit=True):
             "doomsday-last-survivors/hero-combinations/index.html",
             "doomsday-last-survivors/felix-build/index.html",
             "doomsday-last-survivors/sophie-build/index.html",
+            "doomsday-last-survivors/sakura-build/index.html",
+            "doomsday-last-survivors/catherine-build/index.html",
+            "doomsday-last-survivors/talent-trees/index.html",
+            "doomsday-last-survivors/troops-and-speedups/index.html",
             "doomsday-last-survivors/antpede-and-bosses/index.html",
             "doomsday-last-survivors/beasts/index.html",
             "doomsday-last-survivors/equipment-and-armaments/index.html",
@@ -2186,7 +2612,7 @@ def sync_game_seo(faqs_by_rel, html_by_rel=None, apply_edit=True):
                 "questions": qs,
                 "reviewed_candidates": cands,
                 "faq_review": (
-                    "Visible FAQ and FAQPage JSON-LD share one source in build_doomsday_last_survivors.py (2026-12-30)."
+                    "Visible FAQ and FAQPage JSON-LD share one source in build_doomsday_last_survivors.py (2027-01-02)."
                     if qs else "No FAQ block on trust or 404 page."
                 ),
                 "language_review": "No equivalent translated page.",
@@ -2230,6 +2656,10 @@ def sync_integrations():
         "doomsday-last-survivors/hero-combinations/index.html",
         "doomsday-last-survivors/felix-build/index.html",
         "doomsday-last-survivors/sophie-build/index.html",
+        "doomsday-last-survivors/sakura-build/index.html",
+        "doomsday-last-survivors/catherine-build/index.html",
+        "doomsday-last-survivors/talent-trees/index.html",
+        "doomsday-last-survivors/troops-and-speedups/index.html",
         "doomsday-last-survivors/antpede-and-bosses/index.html",
         "doomsday-last-survivors/beasts/index.html",
         "doomsday-last-survivors/equipment-and-armaments/index.html",
@@ -2243,6 +2673,8 @@ def sync_integrations():
         "doomsday-last-survivors/codes/index.html",
         "doomsday-last-survivors/tier-list/index.html",
         "doomsday-last-survivors/hero-combinations/index.html",
+        "doomsday-last-survivors/talent-trees/index.html",
+        "doomsday-last-survivors/troops-and-speedups/index.html",
         "doomsday-last-survivors/beasts/index.html",
         "doomsday-last-survivors/equipment-and-armaments/index.html",
         "doomsday-last-survivors/events/index.html",
@@ -2287,8 +2719,8 @@ def sync_integrations():
     if not replaced:
         ints.append(tool_entry)
     cur_rev = str(obj.get("review_date", ""))
-    if not cur_rev or cur_rev < "2026-12-30":
-        obj["review_date"] = "2026-12-30"
+    if not cur_rev or cur_rev < "2027-01-02":
+        obj["review_date"] = "2027-01-02"
     write_preserving_eol(p, json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
@@ -2304,6 +2736,10 @@ def sync_pages_list():
         "https://megabonk.org/doomsday-last-survivors/hero-combinations/",
         "https://megabonk.org/doomsday-last-survivors/felix-build/",
         "https://megabonk.org/doomsday-last-survivors/sophie-build/",
+        "https://megabonk.org/doomsday-last-survivors/sakura-build/",
+        "https://megabonk.org/doomsday-last-survivors/catherine-build/",
+        "https://megabonk.org/doomsday-last-survivors/talent-trees/",
+        "https://megabonk.org/doomsday-last-survivors/troops-and-speedups/",
         "https://megabonk.org/doomsday-last-survivors/antpede-and-bosses/",
         "https://megabonk.org/doomsday-last-survivors/beasts/",
         "https://megabonk.org/doomsday-last-survivors/equipment-and-armaments/",
@@ -2363,6 +2799,10 @@ def render_all(as_of_dt):
     combos_html, combos_faq = build_combinations(data)
     felix_html, felix_faq = build_hero_guide(data, "felix")
     sophie_html, sophie_faq = build_hero_guide(data, "sophie")
+    sakura_html, sakura_faq = build_hero_guide(data, "sakura")
+    catherine_html, catherine_faq = build_hero_guide(data, "catherine")
+    talents_html, talents_faq = build_talent_trees(data)
+    troops_html, troops_faq = build_troops_speedups(data)
     bosses_html, bosses_faq = build_antpede_bosses(data)
     beasts_html, beasts_faq = build_beasts(data)
     equip_html, equip_faq = build_equipment_armaments(data)
@@ -2382,6 +2822,10 @@ def render_all(as_of_dt):
         "doomsday-last-survivors/hero-combinations/index.html": combos_html,
         "doomsday-last-survivors/felix-build/index.html": felix_html,
         "doomsday-last-survivors/sophie-build/index.html": sophie_html,
+        "doomsday-last-survivors/sakura-build/index.html": sakura_html,
+        "doomsday-last-survivors/catherine-build/index.html": catherine_html,
+        "doomsday-last-survivors/talent-trees/index.html": talents_html,
+        "doomsday-last-survivors/troops-and-speedups/index.html": troops_html,
         "doomsday-last-survivors/antpede-and-bosses/index.html": bosses_html,
         "doomsday-last-survivors/beasts/index.html": beasts_html,
         "doomsday-last-survivors/equipment-and-armaments/index.html": equip_html,
@@ -2401,6 +2845,10 @@ def render_all(as_of_dt):
         "doomsday-last-survivors/hero-combinations/index.html": combos_faq,
         "doomsday-last-survivors/felix-build/index.html": felix_faq,
         "doomsday-last-survivors/sophie-build/index.html": sophie_faq,
+        "doomsday-last-survivors/sakura-build/index.html": sakura_faq,
+        "doomsday-last-survivors/catherine-build/index.html": catherine_faq,
+        "doomsday-last-survivors/talent-trees/index.html": talents_faq,
+        "doomsday-last-survivors/troops-and-speedups/index.html": troops_faq,
         "doomsday-last-survivors/antpede-and-bosses/index.html": bosses_faq,
         "doomsday-last-survivors/beasts/index.html": beasts_faq,
         "doomsday-last-survivors/equipment-and-armaments/index.html": equip_faq,

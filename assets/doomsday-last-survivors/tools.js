@@ -6,6 +6,8 @@
  * 4. Interactive Beast Trigger Chance & Tier 0-13 Fragment Calculator (/beasts/#beast-calculator) with ?bpreset=.
  * 5. Interactive Enhanced Alloy +1..+20 Budget Calculator (/equipment-and-armaments/#alloy-calculator) with ?apreset=.
  * 6. Interactive Top Commander Points Calculator (/events/#tc-calculator) with ?tcpreset= & 3M Superstar cap.
+ * 7. Interactive 74-Point Hero Talent Split Planner (/talent-trees/#talent-planner) with ?tpreset= & ?hero=.
+ * 8. Interactive Troop Training, Batch Healing & Speedup Calculator (/troops-and-speedups/#troop-calculator) with ?tspreset=.
  */
 (function () {
   "use strict";
@@ -111,6 +113,27 @@
     if (n < minVal) return minVal;
     if (n > maxVal) return maxVal;
     return n;
+  }
+
+  function parseRawSignedInt(raw) {
+    if (raw === null || raw === undefined) return { ok: true, val: 0 };
+    var s = String(raw).trim();
+    if (s === "") return { ok: true, val: 0 };
+    if (!/^-?\d+$/.test(s)) return { ok: false, val: NaN };
+    var n = parseInt(s, 10);
+    if (!Number.isFinite(n)) return { ok: false, val: NaN };
+    return { ok: true, val: n };
+  }
+
+  function parseClampedFloat(raw, fallbackVal, minVal, maxVal) {
+    if (raw === null || raw === undefined || String(raw).trim() === "") return fallbackVal;
+    var s = String(raw).trim();
+    if (!/^\d+(?:\.\d+)?$/.test(s)) return fallbackVal;
+    var n = parseFloat(s);
+    if (!Number.isFinite(n)) return fallbackVal;
+    if (n < minVal) return minVal;
+    if (n > maxVal) return maxVal;
+    return Math.round(n * 100) / 100;
   }
 
   function fmtInt(n) {
@@ -386,7 +409,9 @@
     var CS_PCT = { 1: 30, 2: 40, 3: 50, 4: 60, 5: 70 };
     var DEEP_GUIDES = {
       felix: "/doomsday-last-survivors/felix-build/",
-      sophie: "/doomsday-last-survivors/sophie-build/"
+      sophie: "/doomsday-last-survivors/sophie-build/",
+      sakura: "/doomsday-last-survivors/sakura-build/",
+      "catherine-calamity": "/doomsday-last-survivors/catherine-build/"
     };
 
     function applyPreset(pid) {
@@ -968,6 +993,440 @@
     update(false);
   }
 
+  /* 7. Interactive 74-Point Hero Talent Split Planner (/talent-trees/#talent-planner) */
+  function initTalentPlanner() {
+    var dataEl = document.getElementById("dls-talent-data");
+    var root = document.getElementById("talent-planner-app");
+    if (!dataEl || !root) return;
+    var DATA;
+    try {
+      DATA = JSON.parse(dataEl.textContent);
+    } catch (_) {
+      return;
+    }
+
+    var heroesBySlug = {};
+    (DATA.heroes || []).forEach(function (h) { heroesBySlug[h.slug] = h; });
+    var treesByName = {};
+    (DATA.trees || []).forEach(function (t) { treesByName[t.name] = t; });
+    var presetsById = {};
+    (DATA.presets || []).forEach(function (p) { presetsById[p.id] = p; });
+
+    var selHero = document.getElementById("tp-hero");
+    var inpP1 = document.getElementById("tp-p1");
+    var inpP2 = document.getElementById("tp-p2");
+    var inpP3 = document.getElementById("tp-p3");
+    var lblP1 = document.getElementById("tp-lbl1");
+    var lblP2 = document.getElementById("tp-lbl2");
+    var lblP3 = document.getElementById("tp-lbl3");
+    var outTotal = document.getElementById("tp-out-total");
+    var outRem = document.getElementById("tp-out-rem");
+    var outSplit = document.getElementById("tp-out-split");
+    var outAlerts = document.getElementById("tp-alerts");
+    var outNote = document.getElementById("tp-note");
+    var shareInput = document.getElementById("tp-share-url");
+    var shareBtn = document.getElementById("tp-copy-link");
+    var presetBtns = Array.from(root.querySelectorAll("[data-tp-preset]"));
+
+    var MAX_PTS = 74;
+
+    function applyPreset(pid) {
+      var cfg = presetsById[pid];
+      if (!cfg) return;
+      safeSelectByValue(selHero, cfg.hero);
+      inpP1.value = String(cfg.p1);
+      inpP2.value = String(cfg.p2);
+      inpP3.value = String(cfg.p3);
+    }
+
+    function applyUrlParams() {
+      applyPreset("sakura-meta");
+      var params = new URLSearchParams(window.location.search);
+      var pid = (params.get("tpreset") || "").toLowerCase().trim();
+      if (pid && Object.prototype.hasOwnProperty.call(presetsById, pid)) {
+        applyPreset(pid);
+      }
+      if (params.has("hero")) {
+        if (safeSelectByValue(selHero, params.get("hero")) && !pid && !params.has("p1") && !params.has("p2") && !params.has("p3")) {
+          // Default 33/0/41 split when jumping via ?hero=<slug>
+          inpP1.value = "33";
+          inpP2.value = "0";
+          inpP3.value = "41";
+        }
+      }
+      if (params.has("p1")) {
+        var rp1 = parseRawSignedInt(params.get("p1"));
+        inpP1.value = rp1.ok ? String(rp1.val) : "33";
+      }
+      if (params.has("p2")) {
+        var rp2 = parseRawSignedInt(params.get("p2"));
+        inpP2.value = rp2.ok ? String(rp2.val) : "0";
+      }
+      if (params.has("p3")) {
+        var rp3 = parseRawSignedInt(params.get("p3"));
+        inpP3.value = rp3.ok ? String(rp3.val) : "41";
+      }
+    }
+
+    function render(pushUrl) {
+      var hero = heroesBySlug[selHero.value] || DATA.heroes[0];
+      var tNames = hero.talents || ["Tree 1", "Tree 2", "Tree 3"];
+      if (lblP1) lblP1.textContent = "Tree 1: " + tNames[0] + " (0-74)";
+      if (lblP2) lblP2.textContent = "Tree 2: " + tNames[1] + " (0-74)";
+      if (lblP3) lblP3.textContent = "Tree 3: " + tNames[2] + " (0-74)";
+
+      var r1 = parseRawSignedInt(inpP1.value);
+      var r2 = parseRawSignedInt(inpP2.value);
+      var r3 = parseRawSignedInt(inpP3.value);
+      var invalidFormat = !r1.ok || !r2.ok || !r3.ok;
+      var p1 = r1.ok ? r1.val : 0;
+      var p2 = r2.ok ? r2.val : 0;
+      var p3 = r3.ok ? r3.val : 0;
+      var negOrSingleOver = p1 < 0 || p2 < 0 || p3 < 0 || p1 > MAX_PTS || p2 > MAX_PTS || p3 > MAX_PTS;
+      var total = p1 + p2 + p3;
+      var rem = MAX_PTS - total;
+      var over = invalidFormat || negOrSingleOver || total > MAX_PTS;
+
+      outTotal.textContent = invalidFormat ? ("Invalid / " + MAX_PTS + " pts") : (total + " / " + MAX_PTS + " pts");
+      if (invalidFormat) {
+        outRem.textContent = "Enter whole numbers (0-74)";
+      } else if (p1 < 0 || p2 < 0 || p3 < 0) {
+        outRem.textContent = "Negative tree value not allowed";
+      } else if (total > MAX_PTS || p1 > MAX_PTS || p2 > MAX_PTS || p3 > MAX_PTS) {
+        outRem.textContent = "Over cap by " + Math.max(0, total - MAX_PTS) + " pts";
+      } else {
+        outRem.textContent = rem + " pts unspent";
+      }
+      outSplit.textContent = invalidFormat
+        ? (tNames[0] + " — · " + tNames[1] + " — · " + tNames[2] + " —")
+        : (tNames[0] + " " + p1 + " · " + tNames[1] + " " + p2 + " · " + tNames[2] + " " + p3);
+
+      var matched = "";
+      presetBtns.forEach(function (btn) {
+        var k = btn.getAttribute("data-tp-preset") || "";
+        var cfg = presetsById[k];
+        var hit = Boolean(!over && cfg && cfg.hero === hero.slug && cfg.p1 === p1 && cfg.p2 === p2 && cfg.p3 === p3);
+        if (hit) matched = k;
+        btn.classList.toggle("is-active", hit);
+        btn.setAttribute("aria-pressed", hit ? "true" : "false");
+      });
+
+      outAlerts.textContent = "";
+      if (over) {
+        var errLi = document.createElement("li");
+        errLi.className = "calc-alert-err";
+        if (invalidFormat || p1 < 0 || p2 < 0 || p3 < 0) {
+          errLi.textContent = "Invalid Talent Input: Enter whole numbers between 0 and 74 per tree (total max 74) to enable sharing.";
+        } else {
+          errLi.textContent = "Budget Exceeded: Level 60 heroes cap at 74 total talent points (and 74 max in any single tree). Reduce your trees by " + Math.max(1, total - MAX_PTS) + " points to enable sharing.";
+        }
+        outAlerts.appendChild(errLi);
+      } else if (p1 > 0 && p2 > 0 && p3 > 0) {
+        var warnLi = document.createElement("li");
+        warnLi.className = "calc-alert-warn";
+        warnLi.textContent = "3-Way Split Warning: Splitting points across all three trees prevents reaching deep capstone nodes. Most Lv 60 builds allocate 2 trees (e.g. 33 / 0 / 41).";
+        outAlerts.appendChild(warnLi);
+      } else {
+        var okLi = document.createElement("li");
+        okLi.className = "calc-alert-ok";
+        okLi.textContent = "Valid Primary Hero Plan: Remember talents apply ONLY when " + hero.name + " leads the march as Primary (inactive in Assistant slot).";
+        outAlerts.appendChild(okLi);
+      }
+
+      if (outNote) {
+        if (matched && presetsById[matched]) {
+          outNote.textContent = presetsById[matched].note;
+        } else {
+          var t1Info = treesByName[tNames[0]];
+          var t3Info = treesByName[tNames[2]];
+          outNote.textContent = hero.name + " (" + hero.tier + "-Tier " + hero.troop + "): " +
+            (t1Info ? tNames[0] + " focuses on " + t1Info.role + ". " : "") +
+            (t3Info ? tNames[2] + " focuses on " + t3Info.role + "." : "");
+        }
+      }
+
+      if (shareBtn) {
+        shareBtn.disabled = over;
+        if (over) {
+          shareBtn.textContent = "Fix >74 pts to share";
+          shareBtn.removeAttribute("data-state");
+        } else {
+          shareBtn.textContent = shareBtn.getAttribute("data-orig-label") || "Copy Share Link";
+        }
+      }
+      if (over) {
+        if (shareInput) shareInput.value = "Reduce total points to 74 or less before sharing.";
+        return;
+      }
+
+      var sp = new URLSearchParams();
+      if (matched) {
+        sp.set("tpreset", matched);
+      } else {
+        sp.set("hero", hero.slug);
+        sp.set("p1", String(p1));
+        sp.set("p2", String(p2));
+        sp.set("p3", String(p3));
+      }
+      var qs = sp.toString();
+      var fullShare = window.location.origin + window.location.pathname + "?" + qs + "#talent-planner";
+      if (shareInput) shareInput.value = fullShare;
+      if (pushUrl) syncUrl(qs, "#talent-planner");
+    }
+
+    presetBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyPreset(btn.getAttribute("data-tp-preset") || "");
+        render(true);
+      });
+    });
+
+    if (selHero) selHero.addEventListener("change", function () { render(true); });
+    [inpP1, inpP2, inpP3].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener("input", function () { render(true); });
+      el.addEventListener("change", function () { render(true); });
+    });
+
+    if (shareBtn) {
+      shareBtn.setAttribute("data-orig-label", shareBtn.textContent.trim() || "Copy Share Link");
+      shareBtn.addEventListener("click", function () {
+        if (shareBtn.disabled) return;
+        copyTextSafely(shareInput ? shareInput.value : window.location.href, shareBtn, shareInput);
+      });
+    }
+
+    applyUrlParams();
+    render(false);
+  }
+
+  /* 8. Interactive Troop Training, Batch Healing & Speedup Calculator (/troops-and-speedups/#troop-calculator) */
+  function initTroopSpeedupCalculator() {
+    var root = document.getElementById("troop-calc-app");
+    if (!root) return;
+
+    // Verified base seconds per troop (0% speed bonus; T5/T6 excluded -> use Custom/Batch mode)
+    var BASE_SEC = { 0: 0, 1: 15, 2: 30, 3: 60, 4: 80 };
+    var TS_PRESETS = {
+      "t4-10k-train": { mode: "training", from: 0, to: 4, count: 10000, speed: 60, sdays: 3, shours: 0, smins: 0, batch: 1000, mpk: 60, helps: 20, hmin: 1 },
+      "t1-to-t4-promote": { mode: "training", from: 1, to: 4, count: 10000, speed: 60, sdays: 2, shours: 0, smins: 0, batch: 1000, mpk: 60, helps: 20, hmin: 1 },
+      "pompeii-12k-heal": { mode: "healing", from: 0, to: 4, count: 12000, speed: 0, sdays: 0, shours: 0, smins: 0, batch: 1000, mpk: 60, helps: 20, hmin: 1 },
+      "t5-custom-batch": { mode: "healing", from: 0, to: 4, count: 20000, speed: 0, sdays: 0, shours: 0, smins: 0, batch: 2000, mpk: 95, helps: 25, hmin: 1 }
+    };
+
+    var selMode = document.getElementById("ts-mode");
+    var selFrom = document.getElementById("ts-from");
+    var selTo = document.getElementById("ts-to");
+    var inpCount = document.getElementById("ts-count");
+    var inpSpeed = document.getElementById("ts-speed");
+    var inpDays = document.getElementById("ts-sdays");
+    var inpHours = document.getElementById("ts-shours");
+    var inpMins = document.getElementById("ts-smins");
+    var inpBatch = document.getElementById("ts-batch");
+    var inpMpk = document.getElementById("ts-mpk");
+    var inpHelps = document.getElementById("ts-helps");
+    var inpHmin = document.getElementById("ts-hmin");
+
+    var grpTrain = root.querySelectorAll("[data-ts-group='training']");
+    var grpHeal = root.querySelectorAll("[data-ts-group='healing']");
+    var outL1 = document.getElementById("ts-lbl-1");
+    var outV1 = document.getElementById("ts-out-1");
+    var outL2 = document.getElementById("ts-lbl-2");
+    var outV2 = document.getElementById("ts-out-2");
+    var outL3 = document.getElementById("ts-lbl-3");
+    var outV3 = document.getElementById("ts-out-3");
+    var outL4 = document.getElementById("ts-lbl-4");
+    var outV4 = document.getElementById("ts-out-4");
+    var outNote = document.getElementById("ts-note");
+    var shareInput = document.getElementById("ts-share-url");
+    var shareBtn = document.getElementById("ts-copy-link");
+    var presetBtns = Array.from(root.querySelectorAll("[data-ts-preset]"));
+
+    function fmtDurationSec(totalSec) {
+      var s = Math.max(0, Math.round(totalSec));
+      var d = Math.floor(s / 86400);
+      var h = Math.floor((s % 86400) / 3600);
+      var m = Math.floor((s % 3600) / 60);
+      var remS = s % 60;
+      if (d > 0) return d + "d " + h + "h " + m + "m";
+      if (h > 0) return h + "h " + m + "m";
+      if (m > 0) return m + "m " + remS + "s";
+      return remS + "s";
+    }
+
+    function applyPreset(pid) {
+      var cfg = TS_PRESETS[pid];
+      if (!cfg) return;
+      safeSelectByValue(selMode, cfg.mode);
+      safeSelectByValue(selFrom, String(cfg.from));
+      safeSelectByValue(selTo, String(cfg.to));
+      inpCount.value = String(cfg.count);
+      inpSpeed.value = String(cfg.speed);
+      inpDays.value = String(cfg.sdays);
+      inpHours.value = String(cfg.shours);
+      inpMins.value = String(cfg.smins);
+      inpBatch.value = String(cfg.batch);
+      inpMpk.value = String(cfg.mpk);
+      inpHelps.value = String(cfg.helps);
+      inpHmin.value = String(cfg.hmin);
+    }
+
+    function applyUrlParams() {
+      applyPreset("t4-10k-train");
+      var params = new URLSearchParams(window.location.search);
+      var pid = (params.get("tspreset") || "").toLowerCase().trim();
+      if (pid && Object.prototype.hasOwnProperty.call(TS_PRESETS, pid)) {
+        applyPreset(pid);
+      }
+      if (params.has("tmode")) safeSelectByValue(selMode, params.get("tmode"));
+      if (params.has("from")) safeSelectByValue(selFrom, String(parseClampedInt(params.get("from"), 0, 0, 3)));
+      if (params.has("to")) safeSelectByValue(selTo, String(parseClampedInt(params.get("to"), 4, 1, 4)));
+      if (params.has("count")) inpCount.value = String(parseClampedInt(params.get("count"), 10000, 1, 500000));
+      if (params.has("speed")) inpSpeed.value = String(parseClampedInt(params.get("speed"), 60, 0, 500));
+      if (params.has("sdays")) inpDays.value = String(parseClampedInt(params.get("sdays"), 3, 0, 365));
+      if (params.has("shours")) inpHours.value = String(parseClampedInt(params.get("shours"), 0, 0, 500));
+      if (params.has("smins")) inpMins.value = String(parseClampedInt(params.get("smins"), 0, 0, 5000));
+      if (params.has("batch")) inpBatch.value = String(parseClampedInt(params.get("batch"), 1000, 100, 50000));
+      if (params.has("mpk")) inpMpk.value = String(parseClampedFloat(params.get("mpk"), 60, 0.1, 2000));
+      if (params.has("helps")) inpHelps.value = String(parseClampedInt(params.get("helps"), 20, 0, 50));
+      if (params.has("hmin")) inpHmin.value = String(parseClampedFloat(params.get("hmin"), 1, 0, 15));
+    }
+
+    function render(pushUrl) {
+      var mode = selMode.value === "healing" ? "healing" : "training";
+      grpTrain.forEach(function (el) { el.hidden = mode !== "training"; });
+      grpHeal.forEach(function (el) { el.hidden = mode !== "healing"; });
+
+      var count = parseClampedInt(inpCount.value, 10000, 1, 500000);
+      var fromT = parseClampedInt(selFrom.value, 0, 0, 3);
+      var toT = parseClampedInt(selTo.value, 4, 1, 4);
+      if (toT <= fromT) {
+        toT = Math.min(4, fromT + 1);
+        selTo.value = String(toT);
+      }
+      var speed = parseClampedInt(inpSpeed.value, 0, 0, 500);
+      var sdays = parseClampedInt(inpDays.value, 0, 0, 365);
+      var shours = parseClampedInt(inpHours.value, 0, 0, 500);
+      var smins = parseClampedInt(inpMins.value, 0, 0, 5000);
+      var batch = parseClampedInt(inpBatch.value, 1000, 100, 50000);
+      var mpk = parseClampedFloat(inpMpk.value, 60, 0.1, 2000);
+      var helps = parseClampedInt(inpHelps.value, 20, 0, 50);
+      var hmin = parseClampedFloat(inpHmin.value, 1, 0, 15);
+
+      if (mode === "training") {
+        var unitBase = BASE_SEC[toT] - BASE_SEC[fromT];
+        // Integer-scaled arithmetic: totalSec = round(unitBase * count * 100 / (100 + speed))
+        var totalBaseSec = unitBase * count;
+        var actualSec = Math.round((totalBaseSec * 100) / (100 + speed));
+        var unitActual = (unitBase * 100) / (100 + speed);
+        var bagSec = (sdays * 86400) + (shours * 3600) + (smins * 60);
+        var diffSec = actualSec - bagSec;
+
+        outL1.textContent = fromT === 0 ? ("Base Time (T" + toT + " Fresh)") : ("Base Diff (T" + fromT + " -> T" + toT + ")");
+        outV1.textContent = unitBase + "s/troop (" + unitActual.toFixed(1) + "s at +" + speed + "%)";
+        outL2.textContent = "Total Training Time (" + fmtInt(count) + " Troops)";
+        outV2.textContent = fmtDurationSec(actualSec) + " (" + fmtInt(Math.round(actualSec / 60)) + " min)";
+        outL3.textContent = "Your Speedup Bag Total";
+        outV3.textContent = fmtDurationSec(bagSec) + " (" + fmtInt(Math.round(bagSec / 60)) + " min)";
+        outL4.textContent = diffSec > 0 ? "Speedup Shortage" : "Remaining Speedup Buffer";
+        outV4.textContent = diffSec > 0 ? ("Short " + fmtDurationSec(diffSec)) : ("Covered (+" + fmtDurationSec(-diffSec) + " left)");
+        if (outNote) {
+          outNote.textContent = "Uses verified T1-T4 base training seconds (15s / 30s / 60s / 80s; upgrades take the exact difference). For T5/T6 training or Hospital healing, switch to Custom Rate & Batch Healing mode and read your exact minutes per 1,000 from your in-game Barracks or Hospital screen.";
+        }
+      } else {
+        var fullBatches = Math.floor(count / batch);
+        var remTroops = count % batch;
+        var totalBatches = fullBatches + (remTroops > 0 ? 1 : 0);
+        var helpCut = helps * hmin;
+        // Exact integer tenths of minutes to avoid IEEE float drift
+        var fullBatchMin = (mpk * batch) / 1000;
+        var fullAfter = Math.max(0, fullBatchMin - helpCut);
+        var remBatchMin = remTroops > 0 ? (mpk * remTroops) / 1000 : 0;
+        var remAfter = remTroops > 0 ? Math.max(0, remBatchMin - helpCut) : 0;
+        var batchedTotalMin = (fullBatches * fullAfter) + remAfter;
+        var singleQueueMin = Math.max(0, ((mpk * count) / 1000) - helpCut);
+        var savedMin = Math.max(0, singleQueueMin - batchedTotalMin);
+        var savedPct = singleQueueMin > 0 ? ((savedMin / singleQueueMin) * 100) : 0;
+
+        outL1.textContent = "Total Batches Needed";
+        outV1.textContent = fmtInt(totalBatches) + " batches (" + fmtInt(batch) + "/batch)";
+        outL2.textContent = "Batched Total Time (After Helps)";
+        outV2.textContent = batchedTotalMin.toFixed(1) + " min (" + fmtDurationSec(batchedTotalMin * 60) + ")";
+        outL3.textContent = "One Big Queue Time (1 Round Helps)";
+        outV3.textContent = singleQueueMin.toFixed(1) + " min (" + fmtDurationSec(singleQueueMin * 60) + ")";
+        outL4.textContent = "Time Saved by Batching";
+        outV4.textContent = savedMin.toFixed(1) + " min saved (" + savedPct.toFixed(1) + "%)";
+        if (outNote) {
+          outNote.textContent = "Illustrative presets (12k / 20k) use a linear-duration, fixed-minute-per-help model: real savings depend on actual Alliance Helps clicked per batch and exclude wait time between help clicks. Supports decimal minutes (e.g. 60.5 min/1,000 or 0.5 min/help).";
+        }
+      }
+
+      var matched = "";
+      presetBtns.forEach(function (btn) {
+        var k = btn.getAttribute("data-ts-preset") || "";
+        var cfg = TS_PRESETS[k];
+        var hit = false;
+        if (cfg && cfg.mode === mode) {
+          if (mode === "training") {
+            hit = cfg.from === fromT && cfg.to === toT && cfg.count === count && cfg.speed === speed && cfg.sdays === sdays && cfg.shours === shours && cfg.smins === smins;
+          } else {
+            hit = cfg.count === count && cfg.batch === batch && cfg.mpk === mpk && cfg.helps === helps && cfg.hmin === hmin;
+          }
+        }
+        if (hit) matched = k;
+        btn.classList.toggle("is-active", hit);
+        btn.setAttribute("aria-pressed", hit ? "true" : "false");
+      });
+
+      var sp = new URLSearchParams();
+      if (matched) {
+        sp.set("tspreset", matched);
+      } else {
+        sp.set("tmode", mode);
+        sp.set("count", String(count));
+        if (mode === "training") {
+          sp.set("from", String(fromT));
+          sp.set("to", String(toT));
+          sp.set("speed", String(speed));
+          sp.set("sdays", String(sdays));
+          sp.set("shours", String(shours));
+          sp.set("smins", String(smins));
+        } else {
+          sp.set("batch", String(batch));
+          sp.set("mpk", String(mpk));
+          sp.set("helps", String(helps));
+          sp.set("hmin", String(hmin));
+        }
+      }
+      var qs = sp.toString();
+      var fullShare = window.location.origin + window.location.pathname + "?" + qs + "#troop-calculator";
+      if (shareInput) shareInput.value = fullShare;
+      if (pushUrl) syncUrl(qs, "#troop-calculator");
+    }
+
+    presetBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyPreset(btn.getAttribute("data-ts-preset") || "");
+        render(true);
+      });
+    });
+
+    [selMode, selFrom, selTo, inpCount, inpSpeed, inpDays, inpHours, inpMins, inpBatch, inpMpk, inpHelps, inpHmin].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener("input", function () { render(true); });
+      el.addEventListener("change", function () { render(true); });
+    });
+
+    if (shareBtn) {
+      shareBtn.addEventListener("click", function () {
+        copyTextSafely(shareInput ? shareInput.value : window.location.href, shareBtn, shareInput);
+      });
+    }
+
+    applyUrlParams();
+    render(false);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initCopyButtons();
     initFilterableTables();
@@ -976,5 +1435,7 @@
     initBeastCalculator();
     initAlloyCalculator();
     initTopCommanderCalculator();
+    initTalentPlanner();
+    initTroopSpeedupCalculator();
   });
 })();
