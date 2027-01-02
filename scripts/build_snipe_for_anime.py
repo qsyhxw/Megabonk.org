@@ -2366,17 +2366,19 @@ def self_test() -> None:
     # Dynamic mutation checks
     mut_d = copy.deepcopy(data)
     mut_c = copy.deepcopy(codes_data)
-    mut_d["meta"]["checked_date"] = "2027-01-09"
+    stale_date = parse_iso_date(codes_data["review_by"]) + dt.timedelta(days=2)
+    stale_iso = stale_date.isoformat()
+    mut_d["meta"]["checked_date"] = stale_iso
     mut_d["gamepasses"][0]["price"] = 19
     mut_c["codes"].append({
         "code": "TESTNEW",
         "reward": "99 Gems",
-        "added": "2027-01-09",
+        "added": stale_iso,
         "status": "active",
         "verification": "Community-listed",
         "expires_at": None,
     })
-    mut_out, _, mut_m = render_all(mut_d, mut_c, email, dt.date(2027, 1, 9))
+    mut_out, _, mut_m = render_all(mut_d, mut_c, email, stale_date)
     must(mut_m["active_codes_count"] == m0["active_codes_count"] + 1, "active_codes_count failed to react to added code")
     must(mut_m["active_gems_total"] == m0["active_gems_total"] + 99, "active_gems_total failed to react to added code")
     must(mut_m["gamepasses_total_robux"] == m0["gamepasses_total_robux"] + 10, "gamepasses_total_robux failed to react to price change")

@@ -233,7 +233,7 @@ function runToolsOnPage(html, fullUrl, options = {}) {
   const env = runToolsOnPage(WORLDS_HTML, url);
   assert.equal(env.location.hash, "#gamepasses-db", "initial hash must be preserved");
   assert.equal(env.historyCalls.length, 0, "initial load must not clobber URL via replaceState");
-  assert.equal(env.byId.get("aps-pass-count").textContent, "Showing 1 of 6 official Roblox GamePasses.");
+  assert.equal(env.byId.get("aps-pass-count").textContent, "Showing 1 of 7 official Roblox GamePasses.");
 
   // Now toggle VIP checkbox: status/sort/q and #gamepasses-db must remain intact
   const vip = env.byId.get("aps-pass-vip");
@@ -259,15 +259,15 @@ function runToolsOnPage(html, fullUrl, options = {}) {
   assert.match(env.location.search, /code=MASKSANDREAPERS/);
 }
 
-// 3. B02: Single-source DOM attributes drive planner math & advice (VIP 499 -> 549 yields 798 R$)
+// 3. B02: Single-source DOM attributes drive planner math & advice (VIP 499 -> 549 yields 1197 R$ with Extra Life 249 + 2x Gear 399)
 {
   const url = "https://megabonk.org/anime-pixel-survivors/worlds-and-gamepasses/?preset=full-onsale";
   const env = runToolsOnPage(WORLDS_HTML, url, {
-    plannerOverrides: { "data-vip-price": "549", "data-vip-gems": "60", "data-life-price": "249" },
+    plannerOverrides: { "data-vip-price": "549", "data-vip-gems": "60", "data-life-price": "249", "data-gear-price": "399" },
   });
-  assert.equal(env.byId.get("aps-out-robux").textContent, "798 R$");
+  assert.equal(env.byId.get("aps-out-robux").textContent, "1197 R$");
   assert.equal(env.byId.get("aps-out-gems").textContent, "1,800 Gems");
-  assert.match(env.byId.get("aps-out-plan").textContent, /798 R\$ total/);
+  assert.match(env.byId.get("aps-out-plan").textContent, /1197 R\$ total/);
 }
 
 // 3b. B02 strict zero-hardcode & overflow guard: invalid/missing/unsafe-integer DOM attrs must NEVER fall back or overflow
@@ -295,7 +295,7 @@ function runToolsOnPage(html, fullUrl, options = {}) {
 // 5. A01: Searching "revive" finds Extra Life
 {
   const env = runToolsOnPage(WORLDS_HTML, "https://megabonk.org/anime-pixel-survivors/worlds-and-gamepasses/?q=revive");
-  assert.equal(env.byId.get("aps-pass-count").textContent, "Showing 1 of 6 official Roblox GamePasses.");
+  assert.equal(env.byId.get("aps-pass-count").textContent, "Showing 1 of 7 official Roblox GamePasses.");
   const visible = env.byId.get("aps-pass-tbody").children.filter((tr) => tr.getAttribute("data-status") && !tr.hidden);
   assert.equal(visible.length, 1);
   assert.equal(visible[0].getAttribute("data-name"), "Extra Life");
@@ -319,6 +319,6 @@ function runToolsOnPage(html, fullUrl, options = {}) {
 // 7. Zero storage / zero fetch / zero hardcoded price constants static guard on tools.js (strip comments first)
 const CODE_ONLY = TOOLS_JS.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
 assert.doesNotMatch(CODE_ONLY, /\b(localStorage|sessionStorage|indexedDB|fetch|XMLHttpRequest)\b/);
-assert.doesNotMatch(CODE_ONLY, /\b(499|249|748)\b/, "tools.js must not hardcode Roblox pass prices");
+assert.doesNotMatch(CODE_ONLY, /\b(499|399|249|748|1147)\b/, "tools.js must not hardcode Roblox pass prices");
 
 console.log("PASS: Anime Pixel Survivors tools.js regression suite (8 assertions OK).");

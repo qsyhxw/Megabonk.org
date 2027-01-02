@@ -321,7 +321,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         (f"{BASE}mechs-and-maps/", "/assets/mecha/icons/mech-annihilator.webp", maps_card_title, "Annihilator, Riot, Prowler, +40% rebuilt maps, Infection & Sandbox."),
         (f"{BASE}survival-guide/", "/assets/mecha/icons/radio-tower.webp", "Rebalancing Survival Guide", "Radio Tower -20s timer calculator, map chests, Shovel, Electric Pad & escape."),
         (f"{BASE}badges/", "/assets/mecha/icons/badge-no-one-left-behind.webp", f"All {m['badges_count']} Official Badges", f"API snapshot rates and routes for rarest badge {m['rarest_badge']['name']}."),
-        (f"{BASE}survival-guide/#rebalancing-tools", "/assets/mecha/icons/mech-riot.webp", "Chest Tools & Grab Escape", "Why the old lobby Armory is gone and how to escape mech grabs."),
+        (f"{BASE}survival-guide/#rebalancing-tools", "/assets/mecha/icons/mech-riot.webp", "Chest Tools & Returning Armory", "Persistent chest tools, returning Armory/Imposter & grab escape."),
         (f"{BASE}mechs-and-maps/#modes", "/assets/mecha/icons/badge-nobody-escaped.webp", "Infection & Free Sandbox", "Practice every mech for free or survive multi-mech Infection waves."),
     ]
     cards_html = "".join(
@@ -368,7 +368,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         ),
         (
             "How many mechs are in MECHA?",
-            "MECHA features three playable mechs—Annihilator (heavy dual-cannon ranged pressure), Riot (close-quarters wall breacher and grabber), and Prowler (blade-armed melee hunter)—all playable for free in Sandbox mode.",
+            "Our verified database profiles the three core Rebalancing chassis—Annihilator (heavy dual-cannon ranged pressure), Riot (close-quarters wall breacher and grabber), and Prowler (blade-armed melee hunter)—and Unbound Archives' January 2, 2027 MECH AND MAP update added a new mech and new map (exact in-game names pending verification; levels are capped at Lv 50+ without dropping existing higher levels until the next mech releases).",
         ),
         (
             "How do Radio Towers and radios work after the Rebalancing update?",
@@ -376,7 +376,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         ),
         (
             "Where did the lobby Armory go in MECHA?",
-            "The December 28 Rebalancing update removed the lobby Armory. Survivors now loot Shovels, Electric Pads, Med Kits, Cash, and XP from chests scattered around the map, and found tools stay in your inventory across rounds until fully used up.",
+            "The December 28 Rebalancing update temporarily replaced the lobby Armory with map chests (dropping Shovels, Electric Pads, Med Kits, Cash, and XP that carry across rounds until used up). On January 2, 2027 (MECH AND MAP update), Unbound Archives announced that both the Armory and Imposter are returning after fixes and adjustments.",
         ),
         (
             "How do you escape if a MECHA grabs you?",
@@ -413,7 +413,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         f'<span>{esc(m["update_label"])}</span>'
         f'<span>Updated {esc(m["updated_en"])}</span>'
         '</div>'
-        '<p class="mc-hero-copy">Complete guide to <strong>MECHA</strong> (formerly titled MECHA [REBALANCED]) by Unbound Archives: Annihilator, Riot &amp; Prowler counters, Radio Tower &amp; map-chest overhaul, badge API rates, and codes status.</p>'
+        '<p class="mc-hero-copy">Complete guide to <strong>MECHA [NEW MECH]</strong> by Unbound Archives: Annihilator, Riot &amp; Prowler counters, January 2 MECH AND MAP update (new mech, new map, returning Armory &amp; Imposter, Lv 50+ cap), Radio Tower math, badge API rates, and codes status.</p>'
         '<div class="mc-hero-actions">'
         f'<a class="mc-btn mc-btn--primary" href="{BASE}survival-guide/">Survival Guide</a>'
         f'<a class="mc-btn mc-btn--ghost" href="{esc(m["official_url"])}" rel="noopener noreferrer" target="_blank">Play on Roblox</a>'
@@ -449,7 +449,7 @@ def render_hub(data: dict, m: dict) -> tuple:
         '</section>'
         '<section id="disambiguation" class="panel">'
         '<h2>Verify You Have the Right Roblox MECHA Game</h2>'
-        '<p>Several unrelated Roblox experiences share the word "Mecha." This guide covers <strong>MECHA</strong> (formerly titled MECHA [REBALANCED]) by <strong>Unbound Archives</strong> (Place ID <code>79030830346089</code>).</p>'
+        '<p>Several unrelated Roblox experiences share the word "Mecha." This guide covers <strong>MECHA [NEW MECH]</strong> (formerly titled MECHA / MECHA [REBALANCED]) by <strong>Unbound Archives</strong> (Place ID <code>79030830346089</code>).</p>'
         '<div class="table-scroll"><table class="mc-table"><thead><tr><th>Other Game</th><th>Key Difference</th></tr></thead>'
         f'<tbody>{disambig_rows}</tbody></table></div>'
         '</section>'
@@ -535,7 +535,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
             (
                 f'Yes—{m["active_codes_count"]} code(s) are currently listed as of {m["codes_updated_en"]}.'
                 if m["active_codes_count"] > 0
-                else f'No. As of {m["codes_updated_en"]}, neither the official Roblox experience description nor any of Unbound Archives\' 5 official update announcements list promo codes or a code redemption menu. Pre-Rebalancing lobby footage showed only SHOP, BACKPACK, EMOTES, and INVITE.'
+                else f'No. As of {m["codes_updated_en"]}, neither the official Roblox experience description nor any of Unbound Archives\' 6 official update announcements (including the January 2, 2027 MECH AND MAP update) list promo codes or a code redemption menu. Pre-Rebalancing lobby footage showed only SHOP, BACKPACK, EMOTES, and INVITE.'
             ),
         ),
         (
@@ -568,7 +568,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         '</nav>'
         '<section id="lobby-check" class="panel">'
         '<h2>How to Check for Future MECHA Codes</h2>'
-        '<p>If Unbound Archives adds a promo code system in a future patch, announcements will appear on the official Roblox experience page or inside the lobby menu. Pre-Rebalancing lobby footage below shows the sidebar holding <strong>SHOP</strong>, <strong>BACKPACK</strong>, <strong>EMOTES</strong>, and <strong>INVITE</strong>, and the Dec 28 Rebalancing patch notes did not announce any codes feature.</p>'
+        '<p>If Unbound Archives adds a promo code system in a future patch, announcements will appear on the official Roblox experience page or inside the lobby menu. Pre-Rebalancing lobby footage below shows the sidebar holding <strong>SHOP</strong>, <strong>BACKPACK</strong>, <strong>EMOTES</strong>, and <strong>INVITE</strong>, and neither the Dec 28 Rebalancing nor the Jan 2 MECH AND MAP notes announced any codes feature.</p>'
         + render_media_frame(
             "/assets/mecha/frames/lobby-menu-intermission.webp",
             "Pre-Rebalancing MECHA lobby screen during intermission showing SHOP, BACKPACK, EMOTES, and INVITE buttons on the left",
@@ -757,7 +757,7 @@ def render_mechs_maps(data: dict, m: dict) -> tuple:
         f'<p class="guide-lead">Filter all {m["mechs_count"]} rebalanced mechs, {m["maps_count"]} tracked maps ({m["permanent_maps_count"]} rebuilt +40% larger plus seasonal rotation), and {m["modes_count"]} game modes.</p>'
         '</header>'
         '<div class="answer-box">'
-        f'<p>MECHA includes <strong>3 playable mechs</strong> (Annihilator, Riot, Prowler), <strong>4 permanent maps rebuilt 40% larger</strong> (Town, Factory, Forest, Moon Base), {maps_intro_line}, plus Standard 1 vs All, Infection, and Free Sandbox.</p>'
+        f'<p>MECHA\'s core database profiles <strong>3 named mechs</strong> (Annihilator, Riot, Prowler), <strong>4 permanent maps rebuilt 40% larger</strong> (Town, Factory, Forest, Moon Base), {maps_intro_line}, plus Standard 1 vs All, Infection, and Free Sandbox. On January 2, 2027, the <strong>MECH AND MAP</strong> update added a new mech and new map, brought back Imposter and the Armory after fixes, and capped level progression at Lv 50+ (freezing existing higher levels without dropping them until the next mech releases).</p>'
         '<div class="tool-controls">'
         '<div class="filter-field"><label for="mm-search">Search Mech, Map, or Mode</label><input id="mm-search" type="search" placeholder="e.g. Prowler, Moon Base, Infection"></div>'
         '<div class="filter-field"><label for="mm-cat">Filter Category</label>'
@@ -862,7 +862,7 @@ def render_survival_guide(data: dict, m: dict) -> tuple:
         '<li><strong>Start in Free Sandbox for 3 minutes:</strong> test Annihilator, Riot, and Prowler so you recognize their footsteps, attack reach, and turning blind spots.</li>'
         '<li><strong>Never camp inside houses:</strong> mechs smash walls and collapse roofs—rotate across open back-lanes and solid terrain instead.</li>'
         '<li><strong>Spot the Radio Tower immediately:</strong> follow its cables to repair three radios (-20s rescue timer per radio, instant call at 3/3).</li>'
-        '<li><strong>Loot map chests along cable routes:</strong> the old lobby Armory is gone; chests drop Cash and XP, plus tools (Shovels, Electric Pads, and Med Kits) that stay across rounds until used up.</li>'
+        '<li><strong>Loot map chests &amp; check the returning Armory:</strong> chests along cable routes drop Cash, XP, and persistent tools (Shovels, Electric Pads, Med Kits) across rounds; the January 2 MECH AND MAP update also announced the Armory and Imposter returning after fixes.</li>'
         '<li><strong>Toggle your flashlight at night:</strong> darker Rebalancing nights require light to navigate, but mechs see active beams from afar—flash briefly, then cut the light.</li>'
         '<li><strong>Spam Jump if grabbed &amp; board early:</strong> mashing Jump breaks you out of a mech\'s hand, and damaged helicopters can launch early without waiting.</li>'
         '</ol>'
@@ -896,7 +896,7 @@ def render_survival_guide(data: dict, m: dict) -> tuple:
         '</section>'
         '<section id="rebalancing-tools" class="panel">'
         '<h2>Rebalancing Chest Tools &amp; Survival Gear</h2>'
-        '<p>The December 28 update retired the lobby Armory completely. Search buildings and camps for chests to stock persistent gear that survives between rounds until depleted.</p>'
+        '<p>The December 28 Rebalancing update shifted survivor gear into map chests so looted tools stay across rounds until depleted; on January 2, 2027 (MECH AND MAP update), Unbound Archives announced the lobby Armory and Imposter returning after changes and fixes, alongside a Level 50+ progression cap until the next mech drops.</p>'
         '<div class="table-scroll"><table class="mc-table"><thead><tr><th>Tool / Objective</th><th>Where to Get It</th><th>What It Does</th><th>Key Risk / Counterplay</th></tr></thead>'
         f'<tbody>{tools_rows}</tbody></table></div>'
         + render_media_frame(

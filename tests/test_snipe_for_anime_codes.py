@@ -18,12 +18,12 @@ class TestSnipeForAnimeCodes(unittest.TestCase):
         self.codes_data = mod.load_codes()
 
     def test_current_active_and_expired_split(self):
-        active, expired, stale = mod.partition_codes(self.codes_data, dt.date(2027, 1, 1))
+        active, expired, stale = mod.partition_codes(self.codes_data, dt.date(2027, 1, 3))
         self.assertEqual(
             [c["code"] for c in active],
-            ["20KLIKES", "150KMEMBERS", "10KCCU", "PVP", "GOBLINRUSH", "1MILVISITS", "10KLIKES", "100KFAVS", "5KLIKES", "2KCCU"],
+            ["20KLIKES", "150KMEMBERS", "10KCCU", "PVP", "GOBLINRUSH", "1MILVISITS", "10KLIKES", "100KFAVS"],
         )
-        self.assertEqual([c["code"] for c in expired], ["RELEASE"])
+        self.assertEqual([c["code"] for c in expired], ["5KLIKES", "2KCCU", "RELEASE"])
         self.assertFalse(stale)
 
     def test_historical_replay_unmodified_before_launch(self):
@@ -41,11 +41,11 @@ class TestSnipeForAnimeCodes(unittest.TestCase):
         self.assertFalse(stale)
 
     def test_review_by_overdue_triggers_stale_notice_on_codes_and_hub(self):
-        active, _expired, stale = mod.partition_codes(self.codes_data, dt.date(2027, 1, 10))
+        active, _expired, stale = mod.partition_codes(self.codes_data, dt.date(2027, 1, 11))
         self.assertTrue(stale)
-        self.assertEqual(len(active), 10)
-        outputs, _faqs, _m = mod.render_all(self.data, self.codes_data, "contact@megabonk.org", dt.date(2027, 1, 10))
-        self.assertIn("last checked January 1, 2027", outputs["snipe-for-anime/codes/index.html"])
+        self.assertEqual(len(active), 8)
+        outputs, _faqs, _m = mod.render_all(self.data, self.codes_data, "contact@megabonk.org", dt.date(2027, 1, 11))
+        self.assertIn("last checked January 3, 2027", outputs["snipe-for-anime/codes/index.html"])
         self.assertIn("Verification due", outputs["snipe-for-anime/index.html"])
 
     def test_zero_active_codes_state(self):

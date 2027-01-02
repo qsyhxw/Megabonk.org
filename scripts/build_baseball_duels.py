@@ -142,6 +142,8 @@ def compute_metrics(data: dict, codes_data: dict, as_of: dt.date) -> dict:
     total_tickets = sum(int(c.get("amount", 0)) for c in active if c.get("reward_type") == "tickets")
     total_release_cases = sum(int(c.get("amount", 0)) for c in active if c.get("reward_type") == "release_cases")
     total_xmas_cases = sum(int(c.get("amount", 0)) for c in active if c.get("reward_type") == "christmas_cases")
+    total_allstar_cases = sum(int(c.get("amount", 0)) for c in active if c.get("reward_type") == "allstar_cases")
+    total_free_cases = total_release_cases + total_xmas_cases + total_allstar_cases
 
     basic_cost = int(data["spin_rules"]["basic_spin_ticket_cost"])
     lucky_pity = int(data["spin_rules"]["lucky_spin_pity_value"])
@@ -169,6 +171,8 @@ def compute_metrics(data: dict, codes_data: dict, as_of: dt.date) -> dict:
         "total_tickets": total_tickets,
         "total_release_cases": total_release_cases,
         "total_xmas_cases": total_xmas_cases,
+        "total_allstar_cases": total_allstar_cases,
+        "total_free_cases": total_free_cases,
         "tickets_basic_spins": tickets_basic_spins,
         "code_pity_total": code_pity_total,
         "basic_cost": basic_cost,
@@ -321,11 +325,13 @@ def render_hub(data: dict, m: dict) -> tuple:
             f'<td><button type="button" class="copy-btn" data-code="{esc(c["code"])}">Copy</button></td></tr>'
             for c in m["active_codes"][:6]
         )
+        allstar_bit = f', and <strong>{m["total_allstar_cases"]} All-Star Cases</strong>' if m["total_allstar_cases"] > 0 else ""
+        xmas_conj = "" if m["total_allstar_cases"] > 0 else "and "
         codes_preview = (
             f'{stale_note}'
             f'<p><strong>{m["active_codes_count"]} active codes</strong> listed ({esc(m["codes_updated_en"])}) worth '
             f'<strong>{m["total_lucky"]} Lucky Spins</strong>, <strong>{m["total_tickets"]:,} Tickets</strong>, '
-            f'<strong>{m["total_release_cases"]} Release Cases</strong>, and <strong>{m["total_xmas_cases"]} Christmas Cases</strong>.</p>'
+            f'<strong>{m["total_release_cases"]} Release Cases</strong>, {xmas_conj}<strong>{m["total_xmas_cases"]} Christmas Cases</strong>{allstar_bit}.</p>'
             '<div class="table-wrap"><table class="bd-table">'
             '<thead><tr><th>Code</th><th>Reward</th><th>Action</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>'
@@ -350,7 +356,7 @@ def render_hub(data: dict, m: dict) -> tuple:
             f"{BASE}codes/",
             "Active Codes & Free Spins",
             (
-                f"{m['active_codes_count']} active codes giving {m['total_lucky']} Lucky Spins, {m['total_tickets']:,} Tickets, and {m['total_release_cases'] + m['total_xmas_cases']} free cases with Shop -> Offers redeem steps."
+                f"{m['active_codes_count']} active codes giving {m['total_lucky']} Lucky Spins, {m['total_tickets']:,} Tickets, and {m['total_free_cases']} free cases with Shop -> Offers redeem steps."
                 if m["active_codes_count"] > 0
                 else "Code status tracker, expired archive, and the verified Shop -> Offers redeem path."
             ),
@@ -446,7 +452,7 @@ def render_hub(data: dict, m: dict) -> tuple:
                 u_title = f"Codes Re-Check: {m['active_codes_count']} Active Codes ({m['visits'] / 1_000_000:.2f}M Visits)"
                 u_summary = (
                     f"Re-verified {m['active_codes_count']} active codes ({m['total_lucky']} Lucky Spins + "
-                    f"{m['total_tickets']:,} Tickets + {m['total_release_cases'] + m['total_xmas_cases']} free cases) with Pity Calculator presets."
+                    f"{m['total_tickets']:,} Tickets + {m['total_free_cases']} free cases) with Pity Calculator presets."
                 )
             else:
                 u_title = "Codes Re-Check: 0 Active Codes Listed"
@@ -474,7 +480,11 @@ def render_hub(data: dict, m: dict) -> tuple:
         (
             "How many active Baseball Duels codes are available right now?",
             (
-                f"There are {m['active_codes_count']} active codes listed as of {m['codes_updated_en']}, granting {m['total_lucky']} Lucky Spins, {m['total_tickets']:,} Tickets, {m['total_release_cases']} Release Cases, and {m['total_xmas_cases']} Christmas Cases."
+                (
+                    f"There are {m['active_codes_count']} active codes listed as of {m['codes_updated_en']}, granting {m['total_lucky']} Lucky Spins, {m['total_tickets']:,} Tickets, {m['total_release_cases']} Release Cases, {m['total_xmas_cases']} Christmas Cases, and {m['total_allstar_cases']} All-Star Cases."
+                    if m["total_allstar_cases"] > 0
+                    else f"There are {m['active_codes_count']} active codes listed as of {m['codes_updated_en']}, granting {m['total_lucky']} Lucky Spins, {m['total_tickets']:,} Tickets, {m['total_release_cases']} Release Cases, and {m['total_xmas_cases']} Christmas Cases."
+                )
                 if m["active_codes_count"] > 0
                 else f"No active codes are listed as of {m['codes_updated_en']}. Check the Codes page for expired codes and the official Shop -> Offers redeem steps."
             ),
@@ -630,7 +640,9 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         )
         active_table = (
             f'<p class="meta-line"><strong>{m["active_codes_count"]} active codes</strong>{tier_note} · updated {esc(m["codes_updated_en"])} · '
-            f'Total free haul: {m["total_lucky"]} Lucky Spins, {m["total_tickets"]:,} Tickets, {m["total_release_cases"]} Release Cases, {m["total_xmas_cases"]} Christmas Cases.</p>'
+            f'Total free haul: {m["total_lucky"]} Lucky Spins, {m["total_tickets"]:,} Tickets, {m["total_release_cases"]} Release Cases, {m["total_xmas_cases"]} Christmas Cases'
+            + (f', {m["total_allstar_cases"]} All-Star Cases' if m["total_allstar_cases"] > 0 else "")
+            + '.</p>'
             f"{stale_banner}"
             '<div class="table-wrap"><table class="bd-table">'
             '<thead><tr><th>Code</th><th>Reward</th><th>Added</th><th>Verification Tier</th><th>Copy</th></tr></thead>'
@@ -1456,7 +1468,7 @@ def render_beginner(data: dict, m: dict) -> tuple:
     ]
 
     step3_codes = (
-        f'<li>Open <strong>Shop &rarr; Offers</strong> and redeem <a href="{BASE}codes/">all {m["active_codes_count"]} active codes</a> for {m["total_lucky"]} Lucky Spins, {m["total_tickets"]:,} Tickets, and {m["total_release_cases"] + m["total_xmas_cases"]} free cases.</li>'
+        f'<li>Open <strong>Shop &rarr; Offers</strong> and redeem <a href="{BASE}codes/">all {m["active_codes_count"]} active codes</a> for {m["total_lucky"]} Lucky Spins, {m["total_tickets"]:,} Tickets, and {m["total_free_cases"]} free cases.</li>'
         if m["active_codes_count"] > 0
         else f'<li>Open <strong>Shop &rarr; Offers</strong> and check our <a href="{BASE}codes/">Codes page</a> for any newly released spin or Ticket codes.</li>'
     )
@@ -2416,12 +2428,12 @@ def self_test() -> None:
         "reward": "4 Lucky Spins",
         "reward_type": "lucky_spins",
         "amount": 4,
-        "added": "2026-12-30",
+        "added": as_of.isoformat(),
         "status": "active",
         "verification": "cross_checked",
         "notes": "Mutation test",
     })
-    out_m, _f_m, mm = render_all(mut_d, mut_c, email, dt.date(2026, 12, 30))
+    out_m, _f_m, mm = render_all(mut_d, mut_c, email, as_of)
     must(mm["active_codes_count"] == m0["active_codes_count"] + 1, "active_codes_count mutation mismatch")
     must(mm["total_lucky"] == m0["total_lucky"] + 4, "total_lucky mutation mismatch")
     must(mm["code_pity_total"] == m0["code_pity_total"] + 20, "code_pity_total mutation mismatch")
@@ -2431,13 +2443,13 @@ def self_test() -> None:
     mut_zero = copy.deepcopy(codes_data)
     for item in mut_zero["codes"]:
         item["status"] = "expired"
-        item["expired_observed"] = "2026-12-30"
-    out_z, _f_z, mz = render_all(mut_d, mut_zero, email, dt.date(2026, 12, 30))
+        item["expired_observed"] = as_of.isoformat()
+    out_z, _f_z, mz = render_all(mut_d, mut_zero, email, as_of)
     must(mz["active_codes_count"] == 0, "zero-code count mismatch")
     for rel, html_s in out_z.items():
         must("Get 0 Active Codes" not in html_s, f"zero-code CTA leak in {rel}")
         must("Claim 0 Active Codes" not in html_s, f"zero-code action leak in {rel}")
-        must("72 Pity" not in html_s, f"stale 72 Pity leak in {rel}")
+        must(f"{m0['code_pity_total']} Pity" not in html_s, f"stale {m0['code_pity_total']} Pity leak in {rel}")
 
     print(f"SELF-TEST PASS ({GAME}): {len(outputs)} pages + FAQ/anchor + preset/share + dynamic mutation assertions OK.")
 

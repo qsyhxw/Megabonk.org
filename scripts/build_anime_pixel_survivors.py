@@ -21,7 +21,7 @@ from site_analytics import write_html
 GAME = "anime-pixel-survivors"
 BASE = "/anime-pixel-survivors/"
 SITE = "https://megabonk.org"
-BUILD_DATE = "2027-01-02"
+BUILD_DATE = "2027-01-03"
 
 NITRO_ADS = (
     '<script data-cfasync="false">window.nitroAds=window.nitroAds||'
@@ -169,6 +169,7 @@ def build_metrics(data: dict, codes_data: dict, as_of: dt.date) -> dict:
     off_sale = [p for p in passes if not p.get("is_for_sale")]
     vip = next(p for p in passes if p["slug"] == "vip")
     extra_life = next(p for p in passes if p["slug"] == "extra-life")
+    gear_pass = next(p for p in passes if p["slug"] == "2x-gear")
     nuke = next(b for b in data["in_run_boosts"] if b["slug"] == "nuke")
     magnet = next(b for b in data["in_run_boosts"] if b["slug"] == "magnet")
     on_sale_total_robux = sum(int(p["price_robux"] or 0) for p in on_sale)
@@ -211,6 +212,7 @@ def build_metrics(data: dict, codes_data: dict, as_of: dt.date) -> dict:
         "vip_daily_gems": int(vip["daily_gems"]),
         "vip_silver_pct": int(vip["silver_bonus_pct"]),
         "extra_life_price": int(extra_life["price_robux"]),
+        "gear_price": int(gear_pass["price_robux"]),
         "nuke_price": int(nuke["price_robux"]),
         "magnet_price": int(magnet["price_robux"]),
     }
@@ -377,7 +379,7 @@ def render_hub(data: dict, codes_data: dict, m: dict) -> tuple:
         ),
         (
             "Which GamePasses are currently on sale in Anime Pixel Survivors?",
-            f"Only {m['on_sale_count']} of the {m['passes_total']} official GamePasses are currently On Sale: VIP ({m['vip_price']} Robux) and Extra Life ({m['extra_life_price']} Robux). Auto Summon, 2x Silver, Lucky, and Hero Power are currently listed as Off-Sale in the Roblox API.",
+            f"Only {m['on_sale_count']} of the {m['passes_total']} official GamePasses are currently On Sale: VIP ({m['vip_price']} Robux), 2x Gear ({m['gear_price']} Robux, added in Update 5), and Extra Life ({m['extra_life_price']} Robux). Auto Summon, 2x Silver, Lucky, and Hero Power are currently listed as Off-Sale in the Roblox API.",
         ),
     ]
 
@@ -401,7 +403,7 @@ def render_hub(data: dict, codes_data: dict, m: dict) -> tuple:
     for g in data["lookalike_games"]:
         lookalike_rows.append(
             "        <tr>\n"
-            f'          <td><strong>{esc(g["name"].replace("[🔥UPD] ", "[UPD] ").replace("🌸 ", ""))}</strong></td>\n'
+            f'          <td><strong>{esc(g["name"].replace("[🌀DARK] ", "[DARK] ").replace("[🔥UPD] ", "[UPD] ").replace("🌸 ", ""))}</strong></td>\n'
             f'          <td class="col-nowrap">{esc(g["place_id"])}</td>\n'
             f'          <td>{esc(g["codes_status"])}</td>\n'
             f'          <td>{esc(g["key_difference"])}</td>\n'
@@ -469,7 +471,7 @@ def render_hub(data: dict, codes_data: dict, m: dict) -> tuple:
         <a class="aps-entry-card" href="{BASE}worlds-and-gamepasses/">
           {img_tag(f"/assets/{GAME}/icons/minimap-boss.webp", "", eager=False)}
           <div class="aps-entry-body">
-            <h3>All 5 Worlds, Modes &amp; 6 Official GamePasses</h3>
+            <h3>All {m["worlds_count"]} Worlds, Modes &amp; {m["passes_total"]} Official GamePasses</h3>
             <p>Full stage progression from Orc Plains to Hell, Normal/Hard/Nightmare rules, and exact On-Sale vs. Off-Sale Roblox pass status.</p>
           </div>
         </a>
@@ -477,7 +479,7 @@ def render_hub(data: dict, codes_data: dict, m: dict) -> tuple:
           {img_tag(f"/assets/{GAME}/icons/nuke-orb.webp", "", eager=False)}
           <div class="aps-entry-body">
             <h3>Run &amp; Robux Value Planner</h3>
-            <p>Interactive calculator comparing VIP ({m["vip_price"]} R$), Extra Life ({m["extra_life_price"]} R$), daily Gems, and single-use Nuke/Magnet costs with shareable URLs.</p>
+            <p>Interactive calculator comparing VIP ({m["vip_price"]} R$), 2x Gear ({m["gear_price"]} R$), Extra Life ({m["extra_life_price"]} R$), daily Gems, and single-use Nuke/Magnet costs with shareable URLs.</p>
           </div>
         </a>
         <a class="aps-entry-card" href="{BASE}codes/#code-checker">
@@ -827,7 +829,7 @@ def render_codes(data: dict, codes_data: dict, m: dict) -> tuple:
         <li>Launch <a href="{esc(m["official_url"])}" target="_blank" rel="noopener noreferrer">Anime Pixel Survivors (Place {m["place_id"]})</a> and collect the group bonus in-game.</li>
         <li>In your first Stage 1 run on Orc Plains, sweep the gold bags and treasure chests marked on the top-right minimap to bank starter Silver (a single early chest dropped +153 Silver in Stefan's recorded Stage 1 run, though individual drops vary).</li>
       </ol>
-      <p>If you plan to spend Robux for steady summon Gems instead of waiting for codes, compare VIP ({m["vip_price"]} Robux, {m["vip_daily_gems"]} Gems daily) against Extra Life ({m["extra_life_price"]} Robux) in our <a href="{BASE}worlds-and-gamepasses/#robux-planner">Run &amp; Robux Value Planner</a>.</p>
+      <p>If you plan to spend Robux for steady summon Gems instead of waiting for codes, compare VIP ({m["vip_price"]} Robux, {m["vip_daily_gems"]} Gems daily), 2x Gear ({m["gear_price"]} Robux), and Extra Life ({m["extra_life_price"]} Robux) in our <a href="{BASE}worlds-and-gamepasses/#robux-planner">Run &amp; Robux Value Planner</a>.</p>
     </div>
   </section>
 
@@ -1043,7 +1045,7 @@ def render_worlds_and_passes(data: dict, m: dict) -> tuple:
         ),
         (
             "Why can't I buy 2x Silver, Lucky, Hero Power, or Auto Summon right now?",
-            f"As of {m['updated_en']}, the official Roblox GamePasses API lists Auto Summon, 2x Silver, Lucky, and Hero Power as Off-Sale (isForSale: false). Only VIP ({m['vip_price']} Robux) and Extra Life ({m['extra_life_price']} Robux) are currently available to purchase.",
+            f"As of {m['updated_en']}, the official Roblox GamePasses API lists Auto Summon, 2x Silver, Lucky, and Hero Power as Off-Sale (isForSale: false). Only VIP ({m['vip_price']} Robux), 2x Gear ({m['gear_price']} Robux), and Extra Life ({m['extra_life_price']} Robux) are currently available to purchase.",
         ),
         (
             "Should I buy VIP (499 Robux) or Extra Life (249 Robux) first?",
@@ -1092,6 +1094,7 @@ def render_worlds_and_passes(data: dict, m: dict) -> tuple:
     pass_icons = {
         "vip": f"/assets/{GAME}/icons/chest.webp",
         "extra-life": f"/assets/{GAME}/icons/swiftness-tome.webp",
+        "2x-gear": f"/assets/{GAME}/icons/power-tome.webp",
         "auto-summon": f"/assets/{GAME}/icons/loadout-grid.webp",
         "2x-silver": f"/assets/{GAME}/icons/magnet-orb.webp",
         "lucky": f"/assets/{GAME}/icons/minimap-boss.webp",
@@ -1133,8 +1136,8 @@ def render_worlds_and_passes(data: dict, m: dict) -> tuple:
     )
 
     action_strip = render_action_strip([
-        ("#robux-planner", f"/assets/{GAME}/icons/nuke-orb.webp", "Robux Planner", "VIP & Extra Life math"),
-        ("#gamepasses-db", f"/assets/{GAME}/icons/chest.webp", "6 Official Passes", f"{m['on_sale_count']} On Sale · {m['off_sale_count']} Off-Sale"),
+        ("#robux-planner", f"/assets/{GAME}/icons/nuke-orb.webp", "Robux Planner", "VIP, 2x Gear & Extra Life"),
+        ("#gamepasses-db", f"/assets/{GAME}/icons/chest.webp", f"{m['passes_total']} Official Passes", f"{m['on_sale_count']} On Sale · {m['off_sale_count']} Off-Sale"),
         (f"{BASE}codes/", f"/assets/{GAME}/icons/power-tome.webp", "Codes & Freebies", "Group reward & fake-code check"),
         (f"{BASE}beginner-guide/", f"/assets/{GAME}/icons/minimap-boss.webp", "Boss Gate Guide", "Orc Warchief & 2x2 loadouts"),
     ])
@@ -1152,7 +1155,7 @@ def render_worlds_and_passes(data: dict, m: dict) -> tuple:
     <h2>Quick Verdict: Progression &amp; Pass Availability</h2>
     <div class="answer-box">
       <p class="answer-kicker">Roblox API Snapshot · {esc(data["snapshot_utc"])}</p>
-      <p>Clear <strong>Orc Plains → Haunted Crypt → Dark Keep → Demon Realm → Hell</strong> (3 stages each) on Normal, then push Hard and endless <strong>Nightmare</strong> leaderboards. Only <strong>2 GamePasses are On Sale</strong> in our API snapshot: <strong>VIP ({m["vip_price"]} Robux)</strong> and <strong>Extra Life ({m["extra_life_price"]} Robux)</strong> ({m["on_sale_total_robux"]} Robux combined). Auto Summon, 2x Silver, Lucky, and Hero Power are listed as <strong>Off-Sale</strong>.</p>
+      <p>Clear <strong>Orc Plains → Haunted Crypt → Dark Keep → Demon Realm → Hell</strong> (3 stages each) on Normal, then push Hard and endless <strong>Nightmare</strong> leaderboards. Only <strong>{m["on_sale_count"]} GamePasses are On Sale</strong> in our API snapshot: <strong>VIP ({m["vip_price"]} Robux)</strong>, <strong>2x Gear ({m["gear_price"]} Robux)</strong>, and <strong>Extra Life ({m["extra_life_price"]} Robux)</strong> ({m["on_sale_total_robux"]} Robux combined). Auto Summon, 2x Silver, Lucky, and Hero Power are listed as <strong>Off-Sale</strong>.</p>
     </div>
 {action_strip}
   </section>
@@ -1161,7 +1164,7 @@ def render_worlds_and_passes(data: dict, m: dict) -> tuple:
     <a href="#robux-planner">Run &amp; Robux Planner</a>
     <a href="#worlds-table">All 5 Worlds</a>
     <a href="#difficulties">Difficulty Modes</a>
-    <a href="#gamepasses-db">6 Official GamePasses</a>
+    <a href="#gamepasses-db">{m["passes_total"]} Official GamePasses</a>
     <a href="#in-run-boosts">Nuke &amp; Magnet Costs</a>
     <a href="#faq">FAQ</a>
   </nav>
@@ -1169,7 +1172,7 @@ def render_worlds_and_passes(data: dict, m: dict) -> tuple:
   <section id="robux-planner">
     <h2>Interactive Run &amp; Robux Value Planner</h2>
     <p>Pick your current world, difficulty, Co-Op party size, login horizon, and currently On-Sale GamePasses to calculate exact Robux cost, VIP daily Gem output, and single-use Nuke/Magnet equivalents. Click <strong>Copy Share Link</strong> to share your exact configuration via URL parameters (zero browser storage).</p>
-    <div class="tool-panel" id="aps-worlds-planner" data-vip-price="{m["vip_price"]}" data-vip-gems="{m["vip_daily_gems"]}" data-vip-silver="{m["vip_silver_pct"]}" data-life-price="{m["extra_life_price"]}" data-nuke-price="{m["nuke_price"]}" data-magnet-price="{m["magnet_price"]}">
+    <div class="tool-panel" id="aps-worlds-planner" data-vip-price="{m["vip_price"]}" data-vip-gems="{m["vip_daily_gems"]}" data-vip-silver="{m["vip_silver_pct"]}" data-life-price="{m["extra_life_price"]}" data-gear-price="{m["gear_price"]}" data-nuke-price="{m["nuke_price"]}" data-magnet-price="{m["magnet_price"]}">
       <div class="preset-row" aria-label="Planner presets">
         <button type="button" class="preset-btn" data-preset="f2p" aria-pressed="false">F2P Starter (0 R$)</button>
         <button type="button" class="preset-btn" data-preset="solo-push" aria-pressed="false">Solo Boss Push ({m["extra_life_price"]} R$)</button>
@@ -1214,6 +1217,10 @@ def render_worlds_and_passes(data: dict, m: dict) -> tuple:
         <label class="check-card" for="aps-pass-extra-life">
           <input type="checkbox" id="aps-pass-extra-life">
           <span><strong>Extra Life ({m["extra_life_price"]} Robux · On Sale)</strong><br>1 half-HP revive every run</span>
+        </label>
+        <label class="check-card" for="aps-pass-2x-gear">
+          <input type="checkbox" id="aps-pass-2x-gear">
+          <span><strong>2x Gear ({m["gear_price"]} Robux · On Sale)</strong><br>2x run gear &amp; chest payouts</span>
         </label>
       </div>
       <div class="tool-output" aria-live="polite">
@@ -1275,7 +1282,7 @@ def render_worlds_and_passes(data: dict, m: dict) -> tuple:
 
   <section id="gamepasses-db">
     <h2>All {m["passes_total"]} Official Roblox GamePasses (On-Sale vs. Off-Sale)</h2>
-    <p>Filter the complete official Roblox GamePass catalog for Universe <strong>{m["universe_id"]}</strong>. Four legacy passes remain registered in the API with <code>isForSale: false</code>, so only VIP and Extra Life can currently be purchased on the <a href="{esc(m["official_url"])}" target="_blank" rel="noopener noreferrer">official Roblox experience page</a>.</p>
+    <p>Filter the complete official Roblox GamePass catalog for Universe <strong>{m["universe_id"]}</strong>. Four legacy passes remain registered in the API with <code>isForSale: false</code>, so only VIP, 2x Gear (added in Update 5), and Extra Life can currently be purchased on the <a href="{esc(m["official_url"])}" target="_blank" rel="noopener noreferrer">official Roblox experience page</a>.</p>
     <div class="tool-panel">
       <div class="tool-controls">
         <div class="field-group">
@@ -1558,7 +1565,7 @@ def build_manifest_dict(data: dict, m: dict) -> dict:
                     "links": [
                         {"label": "All 5 Worlds & 15 Stages", "href": f"{BASE}worlds-and-gamepasses/"},
                         {"label": "Run & Robux Value Planner", "href": f"{BASE}worlds-and-gamepasses/#robux-planner"},
-                        {"label": "6 Official GamePasses Status", "href": f"{BASE}worlds-and-gamepasses/#gamepasses-db"},
+                        {"label": f'{m["passes_total"]} Official GamePasses Status', "href": f"{BASE}worlds-and-gamepasses/#gamepasses-db"},
                         {"label": "Normal, Hard & Nightmare", "href": f"{BASE}worlds-and-gamepasses/#difficulties"},
                     ],
                 },
@@ -1939,7 +1946,7 @@ def self_test() -> None:
     must("549 Robux" in out_m[f"{GAME}/codes/index.html"], "mutated VIP price missing on codes page")
     must("549 Robux" in out_m[f"{GAME}/worlds-and-gamepasses/index.html"], "mutated VIP price missing on worlds page")
     must('data-vip-price="549"' in out_m[f"{GAME}/worlds-and-gamepasses/index.html"], "planner data-vip-price attr did not mutate")
-    must("798 Robux combined" in out_m[f"{GAME}/worlds-and-gamepasses/index.html"], "mutated combined Robux total missing")
+    must("1197 Robux combined" in out_m[f"{GAME}/worlds-and-gamepasses/index.html"], "mutated combined Robux total missing")
 
     print(f"SELF-TEST PASS ({GAME}): {len(outputs)} pages + FAQ/anchor + dynamic mutation assertions OK.")
 

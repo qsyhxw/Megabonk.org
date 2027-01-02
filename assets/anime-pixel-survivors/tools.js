@@ -285,6 +285,7 @@
     var VIP_GEMS = readStrictIntAttr(root, "data-vip-gems");
     var VIP_SILVER_PCT = readStrictIntAttr(root, "data-vip-silver");
     var LIFE_PRICE = readStrictIntAttr(root, "data-life-price");
+    var GEAR_PRICE = readStrictIntAttr(root, "data-gear-price");
     var NUKE_PRICE = readStrictIntAttr(root, "data-nuke-price");
     var MAGNET_PRICE = readStrictIntAttr(root, "data-magnet-price");
     var PRICING_VALID =
@@ -292,6 +293,7 @@
       VIP_GEMS !== null &&
       VIP_SILVER_PCT !== null &&
       LIFE_PRICE !== null &&
+      GEAR_PRICE !== null &&
       NUKE_PRICE !== null &&
       MAGNET_PRICE !== null;
 
@@ -301,6 +303,7 @@
     var daysEl = document.getElementById("aps-plan-days");
     var vipBox = document.getElementById("aps-pass-vip");
     var lifeBox = document.getElementById("aps-pass-extra-life");
+    var gearBox = document.getElementById("aps-pass-2x-gear");
     var shareBtn = document.getElementById("aps-plan-share-btn");
     var shareStatus = document.getElementById("aps-plan-share-status");
     var resetBtn = document.getElementById("aps-plan-reset-btn");
@@ -327,16 +330,17 @@
     };
 
     var PRESETS = {
-      "f2p": { world: "orc-plains", diff: "normal", coop: "1", days: 30, vip: false, life: false },
-      "solo-push": { world: "dark-keep", diff: "hard", coop: "1", days: 30, vip: false, life: true },
-      "daily-farm": { world: "demon-realm", diff: "hard", coop: "2", days: 30, vip: true, life: false },
-      "full-onsale": { world: "hell", diff: "nightmare", coop: "4", days: 30, vip: true, life: true }
+      "f2p": { world: "orc-plains", diff: "normal", coop: "1", days: 30, vip: false, life: false, gear: false },
+      "solo-push": { world: "dark-keep", diff: "hard", coop: "1", days: 30, vip: false, life: true, gear: false },
+      "daily-farm": { world: "demon-realm", diff: "hard", coop: "2", days: 30, vip: true, life: false, gear: false },
+      "full-onsale": { world: "hell", diff: "nightmare", coop: "4", days: 30, vip: true, life: true, gear: true }
     };
 
     function selectedPassesToken() {
       var arr = [];
       if (vipBox && vipBox.checked) arr.push("vip");
       if (lifeBox && lifeBox.checked) arr.push("extra-life");
+      if (gearBox && gearBox.checked) arr.push("2x-gear");
       return arr.length ? arr.join(",") : "none";
     }
 
@@ -387,6 +391,7 @@
       var days = clampDays();
       var hasVip = !!(vipBox && vipBox.checked);
       var hasLife = !!(lifeBox && lifeBox.checked);
+      var hasGear = !!(gearBox && gearBox.checked);
 
       if (!PRICING_VALID) {
         outRobux.textContent = "—";
@@ -399,7 +404,7 @@
         return;
       }
 
-      var robux = (hasVip ? VIP_PRICE : 0) + (hasLife ? LIFE_PRICE : 0);
+      var robux = (hasVip ? VIP_PRICE : 0) + (hasLife ? LIFE_PRICE : 0) + (hasGear ? GEAR_PRICE : 0);
       var gems = hasVip ? VIP_GEMS * days : 0;
       var silverBonus = hasVip ? "+" + VIP_SILVER_PCT + "% / run" : "Base 100%";
       var nukesEq = robux > 0 && NUKE_PRICE > 0 ? Math.floor(robux / NUKE_PRICE) : 0;
@@ -415,15 +420,16 @@
         : coop + "-player Co-Op: split enemy pull angles around the Boss Gate and revive windows stay far more forgiving.";
 
       var passAdvice = "";
-      if (!hasVip && !hasLife) {
+      if (!hasVip && !hasLife && !hasGear) {
         passAdvice = "Zero-Robux setup: claim the free Survive and Level! Roblox group reward, open minimap chests every stage, and skip single-use " + NUKE_PRICE + " R$ Nukes / " + MAGNET_PRICE + " R$ Magnets.";
-      } else if (hasVip && hasLife) {
-        passAdvice = "Both On-Sale GamePasses selected (" + (VIP_PRICE + LIFE_PRICE) + " R$ total): VIP yields " + gems.toLocaleString("en-US") + " Gems across " + days + " login days plus +" + VIP_SILVER_PCT + "% Silver forever, while Extra Life grants one half-HP revive every run. Note: Auto Summon, 2x Silver, Lucky, and Hero Power are Off-Sale in the API snapshot.";
-      } else if (hasVip) {
-        passAdvice = "VIP only (" + VIP_PRICE + " R$): yields " + gems.toLocaleString("en-US") + " Gems over " + days + " daily logins plus +" + VIP_SILVER_PCT + "% run Silver — much stronger long-term value than spending " + nukesEq + " single-use Nukes.";
+      } else if (hasVip && hasLife && hasGear) {
+        passAdvice = "All 3 On-Sale GamePasses selected (" + (VIP_PRICE + LIFE_PRICE + GEAR_PRICE) + " R$ total): VIP yields " + gems.toLocaleString("en-US") + " Gems across " + days + " login days plus +" + VIP_SILVER_PCT + "% Silver, Extra Life grants one half-HP revive every run, and 2x Gear doubles every run gear and chest drop. Note: Auto Summon, 2x Silver, Lucky, and Hero Power remain Off-Sale.";
       } else {
-        var lifeNukes = NUKE_PRICE > 0 ? Math.floor(LIFE_PRICE / NUKE_PRICE) : 0;
-        passAdvice = "Extra Life only (" + LIFE_PRICE + " R$): costs roughly the same as " + lifeNukes + " single-use Nukes (" + (lifeNukes * NUKE_PRICE) + " R$), but triggers one half-HP revive in every run forever.";
+        var pickedParts = [];
+        if (hasVip) pickedParts.push("VIP (" + VIP_PRICE + " R$: " + gems.toLocaleString("en-US") + " Gems over " + days + " days + " + VIP_SILVER_PCT + "% Silver)");
+        if (hasLife) pickedParts.push("Extra Life (" + LIFE_PRICE + " R$: 1 half-HP revive every run)");
+        if (hasGear) pickedParts.push("2x Gear (" + GEAR_PRICE + " R$: doubles every gear and chest reward from runs)");
+        passAdvice = "Selected On-Sale bundle (" + robux + " R$ total): " + pickedParts.join(" + ") + " — stronger permanent value than spending " + nukesEq + " single-use Nukes.";
       }
 
       outPlan.textContent = (WORLD_NOTES[w] || "") + " " + (DIFF_NOTES[d] || "") + " " + coopText + " " + passAdvice;
@@ -440,6 +446,7 @@
       if (daysEl) daysEl.value = String(p.days);
       if (vipBox) vipBox.checked = p.vip;
       if (lifeBox) lifeBox.checked = p.life;
+      if (gearBox) gearBox.checked = !!p.gear;
       if (shareStatus) shareStatus.textContent = "";
       compute(key, shouldSyncUrl);
       return true;
@@ -453,7 +460,7 @@
       })(presetBtns[i]);
     }
 
-    [worldEl, diffEl, coopEl, daysEl, vipBox, lifeBox].forEach(function (el) {
+    [worldEl, diffEl, coopEl, daysEl, vipBox, lifeBox, gearBox].forEach(function (el) {
       if (!el) return;
       el.addEventListener("change", function () {
         if (shareStatus) shareStatus.textContent = "";
@@ -487,6 +494,7 @@
         var tokens = passParam.split(",").map(function (x) { return x.trim().toLowerCase(); });
         if (vipBox) vipBox.checked = tokens.indexOf("vip") !== -1;
         if (lifeBox) lifeBox.checked = tokens.indexOf("extra-life") !== -1;
+        if (gearBox) gearBox.checked = tokens.indexOf("2x-gear") !== -1;
       }
       compute("", false);
     }
