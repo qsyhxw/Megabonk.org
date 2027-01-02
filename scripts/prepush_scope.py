@@ -137,6 +137,13 @@ WORKFLOW_ALLOWED_HELPER_SCRIPTS = frozenset({
     'check_azeroth_editorial.py', 'check_pokebonk_editorial.py', 'check_remaining_editorial.py',
 })
 _UNSAFE_HTML_RE = re.compile(r'(?i)<\s*(?:script|iframe|style|link|object|embed)\b|javascript\s*:|\bon[a-z]+\s*=')
+_HREFLANG_HEAD_SPLIT_RE = re.compile(r'(?i)</head>')
+_HREFLANG_LINK_RE = re.compile(
+    r'^<link\s+rel=(?P<q1>["\'])alternate(?P=q1)\s+hreflang=(?P<q2>["\'])(?P<lang>[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})?|x-default)(?P=q2)'
+    r'\s+href=(?P<q3>["\'])https://megabonk\.org(?P<route>/[^\s"\'<>]*)(?P=q3)\s*/?>$',
+    re.IGNORECASE,
+)
+_HREFLANG_UNSAFE_ATTR_RE = re.compile(r'(?i)<\s*(?:script|iframe|style|object|embed)\b|javascript\s*:|\bon[a-z]+\s*=')
 _UNSAFE_WORKFLOW_CMD_RE = re.compile(
     r'(?i)(?:ci_summary\.py|\bgit\s+(?:push|reset|checkout|commit)\b|--no-verify|\b(?:curl|wget)\b)'
 )
@@ -1203,6 +1210,77 @@ def registry_entries(path, old, new, games=None):
     return None
 
 
+def _clean_route_for_html_path(path):
+    """将仓库 HTML 相对路径转为规范 clean route（与 test_url_suffix_policy 一致）。"""
+    p = path.strip('/')
+    if p == 'index.html':
+        return '/'
+    if p.endswith('/index.html'):
+        return '/' + p[:-len('index.html')]
+    if p.endswith('.html'):
+        return '/' + p[:-len('.html')]
+    if p.endswith('.htm'):
+        return '/' + p[:-len('.htm')]
+    return None
+
+
+def _hreflang_only_entries(path, old, new, gmap):
+    """校验主站静态 HTML 是否仅在 </head> 前增删/修改纯 hreflang 互链行。
+
+    仅当：
+    1) old 与 new 均为非空已有 HTML，且 </head> 之后全部字节 100% 未变；
+    2) </head> 之前所有变动行均严格匹配纯 <link rel="alternate" hreflang="..." href="https://megabonk.org/..." />；
+    3) 允许包含指向本页自身的 en / x-default 自链（须精确匹配本页 clean route）；
+    4) 其余全部非自链 URL 均无路径穿越且严格归属已登记的 GAMES 专区，且至少有 1 条非自链归属条目；
+    返回归属条目路径集合；任何不合规之处一律返回 None 强制回退全量。
+    """
+    if old is None or new is None or '..' in path:
+        return None
+    self_route = _clean_route_for_html_path(path)
+    if not self_route:
+        return None
+    o_norm = old.replace('\r\n', '\n')
+    n_norm = new.replace('\r\n', '\n')
+    o_parts = _HREFLANG_HEAD_SPLIT_RE.split(o_norm)
+    n_parts = _HREFLANG_HEAD_SPLIT_RE.split(n_norm)
+    if len(o_parts) != 2 or len(n_parts) != 2:
+        return None
+    if o_parts[1] != n_parts[1]:
+        return None
+
+    ol = o_parts[0].splitlines()
+    nl = n_parts[0].splitlines()
+    sm = difflib.SequenceMatcher(None, ol, nl)
+    entries = set()
+    saw_diff = False
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == 'equal':
+            continue
+        saw_diff = True
+        for raw_line in ol[i1:i2] + nl[j1:j2]:
+            stripped = raw_line.strip()
+            if not stripped:
+                continue
+            if _HREFLANG_UNSAFE_ATTR_RE.search(stripped):
+                return None
+            m = _HREFLANG_LINK_RE.match(stripped)
+            if not m:
+                return None
+            lang = m.group('lang').lower()
+            route = m.group('route')
+            if '..' in route or '?' in route or '#' in route or route.lower().endswith(('.html', '.htm')):
+                return None
+            if lang in ('en', 'x-default') and route == self_route:
+                continue
+            rel_target = route.lstrip('/')
+            if not rel_target or owner_of(rel_target, games=gmap) is None:
+                return None
+            entries.add(rel_target)
+    if not saw_diff or not entries:
+        return None
+    return entries
+
+
 def expand_registry(changed, read_old, read_new, games=None):
     """把改动列表里的登记文件换成其变化条目；read_old/read_new(path) 返回文本，不存在返回 None。"""
     if not changed or '*' in changed:
@@ -1212,6 +1290,11 @@ def expand_registry(changed, read_old, read_new, games=None):
     for path in changed:
         if path in REGISTRY_FILES:
             entries = registry_entries(path, read_old(path), read_new(path), games=gmap)
+            if entries is not None:
+                out.extend(sorted(entries))
+                continue
+        elif path.lower().endswith(('.html', '.htm')) and owner_of(path, games=gmap) is None:
+            entries = _hreflang_only_entries(path, read_old(path), read_new(path), gmap)
             if entries is not None:
                 out.extend(sorted(entries))
                 continue

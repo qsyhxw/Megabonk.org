@@ -1614,5 +1614,75 @@ class RootHomeFooterScopeTests(unittest.TestCase):
         self.assertEqual(S.expand_registry(['index.html'], lambda p: cur_html, lambda p: body_changed), ['index.html'])
 
 
+class HreflangFastPathTests(unittest.TestCase):
+    def test_reciprocal_hreflang_only_on_english_guide_routes_to_tr_scope(self):
+        import prepush_ci
+
+        rel = 'guides/builds/fox-best-build.html'
+        old_html = (
+            '<!DOCTYPE html><html lang="en"><head>\n'
+            '  <title>Best Fox Build</title>\n'
+            '  <link rel="canonical" href="https://megabonk.org/guides/builds/fox-best-build"/>\n'
+            '</head><body><h1>Fox</h1></body></html>\n'
+        )
+        new_html = old_html.replace(
+            '<link rel="canonical" href="https://megabonk.org/guides/builds/fox-best-build"/>',
+            '<link rel="canonical" href="https://megabonk.org/guides/builds/fox-best-build"/>\n'
+            '  <link rel="alternate" hreflang="en" href="https://megabonk.org/guides/builds/fox-best-build" />\n'
+            '  <link rel="alternate" hreflang="tr" href="https://megabonk.org/tr/guides/builds/fox-best-build/" />\n'
+            '  <link rel="alternate" hreflang="x-default" href="https://megabonk.org/guides/builds/fox-best-build" />',
+            1,
+        )
+        scoped = S.expand_registry(
+            [rel, 'tr/guides/builds/fox-best-build/index.html'],
+            lambda p: old_html if p == rel else '',
+            lambda p: new_html if p == rel else '',
+        )
+        self.assertEqual(scoped, ['tr/guides/builds/fox-best-build/', 'tr/guides/builds/fox-best-build/index.html'])
+        self.assertEqual(S.touched_games(scoped), {'tr'})
+
+        wf_text = (ROOT / '.github/workflows/validate-integrations.yml').read_text(encoding='utf-8')
+        _, real_steps = prepush_ci.parse_workflow_yaml_stdlib(wf_text)
+        kept, note = S.select_steps(scoped, real_steps)
+        self.assertIn('改动仅属于专区 tr', note)
+        kept_names = names(kept)
+        self.assertIn('Rebuild Turkish (/tr/) guides', kept_names)
+        self.assertIn('Verify clean URLs and matching sitemap and page inventories', kept_names)
+        self.assertIn('Compare integration expectations with previous Git revision', kept_names)
+        self.assertNotIn('Rebuild PokeBonk from versioned source', kept_names)
+
+    def test_non_hreflang_or_unsafe_edits_on_english_guide_force_full(self):
+        rel = 'guides/builds/fox-best-build.html'
+        old_html = (
+            '<!DOCTYPE html><html lang="en"><head>\n'
+            '  <title>Best Fox Build</title>\n'
+            '  <link rel="canonical" href="https://megabonk.org/guides/builds/fox-best-build"/>\n'
+            '</head><body><h1>Fox</h1></body></html>\n'
+        )
+        valid_tr = '  <link rel="alternate" hreflang="tr" href="https://megabonk.org/tr/guides/builds/fox-best-build/" />\n'
+        bad_variants = [
+            # 顺手修改 title（TDK 保护）
+            old_html.replace('<title>Best Fox Build</title>', '<title>Best Fox Build 2027</title>\n' + valid_tr),
+            # 顺手修改正文 body
+            old_html.replace('</head>', valid_tr + '</head>').replace('<h1>Fox</h1>', '<h1>Fox!</h1>'),
+            # 注入 script
+            old_html.replace('</head>', valid_tr + '<script>alert(1)</script>\n</head>'),
+            # 指向站外域名
+            old_html.replace('</head>', '  <link rel="alternate" hreflang="tr" href="https://evil.example/tr/x/" />\n</head>'),
+            # 指向未登记目录
+            old_html.replace('</head>', '  <link rel="alternate" hreflang="fr" href="https://megabonk.org/fr/guides/fox/" />\n</head>'),
+            # 带 .html 后缀
+            old_html.replace('</head>', '  <link rel="alternate" hreflang="tr" href="https://megabonk.org/tr/guides/builds/fox.html" />\n</head>'),
+            # 仅加本页自链不含任何已登记目标专区
+            old_html.replace('</head>', '  <link rel="alternate" hreflang="en" href="https://megabonk.org/guides/builds/fox-best-build" />\n</head>'),
+            # 路径穿越
+            old_html.replace('</head>', '  <link rel="alternate" hreflang="tr" href="https://megabonk.org/tr/../guides/x/" />\n</head>'),
+        ]
+        for idx, bad_html in enumerate(bad_variants):
+            with self.subTest(case=idx):
+                scoped = S.expand_registry([rel], lambda p: old_html, lambda p: bad_html)
+                self.assertEqual(scoped, [rel])
+
+
 if __name__ == '__main__':
     unittest.main()
