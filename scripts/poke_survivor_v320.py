@@ -282,7 +282,7 @@ PAGES['gacha/'] = dict(
 _LEG_COUNT, _LEG_ARENA_TBL = legendaries_by_arena_table()
 PAGES['rifts/'] = dict(
     format='other', h1='PokéSurvivor rifts: times, arenas and bonds',
-    updated_iso='2027-01-01',
+    updated_iso='2027-01-02',
     desc='When PokéSurvivor rifts open ([[rift_all]] minutes), the 18 legendary arenas, and what a win gives: a ×10 ticket, a bond and a held item.',
     answer=('Rifts open at [[rift_all]] minutes of a run. Step in to fight a legendary in an arena of its type: a win gives a ×10 ticket, a bond that links two moves into one slot, and a held item; '
             'a loss sends you back to the map with nothing. The minute-[[rift_last]] rift only gives a bond if you missed an earlier one.'),
@@ -295,6 +295,7 @@ PAGES['rifts/'] = dict(
              '<strong>Awakening &amp; stone colosseum:</strong> awakening a statue sends out a shockwave that knocks out nearby enemies and raises a type-themed stone ruin colosseum (gate, arches, two legendary statues and unbreakable blocks) right on the map without warping away. In co-op, teammates far away are pulled right next to whoever awakens the statue.',
              '<strong>Scaled legendary fight:</strong> the awakened legendary scales stronger the higher your level is when you trigger it.',
              '<strong>Choosing a Plate for Arceus:</strong> after beating the legendary, choose whether to keep its <strong>Plate</strong>. If you keep it, ' + a('arceus-judgment/', 'Arceus') + ' absorbs that Plate and stays that type for the entire Judgment fight (if you leave it behind, a different statue appears). In a co-op group, each player can carry their own Plate and Arceus cycles through all of them.',
+             '<strong>Minute-30 cutoff (fixed 2 January 2027):</strong> if a statue is still unfinished when minute 30 arrives, it now crumbles automatically so Arceus appears on time, and you enter Judgment without that Plate.',
          ])),
         ('arenas', f'The 18 arenas and all {_LEG_COUNT} legendaries',
          '<p>Dual-type legendaries pick one of their types for the arena, so they appear in both matching rows below. Terrain matters: lava burns, ice is slippery and water slows you. Legendaries fight in three phases with five moving attacks per type and an ultimate. Filter all ' + str(_LEG_COUNT) + ' legendaries with their abilities in the ' + a('pokedex/?role=legendary', 'PokéSurvivor Pokédex (Legendaries)') + '.</p>' + _LEG_ARENA_TBL),
@@ -313,7 +314,7 @@ PAGES['rifts/'] = dict(
 # ---------------------------------------------------------------- Arceus
 PAGES['arceus-judgment/'] = dict(
     format='other', h1='PokéSurvivor Judgment of Arceus: how to last longer',
-    updated_iso='2027-01-01',
+    updated_iso='2027-01-02',
     desc='How the PokéSurvivor Judgment of Arceus works at minute [[ar]]: its attacks by time, the items it breaks, how fast it chases you and how to score more time and damage.',
     answer=('Beat Eternamax Eternatus at minute [[et]] for your power, then face invincible Arceus at minute [[ar]] for time and damage score. '
             'Arceus breaks held items at [[brk]] min, ignores Focus Sash/Protect, scales its speed to yours and one-shots on touch from minute 10.'),
@@ -354,7 +355,7 @@ PAGES['arceus-judgment/'] = dict(
              ['Items', 'Breaks one held item at [[brk]] minutes (and at 8 if you hold a fourth)'],
              ['Damage', 'Ignores types; damage reduction from Armor, items and upgrades cuts its attacks by at most 30% (only with the 80% maximum); Protect, Sturdy and Focus Sash do not work'],
              ['Wound &amp; healing (31 Dec)', 'Arceus’s hits inflict a wound that also takes a percentage of max HP—unaffected by damage reduction and growing stronger over time—while healing is weaker during his fight'],
-             ['Plates &amp; type cycle (31 Dec)', 'Switches Plate and type every 15 seconds unless you carry a Plate from a map Legendary statue (Arceus absorbs your Plate for the whole fight, or cycles through every carried Plate in co-op)'],
+             ['Plates &amp; type cycle (31 Dec)', 'Switches Plate and type every 15 seconds unless you carry a Plate from a map Legendary statue (Arceus absorbs your Plate for the whole fight, or cycles through every carried Plate in co-op); fixed 2 Jan 2027: an unfinished statue at minute 30 now crumbles so Arceus arrives on time without that Plate'],
              ['Attack speed &amp; status (31 Dec)', 'Reaches top attack speed after 3.5 minutes (up from 30 s). Burns deal damage, slows cut his movement by 4%, and Poison deals capped max-HP damage; extreme burst damage faces diminishing returns'],
              ['Floor', 'Every 4 s a chunk cracks and falls, up to 30% of the floor; standing on it hurts'],
              ['Chasing &amp; invulnerable moves', 'Run far and it appears in front of you (three jumps in 45 s break the move you flee with); since Dec 13, using Dive, Phantom Force, Dig or Fly 10 times also makes Arceus stop and break that move'],
@@ -371,7 +372,7 @@ PAGES['arceus-judgment/'] = dict(
 
 # ---------------------------------------------------------------- mobile (08 F7)
 PAGES['mobile/'] = dict(
-    updated_iso='2026-12-19',
+    updated_iso='2027-01-02',
     format='platform', h1='PokéSurvivor on mobile: Android, iPhone and app',
     desc='Play PokéSurvivor on Android or iPhone in the browser, held in landscape, with no APK: add it to your home screen, keep saves with an account and fix touch and battery settings.',
     answer=('Play in your phone’s browser at pokesurvivor.com, held in landscape; you do not need an APK. For an app icon use “Add to Home Screen”. '
@@ -391,6 +392,7 @@ PAGES['mobile/'] = dict(
          ul(['Put a finger anywhere and drag to move; the joystick appears where you touch.',
              'Tap a move icon to make it the active move, or an orb to use it.',
              'Pause with the top-right button; after beating Eternatus your power has its own button.',
+             'In <strong>Guilds</strong> (updated 2 January 2027), you can now walk around the guild hall with the joystick by dragging your finger—tapping where you want to go still works—and tap the Guild boss to check how much time is left and which guilds have already defeated it.',
              'Settings → Controls also lists controller buttons if you connect one.'])
          + '<p>Android and iPhone use the same browser game and the same account.</p>'),
         ('performance', 'Smoother play and less battery',
@@ -444,7 +446,7 @@ PAGES['save-and-sync/'] = dict(
 # ---------------------------------------------------------------- multiplayer (08 F7)
 PAGES['multiplayer/'] = dict(
     format='platform', h1='PokéSurvivor multiplayer: co-op with friends',
-    updated_iso='2027-01-01',
+    updated_iso='2027-01-02',
     desc='Play PokéSurvivor co-op with up to [[coop]] friends: account requirement, adding friends and rooms, co-op rules for rifts, bosses and Arceus, and fixing lag with the ping display.',
     answer=('Yes: PokéSurvivor has online co-op for up to [[coop]] players. Everyone needs an account on pokesurvivor.com; add friends in the Friends menu, '
             'invite them to a room and the host starts the run. A downed teammate can be revived.'),
@@ -461,10 +463,11 @@ PAGES['multiplayer/'] = dict(
          '<p>You can create a <strong>Guild</strong> for <strong>1,000,000 PokéCoins</strong> or join an existing one with an online account. Design a custom guild emblem—which displays on your profile and on leaderboards—and walk around your guild hall with your Pokémon as new floors unlock with guild level:</p>'
          + tbl(['Guild feature', 'How it works'], [
              ['5 unlockable floors', 'Entrance, Missions, Dormitories, Boss’s Cave and Trophy Garden open progressively as the guild levels up'],
-             ['Weekly missions &amp; boss', '4 shared missions every week plus a weekly guild boss that accumulates damage from every member’s runs'],
+             ['Weekly missions &amp; boss', '4 shared missions every week plus a weekly guild boss that accumulates damage from every member’s runs; tap the guild boss (added 2 Jan 2027) to see how much time is left to defeat it and which guilds have already done so'],
              ['Donations &amp; run gold', 'Members donate to level up the guild, boosting the gold earned in runs as guild level rises'],
              ['4-week seasons', 'Guilds compete across 4-week seasons with a ranking board and seasonal rewards'],
              ['Guild chat &amp; requests', 'Chat with guildmates, request PokéCoins or purple tickets, and send direct co-op play invites'],
+             ['Mobile hall controls (2 Jan 2027)', 'On mobile you can now walk around the guild hall with the joystick by dragging your finger; tapping where you want to go still works'],
          ])),
         ('december-update', 'Christmas Chase with up to four players', '<p>Press Christmas Chase in the friends lobby. The group shares three lives and all cane pickups. Stand beside a fallen teammate to revive them sooner than the automatic 12 seconds. A wipe or an escape costs the group a life. Keep someone close to Santa while another player revives.</p>'),
         ('join', 'Start a co-op run',
@@ -476,7 +479,7 @@ PAGES['multiplayer/'] = dict(
         ('rules', 'How co-op changes a run',
          tbl(['Moment', 'In co-op'], [
              ['Rifts', 'Everyone enters together'],
-             ['Legendary statues (31 Dec)', 'When anyone awakens a map Plate statue, far-away teammates are pulled beside them inside the stone colosseum; each player can carry a different Plate and Arceus cycles through them all'],
+             ['Legendary statues (31 Dec)', 'When anyone awakens a map Plate statue, far-away teammates are pulled beside them inside the stone colosseum; each player can carry a different Plate and Arceus cycles through them all (fixed 2 Jan 2027: an unfinished statue at minute 30 crumbles so Arceus arrives on time without that Plate)'],
              ['Eternatus (20:00)', 'You can revive each other; solo, a fall ends the run'],
              ['Judgment of Arceus', 'The first fall can be revived; a second fall means you are judged and out. In groups the server still runs Judgment (unlike solo, which returned to local device execution on 17 December 2026) so one player’s connection does not slow Arceus down for everyone else; since 25 December 2026, brief host connection drops that pause the game no longer let Arceus pile up attacks that land all at once on reconnect'],
              ['Munchlax event', 'Its gift appears at each player’s feet, one each'],
@@ -497,7 +500,7 @@ PAGES['multiplayer/'] = dict(
 # ---------------------------------------------------------------- troubleshooting (08 F6)
 PAGES['troubleshooting/'] = dict(
     format='fix', h1='PokéSurvivor not working: freezes, lag and loading',
-    updated_iso='2026-12-31',
+    updated_iso='2027-01-02',
     desc='Fix PokéSurvivor not loading, freezing or lagging: graphics settings that cut stutter, phone orientation, co-op ping, and what to try when a run or room gets stuck.',
     answer='Most stutter and freezes go away with lower graphics settings. Reload pokesurvivor.com in its own tab, then set Quality to Low and Pokémon effects to “Only my partner”.',
     lead=ol([
@@ -529,6 +532,8 @@ PAGES['troubleshooting/'] = dict(
              ['Creator’s extra code missing in the Communities window', 'Communities display bug (fixed 28 December 2026)', 'Reload pokesurvivor.com: a creator’s extra code now appears inside the game’s Communities window next to the weekly Code of the week'],
              ['Golden Mastery aura hides a Pokémon’s Prestige colours', 'Default combined aura display (selector added 28 December 2026)', 'Open the Wardrobe to choose which aura each Pokémon shows—default, prestige only or mastery only; your co-op group sees your choice too'],
              ['Forgot password or want to change an account password', 'Password &amp; Gmail recovery flow (added 30 December 2026)', 'Open Settings › Account to change your password, or confirm with your linked Gmail to set a new one; link Gmail in Settings › Account or from the mailbox if you use a name and password, as it is the only way to recover a forgotten password'],
+             ['Arceus did not appear at minute 30 while a map statue was active', 'Unfinished Legendary statue delaying Judgment (fixed 2 January 2027)', 'Reload pokesurvivor.com: any statue still unfinished at minute 30 now crumbles automatically so Arceus arrives on time, without that Plate'],
+             ['Pokédex shows nothing when “Shiny” and “Missing” filters are both on', 'Combined filter bug (fixed 2 January 2027)', 'Reload pokesurvivor.com: enabling both the “Shiny” and “Missing” filters in the Pokédex now lists the Pokémon you are still missing as shiny'],
              ['Enemies freeze at the screen edge', 'Very unusual window shape', 'Return the window to a normal size'],
          ]) + fig('graphics')),
         ('stuck', 'Stuck runs and rooms',
@@ -543,7 +548,7 @@ PAGES['troubleshooting/'] = dict(
 
 # ---------------------------------------------------------------- Spanish mobile
 PAGES['es/mobile/'] = dict(
-    updated_iso='2026-12-19',
+    updated_iso='2027-01-02',
     format='platform', h1='PokéSurvivor en móvil: jugar y descargar',
     answer=('Juega en el navegador del móvil en pokesurvivor.com, en horizontal; no necesitas APK. Para tener un icono usa «Añadir a pantalla de inicio». '
             'Crea una cuenta para guardar: el progreso de invitado no se guarda al salir.'),
@@ -561,6 +566,7 @@ PAGES['es/mobile/'] = dict(
          ul(['Pon el dedo en cualquier sitio y arrastra para moverte; el joystick aparece donde tocas.',
              'Toca un movimiento para activarlo o un orbe para usarlo.',
              'Pausa con el botón de arriba a la derecha.',
+             'En los <strong>gremios (Guilds)</strong> (actualizado el 2 de enero de 2027), en móvil ya puedes caminar con el joystick arrastrando el dedo—tocar adónde quieres ir sigue funcionando—y tocar al jefe del gremio para ver cuánto tiempo queda para derrotarlo y qué gremios ya lo consiguieron.',
              'El juego también admite mando: revisa Ajustes → Controles.'])),
         ('rendimiento', 'Más fluido y menos batería',
          ul(['Ajustes → Gráficos → <strong>Calidad: Baja</strong> (o Auto).',
