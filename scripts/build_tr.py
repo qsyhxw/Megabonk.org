@@ -379,6 +379,9 @@ def render_single_entity_page(root: Path, tr_data: dict, by_id: dict, guide: dic
   <meta name="description" content="{html.escape(guide["description"])}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{html.escape(guide["url"])}">
+  <link rel="alternate" hreflang="en" href="{html.escape(guide["enUrl"])}">
+  <link rel="alternate" hreflang="tr" href="{html.escape(guide["url"])}">
+  <link rel="alternate" hreflang="x-default" href="{html.escape(guide["enUrl"])}">
   <link rel="icon" href="/favicon.ico" type="image/x-icon">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="tr_TR">

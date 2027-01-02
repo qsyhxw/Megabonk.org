@@ -88,21 +88,30 @@ class TrBuquanTests(unittest.TestCase):
                 with self.subTest(page=rel, token=tok):
                     self.assertIn(tok, text)
 
-    def test_english_cross_links_without_one_way_hreflang(self):
+    def test_reciprocal_hreflang_with_english_guides(self):
         pairs = [
             (
                 ROOT / "tr/guides/builds/fox-best-build/index.html",
+                ROOT / "guides/builds/fox-best-build.html",
+                "https://megabonk.org/tr/guides/builds/fox-best-build/",
                 "https://megabonk.org/guides/builds/fox-best-build",
             ),
             (
                 ROOT / "tr/guides/builds/cl4nk-best-build/index.html",
+                ROOT / "guides/builds/cl4nk-best-build.html",
+                "https://megabonk.org/tr/guides/builds/cl4nk-best-build/",
                 "https://megabonk.org/guides/builds/cl4nk-best-build",
             ),
         ]
-        for tr_p, en_u in pairs:
+        for tr_p, en_p, tr_u, en_u in pairs:
             tr_txt = tr_p.read_text(encoding="utf-8")
-            self.assertNotIn("hreflang=", tr_txt)
-            self.assertIn(f'href="{en_u}"', tr_txt)
+            en_txt = en_p.read_text(encoding="utf-8")
+            self.assertIn(f'hreflang="en" href="{en_u}"', tr_txt)
+            self.assertIn(f'hreflang="tr" href="{tr_u}"', tr_txt)
+            self.assertIn(f'hreflang="x-default" href="{en_u}"', tr_txt)
+            self.assertIn(f'hreflang="tr" href="{tr_u}"', en_txt)
+            self.assertIn(f'hreflang="en" href="{en_u}"', en_txt)
+            self.assertIn(f'hreflang="x-default" href="{en_u}"', en_txt)
 
     def test_tr_builds_filter_js_safe_params_and_zero_storage(self):
         js_text = (ROOT / "assets/tr/tr-builds-filter.js").read_text(encoding="utf-8")
